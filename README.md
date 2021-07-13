@@ -1,3 +1,3 @@
 # mfs-agent
 
-a mfs agent app made with flutter
+an mfs agent app made with flutter
