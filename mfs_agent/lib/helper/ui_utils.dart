@@ -1,0 +1,27 @@
+import 'package:flutter/material.dart';
+
+const double AppLeftPadding = 20.0;
+const double AppRightPadding = 20.0;
+const Color TextFieldFillColor = Colors.white;
+const Color TextFieldBorderColor = Color(0xFFC2C2C2);
+const double BtnBorderRadious = 10.0;
+const double TextFeildHeight = 0.08;
+const double BtnFontSize = 20.0;
+const double BtnHeight = 0.08;
+const double FooterTextPadding = 0.03;
+const double AppBottomPadding = 0.05;
+
+const TextStyle TextFieldTextStyle =
+    TextStyle(color: Colors.black, fontSize: 18, fontWeight: FontWeight.w400);
+const TextStyle TextFieldPlaceholderStyle = TextStyle(
+    color: Color(0xFF909090), fontSize: 18, fontWeight: FontWeight.w400);
+const double TextfieldHorizontalPadding = 20;
+const double TextfieldVerticalPadding = 22;
+const double TextFieldBorderRadious = 10.0;
+
+OutlineInputBorder TextFieldInputBorder({Color color = TextFieldBorderColor}) {
+  return OutlineInputBorder(
+    borderSide: BorderSide(color: color),
+    borderRadius: BorderRadius.circular(TextFieldBorderRadious),
+  );
+}

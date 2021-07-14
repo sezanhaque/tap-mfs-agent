@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/router/route_provider.dart';
+import 'package:mfs_agent/screens/registration/user_status.dart';
 
 void main() {
   runApp(MyApp());
@@ -9,15 +11,15 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Chakri App',
+      title: 'MFS-Agent',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        primarySwatch: Colors.blue,
+        primarySwatch: kPrimaryColor,
         scaffoldBackgroundColor: Colors.white,
         canvasColor: Colors.white,
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      //home: JobseekerDashBoard(), // WorkExperienceDetails(),
+      home: UserStatus(),
       initialRoute: "/",
       onGenerateRoute: RouteProvider.generateRoute,
     );
