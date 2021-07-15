@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:mfs_agent/screens/registration/operator_selection.dart';
 import 'package:mfs_agent/screens/test_view.dart';
+import 'package:page_transition/page_transition.dart';
 
 class RouteProvider {
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
       // case '/':
       //   return MaterialPageRoute(builder: (context) => SplashView());
+
+      case '/operator-selection':
+        return PageTransition(
+            child: OperatorSelection(),
+            curve: Curves.linear,
+            type: PageTransitionType.rightToLeft);
 
       // case '/edit-profile-tag-section':
       //   Map<String, dynamic> values =

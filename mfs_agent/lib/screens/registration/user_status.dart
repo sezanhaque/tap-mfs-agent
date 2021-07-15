@@ -3,7 +3,9 @@ import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/screens/commonComponents/bottom_widget.dart';
+import 'package:mfs_agent/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/screens/commonComponents/footer_button.dart';
+import 'package:mfs_agent/screens/commonComponents/shadowed_text_field.dart';
 
 class UserStatus extends StatelessWidget {
   const UserStatus({Key key}) : super(key: key);
@@ -21,7 +23,9 @@ class UserStatus extends StatelessWidget {
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
                 title: 'পরবর্তী ধাপ',
-                onPress: () {},
+                onPress: () {
+                  Navigator.pushNamed(context, '/operator-selection');
+                },
               ),
             ),
           ],
@@ -31,12 +35,18 @@ class UserStatus extends StatelessWidget {
             padding: EdgeInsets.only(
               left: AppLeftPadding,
               right: AppRightPadding,
-              top: 80,
+              top: 20,
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                CustomIconButton(
+                  icon: Icons.arrow_back,
+                ),
+                SizedBox(
+                  height: 20,
+                ),
                 Text(
                   'আপনার মোবাইল নাম্বার দিন',
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.w300),
@@ -44,43 +54,9 @@ class UserStatus extends StatelessWidget {
                 SizedBox(
                   height: 20,
                 ),
-                Container(
-                  height: SizeConfig.screenHeight * TextFeildHeight,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.vertical(
-                      top: Radius.circular(TextFieldBorderRadious),
-                      bottom: Radius.circular(TextFieldBorderRadious),
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: TextFieldBorderColor.withOpacity(.5),
-                        blurRadius: 1,
-                        offset: const Offset(2, 2),
-                      ),
-                    ],
-                  ),
-                  child: TextField(
-                    controller: TextEditingController(),
-                    keyboardType: TextInputType.number,
-                    cursorColor: Colors.black,
-                    style: TextFieldTextStyle,
-                    obscureText: false,
-                    decoration: InputDecoration(
-                        filled: true,
-                        fillColor: TextFieldFillColor,
-                        hintText: 'Mobile Number',
-                        hintStyle: TextFieldPlaceholderStyle,
-                        contentPadding: EdgeInsets.symmetric(
-                            vertical: TextfieldVerticalPadding,
-                            horizontal: TextfieldHorizontalPadding),
-                        focusedBorder: TextFieldInputBorder(),
-                        enabledBorder: TextFieldInputBorder(),
-                        suffixIcon: Icon(
-                          Icons.error,
-                          color: ErrorColor,
-                        )),
-                    onChanged: null,
-                  ),
+                ShadowedTextField(
+                  hintText: 'Mobile Number',
+                  onChange: null,
                 ),
                 SizedBox(
                   height: 15,
