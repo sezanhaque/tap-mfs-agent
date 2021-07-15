@@ -31,7 +31,9 @@ class _OtpInputState extends State<OtpInput> {
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
                 title: 'পরবর্তী ধাপ',
-                onPress: () {},
+                onPress: () {
+                  Navigator.pushNamed(context, '/terms-conditions');
+                },
               ),
             ),
           ],
