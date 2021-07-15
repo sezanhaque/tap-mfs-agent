@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mfs_agent/screens/registration/operator_selection.dart';
+import 'package:mfs_agent/screens/registration/otp_input.dart';
 import 'package:mfs_agent/screens/test_view.dart';
 import 'package:page_transition/page_transition.dart';
 
@@ -12,6 +13,11 @@ class RouteProvider {
       case '/operator-selection':
         return PageTransition(
             child: OperatorSelection(),
+            curve: Curves.linear,
+            type: PageTransitionType.rightToLeft);
+      case '/otp-input':
+        return PageTransition(
+            child: OtpInput(),
             curve: Curves.linear,
             type: PageTransitionType.rightToLeft);
 

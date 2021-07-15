@@ -16,7 +16,7 @@ class OperatorSelection extends StatefulWidget {
 }
 
 class _OperatorSelectionState extends State<OperatorSelection> {
-  Color borderColor = Color(0xFFC2C2C2);
+  Color borderColor = RadiusColor;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +31,9 @@ class _OperatorSelectionState extends State<OperatorSelection> {
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
                 title: 'পরবর্তী ধাপ',
-                onPress: () {},
+                onPress: () {
+                  Navigator.pushNamed(context, '/otp-input');
+                },
               ),
             ),
           ],
