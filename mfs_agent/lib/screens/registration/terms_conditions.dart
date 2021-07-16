@@ -56,7 +56,8 @@ class _TermsConditionsState extends State<TermsConditions> {
               child: FooterButton(
                 title: 'পরবর্তী ধাপ',
                 onPress: () {
-                  _showConfirmApply(context);
+                  //_showConfirmApply(context);
+                  Navigator.pushNamed(context, '/sign-in');
                 },
               ),
             ),
@@ -143,53 +144,6 @@ class _TermsConditionsState extends State<TermsConditions> {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class DigitInput extends StatelessWidget {
-  double width = (SizeConfig.screenWidth - (40 + 50)) / 6;
-  DigitInput({
-    Key key,
-  }) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: SizeConfig.screenHeight * 0.06,
-      width: width,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(TextFieldBorderRadious),
-          bottom: Radius.circular(TextFieldBorderRadious),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: RadiusColor.withOpacity(.5),
-            spreadRadius: .5,
-            blurRadius: 1,
-            offset: const Offset(1, 1),
-          ),
-        ],
-      ),
-      child: TextField(
-        controller: TextEditingController(),
-        keyboardType: TextInputType.number,
-        cursorColor: Colors.black,
-        style: TextStyle(
-            color: Colors.black, fontSize: 22, fontWeight: FontWeight.w400),
-        obscureText: false,
-        decoration: InputDecoration(
-          filled: true,
-          fillColor: TextFieldFillColor,
-          hintText: '',
-          hintStyle: TextFieldPlaceholderStyle,
-          contentPadding: EdgeInsets.only(left: width / 3),
-          focusedBorder: TextFieldInputBorder(),
-          enabledBorder: TextFieldInputBorder(),
-        ),
-        onChanged: null,
       ),
     );
   }

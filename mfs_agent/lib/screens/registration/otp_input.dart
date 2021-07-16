@@ -5,6 +5,7 @@ import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/models/static_data.dart';
 import 'package:mfs_agent/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/screens/commonComponents/custom_icon_button.dart';
+import 'package:mfs_agent/screens/commonComponents/digit_input.dart';
 import 'package:mfs_agent/screens/commonComponents/footer_button.dart';
 import 'package:mfs_agent/screens/commonComponents/shadowed_text_field.dart';
 
@@ -71,12 +72,24 @@ class _OtpInputState extends State<OtpInput> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      DigitInput(),
-                      DigitInput(),
-                      DigitInput(),
-                      DigitInput(),
-                      DigitInput(),
-                      DigitInput(),
+                      DigitInput(
+                          height: SizeConfig.screenHeight * 0.06,
+                          width: (SizeConfig.screenWidth - (40 + 50)) / 6),
+                      DigitInput(
+                          height: SizeConfig.screenHeight * 0.06,
+                          width: (SizeConfig.screenWidth - (40 + 50)) / 6),
+                      DigitInput(
+                          height: SizeConfig.screenHeight * 0.06,
+                          width: (SizeConfig.screenWidth - (40 + 50)) / 6),
+                      DigitInput(
+                          height: SizeConfig.screenHeight * 0.06,
+                          width: (SizeConfig.screenWidth - (40 + 50)) / 6),
+                      DigitInput(
+                          height: SizeConfig.screenHeight * 0.06,
+                          width: (SizeConfig.screenWidth - (40 + 50)) / 6),
+                      DigitInput(
+                          height: SizeConfig.screenHeight * 0.06,
+                          width: (SizeConfig.screenWidth - (40 + 50)) / 6),
                     ],
                   ),
                 ),
@@ -132,53 +145,6 @@ class _OtpInputState extends State<OtpInput> {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class DigitInput extends StatelessWidget {
-  double width = (SizeConfig.screenWidth - (40 + 50)) / 6;
-  DigitInput({
-    Key key,
-  }) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: SizeConfig.screenHeight * 0.06,
-      width: width,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(TextFieldBorderRadious),
-          bottom: Radius.circular(TextFieldBorderRadious),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: RadiusColor.withOpacity(.5),
-            spreadRadius: .5,
-            blurRadius: 1,
-            offset: const Offset(1, 1),
-          ),
-        ],
-      ),
-      child: TextField(
-        controller: TextEditingController(),
-        keyboardType: TextInputType.number,
-        cursorColor: Colors.black,
-        style: TextStyle(
-            color: Colors.black, fontSize: 22, fontWeight: FontWeight.w400),
-        obscureText: false,
-        decoration: InputDecoration(
-          filled: true,
-          fillColor: TextFieldFillColor,
-          hintText: '',
-          hintStyle: TextFieldPlaceholderStyle,
-          contentPadding: EdgeInsets.only(left: width / 3),
-          focusedBorder: TextFieldInputBorder(),
-          enabledBorder: TextFieldInputBorder(),
-        ),
-        onChanged: null,
       ),
     );
   }

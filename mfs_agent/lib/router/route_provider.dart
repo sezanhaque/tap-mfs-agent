@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mfs_agent/screens/registration/operator_selection.dart';
 import 'package:mfs_agent/screens/registration/otp_input.dart';
+import 'package:mfs_agent/screens/registration/sign_in.dart';
 import 'package:mfs_agent/screens/registration/terms_conditions.dart';
 import 'package:mfs_agent/screens/test_view.dart';
 import 'package:page_transition/page_transition.dart';
@@ -24,6 +25,11 @@ class RouteProvider {
       case '/terms-conditions':
         return PageTransition(
             child: TermsConditions(),
+            curve: Curves.linear,
+            type: PageTransitionType.rightToLeft);
+      case '/sign-in':
+        return PageTransition(
+            child: SignIn(),
             curve: Curves.linear,
             type: PageTransitionType.rightToLeft);
 
