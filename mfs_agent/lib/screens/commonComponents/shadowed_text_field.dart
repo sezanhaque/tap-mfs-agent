@@ -36,6 +36,7 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
         ],
       ),
       child: TextField(
+        //keyboardAppearance: Brightness.dark,
         controller: TextEditingController(),
         keyboardType: TextInputType.number,
         cursorColor: Colors.black,

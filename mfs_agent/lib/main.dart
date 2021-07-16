@@ -14,6 +14,7 @@ class MyApp extends StatelessWidget {
       title: 'MFS-Agent',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        primaryColorBrightness: Brightness.dark,
         primarySwatch: kPrimaryColor,
         scaffoldBackgroundColor: Colors.white,
         canvasColor: Colors.white,

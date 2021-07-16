@@ -17,6 +17,7 @@ class OperatorSelection extends StatefulWidget {
 
 class _OperatorSelectionState extends State<OperatorSelection> {
   Color borderColor = RadiusColor;
+  String isSelected = '0';
 
   @override
   Widget build(BuildContext context) {
@@ -78,10 +79,13 @@ class _OperatorSelectionState extends State<OperatorSelection> {
                                     (AppLeftPadding + AppRightPadding + 60)) /
                                 3,
                             decoration: BoxDecoration(
+                              color: Colors.white,
                               boxShadow: [
                                 BoxShadow(
-                                  color: borderColor, //Colors.black,
-                                  blurRadius: .5,
+                                  color: isSelected == item.key
+                                      ? PrimaryColor
+                                      : borderColor, //Colors.black,
+                                  blurRadius: 5,
                                   spreadRadius: .2,
                                 ),
                               ],
@@ -89,12 +93,12 @@ class _OperatorSelectionState extends State<OperatorSelection> {
                                   BorderRadius.all(Radius.circular(10)),
                               image: DecorationImage(
                                   image: AssetImage(item.value),
-                                  fit: BoxFit.fill),
+                                  fit: BoxFit.scaleDown),
                             ),
                           ),
                           onTap: () {
                             setState(() {
-                              borderColor = PrimaryColor;
+                              isSelected = item.key;
                             });
                           },
                         ),
