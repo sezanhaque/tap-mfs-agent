@@ -26,7 +26,7 @@ class SignIn extends StatelessWidget {
               child: FooterButton(
                 title: 'সাইন ইন করুন',
                 onPress: () {
-                  Navigator.pushNamed(context, '/operator-selection');
+                  //Navigator.pushNamed(context, '/operator-selection');
                 },
               ),
             ),
@@ -43,7 +43,7 @@ class SignIn extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CustomRaisedButton(text: 'Englist'),
+                CustomRaisedButton(text: 'English'),
                 SizedBox(
                   height: 30,
                 ),
@@ -175,6 +175,9 @@ class SignIn extends StatelessWidget {
                       text: 'PIN ভুলে  গেছেন? কাস্টমার কেয়ার এ কল দিন',
                       color: SubTextColor,
                       fontSize: 16,
+                      onPress: () {
+                        Navigator.pushNamed(context, '/forget-pin');
+                      },
                     ),
                   ],
                 ),

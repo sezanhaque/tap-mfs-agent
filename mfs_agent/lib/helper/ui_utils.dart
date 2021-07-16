@@ -25,3 +25,17 @@ OutlineInputBorder TextFieldInputBorder({Color color = TextFieldBorderColor}) {
     borderRadius: BorderRadius.circular(TextFieldBorderRadious),
   );
 }
+
+TextStyle RichTextNormaStyle = TextStyle(
+  fontSize: 14,
+  color: Colors.black,
+  fontWeight: FontWeight.w400,
+  height: 1.5,
+);
+
+TextStyle RichTextBoldStyle = TextStyle(
+  fontSize: 14,
+  fontWeight: FontWeight.bold,
+  color: Colors.black,
+  height: 1.5,
+);
