@@ -4,6 +4,7 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/models/static_data.dart';
 import 'package:mfs_agent/screens/commonComponents/bottom_widget.dart';
+import 'package:mfs_agent/screens/commonComponents/confirm_dialog.dart';
 import 'package:mfs_agent/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/screens/commonComponents/footer_button.dart';
 import 'package:mfs_agent/screens/commonComponents/shadowed_text_field.dart';
@@ -20,6 +21,27 @@ class _TermsConditionsState extends State<TermsConditions> {
   Color borderColor = Color(0xFFC2C2C2);
   bool agreed = false;
 
+  void _showConfirmApply(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      barrierDismissible: true,
+      builder: (BuildContext context) {
+        return ConfirmDialog(
+          title: "Are you sure you want to apply for this job?",
+          header: "Apply",
+          positiveBtn: "Yes",
+          negativeBtn: "No",
+          negativePressed: () {
+            Navigator.of(context).pop();
+          },
+          positivePressed: () async {
+            Navigator.of(context).pop();
+          },
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -33,7 +55,9 @@ class _TermsConditionsState extends State<TermsConditions> {
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
                 title: 'পরবর্তী ধাপ',
-                onPress: () {},
+                onPress: () {
+                  _showConfirmApply(context);
+                },
               ),
             ),
           ],
