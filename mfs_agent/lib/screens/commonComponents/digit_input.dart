@@ -1,4 +1,7 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
@@ -6,9 +9,20 @@ import 'package:mfs_agent/helper/ui_utils.dart';
 class DigitInput extends StatefulWidget {
   double width;
   double height;
+  TextEditingController ctrl;
+  TextEditingController currentCtrl;
+  FocusNode focusNode;
+  Function(String) onChange;
+  Function onTap;
+
   DigitInput({
     this.width = 50,
     this.height = 50,
+    this.ctrl,
+    this.currentCtrl,
+    this.focusNode,
+    this.onChange,
+    this.onTap,
     Key key,
   }) : super(key: key);
 
@@ -37,7 +51,8 @@ class _DigitInputState extends State<DigitInput> {
         ],
       ),
       child: TextField(
-        controller: TextEditingController(),
+        controller: widget.ctrl,
+        autofocus: true,
         keyboardType: TextInputType.number,
         cursorColor: Colors.black,
         style: TextStyle(
@@ -53,7 +68,13 @@ class _DigitInputState extends State<DigitInput> {
           focusedBorder: TextFieldInputBorder(),
           enabledBorder: TextFieldInputBorder(),
         ),
-        onChanged: null,
+        inputFormatters: [
+          LengthLimitingTextInputFormatter(1),
+          FilteringTextInputFormatter.digitsOnly
+        ],
+        onChanged: widget.onChange,
+        onTap: widget.onTap,
+        focusNode: widget.focusNode,
       ),
     );
   }
