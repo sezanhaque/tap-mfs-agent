@@ -6,10 +6,14 @@ import 'package:mfs_agent/helper/ui_utils.dart';
 class ShadowedTextField extends StatefulWidget {
   String hintText;
   Function onChange;
+  TextEditingController ctrl;
+  FocusNode focusNode;
 
   ShadowedTextField({
     this.hintText,
     this.onChange,
+    this.ctrl,
+    this.focusNode,
     Key key,
   }) : super(key: key);
 
@@ -37,7 +41,8 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
       ),
       child: TextField(
         //keyboardAppearance: Brightness.dark,
-        controller: TextEditingController(),
+        controller: widget.ctrl,
+        focusNode: widget.focusNode,
         keyboardType: TextInputType.number,
         cursorColor: Colors.black,
         style: TextFieldTextStyle,
