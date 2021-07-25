@@ -24,6 +24,7 @@ dependencies:
   flutter:
     sdk: flutter
   page_transition: "^1.1.5" 
+  flutter_svg: ^0.19.0
 
 
   # The following adds the Cupertino Icons font to your application.

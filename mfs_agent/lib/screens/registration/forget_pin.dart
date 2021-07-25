@@ -305,7 +305,7 @@ class NumberedText extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Color(0xFFCEE3D6),
+                color: BtnDisableColor,
               ),
               height: 25,
               width: 25,
