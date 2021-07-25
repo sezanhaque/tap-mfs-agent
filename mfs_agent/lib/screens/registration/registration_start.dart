@@ -28,7 +28,7 @@ class RegistrationStart extends StatelessWidget {
               child: FooterButton(
                 title: 'রেজিস্ট্রেশন শুরু করুন',
                 onPress: () {
-                  //Navigator.pushNamed(context, '/operator-selection');
+                  Navigator.pushNamed(context, '/registartion-nid-pin');
                 },
               ),
             ),

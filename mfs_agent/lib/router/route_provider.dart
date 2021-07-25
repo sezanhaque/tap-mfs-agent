@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mfs_agent/screens/registration/forget_pin.dart';
 import 'package:mfs_agent/screens/registration/operator_selection.dart';
 import 'package:mfs_agent/screens/registration/otp_input.dart';
+import 'package:mfs_agent/screens/registration/registration_nid.dart';
 import 'package:mfs_agent/screens/registration/sign_in.dart';
 import 'package:mfs_agent/screens/registration/terms_conditions.dart';
 import 'package:mfs_agent/screens/test_view.dart';
@@ -36,6 +37,11 @@ class RouteProvider {
       case '/forget-pin':
         return PageTransition(
             child: ForgetPin(),
+            curve: Curves.linear,
+            type: PageTransitionType.rightToLeft);
+      case '/registartion-nid-pin':
+        return PageTransition(
+            child: RegistrationNid(),
             curve: Curves.linear,
             type: PageTransitionType.rightToLeft);
 
