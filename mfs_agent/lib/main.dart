@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/router/route_provider.dart';
 import 'package:mfs_agent/screens/home/home_screen.dart';
-import 'package:mfs_agent/screens/registration/registration_complete.dart';
+import 'package:mfs_agent/screens/registration/other_information.dart';
 import 'package:mfs_agent/screens/registration/registration_start.dart';
 import 'package:mfs_agent/screens/registration/sign_in.dart';
 import 'package:mfs_agent/screens/registration/user_status.dart';
@@ -24,7 +24,7 @@ class MyApp extends StatelessWidget {
         canvasColor: Colors.white,
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      home: RegistrationComplete(),
+      home: OtherInformation(),
       initialRoute: "/",
       onGenerateRoute: RouteProvider.generateRoute,
     );

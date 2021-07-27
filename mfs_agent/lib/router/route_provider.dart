@@ -3,6 +3,7 @@ import 'package:mfs_agent/screens/registration/forget_pin.dart';
 import 'package:mfs_agent/screens/registration/nid_info.dart';
 import 'package:mfs_agent/screens/registration/nid_info_complete.dart';
 import 'package:mfs_agent/screens/registration/operator_selection.dart';
+import 'package:mfs_agent/screens/registration/other_information.dart';
 import 'package:mfs_agent/screens/registration/otp_input.dart';
 import 'package:mfs_agent/screens/registration/registration_complete.dart';
 import 'package:mfs_agent/screens/registration/registration_nid.dart';
@@ -72,6 +73,11 @@ class RouteProvider {
       case '/registration-complete':
         return PageTransition(
             child: RegistrationComplete(),
+            curve: Curves.linear,
+            type: PageTransitionType.rightToLeft);
+      case '/other-information':
+        return PageTransition(
+            child: OtherInformation(),
             curve: Curves.linear,
             type: PageTransitionType.rightToLeft);
 
