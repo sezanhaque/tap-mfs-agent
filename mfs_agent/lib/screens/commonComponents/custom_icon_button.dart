@@ -17,6 +17,7 @@ class CustomIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
+      //splashRadius: 50,
       iconSize: size,
       padding: EdgeInsets.zero,
       alignment: alignment,

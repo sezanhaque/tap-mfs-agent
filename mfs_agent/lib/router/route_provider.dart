@@ -4,6 +4,7 @@ import 'package:mfs_agent/screens/registration/operator_selection.dart';
 import 'package:mfs_agent/screens/registration/otp_input.dart';
 import 'package:mfs_agent/screens/registration/registration_nid.dart';
 import 'package:mfs_agent/screens/registration/sign_in.dart';
+import 'package:mfs_agent/screens/registration/technical_error.dart';
 import 'package:mfs_agent/screens/registration/terms_conditions.dart';
 import 'package:mfs_agent/screens/test_view.dart';
 import 'package:page_transition/page_transition.dart';
@@ -42,6 +43,11 @@ class RouteProvider {
       case '/registartion-nid-pin':
         return PageTransition(
             child: RegistrationNid(),
+            curve: Curves.linear,
+            type: PageTransitionType.rightToLeft);
+      case '/technical-error':
+        return PageTransition(
+            child: TechnicalError(),
             curve: Curves.linear,
             type: PageTransitionType.rightToLeft);
 

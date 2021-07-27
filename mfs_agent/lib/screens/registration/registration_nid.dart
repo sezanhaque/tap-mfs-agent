@@ -29,7 +29,7 @@ class RegistrationNid extends StatelessWidget {
               child: FooterButton(
                 title: 'ছবি তুলুন',
                 onPress: () {
-                  //Navigator.pushNamed(context, '/operator-selection');
+                  Navigator.pushNamed(context, '/technical-error');
                 },
               ),
             ),
