@@ -29,7 +29,7 @@ class TakeSelfie extends StatelessWidget {
               child: FooterButton(
                 title: 'সেলফি তুলুন',
                 onPress: () {
-                  //Navigator.pushNamed(context, '/technical-error');
+                  Navigator.pushNamed(context, '/nid-info-complete');
                 },
               ),
             ),

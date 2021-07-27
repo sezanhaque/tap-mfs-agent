@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mfs_agent/screens/registration/forget_pin.dart';
 import 'package:mfs_agent/screens/registration/nid_info.dart';
+import 'package:mfs_agent/screens/registration/nid_info_complete.dart';
 import 'package:mfs_agent/screens/registration/operator_selection.dart';
 import 'package:mfs_agent/screens/registration/otp_input.dart';
 import 'package:mfs_agent/screens/registration/registration_nid.dart';
@@ -57,9 +58,14 @@ class RouteProvider {
             child: NidInfo(),
             curve: Curves.linear,
             type: PageTransitionType.rightToLeft);
-       case '/take-selfie':
+      case '/take-selfie':
         return PageTransition(
             child: TakeSelfie(),
+            curve: Curves.linear,
+            type: PageTransitionType.rightToLeft);
+      case '/nid-info-complete':
+        return PageTransition(
+            child: NidInfoComplete(),
             curve: Curves.linear,
             type: PageTransitionType.rightToLeft);
 
