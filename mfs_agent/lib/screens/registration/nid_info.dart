@@ -30,7 +30,9 @@ class NidInfo extends StatelessWidget {
                 children: [
                   FooterButton(
                     title: 'CONTINUE WITH THIS',
-                    onPress: null,
+                    onPress: () {
+                      Navigator.pushNamed(context, '/take-selfie');
+                    },
                   ),
                   SizedBox(
                     height: 20,
