@@ -8,6 +8,7 @@ import 'package:mfs_agent/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/screens/commonComponents/custom_raised_button.dart';
 import 'package:mfs_agent/screens/commonComponents/digit_input.dart';
 import 'package:mfs_agent/screens/commonComponents/footer_button.dart';
+import 'package:mfs_agent/screens/commonComponents/icon_text.dart';
 import 'package:mfs_agent/screens/commonComponents/shadowed_text_field.dart';
 import 'package:mfs_agent/screens/commonComponents/title_text.dart';
 
@@ -144,58 +145,3 @@ class RegistrationStart extends StatelessWidget {
   }
 }
 
-class IconText extends StatelessWidget {
-  String image;
-  String message;
-  Color color = Color(0xFF006E2D);
-
-  IconText({
-    Key key,
-    this.message,
-    this.image,
-  }) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Padding(
-          padding: EdgeInsets.only(right: 8),
-          child: Center(
-            child: Container(
-              decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.white,
-                  image: DecorationImage(
-                    image: AssetImage(image),
-                  )),
-              height: getProportionateScreenHeight(35),
-              width: getProportionateScreenHeight(35),
-              //child: Icon(icon),
-            ),
-            // Container(
-            //                   height: getProportionateScreenHeight(70),
-            //                   width: getProportionateScreenHeight(60),
-            //                   decoration: BoxDecoration(
-            //                     color: Colors.white,
-            //                     borderRadius:
-            //                         BorderRadius.all(Radius.circular(10)),
-            //                     image: DecorationImage(
-            //                         image: AssetImage(
-            //                             'assets/images/tap_logo.png'),
-            //                         fit: BoxFit.scaleDown),
-            //                   ),
-            //                 ),
-          ),
-        ),
-        TitleText(
-          text: message,
-          fontSize: 18,
-          fontHeight: 1,
-        ),
-      ],
-    );
-  }
-}

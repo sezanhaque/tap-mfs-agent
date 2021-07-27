@@ -4,6 +4,7 @@ import 'package:mfs_agent/screens/registration/nid_info.dart';
 import 'package:mfs_agent/screens/registration/nid_info_complete.dart';
 import 'package:mfs_agent/screens/registration/operator_selection.dart';
 import 'package:mfs_agent/screens/registration/otp_input.dart';
+import 'package:mfs_agent/screens/registration/registration_complete.dart';
 import 'package:mfs_agent/screens/registration/registration_nid.dart';
 import 'package:mfs_agent/screens/registration/sign_in.dart';
 import 'package:mfs_agent/screens/registration/take_selfie.dart';
@@ -66,6 +67,11 @@ class RouteProvider {
       case '/nid-info-complete':
         return PageTransition(
             child: NidInfoComplete(),
+            curve: Curves.linear,
+            type: PageTransitionType.rightToLeft);
+      case '/registration-complete':
+        return PageTransition(
+            child: RegistrationComplete(),
             curve: Curves.linear,
             type: PageTransitionType.rightToLeft);
 
