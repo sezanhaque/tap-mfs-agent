@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mfs_agent/screens/registration/forget_pin.dart';
+import 'package:mfs_agent/screens/registration/info_extract.dart';
 import 'package:mfs_agent/screens/registration/nid_info.dart';
 import 'package:mfs_agent/screens/registration/nid_info_complete.dart';
 import 'package:mfs_agent/screens/registration/operator_selection.dart';
@@ -96,6 +97,11 @@ class RouteProvider {
       case '/shop-image':
         return PageTransition(
             child: ShopImage(),
+            curve: Curves.linear,
+            type: PageTransitionType.rightToLeft);
+      case '/info-extract':
+        return PageTransition(
+            child: InfoExtract(),
             curve: Curves.linear,
             type: PageTransitionType.rightToLeft);
 
