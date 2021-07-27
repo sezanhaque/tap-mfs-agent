@@ -7,10 +7,13 @@ import 'package:mfs_agent/screens/registration/other_information.dart';
 import 'package:mfs_agent/screens/registration/otp_input.dart';
 import 'package:mfs_agent/screens/registration/registration_complete.dart';
 import 'package:mfs_agent/screens/registration/registration_nid.dart';
+import 'package:mfs_agent/screens/registration/shop_image.dart';
 import 'package:mfs_agent/screens/registration/sign_in.dart';
 import 'package:mfs_agent/screens/registration/take_selfie.dart';
 import 'package:mfs_agent/screens/registration/technical_error.dart';
 import 'package:mfs_agent/screens/registration/terms_conditions.dart';
+import 'package:mfs_agent/screens/registration/tin_certificate.dart';
+import 'package:mfs_agent/screens/registration/trade_license.dart';
 import 'package:mfs_agent/screens/test_view.dart';
 import 'package:page_transition/page_transition.dart';
 
@@ -78,6 +81,21 @@ class RouteProvider {
       case '/other-information':
         return PageTransition(
             child: OtherInformation(),
+            curve: Curves.linear,
+            type: PageTransitionType.rightToLeft);
+      case '/trade-license':
+        return PageTransition(
+            child: TradeLicense(),
+            curve: Curves.linear,
+            type: PageTransitionType.rightToLeft);
+      case '/tin-certificate':
+        return PageTransition(
+            child: TinCertificate(),
+            curve: Curves.linear,
+            type: PageTransitionType.rightToLeft);
+      case '/shop-image':
+        return PageTransition(
+            child: ShopImage(),
             curve: Curves.linear,
             type: PageTransitionType.rightToLeft);
 

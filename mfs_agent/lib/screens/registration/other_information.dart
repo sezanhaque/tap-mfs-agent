@@ -32,7 +32,7 @@ class OtherInformation extends StatelessWidget {
                   FooterButton(
                     title: 'পরবর্তী ধাপ',
                     onPress: () {
-                      Navigator.pushNamed(context, '/take-selfie');
+                      Navigator.pushNamed(context, '/trade-license');
                     },
                   ),
                 ],
@@ -74,7 +74,7 @@ class OtherInformation extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w300,
-                      color: SubTextColor,
+                      //color: SubTextColor,
                     ),
                   ),
                   SizedBox(
