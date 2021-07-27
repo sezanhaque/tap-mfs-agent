@@ -8,12 +8,16 @@ class ShadowedTextField extends StatefulWidget {
   Function onChange;
   TextEditingController ctrl;
   FocusNode focusNode;
+  TextInputType keyboardType;
+  bool isError;
 
   ShadowedTextField({
     this.hintText,
     this.onChange,
     this.ctrl,
     this.focusNode,
+    this.keyboardType = TextInputType.number,
+    this.isError = false,
     Key key,
   }) : super(key: key);
 
@@ -43,24 +47,27 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
         //keyboardAppearance: Brightness.dark,
         controller: widget.ctrl,
         focusNode: widget.focusNode,
-        keyboardType: TextInputType.number,
+        keyboardType: widget.keyboardType,
         cursorColor: Colors.black,
         style: TextFieldTextStyle,
         obscureText: false,
         decoration: InputDecoration(
-            filled: true,
-            fillColor: TextFieldFillColor,
-            hintText: widget.hintText,
-            hintStyle: TextFieldPlaceholderStyle,
-            contentPadding: EdgeInsets.symmetric(
-                vertical: TextfieldVerticalPadding,
-                horizontal: TextfieldHorizontalPadding),
-            focusedBorder: TextFieldInputBorder(),
-            enabledBorder: TextFieldInputBorder(),
-            suffixIcon: Icon(
-              Icons.error,
-              color: ErrorColor,
-            )),
+          filled: true,
+          fillColor: TextFieldFillColor,
+          hintText: widget.hintText,
+          hintStyle: TextFieldPlaceholderStyle,
+          contentPadding: EdgeInsets.symmetric(
+              vertical: TextfieldVerticalPadding,
+              horizontal: TextfieldHorizontalPadding),
+          focusedBorder: TextFieldInputBorder(),
+          enabledBorder: TextFieldInputBorder(),
+          suffixIcon: widget.isError
+              ? Icon(
+                  Icons.error,
+                  color: ErrorColor,
+                )
+              : Icon(null),
+        ),
         onChanged: widget.onChange,
       ),
     );

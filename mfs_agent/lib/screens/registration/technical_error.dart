@@ -29,7 +29,7 @@ class TechnicalError extends StatelessWidget {
               child: FooterButton(
                 title: 'জাতীয় পরিচয়পত্রের ছবি পুনরায় তুলুন',
                 onPress: () {
-                  //Navigator.pushNamed(context, '/operator-selection');
+                  Navigator.pushNamed(context, '/nid-info');
                 },
               ),
             ),
