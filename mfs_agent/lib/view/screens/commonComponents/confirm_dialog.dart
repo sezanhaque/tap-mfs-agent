@@ -1,0 +1,86 @@
+import 'package:flutter/material.dart';
+import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
+
+import 'custom_icon_button.dart';
+import 'package:get/get.dart';
+
+class ConfirmDialog extends StatelessWidget {
+  final String title;
+  final String header;
+  final String positiveBtn;
+  final String negativeBtn;
+  final Function positivePressed;
+  final Function negativePressed;
+
+  const ConfirmDialog({
+    this.header = '',
+    this.title = '',
+    this.positiveBtn = '',
+    this.negativeBtn = '',
+    this.negativePressed,
+    this.positivePressed,
+    Key key,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      actionsPadding: EdgeInsets.zero,
+      titlePadding: EdgeInsets.only(right: 10, top: 10),
+      contentPadding: EdgeInsets.zero,
+      title: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          CustomIconButton(
+            icon: Icons.clear,
+            alignment: Alignment.topRight,
+            color: ErrorColor,
+          ),
+        ],
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          CustomIconButton(
+            icon: Icons.error_outline_outlined,
+            alignment: Alignment.center,
+            color: ErrorColor,
+            size: 140,
+          ),
+          SizedBox(
+            height: 30,
+          ),
+          TitleText(
+            text: 'number_already_used_message'.tr,
+            textAlign: TextAlign.center,
+            fontSize: 18,
+            fontHeight: 1,
+          ),
+          SizedBox(
+            height: 30,
+          ),
+          Container(
+            height: 60,
+            width: double.infinity,
+            color: ErrorColor,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                TitleText(
+                  text: 'please_try_again'.tr,
+                  fontSize: 20,
+                  color: Colors.white,
+                ),
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}

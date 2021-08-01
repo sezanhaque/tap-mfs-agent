@@ -1,0 +1,102 @@
+import 'package:get/get.dart';
+import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
+import 'package:mfs_agent/view/screens/registration/info_extract.dart';
+import 'package:mfs_agent/view/screens/registration/nid_info.dart';
+import 'package:mfs_agent/view/screens/registration/nid_info_complete.dart';
+import 'package:mfs_agent/view/screens/registration/operator_selection.dart';
+import 'package:mfs_agent/view/screens/registration/other_information.dart';
+import 'package:mfs_agent/view/screens/registration/otp_input.dart';
+import 'package:mfs_agent/view/screens/registration/registration_complete.dart';
+import 'package:mfs_agent/view/screens/registration/registration_nid.dart';
+import 'package:mfs_agent/view/screens/registration/shop_image.dart';
+import 'package:mfs_agent/view/screens/registration/sign_in.dart';
+import 'package:mfs_agent/view/screens/registration/take_selfie.dart';
+import 'package:mfs_agent/view/screens/registration/technical_error.dart';
+import 'package:mfs_agent/view/screens/registration/terms_conditions.dart';
+import 'package:mfs_agent/view/screens/registration/tin_certificate.dart';
+import 'package:mfs_agent/view/screens/registration/trade_license.dart';
+import 'package:mfs_agent/view/screens/splash/splash_screen.dart';
+
+class RouteHelper {
+  static const String initial = '/';
+  static const String splash = '/splash';
+
+  /*static const String language = '/language';
+  static const String verification = '/verification';
+  static const String main = '/main';
+  static const String resetPassword = '/reset-password';
+  static const String orderDetails = '/order-details';
+  static const String profile = '/profile';
+  static const String updateProfile = '/update-profile';
+  static const String notification = '/notification';*/
+
+  static const String operatorSelection = '/operator-selection';
+  static const String otpInput = '/otp-input';
+  static const String termsConditions = '/terms-conditions';
+  static const String signIn = '/sign-in';
+  static const String forgotPin = '/forget-pin';
+  static const String registrationNidPin = '/registartion-nid-pin';
+  static const String technicalError = '/technical-error';
+  static const String nidInfo = '/nid-info';
+  static const String takeSelfie = '/take-selfie';
+  static const String nidInfoComplete = '/nid-info-complete';
+  static const String registrationComplete = '/registration-complete';
+  static const String otherInformation = '/other-information';
+  static const String tradeLicense = '/trade-license';
+  static const String tinCertificate = '/tin-certificate';
+  static const String showImage = '/show-image';
+  static const String infoExtract = '/info-extract';
+
+  static String getInitialRoute() => '$initial';
+
+  static String getSplashRoute() => '$splash';
+
+  static String getSignInRoute() => '$signIn';
+
+  /*static String getLanguageRoute(String page) => '$language?page=$page';
+  static String getVerificationRoute(String number) => '$verification?number=$number';
+  static String getMainRoute(String page) => '$main?page=$page';
+  static String getForgotPassRoute() => '$forgotPin';
+  static String getResetPasswordRoute(String phone, String token, String page) => '$resetPassword?phone=$phone&token=$token&page=$page';
+  static String getOrderDetailsRoute(int orderID) => '$orderDetails?id=$orderID';
+  static String getProfileRoute() => '$profile';
+  static String getUpdateProfileRoute() => '$updateProfile';
+  static String getNotificationRoute() => '$notification';*/
+
+  static List<GetPage> routes = [
+    GetPage(name: initial, page: () => DashboardScreen(pageIndex: 0)),
+    GetPage(name: splash, page: () => SplashScreen()),
+    GetPage(name: signIn, page: () => SignIn()),
+    GetPage(name: operatorSelection, page: () => OperatorSelection()),
+    GetPage(name: otpInput, page: () => OtpInput()),
+    GetPage(name: termsConditions, page: () => TermsConditions()),
+    GetPage(name: registrationNidPin, page: () => RegistrationNid()),
+    GetPage(name: technicalError, page: () => TechnicalError()),
+    GetPage(name: nidInfo, page: () => NidInfo()),
+    GetPage(name: takeSelfie, page: () => TakeSelfie()),
+    GetPage(name: nidInfoComplete, page: () => NidInfoComplete()),
+    GetPage(name: registrationComplete, page: () => RegistrationComplete()),
+    GetPage(name: otherInformation, page: () => OtherInformation()),
+    GetPage(name: tradeLicense, page: () => TradeLicense()),
+    GetPage(name: tinCertificate, page: () => TinCertificate()),
+    GetPage(name: showImage, page: () => ShopImage()),
+    GetPage(name: infoExtract, page: () => InfoExtract()),
+
+    /*GetPage(name: language, page: () => LanguageScreen(fromSettings: Get.parameters['page'] == 'settings')),
+    GetPage(name: verification, page: () => VerificationScreen(number: Get.parameters['number'])),
+    GetPage(name: main, page: () => DashboardScreen(
+      pageIndex: Get.parameters['page'] == 'home' ? 0 : Get.parameters['page'] == 'favourite' ? 1
+          : Get.parameters['page'] == 'cart' ? 2 : Get.parameters['page'] == 'order' ? 3 : Get.parameters['page'] == 'menu' ? 4 : 0,
+    )),
+    GetPage(name: forgotPin, page: () => ForgetPassScreen()),
+    GetPage(name: resetPassword, page: () => NewPassScreen(
+      resetToken: Get.parameters['token'], number: Get.parameters['phone'], fromPasswordChange: Get.parameters['page'] == 'password-change',
+    )),
+    */ /*GetPage(name: orderDetails, page: () {
+      return Get.arguments != null ? Get.arguments : OrderDetailsScreen(orderId: int.parse(Get.parameters['id']), orderModel: null);
+    }),*/ /*
+    GetPage(name: profile, page: () => ProfileScreen()),
+    GetPage(name: updateProfile, page: () => UpdateProfileScreen()),
+    GetPage(name: notification, page: () => NotificationScreen()),*/
+  ];
+}

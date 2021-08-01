@@ -19,9 +19,26 @@ const double TextfieldHorizontalPadding = 20;
 const double TextfieldVerticalPadding = 22;
 const double TextFieldBorderRadious = 10.0;
 
+const double SvgIconHeight = 18;
+const double SvgIconWidth = 18;
+
 OutlineInputBorder TextFieldInputBorder({Color color = TextFieldBorderColor}) {
   return OutlineInputBorder(
     borderSide: BorderSide(color: color),
     borderRadius: BorderRadius.circular(TextFieldBorderRadious),
   );
 }
+
+TextStyle RichTextNormaStyle = TextStyle(
+  fontSize: 14,
+  color: Colors.black,
+  fontWeight: FontWeight.w400,
+  height: 1.5,
+);
+
+TextStyle RichTextBoldStyle = TextStyle(
+  fontSize: 14,
+  fontWeight: FontWeight.bold,
+  color: Colors.black,
+  height: 1.5,
+);

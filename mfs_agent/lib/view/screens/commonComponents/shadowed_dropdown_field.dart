@@ -1,0 +1,68 @@
+import 'package:flutter/material.dart';
+import 'package:mfs_agent/helper/size_config.dart';
+import 'package:mfs_agent/helper/ui_utils.dart';
+
+class ShadowedDropDownField extends StatefulWidget {
+  String hintText;
+  Function onChange;
+  TextEditingController ctrl;
+  FocusNode focusNode;
+  TextInputType keyboardType;
+  bool isError;
+  double width;
+
+  ShadowedDropDownField({
+    this.hintText,
+    this.onChange,
+    this.ctrl,
+    this.focusNode,
+    this.width = double.infinity,
+    this.keyboardType = TextInputType.number,
+    this.isError = false,
+    Key key,
+  }) : super(key: key);
+
+  @override
+  _ShadowedDropDownFieldState createState() => _ShadowedDropDownFieldState();
+}
+
+class _ShadowedDropDownFieldState extends State<ShadowedDropDownField> {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: SizeConfig.screenHeight * TextFeildHeight,
+      width: widget.width,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(TextFieldBorderRadious),
+          bottom: Radius.circular(TextFieldBorderRadious),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: TextFieldBorderColor.withOpacity(.5),
+            blurRadius: 1,
+            offset: const Offset(2, 2),
+          ),
+        ],
+      ),
+      child: DropdownButtonFormField(
+        //keyboardAppearance: Brightness.dark,
+        focusNode: widget.focusNode,
+        style: TextFieldTextStyle,
+        decoration: InputDecoration(
+          filled: true,
+          fillColor: TextFieldFillColor,
+          hintText: widget.hintText,
+          hintStyle: TextFieldPlaceholderStyle,
+          contentPadding: EdgeInsets.symmetric(
+              vertical: TextfieldVerticalPadding,
+              horizontal: TextfieldHorizontalPadding),
+          focusedBorder: TextFieldInputBorder(),
+          enabledBorder: TextFieldInputBorder(),
+        ),
+        onChanged: widget.onChange,
+        items: [],
+      ),
+    );
+  }
+}

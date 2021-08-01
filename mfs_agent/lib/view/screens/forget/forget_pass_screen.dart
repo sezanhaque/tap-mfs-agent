@@ -1,0 +1,66 @@
+import 'package:mfs_agent/controller/auth_controller.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
+import 'package:mfs_agent/util/dimensions.dart';
+import 'package:mfs_agent/util/images.dart';
+import 'package:mfs_agent/util/styles.dart';
+import 'package:mfs_agent/view/base/custom_app_bar.dart';
+import 'package:mfs_agent/view/base/custom_button.dart';
+import 'package:mfs_agent/view/base/custom_snackbar.dart';
+import 'package:mfs_agent/view/base/custom_text_field.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class ForgetPassScreen extends StatelessWidget {
+  final TextEditingController _numberController = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomAppBar(title: 'forgot_password'.tr),
+      body: SafeArea(child: Center(child: Scrollbar(child: SingleChildScrollView(
+        physics: BouncingScrollPhysics(),
+        padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+        child: Center(child: SizedBox(width: 1170, child: Column(children: [
+
+          Text('please_enter_mobile'.tr, style: robotoRegular, textAlign: TextAlign.center),
+          SizedBox(height: 50),
+
+          CustomTextField(
+            controller: _numberController,
+            inputType: TextInputType.phone,
+            inputAction: TextInputAction.done,
+            hintText: 'phone'.tr,
+            prefixIcon: Images.call,
+            onSubmit: (text) => GetPlatform.isWeb ? _forgetPass() : null,
+          ),
+          SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+
+          GetBuilder<AuthController>(builder: (authController) {
+            return !authController.isLoading ? CustomButton(
+              buttonText: 'next'.tr,
+              onPressed: () => _forgetPass(),
+            ) : Center(child: CircularProgressIndicator());
+          }),
+
+        ]))),
+      )))),
+    );
+  }
+
+  void _forgetPass() {
+    String _phone = _numberController.text.trim();
+    if (_phone.isEmpty) {
+      showCustomSnackBar('enter_phone_number'.tr);
+    }else if (_phone.length < 6) {
+      showCustomSnackBar('enter_a_valid_phone_number'.tr);
+    }else {
+      Get.find<AuthController>().forgetPassword(_phone).then((status) async {
+        if (status.isSuccess) {
+          //Get.toNamed(RouteHelper.getVerificationRoute(_phone));
+        }else {
+          showCustomSnackBar(status.message);
+        }
+      });
+    }
+  }
+}
