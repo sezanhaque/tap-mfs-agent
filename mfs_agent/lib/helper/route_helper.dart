@@ -66,9 +66,9 @@ class RouteHelper {
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => DashboardScreen(pageIndex: 0)),
     GetPage(name: splash, page: () => SplashScreen()),
-    GetPage(name: signIn, page: () => SignIn()),
     GetPage(name: operatorSelection, page: () => OperatorSelection()),
     GetPage(name: otpInput, page: () => OtpInput()),
+    GetPage(name: signIn, page: () => SignIn()),
     GetPage(name: termsConditions, page: () => TermsConditions()),
     GetPage(name: registrationNidPin, page: () => RegistrationNid()),
     GetPage(name: technicalError, page: () => TechnicalError()),

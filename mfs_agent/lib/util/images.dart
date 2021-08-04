@@ -2,7 +2,7 @@ class Images {
 
   static const String home = 'assets/icons/home.svg';
   static const String lock = 'assets/images/lock.png';
-
+  static const String logo = 'assets/image/tap_logo.png';
 
 
 
@@ -19,7 +19,6 @@ class Images {
 
 
   // these are the images of old project, dont use them
-  static const String logo = 'assets/image/logo.png';
   static const String arabic = 'assets/image/arabic.png';
   static const String english = 'assets/image/english.png';
   static const String call = 'assets/image/call.png';

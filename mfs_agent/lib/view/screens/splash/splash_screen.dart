@@ -1,15 +1,14 @@
 import 'dart:async';
 
 import 'package:connectivity/connectivity.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:lottie/lottie.dart';
 import 'package:mfs_agent/controller/auth_controller.dart';
 import 'package:mfs_agent/controller/splash_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/images.dart';
-import 'package:mfs_agent/util/styles.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
 class SplashScreen extends StatefulWidget {
   @override
@@ -25,10 +24,15 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
 
     bool _firstTime = true;
-    _onConnectivityChanged = Connectivity().onConnectivityChanged.listen((ConnectivityResult result) {
-      if(!_firstTime) {
-        bool isNotConnected = result != ConnectivityResult.wifi && result != ConnectivityResult.mobile;
-        isNotConnected ? SizedBox() : ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    _onConnectivityChanged = Connectivity()
+        .onConnectivityChanged
+        .listen((ConnectivityResult result) {
+      if (!_firstTime) {
+        bool isNotConnected = result != ConnectivityResult.wifi &&
+            result != ConnectivityResult.mobile;
+        isNotConnected
+            ? SizedBox()
+            : ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           backgroundColor: isNotConnected ? Colors.red : Colors.green,
           duration: Duration(seconds: isNotConnected ? 6000 : 3),
@@ -37,7 +41,7 @@ class _SplashScreenState extends State<SplashScreen> {
             textAlign: TextAlign.center,
           ),
         ));
-        if(!isNotConnected) {
+        if (!isNotConnected) {
           _route();
         }
       }
@@ -46,7 +50,6 @@ class _SplashScreenState extends State<SplashScreen> {
 
     Get.find<SplashController>().initSharedData();
     _route();
-
   }
 
   @override
@@ -58,15 +61,16 @@ class _SplashScreenState extends State<SplashScreen> {
 
   void _route() {
     Get.find<SplashController>().getConfigData().then((isSuccess) {
-      if(isSuccess) {
+      if (isSuccess) {
         Timer(Duration(seconds: 1), () async {
           if (Get.find<AuthController>().isLoggedIn()) {
             Get.find<AuthController>().updateToken();
-            Get.offNamed(RouteHelper.getInitialRoute());
+            Get.offNamed(RouteHelper.getSignInRoute());
           } else {
-            if(AppConstants.languages.length > 1 && Get.find<SplashController>().showIntro()) {
+            if (AppConstants.languages.length > 1 &&
+                Get.find<SplashController>().showIntro()) {
               //Get.offNamed(RouteHelper.getLanguageRoute('splash'));
-            }else {
+            } else {
               Get.offNamed(RouteHelper.getSignInRoute());
             }
           }
@@ -83,11 +87,33 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Padding(
           padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Image.asset(Images.logo, height: 175, width: 150),
+            Lottie.network(
+                'https://assets6.lottiefiles.com/private_files/lf30_b71ngykt.json',
+                fit: BoxFit.scaleDown,
+                width: 150,
+                height: 200,
+                alignment: Alignment(0, 0)),
             SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-            Text(AppConstants.APP_NAME, style: robotoMedium.copyWith(fontSize: 25), textAlign: TextAlign.center),
+            Container(
+              margin: EdgeInsets.symmetric(vertical: 20),
+              width: 150,
+              padding: EdgeInsets.all(12.0),
+              child: ClipRRect(
+                borderRadius: BorderRadius.all(Radius.circular(10)),
+                child: LinearProgressIndicator(
+                  backgroundColor: Colors.grey,
+                  valueColor: new AlwaysStoppedAnimation<Color>(Colors.cyan),
+                ),
+              ),
+            )
+            /*Text(AppConstants.APP_NAME,
+                style: robotoMedium.copyWith(fontSize: 25),
+                textAlign: TextAlign.center),
             SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-            Text('suffix_name'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.FONT_SIZE_LARGE), textAlign: TextAlign.center),
+            Text('suffix_name'.tr,
+                style: robotoRegular.copyWith(
+                    fontSize: Dimensions.FONT_SIZE_LARGE),
+                textAlign: TextAlign.center),*/
           ]),
         ),
       ),
