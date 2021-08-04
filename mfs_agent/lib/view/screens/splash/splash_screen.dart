@@ -6,7 +6,6 @@ import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 import 'package:mfs_agent/controller/auth_controller.dart';
 import 'package:mfs_agent/controller/splash_controller.dart';
-import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 
@@ -65,13 +64,13 @@ class _SplashScreenState extends State<SplashScreen> {
         Timer(Duration(seconds: 1), () async {
           if (Get.find<AuthController>().isLoggedIn()) {
             Get.find<AuthController>().updateToken();
-            Get.offNamed(RouteHelper.getSignInRoute());
+            //Get.offNamed(RouteHelper.getSignInRoute());
           } else {
             if (AppConstants.languages.length > 1 &&
                 Get.find<SplashController>().showIntro()) {
               //Get.offNamed(RouteHelper.getLanguageRoute('splash'));
             } else {
-              Get.offNamed(RouteHelper.getSignInRoute());
+              //Get.offNamed(RouteHelper.getSignInRoute());
             }
           }
         });
@@ -95,17 +94,21 @@ class _SplashScreenState extends State<SplashScreen> {
                 alignment: Alignment(0, 0)),
             SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
             Container(
-              margin: EdgeInsets.symmetric(vertical: 20),
-              width: 150,
-              padding: EdgeInsets.all(12.0),
+              width: 100,
+              padding: const EdgeInsets.all(2.0),
+              decoration: BoxDecoration(
+                border: Border.all(width: .7),
+                color: Colors.transparent,
+                borderRadius: BorderRadius.all(Radius.circular(10)),
+              ),
               child: ClipRRect(
                 borderRadius: BorderRadius.all(Radius.circular(10)),
                 child: LinearProgressIndicator(
-                  backgroundColor: Colors.grey,
-                  valueColor: new AlwaysStoppedAnimation<Color>(Colors.cyan),
+                  backgroundColor: Colors.white,
+                  valueColor: new AlwaysStoppedAnimation<Color>(Colors.lightBlueAccent),
                 ),
               ),
-            )
+            ),
             /*Text(AppConstants.APP_NAME,
                 style: robotoMedium.copyWith(fontSize: 25),
                 textAlign: TextAlign.center),
