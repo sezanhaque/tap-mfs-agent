@@ -60,8 +60,8 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   void _route() {
-    Get.find<SplashController>().getConfigData().then((isSuccess) {
-      if (isSuccess) {
+    /*Get.find<SplashController>().getConfigData().then((isSuccess) {
+      if (isSuccess) {*/
         Timer(Duration(seconds: 1), () async {
           if (Get.find<AuthController>().isLoggedIn()) {
             Get.find<AuthController>().updateToken();
@@ -69,16 +69,16 @@ class _SplashScreenState extends State<SplashScreen> {
           } else {
             if (AppConstants.languages.length > 1 &&
                 Get.find<SplashController>().showIntro()) {
+              Get.offNamed(RouteHelper.getSignInRoute());
               //Get.offNamed(RouteHelper.getLanguageRoute('splash'));
             } else {
-
               //when user is new
               Get.offNamed(RouteHelper.getSignInRoute());
             }
           }
         });
-      }
-    });
+      /*}
+    });*/
   }
 
   @override
@@ -108,7 +108,8 @@ class _SplashScreenState extends State<SplashScreen> {
                 borderRadius: BorderRadius.all(Radius.circular(10)),
                 child: LinearProgressIndicator(
                   backgroundColor: Colors.white,
-                  valueColor: new AlwaysStoppedAnimation<Color>(Colors.lightBlueAccent),
+                  valueColor:
+                      new AlwaysStoppedAnimation<Color>(Colors.lightBlueAccent),
                 ),
               ),
             ),
