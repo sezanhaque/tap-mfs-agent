@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 import 'package:mfs_agent/controller/auth_controller.dart';
 import 'package:mfs_agent/controller/splash_controller.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 
@@ -64,13 +65,15 @@ class _SplashScreenState extends State<SplashScreen> {
         Timer(Duration(seconds: 1), () async {
           if (Get.find<AuthController>().isLoggedIn()) {
             Get.find<AuthController>().updateToken();
-            //Get.offNamed(RouteHelper.getSignInRoute());
+            Get.offNamed(RouteHelper.getSignInRoute());
           } else {
             if (AppConstants.languages.length > 1 &&
                 Get.find<SplashController>().showIntro()) {
               //Get.offNamed(RouteHelper.getLanguageRoute('splash'));
             } else {
-              //Get.offNamed(RouteHelper.getSignInRoute());
+
+              //when user is new
+              Get.offNamed(RouteHelper.getSignInRoute());
             }
           }
         });
