@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
+import 'package:get/get.dart';
 
 class TakeSelfie extends StatelessWidget {
   TakeSelfie({Key key}) : super(key: key);
@@ -24,7 +26,8 @@ class TakeSelfie extends StatelessWidget {
               child: FooterButton(
                 title: 'সেলফি তুলুন',
                 onPress: () {
-                  Navigator.pushNamed(context, '/nid-info-complete');
+                  //Navigator.pushNamed(context, '/nid-info-complete');
+                  Get.to(RouteHelper.getnidInfoCompleteRoute());
                 },
               ),
             ),

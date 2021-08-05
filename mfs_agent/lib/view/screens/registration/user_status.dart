@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/shadowed_text_field.dart';
+import 'package:get/get.dart';
 
 class UserStatus extends StatelessWidget {
   const UserStatus({Key key}) : super(key: key);
@@ -24,7 +26,8 @@ class UserStatus extends StatelessWidget {
               child: FooterButton(
                 title: 'পরবর্তী ধাপ',
                 onPress: () {
-                  Navigator.pushNamed(context, '/operator-selection');
+                  //Navigator.pushNamed(context, '/operator-selection');
+                  Get.to(RouteHelper.getoperatorSelectionRoute());
                 },
               ),
             ),

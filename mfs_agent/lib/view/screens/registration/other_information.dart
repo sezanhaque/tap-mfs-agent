@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
@@ -7,6 +8,7 @@ import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/shadowed_dropdown_field.dart';
 import 'package:mfs_agent/view/screens/commonComponents/shadowed_text_field.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
+import 'package:get/get.dart';
 
 class OtherInformation extends StatelessWidget {
   OtherInformation({Key key}) : super(key: key);
@@ -27,7 +29,8 @@ class OtherInformation extends StatelessWidget {
                   FooterButton(
                     title: 'পরবর্তী ধাপ',
                     onPress: () {
-                      Navigator.pushNamed(context, '/trade-license');
+                      //Navigator.pushNamed(context, '/trade-license');
+                      Get.to(RouteHelper.gettradeLicenseRoute());
                     },
                   ),
                 ],

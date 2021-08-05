@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_raised_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
+import 'package:get/get.dart';
 
 class NidInfoComplete extends StatelessWidget {
   NidInfoComplete({Key key}) : super(key: key);
@@ -25,6 +27,7 @@ class NidInfoComplete extends StatelessWidget {
                 title: 'রেজিস্ট্রেশনের বাকি ধাপ',
                 onPress: () {
                   //Navigator.pushNamed(context, '/registartion-nid-pin');
+                  Get.to(RouteHelper.getregistrationNidPinRoute());
                 },
               ),
             ),

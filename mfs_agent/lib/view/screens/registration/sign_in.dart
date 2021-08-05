@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
@@ -8,6 +9,7 @@ import 'package:mfs_agent/view/screens/commonComponents/digit_input.dart';
 import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/shadowed_text_field.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
+import 'package:get/get.dart';
 
 class SignIn extends StatefulWidget {
   SignIn({Key key}) : super(key: key);
@@ -60,6 +62,7 @@ class _SignInState extends State<SignIn> {
                 title: 'সাইন ইন করুন',
                 onPress: () {
                   //Navigator.pushNamed(context, '/operator-selection');
+                  Get.to(RouteHelper.getoperatorSelectionRoute());
                 },
               ),
             ),
@@ -322,7 +325,8 @@ class _SignInState extends State<SignIn> {
                               color: SubTextColor,
                               fontSize: 16,
                               onPress: () {
-                                Navigator.pushNamed(context, '/forget-pin');
+                                //Navigator.pushNamed(context, '/forget-pin');
+                                Get.to(RouteHelper.getforgotPinRoute());
                               },
                             ),
                           ],

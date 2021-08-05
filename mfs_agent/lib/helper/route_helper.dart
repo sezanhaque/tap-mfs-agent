@@ -53,6 +53,23 @@ class RouteHelper {
 
   static String getSignInRoute() => '$signIn';
 
+  static String getoperatorSelectionRoute() => '$operatorSelection';
+  static String getotpInputRoute() => '$otpInput';
+  static String gettermsConditionsRoute() => '$termsConditions';
+  static String getforgotPinRoute() => '$forgotPin';
+  static String getregistrationNidPinRoute() => '$registrationNidPin';
+  static String gettechnicalErrorRoute() => '$technicalError';
+  static String getnidInfoRoute() => '$nidInfo';
+  static String gettakeSelfieRoute() => '$takeSelfie';
+  static String getnidInfoCompleteRoute() => '$nidInfoComplete';
+  static String getregistrationCompleteRoute() => '$registrationComplete';
+  static String getotherInformationRoute() => '$otherInformation';
+  static String gettradeLicenseRoute() => '$tradeLicense';
+  static String gettinCertificateRoute() => '$tinCertificate';
+  static String getshowImageRoute() => '$showImage';
+  static String getinfoExtractRoute() => '$infoExtract';
+
+
   /*static String getLanguageRoute(String page) => '$language?page=$page';
   static String getVerificationRoute(String number) => '$verification?number=$number';
   static String getMainRoute(String page) => '$main?page=$page';

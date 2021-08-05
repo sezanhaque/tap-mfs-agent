@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/models/static_data.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
+import 'package:get/get.dart';
 
 class OperatorSelection extends StatefulWidget {
   OperatorSelection({Key key}) : super(key: key);
@@ -32,7 +34,8 @@ class _OperatorSelectionState extends State<OperatorSelection> {
               child: FooterButton(
                 title: 'পরবর্তী ধাপ',
                 onPress: () {
-                  Navigator.pushNamed(context, '/otp-input');
+                  //Navigator.pushNamed(context, '/otp-input');
+                  Get.to(RouteHelper.getotpInputRoute());
                 },
               ),
             ),

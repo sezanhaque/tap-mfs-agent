@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
@@ -9,6 +10,7 @@ import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart'
 import 'package:mfs_agent/view/screens/commonComponents/digit_input.dart';
 import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
+import 'package:get/get.dart';
 
 class OtpInput extends StatefulWidget {
   OtpInput({Key key}) : super(key: key);
@@ -65,7 +67,8 @@ class _OtpInputState extends State<OtpInput> {
         isSuccess = true;
       });
       await Future.delayed(Duration(seconds: 2));
-      Navigator.pushNamed(context, '/terms-conditions');
+      //Navigator.pushNamed(context, '/terms-conditions');
+      Get.to(RouteHelper.gettermsConditionsRoute());
     }
   }
 
@@ -128,7 +131,8 @@ class _OtpInputState extends State<OtpInput> {
               child: FooterButton(
                 title: 'পরবর্তী ধাপ',
                 onPress: () {
-                  Navigator.pushNamed(context, '/terms-conditions');
+                  //Navigator.pushNamed(context, '/terms-conditions');
+                  Get.to(RouteHelper.gettermsConditionsRoute());
                 },
               ),
             ),
