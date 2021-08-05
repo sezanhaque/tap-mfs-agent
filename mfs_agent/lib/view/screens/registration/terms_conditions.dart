@@ -58,7 +58,8 @@ class _TermsConditionsState extends State<TermsConditions> {
                 onPress: () {
                   //_showConfirmApply(context);
                   //Navigator.pushNamed(context, '/sign-in');
-                  Get.toNamed(RouteHelper.getSignInRoute());
+                  //Get.toNamed(RouteHelper.getSignInRoute());
+                  Get.toNamed(RouteHelper.getregistrationNidPinRoute());
                 },
               ),
             ),
