@@ -1,8 +1,14 @@
 class Images {
 
   static const String home = 'assets/icons/home.svg';
-  static const String lock = 'assets/images/lock.png';
+  static const String lock = 'assets/image/lock.png';
   static const String logo = 'assets/image/tap_logo.png';
+
+  static const String logo_grameen = 'assets/image/grameen.png';
+  static const String logo_banglalink = 'assets/image/banglalink.png';
+  static const String logo_airtel = 'assets/image/airtel.png';
+  static const String logo_robi = 'assets/image/robi.png';
+  static const String logo_teletalk = 'assets/image/teletalk.png';
 
 
 

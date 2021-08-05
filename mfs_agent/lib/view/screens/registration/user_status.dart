@@ -27,7 +27,7 @@ class UserStatus extends StatelessWidget {
                 title: 'পরবর্তী ধাপ',
                 onPress: () {
                   //Navigator.pushNamed(context, '/operator-selection');
-                  Get.to(RouteHelper.getoperatorSelectionRoute());
+                  Get.toNamed(RouteHelper.getoperatorSelectionRoute());
                 },
               ),
             ),

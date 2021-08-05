@@ -30,7 +30,7 @@ class TinCertificate extends StatelessWidget {
                     title: 'পরবর্তী ধাপ',
                     onPress: () {
                       //Navigator.pushNamed(context, '/take-selfie');
-                      Get.to(RouteHelper.gettakeSelfieRoute());
+                      Get.toNamed(RouteHelper.gettakeSelfieRoute());
                     },
                   ),
                 ],

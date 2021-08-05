@@ -30,7 +30,7 @@ class OtherInformation extends StatelessWidget {
                     title: 'পরবর্তী ধাপ',
                     onPress: () {
                       //Navigator.pushNamed(context, '/trade-license');
-                      Get.to(RouteHelper.gettradeLicenseRoute());
+                      Get.toNamed(RouteHelper.gettradeLicenseRoute());
                     },
                   ),
                 ],

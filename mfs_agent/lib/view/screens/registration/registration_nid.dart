@@ -26,7 +26,7 @@ class RegistrationNid extends StatelessWidget {
                 title: 'ছবি তুলুন',
                 onPress: () {
                   //Navigator.pushNamed(context, '/technical-error');
-                  Get.to(RouteHelper.gettechnicalErrorRoute());
+                  Get.toNamed(RouteHelper.gettechnicalErrorRoute());
                 },
               ),
             ),
@@ -74,7 +74,7 @@ class RegistrationNid extends StatelessWidget {
                       color: Colors.white,
                       borderRadius: BorderRadius.all(Radius.circular(10)),
                       image: DecorationImage(
-                          image: AssetImage('assets/images/nid_card.png'),
+                          image: AssetImage('assets/image/nid_card.png'),
                           fit: BoxFit.scaleDown),
                     ),
                   ),

@@ -28,7 +28,7 @@ class RegistrationComplete extends StatelessWidget {
                 title: 'সাইন ইন করুন',
                 onPress: () {
                   //Navigator.pushNamed(context, '/registartion-nid-pin');
-                  key.to(RouteHelper.getregistrationNidPinRoute());
+                  Get.toNamed(RouteHelper.getregistrationNidPinRoute());
                 },
               ),
             ),
@@ -73,7 +73,7 @@ class RegistrationComplete extends StatelessWidget {
                                   BorderRadius.all(Radius.circular(10)),
                               image: DecorationImage(
                                   image:
-                                      AssetImage('assets/images/tap_logo.png'),
+                                      AssetImage('assets/image/tap_logo.png'),
                                   fit: BoxFit.scaleDown),
                             ),
                           ),
@@ -113,21 +113,21 @@ class RegistrationComplete extends StatelessWidget {
                             child: Column(
                               children: [
                                 IconText(
-                                  image: 'assets/images/nid.png',
+                                  image: 'assets/image/nid.png',
                                   message: 'জাতীয় পরিচয়পত্রের ফটোকপি',
                                 ),
                                 SizedBox(
                                   height: 20,
                                 ),
                                 IconText(
-                                  image: 'assets/images/photo.png',
+                                  image: 'assets/image/photo.png',
                                   message: 'এক কপি পাসপোর্ট সাইজ ছবি',
                                 ),
                                 SizedBox(
                                   height: 20,
                                 ),
                                 IconText(
-                                  image: 'assets/images/trade.png',
+                                  image: 'assets/image/trade.png',
                                   message: 'ট্রেড লাইসেন্স এর ফটোকপি',
                                 ),
                               ],

@@ -27,7 +27,7 @@ class NidInfoComplete extends StatelessWidget {
                 title: 'রেজিস্ট্রেশনের বাকি ধাপ',
                 onPress: () {
                   //Navigator.pushNamed(context, '/registartion-nid-pin');
-                  Get.to(RouteHelper.getregistrationNidPinRoute());
+                  Get.toNamed(RouteHelper.getregistrationNidPinRoute());
                 },
               ),
             ),
@@ -72,7 +72,7 @@ class NidInfoComplete extends StatelessWidget {
                                     BorderRadius.all(Radius.circular(10)),
                                 image: DecorationImage(
                                     image: AssetImage(
-                                        'assets/images/tap_logo.png'),
+                                        'assets/image/tap_logo.png'),
                                     fit: BoxFit.scaleDown),
                               ),
                             ),
