@@ -12,6 +12,9 @@ class Images {
   static const String click = 'assets/image/click.png';
   static const String click_border = 'assets/image/click_border.png';
 
+  static const String qrcode = 'assets/image/qrcode.png';
+  static const String scan_qr = 'assets/image/scan_qr.png';
+
   static const String add_money = 'assets/image/addmoney.png';
   static const String bill_pay = 'assets/image/billpay.png';
   static const String customer_reg = 'assets/image/customer_reg.png';
