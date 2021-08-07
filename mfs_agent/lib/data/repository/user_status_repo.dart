@@ -22,7 +22,7 @@ class UserStatusRepo {
   }
 
   Future<Response> generateOtp(String deviceType, String phoneNumber) async {
-    return await apiClient.postData(AppConstants.USER_STATUS_CHECK, {
+    return await apiClient.postData(AppConstants.GENERATE_OTP, {
       "serviceName": AppConstants.REGISTRATION_SERVICE_NAME,
       "deviceType": deviceType,
       "receiverInfo": phoneNumber,
@@ -31,7 +31,7 @@ class UserStatusRepo {
 
   Future<Response> validateOtp(
       String otp, String otpReferenceId, String phoneNumber) async {
-    return await apiClient.postData(AppConstants.USER_STATUS_CHECK, {
+    return await apiClient.postData(AppConstants.VALIDATE_OTP, {
       "otp": otp,
       "otpReferenceId": otpReferenceId,
       "receiverInfo": phoneNumber

@@ -24,14 +24,17 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
             Padding(
               padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
-              child: FooterButton(
-                title: 'next_step'.tr,
-                onPress: () {
-                  if (Get.find<UserStatusController>().isMobileNumberValid()) {
-                    Get.toNamed(RouteHelper.getOperatorSelectionRoute());
-                  }
-                },
-              ),
+              child: !Get.find<UserStatusController>().isLoading
+                  ? FooterButton(
+                      title: 'next_step'.tr,
+                      onPress: () {
+                        if (Get.find<UserStatusController>()
+                            .isMobileNumberValid()) {
+                          Get.toNamed(RouteHelper.getOperatorSelectionRoute());
+                        }
+                      },
+                    )
+                  : Center(child: CircularProgressIndicator()),
             ),
           ],
         ),

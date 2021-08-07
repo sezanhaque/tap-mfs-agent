@@ -12,14 +12,14 @@ import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 import 'package:get/get.dart';
 
-class OtpInput extends StatefulWidget {
-  OtpInput({Key key}) : super(key: key);
+class OtpInputScreen extends StatefulWidget {
+  OtpInputScreen({Key key}) : super(key: key);
 
   @override
-  _OtpInputState createState() => _OtpInputState();
+  _OtpInputScreenState createState() => _OtpInputScreenState();
 }
 
-class _OtpInputState extends State<OtpInput> {
+class _OtpInputScreenState extends State<OtpInputScreen> {
   Color borderColor = Color(0xFFC2C2C2);
   bool isValid = false;
   Timer _timer;

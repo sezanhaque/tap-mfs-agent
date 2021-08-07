@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/user_status_repo.dart';
-import 'package:mfs_agent/view/base/custom_snackbar.dart';
 
 class UserStatusController extends GetxController implements GetxService {
   final UserStatusRepo userStatusRepo;
@@ -16,6 +15,8 @@ class UserStatusController extends GetxController implements GetxService {
   var mobileNumber = "".obs;
   var mobileNumberValidationError = "".obs;
   var shouldShowError = false.obs;
+
+  var otpReferenceId = "";
 
   Future<ResponseModel> checkUserStatus(
       String phoneNUmber, String operator) async {
@@ -46,6 +47,7 @@ class UserStatusController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       /*userStatusRepo.saveUserToken(response.body["token"]);
       await userStatusRepo.updateToken();*/
+      otpReferenceId = response.body["otpReferenceId"];
       responseModel = ResponseModel(true, 'successful');
     } else {
       responseModel = ResponseModel(false, response.body["message"]);

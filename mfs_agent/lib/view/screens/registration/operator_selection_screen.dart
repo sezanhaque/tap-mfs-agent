@@ -1,22 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:mfs_agent/controller/user_status_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/models/static_data.dart';
+import 'package:mfs_agent/util/app_constants.dart';
+import 'package:mfs_agent/view/base/custom_snackbar.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
-import 'package:get/get.dart';
 
-class OperatorSelection extends StatefulWidget {
-  OperatorSelection({Key key}) : super(key: key);
+class OperatorSelectionScreen extends StatefulWidget {
+  OperatorSelectionScreen({Key key}) : super(key: key);
 
   @override
-  _OperatorSelectionState createState() => _OperatorSelectionState();
+  _OperatorSelectionScreenState createState() => _OperatorSelectionScreenState();
 }
 
-class _OperatorSelectionState extends State<OperatorSelection> {
+class _OperatorSelectionScreenState extends State<OperatorSelectionScreen> {
   Color borderColor = RadiusColor;
   String isSelected = '0';
 
@@ -28,17 +31,29 @@ class _OperatorSelectionState extends State<OperatorSelection> {
         resizeToAvoidBottomInset: false,
         bottomNavigationBar: BottomWidget(
           children: [
-            Padding(
-              padding: EdgeInsets.only(
-                  bottom: SizeConfig.screenHeight * FooterTextPadding),
-              child: FooterButton(
-                title: 'পরবর্তী ধাপ',
-                onPress: () {
-                  //Navigator.pushNamed(context, '/otp-input');
-                  Get.toNamed(RouteHelper.getOtpInputRoute());
-                },
-              ),
-            ),
+            GetBuilder<UserStatusController>(builder: (userStatusController) {
+              return Padding(
+                padding: EdgeInsets.only(
+                    bottom: SizeConfig.screenHeight * FooterTextPadding),
+                child: !Get.find<UserStatusController>().isLoading
+                    ? FooterButton(
+                        title: 'next_step'.tr,
+                        onPress: () {
+                          userStatusController
+                              .generateOtp(AppConstants.getDeviceTypeString(),
+                                  userStatusController.mobileNumber.value)
+                              .then((status) async {
+                            if (status.isSuccess) {
+                              Get.toNamed(RouteHelper.getOtpInputRoute());
+                            } else {
+                              showCustomSnackBar(status.message);
+                            }
+                          });
+                        },
+                      )
+                    : Center(child: CircularProgressIndicator()),
+              );
+            }),
           ],
         ),
         body: Container(
@@ -59,7 +74,7 @@ class _OperatorSelectionState extends State<OperatorSelection> {
                   height: 20,
                 ),
                 Text(
-                  'মোবাইল অপারেটর সিলেক্ট করুন',
+                  'select_mobile_operator'.tr,
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.w300),
                 ),
                 SizedBox(
