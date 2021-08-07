@@ -18,6 +18,9 @@ class UserStatusController extends GetxController implements GetxService {
 
   var otpReferenceId = "";
 
+  bool agreedToTerms = false;
+  bool isExistingUser;
+
   Future<ResponseModel> checkUserStatus(
       String phoneNUmber, String operator) async {
     _isLoading = true;
@@ -26,6 +29,7 @@ class UserStatusController extends GetxController implements GetxService {
         await userStatusRepo.checkUserStatus(phoneNUmber, operator);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
+      isExistingUser = response.body["userStatus"];
       /*userStatusRepo.saveUserToken(response.body["token"]);
       await userStatusRepo.updateToken();*/
       responseModel = ResponseModel(true, 'successful');
@@ -118,5 +122,15 @@ class UserStatusController extends GetxController implements GetxService {
     mobileNumberValidationError.value = "";
     shouldShowError.value = false;
     return true;
+  }
+
+  void toggleAgreeToTerms(){
+    agreedToTerms = agreedToTerms ? false : true;
+    update();
+  }
+
+  void agreeToTerms(bool value){
+    agreedToTerms = value;
+    update();
   }
 }

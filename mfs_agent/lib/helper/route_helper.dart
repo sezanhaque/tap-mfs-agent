@@ -13,7 +13,7 @@ import 'package:mfs_agent/view/screens/registration/shop_image.dart';
 import 'package:mfs_agent/view/screens/registration/sign_in.dart';
 import 'package:mfs_agent/view/screens/registration/take_selfie.dart';
 import 'package:mfs_agent/view/screens/registration/technical_error.dart';
-import 'package:mfs_agent/view/screens/registration/terms_conditions.dart';
+import 'package:mfs_agent/view/screens/registration/terms_conditions_screen.dart';
 import 'package:mfs_agent/view/screens/registration/tin_certificate.dart';
 import 'package:mfs_agent/view/screens/registration/trade_license.dart';
 import 'package:mfs_agent/view/screens/registration/user_status_mobile_number_input_screen.dart';
@@ -105,7 +105,7 @@ class RouteHelper {
     GetPage(name: operatorSelection, page: () => OperatorSelectionScreen()),
     GetPage(name: otpInput, page: () => OtpInputScreen()),
     GetPage(name: signIn, page: () => SignIn()),
-    GetPage(name: termsConditions, page: () => TermsConditions()),
+    GetPage(name: termsConditions, page: () => TermsConditionsScreen()),
     GetPage(name: registrationNidPin, page: () => RegistrationNid()),
     GetPage(name: technicalError, page: () => TechnicalError()),
     GetPage(name: nidInfo, page: () => NidInfo()),
