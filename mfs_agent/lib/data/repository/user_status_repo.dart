@@ -92,4 +92,8 @@ class UserStatusRepo {
   String getUserToken() {
     return sharedPreferences.getString(AppConstants.TOKEN) ?? "";
   }
+
+  Future<bool> saveUserMobileNumber(String mobileNumber) async {
+    return await sharedPreferences.setString(AppConstants.USER_MOBILE_NUMBER, mobileNumber);
+  }
 }
