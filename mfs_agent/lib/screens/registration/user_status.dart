@@ -5,8 +5,8 @@ import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/screens/commonComponents/footer_button.dart';
 
-class UserStatus extends StatelessWidget {
-  const UserStatus({Key key}) : super(key: key);
+class UserStatus2 extends StatelessWidget {
+  const UserStatus2({Key key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

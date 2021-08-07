@@ -1,0 +1,96 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:mfs_agent/controller/user_status_controller.dart';
+import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
+import 'package:mfs_agent/helper/size_config.dart';
+import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
+import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
+import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
+import 'package:mfs_agent/view/screens/commonComponents/shadowed_text_field.dart';
+
+class UserStatusMobileNumberInputScreen extends StatelessWidget {
+  const UserStatusMobileNumberInputScreen({Key key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    SizeConfig().init(context);
+    return SafeArea(
+      child: Scaffold(
+        resizeToAvoidBottomInset: false,
+        bottomNavigationBar: BottomWidget(
+          children: [
+            Padding(
+              padding: EdgeInsets.only(
+                  bottom: SizeConfig.screenHeight * FooterTextPadding),
+              child: !Get.find<UserStatusController>().isLoading
+                  ? FooterButton(
+                      title: 'next_step'.tr,
+                      onPress: () {
+                        if (Get.find<UserStatusController>()
+                            .isMobileNumberValid()) {
+                          Get.toNamed(RouteHelper.getOperatorSelectionRoute());
+                        }
+                      },
+                    )
+                  : Center(child: CircularProgressIndicator()),
+            ),
+          ],
+        ),
+        body: Container(
+          child:
+              GetBuilder<UserStatusController>(builder: (userStatusController) {
+            return Padding(
+              padding: EdgeInsets.only(
+                left: AppLeftPadding,
+                right: AppRightPadding,
+                top: 20,
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomIconButton(
+                    icon: Icons.arrow_back,
+                  ),
+                  SizedBox(
+                    height: 20,
+                  ),
+                  Text(
+                    'enter_your_mobile_number'.tr,
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w300),
+                  ),
+                  SizedBox(
+                    height: 20,
+                  ),
+                  ShadowedTextField(
+                    hintText: 'mobile_number'.tr,
+                    onChange: (text) {
+                      userStatusController.mobileNumber.value = text;
+                    },
+                  ),
+                  SizedBox(
+                    height: 15,
+                  ),
+                  Obx(
+                    () => userStatusController.shouldShowError.value
+                        ? Text(
+                            userStatusController
+                                .mobileNumberValidationError.value,
+                            style: TextStyle(
+                                color: ErrorColor,
+                                fontWeight: FontWeight.w300,
+                                fontSize: 16),
+                          )
+                        : SizedBox(height: 10),
+                  ),
+                ],
+              ),
+            );
+          }),
+        ),
+      ),
+    );
+  }
+}

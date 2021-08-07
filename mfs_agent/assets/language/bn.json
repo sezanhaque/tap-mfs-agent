@@ -6,6 +6,16 @@
   "please_try_again": "পুনরায় চেষ্টা করুন",
   "language_toggle": "English",
   "forgot_pin": "Forgot PIN?",
+  "next_step": "পরবর্তী ধাপ",
+  "mobile_number": "মোবাইল নাম্বার",
+  "enter_your_mobile_number": "আপনার মোবাইল নাম্বার দিন",
+  "mobile_number_error_msg": "আপনার ১১ ডিজিটের নাম্বার সঠিকভাবে দিন",
+  "select_mobile_operator": "মোবাইল অপারেটর সিলেক্ট করুন",
+  "input_otp_message": "আপনার নাম্বারে 6 ডিজিটের যে ওটিপি পাঠানো হয়েছে সেটি এখানে লিখুন",
+  "didnt_receive_otp": "OTP পান নি? ",
+  "resend_otp": "রিসেন্ড OTP",
+  "terms_and_conditions": "শর্তাবলি",
+  "i_agree_terms": "আমি সকল শর্তাবলিতে সম্মতি দিচ্ছি।",
 
 
 

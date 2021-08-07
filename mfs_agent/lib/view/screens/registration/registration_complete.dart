@@ -28,7 +28,7 @@ class RegistrationComplete extends StatelessWidget {
                 title: 'সাইন ইন করুন',
                 onPress: () {
                   //Navigator.pushNamed(context, '/registartion-nid-pin');
-                  Get.toNamed(RouteHelper.getregistrationNidPinRoute());
+                  Get.toNamed(RouteHelper.getRegistrationNidPinRoute());
                 },
               ),
             ),

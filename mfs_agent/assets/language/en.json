@@ -6,7 +6,16 @@
   "please_try_again": "Please try again",
   "language_toggle": "বাংলা",
   "forgot_pin": "Forgot PIN?",
-
+  "next_step": "Next Step",
+  "mobile_number": "Mobile Number",
+  "enter_your_mobile_number": "Enter your Mobile Number",
+  "mobile_number_error_msg": "Correctly Enter your 11 Digit Mobile Number",
+  "select_mobile_operator": "Select Mobile Operator",
+  "input_otp_message": "Enter the 6 Digit OTP Sent in your Mobile Number",
+  "didnt_receive_otp": "Didn't Receive OTP? ",
+  "resend_otp": "Resend OTP",
+  "terms_and_conditions": "Terms & Conditions",
+  "i_agree_terms": "I agree to the terms & conditions.",
 
 
 

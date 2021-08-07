@@ -27,7 +27,7 @@ class TechnicalError extends StatelessWidget {
                 title: 'জাতীয় পরিচয়পত্রের ছবি পুনরায় তুলুন',
                 onPress: () {
                   //Navigator.pushNamed(context, '/nid-info');
-                  Get.toNamed(RouteHelper.getnidInfoRoute());
+                  Get.toNamed(RouteHelper.getNidInfoRoute());
                 },
               ),
             ),

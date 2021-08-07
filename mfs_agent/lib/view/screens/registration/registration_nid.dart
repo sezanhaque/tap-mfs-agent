@@ -26,7 +26,7 @@ class RegistrationNid extends StatelessWidget {
                 title: 'ছবি তুলুন',
                 onPress: () {
                   //Navigator.pushNamed(context, '/technical-error');
-                  Get.toNamed(RouteHelper.gettechnicalErrorRoute());
+                  Get.toNamed(RouteHelper.getTechnicalErrorRoute());
                 },
               ),
             ),

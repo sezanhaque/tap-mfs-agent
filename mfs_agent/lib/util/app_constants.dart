@@ -1,21 +1,40 @@
+import 'package:get/get.dart';
 import 'package:mfs_agent/data/model/response/language_model.dart';
 import 'package:mfs_agent/util/images.dart';
 
 class AppConstants {
   static const String APP_NAME = 'MFS Agent';
 
-  static const String BASE_URL = 'https://test.6amtech.com/multivendor-efood';
+  /*For Live API*/
+  //static const String BASE_URL = "https://api.bdkepler.com/api_middleware-0.0.1-RELEASE/";
+
+  /*for developer test- stage*/
+  //static const String BASE_URL = "https://mwstaging.tadlbd.com/api_middleware-0.0.1-TESTING/";
+
+  /*for mock test test  ae API bad*/
+  static const String BASE_URL =
+      "http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT";
+
+  static const String USER_STATUS_CHECK = "/checkUser";
+  static const String GENERATE_OTP = "/generate-otp";
+  static const String VALIDATE_OTP = "/validate-otp";
+
+  //old Project API URLS
   static const String CONFIG_URI = '/api/v1/config';
   static const String LOGIN_URI = '/api/v1/auth/vendor/login';
-  static const String FORGET_PASSWORD_URI = '/api/v1/auth/vendor/forgot-password';
+  static const String FORGET_PASSWORD_URI =
+      '/api/v1/auth/vendor/forgot-password';
   static const String VERIFY_TOKEN_URI = '/api/v1/auth/vendor/verify-token';
   static const String RESET_PASSWORD_URI = '/api/v1/auth/vendor/reset-password';
   static const String TOKEN_URI = '/api/v1/vendor/cm-firebase-token';
   static const String ALL_ORDERS_URI = '/api/v1/vendor/all-orders?token=';
-  static const String CURRENT_ORDERS_URI = '/api/v1/vendor/current-orders?token=';
+  static const String CURRENT_ORDERS_URI =
+      '/api/v1/vendor/current-orders?token=';
   static const String LATEST_ORDERS_URI = '/api/v1/vendor/latest-orders?token=';
-  static const String ORDER_DETAILS_URI = '/api/v1/vendor/order-details?order_id=';
-  static const String UPDATE_ORDER_STATUS_URI = '/api/v1/vendor/update-order-status';
+  static const String ORDER_DETAILS_URI =
+      '/api/v1/vendor/order-details?order_id=';
+  static const String UPDATE_ORDER_STATUS_URI =
+      '/api/v1/vendor/update-order-status';
   static const String NOTIFICATION_URI = '/api/v1/vendor/get-notifications';
   static const String PROFILE_URI = '/api/v1/vendor/profile?token=';
   static const String UPDATE_PROFILE_URI = '/api/v1/vendor/update-profile';
@@ -23,7 +42,7 @@ class AppConstants {
   // Shared Key
   static const String THEME = 'theme';
   static const String INTRO = 'intro';
-  static const String TOKEN = 'multivendor_restaurant_token';
+  static const String TOKEN = 'mfs_agent_user_token';
   static const String COUNTRY_CODE = 'country_code';
   static const String LANGUAGE_CODE = 'language_code';
   static const String CART_LIST = 'cart_list';
@@ -35,8 +54,27 @@ class AppConstants {
   static const String TOPIC = 'mfs_agent';
   static const String ZONE_ID = 'zoneId';
 
+  static const String REGISTRATION_SERVICE_NAME = "REGISTRATION";
+
   static List<LanguageModel> languages = [
-    LanguageModel(imageUrl: Images.english, languageName: 'English', countryCode: 'US', languageCode: 'en'),
-    LanguageModel(imageUrl: Images.arabic, languageName: 'Bengali', countryCode: 'BN', languageCode: 'bn'),
+    LanguageModel(
+        imageUrl: Images.english,
+        languageName: 'English',
+        countryCode: 'US',
+        languageCode: 'en'),
+    LanguageModel(
+        imageUrl: Images.arabic,
+        languageName: 'Bengali',
+        countryCode: 'BN',
+        languageCode: 'bn'),
   ];
+
+  static String getDeviceTypeString() {
+    if (GetPlatform.isAndroid)
+      return "ANDROID";
+    else if (GetPlatform.isIOS)
+      return "IOS";
+    else
+      return "";
+  }
 }

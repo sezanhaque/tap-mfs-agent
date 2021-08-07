@@ -1,27 +1,27 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:mfs_agent/controller/user_status_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/view/base/custom_snackbar.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
-import 'package:mfs_agent/view/screens/commonComponents/confirm_dialog.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
-import 'package:get/get.dart';
 
-class TermsConditions extends StatefulWidget {
-  TermsConditions({Key key}) : super(key: key);
+class TermsConditionsScreen extends StatefulWidget {
+  TermsConditionsScreen({Key key}) : super(key: key);
 
   @override
-  _TermsConditionsState createState() => _TermsConditionsState();
+  _TermsConditionsScreenState createState() => _TermsConditionsScreenState();
 }
 
-class _TermsConditionsState extends State<TermsConditions> {
+class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
   Color borderColor = Color(0xFFC2C2C2);
-  bool agreed = false;
 
-  void _showConfirmApply(BuildContext context) {
+  /*void _showConfirmApply(BuildContext context) {
     showDialog<void>(
       context: context,
       barrierDismissible: true,
@@ -40,13 +40,14 @@ class _TermsConditionsState extends State<TermsConditions> {
         );
       },
     );
-  }
+  }*/
 
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    return SafeArea(
-      child: Scaffold(
+    return SafeArea(child:
+        GetBuilder<UserStatusController>(builder: (userStatusController) {
+      return Scaffold(
         resizeToAvoidBottomInset: false,
         bottomNavigationBar: BottomWidget(
           children: [
@@ -54,12 +55,26 @@ class _TermsConditionsState extends State<TermsConditions> {
               padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
-                title: 'পরবর্তী ধাপ',
+                title: 'next_step'.tr,
                 onPress: () {
                   //_showConfirmApply(context);
                   //Navigator.pushNamed(context, '/sign-in');
                   //Get.toNamed(RouteHelper.getSignInRoute());
-                  Get.toNamed(RouteHelper.getregistrationNidPinRoute());
+                  if (userStatusController.agreedToTerms) {
+                    userStatusController
+                        .checkUserStatus(
+                            userStatusController.mobileNumber.value, "")
+                        .then((status) async {
+                      if (status.isSuccess) {
+                        if (userStatusController.isExistingUser)
+                          Get.toNamed(RouteHelper.getSignInRoute());
+                        else
+                          Get.toNamed(RouteHelper.getRegistrationNidPinRoute());
+                      } else {
+                        showCustomSnackBar(status.message);
+                      }
+                    });
+                  }
                 },
               ),
             ),
@@ -83,7 +98,7 @@ class _TermsConditionsState extends State<TermsConditions> {
                   height: 20,
                 ),
                 Text(
-                  'Terms & Conditions',
+                  'terms_and_conditions'.tr,
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w300,
@@ -118,24 +133,20 @@ class _TermsConditionsState extends State<TermsConditions> {
                       child: Checkbox(
                         checkColor: Colors.white,
                         activeColor: PrimaryColor,
-                        value: agreed,
+                        value: userStatusController.agreedToTerms,
                         onChanged: (bool value) {
-                          setState(() {
-                            agreed = value;
-                          });
+                          userStatusController.agreeToTerms(value);
                         },
                       ),
                     ),
                     SizedBox(width: 10),
                     Expanded(
                       child: TitleText(
-                        text: 'I agree to the terms & conditions. ',
+                        text: 'i_agree_terms'.tr,
                         fontSize: 18,
                         fontWeight: FontWeight.w400,
                         onPress: () {
-                          setState(() {
-                            agreed = agreed ? false : true;
-                          });
+                          userStatusController.toggleAgreeToTerms();
                         },
                       ),
                     ),
@@ -146,7 +157,7 @@ class _TermsConditionsState extends State<TermsConditions> {
             ),
           ),
         ),
-      ),
-    );
+      );
+    }));
   }
 }

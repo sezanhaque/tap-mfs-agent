@@ -1,0 +1,95 @@
+import 'dart:async';
+
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
+import 'package:get/get.dart';
+import 'package:get/get_connect/http/src/response/response.dart';
+import 'package:mfs_agent/data/api/api_client.dart';
+import 'package:mfs_agent/util/app_constants.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class UserStatusRepo {
+  final ApiClient apiClient;
+  final SharedPreferences sharedPreferences;
+
+  UserStatusRepo({@required this.apiClient, @required this.sharedPreferences});
+
+  Future<Response> checkUserStatus(String phoneNumber, String operator) async {
+    return await apiClient.postData(AppConstants.USER_STATUS_CHECK, {}, query: {
+      "msisdn": phoneNumber,
+      /*"operator": operator,*/
+    });
+  }
+
+  Future<Response> generateOtp(String deviceType, String phoneNumber) async {
+    return await apiClient.postData(AppConstants.GENERATE_OTP, {
+      "serviceName": AppConstants.REGISTRATION_SERVICE_NAME,
+      "deviceType": deviceType,
+      "receiverInfo": phoneNumber,
+    });
+  }
+
+  Future<Response> validateOtp(
+      String otp, String otpReferenceId, String phoneNumber) async {
+    return await apiClient.postData(AppConstants.VALIDATE_OTP, {
+      "otp": otp,
+      "otpReferenceId": otpReferenceId,
+      "receiverInfo": phoneNumber
+    });
+  }
+
+  Future<Response> updateToken() async {
+    String _deviceToken;
+    if (GetPlatform.isIOS) {
+      NotificationSettings settings =
+          await FirebaseMessaging.instance.requestPermission(
+        alert: true,
+        announcement: false,
+        badge: true,
+        carPlay: false,
+        criticalAlert: false,
+        provisional: false,
+        sound: true,
+      );
+      if (settings.authorizationStatus == AuthorizationStatus.authorized) {
+        _deviceToken = await _saveDeviceToken();
+      }
+    } else {
+      _deviceToken = await _saveDeviceToken();
+    }
+    if (!GetPlatform.isWeb) {
+      FirebaseMessaging.instance.subscribeToTopic(AppConstants.TOPIC);
+    }
+    return await apiClient.postData(AppConstants.TOKEN_URI,
+        {"_method": "put", "token": getUserToken(), "fcm_token": _deviceToken});
+  }
+
+  Future<String> _saveDeviceToken() async {
+    String _deviceToken = '';
+    if (!GetPlatform.isWeb) {
+      _deviceToken = await FirebaseMessaging.instance.getToken();
+    }
+    if (_deviceToken != null) {
+      print('--------Device Token---------- ' + _deviceToken);
+    }
+    return _deviceToken;
+  }
+
+  Future<Response> verifyToken(String phone, String token) async {
+    return await apiClient.postData(
+        AppConstants.VERIFY_TOKEN_URI, {"phone": phone, "reset_token": token});
+  }
+
+  Future<bool> saveUserToken(String token) async {
+    apiClient.token = token;
+    apiClient.mainHeaders = {
+      'Content-Type': 'application/json; charset=UTF-8',
+      'Authorization': 'Bearer $token'
+    };
+    return await sharedPreferences.setString(AppConstants.TOKEN, token);
+  }
+
+  String getUserToken() {
+    return sharedPreferences.getString(AppConstants.TOKEN) ?? "";
+  }
+}
