@@ -65,63 +65,283 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Padding(
             padding: EdgeInsets.only(
                 left: AppLeftPadding, right: AppRightPadding, top: 30),
-            child: Row(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  height: 40,
-                  width: 40,
-                  padding: EdgeInsets.all(1.5),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    border: Border.all(
-                      //width: 1.5,
-                      color: SubTextColor,
+                Row(
+                  children: [
+                    Container(
+                      height: 40,
+                      width: 40,
+                      padding: EdgeInsets.all(1.5),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        border: Border.all(
+                          //width: 1.5,
+                          color: SubTextColor,
+                        ),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.qr_code_2,
+                        //color: PrimaryColor,
+                        size: 25,
+                      ),
                     ),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    Icons.qr_code_2,
-                    //color: PrimaryColor,
-                    size: 25,
-                  ),
+                    SizedBox(
+                      width: 10,
+                    ),
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          TitleText(
+                            text: 'মায়ের দোয়া টেলিকম',
+                            fontSize: 22,
+                            fontHeight: 1,
+                          ),
+                          TitleText(
+                            text: 'ব্যালেন্স চেক করতে এখানে ট্যাপ করুন',
+                            fontSize: 14,
+                            fontHeight: 1,
+                            color: SubTextColor,
+                          ),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      height: 40,
+                      width: 40,
+                      decoration: BoxDecoration(
+                        image: DecorationImage(
+                            image: AssetImage(Images.click),
+                            fit: BoxFit.scaleDown),
+                      ),
+                    ),
+                  ],
                 ),
                 SizedBox(
-                  width: 10,
-                ),
-                Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      TitleText(
-                        text: 'মায়ের দোয়া টেলিকম',
-                        fontSize: 22,
-                        fontHeight: 1,
-                      ),
-                      TitleText(
-                        text: 'ব্যালেন্স চেক করতে এখানে ট্যাপ করুন',
-                        fontSize: 14,
-                        fontHeight: 1,
-                        color: SubTextColor,
-                      ),
-                    ],
-                  ),
+                  height: 20,
                 ),
                 Container(
-                  height: 40,
-                  width: 40,
-                  decoration: BoxDecoration(
-                    //color: Colors.white,
-                    //borderRadius: BorderRadius.all(Radius.circular(10)),
-                    image: DecorationImage(
-                        image: AssetImage(Images.click), fit: BoxFit.scaleDown),
-                  ),
+                  height: .2,
+                  color: SubTextColor,
+                ),
+                SizedBox(
+                  height: 25,
+                ),
+                GridRow(
+                  text1: 'কাস্টমার রেজিস্ট্রেশন',
+                  text2: 'ক্যাশ ইন',
+                  color1: GridColor1,
+                  color2: GridColor2,
+                  path1: Images.customer_reg,
+                  path2: Images.cashin,
+                ),
+                SizedBox(
+                  height: 20,
+                ),
+                GridRow(
+                  text1: 'বি২বি',
+                  text2: 'বিল পে',
+                  color1: GridColor3,
+                  color2: GridColor4,
+                  path1: Images.b2b,
+                  path2: Images.bill_pay,
+                ),
+                SizedBox(
+                  height: 20,
+                ),
+                Container(
+                  height: .2,
+                  color: SubTextColor,
+                ),
+                SizedBox(
+                  height: 20,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SmallerGridUnit(
+                      text: 'ফান্ড ট্রান্সফার',
+                      color: GridColor5,
+                      path: Images.fundtransfer,
+                    ),
+                    SmallerGridUnit(
+                      text: 'টপ আপ',
+                      color: GridColor6,
+                      path: Images.topup,
+                    ),
+                    SmallerGridUnit(
+                      text: 'অ্যাড মানি',
+                      color: GridColor7,
+                      path: Images.add_money,
+                    ),
+                  ],
                 ),
               ],
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+class SmallerGridUnit extends StatelessWidget {
+  final String text;
+  final Color color;
+  final String path;
+
+  const SmallerGridUnit({
+    Key key,
+    this.color,
+    this.path,
+    this.text,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      child: Column(
+        children: [
+          Container(
+            height: (SizeConfig.screenWidth - 100) / 3 - 20,
+            width: (SizeConfig.screenWidth - 100) / 3,
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: BorderRadius.all(Radius.circular(10)),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  height: 40,
+                  width: 40,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                    image: DecorationImage(
+                        image: AssetImage(path), fit: BoxFit.scaleDown),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(
+            height: 10,
+          ),
+          TitleText(
+            text: text,
+            fontHeight: 1,
+            fontSize: 14,
+          ),
+        ],
+      ),
+      onTap: () {},
+    );
+  }
+}
+
+class GridRow extends StatelessWidget {
+  final String text1;
+  final String text2;
+  final Color color1;
+  final Color color2;
+  final String path1;
+  final String path2;
+
+  const GridRow(
+      {Key key,
+      this.color1,
+      this.color2,
+      this.text1,
+      this.text2,
+      this.path1,
+      this.path2})
+      : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        GestureDetector(
+          child: Container(
+            height: (SizeConfig.screenWidth - 90) / 2 - 20,
+            width: (SizeConfig.screenWidth - 90) / 2,
+            decoration: BoxDecoration(
+              color: color1,
+              borderRadius: BorderRadius.all(Radius.circular(10)),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  height: 50,
+                  width: 50,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                    image: DecorationImage(
+                        image: AssetImage(path1), fit: BoxFit.scaleDown),
+                  ),
+                ),
+                SizedBox(
+                  height: 15,
+                ),
+                TitleText(
+                  text: text1,
+                  fontHeight: 1,
+                  fontSize: 14,
+                ),
+              ],
+            ),
+          ),
+          onTap: () {},
+        ),
+        GestureDetector(
+          child: Container(
+            height: (SizeConfig.screenWidth - 90) / 2 - 20,
+            width: (SizeConfig.screenWidth - 90) / 2,
+            decoration: BoxDecoration(
+              color: color2,
+              borderRadius: BorderRadius.all(Radius.circular(10)),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  height: 50,
+                  width: 50,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                    image: DecorationImage(
+                        image: AssetImage(path2), fit: BoxFit.scaleDown),
+                  ),
+                ),
+                SizedBox(
+                  height: 15,
+                ),
+                TitleText(
+                  text: text2,
+                  fontHeight: 1,
+                  fontSize: 14,
+                ),
+              ],
+            ),
+          ),
+          onTap: () {},
+        ),
+      ],
     );
   }
 }

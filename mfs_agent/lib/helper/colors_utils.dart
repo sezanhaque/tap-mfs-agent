@@ -25,3 +25,12 @@ const ErrorColor = Color(0xFFD63025);
 const RadiusColor = Color(0xFFC2C2C2);
 const SubTextColor = Color(0xFF909090);
 const ImageBgColor = Color(0xFFD0E3E7);
+
+const GridColor1 = Color(0xFFB7E9CB);
+const GridColor2 = ImageBgColor;
+const GridColor3 = Color(0xFFC3F5FD);
+const GridColor4 = Color(0xFFFFE4E2);
+
+const GridColor5 = ImageBgColor;
+const GridColor6 = GridColor4;
+const GridColor7 = BtnDisableColor;
