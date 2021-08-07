@@ -40,6 +40,9 @@ class AppConstants {
   static const String UPDATE_PROFILE_URI = '/api/v1/vendor/update-profile';
 
   // Shared Key
+  static const String USER_MOBILE_NUMBER = "user_mobile_number";
+
+
   static const String THEME = 'theme';
   static const String INTRO = 'intro';
   static const String TOKEN = 'mfs_agent_user_token';

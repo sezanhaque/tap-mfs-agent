@@ -30,6 +30,7 @@ class UserStatusController extends GetxController implements GetxService {
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       isExistingUser = response.body["userStatus"];
+      saveUserMobileNumber();
       /*userStatusRepo.saveUserToken(response.body["token"]);
       await userStatusRepo.updateToken();*/
       responseModel = ResponseModel(true, 'successful');
@@ -124,13 +125,17 @@ class UserStatusController extends GetxController implements GetxService {
     return true;
   }
 
-  void toggleAgreeToTerms(){
+  void toggleAgreeToTerms() {
     agreedToTerms = agreedToTerms ? false : true;
     update();
   }
 
-  void agreeToTerms(bool value){
+  void agreeToTerms(bool value) {
     agreedToTerms = value;
     update();
+  }
+
+  Future<void> saveUserMobileNumber() async {
+    await userStatusRepo.saveUserMobileNumber(mobileNumber.value);
   }
 }
