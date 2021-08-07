@@ -1,5 +1,4 @@
 class Images {
-
   static const String home = 'assets/icons/home.svg';
   static const String lock = 'assets/image/lock.png';
   static const String logo = 'assets/image/tap_logo.png';
@@ -10,19 +9,21 @@ class Images {
   static const String logo_robi = 'assets/image/robi.png';
   static const String logo_teletalk = 'assets/image/teletalk.png';
 
+  static const String click = 'assets/image/click.png';
+  static const String click_border = 'assets/image/click_border.png';
 
+  static const String offer = 'assets/image/offer.png';
 
+  static const String qrcode = 'assets/image/qrcode.png';
+  static const String scan_qr = 'assets/image/scan_qr.png';
 
-
-
-
-
-
-
-
-
-
-
+  static const String add_money = 'assets/image/addmoney.png';
+  static const String bill_pay = 'assets/image/billpay.png';
+  static const String customer_reg = 'assets/image/customer_reg.png';
+  static const String b2b = 'assets/image/b2b.png';
+  static const String cashin = 'assets/image/cashin.png';
+  static const String fundtransfer = 'assets/image/fundtransfer.png';
+  static const String topup = 'assets/image/topup.png';
 
   // these are the images of old project, dont use them
   static const String arabic = 'assets/image/arabic.png';

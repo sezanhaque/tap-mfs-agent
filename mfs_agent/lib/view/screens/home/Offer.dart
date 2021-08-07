@@ -1,0 +1,153 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
+import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/size_config.dart';
+import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/view/screens/commonComponents/bottom_navbar.dart';
+import 'package:mfs_agent/view/screens/commonComponents/svg_icon.dart';
+import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
+import 'package:mfs_agent/util/images.dart';
+
+class Offer extends StatefulWidget {
+  const Offer({Key key}) : super(key: key);
+
+  @override
+  _OfferState createState() => _OfferState();
+}
+
+class _OfferState extends State<Offer> {
+  bool showBalance = false;
+
+  @override
+  Widget build(BuildContext context) {
+    SizeConfig().init(context);
+    return SafeArea(
+      child: Scaffold(
+        bottomNavigationBar: BottomNavBar(),
+        body: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: EdgeInsets.only(
+                    left: AppLeftPadding,
+                    right: AppRightPadding,
+                    top: 30,
+                    bottom: 20),
+                child: Row(
+                  children: [
+                    TitleText(
+                      text: 'অফার',
+                      fontSize: 20,
+                      color: SubTextColor,
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                height: .2,
+                color: SubTextColor,
+              ),
+              Padding(
+                padding: EdgeInsets.only(
+                  left: AppLeftPadding,
+                  right: AppRightPadding,
+                ),
+                child: Column(
+                  children: List.generate(10, (index) {
+                    return Column(
+                      children: [
+                        OfferUnit(),
+                        SizedBox(
+                          height: 20,
+                        )
+                      ],
+                    );
+                  }),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class OfferUnit extends StatelessWidget {
+  const OfferUnit({
+    Key key,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      elevation: 3,
+      child: Padding(
+        padding: EdgeInsets.only(left: 20, right: 20),
+        child: Column(
+          children: [
+            SizedBox(
+              height: 20,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  height: getProportionateScreenWidth(40),
+                  width: getProportionateScreenWidth(40),
+                  decoration: BoxDecoration(
+                    color: BtnDisableColor,
+                    //shape: BoxShape.circle,
+                    borderRadius: BorderRadius.circular(6),
+                    image: DecorationImage(
+                        image: AssetImage(Images.offer), fit: BoxFit.scaleDown),
+                  ),
+                ),
+                SizedBox(
+                  width: 20,
+                ),
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      TitleText(
+                        text: 'New Agent Acquisition',
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                        //fontHeight: 1,
+                      ),
+                      SizedBox(
+                        height: 5,
+                      ),
+                      TitleText(
+                        text: 'April 03 - April 30',
+                        fontSize: 16,
+                        fontHeight: 1,
+                        color: Color(0xFF3C3C3C),
+                      ),
+                      SizedBox(
+                        height: 20,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            TitleText(
+              text:
+                  'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod….',
+            ),
+            SizedBox(
+              height: 20,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

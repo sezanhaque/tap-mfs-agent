@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
 import 'package:mfs_agent/main.dart';
 import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
+import 'package:mfs_agent/view/screens/home/notification.dart';
+import 'package:mfs_agent/view/screens/home/qrcode.dart';
 import 'package:mfs_agent/view/screens/registration/info_extract.dart';
 import 'package:mfs_agent/view/screens/registration/nid_info.dart';
 import 'package:mfs_agent/view/screens/registration/nid_info_complete.dart';
@@ -49,6 +51,8 @@ class RouteHelper {
   static const String tinCertificate = '/tin-certificate';
   static const String showImage = '/show-image';
   static const String infoExtract = '/info-extract';
+  static const String qrCode = '/qr-code';
+  static const String notification = '/notification';
 
   static String getInitialRoute() => '$initial';
 
@@ -57,36 +61,23 @@ class RouteHelper {
   static String getSignInRoute() => '$signIn';
 
   static String getUserStatusRoute() => '$userStatus';
-
   static String getOperatorSelectionRoute() => '$operatorSelection';
-
   static String getOtpInputRoute() => '$otpInput';
-
   static String getTermsConditionsRoute() => '$termsConditions';
-
   static String getForgotPinRoute() => '$forgotPin';
-
   static String getRegistrationNidPinRoute() => '$registrationNidPin';
-
   static String getTechnicalErrorRoute() => '$technicalError';
-
   static String getNidInfoRoute() => '$nidInfo';
-
   static String getTakeSelfieRoute() => '$takeSelfie';
-
   static String getNidInfoCompleteRoute() => '$nidInfoComplete';
-
   static String getRegistrationCompleteRoute() => '$registrationComplete';
-
   static String getOtherInformationRoute() => '$otherInformation';
-
   static String getTradeLicenseRoute() => '$tradeLicense';
-
   static String getTinCertificateRoute() => '$tinCertificate';
-
   static String getShowImageRoute() => '$showImage';
-
   static String getInfoExtractRoute() => '$infoExtract';
+  static String getQrCode() => '$qrCode';
+  static String getNotification() => '$notification';
 
   /*static String getLanguageRoute(String page) => '$language?page=$page';
   static String getVerificationRoute(String number) => '$verification?number=$number';
@@ -117,6 +108,8 @@ class RouteHelper {
     GetPage(name: tinCertificate, page: () => TinCertificate()),
     GetPage(name: showImage, page: () => ShopImage()),
     GetPage(name: infoExtract, page: () => InfoExtract()),
+    GetPage(name: qrCode, page: () => QrCode()),
+    GetPage(name: notification, page: () => Notification()),
 
     /*GetPage(name: language, page: () => LanguageScreen(fromSettings: Get.parameters['page'] == 'settings')),
     GetPage(name: verification, page: () => VerificationScreen(number: Get.parameters['number'])),
