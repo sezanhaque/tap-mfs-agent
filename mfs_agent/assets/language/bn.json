@@ -11,6 +11,9 @@
   "enter_your_mobile_number": "আপনার মোবাইল নাম্বার দিন",
   "mobile_number_error_msg": "আপনার ১১ ডিজিটের নাম্বার সঠিকভাবে দিন",
   "select_mobile_operator": "মোবাইল অপারেটর সিলেক্ট করুন",
+  "input_otp_message": "আপনার নাম্বারে 6 ডিজিটের যে ওটিপি পাঠানো হয়েছে সেটি এখানে লিখুন",
+  "didnt_receive_otp": "OTP পান নি? ",
+  "resend_otp": "রিসেন্ড OTP",
 
 
 
