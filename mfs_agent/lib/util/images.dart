@@ -10,6 +10,7 @@ class Images {
   static const String logo_teletalk = 'assets/image/teletalk.png';
 
   static const String click = 'assets/image/click.png';
+  static const String click_border = 'assets/image/click_border.png';
 
   static const String add_money = 'assets/image/addmoney.png';
   static const String bill_pay = 'assets/image/billpay.png';

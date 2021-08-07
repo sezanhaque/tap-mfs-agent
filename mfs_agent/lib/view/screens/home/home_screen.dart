@@ -17,6 +17,8 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  bool showBalance = false;
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -98,12 +100,15 @@ class _HomeScreenState extends State<HomeScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           TitleText(
-                            text: 'মায়ের দোয়া টেলিকম',
+                            text:
+                                showBalance ? '৳ 40,345' : 'মায়ের দোয়া টেলিকম',
                             fontSize: 22,
                             fontHeight: 1,
                           ),
                           TitleText(
-                            text: 'ব্যালেন্স চেক করতে এখানে ট্যাপ করুন',
+                            text: showBalance
+                                ? 'আজকের উত্তোলনযোগ্য ব্যালেন্স'
+                                : 'ব্যালেন্স চেক করতে এখানে ট্যাপ করুন',
                             fontSize: 14,
                             fontHeight: 1,
                             color: SubTextColor,
@@ -111,14 +116,23 @@ class _HomeScreenState extends State<HomeScreen> {
                         ],
                       ),
                     ),
-                    Container(
-                      height: 40,
-                      width: 40,
-                      decoration: BoxDecoration(
-                        image: DecorationImage(
-                            image: AssetImage(Images.click),
-                            fit: BoxFit.scaleDown),
+                    GestureDetector(
+                      child: Container(
+                        height: 40,
+                        width: 40,
+                        decoration: BoxDecoration(
+                          image: DecorationImage(
+                              image: AssetImage(showBalance
+                                  ? Images.click_border
+                                  : Images.click),
+                              fit: BoxFit.scaleDown),
+                        ),
                       ),
+                      onTap: () {
+                        setState(() {
+                          showBalance = !showBalance;
+                        });
+                      },
                     ),
                   ],
                 ),
