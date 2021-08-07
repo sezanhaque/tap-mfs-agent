@@ -30,7 +30,7 @@ class TradeLicense extends StatelessWidget {
                     title: 'পরবর্তী ধাপ',
                     onPress: () {
                       //Navigator.pushNamed(context, '/take-selfie');
-                      Get.toNamed(RouteHelper.gettakeSelfieRoute());
+                      Get.toNamed(RouteHelper.getTakeSelfieRoute());
                     },
                   ),
                 ],

@@ -4,7 +4,19 @@ import 'package:mfs_agent/util/images.dart';
 class AppConstants {
   static const String APP_NAME = 'MFS Agent';
 
-  static const String BASE_URL = 'https://test.6amtech.com/multivendor-efood';
+  /*For Live API*/
+ //static const String BASE_URL = "https://api.bdkepler.com/api_middleware-0.0.1-RELEASE/";
+
+  /*for developer test- stage*/
+  //static const String BASE_URL = "https://mwstaging.tadlbd.com/api_middleware-0.0.1-TESTING/";
+
+  /*for mock test test  ae API bad*/
+  static const String BASE_URL = "http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT";
+  static const String USER_STATUS_CHECK = "/checkUser";
+  static const String GENERATE_OTP = "/generate-otp";
+
+
+  //old Project API URLS
   static const String CONFIG_URI = '/api/v1/config';
   static const String LOGIN_URI = '/api/v1/auth/vendor/login';
   static const String FORGET_PASSWORD_URI = '/api/v1/auth/vendor/forgot-password';
@@ -23,7 +35,7 @@ class AppConstants {
   // Shared Key
   static const String THEME = 'theme';
   static const String INTRO = 'intro';
-  static const String TOKEN = 'multivendor_restaurant_token';
+  static const String TOKEN = 'mfs_agent_user_token';
   static const String COUNTRY_CODE = 'country_code';
   static const String LANGUAGE_CODE = 'language_code';
   static const String CART_LIST = 'cart_list';

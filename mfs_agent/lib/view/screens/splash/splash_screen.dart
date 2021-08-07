@@ -67,14 +67,15 @@ class _SplashScreenState extends State<SplashScreen> {
             Get.find<AuthController>().updateToken();
             Get.offNamed(RouteHelper.getSignInRoute());
           } else {
-            if (AppConstants.languages.length > 1 &&
+            Get.offNamed(RouteHelper.getUserStatusRoute());
+            /*if (AppConstants.languages.length > 1 &&
                 Get.find<SplashController>().showIntro()) {
               Get.offNamed(RouteHelper.getSignInRoute());
               //Get.offNamed(RouteHelper.getLanguageRoute('splash'));
             } else {
               //when user is new
               Get.offNamed(RouteHelper.getSignInRoute());
-            }
+            }*/
           }
         });
       /*}

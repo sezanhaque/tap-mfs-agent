@@ -62,7 +62,7 @@ class _SignInState extends State<SignIn> {
                 title: 'সাইন ইন করুন',
                 onPress: () {
                   //Navigator.pushNamed(context, '/operator-selection');
-                  Get.toNamed(RouteHelper.getoperatorSelectionRoute());
+                  Get.toNamed(RouteHelper.getOperatorSelectionRoute());
                 },
               ),
             ),
@@ -326,7 +326,7 @@ class _SignInState extends State<SignIn> {
                               fontSize: 16,
                               onPress: () {
                                 //Navigator.pushNamed(context, '/forget-pin');
-                                Get.toNamed(RouteHelper.getforgotPinRoute());
+                                Get.toNamed(RouteHelper.getForgotPinRoute());
                               },
                             ),
                           ],

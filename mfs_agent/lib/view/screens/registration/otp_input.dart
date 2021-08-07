@@ -68,7 +68,7 @@ class _OtpInputState extends State<OtpInput> {
       });
       await Future.delayed(Duration(seconds: 2));
       //Navigator.pushNamed(context, '/terms-conditions');
-      Get.toNamed(RouteHelper.gettermsConditionsRoute());
+      Get.toNamed(RouteHelper.getTermsConditionsRoute());
     }
   }
 
@@ -132,7 +132,7 @@ class _OtpInputState extends State<OtpInput> {
                 title: 'পরবর্তী ধাপ',
                 onPress: () {
                   //Navigator.pushNamed(context, '/terms-conditions');
-                  Get.toNamed(RouteHelper.gettermsConditionsRoute());
+                  Get.toNamed(RouteHelper.getTermsConditionsRoute());
                 },
               ),
             ),

@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:mfs_agent/main.dart';
 import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
 import 'package:mfs_agent/view/screens/registration/info_extract.dart';
 import 'package:mfs_agent/view/screens/registration/nid_info.dart';
@@ -15,6 +16,7 @@ import 'package:mfs_agent/view/screens/registration/technical_error.dart';
 import 'package:mfs_agent/view/screens/registration/terms_conditions.dart';
 import 'package:mfs_agent/view/screens/registration/tin_certificate.dart';
 import 'package:mfs_agent/view/screens/registration/trade_license.dart';
+import 'package:mfs_agent/view/screens/registration/user_status.dart';
 import 'package:mfs_agent/view/screens/splash/splash_screen.dart';
 
 class RouteHelper {
@@ -30,6 +32,7 @@ class RouteHelper {
   static const String updateProfile = '/update-profile';
   static const String notification = '/notification';*/
 
+  static const String userStatus = '/user-status';
   static const String operatorSelection = '/operator-selection';
   static const String otpInput = '/otp-input';
   static const String termsConditions = '/terms-conditions';
@@ -53,22 +56,37 @@ class RouteHelper {
 
   static String getSignInRoute() => '$signIn';
 
-  static String getoperatorSelectionRoute() => '$operatorSelection';
-  static String getotpInputRoute() => '$otpInput';
-  static String gettermsConditionsRoute() => '$termsConditions';
-  static String getforgotPinRoute() => '$forgotPin';
-  static String getregistrationNidPinRoute() => '$registrationNidPin';
-  static String gettechnicalErrorRoute() => '$technicalError';
-  static String getnidInfoRoute() => '$nidInfo';
-  static String gettakeSelfieRoute() => '$takeSelfie';
-  static String getnidInfoCompleteRoute() => '$nidInfoComplete';
-  static String getregistrationCompleteRoute() => '$registrationComplete';
-  static String getotherInformationRoute() => '$otherInformation';
-  static String gettradeLicenseRoute() => '$tradeLicense';
-  static String gettinCertificateRoute() => '$tinCertificate';
-  static String getshowImageRoute() => '$showImage';
-  static String getinfoExtractRoute() => '$infoExtract';
+  static String getUserStatusRoute() => '$userStatus';
 
+  static String getOperatorSelectionRoute() => '$operatorSelection';
+
+  static String getOtpInputRoute() => '$otpInput';
+
+  static String getTermsConditionsRoute() => '$termsConditions';
+
+  static String getForgotPinRoute() => '$forgotPin';
+
+  static String getRegistrationNidPinRoute() => '$registrationNidPin';
+
+  static String getTechnicalErrorRoute() => '$technicalError';
+
+  static String getNidInfoRoute() => '$nidInfo';
+
+  static String getTakeSelfieRoute() => '$takeSelfie';
+
+  static String getNidInfoCompleteRoute() => '$nidInfoComplete';
+
+  static String getRegistrationCompleteRoute() => '$registrationComplete';
+
+  static String getOtherInformationRoute() => '$otherInformation';
+
+  static String getTradeLicenseRoute() => '$tradeLicense';
+
+  static String getTinCertificateRoute() => '$tinCertificate';
+
+  static String getShowImageRoute() => '$showImage';
+
+  static String getInfoExtractRoute() => '$infoExtract';
 
   /*static String getLanguageRoute(String page) => '$language?page=$page';
   static String getVerificationRoute(String number) => '$verification?number=$number';
@@ -81,8 +99,9 @@ class RouteHelper {
   static String getNotificationRoute() => '$notification';*/
 
   static List<GetPage> routes = [
-    GetPage(name: initial, page: () => DashboardScreen(pageIndex: 0)),
+    GetPage(name: initial, page: () => SignIn())/*DashboardScreen(pageIndex: 0))*/,
     GetPage(name: splash, page: () => SplashScreen()),
+    GetPage(name: userStatus, page: () => UserStatus()),
     GetPage(name: operatorSelection, page: () => OperatorSelection()),
     GetPage(name: otpInput, page: () => OtpInput()),
     GetPage(name: signIn, page: () => SignIn()),

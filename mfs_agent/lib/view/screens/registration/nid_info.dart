@@ -29,7 +29,7 @@ class NidInfo extends StatelessWidget {
                     title: 'CONTINUE WITH THIS',
                     onPress: () {
                       //Navigator.pushNamed(context, '/take-selfie');
-                      Get.toNamed(RouteHelper.gettakeSelfieRoute());
+                      Get.toNamed(RouteHelper.getTakeSelfieRoute());
                     },
                   ),
                   SizedBox(
@@ -41,7 +41,7 @@ class NidInfo extends StatelessWidget {
                     color: Colors.white,
                     onPress: () {
                       //Navigator.pushNamed(context, '/technical-error');
-                      Get.toNamed(RouteHelper.gettechnicalErrorRoute());
+                      Get.toNamed(RouteHelper.getTechnicalErrorRoute());
                     },
                   ),
                 ],

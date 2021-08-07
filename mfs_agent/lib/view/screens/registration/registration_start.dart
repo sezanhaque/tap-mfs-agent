@@ -28,7 +28,7 @@ class RegistrationStart extends StatelessWidget {
                 title: 'রেজিস্ট্রেশন শুরু করুন',
                 onPress: () {
                   //Navigator.pushNamed(context, '/registartion-nid-pin');
-                  Get.toNamed(RouteHelper.getregistrationNidPinRoute());
+                  Get.toNamed(RouteHelper.getRegistrationNidPinRoute());
                 },
               ),
             ),

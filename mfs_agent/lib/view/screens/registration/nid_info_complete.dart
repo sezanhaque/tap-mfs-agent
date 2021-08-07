@@ -27,7 +27,7 @@ class NidInfoComplete extends StatelessWidget {
                 title: 'রেজিস্ট্রেশনের বাকি ধাপ',
                 onPress: () {
                   //Navigator.pushNamed(context, '/registartion-nid-pin');
-                  Get.toNamed(RouteHelper.getregistrationNidPinRoute());
+                  Get.toNamed(RouteHelper.getRegistrationNidPinRoute());
                 },
               ),
             ),

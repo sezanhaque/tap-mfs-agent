@@ -1,0 +1,66 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:mfs_agent/data/model/response/response_model.dart';
+import 'package:mfs_agent/data/repository/user_status_repo.dart';
+
+class UserStatusController extends GetxController implements GetxService {
+  final UserStatusRepo userStatusRepo;
+
+  UserStatusController({@required this.userStatusRepo});
+
+  bool _isLoading = false;
+
+  bool get isLoading => _isLoading;
+
+  Future<ResponseModel> checkUserStatus(
+      String phoneNUmber, String operator) async {
+    _isLoading = true;
+    update();
+    Response response =
+        await userStatusRepo.checkUserStatus(phoneNUmber, operator);
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      /*userStatusRepo.saveUserToken(response.body["token"]);
+      await userStatusRepo.updateToken();*/
+      responseModel = ResponseModel(true, 'successful');
+    } else {
+      responseModel = ResponseModel(false, response.statusText);
+    }
+    _isLoading = false;
+    update();
+    return responseModel;
+  }
+
+  Future<void> updateToken() async {
+    await userStatusRepo.updateToken();
+  }
+
+  Future<ResponseModel> verifyToken(String email) async {
+    _isLoading = true;
+    update();
+    Response response =
+        await userStatusRepo.verifyToken(email, _verificationCode);
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      responseModel = ResponseModel(true, response.body["message"]);
+    } else {
+      responseModel = ResponseModel(false, response.statusText);
+    }
+    _isLoading = false;
+    update();
+    return responseModel;
+  }
+
+  String _verificationCode = '';
+
+  String get verificationCode => _verificationCode;
+
+  void updateVerificationCode(String query) {
+    _verificationCode = query;
+    update();
+  }
+
+  String getUserToken() {
+    return userStatusRepo.getUserToken();
+  }
+}

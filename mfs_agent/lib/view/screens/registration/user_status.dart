@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
@@ -7,7 +8,6 @@ import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/shadowed_text_field.dart';
-import 'package:get/get.dart';
 
 class UserStatus extends StatelessWidget {
   const UserStatus({Key key}) : super(key: key);
@@ -24,10 +24,9 @@ class UserStatus extends StatelessWidget {
               padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
-                title: 'পরবর্তী ধাপ',
+                title: 'next_step'.tr,
                 onPress: () {
-                  //Navigator.pushNamed(context, '/operator-selection');
-                  Get.toNamed(RouteHelper.getoperatorSelectionRoute());
+                  Get.toNamed(RouteHelper.getOperatorSelectionRoute());
                 },
               ),
             ),
@@ -59,7 +58,9 @@ class UserStatus extends StatelessWidget {
                 ),
                 ShadowedTextField(
                   hintText: 'Mobile Number',
-                  onChange: null,
+                  onChange: (text){
+
+                  },
                 ),
                 SizedBox(
                   height: 15,

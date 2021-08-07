@@ -35,7 +35,7 @@ class _OperatorSelectionState extends State<OperatorSelection> {
                 title: 'পরবর্তী ধাপ',
                 onPress: () {
                   //Navigator.pushNamed(context, '/otp-input');
-                  Get.toNamed(RouteHelper.getotpInputRoute());
+                  Get.toNamed(RouteHelper.getOtpInputRoute());
                 },
               ),
             ),

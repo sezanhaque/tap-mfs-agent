@@ -27,7 +27,7 @@ class TakeSelfie extends StatelessWidget {
                 title: 'সেলফি তুলুন',
                 onPress: () {
                   //Navigator.pushNamed(context, '/nid-info-complete');
-                  Get.toNamed(RouteHelper.getnidInfoCompleteRoute());
+                  Get.toNamed(RouteHelper.getNidInfoCompleteRoute());
                 },
               ),
             ),
