@@ -10,7 +10,7 @@ class Images {
   static const String logo_robi = 'assets/image/robi.png';
   static const String logo_teletalk = 'assets/image/teletalk.png';
 
-
+  static const String click = 'assets/image/click.png';
 
 
 
