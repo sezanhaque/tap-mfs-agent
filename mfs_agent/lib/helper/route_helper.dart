@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
-import 'package:mfs_agent/view/screens/dashboard/qrcode.dart';
+import 'package:mfs_agent/view/screens/home/notification.dart';
+import 'package:mfs_agent/view/screens/home/qrcode.dart';
 import 'package:mfs_agent/view/screens/registration/info_extract.dart';
 import 'package:mfs_agent/view/screens/registration/nid_info.dart';
 import 'package:mfs_agent/view/screens/registration/nid_info_complete.dart';
@@ -48,6 +49,7 @@ class RouteHelper {
   static const String showImage = '/show-image';
   static const String infoExtract = '/info-extract';
   static const String qrCode = '/qr-code';
+  static const String notification = '/notification';
 
   static String getInitialRoute() => '$initial';
 
@@ -71,6 +73,7 @@ class RouteHelper {
   static String getshowImageRoute() => '$showImage';
   static String getinfoExtractRoute() => '$infoExtract';
   static String getQrCode() => '$qrCode';
+  static String getNotification() => '$notification';
 
   /*static String getLanguageRoute(String page) => '$language?page=$page';
   static String getVerificationRoute(String number) => '$verification?number=$number';
@@ -101,6 +104,7 @@ class RouteHelper {
     GetPage(name: showImage, page: () => ShopImage()),
     GetPage(name: infoExtract, page: () => InfoExtract()),
     GetPage(name: qrCode, page: () => QrCode()),
+    GetPage(name: notification, page: () => Notification()),
 
     /*GetPage(name: language, page: () => LanguageScreen(fromSettings: Get.parameters['page'] == 'settings')),
     GetPage(name: verification, page: () => VerificationScreen(number: Get.parameters['number'])),
