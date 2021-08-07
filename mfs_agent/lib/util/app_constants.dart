@@ -12,6 +12,8 @@ class AppConstants {
 
   /*for mock test test  ae API bad*/
   static const String BASE_URL = "http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT";
+
+
   static const String USER_STATUS_CHECK = "/checkUser";
   static const String GENERATE_OTP = "/generate-otp";
 
@@ -46,6 +48,8 @@ class AppConstants {
   static const String SEARCH_HISTORY = 'search_history';
   static const String TOPIC = 'mfs_agent';
   static const String ZONE_ID = 'zoneId';
+
+  static const String REGISTRATION_SERVICE_NAME = "REGISTRATION";
 
   static List<LanguageModel> languages = [
     LanguageModel(imageUrl: Images.english, languageName: 'English', countryCode: 'US', languageCode: 'en'),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/user_status_repo.dart';
+import 'package:mfs_agent/view/base/custom_snackbar.dart';
 
 class UserStatusController extends GetxController implements GetxService {
   final UserStatusRepo userStatusRepo;
@@ -11,6 +12,10 @@ class UserStatusController extends GetxController implements GetxService {
   bool _isLoading = false;
 
   bool get isLoading => _isLoading;
+
+  var mobileNumber = "".obs;
+  var mobileNumberValidationError = "".obs;
+  var shouldShowError = false.obs;
 
   Future<ResponseModel> checkUserStatus(
       String phoneNUmber, String operator) async {
@@ -25,6 +30,44 @@ class UserStatusController extends GetxController implements GetxService {
       responseModel = ResponseModel(true, 'successful');
     } else {
       responseModel = ResponseModel(false, response.statusText);
+    }
+    _isLoading = false;
+    update();
+    return responseModel;
+  }
+
+  Future<ResponseModel> generateOtp(
+      String deviceType, String phoneNumber) async {
+    _isLoading = true;
+    update();
+    Response response =
+        await userStatusRepo.generateOtp(deviceType, phoneNumber);
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      /*userStatusRepo.saveUserToken(response.body["token"]);
+      await userStatusRepo.updateToken();*/
+      responseModel = ResponseModel(true, 'successful');
+    } else {
+      responseModel = ResponseModel(false, response.body["message"]);
+    }
+    _isLoading = false;
+    update();
+    return responseModel;
+  }
+
+  Future<ResponseModel> validateOtp(
+      String otp, String otpReferenceId, String phoneNumber) async {
+    _isLoading = true;
+    update();
+    Response response =
+        await userStatusRepo.validateOtp(otp, otpReferenceId, phoneNumber);
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      /*userStatusRepo.saveUserToken(response.body["token"]);
+      await userStatusRepo.updateToken();*/
+      responseModel = ResponseModel(true, 'successful');
+    } else {
+      responseModel = ResponseModel(false, response.body["message"]);
     }
     _isLoading = false;
     update();
@@ -62,5 +105,16 @@ class UserStatusController extends GetxController implements GetxService {
 
   String getUserToken() {
     return userStatusRepo.getUserToken();
+  }
+
+  bool isMobileNumberValid() {
+    if (mobileNumber.value.length != 11) {
+      mobileNumberValidationError.value = 'mobile_number_error_msg'.tr;
+      shouldShowError.value = true;
+      return false;
+    }
+    mobileNumberValidationError.value = "";
+    shouldShowError.value = false;
+    return true;
   }
 }

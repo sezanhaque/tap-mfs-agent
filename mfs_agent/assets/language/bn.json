@@ -6,7 +6,10 @@
   "please_try_again": "পুনরায় চেষ্টা করুন",
   "language_toggle": "English",
   "forgot_pin": "Forgot PIN?",
-  "next_step": "Next Step",
+  "next_step": "পরবর্তী ধাপ",
+  "mobile_number": "মোবাইল নাম্বার",
+  "enter_your_mobile_number": "আপনার মোবাইল নাম্বার দিন",
+  "mobile_number_error_msg": "আপনার ১১ ডিজিটের নাম্বার সঠিকভাবে দিন",
 
 
 

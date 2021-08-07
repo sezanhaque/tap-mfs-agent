@@ -16,7 +16,7 @@ import 'package:mfs_agent/view/screens/registration/technical_error.dart';
 import 'package:mfs_agent/view/screens/registration/terms_conditions.dart';
 import 'package:mfs_agent/view/screens/registration/tin_certificate.dart';
 import 'package:mfs_agent/view/screens/registration/trade_license.dart';
-import 'package:mfs_agent/view/screens/registration/user_status.dart';
+import 'package:mfs_agent/view/screens/registration/user_status_mobile_number_input_screen.dart';
 import 'package:mfs_agent/view/screens/splash/splash_screen.dart';
 
 class RouteHelper {
@@ -101,7 +101,7 @@ class RouteHelper {
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => SignIn())/*DashboardScreen(pageIndex: 0))*/,
     GetPage(name: splash, page: () => SplashScreen()),
-    GetPage(name: userStatus, page: () => UserStatus()),
+    GetPage(name: userStatus, page: () => UserStatusMobileNumberInputScreen()),
     GetPage(name: operatorSelection, page: () => OperatorSelection()),
     GetPage(name: otpInput, page: () => OtpInput()),
     GetPage(name: signIn, page: () => SignIn()),
