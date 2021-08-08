@@ -94,7 +94,7 @@ class _PinInputScreenState extends State<PinInputScreen> {
                     ? FooterButton(
                         title: 'next_step'.tr,
                         onPress: () {
-                          Get.toNamed(RouteHelper.getInfoExtractRoute());
+                          Get.toNamed(RouteHelper.getRegFirstStepCompleteRoute());
                           /*userStatusController
                               .validateOtp(
                                   getOtp(),

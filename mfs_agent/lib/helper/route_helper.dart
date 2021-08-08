@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:mfs_agent/view/screens/auth/registration/reg_first_step_complete.dart';
 import 'package:mfs_agent/view/screens/home/notification.dart';
 import 'package:mfs_agent/view/screens/home/qrcode.dart';
 import 'package:mfs_agent/view/screens/registration/info_extract.dart';
@@ -42,6 +43,7 @@ class RouteHelper {
   static const String forgotPin = '/forget-pin';
 
   static const String pinInputForRegistration = '/pin-input-for-registration';
+  static const String regFirstStepComplete = '/reg-first-step-complete';
   static const String registrationStart = '/registartion-start';
   static const String registrationNidPin = '/registartion-nid-pin';
   static const String technicalError = '/technical-error';
@@ -74,6 +76,7 @@ class RouteHelper {
   static String getForgotPinRoute() => '$forgotPin';
 
   static String getPinInputForRegRoute() => '$pinInputForRegistration';
+  static String getRegFirstStepCompleteRoute() => '$regFirstStepComplete';
 
   static String getRegistrationStartRoute() => '$registrationStart';
 
@@ -124,6 +127,7 @@ class RouteHelper {
     GetPage(name: signIn, page: () => SignIn()),
     GetPage(name: termsConditions, page: () => TermsConditionsScreen()),
     GetPage(name: pinInputForRegistration, page: () => PinInputScreen()),
+    GetPage(name: regFirstStepComplete, page: () => RegFirstStepComplete()),
     GetPage(name: registrationStart, page: () => RegistrationStart()),
     GetPage(name: registrationNidPin, page: () => RegistrationNid()),
     GetPage(name: technicalError, page: () => TechnicalError()),
