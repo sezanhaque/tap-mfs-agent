@@ -1,24 +1,24 @@
 import 'package:get/get.dart';
-import 'package:mfs_agent/main.dart';
-import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
 import 'package:mfs_agent/view/screens/home/notification.dart';
 import 'package:mfs_agent/view/screens/home/qrcode.dart';
 import 'package:mfs_agent/view/screens/registration/info_extract.dart';
 import 'package:mfs_agent/view/screens/registration/nid_info.dart';
 import 'package:mfs_agent/view/screens/registration/nid_info_complete.dart';
-import 'package:mfs_agent/view/screens/registration/operator_selection_screen.dart';
+import 'package:mfs_agent/view/screens/auth/usercheck/operator_selection_screen.dart';
 import 'package:mfs_agent/view/screens/registration/other_information.dart';
-import 'package:mfs_agent/view/screens/registration/otp_input_screen.dart';
+import 'package:mfs_agent/view/screens/auth/usercheck/otp_input_screen.dart';
+import 'package:mfs_agent/view/screens/auth/registration/pin_input_screen.dart';
 import 'package:mfs_agent/view/screens/registration/registration_complete.dart';
 import 'package:mfs_agent/view/screens/registration/registration_nid.dart';
+import 'package:mfs_agent/view/screens/registration/registration_start.dart';
 import 'package:mfs_agent/view/screens/registration/shop_image.dart';
 import 'package:mfs_agent/view/screens/registration/sign_in.dart';
 import 'package:mfs_agent/view/screens/registration/take_selfie.dart';
 import 'package:mfs_agent/view/screens/registration/technical_error.dart';
-import 'package:mfs_agent/view/screens/registration/terms_conditions_screen.dart';
+import 'package:mfs_agent/view/screens/auth/usercheck/terms_conditions_screen.dart';
 import 'package:mfs_agent/view/screens/registration/tin_certificate.dart';
 import 'package:mfs_agent/view/screens/registration/trade_license.dart';
-import 'package:mfs_agent/view/screens/registration/user_status_mobile_number_input_screen.dart';
+import 'package:mfs_agent/view/screens/auth/usercheck/user_status_mobile_number_input_screen.dart';
 import 'package:mfs_agent/view/screens/splash/splash_screen.dart';
 
 class RouteHelper {
@@ -40,6 +40,9 @@ class RouteHelper {
   static const String termsConditions = '/terms-conditions';
   static const String signIn = '/sign-in';
   static const String forgotPin = '/forget-pin';
+
+  static const String pinInputForRegistration = '/pin-input-for-registration';
+  static const String registrationStart = '/registartion-start';
   static const String registrationNidPin = '/registartion-nid-pin';
   static const String technicalError = '/technical-error';
   static const String nidInfo = '/nid-info';
@@ -58,25 +61,46 @@ class RouteHelper {
 
   static String getSplashRoute() => '$splash';
 
+  static String getUserStatusRoute() => '$userStatus';
+
+  static String getOperatorSelectionRoute() => '$operatorSelection';
+
+  static String getOtpInputRoute() => '$otpInput';
+
+  static String getTermsConditionsRoute() => '$termsConditions';
+
   static String getSignInRoute() => '$signIn';
 
-  static String getUserStatusRoute() => '$userStatus';
-  static String getOperatorSelectionRoute() => '$operatorSelection';
-  static String getOtpInputRoute() => '$otpInput';
-  static String getTermsConditionsRoute() => '$termsConditions';
   static String getForgotPinRoute() => '$forgotPin';
+
+  static String getPinInputForRegRoute() => '$pinInputForRegistration';
+
+  static String getRegistrationStartRoute() => '$registrationStart';
+
   static String getRegistrationNidPinRoute() => '$registrationNidPin';
+
   static String getTechnicalErrorRoute() => '$technicalError';
+
   static String getNidInfoRoute() => '$nidInfo';
+
   static String getTakeSelfieRoute() => '$takeSelfie';
+
   static String getNidInfoCompleteRoute() => '$nidInfoComplete';
+
   static String getRegistrationCompleteRoute() => '$registrationComplete';
+
   static String getOtherInformationRoute() => '$otherInformation';
+
   static String getTradeLicenseRoute() => '$tradeLicense';
+
   static String getTinCertificateRoute() => '$tinCertificate';
+
   static String getShowImageRoute() => '$showImage';
+
   static String getInfoExtractRoute() => '$infoExtract';
+
   static String getQrCode() => '$qrCode';
+
   static String getNotification() => '$notification';
 
   /*static String getLanguageRoute(String page) => '$language?page=$page';
@@ -90,13 +114,17 @@ class RouteHelper {
   static String getNotificationRoute() => '$notification';*/
 
   static List<GetPage> routes = [
-    GetPage(name: initial, page: () => SignIn())/*DashboardScreen(pageIndex: 0))*/,
+    GetPage(
+        name: initial,
+        page: () => SplashScreen()) /*DashboardScreen(pageIndex: 0))*/,
     GetPage(name: splash, page: () => SplashScreen()),
     GetPage(name: userStatus, page: () => UserStatusMobileNumberInputScreen()),
     GetPage(name: operatorSelection, page: () => OperatorSelectionScreen()),
     GetPage(name: otpInput, page: () => OtpInputScreen()),
     GetPage(name: signIn, page: () => SignIn()),
     GetPage(name: termsConditions, page: () => TermsConditionsScreen()),
+    GetPage(name: pinInputForRegistration, page: () => PinInputScreen()),
+    GetPage(name: registrationStart, page: () => RegistrationStart()),
     GetPage(name: registrationNidPin, page: () => RegistrationNid()),
     GetPage(name: technicalError, page: () => TechnicalError()),
     GetPage(name: nidInfo, page: () => NidInfo()),

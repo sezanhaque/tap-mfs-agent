@@ -16,6 +16,9 @@
   "resend_otp": "রিসেন্ড OTP",
   "terms_and_conditions": "শর্তাবলি",
   "i_agree_terms": "আমি সকল শর্তাবলিতে সম্মতি দিচ্ছি।",
+  "enter_your_desired_pin": "আপনার কাঙ্ক্ষিত পিন নাম্বার লিখুন",
+  "agent_account_being_created": "প্লিজ অপেক্ষা করুন\n আপনার এজেন্ট একাউন্ট তৈরি করা হচ্ছে",
+  "agent_creation_success_msg": "সফলভাবে আপনার এজেন্ট একাউন্ট তৈরি হয়েছে।",
 
 
 

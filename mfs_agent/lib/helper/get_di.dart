@@ -4,6 +4,7 @@ import 'package:mfs_agent/controller/auth_controller.dart';
 import 'package:mfs_agent/controller/localization_controller.dart';
 import 'package:mfs_agent/controller/notification_controller.dart';
 import 'package:mfs_agent/controller/order_controller.dart';
+import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/controller/splash_controller.dart';
 import 'package:mfs_agent/controller/theme_controller.dart';
 import 'package:mfs_agent/controller/user_status_controller.dart';
@@ -11,6 +12,7 @@ import 'package:mfs_agent/data/repository/auth_repo.dart';
 import 'package:mfs_agent/data/repository/language_repo.dart';
 import 'package:mfs_agent/data/repository/notification_repo.dart';
 import 'package:mfs_agent/data/repository/order_repo.dart';
+import 'package:mfs_agent/data/repository/registration_repo.dart';
 import 'package:mfs_agent/data/repository/splash_repo.dart';
 import 'package:mfs_agent/data/api/api_client.dart';
 import 'package:mfs_agent/data/repository/user_status_repo.dart';
@@ -29,6 +31,7 @@ Future<Map<String, Map<String, String>>> init() async {
   // Repository
   Get.lazyPut(() => SplashRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
   Get.lazyPut(() => UserStatusRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
+  Get.lazyPut(() => RegistrationRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
 
   Get.lazyPut(() => LanguageRepo());
   Get.lazyPut(() => AuthRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
@@ -39,7 +42,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
   Get.lazyPut(() => SplashController(splashRepo: Get.find()));
   Get.lazyPut(() => UserStatusController(userStatusRepo: Get.find()));
-
+  Get.lazyPut(() => RegistrationController(regRepo: Get.find()));
 
   Get.lazyPut(() => LocalizationController(sharedPreferences: Get.find()));
   Get.lazyPut(() => AuthController(authRepo: Get.find()));

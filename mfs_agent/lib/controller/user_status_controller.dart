@@ -16,6 +16,8 @@ class UserStatusController extends GetxController implements GetxService {
   var mobileNumberValidationError = "".obs;
   var shouldShowError = false.obs;
 
+  var mno = "";
+
   var otpReferenceId = "";
 
   bool agreedToTerms = false;
@@ -31,6 +33,7 @@ class UserStatusController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       isExistingUser = response.body["userStatus"];
       saveUserMobileNumber();
+      saveUserMno();
       /*userStatusRepo.saveUserToken(response.body["token"]);
       await userStatusRepo.updateToken();*/
       responseModel = ResponseModel(true, 'successful');
@@ -137,5 +140,9 @@ class UserStatusController extends GetxController implements GetxService {
 
   Future<void> saveUserMobileNumber() async {
     await userStatusRepo.saveUserMobileNumber(mobileNumber.value);
+  }
+
+  Future<void> saveUserMno() async {
+    await userStatusRepo.saveUserMno(mno);
   }
 }

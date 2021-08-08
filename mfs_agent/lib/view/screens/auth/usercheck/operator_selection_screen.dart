@@ -16,12 +16,13 @@ class OperatorSelectionScreen extends StatefulWidget {
   OperatorSelectionScreen({Key key}) : super(key: key);
 
   @override
-  _OperatorSelectionScreenState createState() => _OperatorSelectionScreenState();
+  _OperatorSelectionScreenState createState() =>
+      _OperatorSelectionScreenState();
 }
 
 class _OperatorSelectionScreenState extends State<OperatorSelectionScreen> {
   Color borderColor = RadiusColor;
-  String isSelected = '0';
+  String selectedMnoKey = '0';
 
   @override
   Widget build(BuildContext context) {
@@ -99,8 +100,7 @@ class _OperatorSelectionScreenState extends State<OperatorSelectionScreen> {
                               color: Colors.white,
                               boxShadow: [
                                 BoxShadow(
-                                  color: isSelected == item.key
-                                      ? PrimaryColor
+                                  color: selectedMnoKey == item.key ? PrimaryColor
                                       : borderColor, //Colors.black,
                                   blurRadius: 5,
                                   spreadRadius: .2,
@@ -109,13 +109,14 @@ class _OperatorSelectionScreenState extends State<OperatorSelectionScreen> {
                               borderRadius:
                                   BorderRadius.all(Radius.circular(10)),
                               image: DecorationImage(
-                                  image: AssetImage(item.value),
+                                  image: AssetImage(item.imagePath),
                                   fit: BoxFit.scaleDown),
                             ),
                           ),
                           onTap: () {
+                            Get.find<UserStatusController>().mno = item.name;
                             setState(() {
-                              isSelected = item.key;
+                              selectedMnoKey = item.key;
                             });
                           },
                         ),

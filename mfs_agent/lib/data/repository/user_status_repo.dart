@@ -96,4 +96,8 @@ class UserStatusRepo {
   Future<bool> saveUserMobileNumber(String mobileNumber) async {
     return await sharedPreferences.setString(AppConstants.USER_MOBILE_NUMBER, mobileNumber);
   }
+
+  Future<bool> saveUserMno(String mno) async {
+    return await sharedPreferences.setString(AppConstants.USER_MNO, mno);
+  }
 }
