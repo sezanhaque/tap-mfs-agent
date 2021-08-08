@@ -94,7 +94,19 @@ class _PinInputScreenState extends State<PinInputScreen> {
                     ? FooterButton(
                         title: 'next_step'.tr,
                         onPress: () {
-                          Get.toNamed(RouteHelper.getRegFirstStepCompleteRoute());
+                          /*
+                            * todo call the registration API,
+                            * if susccess, go to next step,
+                            * if failed, get the pin again.try
+                            * */
+
+                          Get.offAllNamed(
+                            RouteHelper.getRegFirstStepCompleteRoute(
+                              'agent_creation_success_msg'.tr,
+                              'next_step'.tr,
+                              'reg_first_step',
+                            ),
+                          );
                           /*userStatusController
                               .validateOtp(
                                   getOtp(),

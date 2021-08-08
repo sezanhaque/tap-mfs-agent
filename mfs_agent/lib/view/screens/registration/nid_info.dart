@@ -40,8 +40,13 @@ class NidInfo extends StatelessWidget {
                     textColor: PrimaryColor,
                     color: Colors.white,
                     onPress: () {
-                      //Navigator.pushNamed(context, '/technical-error');
-                      Get.toNamed(RouteHelper.getTechnicalErrorRoute());
+                      Get.toNamed(
+                        RouteHelper.getTechnicalErrorRoute(
+                          'nid_info_extraction_failed_message'.tr,
+                          'capture_nid_again'.tr,
+                          'reg_second_step',
+                        ),
+                      );
                     },
                   ),
                 ],

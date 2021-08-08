@@ -1,14 +1,16 @@
 import 'package:get/get.dart';
+import 'package:mfs_agent/view/screens/auth/registration/pin_input_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_first_step_complete.dart';
+import 'package:mfs_agent/view/screens/auth/usercheck/operator_selection_screen.dart';
+import 'package:mfs_agent/view/screens/auth/usercheck/otp_input_screen.dart';
+import 'package:mfs_agent/view/screens/auth/usercheck/terms_conditions_screen.dart';
+import 'package:mfs_agent/view/screens/auth/usercheck/user_status_mobile_number_input_screen.dart';
 import 'package:mfs_agent/view/screens/home/notification.dart';
 import 'package:mfs_agent/view/screens/home/qrcode.dart';
 import 'package:mfs_agent/view/screens/registration/info_extract.dart';
 import 'package:mfs_agent/view/screens/registration/nid_info.dart';
 import 'package:mfs_agent/view/screens/registration/nid_info_complete.dart';
-import 'package:mfs_agent/view/screens/auth/usercheck/operator_selection_screen.dart';
 import 'package:mfs_agent/view/screens/registration/other_information.dart';
-import 'package:mfs_agent/view/screens/auth/usercheck/otp_input_screen.dart';
-import 'package:mfs_agent/view/screens/auth/registration/pin_input_screen.dart';
 import 'package:mfs_agent/view/screens/registration/registration_complete.dart';
 import 'package:mfs_agent/view/screens/registration/registration_nid.dart';
 import 'package:mfs_agent/view/screens/registration/registration_start.dart';
@@ -16,10 +18,8 @@ import 'package:mfs_agent/view/screens/registration/shop_image.dart';
 import 'package:mfs_agent/view/screens/registration/sign_in.dart';
 import 'package:mfs_agent/view/screens/registration/take_selfie.dart';
 import 'package:mfs_agent/view/screens/registration/technical_error.dart';
-import 'package:mfs_agent/view/screens/auth/usercheck/terms_conditions_screen.dart';
 import 'package:mfs_agent/view/screens/registration/tin_certificate.dart';
 import 'package:mfs_agent/view/screens/registration/trade_license.dart';
-import 'package:mfs_agent/view/screens/auth/usercheck/user_status_mobile_number_input_screen.dart';
 import 'package:mfs_agent/view/screens/splash/splash_screen.dart';
 
 class RouteHelper {
@@ -76,13 +76,18 @@ class RouteHelper {
   static String getForgotPinRoute() => '$forgotPin';
 
   static String getPinInputForRegRoute() => '$pinInputForRegistration';
-  static String getRegFirstStepCompleteRoute() => '$regFirstStepComplete';
+
+  static String getRegFirstStepCompleteRoute(
+          String message, String buttonTitle, String fromPage) =>
+      '$regFirstStepComplete?message=$message&buttonTitle=$buttonTitle&fromPage=$fromPage';
 
   static String getRegistrationStartRoute() => '$registrationStart';
 
   static String getRegistrationNidPinRoute() => '$registrationNidPin';
 
-  static String getTechnicalErrorRoute() => '$technicalError';
+  static String getTechnicalErrorRoute(
+          String message, String buttonTitle, String fromPage) =>
+      '$technicalError?message=$message&buttonTitle=$buttonTitle&fromPage=$fromPage';
 
   static String getNidInfoRoute() => '$nidInfo';
 
@@ -127,10 +132,24 @@ class RouteHelper {
     GetPage(name: signIn, page: () => SignIn()),
     GetPage(name: termsConditions, page: () => TermsConditionsScreen()),
     GetPage(name: pinInputForRegistration, page: () => PinInputScreen()),
-    GetPage(name: regFirstStepComplete, page: () => RegFirstStepComplete()),
+    GetPage(
+      name: regFirstStepComplete,
+      page: () => RegFirstStepComplete(
+        message: Get.parameters['message'],
+        buttonTitle: Get.parameters['buttonTitle'],
+        fromPage: Get.parameters['fromPage'],
+      ),
+    ),
     GetPage(name: registrationStart, page: () => RegistrationStart()),
     GetPage(name: registrationNidPin, page: () => RegistrationNid()),
-    GetPage(name: technicalError, page: () => TechnicalError()),
+    GetPage(
+      name: technicalError,
+      page: () => TechnicalError(
+        message: Get.parameters['message'],
+        buttonTitle: Get.parameters['buttonTitle'],
+        fromPage: Get.parameters['fromPage'],
+      ),
+    ),
     GetPage(name: nidInfo, page: () => NidInfo()),
     GetPage(name: takeSelfie, page: () => TakeSelfie()),
     GetPage(name: nidInfoComplete, page: () => NidInfoComplete()),

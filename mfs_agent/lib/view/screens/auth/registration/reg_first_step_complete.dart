@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_state_manager/src/simple/get_state.dart';
-import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
@@ -11,54 +9,42 @@ import 'package:mfs_agent/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/screens/commonComponents/footer_button.dart';
 import 'package:mfs_agent/util/images.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
+import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 
 class RegFirstStepComplete extends StatelessWidget {
-  const RegFirstStepComplete({Key key}) : super(key: key);
+  String message;
+  String buttonTitle;
+  String fromPage;
+
+  RegFirstStepComplete({
+    @required this.message,
+    @required this.buttonTitle,
+    @required this.fromPage,
+  });
 
   @override
   Widget build(BuildContext context) {
-    //80% of screen width
-    double c_width = MediaQuery.of(context).size.width * 0.8;
-
     SizeConfig().init(context);
     return SafeArea(
-      child: GetBuilder<RegistrationController>(builder: (controller) {
-        return Scaffold(
-          bottomNavigationBar: BottomWidget(
-            children: [
-              Padding(
-                padding: EdgeInsets.only(
-                    bottom: SizeConfig.screenHeight * FooterTextPadding),
-                child: !controller.isLoading
-                    ? FooterButton(
-                        title: 'next_step'.tr,
-                        onPress: () {
-                          Get.toNamed(RouteHelper.getInfoExtractRoute());
-                          /*userStatusController
-                              .validateOtp(
-                                  getOtp(),
-                                  userStatusController.otpReferenceId,
-                                  userStatusController.mobileNumber.value)
-                              .then((status) async {
-                            if (status.isSuccess) {
-                              Get.toNamed(
-                                  RouteHelper.getTermsConditionsRoute());
-                            } else {
-                              showCustomSnackBar(status.message);
-                            }
-                          });*/
-                        },
-                      )
-                    : Center(
-                        child: SizedBox(
-                        width: 10,
-                        height: 10,
-                      )),
+      child: Scaffold(
+        resizeToAvoidBottomInset: false,
+        bottomNavigationBar: BottomWidget(
+          children: [
+            Padding(
+              padding: EdgeInsets.only(
+                  bottom: SizeConfig.screenHeight * FooterTextPadding),
+              child: FooterButton(
+                title: buttonTitle,
+                onPress: () {
+                  Get.toNamed(RouteHelper.getNidInfoRoute());
+                },
               ),
-            ],
-          ),
-          body: Container(
+            ),
+          ],
+        ),
+        body: SingleChildScrollView(
+          child: Container(
             child: Padding(
               padding: EdgeInsets.only(
                 left: AppLeftPadding,
@@ -66,14 +52,20 @@ class RegFirstStepComplete extends StatelessWidget {
                 top: 20,
               ),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  CustomIconButton(
-                    icon: Icons.arrow_back,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      CustomIconButton(
+                        icon: Icons.arrow_back,
+                      ),
+                    ],
                   ),
                   SizedBox(
-                    height: 100,
+                    height: 60,
                   ),
                   Center(
                     child: CircularPercentIndicator(
@@ -102,39 +94,20 @@ class RegFirstStepComplete extends StatelessWidget {
                     ),
                   ),
                   SizedBox(
-                    height: 20,
+                    height: 40,
                   ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      SizedBox(
-                        width: 20,
-                      ),
-                      Container(
-                        width: c_width,
-                        padding: const EdgeInsets.all(16.0),
-                        child: Text(
-                          'agent_creation_success_msg'.tr,
-                          maxLines: 2,
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w300,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                      SizedBox(
-                        width: 20,
-                      ),
-                    ],
-                  ),
+                  TitleText(
+                    text: message,
+                    fontSize: 18,
+                    textAlign: TextAlign.center,
+                    //fontWeight: FontWeight.bold,
+                  )
                 ],
               ),
             ),
           ),
-        );
-      }),
+        ),
+      ),
     );
   }
 }
