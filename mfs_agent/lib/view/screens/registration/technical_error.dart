@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
@@ -7,10 +8,17 @@ import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
-import 'package:get/get.dart';
 
 class TechnicalError extends StatelessWidget {
-  TechnicalError({Key key}) : super(key: key);
+  String message;
+  String buttonTitle;
+  String fromPage;
+
+  TechnicalError({
+    @required this.message,
+    @required this.buttonTitle,
+    @required this.fromPage,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +32,7 @@ class TechnicalError extends StatelessWidget {
               padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
-                title: 'জাতীয় পরিচয়পত্রের ছবি পুনরায় তুলুন',
+                title: buttonTitle,
                 onPress: () {
                   //Navigator.pushNamed(context, '/nid-info');
                   Get.toNamed(RouteHelper.getNidInfoRoute());
@@ -69,9 +77,7 @@ class TechnicalError extends StatelessWidget {
                     ),
                     color: ErrorColor,
                     disabledColor: ErrorColor,
-                    // onPressed: () {
-                    //   //Navigator.pop(context);
-                    // },
+                    onPressed: () {},
                   ),
                   // CustomIconButton(
                   //   icon: Icons.error_outline_outlined,
@@ -83,8 +89,7 @@ class TechnicalError extends StatelessWidget {
                     height: 40,
                   ),
                   TitleText(
-                    text:
-                        'টেকনিকাল সমস্যার কারনে আপনার জাতীয় পরিচয়পত্রের তথ্য সফলভাবে এক্সট্র্যাক্ট করা সম্ভব হয়নি। ',
+                    text: message,
                     fontSize: 18,
                     textAlign: TextAlign.center,
                     //fontWeight: FontWeight.bold,

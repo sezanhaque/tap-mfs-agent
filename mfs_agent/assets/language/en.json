@@ -21,6 +21,11 @@
   "show_pin_number": "Show PIN Number",
   "tap_agent": "Welcome to",
   "welcome_to": "Tap Agent",
+  "enter_your_desired_pin": "Enter your Desired PIN",
+  "agent_account_being_created": "Enter your Desired PIN",
+  "agent_creation_success_msg": "Your Agent Account was Created Successfully.",
+  "capture_nid_again": "Capture NID Again",
+  "nid_info_extraction_failed_message": "Due to some technical issues, we were unable to extract information from your NID.",
 
 
 

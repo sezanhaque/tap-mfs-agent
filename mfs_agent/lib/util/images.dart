@@ -25,6 +25,8 @@ class Images {
   static const String fundtransfer = 'assets/image/fundtransfer.png';
   static const String topup = 'assets/image/topup.png';
 
+  static const String done = 'assets/icons/done.png';
+
   // these are the images of old project, dont use them
   static const String arabic = 'assets/image/arabic.png';
   static const String english = 'assets/image/english.png';
