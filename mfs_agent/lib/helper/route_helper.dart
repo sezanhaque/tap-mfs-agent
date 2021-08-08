@@ -13,7 +13,7 @@ import 'package:mfs_agent/view/screens/registration/otp_input_screen.dart';
 import 'package:mfs_agent/view/screens/registration/registration_complete.dart';
 import 'package:mfs_agent/view/screens/registration/registration_nid.dart';
 import 'package:mfs_agent/view/screens/registration/shop_image.dart';
-import 'package:mfs_agent/view/screens/registration/sign_in.dart';
+import 'package:mfs_agent/view/screens/registration/sign_in_screen.dart';
 import 'package:mfs_agent/view/screens/registration/take_selfie.dart';
 import 'package:mfs_agent/view/screens/registration/technical_error.dart';
 import 'package:mfs_agent/view/screens/registration/terms_conditions_screen.dart';
@@ -94,12 +94,12 @@ class RouteHelper {
 
   static List<GetPage> routes = [
     GetPage(
-        name: initial, page: () => SignIn()) /*DashboardScreen(pageIndex: 0))*/,
+        name: initial, page: () => SignInScreen()) /*DashboardScreen(pageIndex: 0))*/,
     GetPage(name: splash, page: () => SplashScreen()),
     GetPage(name: userStatus, page: () => UserStatusMobileNumberInputScreen()),
     GetPage(name: operatorSelection, page: () => OperatorSelectionScreen()),
     GetPage(name: otpInput, page: () => OtpInputScreen()),
-    GetPage(name: signIn, page: () => SignIn()),
+    GetPage(name: signIn, page: () => SignInScreen()),
     GetPage(name: dashboard, page: () => DashboardScreen(pageIndex: 0)),
     GetPage(name: termsConditions, page: () => TermsConditionsScreen()),
     GetPage(name: registrationNidPin, page: () => RegistrationNid()),
