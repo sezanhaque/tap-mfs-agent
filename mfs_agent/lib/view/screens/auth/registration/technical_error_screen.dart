@@ -34,8 +34,10 @@ class TechnicalError extends StatelessWidget {
               child: FooterButton(
                 title: buttonTitle,
                 onPress: () {
-                  //Navigator.pushNamed(context, '/nid-info');
-                  Get.toNamed(RouteHelper.getNidInfoRoute());
+                  if (fromPage == "reg_first_step")
+                    Get.offNamed(RouteHelper.getPinInputForRegRoute());
+                  else
+                    Get.toNamed(RouteHelper.getNidInfoRoute());
                 },
               ),
             ),

@@ -38,9 +38,9 @@ class _PinInputScreenState extends State<PinInputScreen> {
     setState(() {
       currCtrl = ctrl;
     });
-    String otp = getOtp();
+    String pin = getPin();
 
-    if (otp.length < 4) {
+    if (pin.length < 4) {
       setState(() {
         this.isValid = false;
         isSuccess = false;
@@ -52,7 +52,7 @@ class _PinInputScreenState extends State<PinInputScreen> {
     }
   }
 
-  String getOtp() {
+  String getPin() {
     return ctrl1.text + ctrl2.text + ctrl3.text + ctrl4.text;
   }
 
@@ -95,31 +95,40 @@ class _PinInputScreenState extends State<PinInputScreen> {
                         title: 'next_step'.tr,
                         onPress: () {
                           /*
-                            * todo call the registration API,
-                            * if susccess, go to next step,
-                            * if failed, get the pin again.try
-                            * */
-
-                          Get.offAllNamed(
-                            RouteHelper.getRegFirstStepCompleteRoute(
-                              'agent_creation_success_msg'.tr,
-                              'next_step'.tr,
-                              'reg_first_step',
-                            ),
-                          );
-                          /*userStatusController
-                              .validateOtp(
-                                  getOtp(),
-                                  userStatusController.otpReferenceId,
-                                  userStatusController.mobileNumber.value)
+                      *todo call the registration API,
+                      * if susccess, go to next step,
+                      * if failed, get the pin again.try
+                    * */
+                          controller
+                              .registerUserFirstStep(
+                            controller.getUserMobileNumber(),
+                            getPin(),
+                            "Bruce",
+                            "Wayne",
+                            "M",
+                            "GENERAL",
+                            "Service",
+                            controller.getUserMno(),
+                          )
                               .then((status) async {
                             if (status.isSuccess) {
-                              Get.toNamed(
-                                  RouteHelper.getTermsConditionsRoute());
+                              Get.offAllNamed(
+                                RouteHelper.getRegFirstStepCompleteRoute(
+                                  'agent_creation_success_msg'.tr,
+                                  'next_step'.tr,
+                                  'reg_first_step',
+                                ),
+                              );
                             } else {
-                              showCustomSnackBar(status.message);
+                              Get.offAllNamed(
+                                RouteHelper.getTechnicalErrorRoute(
+                                  'reg_first_step_failed_msg'.tr,
+                                  'enter_pin_again'.tr,
+                                  'reg_first_step',
+                                ),
+                              );
                             }
-                          });*/
+                          });
                         },
                       )
                     : Center(

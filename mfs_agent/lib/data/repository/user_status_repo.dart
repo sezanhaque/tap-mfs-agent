@@ -15,14 +15,14 @@ class UserStatusRepo {
   UserStatusRepo({@required this.apiClient, @required this.sharedPreferences});
 
   Future<Response> checkUserStatus(String phoneNumber, String operator) async {
-    return await apiClient.postData(AppConstants.USER_STATUS_CHECK, {}, query: {
+    return await apiClient.postData(AppConstants.USER_STATUS_CHECK_URI, {}, query: {
       "msisdn": phoneNumber,
       /*"operator": operator,*/
     });
   }
 
   Future<Response> generateOtp(String deviceType, String phoneNumber) async {
-    return await apiClient.postData(AppConstants.GENERATE_OTP, {
+    return await apiClient.postData(AppConstants.GENERATE_OTP_URI, {
       "serviceName": AppConstants.REGISTRATION_SERVICE_NAME,
       "deviceType": deviceType,
       "receiverInfo": phoneNumber,
@@ -31,7 +31,7 @@ class UserStatusRepo {
 
   Future<Response> validateOtp(
       String otp, String otpReferenceId, String phoneNumber) async {
-    return await apiClient.postData(AppConstants.VALIDATE_OTP, {
+    return await apiClient.postData(AppConstants.VALIDATE_OTP_URI, {
       "otp": otp,
       "otpReferenceId": otpReferenceId,
       "receiverInfo": phoneNumber

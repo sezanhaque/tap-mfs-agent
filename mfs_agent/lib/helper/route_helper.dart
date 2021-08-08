@@ -19,7 +19,7 @@ import 'package:mfs_agent/view/screens/auth/registration/reg_second_step_start_s
 import 'package:mfs_agent/view/screens/registration/shop_image.dart';
 import 'package:mfs_agent/view/screens/registration/sign_in_screen.dart';
 import 'package:mfs_agent/view/screens/registration/take_selfie.dart';
-import 'package:mfs_agent/view/screens/registration/technical_error.dart';
+import 'package:mfs_agent/view/screens/auth/registration/technical_error_screen.dart';
 import 'package:mfs_agent/view/screens/registration/tin_certificate.dart';
 import 'package:mfs_agent/view/screens/registration/trade_license.dart';
 import 'package:mfs_agent/view/screens/splash/splash_screen.dart';

@@ -38,6 +38,8 @@
   "photo_of_tin_cert": "Photo of TIN Certificate",
   "photo_of_shop": "Photo of Shop",
   "pin_number": "PIN Number",
+  "reg_first_step_failed_msg": "Due to some technical issues, we were unable to create your agent account. Please enter PIN to try again.",
+  "enter_pin_again": "Enter PIN Again.",
 
 
 

@@ -15,13 +15,16 @@ class AppConstants {
   static const String BASE_URL =
       "http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT";
 
-  static const String USER_STATUS_CHECK = "/checkUser";
-  static const String GENERATE_OTP = "/generate-otp";
-  static const String VALIDATE_OTP = "/validate-otp";
+  static const String USER_STATUS_CHECK_URI = "/checkUser";
+  static const String GENERATE_OTP_URI = "/generate-otp";
+  static const String VALIDATE_OTP_URI = "/validate-otp";
+
+  static const String LOGIN_URI = '/login';
+
+  static const String REGISTRATION_URI = '/async_registration';
 
   //old Project API URLS
   static const String CONFIG_URI = '/api/v1/config';
-  static const String LOGIN_URI = '/login'; //'/api/v1/auth/vendor/login';
   static const String FORGET_PASSWORD_URI =
       '/api/v1/auth/vendor/forgot-password';
   static const String VERIFY_TOKEN_URI = '/api/v1/auth/vendor/verify-token';
