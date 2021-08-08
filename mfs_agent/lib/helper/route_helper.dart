@@ -5,6 +5,7 @@ import 'package:mfs_agent/view/screens/auth/usercheck/operator_selection_screen.
 import 'package:mfs_agent/view/screens/auth/usercheck/otp_input_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/terms_conditions_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/user_status_mobile_number_input_screen.dart';
+import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
 import 'package:mfs_agent/view/screens/home/notification.dart';
 import 'package:mfs_agent/view/screens/home/qrcode.dart';
 import 'package:mfs_agent/view/screens/registration/forget_pin.dart';
@@ -66,6 +67,7 @@ class RouteHelper {
   static String getSplashRoute() => '$splash';
 
   static String getSignInRoute() => '$signIn';
+
   static String getDashboardRoute() => '$dashboard';
 
   static String getUserStatusRoute() => '$userStatus';
@@ -75,8 +77,6 @@ class RouteHelper {
   static String getOtpInputRoute() => '$otpInput';
 
   static String getTermsConditionsRoute() => '$termsConditions';
-
-  static String getSignInRoute() => '$signIn';
 
   static String getForgotPinRoute() => '$forgotPin';
 
@@ -128,7 +128,8 @@ class RouteHelper {
 
   static List<GetPage> routes = [
     GetPage(
-        name: initial, page: () => SignInScreen()) /*DashboardScreen(pageIndex: 0))*/,
+        name: initial,
+        page: () => SignInScreen()) /*DashboardScreen(pageIndex: 0))*/,
     GetPage(name: splash, page: () => SplashScreen()),
     GetPage(name: userStatus, page: () => UserStatusMobileNumberInputScreen()),
     GetPage(name: operatorSelection, page: () => OperatorSelectionScreen()),
