@@ -70,7 +70,7 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
                         if (userStatusController.isExistingUser)
                           Get.offAllNamed(RouteHelper.getSignInRoute());
                         else
-                          Get.offAllNamed(RouteHelper.getRegistrationNidPinRoute());
+                          Get.offAllNamed(RouteHelper.getPinInputForRegRoute());
                       } else {
                         showCustomSnackBar(status.message);
                       }
