@@ -89,11 +89,15 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Padding(
           padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Lottie.asset('assets/lottie/tap_lottie.json',
-                fit: BoxFit.scaleDown,
-                width: 150,
-                height: 200,
-                alignment: Alignment(0, 0)),
+            Lottie.asset(
+              'assets/lottie/tap_lottie.json',
+              fit: BoxFit.scaleDown,
+              width: 150,
+              height: 200,
+              alignment: Alignment(0, 0),
+              animate: true,
+              repeat: true,
+            ),
             SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
             Container(
               width: 100,
