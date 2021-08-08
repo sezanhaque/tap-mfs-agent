@@ -77,7 +77,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                       getPin())
                                   .then((status) async {
                                 if (status.isSuccess) {
-                                  Get.toNamed(RouteHelper.getDashboardRoute());
+                                  Get.offAllNamed(RouteHelper.getDashboardRoute());
                                 } else {
                                   showCustomSnackBar(status.message);
                                 }

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 import 'package:mfs_agent/controller/auth_controller.dart';
+import 'package:mfs_agent/controller/sign_in_controller.dart';
 import 'package:mfs_agent/controller/splash_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/util/dimensions.dart';
@@ -62,8 +63,8 @@ class _SplashScreenState extends State<SplashScreen> {
     /*Get.find<SplashController>().getConfigData().then((isSuccess) {
       if (isSuccess) {*/
     Timer(Duration(seconds: 3), () async {
-      if (Get.find<AuthController>().isLoggedIn()) {
-        Get.find<AuthController>().updateToken();
+      if (Get.find<SignInController>().isLoggedIn()) {
+        //Get.find<SignInController>().updateToken();
         Get.offNamed(RouteHelper.getSignInRoute());
       } else {
         Get.offNamed(RouteHelper.getUserStatusRoute());

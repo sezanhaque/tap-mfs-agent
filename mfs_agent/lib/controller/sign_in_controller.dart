@@ -1,20 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
-import 'package:mfs_agent/data/repository/auth_repo.dart';
 import 'package:mfs_agent/data/repository/sign_in_repo.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SignInController extends GetxController implements GetxService {
-  final SignInRepo signinRepo;
-  final AuthRepo authRepo;
+  final SignInRepo signInRepo;
   final SharedPreferences sharedPreferences;
 
-  SignInController(
-      {@required this.signinRepo,
-      @required this.authRepo,
-      @required this.sharedPreferences});
+  SignInController({
+    @required this.signInRepo,
+    @required this.sharedPreferences,
+  });
 
   bool _isLoading = false;
 
@@ -33,9 +31,10 @@ class SignInController extends GetxController implements GetxService {
   Future<ResponseModel> login(String phoneNUmber, String pin) async {
     _isLoading = true;
     update();
-    Response response = await signinRepo.login(phoneNUmber, pin);
+    Response response = await signInRepo.login(phoneNUmber, pin);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
+      signInRepo.saveUserToken(response.body["jwt"]);
       responseModel = ResponseModel(true, 'successful');
     } else {
       responseModel = ResponseModel(false, response.body["message"]);
@@ -63,5 +62,13 @@ class SignInController extends GetxController implements GetxService {
     mobileNumberValidationError.value = "";
     shouldShowError.value = false;
     return true;
+  }
+
+  bool isLoggedIn() {
+    return signInRepo.isLoggedIn();
+  }
+
+  String getUserToken() {
+    return signInRepo.getUserToken();
   }
 }

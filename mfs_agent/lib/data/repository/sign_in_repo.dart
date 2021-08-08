@@ -18,7 +18,21 @@ class SignInRepo {
   Future<Response> login(String phoneNumber, String pin) async {
     return await apiClient.postData(AppConstants.LOGIN_URI, {
       "msisdn": phoneNumber,
-      "pin": base64.encode(utf8.encode(pin)), 
+      "pin": pin/*base64.encode(utf8.encode(pin))*/,
     });
+  }
+
+  Future<bool> saveUserToken(String token) async {
+    apiClient.token = token;
+    apiClient.mainHeaders = {'Content-Type': 'application/json; charset=UTF-8', 'Authorization': 'Bearer $token'};
+    return await sharedPreferences.setString(AppConstants.TOKEN, token);
+  }
+
+  String getUserToken() {
+    return sharedPreferences.getString(AppConstants.TOKEN) ?? "";
+  }
+
+  bool isLoggedIn() {
+    return sharedPreferences.containsKey(AppConstants.TOKEN);
   }
 }
