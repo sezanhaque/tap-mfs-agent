@@ -3,6 +3,7 @@ import 'package:mfs_agent/main.dart';
 import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
 import 'package:mfs_agent/view/screens/home/notification.dart';
 import 'package:mfs_agent/view/screens/home/qrcode.dart';
+import 'package:mfs_agent/view/screens/registration/forget_pin.dart';
 import 'package:mfs_agent/view/screens/registration/info_extract.dart';
 import 'package:mfs_agent/view/screens/registration/nid_info.dart';
 import 'package:mfs_agent/view/screens/registration/nid_info_complete.dart';
@@ -39,6 +40,7 @@ class RouteHelper {
   static const String otpInput = '/otp-input';
   static const String termsConditions = '/terms-conditions';
   static const String signIn = '/sign-in';
+  static const String dashboard = '/dashboard';
   static const String forgotPin = '/forget-pin';
   static const String registrationNidPin = '/registartion-nid-pin';
   static const String technicalError = '/technical-error';
@@ -59,6 +61,7 @@ class RouteHelper {
   static String getSplashRoute() => '$splash';
 
   static String getSignInRoute() => '$signIn';
+  static String getDashboardRoute() => '$dashboard';
 
   static String getUserStatusRoute() => '$userStatus';
   static String getOperatorSelectionRoute() => '$operatorSelection';
@@ -76,8 +79,8 @@ class RouteHelper {
   static String getTinCertificateRoute() => '$tinCertificate';
   static String getShowImageRoute() => '$showImage';
   static String getInfoExtractRoute() => '$infoExtract';
-  static String getQrCode() => '$qrCode';
-  static String getNotification() => '$notification';
+  static String getQrCodeRoute() => '$qrCode';
+  static String getNotificationRoute() => '$notification';
 
   /*static String getLanguageRoute(String page) => '$language?page=$page';
   static String getVerificationRoute(String number) => '$verification?number=$number';
@@ -90,12 +93,14 @@ class RouteHelper {
   static String getNotificationRoute() => '$notification';*/
 
   static List<GetPage> routes = [
-    GetPage(name: initial, page: () => SignIn())/*DashboardScreen(pageIndex: 0))*/,
+    GetPage(
+        name: initial, page: () => SignIn()) /*DashboardScreen(pageIndex: 0))*/,
     GetPage(name: splash, page: () => SplashScreen()),
     GetPage(name: userStatus, page: () => UserStatusMobileNumberInputScreen()),
     GetPage(name: operatorSelection, page: () => OperatorSelectionScreen()),
     GetPage(name: otpInput, page: () => OtpInputScreen()),
     GetPage(name: signIn, page: () => SignIn()),
+    GetPage(name: dashboard, page: () => DashboardScreen(pageIndex: 0)),
     GetPage(name: termsConditions, page: () => TermsConditionsScreen()),
     GetPage(name: registrationNidPin, page: () => RegistrationNid()),
     GetPage(name: technicalError, page: () => TechnicalError()),
@@ -110,6 +115,7 @@ class RouteHelper {
     GetPage(name: infoExtract, page: () => InfoExtract()),
     GetPage(name: qrCode, page: () => QrCode()),
     GetPage(name: notification, page: () => Notification()),
+    GetPage(name: forgotPin, page: () => ForgetPin()),
 
     /*GetPage(name: language, page: () => LanguageScreen(fromSettings: Get.parameters['page'] == 'settings')),
     GetPage(name: verification, page: () => VerificationScreen(number: Get.parameters['number'])),

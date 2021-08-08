@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_navbar.dart';
@@ -50,7 +51,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 Icons.notifications_none,
                 color: PrimaryColor,
               ),
-              onPressed: () {},
+              onPressed: () {
+                Get.toNamed(RouteHelper.getNotificationRoute());
+              },
             ),
             IconButton(
               padding: EdgeInsets.zero,

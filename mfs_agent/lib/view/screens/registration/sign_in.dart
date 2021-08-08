@@ -62,7 +62,7 @@ class _SignInState extends State<SignIn> {
                 title: 'সাইন ইন করুন',
                 onPress: () {
                   //Navigator.pushNamed(context, '/operator-selection');
-                  Get.toNamed(RouteHelper.getOperatorSelectionRoute());
+                  Get.toNamed(RouteHelper.getDashboardRoute());
                 },
               ),
             ),
@@ -157,8 +157,8 @@ class _SignInState extends State<SignIn> {
                                 borderRadius:
                                     BorderRadius.all(Radius.circular(10)),
                                 image: DecorationImage(
-                                    image: AssetImage(
-                                        'assets/image/tap_logo.png'),
+                                    image:
+                                        AssetImage('assets/image/tap_logo.png'),
                                     fit: BoxFit.scaleDown),
                               ),
                             ),
