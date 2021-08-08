@@ -1,7 +1,7 @@
 import 'package:mfs_agent/controller/splash_controller.dart';
 import 'package:mfs_agent/data/model/response/notification_model.dart';
 import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/images.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/util/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -35,11 +35,11 @@ class NotificationDialog extends StatelessWidget {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(10),
                 child: FadeInImage.assetNetwork(
-                  placeholder: Images.placeholder,
+                  placeholder: ImageConstants.placeholder,
                   image: '${Get.find<SplashController>().configModel.baseUrls.notificationImageUrl}/${notificationModel.image}',
                   height: 150, width: MediaQuery.of(context).size.width, fit: BoxFit.cover,
                   imageErrorBuilder: (c, o, s) => Image.asset(
-                    Images.placeholder, height: 150,
+                    ImageConstants.placeholder, height: 150,
                     width: MediaQuery.of(context).size.width, fit: BoxFit.cover,
                   ),
                 ),

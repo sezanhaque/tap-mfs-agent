@@ -8,7 +8,7 @@ import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_navbar.dart';
 import 'package:mfs_agent/view/screens/commonComponents/svg_icon.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
-import 'package:mfs_agent/util/images.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({Key key}) : super(key: key);
@@ -38,7 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 color: Colors.white,
                 borderRadius: BorderRadius.all(Radius.circular(10)),
                 image: DecorationImage(
-                  image: AssetImage(Images.logo),
+                  image: AssetImage(ImageConstants.logo),
                   fit: BoxFit.scaleDown,
                 ),
               ),
@@ -126,8 +126,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         decoration: BoxDecoration(
                           image: DecorationImage(
                               image: AssetImage(showBalance
-                                  ? Images.click_border
-                                  : Images.click),
+                                  ? ImageConstants.click_border
+                                  : ImageConstants.click),
                               fit: BoxFit.scaleDown),
                         ),
                       ),
@@ -154,8 +154,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   text2: 'ক্যাশ ইন',
                   color1: GridColor1,
                   color2: GridColor2,
-                  path1: Images.customer_reg,
-                  path2: Images.cashin,
+                  path1: ImageConstants.customer_reg,
+                  path2: ImageConstants.cashin,
                 ),
                 SizedBox(
                   height: 20,
@@ -165,8 +165,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   text2: 'বিল পে',
                   color1: GridColor3,
                   color2: GridColor4,
-                  path1: Images.b2b,
-                  path2: Images.bill_pay,
+                  path1: ImageConstants.b2b,
+                  path2: ImageConstants.bill_pay,
                 ),
                 SizedBox(
                   height: 20,
@@ -185,17 +185,17 @@ class _HomeScreenState extends State<HomeScreen> {
                     SmallerGridUnit(
                       text: 'ফান্ড ট্রান্সফার',
                       color: GridColor5,
-                      path: Images.fundtransfer,
+                      path: ImageConstants.fundtransfer,
                     ),
                     SmallerGridUnit(
                       text: 'টপ আপ',
                       color: GridColor6,
-                      path: Images.topup,
+                      path: ImageConstants.topup,
                     ),
                     SmallerGridUnit(
                       text: 'অ্যাড মানি',
                       color: GridColor7,
-                      path: Images.add_money,
+                      path: ImageConstants.add_money,
                     ),
                   ],
                 ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mfs_agent/helper/size_config.dart';
-import 'package:mfs_agent/util/images.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/screens/commonComponents/svg_icon.dart';
 
 class BottomNavBar extends StatelessWidget {
@@ -28,7 +28,7 @@ class BottomNavBar extends StatelessWidget {
                   padding: EdgeInsets.zero,
                   constraints: BoxConstraints(),
                   icon: SvgIcon(
-                    iconpath: Images.home,
+                    iconpath: ImageConstants.home,
                     color: currentTab == 0 ? Colors.black : Colors.grey,
                     height: 25,
                   ),
@@ -39,7 +39,7 @@ class BottomNavBar extends StatelessWidget {
                   padding: EdgeInsets.zero,
                   constraints: BoxConstraints(),
                   icon: SvgIcon(
-                    iconpath: Images.home,
+                    iconpath: ImageConstants.home,
                     color: currentTab == 1 ? Colors.black : Colors.grey,
                     height: 25,
                   ),
@@ -50,7 +50,7 @@ class BottomNavBar extends StatelessWidget {
                   padding: EdgeInsets.zero,
                   constraints: BoxConstraints(),
                   icon: SvgIcon(
-                    iconpath: Images.home,
+                    iconpath: ImageConstants.home,
                     color: currentTab == 2 ? Colors.black : Colors.grey,
                     height: 25,
                   ),

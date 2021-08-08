@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:mfs_agent/controller/sign_in_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/base/custom_snackbar.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_raised_button.dart';
@@ -11,7 +13,6 @@ import 'package:mfs_agent/view/screens/commonComponents/digit_input.dart';
 import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/shadowed_text_field.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
-import 'package:get/get.dart';
 
 class SignInScreen extends StatefulWidget {
   SignInScreen({Key key}) : super(key: key);
@@ -82,7 +83,9 @@ class _SignInScreenState extends State<SignInScreen> {
                                 }
                               });
                               //Get.toNamed(RouteHelper.getDashboardRoute());
-                            }
+                            } else
+                              showCustomSnackBar(signinController
+                                  .mobileNumberValidationError.value);
                           },
                         )
                       : Center(child: CircularProgressIndicator()),
@@ -117,7 +120,7 @@ class _SignInScreenState extends State<SignInScreen> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          CustomRaisedButton(text: 'English'),
+                          CustomRaisedButton(text: 'language_toggle'.tr),
                           SizedBox(
                             height: 30,
                           ),
@@ -150,8 +153,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                   borderRadius:
                                       BorderRadius.all(Radius.circular(10)),
                                   image: DecorationImage(
-                                      image: AssetImage(
-                                          'assets/image/tap_logo.png'),
+                                      image: AssetImage(ImageConstants.logo),
                                       fit: BoxFit.scaleDown),
                                 ),
                               ),
@@ -169,7 +171,7 @@ class _SignInScreenState extends State<SignInScreen> {
                             height: 20,
                           ),
                           TitleText(
-                            text: 'Mobile Number',
+                            text: 'mobile_number'.tr,
                             fontSize: 18,
                             fontWeight: FontWeight.w300,
                             color: SubTextColor,
@@ -209,7 +211,7 @@ class _SignInScreenState extends State<SignInScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               TitleText(
-                                text: 'PIN Number',
+                                text: 'pin_number'.tr,
                                 fontSize: 18,
                                 fontHeight: 1,
                               ),

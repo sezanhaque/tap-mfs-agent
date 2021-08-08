@@ -2,7 +2,7 @@ import 'package:mfs_agent/controller/notification_controller.dart';
 import 'package:mfs_agent/controller/splash_controller.dart';
 import 'package:mfs_agent/helper/date_converter.dart';
 import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/images.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/util/styles.dart';
 import 'package:mfs_agent/view/base/custom_app_bar.dart';
 import 'package:mfs_agent/view/screens/notification/widget/notification_dialog.dart';
@@ -49,10 +49,10 @@ class NotificationScreen extends StatelessWidget {
                     });
                   },
                   leading: ClipOval(child: FadeInImage.assetNetwork(
-                    placeholder: Images.placeholder, height: 40, width: 40, fit: BoxFit.cover,
+                    placeholder: ImageConstants.placeholder, height: 40, width: 40, fit: BoxFit.cover,
                     image: '${Get.find<SplashController>().configModel.baseUrls.notificationImageUrl}'
                         '/${notificationController.notificationList[index].image}',
-                    imageErrorBuilder: (c, o, s) => Image.asset(Images.placeholder, height: 40, width: 40, fit: BoxFit.cover),
+                    imageErrorBuilder: (c, o, s) => Image.asset(ImageConstants.placeholder, height: 40, width: 40, fit: BoxFit.cover),
                   )),
                   title: Text(
                     notificationController.notificationList[index].title ?? '',

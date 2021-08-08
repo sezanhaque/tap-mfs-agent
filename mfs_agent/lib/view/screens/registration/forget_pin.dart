@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/images.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_raised_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 
@@ -57,7 +57,7 @@ class ForgetPin extends StatelessWidget {
                           color: Colors.white,
                           borderRadius: BorderRadius.all(Radius.circular(10)),
                           image: DecorationImage(
-                              image: AssetImage(Images.lock),
+                              image: AssetImage(ImageConstants.lock),
                               fit: BoxFit.cover),
                         ),
                       ),

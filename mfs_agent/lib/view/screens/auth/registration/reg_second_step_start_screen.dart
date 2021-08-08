@@ -4,7 +4,7 @@ import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/images.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_raised_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
@@ -77,7 +77,7 @@ class RegSecondStepStartScreen extends StatelessWidget {
                                 borderRadius:
                                     BorderRadius.all(Radius.circular(10)),
                                 image: DecorationImage(
-                                    image: AssetImage(Images.logo),
+                                    image: AssetImage(ImageConstants.logo),
                                     fit: BoxFit.scaleDown),
                               ),
                             ),
@@ -106,35 +106,35 @@ class RegSecondStepStartScreen extends StatelessWidget {
                               child: Column(
                                 children: [
                                   IconText(
-                                    image: Images.nid,
+                                    image: ImageConstants.nid,
                                     message: 'nid'.tr,
                                   ),
                                   SizedBox(
                                     height: 20,
                                   ),
                                   IconText(
-                                    image: Images.selfie,
+                                    image: ImageConstants.selfie,
                                     message: 'your_selfie'.tr,
                                   ),
                                   SizedBox(
                                     height: 20,
                                   ),
                                   IconText(
-                                    image: Images.trade,
+                                    image: ImageConstants.trade,
                                     message: 'photo_of_trade_lic'.tr,
                                   ),
                                   SizedBox(
                                     height: 20,
                                   ),
                                   IconText(
-                                    image: Images.tin,
+                                    image: ImageConstants.tin,
                                     message: 'photo_of_tin_cert'.tr,
                                   ),
                                   SizedBox(
                                     height: 20,
                                   ),
                                   IconText(
-                                    image: Images.shop,
+                                    image: ImageConstants.shop,
                                     message: 'photo_of_shop'.tr,
                                   ),
                                 ],

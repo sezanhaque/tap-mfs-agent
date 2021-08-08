@@ -1,7 +1,7 @@
 import 'package:mfs_agent/controller/auth_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/images.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/util/styles.dart';
 import 'package:mfs_agent/view/base/custom_app_bar.dart';
 import 'package:mfs_agent/view/base/custom_button.dart';
@@ -30,7 +30,7 @@ class ForgetPassScreen extends StatelessWidget {
             inputType: TextInputType.phone,
             inputAction: TextInputAction.done,
             hintText: 'phone'.tr,
-            prefixIcon: Images.call,
+            prefixIcon: ImageConstants.call,
             onSubmit: (text) => GetPlatform.isWeb ? _forgetPass() : null,
           ),
           SizedBox(height: Dimensions.PADDING_SIZE_LARGE),

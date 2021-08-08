@@ -1,34 +1,34 @@
 import 'package:mfs_agent/models/mobile_operator.dart';
-import 'package:mfs_agent/util/images.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 
 List<MobileOperator> operators = [
   new MobileOperator(
     key: '1',
-    imagePath: Images.logo_grameen,
+    imagePath: ImageConstants.logo_grameen,
     isSelected: false,
     name: "GrameenPhone",
   ),
   new MobileOperator(
     key: '2',
-    imagePath: Images.logo_robi,
+    imagePath: ImageConstants.logo_robi,
     isSelected: false,
     name: "Robi",
   ),
   new MobileOperator(
     key: '3',
-    imagePath: Images.logo_airtel,
+    imagePath: ImageConstants.logo_airtel,
     isSelected: false,
     name: "Airtel",
   ),
   new MobileOperator(
     key: '4',
-    imagePath: Images.logo_banglalink,
+    imagePath: ImageConstants.logo_banglalink,
     isSelected: false,
     name: "BanglaLink",
   ),
   new MobileOperator(
     key: '5',
-    imagePath: Images.logo_teletalk,
+    imagePath: ImageConstants.logo_teletalk,
     isSelected: false,
     name: "Teletalk",
   ),

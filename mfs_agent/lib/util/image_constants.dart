@@ -1,4 +1,4 @@
-class Images {
+class ImageConstants {
   static const String home = 'assets/icons/home.svg';
   static const String lock = 'assets/image/lock.png';
   static const String logo = 'assets/image/tap_logo.png';

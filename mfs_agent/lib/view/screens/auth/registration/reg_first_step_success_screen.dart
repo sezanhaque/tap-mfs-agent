@@ -7,7 +7,7 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/screens/commonComponents/footer_button.dart';
-import 'package:mfs_agent/util/images.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
@@ -79,7 +79,7 @@ class RegFirstStepSuccessScreen extends StatelessWidget {
                       percent: 100 / 100,
                       //vercentage value: 0.6 for 60% (60/100 = 0.6)
                       center: Image.asset(
-                        Images.done,
+                        ImageConstants.done,
                         width: 100,
                         color: PrimaryColor,
                         height: 100,

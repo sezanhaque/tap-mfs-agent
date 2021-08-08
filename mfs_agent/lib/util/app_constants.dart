@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:mfs_agent/data/model/response/language_model.dart';
-import 'package:mfs_agent/util/images.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 
 class AppConstants {
   static const String APP_NAME = 'MFS Agent';
@@ -61,12 +61,12 @@ class AppConstants {
 
   static List<LanguageModel> languages = [
     LanguageModel(
-        imageUrl: Images.english,
+        imageUrl: ImageConstants.english,
         languageName: 'English',
         countryCode: 'US',
         languageCode: 'en'),
     LanguageModel(
-        imageUrl: Images.arabic,
+        imageUrl: ImageConstants.arabic,
         languageName: 'Bengali',
         countryCode: 'BN',
         languageCode: 'bn'),

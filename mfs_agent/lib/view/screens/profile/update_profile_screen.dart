@@ -4,7 +4,7 @@ import 'package:mfs_agent/controller/auth_controller.dart';
 import 'package:mfs_agent/controller/splash_controller.dart';
 import 'package:mfs_agent/data/model/response/profile_model.dart';
 import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/images.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/util/styles.dart';
 import 'package:mfs_agent/view/base/custom_button.dart';
 import 'package:mfs_agent/view/base/custom_snackbar.dart';
@@ -48,10 +48,10 @@ class UpdateProfileScreen extends StatelessWidget {
             ) : Image.file(
               File(authController.pickedFile.path), width: 80, height: 80, fit: BoxFit.cover,
             ) : FadeInImage.assetNetwork(
-              placeholder: Images.placeholder,
+              placeholder: ImageConstants.placeholder,
               image: '${Get.find<SplashController>().configModel.baseUrls.deliveryManImageUrl}/${authController.profileModel.image}',
               height: 80, width: 80, fit: BoxFit.cover,
-              imageErrorBuilder: (c, o, s) => Image.asset(Images.placeholder, height: 80, width: 80, fit: BoxFit.cover),
+              imageErrorBuilder: (c, o, s) => Image.asset(ImageConstants.placeholder, height: 80, width: 80, fit: BoxFit.cover),
             )),
             Positioned(
               bottom: 0, right: 0,

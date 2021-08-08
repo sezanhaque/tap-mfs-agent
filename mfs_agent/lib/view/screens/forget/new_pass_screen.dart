@@ -2,7 +2,7 @@ import 'package:mfs_agent/controller/auth_controller.dart';
 import 'package:mfs_agent/data/model/response/profile_model.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/images.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/util/styles.dart';
 import 'package:mfs_agent/view/base/custom_app_bar.dart';
 import 'package:mfs_agent/view/base/custom_button.dart';
@@ -48,7 +48,7 @@ class NewPassScreen extends StatelessWidget {
                 focusNode: _newPasswordFocus,
                 nextFocus: _confirmPasswordFocus,
                 inputType: TextInputType.visiblePassword,
-                prefixIcon: Images.lock,
+                prefixIcon: ImageConstants.lock,
                 isPassword: true,
                 divider: true,
               ),
@@ -59,7 +59,7 @@ class NewPassScreen extends StatelessWidget {
                 focusNode: _confirmPasswordFocus,
                 inputAction: TextInputAction.done,
                 inputType: TextInputType.visiblePassword,
-                prefixIcon: Images.lock,
+                prefixIcon: ImageConstants.lock,
                 isPassword: true,
                 onSubmit: (text) => GetPlatform.isWeb ? _resetPassword() : null,
               ),

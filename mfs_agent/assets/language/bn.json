@@ -5,7 +5,7 @@
   "number_already_used_message": "এই নাম্বার ইতিমধ্যে একবার ব্যবহার হয়েছে। আপনাকে নতুন আরেকটি নাম্বার দিয়ে রেজিস্ট্রেশান করতে হবে।",
   "please_try_again": "পুনরায় চেষ্টা করুন",
   "language_toggle": "English",
-  "forgot_pin": "Forgot PIN?",
+  "forgot_pin": "পিন ভুলে  গেছেন?",
   "next_step": "পরবর্তী ধাপ",
   "mobile_number": "মোবাইল নাম্বার",
   "enter_your_mobile_number": "আপনার মোবাইল নাম্বার দিন",
@@ -17,9 +17,9 @@
   "terms_and_conditions": "শর্তাবলি",
   "i_agree_terms": "আমি সকল শর্তাবলিতে সম্মতি দিচ্ছি।",
   "sign_in_to_tap_agent_account": "সাইন ইন করুন আপনার ট্যাপ এজেন্ট অ্যাকাউন্টে",
-  "forgot_pin_call_customer_care": "PIN ভুলে  গেছেন? কাস্টমার কেয়ার এ কল দিন",
-  "show_pin_number": "ট্যাপ এজেন্ট",
-  "tap_agent": "PIN Number দেখুন",
+  "forgot_pin_call_customer_care": "পিন ভুলে  গেছেন? কাস্টমার কেয়ার এ কল দিন",
+  "show_pin_number": "পিন নাম্বার দেখুন",
+  "tap_agent": "ট্যাপ এজেন্ট",
   "welcome_to": "অ্যাপে স্বাগতম",
   "enter_your_desired_pin": "আপনার কাঙ্ক্ষিত পিন নাম্বার লিখুন",
   "agent_account_being_created": "প্লিজ অপেক্ষা করুন\n আপনার এজেন্ট একাউন্ট তৈরি করা হচ্ছে",
@@ -37,6 +37,7 @@
   "tin_cert": "টিন সার্টিফিকেট",
   "photo_of_tin_cert": "টিন সার্টিফিকেটের ছবি",
   "photo_of_shop": "দোকানের ছবি",
+  "pin_number": "পিন নাম্বার",
 
 
 

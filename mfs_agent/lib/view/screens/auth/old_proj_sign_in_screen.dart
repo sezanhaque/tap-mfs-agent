@@ -1,7 +1,7 @@
 import 'package:mfs_agent/controller/auth_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/images.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/util/styles.dart';
 import 'package:mfs_agent/view/base/custom_button.dart';
 import 'package:mfs_agent/view/base/custom_snackbar.dart';
@@ -43,7 +43,7 @@ class _SignInScreenState extends State<SignInScreen> {
 
                   return Column(children: [
 
-                    Image.asset(Images.logo, width: 75),
+                    Image.asset(ImageConstants.logo, width: 75),
                     SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
                     Text('sign_in'.tr.toUpperCase(), style: robotoBlack.copyWith(fontSize: 30)),
@@ -63,7 +63,7 @@ class _SignInScreenState extends State<SignInScreen> {
                           focusNode: _emailFocus,
                           nextFocus: _passwordFocus,
                           inputType: TextInputType.emailAddress,
-                          prefixIcon: Images.mail,
+                          prefixIcon: ImageConstants.mail,
                           divider: true,
                         ),
 
@@ -73,7 +73,7 @@ class _SignInScreenState extends State<SignInScreen> {
                           focusNode: _passwordFocus,
                           inputAction: TextInputAction.done,
                           inputType: TextInputType.visiblePassword,
-                          prefixIcon: Images.lock,
+                          prefixIcon: ImageConstants.lock,
                           isPassword: true,
                           onSubmit: (text) => GetPlatform.isWeb ? _login(authController) : null,
                         ),

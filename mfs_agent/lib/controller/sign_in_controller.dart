@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/auth_repo.dart';
 import 'package:mfs_agent/data/repository/sign_in_repo.dart';
-import 'package:mfs_agent/data/repository/user_status_repo.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -52,7 +51,11 @@ class SignInController extends GetxController implements GetxService {
   }
 
   bool isMobileNumberValid() {
-    if (mobileNumber.value.length != 11) {
+    if (mobileNumber.value == null) {
+      mobileNumberValidationError.value = 'mobile_number_error_msg'.tr;
+      shouldShowError.value = true;
+      return false;
+    } else if (mobileNumber.value.length != 11) {
       mobileNumberValidationError.value = 'mobile_number_error_msg'.tr;
       shouldShowError.value = true;
       return false;

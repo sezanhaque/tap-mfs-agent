@@ -1,5 +1,5 @@
 import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/images.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/util/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -18,7 +18,7 @@ class ProfileBgWidget extends StatelessWidget {
 
         SizedBox(
           width: context.width, height: 250,
-          child: Center(child: Image.asset(Images.profile_bg, height: 248, width: 1170, fit: BoxFit.fill)),
+          child: Center(child: Image.asset(ImageConstants.profile_bg, height: 248, width: 1170, fit: BoxFit.fill)),
         ),
 
         Positioned(

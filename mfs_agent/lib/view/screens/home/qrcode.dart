@@ -3,7 +3,7 @@ import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/images.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
@@ -43,7 +43,7 @@ class QrCode extends StatelessWidget {
                     width: getProportionateScreenHeight(40),
                     decoration: BoxDecoration(
                       image: DecorationImage(
-                          image: AssetImage(Images.qrcode),
+                          image: AssetImage(ImageConstants.qrcode),
                           fit: BoxFit.contain),
                     ),
                   ),
@@ -73,7 +73,7 @@ class QrCode extends StatelessWidget {
                     width: SizeConfig.screenWidth - 140,
                     decoration: BoxDecoration(
                       image: DecorationImage(
-                          image: AssetImage(Images.scan_qr),
+                          image: AssetImage(ImageConstants.scan_qr),
                           fit: BoxFit.contain),
                     ),
                   ),

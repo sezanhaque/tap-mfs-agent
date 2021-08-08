@@ -7,7 +7,6 @@ import 'package:lottie/lottie.dart';
 import 'package:mfs_agent/controller/auth_controller.dart';
 import 'package:mfs_agent/controller/splash_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
-import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -62,13 +61,13 @@ class _SplashScreenState extends State<SplashScreen> {
   void _route() {
     /*Get.find<SplashController>().getConfigData().then((isSuccess) {
       if (isSuccess) {*/
-        Timer(Duration(seconds: 1), () async {
-          if (Get.find<AuthController>().isLoggedIn()) {
-            Get.find<AuthController>().updateToken();
-            Get.offNamed(RouteHelper.getSignInRoute());
-          } else {
-            Get.offNamed(RouteHelper.getUserStatusRoute());
-            /*if (AppConstants.languages.length > 1 &&
+    Timer(Duration(seconds: 2), () async {
+      if (Get.find<AuthController>().isLoggedIn()) {
+        Get.find<AuthController>().updateToken();
+        Get.offNamed(RouteHelper.getSignInRoute());
+      } else {
+        Get.offNamed(RouteHelper.getUserStatusRoute());
+        /*if (AppConstants.languages.length > 1 &&
                 Get.find<SplashController>().showIntro()) {
               Get.offNamed(RouteHelper.getSignInRoute());
               //Get.offNamed(RouteHelper.getLanguageRoute('splash'));
@@ -76,9 +75,9 @@ class _SplashScreenState extends State<SplashScreen> {
               //when user is new
               Get.offNamed(RouteHelper.getSignInRoute());
             }*/
-          }
-        });
-      /*}
+      }
+    });
+    /*}
     });*/
   }
 
@@ -90,8 +89,7 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Padding(
           padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Lottie.network(
-                'https://assets6.lottiefiles.com/private_files/lf30_b71ngykt.json',
+            Lottie.asset('assets/lottie/tap_lottie.json',
                 fit: BoxFit.scaleDown,
                 width: 150,
                 height: 200,

@@ -3,7 +3,7 @@ import 'package:mfs_agent/controller/splash_controller.dart';
 import 'package:mfs_agent/controller/theme_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/images.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/util/styles.dart';
 import 'package:mfs_agent/view/base/confirmation_dialog.dart';
 import 'package:mfs_agent/view/screens/profile/widget/profile_bg_widget.dart';
@@ -29,11 +29,11 @@ class ProfileScreen extends StatelessWidget {
             ),
             alignment: Alignment.center,
             child: ClipOval(child: FadeInImage.assetNetwork(
-              placeholder: Images.placeholder,
+              placeholder: ImageConstants.placeholder,
               image: '${Get.find<SplashController>().configModel.baseUrls.deliveryManImageUrl}'
                   '/${authController.profileModel != null ? authController.profileModel.image : ''}',
               height: 80, width: 80, fit: BoxFit.cover,
-              imageErrorBuilder: (c, o, s) => Image.asset(Images.placeholder, height: 80, width: 80, fit: BoxFit.cover),
+              imageErrorBuilder: (c, o, s) => Image.asset(ImageConstants.placeholder, height: 80, width: 80, fit: BoxFit.cover),
             )),
           ),
           mainWidget: SingleChildScrollView(physics: BouncingScrollPhysics(), child: Center(child: Container(
@@ -79,7 +79,7 @@ class ProfileScreen extends StatelessWidget {
 
               ProfileButton(icon: Icons.logout, title: 'logout'.tr, onTap: () {
                 Get.back();
-                Get.dialog(ConfirmationDialog(icon: Images.support, description: 'are_you_sure_to_logout'.tr, onYesPressed: () {
+                Get.dialog(ConfirmationDialog(icon: ImageConstants.support, description: 'are_you_sure_to_logout'.tr, onYesPressed: () {
                   Get.find<AuthController>().clearSharedData();
                   if(GetPlatform.isWeb) {
                     Get.offAllNamed(RouteHelper.getInitialRoute());

@@ -42,6 +42,7 @@ flutter:
     - assets/icons/
     - assets/image/
     - assets/language/
+    - assets/lottie/
 
   fonts:
     - family: Roboto

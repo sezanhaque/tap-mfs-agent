@@ -3,7 +3,7 @@ import 'package:mfs_agent/controller/splash_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/images.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/util/styles.dart';
 import 'package:mfs_agent/view/base/custom_button.dart';
 import 'package:mfs_agent/view/base/custom_snackbar.dart';
@@ -31,7 +31,7 @@ class LanguageScreen extends StatelessWidget {
                     width: 1170,
                     child: Column(mainAxisSize: MainAxisSize.min, children: [
 
-                      Image.asset(Images.logo, width: 75),
+                      Image.asset(ImageConstants.logo, width: 75),
                       SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
                       Text(AppConstants.APP_NAME, style: robotoMedium.copyWith(fontSize: Dimensions.FONT_SIZE_LARGE)),

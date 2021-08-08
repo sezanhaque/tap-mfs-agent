@@ -7,7 +7,7 @@ import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_navbar.dart';
 import 'package:mfs_agent/view/screens/commonComponents/svg_icon.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
-import 'package:mfs_agent/util/images.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 
 class Offer extends StatefulWidget {
   const Offer({Key key}) : super(key: key);
@@ -104,7 +104,7 @@ class OfferUnit extends StatelessWidget {
                     //shape: BoxShape.circle,
                     borderRadius: BorderRadius.circular(6),
                     image: DecorationImage(
-                        image: AssetImage(Images.offer), fit: BoxFit.scaleDown),
+                        image: AssetImage(ImageConstants.offer), fit: BoxFit.scaleDown),
                   ),
                 ),
                 SizedBox(
