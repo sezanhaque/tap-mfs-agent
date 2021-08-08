@@ -4,6 +4,7 @@ import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/view/base/custom_snackbar.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_raised_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/digit_input.dart';
@@ -39,6 +40,10 @@ class _SignInScreenState extends State<SignInScreen> {
     );
   }
 
+  String getPin() {
+    return ctrl1.text + ctrl2.text + ctrl3.text + ctrl4.text;
+  }
+
   @override
   void dispose() {
     super.dispose();
@@ -52,48 +57,57 @@ class _SignInScreenState extends State<SignInScreen> {
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     return SafeArea(
-      child: Scaffold(
-        resizeToAvoidBottomInset: true,
-        bottomNavigationBar: BottomWidget(
-          children: [
-            Padding(
-              padding: EdgeInsets.only(
-                  bottom: SizeConfig.screenHeight * FooterTextPadding),
-              child: !Get.find<SignInController>().isLoading
-                  ? FooterButton(
-                      title: 'sign_in'.tr,
-                      onPress: () {
-                        if (Get.find<SignInController>()
-                            .isMobileNumberValid()) {
-                          Get.toNamed(RouteHelper.getDashboardRoute());
-                        }
-                      },
-                    )
-                  : Center(child: CircularProgressIndicator()),
-              //  child: !Get.find<UserStatusController>().isLoading
-              //     ? FooterButton(
-              //         title: 'next_step'.tr,
-              //         onPress: () {
-              //           if (Get.find<UserStatusController>()
-              //               .isMobileNumberValid()) {
-              //             Get.toNamed(RouteHelper.getOperatorSelectionRoute());
-              //           }
-              //         },
-              //       )
-              //     : Center(child: CircularProgressIndicator()),
+      child: GetBuilder<SignInController>(
+        builder: (signinController) {
+          return Scaffold(
+            resizeToAvoidBottomInset: true,
+            bottomNavigationBar: BottomWidget(
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(
+                      bottom: SizeConfig.screenHeight * FooterTextPadding),
+                  child: !Get.find<SignInController>().isLoading
+                      ? FooterButton(
+                          title: 'sign_in'.tr,
+                          onPress: () {
+                            if (signinController.isMobileNumberValid()) {
+                              signinController
+                                  .login(signinController.mobileNumber.value,
+                                      getPin())
+                                  .then((status) async {
+                                if (status.isSuccess) {
+                                  Get.toNamed(RouteHelper.getDashboardRoute());
+                                } else {
+                                  showCustomSnackBar(status.message);
+                                }
+                              });
+                              //Get.toNamed(RouteHelper.getDashboardRoute());
+                            }
+                          },
+                        )
+                      : Center(child: CircularProgressIndicator()),
+                  //  child: !Get.find<UserStatusController>().isLoading
+                  //     ? FooterButton(
+                  //         title: 'next_step'.tr,
+                  //         onPress: () {
+                  //           if (Get.find<UserStatusController>()
+                  //               .isMobileNumberValid()) {
+                  //             Get.toNamed(RouteHelper.getOperatorSelectionRoute());
+                  //           }
+                  //         },
+                  //       )
+                  //     : Center(child: CircularProgressIndicator()),
+                ),
+              ],
             ),
-          ],
-        ),
-        body: SingleChildScrollView(
-          physics: BouncingScrollPhysics(),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                child: GetBuilder<SignInController>(
-                  builder: (signinController) {
-                    return Padding(
+            body: SingleChildScrollView(
+              physics: BouncingScrollPhysics(),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    child: Padding(
                       padding: EdgeInsets.only(
                         left: AppLeftPadding,
                         right: AppRightPadding,
@@ -164,7 +178,8 @@ class _SignInScreenState extends State<SignInScreen> {
                             height: 10,
                           ),
                           ShadowedTextField(
-                            ctrl: ctrl0,
+                            ctrl: new TextEditingController(
+                                text: signinController.mobileNumber.value),
                             focusNode: focusNode0,
                             hintText: '',
                             onChange: (text) {
@@ -311,8 +326,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                 width: 5,
                               ),
                               TitleText(
-                                text:
-                                    'forgot_pin_call_customer_care'.tr,
+                                text: 'forgot_pin_call_customer_care'.tr,
                                 color: SubTextColor,
                                 fontSize: 16,
                                 onPress: () {
@@ -324,13 +338,15 @@ class _SignInScreenState extends State<SignInScreen> {
                           ),
                         ],
                       ),
-                    );
-                  },
-                ),
+                    ),
+                    //},
+                    //),
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       ),
     );
   }

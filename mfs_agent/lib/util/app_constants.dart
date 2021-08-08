@@ -21,7 +21,7 @@ class AppConstants {
 
   //old Project API URLS
   static const String CONFIG_URI = '/api/v1/config';
-  static const String LOGIN_URI = '/api/v1/auth/vendor/login';
+  static const String LOGIN_URI = '/login'; //'/api/v1/auth/vendor/login';
   static const String FORGET_PASSWORD_URI =
       '/api/v1/auth/vendor/forgot-password';
   static const String VERIFY_TOKEN_URI = '/api/v1/auth/vendor/verify-token';
@@ -41,7 +41,6 @@ class AppConstants {
 
   // Shared Key
   static const String USER_MOBILE_NUMBER = "user_mobile_number";
-
 
   static const String THEME = 'theme';
   static const String INTRO = 'intro';

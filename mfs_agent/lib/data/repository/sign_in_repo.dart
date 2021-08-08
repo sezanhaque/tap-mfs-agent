@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -14,10 +15,10 @@ class SignInRepo {
 
   SignInRepo({@required this.apiClient, @required this.sharedPreferences});
 
-  Future<Response> checkUserStatus(String phoneNumber, String pin) async {
-    return await apiClient.postData(AppConstants.LOGIN_URI, {}, query: {
+  Future<Response> login(String phoneNumber, String pin) async {
+    return await apiClient.postData(AppConstants.LOGIN_URI, {
       "msisdn": phoneNumber,
-      "pin": pin,
+      "pin": base64.encode(utf8.encode(pin)), 
     });
   }
 }

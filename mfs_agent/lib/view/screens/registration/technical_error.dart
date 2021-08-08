@@ -63,6 +63,7 @@ class TechnicalError extends StatelessWidget {
                     padding: EdgeInsets.zero,
                     alignment: Alignment.bottomCenter,
                     icon: Icon(
+                      ///Icons.check_circle_outline,
                       Icons.error_outline_rounded,
                       size: 350,
                     ),

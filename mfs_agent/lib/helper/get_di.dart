@@ -49,7 +49,10 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
   Get.lazyPut(() => SplashController(splashRepo: Get.find()));
   Get.lazyPut(() => UserStatusController(userStatusRepo: Get.find()));
-  Get.lazyPut(() => SignInController(signinRepo: Get.find()));
+  Get.lazyPut(() => SignInController(
+      signinRepo: Get.find(),
+      authRepo: Get.find(),
+      sharedPreferences: Get.find()));
 
   Get.lazyPut(() => LocalizationController(sharedPreferences: Get.find()));
   Get.lazyPut(() => AuthController(authRepo: Get.find()));
