@@ -18,6 +18,9 @@ class RegFirstStepComplete extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    //80% of screen width
+    double c_width = MediaQuery.of(context).size.width * 0.8;
+
     SizeConfig().init(context);
     return SafeArea(
       child: GetBuilder<RegistrationController>(builder: (controller) {
@@ -69,6 +72,9 @@ class RegFirstStepComplete extends StatelessWidget {
                   CustomIconButton(
                     icon: Icons.arrow_back,
                   ),
+                  SizedBox(
+                    height: 100,
+                  ),
                   Center(
                     child: CircularPercentIndicator(
                       //circular progress indicator
@@ -95,13 +101,33 @@ class RegFirstStepComplete extends StatelessWidget {
                       progressColor: PrimaryColor, //progress bar color
                     ),
                   ),
-                  Text(
-                    'agent_creation_success_msg'.tr,
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w300,
-                    ),
-                    textAlign: TextAlign.center,
+                  SizedBox(
+                    height: 20,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        width: 20,
+                      ),
+                      Container(
+                        width: c_width,
+                        padding: const EdgeInsets.all(16.0),
+                        child: Text(
+                          'agent_creation_success_msg'.tr,
+                          maxLines: 2,
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w300,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 20,
+                      ),
+                    ],
                   ),
                 ],
               ),
