@@ -117,12 +117,12 @@ class _SignInScreenState extends State<SignInScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   TitleText(
-                                    text: 'ট্যাপ এজেন্ট ',
+                                    text: 'tap_agent'.tr,
                                     fontSize: 35,
                                     fontHeight: 1,
                                   ),
                                   TitleText(
-                                    text: 'অ্যাপে স্বাগতম ',
+                                    text: 'welcome_to'.tr,
                                     fontSize: 35,
                                     fontHeight: 1,
                                   ),
@@ -147,7 +147,7 @@ class _SignInScreenState extends State<SignInScreen> {
                             height: 36,
                           ),
                           Text(
-                            'সাইন ইন করুন আপনার ট্যাপ এজেন্ট অ্যাকাউন্টে',
+                            'sign_in_to_tap_agent_account'.tr,
                             style: TextStyle(
                                 fontSize: 18, fontWeight: FontWeight.w300),
                           ),
@@ -199,7 +199,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                 fontHeight: 1,
                               ),
                               TitleText(
-                                text: 'PIN Number দেখুন',
+                                text: 'show_pin_number'.tr,
                                 fontSize: 16,
                                 fontHeight: 1,
                                 color: PrimaryColor,
@@ -312,7 +312,7 @@ class _SignInScreenState extends State<SignInScreen> {
                               ),
                               TitleText(
                                 text:
-                                    'PIN ভুলে  গেছেন? কাস্টমার কেয়ার এ কল দিন',
+                                    'forgot_pin_call_customer_care'.tr,
                                 color: SubTextColor,
                                 fontSize: 16,
                                 onPress: () {
