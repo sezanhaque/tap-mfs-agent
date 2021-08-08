@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:mfs_agent/view/screens/auth/registration/pin_input_screen.dart';
-import 'package:mfs_agent/view/screens/auth/registration/reg_first_step_complete.dart';
+import 'package:mfs_agent/view/screens/auth/registration/reg_first_step_success_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/operator_selection_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/otp_input_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/terms_conditions_screen.dart';
@@ -15,7 +15,7 @@ import 'package:mfs_agent/view/screens/registration/nid_info_complete.dart';
 import 'package:mfs_agent/view/screens/registration/other_information.dart';
 import 'package:mfs_agent/view/screens/registration/registration_complete.dart';
 import 'package:mfs_agent/view/screens/registration/registration_nid.dart';
-import 'package:mfs_agent/view/screens/registration/registration_start.dart';
+import 'package:mfs_agent/view/screens/auth/registration/reg_second_step_start_screen.dart';
 import 'package:mfs_agent/view/screens/registration/shop_image.dart';
 import 'package:mfs_agent/view/screens/registration/sign_in_screen.dart';
 import 'package:mfs_agent/view/screens/registration/take_selfie.dart';
@@ -86,7 +86,7 @@ class RouteHelper {
           String message, String buttonTitle, String fromPage) =>
       '$regFirstStepComplete?message=$message&buttonTitle=$buttonTitle&fromPage=$fromPage';
 
-  static String getRegistrationStartRoute() => '$registrationStart';
+  static String getRegSecondStepStartScreen() => '$registrationStart';
 
   static String getRegistrationNidPinRoute() => '$registrationNidPin';
 
@@ -140,13 +140,13 @@ class RouteHelper {
     GetPage(name: pinInputForRegistration, page: () => PinInputScreen()),
     GetPage(
       name: regFirstStepComplete,
-      page: () => RegFirstStepComplete(
+      page: () => RegFirstStepSuccessScreen(
         message: Get.parameters['message'],
         buttonTitle: Get.parameters['buttonTitle'],
         fromPage: Get.parameters['fromPage'],
       ),
     ),
-    GetPage(name: registrationStart, page: () => RegistrationStart()),
+    GetPage(name: registrationStart, page: () => RegSecondStepStartScreen()),
     GetPage(name: registrationNidPin, page: () => RegistrationNid()),
     GetPage(
       name: technicalError,

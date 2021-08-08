@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/images.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_raised_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/icon_text.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
-import 'package:get/get.dart';
 
-class RegistrationStart extends StatelessWidget {
-  RegistrationStart({Key key}) : super(key: key);
+class RegSecondStepStartScreen extends StatelessWidget {
+  RegSecondStepStartScreen({Key key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -25,13 +26,16 @@ class RegistrationStart extends StatelessWidget {
               padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
-                title: 'রেজিস্ট্রেশন শুরু করুন',
+                title: 'start_registration_process'.tr,
                 onPress: () {
-                  //Navigator.pushNamed(context, '/registartion-nid-pin');
                   Get.toNamed(RouteHelper.getRegistrationNidPinRoute());
                 },
               ),
             ),
+            Text(
+              'reg_second_step_footer_msg'.tr,
+              style: TextStyle(fontSize: 8, color: SubTextColor),
+            )
           ],
         ),
         body: SingleChildScrollView(
@@ -46,7 +50,8 @@ class RegistrationStart extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CustomRaisedButton(text: 'English'),
+                  CustomRaisedButton(text: 'language_toggle'.tr),
+                  //todo add onpress action
                   SizedBox(
                     height: 40,
                   ),
@@ -72,8 +77,7 @@ class RegistrationStart extends StatelessWidget {
                                 borderRadius:
                                     BorderRadius.all(Radius.circular(10)),
                                 image: DecorationImage(
-                                    image: AssetImage(
-                                        'assets/image/tap_logo.png'),
+                                    image: AssetImage(Images.logo),
                                     fit: BoxFit.scaleDown),
                               ),
                             ),
@@ -81,8 +85,7 @@ class RegistrationStart extends StatelessWidget {
                               height: 10,
                             ),
                             TitleText(
-                              text:
-                                  '‘ট্রাস্ট আজিয়াটা পে’ অ্যাপ এর রেজিস্ট্রেশন পোর্টালে আপনাকে স্বাগতম',
+                              text: 'welcome_to_tap_reg_portal'.tr,
                               textAlign: TextAlign.center,
                               fontSize: 18,
                               color: kPrimaryColor,
@@ -91,8 +94,7 @@ class RegistrationStart extends StatelessWidget {
                               height: 10,
                             ),
                             TitleText(
-                              text:
-                                  'সম্পূর্ণ রেজিস্ট্রেশন প্রক্রিয়া সম্পন্ন করার জন্য অনুগ্রহ করে নিচের দরকারি কাগজপত্র আপনার সাথে রাখুন',
+                              text: 'reg_second_step_instruction'.tr,
                               textAlign: TextAlign.center,
                               fontSize: 14,
                             ),
@@ -104,29 +106,36 @@ class RegistrationStart extends StatelessWidget {
                               child: Column(
                                 children: [
                                   IconText(
-                                    image: 'assets/image/nid.png',
-                                    message: 'জাতীয় পরিচয়পত্র',
+                                    image: Images.nid,
+                                    message: 'nid'.tr,
                                   ),
                                   SizedBox(
                                     height: 20,
                                   ),
                                   IconText(
-                                    image: 'assets/image/trade.png',
-                                    message: 'ট্রেড লাইসেন্সের ছবি',
+                                    image: Images.selfie,
+                                    message: 'your_selfie'.tr,
                                   ),
                                   SizedBox(
                                     height: 20,
                                   ),
                                   IconText(
-                                    image: 'assets/image/tin.png',
-                                    message: 'টিন সার্টিফিকেটের ছবি',
+                                    image: Images.trade,
+                                    message: 'photo_of_trade_lic'.tr,
                                   ),
                                   SizedBox(
                                     height: 20,
                                   ),
                                   IconText(
-                                    image: 'assets/image/shop.png',
-                                    message: 'দোকানের ছবি',
+                                    image: Images.tin,
+                                    message: 'photo_of_tin_cert'.tr,
+                                  ),
+                                  SizedBox(
+                                    height: 20,
+                                  ),
+                                  IconText(
+                                    image: Images.shop,
+                                    message: 'photo_of_shop'.tr,
                                   ),
                                 ],
                               ),

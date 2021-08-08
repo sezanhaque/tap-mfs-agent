@@ -12,12 +12,12 @@ import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart'
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 
-class RegFirstStepComplete extends StatelessWidget {
+class RegFirstStepSuccessScreen extends StatelessWidget {
   String message;
   String buttonTitle;
   String fromPage;
 
-  RegFirstStepComplete({
+  RegFirstStepSuccessScreen({
     @required this.message,
     @required this.buttonTitle,
     @required this.fromPage,
@@ -37,7 +37,7 @@ class RegFirstStepComplete extends StatelessWidget {
               child: FooterButton(
                 title: buttonTitle,
                 onPress: () {
-                  Get.toNamed(RouteHelper.getNidInfoRoute());
+                  Get.offAllNamed(RouteHelper.getRegSecondStepStartScreen());
                 },
               ),
             ),

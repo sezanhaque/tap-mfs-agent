@@ -26,6 +26,17 @@
   "agent_creation_success_msg": "সফলভাবে আপনার এজেন্ট একাউন্ট তৈরি হয়েছে।",
   "capture_nid_again": "জাতীয় পরিচয়পত্রের ছবি পুনরায় তুলুন",
   "nid_info_extraction_failed_message": "টেকনিকাল সমস্যার কারনে আপনার জাতীয় পরিচয়পত্রের তথ্য সফলভাবে এক্সট্র্যাক্ট করা সম্ভব হয়নি।",
+  "start_registration_process": "রেজিস্ট্রেশন শুরু করুন",
+  "welcome_to_tap_reg_portal": "‘ট্রাস্ট আজিয়াটা পে’ অ্যাপ এর রেজিস্ট্রেশন পোর্টালে আপনাকে স্বাগতম",
+  "reg_second_step_instruction": "সম্পূর্ণ রেজিস্ট্রেশন প্রক্রিয়া সম্পন্ন করার জন্য অনুগ্রহ করে নিচের দরকারি কাগজপত্র আপনার সাথে রাখুন",
+  "reg_second_step_footer_msg": "Don't worry your data is kept in accordance to the law and protected by us!",
+  "nid": "জাতীয় পরিচয়পত্র",
+  "your_selfie": "আপনার সেলফি",
+  "trade_licence": "ট্রেড লাইসেন্স",
+  "photo_of_trade_lic": "ট্রেড লাইসেন্সের ছবি",
+  "tin_cert": "টিন সার্টিফিকেট",
+  "photo_of_tin_cert": "টিন সার্টিফিকেটের ছবি",
+  "photo_of_shop": "দোকানের ছবি",
 
 
 

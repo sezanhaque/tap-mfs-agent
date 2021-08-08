@@ -26,6 +26,11 @@ class Images {
   static const String topup = 'assets/image/topup.png';
 
   static const String done = 'assets/icons/done.png';
+  static const String nid = 'assets/image/nid.png';
+  static const String selfie = 'assets/image/selfie.png';
+  static const String trade = 'assets/image/trade.png';
+  static const String tin = 'assets/image/tin.png';
+  static const String shop = 'assets/image/shop.png';
 
   // these are the images of old project, dont use them
   static const String arabic = 'assets/image/arabic.png';
