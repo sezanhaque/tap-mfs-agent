@@ -61,7 +61,7 @@ class _SplashScreenState extends State<SplashScreen> {
   void _route() {
     /*Get.find<SplashController>().getConfigData().then((isSuccess) {
       if (isSuccess) {*/
-    Timer(Duration(seconds: 2), () async {
+    Timer(Duration(seconds: 3), () async {
       if (Get.find<AuthController>().isLoggedIn()) {
         Get.find<AuthController>().updateToken();
         Get.offNamed(RouteHelper.getSignInRoute());
@@ -92,9 +92,9 @@ class _SplashScreenState extends State<SplashScreen> {
             Lottie.asset(
               'assets/lottie/tap_lottie.json',
               fit: BoxFit.scaleDown,
-              width: 150,
-              height: 200,
-              alignment: Alignment(0, 0),
+              width: 200,
+              height: 250,
+              /*alignment: Alignment(0, 0),*/
               animate: true,
               repeat: true,
             ),
