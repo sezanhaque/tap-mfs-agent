@@ -5,6 +5,7 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
+import 'package:mfs_agent/view/screens/commonComponents/shadowed_dropdown_field.dart';
 import 'package:mfs_agent/view/screens/commonComponents/shadowed_text_field.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 import 'package:get/get.dart';
@@ -148,6 +149,72 @@ class NidInfo extends StatelessWidget {
                   ),
                   ShadowedTextField(
                     ctrl: TextEditingController(text: 'Samia Haque'),
+                    keyboardType: TextInputType.name,
+                    onChange: null,
+                  ),
+                  SizedBox(
+                    height: 15,
+                  ),
+                  TitleText(
+                    text: 'জন্ম তারিখ',
+                    fontSize: 18,
+                    color: SubTextColor,
+                  ),
+                  ShadowedTextField(
+                    ctrl: TextEditingController(text: '22/11/21'),
+                    keyboardType: TextInputType.name,
+                    onChange: null,
+                  ),
+                  SizedBox(
+                    height: 15,
+                  ),
+                  TitleText(
+                    text: 'স্থায়ী ঠিকানা',
+                    fontSize: 18,
+                    color: SubTextColor,
+                  ),
+                  ShadowedTextField(
+                    ctrl: TextEditingController(
+                        text: 'House 10, Road 9, Dhanmondi, Dhaka'),
+                    keyboardType: TextInputType.name,
+                    onChange: null,
+                  ),
+                  SizedBox(
+                    height: 15,
+                  ),
+                  TitleText(
+                    text: 'লিঙ্গ',
+                    fontSize: 18,
+                    color: SubTextColor,
+                  ),
+                  ShadowedDropDownField(
+                    hintText: 'Select your gender',
+                    keyboardType: TextInputType.name,
+                    onChange: null,
+                  ),
+                  SizedBox(
+                    height: 15,
+                  ),
+                  TitleText(
+                    text: 'নমিনির নাম',
+                    fontSize: 18,
+                    color: SubTextColor,
+                  ),
+                  ShadowedTextField(
+                    ctrl: TextEditingController(text: ''),
+                    keyboardType: TextInputType.name,
+                    onChange: null,
+                  ),
+                  SizedBox(
+                    height: 15,
+                  ),
+                  TitleText(
+                    text: 'নমিনির সাথে রিলেশন',
+                    fontSize: 18,
+                    color: SubTextColor,
+                  ),
+                  ShadowedTextField(
+                    ctrl: TextEditingController(text: ''),
                     keyboardType: TextInputType.name,
                     onChange: null,
                   ),
