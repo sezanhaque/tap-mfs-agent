@@ -31,7 +31,7 @@ class LanguageScreen extends StatelessWidget {
                     width: 1170,
                     child: Column(mainAxisSize: MainAxisSize.min, children: [
 
-                      Image.asset(ImageConstants.logo, width: 75),
+                      Image.asset(ImageConstants.logo_tap, width: 75),
                       SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
                       Text(AppConstants.APP_NAME, style: robotoMedium.copyWith(fontSize: Dimensions.FONT_SIZE_LARGE)),

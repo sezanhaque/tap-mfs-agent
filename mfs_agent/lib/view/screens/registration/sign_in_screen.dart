@@ -153,7 +153,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                   borderRadius:
                                       BorderRadius.all(Radius.circular(10)),
                                   image: DecorationImage(
-                                      image: AssetImage(ImageConstants.logo),
+                                      image: AssetImage(ImageConstants.logo_tap),
                                       fit: BoxFit.scaleDown),
                                 ),
                               ),

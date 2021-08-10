@@ -3,12 +3,11 @@ import 'dart:async';
 import 'package:connectivity/connectivity.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:lottie/lottie.dart';
-import 'package:mfs_agent/controller/auth_controller.dart';
 import 'package:mfs_agent/controller/sign_in_controller.dart';
 import 'package:mfs_agent/controller/splash_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/util/dimensions.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 
 class SplashScreen extends StatefulWidget {
   @override
@@ -90,16 +89,22 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Padding(
           padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Lottie.asset(
+            Image.asset(
+              ImageConstants.logo_tap,
+              width: 150,
+              height: 150,
+              fit: BoxFit.scaleDown,
+            ),
+            /*Lottie.asset(
               'assets/lottie/tap_lottie.json',
               fit: BoxFit.scaleDown,
               width: 200,
               height: 250,
-              /*alignment: Alignment(0, 0),*/
+              */ /*alignment: Alignment(0, 0),*/ /*
               animate: true,
               repeat: true,
-            ),
-            SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+            ),*/
+            SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
             Container(
               width: 100,
               padding: const EdgeInsets.all(2.0),

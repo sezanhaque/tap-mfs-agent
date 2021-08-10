@@ -1,7 +1,7 @@
 class ImageConstants {
   static const String home = 'assets/icons/home.svg';
   static const String lock = 'assets/image/lock.png';
-  static const String logo = 'assets/image/tap_logo.png';
+  static const String logo_tap = 'assets/image/tap_logo.png';
 
   static const String logo_grameen = 'assets/image/grameen.png';
   static const String logo_banglalink = 'assets/image/banglalink.png';

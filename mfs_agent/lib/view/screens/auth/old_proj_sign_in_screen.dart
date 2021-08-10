@@ -43,7 +43,7 @@ class _SignInScreenState extends State<SignInScreen> {
 
                   return Column(children: [
 
-                    Image.asset(ImageConstants.logo, width: 75),
+                    Image.asset(ImageConstants.logo_tap, width: 75),
                     SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
                     Text('sign_in'.tr.toUpperCase(), style: robotoBlack.copyWith(fontSize: 30)),

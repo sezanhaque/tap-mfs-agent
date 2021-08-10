@@ -26,7 +26,7 @@ class NidInfoComplete extends StatelessWidget {
               child: FooterButton(
                 title: 'রেজিস্ট্রেশনের বাকি ধাপ',
                 onPress: () {
-                  Get.offAllNamed(RouteHelper.getDashboardRoute());
+                  Get.offAllNamed(RouteHelper.getSignInRoute());
                 },
               ),
             ),
