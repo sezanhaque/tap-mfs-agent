@@ -24,7 +24,7 @@ class SignInController extends GetxController implements GetxService {
 
   @override
   void onInit() {
-    getUserMobileNumber();
+    //getUserMobileNumber();
     super.onInit();
   }
 
@@ -45,8 +45,8 @@ class SignInController extends GetxController implements GetxService {
   }
 
   void getUserMobileNumber() {
-    mobileNumber =
-        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER).obs;
+    mobileNumber.value =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
   }
 
   bool isMobileNumberValid() {

@@ -66,9 +66,12 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
                             userStatusController.mobileNumber.value, "")
                         .then((status) async {
                       if (status.isSuccess) {
-
                         if (userStatusController.isExistingUser)
-                          Get.offAllNamed(RouteHelper.getSignInRoute());
+                          Get.offAllNamed(
+                            RouteHelper.getSignInRoute(
+                              userStatusController.mobileNumber.value,
+                            ),
+                          );
                         else
                           Get.offAllNamed(RouteHelper.getPinInputForRegRoute());
                       } else {

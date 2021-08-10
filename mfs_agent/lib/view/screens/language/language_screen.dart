@@ -78,7 +78,7 @@ class LanguageScreen extends StatelessWidget {
                     Navigator.pop(context);
                   } else {
                     Get.find<SplashController>().setIntro(false);
-                    Get.offNamed(RouteHelper.getSignInRoute());
+                    Get.offNamed(RouteHelper.getSignInRoute(""));
                   }
                 }else {
                   showCustomSnackBar('select_a_language'.tr);

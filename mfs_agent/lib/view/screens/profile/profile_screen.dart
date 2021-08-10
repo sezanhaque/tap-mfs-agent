@@ -84,7 +84,7 @@ class ProfileScreen extends StatelessWidget {
                   if(GetPlatform.isWeb) {
                     Get.offAllNamed(RouteHelper.getInitialRoute());
                   }else {
-                    Get.offAllNamed(RouteHelper.getSignInRoute());
+                    Get.offAllNamed(RouteHelper.getSignInRoute(""));
                   }
                 }));
               }),

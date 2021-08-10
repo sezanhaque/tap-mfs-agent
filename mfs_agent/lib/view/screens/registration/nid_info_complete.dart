@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
@@ -26,7 +27,8 @@ class NidInfoComplete extends StatelessWidget {
               child: FooterButton(
                 title: 'রেজিস্ট্রেশনের বাকি ধাপ',
                 onPress: () {
-                  Get.offAllNamed(RouteHelper.getSignInRoute());
+                  var mobileNumber = Get.find<RegistrationController>().getUserMobileNumber();
+                  Get.offAllNamed(RouteHelper.getSignInRoute(mobileNumber));
                 },
               ),
             ),

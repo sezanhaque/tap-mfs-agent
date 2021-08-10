@@ -15,7 +15,11 @@ import 'package:mfs_agent/view/screens/commonComponents/shadowed_text_field.dart
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 
 class SignInScreen extends StatefulWidget {
-  SignInScreen({Key key}) : super(key: key);
+  String userPhoneNumber;
+
+  SignInScreen({
+    @required this.userPhoneNumber,
+  });
 
   @override
   _SignInScreenState createState() => _SignInScreenState();
@@ -60,6 +64,11 @@ class _SignInScreenState extends State<SignInScreen> {
     return SafeArea(
       child: GetBuilder<SignInController>(
         builder: (signinController) {
+          if (!widget.userPhoneNumber.isBlank) {
+            signinController.mobileNumber.value = widget.userPhoneNumber;
+          } else
+            signinController.getUserMobileNumber();
+
           return Scaffold(
             resizeToAvoidBottomInset: true,
             bottomNavigationBar: BottomWidget(
@@ -71,18 +80,19 @@ class _SignInScreenState extends State<SignInScreen> {
                       ? FooterButton(
                           title: 'sign_in'.tr,
                           onPress: () {
-                            if (signinController.isMobileNumberValid()) {
+                            if (signinController
+                                .isMobileNumberValid()) {
                               signinController
                                   .login(signinController.mobileNumber.value,
                                       getPin())
                                   .then((status) async {
                                 if (status.isSuccess) {
-                                  Get.offAllNamed(RouteHelper.getDashboardRoute());
+                                  Get.offAllNamed(
+                                      RouteHelper.getDashboardRoute());
                                 } else {
                                   showCustomSnackBar(status.message);
                                 }
                               });
-                              //Get.toNamed(RouteHelper.getDashboardRoute());
                             } else
                               showCustomSnackBar(signinController
                                   .mobileNumberValidationError.value);
@@ -153,7 +163,8 @@ class _SignInScreenState extends State<SignInScreen> {
                                   borderRadius:
                                       BorderRadius.all(Radius.circular(10)),
                                   image: DecorationImage(
-                                      image: AssetImage(ImageConstants.logo_tap),
+                                      image:
+                                          AssetImage(ImageConstants.logo_tap),
                                       fit: BoxFit.scaleDown),
                                 ),
                               ),
@@ -181,7 +192,8 @@ class _SignInScreenState extends State<SignInScreen> {
                           ),
                           ShadowedTextField(
                             ctrl: new TextEditingController(
-                                text: signinController.mobileNumber.value),
+                              text: signinController.mobileNumber.value,
+                            ),
                             focusNode: focusNode0,
                             hintText: '',
                             onChange: (text) {

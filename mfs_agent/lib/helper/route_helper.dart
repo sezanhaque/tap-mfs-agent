@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
 import 'package:mfs_agent/view/screens/auth/registration/pin_input_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_first_step_success_screen.dart';
+import 'package:mfs_agent/view/screens/auth/registration/reg_second_step_start_screen.dart';
+import 'package:mfs_agent/view/screens/auth/registration/technical_error_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/operator_selection_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/otp_input_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/terms_conditions_screen.dart';
@@ -15,11 +17,9 @@ import 'package:mfs_agent/view/screens/registration/nid_info_complete.dart';
 import 'package:mfs_agent/view/screens/registration/other_information.dart';
 import 'package:mfs_agent/view/screens/registration/registration_complete.dart';
 import 'package:mfs_agent/view/screens/registration/registration_nid.dart';
-import 'package:mfs_agent/view/screens/auth/registration/reg_second_step_start_screen.dart';
 import 'package:mfs_agent/view/screens/registration/shop_image.dart';
 import 'package:mfs_agent/view/screens/registration/sign_in_screen.dart';
 import 'package:mfs_agent/view/screens/registration/take_selfie.dart';
-import 'package:mfs_agent/view/screens/auth/registration/technical_error_screen.dart';
 import 'package:mfs_agent/view/screens/registration/tin_certificate.dart';
 import 'package:mfs_agent/view/screens/registration/trade_license.dart';
 import 'package:mfs_agent/view/screens/splash/splash_screen.dart';
@@ -66,7 +66,8 @@ class RouteHelper {
 
   static String getSplashRoute() => '$splash';
 
-  static String getSignInRoute() => '$signIn';
+  static String getSignInRoute(String userMobileNumber) =>
+      '$signIn?mobile=$userMobileNumber';
 
   static String getDashboardRoute() => '$dashboard';
 
@@ -128,13 +129,21 @@ class RouteHelper {
 
   static List<GetPage> routes = [
     GetPage(
-        name: initial,
-        page: () => SignInScreen()) /*DashboardScreen(pageIndex: 0))*/,
+      name: initial,
+      page: () => SignInScreen(
+        userPhoneNumber: Get.parameters['mobile'],
+      ),
+    ) /*DashboardScreen(pageIndex: 0))*/,
     GetPage(name: splash, page: () => SplashScreen()),
     GetPage(name: userStatus, page: () => UserStatusMobileNumberInputScreen()),
     GetPage(name: operatorSelection, page: () => OperatorSelectionScreen()),
     GetPage(name: otpInput, page: () => OtpInputScreen()),
-    GetPage(name: signIn, page: () => SignInScreen()),
+    GetPage(
+      name: signIn,
+      page: () => SignInScreen(
+        userPhoneNumber: Get.parameters['mobile'],
+      ),
+    ),
     GetPage(name: dashboard, page: () => DashboardScreen(pageIndex: 0)),
     GetPage(name: termsConditions, page: () => TermsConditionsScreen()),
     GetPage(name: pinInputForRegistration, page: () => PinInputScreen()),
