@@ -3,7 +3,7 @@ import 'package:mfs_agent/data/model/response/language_model.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 
 class AppConstants {
-  static const String APP_NAME = 'MFS Agent';
+  static const String APP_NAME = 'TAP Agent';
 
   /*For Live API*/
   //static const String BASE_URL = "https://api.bdkepler.com/api_middleware-0.0.1-RELEASE/";

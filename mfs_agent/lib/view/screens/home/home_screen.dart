@@ -38,7 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 color: Colors.white,
                 borderRadius: BorderRadius.all(Radius.circular(10)),
                 image: DecorationImage(
-                  image: AssetImage(ImageConstants.logo),
+                  image: AssetImage(ImageConstants.logo_tap),
                   fit: BoxFit.scaleDown,
                 ),
               ),

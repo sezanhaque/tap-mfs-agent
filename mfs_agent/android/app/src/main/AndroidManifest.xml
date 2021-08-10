@@ -11,7 +11,7 @@
 
     <application
         android:name=".Application"
-        android:label="MFS Agent"
+        android:label="TAP Agent"
         android:requestLegacyExternalStorage="true"
         android:usesCleartextTraffic="true"
         android:icon="@mipmap/ic_launcher">
