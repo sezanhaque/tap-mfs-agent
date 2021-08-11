@@ -36,7 +36,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       // OrderScreen(),
       // ProfileScreen(),
       // Container(),
-      Container(),
+      //Container(),
       Container(),
       Container(),
     ];
@@ -77,24 +77,26 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 shape: CircularNotchedRectangle(),
                 child: Padding(
                   padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                  child: Row(children: [
-                    BottomNavItem(
-                        iconData: Icons.home,
-                        isSelected: _pageIndex == 0,
-                        onTap: () => _setPage(0)),
-                    BottomNavItem(
-                        iconData: Icons.list_alt_rounded,
-                        isSelected: _pageIndex == 1,
-                        onTap: () => _setPage(1)),
-                    BottomNavItem(
-                        iconData: Icons.shopping_bag,
-                        isSelected: _pageIndex == 2,
-                        onTap: () => _setPage(2)),
-                    BottomNavItem(
-                        iconData: Icons.person,
-                        isSelected: _pageIndex == 3,
-                        onTap: () => _setPage(3)),
-                  ]),
+                  child: Row(
+                    children: [
+                      BottomNavItem(
+                          iconData: Icons.home,
+                          isSelected: _pageIndex == 0,
+                          onTap: () => _setPage(0)),
+                      BottomNavItem(
+                          iconData: Icons.list_alt_rounded,
+                          isSelected: _pageIndex == 1,
+                          onTap: () => _setPage(1)),
+                      BottomNavItem(
+                          iconData: Icons.shopping_bag,
+                          isSelected: _pageIndex == 2,
+                          onTap: () => _setPage(2)),
+                      BottomNavItem(
+                          iconData: Icons.person,
+                          isSelected: _pageIndex == 3,
+                          onTap: () => _setPage(3)),
+                    ],
+                  ),
                 ),
               ),
         body: PageView.builder(

@@ -66,6 +66,7 @@ class _SignInScreenState extends State<SignInScreen> {
         builder: (signinController) {
           if (!widget.userPhoneNumber.isBlank) {
             signinController.mobileNumber.value = widget.userPhoneNumber;
+            ctrl0.text = signinController.mobileNumber.value;
           } else
             signinController.getUserMobileNumber();
 
@@ -80,8 +81,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       ? FooterButton(
                           title: 'sign_in'.tr,
                           onPress: () {
-                            if (signinController
-                                .isMobileNumberValid()) {
+                            if (signinController.isMobileNumberValid()) {
                               signinController
                                   .login(signinController.mobileNumber.value,
                                       getPin())
@@ -191,14 +191,11 @@ class _SignInScreenState extends State<SignInScreen> {
                             height: 10,
                           ),
                           ShadowedTextField(
-                            ctrl: new TextEditingController(
-                              text: signinController.mobileNumber.value,
-                            ),
+                            ctrl: ctrl0,
                             focusNode: focusNode0,
                             hintText: '',
-                            onChange: (text) {
-                              signinController.mobileNumber.value = text;
-                            },
+                            onChange: (value) =>
+                                signinController.mobileNumber.value = value,
                           ),
                           SizedBox(
                             height: 15,
@@ -245,7 +242,7 @@ class _SignInScreenState extends State<SignInScreen> {
                               children: [
                                 DigitInput(
                                     ctrl: ctrl1,
-                                    //currentCtrl: currCtrl,
+                                    obscureText: true,
                                     focusNode: focusNode1,
                                     onChange: (val) {
                                       //validation(ctrl1);
@@ -262,7 +259,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                             4),
                                 DigitInput(
                                     ctrl: ctrl2,
-                                    //currentCtrl: currCtrl,
+                                    obscureText: true,
                                     focusNode: focusNode2,
                                     onChange: (val) {
                                       //validation(ctrl2);
@@ -283,7 +280,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                             4),
                                 DigitInput(
                                     ctrl: ctrl3,
-                                    //currentCtrl: currCtrl,
+                                    obscureText: true,
                                     focusNode: focusNode3,
                                     onChange: (val) {
                                       //validation(ctrl3);
@@ -304,7 +301,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                             4),
                                 DigitInput(
                                     ctrl: ctrl4,
-                                    //currentCtrl: currCtrl,
+                                    obscureText: true,
                                     focusNode: focusNode4,
                                     onChange: (val) {
                                       //validation(ctrl6);

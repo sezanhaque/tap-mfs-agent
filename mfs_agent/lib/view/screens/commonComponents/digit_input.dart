@@ -13,6 +13,7 @@ class DigitInput extends StatefulWidget {
   FocusNode focusNode;
   Function(String) onChange;
   Function onTap;
+  bool obscureText;
 
   DigitInput({
     this.width = 50,
@@ -22,6 +23,7 @@ class DigitInput extends StatefulWidget {
     this.focusNode,
     this.onChange,
     this.onTap,
+    this.obscureText = false,
     Key key,
   }) : super(key: key);
 
@@ -56,14 +58,15 @@ class _DigitInputState extends State<DigitInput> {
         cursorColor: Colors.black,
         style: TextStyle(
             color: Colors.black, fontSize: 22, fontWeight: FontWeight.w400),
-        obscureText: false,
+        obscureText: widget.obscureText,
         decoration: InputDecoration(
           filled: true,
           fillColor: TextFieldFillColor,
           hintText: '',
           hintStyle: TextFieldPlaceholderStyle,
           contentPadding: EdgeInsets.only(
-              left: widget.width / 3, top: widget.height / 2 + 2),
+              left: widget.obscureText ? widget.width / 2.5 : widget.width / 3,
+              top: widget.height / 2 + 2),
           focusedBorder: TextFieldInputBorder(),
           enabledBorder: TextFieldInputBorder(),
         ),
