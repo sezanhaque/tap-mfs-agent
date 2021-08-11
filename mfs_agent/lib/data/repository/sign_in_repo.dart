@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
@@ -18,7 +19,7 @@ class SignInRepo {
       AppConstants.LOGIN_URI,
       {
         "msisdn": phoneNumber,
-        "pin": pin /*base64.encode(utf8.encode(pin))*/,
+        "pin": base64.encode(utf8.encode(pin)),
       },
       headers: {
         'Content-Type': 'application/json; charset=UTF-8',
