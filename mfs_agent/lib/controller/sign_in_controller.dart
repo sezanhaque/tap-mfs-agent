@@ -35,6 +35,7 @@ class SignInController extends GetxController implements GetxService {
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       signInRepo.saveUserToken(response.body["jwt"]);
+      saveUserMobileNumber();
       responseModel = ResponseModel(true, 'successful');
     } else {
       responseModel = ResponseModel(false, response.body["message"]);
@@ -47,6 +48,11 @@ class SignInController extends GetxController implements GetxService {
   void getUserMobileNumber() {
     mobileNumber.value =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+  }
+
+  Future<void> saveUserMobileNumber() async {
+    return await sharedPreferences.setString(
+        AppConstants.USER_MOBILE_NUMBER, mobileNumber.value);
   }
 
   bool isMobileNumberValid() {

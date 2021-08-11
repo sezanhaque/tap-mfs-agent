@@ -24,7 +24,7 @@ class _OfferState extends State<Offer> {
     SizeConfig().init(context);
     return SafeArea(
       child: Scaffold(
-        bottomNavigationBar: BottomNavBar(),
+        //bottomNavigationBar: BottomNavBar(),
         body: SingleChildScrollView(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
@@ -104,7 +104,8 @@ class OfferUnit extends StatelessWidget {
                     //shape: BoxShape.circle,
                     borderRadius: BorderRadius.circular(6),
                     image: DecorationImage(
-                        image: AssetImage(ImageConstants.offer), fit: BoxFit.scaleDown),
+                        image: AssetImage(ImageConstants.offer),
+                        fit: BoxFit.scaleDown),
                   ),
                 ),
                 SizedBox(

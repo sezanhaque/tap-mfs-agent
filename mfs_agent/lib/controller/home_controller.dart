@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/home_repo.dart';
-import 'package:mfs_agent/data/repository/registration_repo.dart';
 
 class HomeController extends GetxController implements GetxService {
   final HomeRepo homeRepo;
