@@ -242,7 +242,7 @@ class _SignInScreenState extends State<SignInScreen> {
                               children: [
                                 DigitInput(
                                     ctrl: ctrl1,
-                                    //currentCtrl: currCtrl,
+                                    obscureText: true,
                                     focusNode: focusNode1,
                                     onChange: (val) {
                                       //validation(ctrl1);
@@ -259,7 +259,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                             4),
                                 DigitInput(
                                     ctrl: ctrl2,
-                                    //currentCtrl: currCtrl,
+                                    obscureText: true,
                                     focusNode: focusNode2,
                                     onChange: (val) {
                                       //validation(ctrl2);
@@ -280,7 +280,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                             4),
                                 DigitInput(
                                     ctrl: ctrl3,
-                                    //currentCtrl: currCtrl,
+                                    obscureText: true,
                                     focusNode: focusNode3,
                                     onChange: (val) {
                                       //validation(ctrl3);
@@ -301,7 +301,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                             4),
                                 DigitInput(
                                     ctrl: ctrl4,
-                                    //currentCtrl: currCtrl,
+                                    obscureText: true,
                                     focusNode: focusNode4,
                                     onChange: (val) {
                                       //validation(ctrl6);
