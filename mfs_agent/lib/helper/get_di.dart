@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/auth_controller.dart';
+import 'package:mfs_agent/controller/home_controller.dart';
 import 'package:mfs_agent/controller/localization_controller.dart';
 import 'package:mfs_agent/controller/notification_controller.dart';
 import 'package:mfs_agent/controller/order_controller.dart';
@@ -14,6 +15,7 @@ import 'package:mfs_agent/controller/user_status_controller.dart';
 import 'package:mfs_agent/data/api/api_client.dart';
 import 'package:mfs_agent/data/model/response/language_model.dart';
 import 'package:mfs_agent/data/repository/auth_repo.dart';
+import 'package:mfs_agent/data/repository/home_repo.dart';
 import 'package:mfs_agent/data/repository/language_repo.dart';
 import 'package:mfs_agent/data/repository/notification_repo.dart';
 import 'package:mfs_agent/data/repository/order_repo.dart';
@@ -40,6 +42,8 @@ Future<Map<String, Map<String, String>>> init() async {
       () => SignInRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
   Get.lazyPut(() =>
       RegistrationRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
+  Get.lazyPut(
+      () => HomeRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
 
   Get.lazyPut(() => LanguageRepo());
   Get.lazyPut(
@@ -58,6 +62,7 @@ Future<Map<String, Map<String, String>>> init() async {
         sharedPreferences: Get.find(),
       ));
   Get.lazyPut(() => RegistrationController(regRepo: Get.find()));
+  Get.lazyPut(() => HomeController(homeRepo: Get.find()));
 
   Get.lazyPut(() => LocalizationController(sharedPreferences: Get.find()));
   Get.lazyPut(() => AuthController(authRepo: Get.find()));

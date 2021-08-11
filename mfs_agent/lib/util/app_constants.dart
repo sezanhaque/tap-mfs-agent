@@ -23,6 +23,8 @@ class AppConstants {
 
   static const String REGISTRATION_URI = '/async_registration';
 
+  static const String BALANCE_CHECK = '/check_balance';
+
   //old Project API URLS
   static const String CONFIG_URI = '/api/v1/config';
   static const String FORGET_PASSWORD_URI =

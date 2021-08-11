@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:mfs_agent/controller/home_controller.dart';
+import 'package:mfs_agent/controller/sign_in_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
@@ -24,185 +26,196 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     return SafeArea(
-      child: Scaffold(
-        appBar: AppBar(
-          backgroundColor: Colors.white,
-          elevation: 3,
-          toolbarHeight: 60,
-          leading: Padding(
-            padding: EdgeInsets.only(left: 20),
-            child: Container(
-              height: getProportionateScreenHeight(70),
-              width: getProportionateScreenHeight(60),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.all(Radius.circular(10)),
-                image: DecorationImage(
-                  image: AssetImage(ImageConstants.logo_tap),
-                  fit: BoxFit.scaleDown,
+      child: GetBuilder<HomeController>(
+        builder: (homeController) {
+          return Scaffold(
+            appBar: AppBar(
+              backgroundColor: Colors.white,
+              elevation: 3,
+              toolbarHeight: 60,
+              leading: Padding(
+                padding: EdgeInsets.only(left: 20),
+                child: Container(
+                  height: getProportionateScreenHeight(70),
+                  width: getProportionateScreenHeight(60),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.all(Radius.circular(10)),
+                    image: DecorationImage(
+                      image: AssetImage(ImageConstants.logo_tap),
+                      fit: BoxFit.scaleDown,
+                    ),
+                  ),
                 ),
               ),
-            ),
-          ),
-          actions: <Widget>[
-            IconButton(
-              padding: EdgeInsets.zero,
-              icon: Icon(
-                Icons.notifications_none,
-                color: PrimaryColor,
-              ),
-              onPressed: () {
-                Get.toNamed(RouteHelper.getNotificationRoute());
-              },
-            ),
-            IconButton(
-              padding: EdgeInsets.zero,
-              icon: Icon(
-                Icons.format_align_right,
-                color: Color(0xFFB4B3B3),
-              ),
-              onPressed: () {},
-            ),
-          ],
-        ),
-        bottomNavigationBar: BottomNavBar(),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.only(
-                left: AppLeftPadding, right: AppRightPadding, top: 30),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      height: 40,
-                      width: 40,
-                      padding: EdgeInsets.all(1.5),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        border: Border.all(
-                          //width: 1.5,
-                          color: SubTextColor,
-                        ),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        Icons.qr_code_2,
-                        //color: PrimaryColor,
-                        size: 25,
-                      ),
-                    ),
-                    SizedBox(
-                      width: 10,
-                    ),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          TitleText(
-                            text:
-                                showBalance ? '৳ 40,345' : 'মায়ের দোয়া টেলিকম',
-                            fontSize: 22,
-                            fontHeight: 1,
-                          ),
-                          TitleText(
-                            text: showBalance
-                                ? 'আজকের উত্তোলনযোগ্য ব্যালেন্স'
-                                : 'ব্যালেন্স চেক করতে এখানে ট্যাপ করুন',
-                            fontSize: 14,
-                            fontHeight: 1,
-                            color: SubTextColor,
-                          ),
-                        ],
-                      ),
-                    ),
-                    GestureDetector(
-                      child: Container(
-                        height: 40,
-                        width: 40,
-                        decoration: BoxDecoration(
-                          image: DecorationImage(
-                              image: AssetImage(showBalance
-                                  ? ImageConstants.click_border
-                                  : ImageConstants.click),
-                              fit: BoxFit.scaleDown),
-                        ),
-                      ),
-                      onTap: () {
-                        setState(() {
-                          showBalance = !showBalance;
-                        });
-                      },
-                    ),
-                  ],
+              actions: <Widget>[
+                IconButton(
+                  padding: EdgeInsets.zero,
+                  icon: Icon(
+                    Icons.notifications_none,
+                    color: PrimaryColor,
+                  ),
+                  onPressed: () {
+                    Get.toNamed(RouteHelper.getNotificationRoute());
+                  },
                 ),
-                SizedBox(
-                  height: 20,
-                ),
-                Container(
-                  height: .2,
-                  color: SubTextColor,
-                ),
-                SizedBox(
-                  height: 25,
-                ),
-                GridRow(
-                  text1: 'কাস্টমার রেজিস্ট্রেশন',
-                  text2: 'ক্যাশ ইন',
-                  color1: GridColor1,
-                  color2: GridColor2,
-                  path1: ImageConstants.customer_reg,
-                  path2: ImageConstants.cashin,
-                ),
-                SizedBox(
-                  height: 20,
-                ),
-                GridRow(
-                  text1: 'বি২বি',
-                  text2: 'বিল পে',
-                  color1: GridColor3,
-                  color2: GridColor4,
-                  path1: ImageConstants.b2b,
-                  path2: ImageConstants.bill_pay,
-                ),
-                SizedBox(
-                  height: 20,
-                ),
-                Container(
-                  height: .2,
-                  color: SubTextColor,
-                ),
-                SizedBox(
-                  height: 20,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SmallerGridUnit(
-                      text: 'ফান্ড ট্রান্সফার',
-                      color: GridColor5,
-                      path: ImageConstants.fundtransfer,
-                    ),
-                    SmallerGridUnit(
-                      text: 'টপ আপ',
-                      color: GridColor6,
-                      path: ImageConstants.topup,
-                    ),
-                    SmallerGridUnit(
-                      text: 'অ্যাড মানি',
-                      color: GridColor7,
-                      path: ImageConstants.add_money,
-                    ),
-                  ],
+                IconButton(
+                  padding: EdgeInsets.zero,
+                  icon: Icon(
+                    Icons.format_align_right,
+                    color: Color(0xFFB4B3B3),
+                  ),
+                  onPressed: () {},
                 ),
               ],
             ),
-          ),
-        ),
+            bottomNavigationBar: BottomNavBar(),
+            body: SingleChildScrollView(
+              child: Padding(
+                padding: EdgeInsets.only(
+                    left: AppLeftPadding, right: AppRightPadding, top: 30),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          height: 40,
+                          width: 40,
+                          padding: EdgeInsets.all(1.5),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            border: Border.all(
+                              //width: 1.5,
+                              color: SubTextColor,
+                            ),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Icons.qr_code_2,
+                            //color: PrimaryColor,
+                            size: 25,
+                          ),
+                        ),
+                        SizedBox(
+                          width: 10,
+                        ),
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              showBalance
+                                  ? Obx(() => TitleText(
+                                        text:
+                                            "৳ ${homeController.availableBalance}",
+                                        fontSize: 22,
+                                        fontHeight: 1,
+                                      ))
+                                  : TitleText(
+                                      text: 'মায়ের দোয়া টেলিকম',
+                                      fontSize: 22,
+                                      fontHeight: 1,
+                                    ),
+                              TitleText(
+                                text: showBalance
+                                    ? 'আজকের উত্তোলনযোগ্য ব্যালেন্স'
+                                    : 'ব্যালেন্স চেক করতে এখানে ট্যাপ করুন',
+                                fontSize: 14,
+                                fontHeight: 1,
+                                color: SubTextColor,
+                              ),
+                            ],
+                          ),
+                        ),
+                        GestureDetector(
+                          child: Container(
+                            height: 40,
+                            width: 40,
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                  image: AssetImage(showBalance
+                                      ? ImageConstants.click_border
+                                      : ImageConstants.click),
+                                  fit: BoxFit.scaleDown),
+                            ),
+                          ),
+                          onTap: () {
+                            setState(() {
+                              if (!showBalance) homeController.checkBalance();
+                              showBalance = !showBalance;
+                            });
+                          },
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    Container(
+                      height: .2,
+                      color: SubTextColor,
+                    ),
+                    SizedBox(
+                      height: 25,
+                    ),
+                    GridRow(
+                      text1: 'কাস্টমার রেজিস্ট্রেশন',
+                      text2: 'ক্যাশ ইন',
+                      color1: GridColor1,
+                      color2: GridColor2,
+                      path1: ImageConstants.customer_reg,
+                      path2: ImageConstants.cashin,
+                    ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    GridRow(
+                      text1: 'বি২বি',
+                      text2: 'বিল পে',
+                      color1: GridColor3,
+                      color2: GridColor4,
+                      path1: ImageConstants.b2b,
+                      path2: ImageConstants.bill_pay,
+                    ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    Container(
+                      height: .2,
+                      color: SubTextColor,
+                    ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SmallerGridUnit(
+                          text: 'ফান্ড ট্রান্সফার',
+                          color: GridColor5,
+                          path: ImageConstants.fundtransfer,
+                        ),
+                        SmallerGridUnit(
+                          text: 'টপ আপ',
+                          color: GridColor6,
+                          path: ImageConstants.topup,
+                        ),
+                        SmallerGridUnit(
+                          text: 'অ্যাড মানি',
+                          color: GridColor7,
+                          path: ImageConstants.add_money,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }
