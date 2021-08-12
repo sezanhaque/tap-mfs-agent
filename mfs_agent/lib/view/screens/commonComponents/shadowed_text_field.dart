@@ -10,6 +10,7 @@ class ShadowedTextField extends StatefulWidget {
   FocusNode focusNode;
   TextInputType keyboardType;
   bool isError;
+  bool canEdit;
 
   ShadowedTextField({
     this.hintText,
@@ -18,6 +19,7 @@ class ShadowedTextField extends StatefulWidget {
     this.focusNode,
     this.keyboardType = TextInputType.number,
     this.isError = false,
+    this.canEdit = true,
     Key key,
   }) : super(key: key);
 
@@ -51,6 +53,8 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
         cursorColor: Colors.black,
         style: TextFieldTextStyle,
         obscureText: false,
+        enabled: widget.canEdit,
+        readOnly: !widget.canEdit,
         decoration: InputDecoration(
           filled: true,
           fillColor: TextFieldFillColor,

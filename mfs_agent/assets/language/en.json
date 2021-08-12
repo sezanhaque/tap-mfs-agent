@@ -19,6 +19,7 @@
   "sign_in_to_tap_agent_account": "Sign in to your Tap Agent account.",
   "forgot_pin_call_customer_care": "Forgot your pin? Call to customer care.",
   "show_pin_number": "Show PIN Number",
+  "hide_pin_number": "Hide PIN Number",
   "tap_agent": "Welcome to",
   "welcome_to": "Tap Agent",
   "enter_your_desired_pin": "Enter your Desired PIN",
@@ -40,6 +41,7 @@
   "pin_number": "PIN Number",
   "reg_first_step_failed_msg": "Due to some technical issues, we were unable to create your agent account. Please enter PIN to try again.",
   "enter_pin_again": "Enter PIN Again.",
+  "pin_error_msg": "Enter 4 Digit PIN.",
 
 
 

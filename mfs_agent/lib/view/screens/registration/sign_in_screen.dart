@@ -64,11 +64,14 @@ class _SignInScreenState extends State<SignInScreen> {
     return SafeArea(
       child: GetBuilder<SignInController>(
         builder: (signinController) {
-          if (!widget.userPhoneNumber.isBlank) {
-            signinController.mobileNumber.value = widget.userPhoneNumber;
-            ctrl0.text = signinController.mobileNumber.value;
-          } else
-            signinController.getUserMobileNumber();
+          if (widget.userPhoneNumber.isBlank) {
+            signinController.mobileNumber =
+                signinController.getUserMobileNumber();
+            ctrl0.text = signinController.mobileNumber;
+          } else {
+            signinController.mobileNumber = widget.userPhoneNumber;
+            ctrl0.text = signinController.mobileNumber;
+          }
 
           return Scaffold(
             resizeToAvoidBottomInset: true,
@@ -81,9 +84,10 @@ class _SignInScreenState extends State<SignInScreen> {
                       ? FooterButton(
                           title: 'sign_in'.tr,
                           onPress: () {
-                            if (signinController.isMobileNumberValid()) {
+                            signinController.mobileNumber = ctrl0.text;
+                            if (signinController.isInputsValid(getPin())) {
                               signinController
-                                  .login(signinController.mobileNumber.value,
+                                  .login(signinController.mobileNumber,
                                       getPin())
                                   .then((status) async {
                                 if (status.isSuccess) {
@@ -94,8 +98,8 @@ class _SignInScreenState extends State<SignInScreen> {
                                 }
                               });
                             } else
-                              showCustomSnackBar(signinController
-                                  .mobileNumberValidationError.value);
+                              showCustomSnackBar(
+                                  signinController.errorMessage.value);
                           },
                         )
                       : Center(child: CircularProgressIndicator()),
@@ -190,21 +194,30 @@ class _SignInScreenState extends State<SignInScreen> {
                           SizedBox(
                             height: 10,
                           ),
+                          /*Obx(
+                            () => */
                           ShadowedTextField(
+                            canEdit: false,
                             ctrl: ctrl0,
-                            focusNode: focusNode0,
                             hintText: '',
-                            onChange: (value) =>
-                                signinController.mobileNumber.value = value,
+                            onChange: (value) {
+                              /*ctrl0.text = value;*/
+                              /*ctrl0.text = value;
+                              ctrl0.selection = TextSelection.fromPosition(
+                                  TextPosition(offset: ctrl0.text.length));
+                              showCustomSnackBar(ctrl0.text);
+                              signinController.mobileNumber = value;*/
+                              signinController.mobileNumber = value;
+                            },
                           ),
+                          //),
                           SizedBox(
                             height: 15,
                           ),
                           Obx(
                             () => signinController.shouldShowError.value
                                 ? Text(
-                                    signinController
-                                        .mobileNumberValidationError.value,
+                                    signinController.errorMessage.value,
                                     style: TextStyle(
                                         color: ErrorColor,
                                         fontWeight: FontWeight.w300,
@@ -224,11 +237,19 @@ class _SignInScreenState extends State<SignInScreen> {
                                 fontSize: 18,
                                 fontHeight: 1,
                               ),
-                              TitleText(
-                                text: 'show_pin_number'.tr,
-                                fontSize: 16,
-                                fontHeight: 1,
-                                color: PrimaryColor,
+                              Obx(
+                                () => TitleText(
+                                  text: signinController.obscurePin.value
+                                      ? 'show_pin_number'.tr
+                                      : 'hide_pin_number'.tr,
+                                  fontSize: 16,
+                                  fontHeight: 1,
+                                  color: PrimaryColor,
+                                  onPress: () {
+                                    signinController.obscurePin.value =
+                                        !signinController.obscurePin.value;
+                                  },
+                                ),
                               ),
                             ],
                           ),
@@ -236,89 +257,96 @@ class _SignInScreenState extends State<SignInScreen> {
                             height: 10,
                           ),
                           Container(
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                DigitInput(
-                                    ctrl: ctrl1,
-                                    obscureText: true,
-                                    focusNode: focusNode1,
-                                    onChange: (val) {
-                                      //validation(ctrl1);
-                                      if (ctrl1.text.length != 0) {
-                                        FocusScope.of(context)
-                                            .requestFocus(focusNode2);
-                                        textSelection(ctrl2);
-                                      }
-                                    },
-                                    onTap: () => textSelection(ctrl1),
-                                    height: SizeConfig.screenHeight * 0.07,
-                                    width:
-                                        (SizeConfig.screenWidth - (40 + 120)) /
-                                            4),
-                                DigitInput(
-                                    ctrl: ctrl2,
-                                    obscureText: true,
-                                    focusNode: focusNode2,
-                                    onChange: (val) {
-                                      //validation(ctrl2);
-                                      if (ctrl2.text.length == 0) {
-                                        FocusScope.of(context)
-                                            .requestFocus(focusNode1);
-                                        textSelection(ctrl1);
-                                      } else {
-                                        FocusScope.of(context)
-                                            .requestFocus(focusNode3);
-                                        textSelection(ctrl3);
-                                      }
-                                    },
-                                    onTap: () => textSelection(ctrl2),
-                                    height: SizeConfig.screenHeight * 0.07,
-                                    width:
-                                        (SizeConfig.screenWidth - (40 + 120)) /
-                                            4),
-                                DigitInput(
-                                    ctrl: ctrl3,
-                                    obscureText: true,
-                                    focusNode: focusNode3,
-                                    onChange: (val) {
-                                      //validation(ctrl3);
-                                      if (ctrl3.text.length == 0) {
-                                        FocusScope.of(context)
-                                            .requestFocus(focusNode2);
-                                        textSelection(ctrl2);
-                                      } else {
-                                        FocusScope.of(context)
-                                            .requestFocus(focusNode4);
-                                        textSelection(ctrl4);
-                                      }
-                                    },
-                                    onTap: () => textSelection(ctrl3),
-                                    height: SizeConfig.screenHeight * 0.07,
-                                    width:
-                                        (SizeConfig.screenWidth - (40 + 120)) /
-                                            4),
-                                DigitInput(
-                                    ctrl: ctrl4,
-                                    obscureText: true,
-                                    focusNode: focusNode4,
-                                    onChange: (val) {
-                                      //validation(ctrl6);
-                                      if (ctrl4.text.length == 0) {
-                                        FocusScope.of(context)
-                                            .requestFocus(focusNode3);
-                                        textSelection(ctrl3);
-                                      } else {
-                                        FocusScope.of(context).unfocus();
-                                      }
-                                    },
-                                    onTap: () => textSelection(ctrl4),
-                                    height: SizeConfig.screenHeight * 0.07,
-                                    width:
-                                        (SizeConfig.screenWidth - (40 + 120)) /
-                                            4),
-                              ],
+                            child: Obx(
+                              () => Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  DigitInput(
+                                      ctrl: ctrl1,
+                                      obscureText:
+                                          signinController.obscurePin.value,
+                                      focusNode: focusNode1,
+                                      onChange: (val) {
+                                        //validation(ctrl1);
+                                        if (ctrl1.text.length != 0) {
+                                          FocusScope.of(context)
+                                              .requestFocus(focusNode2);
+                                          textSelection(ctrl2);
+                                        }
+                                      },
+                                      onTap: () => textSelection(ctrl1),
+                                      height: SizeConfig.screenHeight * 0.07,
+                                      width: (SizeConfig.screenWidth -
+                                              (40 + 120)) /
+                                          4),
+                                  DigitInput(
+                                      ctrl: ctrl2,
+                                      obscureText:
+                                          signinController.obscurePin.value,
+                                      focusNode: focusNode2,
+                                      onChange: (val) {
+                                        //validation(ctrl2);
+                                        if (ctrl2.text.length == 0) {
+                                          FocusScope.of(context)
+                                              .requestFocus(focusNode1);
+                                          textSelection(ctrl1);
+                                        } else {
+                                          FocusScope.of(context)
+                                              .requestFocus(focusNode3);
+                                          textSelection(ctrl3);
+                                        }
+                                      },
+                                      onTap: () => textSelection(ctrl2),
+                                      height: SizeConfig.screenHeight * 0.07,
+                                      width: (SizeConfig.screenWidth -
+                                              (40 + 120)) /
+                                          4),
+                                  DigitInput(
+                                      ctrl: ctrl3,
+                                      obscureText:
+                                          signinController.obscurePin.value,
+                                      focusNode: focusNode3,
+                                      onChange: (val) {
+                                        //validation(ctrl3);
+                                        if (ctrl3.text.length == 0) {
+                                          FocusScope.of(context)
+                                              .requestFocus(focusNode2);
+                                          textSelection(ctrl2);
+                                        } else {
+                                          FocusScope.of(context)
+                                              .requestFocus(focusNode4);
+                                          textSelection(ctrl4);
+                                        }
+                                      },
+                                      onTap: () => textSelection(ctrl3),
+                                      height: SizeConfig.screenHeight * 0.07,
+                                      width: (SizeConfig.screenWidth -
+                                              (40 + 120)) /
+                                          4),
+                                  DigitInput(
+                                      ctrl: ctrl4,
+                                      obscureText:
+                                          signinController.obscurePin.value,
+                                      focusNode: focusNode4,
+                                      onChange: (val) {
+                                        //validation(ctrl6);
+                                        if (ctrl4.text.length == 0) {
+                                          FocusScope.of(context)
+                                              .requestFocus(focusNode3);
+                                          textSelection(ctrl3);
+                                        } else {
+                                          FocusScope.of(context).unfocus();
+                                        }
+                                      },
+                                      onTap: () => textSelection(ctrl4),
+                                      height: SizeConfig.screenHeight * 0.07,
+                                      width: (SizeConfig.screenWidth -
+                                              (40 + 120)) /
+                                          4),
+                                ],
+                              ),
                             ),
                           ),
                           SizedBox(
