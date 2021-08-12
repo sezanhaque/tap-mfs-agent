@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:camera/camera.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +14,7 @@ import 'package:mfs_agent/theme/dark_theme.dart';
 import 'package:mfs_agent/theme/light_theme.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/messages.dart';
+import 'package:mfs_agent/view/screens/registration/camera_screen.dart';
 import 'package:url_strategy/url_strategy.dart';
 
 import 'helper/get_di.dart' as di;
@@ -23,6 +25,7 @@ final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
 Future<void> main() async {
   setPathUrlStrategy();
   WidgetsFlutterBinding.ensureInitialized();
+  final cameras = await availableCameras();
   await Firebase.initializeApp();
   Map<String, Map<String, String>> _languages = await di.init();
 
@@ -39,13 +42,14 @@ Future<void> main() async {
     }
   } catch (e) {}
 
-  runApp(MyApp(languages: _languages));
+  runApp(MyApp(languages: _languages, cameras: cameras));
 }
 
 class MyApp extends StatelessWidget {
   final Map<String, Map<String, String>> languages;
+  final List<CameraDescription> cameras;
 
-  MyApp({@required this.languages});
+  MyApp({@required this.languages, @required this.cameras});
 
   @override
   Widget build(BuildContext context) {
@@ -62,10 +66,11 @@ class MyApp extends StatelessWidget {
               translations: Messages(languages: languages),
               fallbackLocale: Locale(AppConstants.languages[0].languageCode,
                   AppConstants.languages[0].countryCode),
-              initialRoute: RouteHelper.getSplashRoute(),
+              //initialRoute: RouteHelper.getRegistrationNidPinRoute(),
               getPages: RouteHelper.routes,
               defaultTransition: Transition.topLevel,
               transitionDuration: Duration(milliseconds: 500),
+              home: CameraScreen(cameras: cameras),
             );
           },
         );
