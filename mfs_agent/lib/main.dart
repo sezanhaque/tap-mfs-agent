@@ -17,6 +17,7 @@ import 'package:mfs_agent/util/messages.dart';
 import 'package:mfs_agent/view/screens/auth/registration/camera_screen_nid.dart';
 import 'package:mfs_agent/view/screens/auth/registration/camera_screen_nid_back.dart';
 import 'package:mfs_agent/view/screens/auth/registration/camera_screen_selfie.dart';
+import 'package:mfs_agent/view/screens/auth/registration/camera_screen_tin.dart';
 import 'package:url_strategy/url_strategy.dart';
 
 import 'helper/get_di.dart' as di;
@@ -72,7 +73,7 @@ class MyApp extends StatelessWidget {
               getPages: RouteHelper.routes,
               defaultTransition: Transition.topLevel,
               transitionDuration: Duration(milliseconds: 500),
-              home: CameraScreenSelfie(cameras: cameras),
+              home: CameraScreenTin(cameras: cameras),
             );
           },
         );
