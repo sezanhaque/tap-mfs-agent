@@ -9,6 +9,7 @@ import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
+import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
@@ -52,6 +53,7 @@ class _CameraScreenState extends State<CameraScreen> {
 
   @override
   Widget build(BuildContext context) {
+    SizeConfig().init(context);
     return SafeArea(
       child: GetBuilder<RegistrationController>(
         builder: (regController) {
@@ -60,22 +62,17 @@ class _CameraScreenState extends State<CameraScreen> {
               alignment: FractionalOffset.center,
               children: [
                 new Positioned.fill(
-                  child: new AspectRatio(
-                    aspectRatio: 3 / 2,
-                    /*_controller.value.aspectRatio,*/
-                    child: FutureBuilder<void>(
-                      future: _initializeControllerFuture,
-                      builder: (context, snapshot) {
-                        if (snapshot.connectionState == ConnectionState.done) {
-                          // If the Future is complete, display the preview.
-                          return CameraPreview(_controller);
-                        } else {
-                          // Otherwise, display a loading indicator.
-                          return const Center(
-                              child: CircularProgressIndicator());
-                        }
-                      },
-                    ),
+                  child: FutureBuilder<void>(
+                    future: _initializeControllerFuture,
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.done) {
+                        // If the Future is complete, display the preview.
+                        return CameraPreview(_controller);
+                      } else {
+                        // Otherwise, display a loading indicator.
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                    },
                   ),
                 ),
                 new IgnorePointer(
@@ -86,122 +83,128 @@ class _CameraScreenState extends State<CameraScreen> {
                     ),
                   ),
                 ),
-                Positioned(
-                  top: 0,
-                  left: 0,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.only(
-                          left: AppLeftPadding,
-                          right: AppRightPadding,
-                          top: 40,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                Align(
+                  alignment: Alignment.topLeft,
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      left: AppLeftPadding,
+                      right: AppRightPadding,
+                      top: 40,
+                    ),
+                    child: CustomIconButton(
+                      icon: Icons.arrow_back,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.topCenter,
+                  child: Container(
+                    width: double.infinity,
+                    height: SizeConfig.screenHeight, //* .3, // 180.0,
+                    padding: EdgeInsets.all(20.0),
+                    //color: Color.fromRGBO(00, 00, 00, 0.7),
+                    child: Align(
+                      alignment: Alignment.center,
+                      child: Material(
+                        color: Colors.transparent,
+                        child: Column(
                           children: [
-                            CustomIconButton(
-                              icon: Icons.arrow_back,
+                            SizedBox(
+                              height: (SizeConfig.screenWidth) * 0.2,
+                            ),
+                            Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(6),
+                                color: Colors.grey,
+                              ),
+                              padding: EdgeInsets.symmetric(
+                                vertical: 10,
+                                horizontal: 50,
+                              ),
+                              child: RichText(
+                                text: TextSpan(
+                                  text: 'Step 1: Take a photo of the\n',
+                                  style: RichTextNormaStyle,
+                                  children: [
+                                    TextSpan(
+                                        text: 'front portion ',
+                                        style: RichTextBoldStyle),
+                                    TextSpan(
+                                        text: 'of your NID card ',
+                                        style: RichTextNormaStyle),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            SizedBox(
+                              height: 30,
+                            ),
+                            TitleText(
+                              text: 'Tap to focus',
+                              color: Colors.white,
+                            ),
+                            SizedBox(
+                              height: (SizeConfig.screenWidth) * 0.7,
+                            ),
+                            TitleText(
+                              text: 'Place your NID card within the frame',
                               color: Colors.white,
                             ),
                           ],
                         ),
                       ),
-                      SizedBox(
-                        height: 30,
-                      ),
-                      Padding(
-                        padding: EdgeInsets.only(
-                          left: 50,
-                          right: 50,
-                        ),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(6),
-                            color: Colors.grey,
-                          ),
-                          padding: EdgeInsets.symmetric(
-                            vertical: 10,
-                            horizontal: 50,
-                          ),
-                          child: TitleText(
-                            text:
-                                "Step 1: Take a photo of the\n front portion of your NID card",
-                            fontSize: 14,
-                            color: Colors.black,
-                          ),
-                        ),
-                      ),
-                      SizedBox(
-                        height: 30,
-                      ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal:
-                              MediaQuery.of(context).size.width / 2 - 50,
-                          //vertical: 50,
-                        ),
-                        child: TitleText(
-                          text: 'Tap to focus',
-                          color: Colors.white,
-                        ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.only(
-                          top: (250 +
-                              (MediaQuery.of(context).size.width - 100) * 0.01),
-                          left: 60,
-                        ),
-                        child: TitleText(
-                          text: 'Place your NID card within the frame',
-                          color: Colors.white,
-                        ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.only(
-                          top: (150 +
-                              (MediaQuery.of(context).size.width - 100) * 0.01),
-                          left: 150,
-                        ),
-                        child: Obx(
-                          () => regController.isCameraInProcess.value
-                              ? CircularProgressIndicator()
-                              : InkWell(
-                                  onTap: () {
-                                    captureImage(regController);
-                                  },
-                                  child: Container(
-                                    height: 70,
-                                    width: 70,
-                                    padding: EdgeInsets.all(1.5),
-                                    decoration: BoxDecoration(
-                                      color: Colors.red,
-                                      border: Border.all(
-                                        //width: 1.5,
-                                        color: Colors.white,
-                                        width: 5,
+                    ),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Container(
+                    width: double.infinity,
+                    height: SizeConfig.screenHeight * .2, // 180.0,
+                    padding: EdgeInsets.all(20.0),
+                    //color: Color.fromRGBO(00, 00, 00, 0.7),
+                    child: Align(
+                      alignment: Alignment.center,
+                      child: Material(
+                        color: Colors.transparent,
+                        child: Column(
+                          children: [
+                            Obx(
+                              () => regController.isCameraInProcess.value
+                                  ? CircularProgressIndicator()
+                                  : GestureDetector(
+                                      onTap: () {
+                                        captureImage(regController);
+                                      },
+                                      child: Container(
+                                        height:
+                                            getProportionateScreenHeight(70),
+                                        width: getProportionateScreenHeight(70),
+                                        padding: EdgeInsets.all(1.5),
+                                        decoration: BoxDecoration(
+                                          color: Colors.red,
+                                          border: Border.all(
+                                            //width: 1.5,
+                                            color: Colors.white,
+                                            width: 5,
+                                          ),
+                                          shape: BoxShape.circle,
+                                        ),
                                       ),
-                                      shape: BoxShape.circle,
                                     ),
-                                  ),
-                                ),
+                            ),
+                            SizedBox(
+                              height: 10,
+                            ),
+                            TitleText(
+                              text: 'Tap to take a photo',
+                              color: Colors.white,
+                            ),
+                          ],
                         ),
                       ),
-                      Padding(
-                        padding: EdgeInsets.only(
-                          top: (00 +
-                              (MediaQuery.of(context).size.width - 100) * 0.01),
-                          left: 120,
-                        ),
-                        child: TitleText(
-                          text: 'Tap to take a photo',
-                          color: Colors.white,
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
               ],
