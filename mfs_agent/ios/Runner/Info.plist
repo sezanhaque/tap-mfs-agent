@@ -51,5 +51,11 @@
 		<false/>
 		<key>UIStatusBarHidden</key>
 		<false/>
+
+		<key>NSCameraUsageDescription</key>
+        <string>TAP Agent needs Camera permission to capture Selfie and photos of Documents.</string>
+
+        <key>NSPhotoLibraryUsageDescription </key>
+        <string>Can I use the mic please?</string>
 	</dict>
 </plist>
