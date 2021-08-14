@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:mfs_agent/view/screens/auth/registration/pin_input_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_first_step_success_screen.dart';
+import 'package:mfs_agent/view/screens/auth/registration/reg_image_preview_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_second_step_start_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/technical_error_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/operator_selection_screen.dart';
@@ -48,6 +49,7 @@ class RouteHelper {
   static const String pinInputForRegistration = '/pin-input-for-registration';
   static const String regFirstStepComplete = '/reg-first-step-complete';
   static const String registrationStart = '/registartion-start';
+  static const String registrationImagePreview = '/registartion-image-preview';
   static const String registrationNidPin = '/registartion-nid-pin';
   static const String technicalError = '/technical-error';
   static const String nidInfo = '/nid-info';
@@ -88,6 +90,9 @@ class RouteHelper {
       '$regFirstStepComplete?message=$message&buttonTitle=$buttonTitle&fromPage=$fromPage';
 
   static String getRegSecondStepStartScreen() => '$registrationStart';
+
+  static String getRegImagePreviewRoute(String imageType) =>
+      '$registrationImagePreview?imageType=$imageType';
 
   static String getRegistrationNidPinRoute() => '$registrationNidPin';
 
@@ -156,6 +161,12 @@ class RouteHelper {
       ),
     ),
     GetPage(name: registrationStart, page: () => RegSecondStepStartScreen()),
+    GetPage(
+      name: registrationImagePreview,
+      page: () => RegistrationImagePreviewScreen(
+        imageType: Get.parameters['imageType'],
+      ),
+    ),
     GetPage(name: registrationNidPin, page: () => RegistrationNid()),
     GetPage(
       name: technicalError,

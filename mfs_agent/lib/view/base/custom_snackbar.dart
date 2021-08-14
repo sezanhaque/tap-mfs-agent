@@ -1,8 +1,9 @@
-import 'package:mfs_agent/util/dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mfs_agent/util/dimensions.dart';
 
 void showCustomSnackBar(String message, {bool isError = true}) {
+  if (message == null || message.isBlank) message = " ";
   Get.showSnackbar(GetBar(
     backgroundColor: isError ? Colors.red : Colors.green,
     message: message,

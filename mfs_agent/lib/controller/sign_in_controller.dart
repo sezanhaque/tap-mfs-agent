@@ -18,15 +18,11 @@ class SignInController extends GetxController implements GetxService {
 
   bool get isLoading => _isLoading;
 
-  var mobileNumber = "".obs;
-  var mobileNumberValidationError = "".obs;
+  var mobileNumber = "";
+  var errorMessage = "".obs;
   var shouldShowError = false.obs;
 
-  @override
-  void onInit() {
-    //getUserMobileNumber();
-    super.onInit();
-  }
+  var obscurePin = true.obs;
 
   Future<ResponseModel> login(String phoneNUmber, String pin) async {
     _isLoading = true;
@@ -45,27 +41,29 @@ class SignInController extends GetxController implements GetxService {
     return responseModel;
   }
 
-  void getUserMobileNumber() {
-    mobileNumber.value =
-        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+  String getUserMobileNumber() {
+    return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
   }
 
   Future<void> saveUserMobileNumber() async {
     return await sharedPreferences.setString(
-        AppConstants.USER_MOBILE_NUMBER, mobileNumber.value);
+        AppConstants.USER_MOBILE_NUMBER, mobileNumber);
   }
 
-  bool isMobileNumberValid() {
-    if (mobileNumber.value == null) {
-      mobileNumberValidationError.value = 'mobile_number_error_msg'.tr;
+  bool isInputsValid(String pin) {
+    if (mobileNumber == null) {
+      errorMessage.value = 'mobile_number_error_msg'.tr;
       shouldShowError.value = true;
       return false;
-    } else if (mobileNumber.value.length != 11) {
-      mobileNumberValidationError.value = 'mobile_number_error_msg'.tr;
+    } else if (mobileNumber.length != 11) {
+      errorMessage.value = 'mobile_number_error_msg'.tr;
       shouldShowError.value = true;
+      return false;
+    } else if(pin == null || pin.length !=4){
+      errorMessage.value = 'pin_error_msg'.tr;
       return false;
     }
-    mobileNumberValidationError.value = "";
+    errorMessage.value = "";
     shouldShowError.value = false;
     return true;
   }

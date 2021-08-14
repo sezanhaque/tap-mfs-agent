@@ -14,6 +14,14 @@ class SplashRepo {
     return _response;
   }
 
+  String getUserMobileNumber() {
+    return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+  }
+
+  bool isLoggedIn() {
+    return sharedPreferences.containsKey(AppConstants.TOKEN);
+  }
+
   Future<bool> initSharedData() {
     if(!sharedPreferences.containsKey(AppConstants.THEME)) {
       return sharedPreferences.setBool(AppConstants.THEME, false);

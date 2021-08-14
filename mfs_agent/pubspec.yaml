@@ -19,7 +19,6 @@ dependencies:
   firebase_core: ^1.2.1
   firebase_messaging: ^10.0.1
   flutter_local_notifications: ^5.0.0-nullsafety.1
-  path_provider: ^2.0.2
   url_strategy: ^0.2.0
   shimmer_animation: ^2.0.0
   image_picker: ^0.8.0+4
@@ -30,7 +29,10 @@ dependencies:
   percent_indicator: ^2.1.3
   lottie: ^1.1.0
   camera: ^0.8.1+7
-
+  path: ^1.8.0
+  path_provider: ^2.0.2
+  gallery_saver: ^2.1.3
+  flutter_native_image: ^0.0.6+1
 
 dev_dependencies:
   flutter_test:

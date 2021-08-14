@@ -19,6 +19,7 @@
   "sign_in_to_tap_agent_account": "সাইন ইন করুন আপনার ট্যাপ এজেন্ট অ্যাকাউন্টে",
   "forgot_pin_call_customer_care": "পিন ভুলে  গেছেন? কাস্টমার কেয়ার এ কল দিন",
   "show_pin_number": "পিন নাম্বার দেখুন",
+  "hide_pin_number": "পিন নাম্বার লুকান",
   "tap_agent": "ট্যাপ এজেন্ট",
   "welcome_to": "অ্যাপে স্বাগতম",
   "enter_your_desired_pin": "আপনার কাঙ্ক্ষিত পিন নাম্বার লিখুন",
@@ -40,7 +41,15 @@
   "pin_number": "পিন নাম্বার",
   "reg_first_step_failed_msg": "টেকনিকাল সমস্যার কারনে আপনার এজেন্ট অ্যাকাউন্ট তৈরি হয়নি। পিন নাম্বার নতুন করে দিয়ে পুনরায় চেষ্টা করুন।",
   "enter_pin_again": "পুনরায় পিন নাম্বার দিন",
-
+  "pin_error_msg": "৪ ডিজিটের পিন নাম্বার দিন",
+  "front_id_preview": "Front ID Preview",
+  "back_id_preview": "Back ID Preview",
+  "selfie_preview": "Selfie Preview",
+  "image_preview": "Image Preview",
+  "is_this_perfect": "Is this perfect?",
+  "is_this_perfect_msg": "If not, don't worry. You can take a new one.",
+  "use_this_photo": "Use this photo",
+  "take_a_new_one": "Take a new one",
 
 
 

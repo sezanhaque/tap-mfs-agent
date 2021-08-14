@@ -1,3 +1,7 @@
+
+import 'dart:io';
+
+import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
@@ -22,6 +26,11 @@ class RegistrationController extends GetxController implements GetxService {
 
   bool agreedToTerms = false;
   bool isExistingUser;
+
+  var isCameraInProcess = false.obs;
+  File nidFrontImageFile;
+  File nidBackImageFile;
+  File selfieImageFile;
 
   Future<ResponseModel> registerUserFirstStep(
     String mobileNumber,
@@ -62,5 +71,9 @@ class RegistrationController extends GetxController implements GetxService {
 
   String getUserMno() {
     return regRepo.getUserMno();
+  }
+
+  void captureFromCamera(){
+
   }
 }
