@@ -42,6 +42,14 @@
   "reg_first_step_failed_msg": "Due to some technical issues, we were unable to create your agent account. Please enter PIN to try again.",
   "enter_pin_again": "Enter PIN Again.",
   "pin_error_msg": "Enter 4 Digit PIN.",
+  "front_id_preview": "Front ID Preview",
+  "back_id_preview": "Back ID Preview",
+  "selfie_preview": "Selfie Preview",
+  "image_preview": "Image Preview",
+  "is_this_perfect": "Is this perfect?",
+  "is_this_perfect_msg": "If not, don't worry. You can take a new one.",
+  "use_this_photo": "Use this photo",
+  "take_a_new_one": "Take a new one",
 
 
 

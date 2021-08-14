@@ -14,7 +14,7 @@ import 'package:mfs_agent/theme/dark_theme.dart';
 import 'package:mfs_agent/theme/light_theme.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/messages.dart';
-import 'package:mfs_agent/view/screens/registration/camera_screen.dart';
+import 'package:mfs_agent/view/screens/auth/registration/camera_screen_nid.dart';
 import 'package:url_strategy/url_strategy.dart';
 
 import 'helper/get_di.dart' as di;

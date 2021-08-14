@@ -63,6 +63,9 @@ class AppConstants {
   static const String ZONE_ID = 'zoneId';
 
   static const String REGISTRATION_SERVICE_NAME = "REGISTRATION";
+  static const String REG_IMAGE_TYPE_SELFIE = "selfie-image";
+  static const String REG_IMAGE_TYPE_NID_FRONT = "nid-front-image";
+  static const String REG_IMAGE_TYPE_NID_BACK = "nid-back-image";
 
   static List<LanguageModel> languages = [
     LanguageModel(

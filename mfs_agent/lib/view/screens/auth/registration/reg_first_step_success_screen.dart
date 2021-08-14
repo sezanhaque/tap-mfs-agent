@@ -13,9 +13,9 @@ import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 
 class RegFirstStepSuccessScreen extends StatelessWidget {
-  String message;
-  String buttonTitle;
-  String fromPage;
+  final String message;
+  final String buttonTitle;
+  final String fromPage;
 
   RegFirstStepSuccessScreen({
     @required this.message,
