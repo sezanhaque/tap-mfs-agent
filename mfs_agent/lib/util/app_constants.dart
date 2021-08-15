@@ -22,6 +22,7 @@ class AppConstants {
   static const String LOGIN_URI = '/login';
 
   static const String REGISTRATION_URI = '/async_registration';
+  static const String NID_UPLOAD_URI = '/nidUpload';
 
   static const String BALANCE_CHECK = '/check_balance';
 
@@ -66,6 +67,9 @@ class AppConstants {
   static const String REG_IMAGE_TYPE_SELFIE = "selfie-image";
   static const String REG_IMAGE_TYPE_NID_FRONT = "nid-front-image";
   static const String REG_IMAGE_TYPE_NID_BACK = "nid-back-image";
+
+  static const String FROM_REG_FIRST_STEP = "reg_first_step";
+  static const String FROM_REG_SECOND_STEP = "reg_second_step";
 
   static List<LanguageModel> languages = [
     LanguageModel(

@@ -10,9 +10,10 @@ import 'package:mfs_agent/view/screens/commonComponents/shadowed_text_field.dart
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 import 'package:get/get.dart';
 
-class NidInfo extends StatelessWidget {
-  NidInfo({Key key}) : super(key: key);
+class RegNidInfoScreen extends StatelessWidget {
+  RegNidInfoScreen({Key key}) : super(key: key);
 
+  //todo work in this screen, show values from the controller nidInfoModel
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -37,7 +38,7 @@ class NidInfo extends StatelessWidget {
                     height: 20,
                   ),
                   FooterButton(
-                    title: 'CAPTURE NID PICTURE AGAIN',
+                    title: 'Take PICTURE AGAIN',
                     textColor: PrimaryColor,
                     color: Colors.white,
                     onPress: () {

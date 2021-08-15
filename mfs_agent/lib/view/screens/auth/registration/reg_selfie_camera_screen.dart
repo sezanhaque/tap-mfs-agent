@@ -15,19 +15,19 @@ import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 
-class CameraScreenSelfie extends StatefulWidget {
-  CameraScreenSelfie({Key key, this.cameras}) : super(key: key);
+class RegSelfieCameraScreen extends StatefulWidget {
+  RegSelfieCameraScreen({Key key, this.cameras}) : super(key: key);
 
   final List<CameraDescription> cameras;
 
   @override
-  _CameraScreenSelfieState createState() => _CameraScreenSelfieState();
+  _RegSelfieCameraScreenState createState() => _RegSelfieCameraScreenState();
 }
 
-class _CameraScreenSelfieState extends State<CameraScreenSelfie> {
+class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
   CameraController _controller;
   Future<void> _initializeControllerFuture;
-  int selectedCamera = 0;
+  int selectedCamera = 1;
   List<File> capturedImages = [];
 
   initializeCamera(int cameraIndex) async {
@@ -192,11 +192,11 @@ class _CameraScreenSelfieState extends State<CameraScreenSelfie> {
     regController.isCameraInProcess.value = true;
     _controller.takePicture().then((file) async {
       File croppedFile =
-          await FlutterNativeImage.cropImage(file.path, 500, 200, 600, 700);
-      regController.nidFrontImageFile = croppedFile;
+          await FlutterNativeImage.cropImage(file.path, 900, 100, 700, 700);
+      regController.selfieImageFile = croppedFile;
       regController.isCameraInProcess.value = false;
       Get.toNamed(RouteHelper.getRegImagePreviewRoute(
-          AppConstants.REG_IMAGE_TYPE_NID_FRONT));
+          AppConstants.REG_IMAGE_TYPE_SELFIE));
     });
   }
 }
