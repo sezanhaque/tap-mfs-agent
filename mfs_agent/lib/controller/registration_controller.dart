@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:mfs_agent/data/api/api_checker.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/registration_repo.dart';
+import 'package:mfs_agent/models/nid_info_model.dart';
 import 'package:mfs_agent/view/base/custom_snackbar.dart';
 
 class RegistrationController extends GetxController implements GetxService {
@@ -35,6 +36,8 @@ class RegistrationController extends GetxController implements GetxService {
   File nidFrontImageFile;
   File nidBackImageFile;
   File selfieImageFile;
+
+  NidInfoModel nidInfoModel;
 
   Future<ResponseModel> registerUserFirstStep(
     String mobileNumber,
@@ -97,6 +100,12 @@ class RegistrationController extends GetxController implements GetxService {
     bool _isSuccess;
     if (response.statusCode == 200) {
       Map map = jsonDecode(await response.stream.bytesToString());
+      try {
+        //todo work needs to be done here. im not sure how the data is received, and how to parse, need to check it first
+        nidInfoModel = map["data"];
+      } catch (e) {
+        print(e);
+      }
       String message = map["message"];
       showCustomSnackBar(message, isError: false);
       _isSuccess = true;
