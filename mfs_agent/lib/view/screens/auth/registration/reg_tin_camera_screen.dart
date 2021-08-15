@@ -15,16 +15,16 @@ import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 
-class CameraScreenNidBack extends StatefulWidget {
-  CameraScreenNidBack({Key key, this.cameras}) : super(key: key);
+class RegTinCameraScreen extends StatefulWidget {
+  RegTinCameraScreen({Key key, this.cameras}) : super(key: key);
 
   final List<CameraDescription> cameras;
 
   @override
-  _CameraScreenNidBackState createState() => _CameraScreenNidBackState();
+  _RegTinCameraScreenState createState() => _RegTinCameraScreenState();
 }
 
-class _CameraScreenNidBackState extends State<CameraScreenNidBack> {
+class _RegTinCameraScreenState extends State<RegTinCameraScreen> {
   CameraController _controller;
   Future<void> _initializeControllerFuture;
   int selectedCamera = 0;
@@ -113,42 +113,16 @@ class _CameraScreenNidBackState extends State<CameraScreenNidBack> {
                             SizedBox(
                               height: (SizeConfig.screenWidth) * 0.2,
                             ),
-                            Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(6),
-                                color: Colors.grey,
-                              ),
-                              padding: EdgeInsets.symmetric(
-                                vertical: 10,
-                                horizontal: 50,
-                              ),
-                              child: RichText(
-                                text: TextSpan(
-                                  text: 'Step 1: Take a photo of the\n',
-                                  style: RichTextNormaStyle,
-                                  children: [
-                                    TextSpan(
-                                        text: 'back portion ',
-                                        style: RichTextBoldStyle),
-                                    TextSpan(
-                                        text: 'of your NID card ',
-                                        style: RichTextNormaStyle),
-                                  ],
-                                ),
-                              ),
-                            ),
-                            SizedBox(
-                              height: 30,
-                            ),
                             TitleText(
                               text: 'Tap to focus',
                               color: Colors.white,
                             ),
                             SizedBox(
-                              height: (SizeConfig.screenWidth) * 0.7,
+                              height: (SizeConfig.screenWidth - 160) +
+                                  (SizeConfig.screenWidth - 160) * 0.8,
                             ),
                             TitleText(
-                              text: 'Place your NID card within the frame',
+                              text: 'Place your paper within the frame',
                               color: Colors.white,
                             ),
                           ],
@@ -235,8 +209,8 @@ class InvertedCircleClipper extends CustomClipper<Path> {
       // ..addOval(new Rect.fromCircle(
       //     center: new Offset(size.width / 2, size.height / 2),
       //     radius: size.width * 0.45))
-      ..addRect(new Rect.fromLTWH(
-          50, 250, size.width - 100, (size.width - 100) * 0.7))
+      ..addRect(new Rect.fromLTWH(80, 150, size.width - 160,
+          (size.width - 160) + (size.width - 160) * .7))
       ..addRect(new Rect.fromLTWH(0.0, 0.0, size.width, size.height))
       ..fillType = PathFillType.evenOdd;
   }

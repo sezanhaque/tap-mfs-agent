@@ -51,13 +51,23 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                   child: FooterButton(
                     title: 'use_this_photo'.tr,
                     onPress: () {
-                      Get.toNamed(
-                        RouteHelper.getTechnicalErrorRoute(
-                          'nid_info_extraction_failed_message'.tr,
-                          'capture_nid_again'.tr,
-                          'reg_second_step',
-                        ),
-                      );
+                      if (AppConstants.REG_IMAGE_TYPE_NID_FRONT == imageType) {
+                        //todo go to nid camera screen
+                        //Get.toNamed(RouteHelper.getNi)
+                      } else if (AppConstants.REG_IMAGE_TYPE_NID_BACK ==
+                          imageType) {
+                        //todo go to selfie screen
+                      } else if (AppConstants.REG_IMAGE_TYPE_SELFIE ==
+                          imageType) {
+                      } else {
+                        Get.toNamed(
+                          RouteHelper.getTechnicalErrorRoute(
+                            'nid_info_extraction_failed_message'.tr,
+                            'capture_nid_again'.tr,
+                            'reg_second_step',
+                          ),
+                        );
+                      }
                     },
                   ),
                 ),
