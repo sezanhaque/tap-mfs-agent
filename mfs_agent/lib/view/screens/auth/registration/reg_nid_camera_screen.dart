@@ -16,10 +16,10 @@ import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart'
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 
 class RegNidCameraScreen extends StatefulWidget {
-  RegNidCameraScreen({Key key, this.imageType, this.cameras}) : super(key: key);
+  RegNidCameraScreen({Key key, this.imageType}) : super(key: key);
 
   final String imageType;
-  final List<CameraDescription> cameras;
+  List<CameraDescription> cameras;
 
   @override
   _RegNidCameraScreenState createState() => _RegNidCameraScreenState();
@@ -29,7 +29,6 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
   CameraController _controller;
   Future<void> _initializeControllerFuture;
   int selectedCamera = 0;
-  List<File> capturedImages = [];
 
   initializeCamera(int cameraIndex) async {
     _controller = CameraController(
@@ -42,6 +41,7 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
 
   @override
   void initState() {
+    widget.cameras = Get.find<RegistrationController>().cameras;
     initializeCamera(selectedCamera);
     super.initState();
   }

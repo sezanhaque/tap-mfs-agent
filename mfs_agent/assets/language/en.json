@@ -50,22 +50,8 @@
   "is_this_perfect_msg": "If not, don't worry. You can take a new one.",
   "use_this_photo": "Use this photo",
   "take_a_new_one": "Take a new one",
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  "reg_second_step_success_msg": "We verified your NID successfully. TAP next step to check all information.",
+  "reg_second_step_failed_msg": "Due to some technical issues, we were unable to extract information from your NID. Please capture NID to try again.",
 
 
 

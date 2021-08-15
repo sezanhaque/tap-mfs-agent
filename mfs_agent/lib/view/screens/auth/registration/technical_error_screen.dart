@@ -4,6 +4,7 @@ import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
@@ -34,10 +35,14 @@ class TechnicalError extends StatelessWidget {
               child: FooterButton(
                 title: buttonTitle,
                 onPress: () {
-                  if (fromPage == "reg_first_step")
+                  if (fromPage == AppConstants.FROM_REG_FIRST_STEP)
                     Get.offNamed(RouteHelper.getPinInputForRegRoute());
-                  else
-                    Get.toNamed(RouteHelper.getNidInfoRoute());
+                  else if (fromPage == AppConstants.FROM_REG_SECOND_STEP)
+                    Get.toNamed(
+                      RouteHelper.getRegNidCameraRoute(
+                        AppConstants.REG_IMAGE_TYPE_NID_FRONT,
+                      ),
+                    );
                 },
               ),
             ),

@@ -5,6 +5,7 @@ import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/digit_input.dart';
@@ -113,10 +114,10 @@ class _PinInputScreenState extends State<PinInputScreen> {
                               .then((status) async {
                             if (status.isSuccess) {
                               Get.offAllNamed(
-                                RouteHelper.getRegFirstStepCompleteRoute(
+                                RouteHelper.getRegSuccessScreenRoute(
                                   'agent_creation_success_msg'.tr,
                                   'next_step'.tr,
-                                  'reg_first_step',
+                                  AppConstants.FROM_REG_FIRST_STEP,
                                 ),
                               );
                             } else {

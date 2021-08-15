@@ -1,14 +1,18 @@
-
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
+import 'package:mfs_agent/data/api/api_checker.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/registration_repo.dart';
+import 'package:mfs_agent/view/base/custom_snackbar.dart';
 
 class RegistrationController extends GetxController implements GetxService {
   final RegistrationRepo regRepo;
+  List<CameraDescription> cameras;
 
   RegistrationController({@required this.regRepo});
 
@@ -73,7 +77,36 @@ class RegistrationController extends GetxController implements GetxService {
     return regRepo.getUserMno();
   }
 
-  void captureFromCamera(){
+  String getUserToken() {
+    return regRepo.getUserToken();
+  }
 
+  Future<bool> uploadNidPhotos() async {
+    _isLoading = true;
+    update();
+
+    http.StreamedResponse response = await regRepo.uploadNidPhotos(
+      nidFrontImageFile,
+      nidBackImageFile,
+      getUserToken(),
+      getUserMobileNumber(),
+    );
+
+    _isLoading = false;
+
+    bool _isSuccess;
+    if (response.statusCode == 200) {
+      Map map = jsonDecode(await response.stream.bytesToString());
+      String message = map["message"];
+      showCustomSnackBar(message, isError: false);
+      _isSuccess = true;
+    } else {
+      ApiChecker.checkApi(Response(
+          statusCode: response.statusCode,
+          statusText: '${response.statusCode} ${response.reasonPhrase}'));
+      _isSuccess = false;
+    }
+    update();
+    return _isSuccess;
   }
 }

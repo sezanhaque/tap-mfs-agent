@@ -50,6 +50,8 @@
   "is_this_perfect_msg": "If not, don't worry. You can take a new one.",
   "use_this_photo": "Use this photo",
   "take_a_new_one": "Take a new one",
+  "reg_second_step_success_msg": "আপনার NID কার্ডের তথ্য সফলভাবে যাচাই করা সম্ভব হয়েছে। সকল তথ্য মিলিয়ে নিতে পরের ধাপে ট্যাপ করুন।",
+  "reg_second_step_failed_msg": "টেকনিকাল সমস্যার কারনে আপনার জাতীয় পরিচয়পত্রের তথ্য সফলভাবে এক্সট্র্যাক্ট করা সম্ভব হয়নি। NID কার্ডের ছবি নতুন করে দিয়ে পুনরায় চেষ্টা করুন।",
 
 
 

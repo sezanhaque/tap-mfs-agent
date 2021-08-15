@@ -12,12 +12,12 @@ import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart'
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 
-class RegFirstStepSuccessScreen extends StatelessWidget {
+class RegCircularSuccessScreen extends StatelessWidget {
   final String message;
   final String buttonTitle;
   final String fromPage;
 
-  RegFirstStepSuccessScreen({
+  RegCircularSuccessScreen({
     @required this.message,
     @required this.buttonTitle,
     @required this.fromPage,

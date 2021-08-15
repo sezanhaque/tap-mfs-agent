@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
+import 'package:http/http.dart' as http;
 import 'package:mfs_agent/data/api/api_client.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -48,5 +50,51 @@ class RegistrationRepo {
 
   String getUserMno() {
     return sharedPreferences.getString(AppConstants.USER_MNO) ?? "";
+  }
+
+  String getUserToken() {
+    return sharedPreferences.getString(AppConstants.TOKEN) ?? "";
+  }
+
+  Future<http.StreamedResponse> uploadNidPhotos(
+      File nidFront, File nidBack, String token, String userPhoneNumber) async {
+    http.MultipartRequest request = http.MultipartRequest('POST',
+        Uri.parse('${AppConstants.BASE_URL}${AppConstants.NID_UPLOAD_URI}'));
+
+    request.headers.addAll(<String, String>{
+      'Authorization': 'Bearer $token',
+      'msisdn': userPhoneNumber,
+      'requestTime': DateTime.now().millisecondsSinceEpoch.toString(),
+      'Content-Type': 'multipart/form-data',
+    });
+
+    if (nidFront != null && nidBack != null) {
+      request.files.add(
+        http.MultipartFile(
+          'id_front',
+          nidFront.readAsBytes().asStream(),
+          nidFront.lengthSync(),
+          filename: 'id_front', /*nidFront.path.split('/').last*/
+        ),
+      );
+
+      request.files.add(
+        http.MultipartFile(
+          'id_back',
+          nidBack.readAsBytes().asStream(),
+          nidBack.lengthSync(),
+          filename: 'id_back', /*nidBack.path.split('/').last*/
+        ),
+      );
+    }
+    Map<String, String> _fields = Map();
+    _fields.addAll(<String, String>{
+      /*'_method': 'put',*/
+      'isNewRegistration': 'true',
+      'msisdn': userPhoneNumber,
+    });
+    request.fields.addAll(_fields);
+    http.StreamedResponse response = await request.send();
+    return response;
   }
 }

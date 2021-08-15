@@ -1,7 +1,8 @@
 import 'package:get/get.dart';
 import 'package:mfs_agent/view/screens/auth/registration/pin_input_screen.dart';
-import 'package:mfs_agent/view/screens/auth/registration/reg_first_step_success_screen.dart';
+import 'package:mfs_agent/view/screens/auth/registration/reg_circular_success_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_image_preview_screen.dart';
+import 'package:mfs_agent/view/screens/auth/registration/reg_nid_camera_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_second_step_start_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/technical_error_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/operator_selection_screen.dart';
@@ -17,7 +18,7 @@ import 'package:mfs_agent/view/screens/registration/nid_info.dart';
 import 'package:mfs_agent/view/screens/registration/nid_info_complete.dart';
 import 'package:mfs_agent/view/screens/registration/other_information.dart';
 import 'package:mfs_agent/view/screens/registration/registration_complete.dart';
-import 'package:mfs_agent/view/screens/registration/registration_nid.dart';
+import 'package:mfs_agent/view/screens/auth/registration/reg_nid_instructions.dart';
 import 'package:mfs_agent/view/screens/registration/shop_image.dart';
 import 'package:mfs_agent/view/screens/registration/sign_in_screen.dart';
 import 'package:mfs_agent/view/screens/registration/take_selfie.dart';
@@ -47,10 +48,15 @@ class RouteHelper {
   static const String forgotPin = '/forget-pin';
 
   static const String pinInputForRegistration = '/pin-input-for-registration';
-  static const String regFirstStepComplete = '/reg-first-step-complete';
+  static const String regSuccessScreen = '/reg-first-step-complete';
   static const String registrationStart = '/registartion-start';
+  static const String registrationNidInstruction = '/registartion-nid-instruction';
+  static const String registrationNidCamera = '/registartion-nid-camera';
+  static const String registrationSelfieCamera = '/registartion-selfie-camera';
   static const String registrationImagePreview = '/registartion-image-preview';
-  static const String registrationNidPin = '/registartion-nid-pin';
+  static const String registrationTinCamera = '/registartion-tin-camera';
+
+
   static const String technicalError = '/technical-error';
   static const String nidInfo = '/nid-info';
   static const String takeSelfie = '/take-selfie';
@@ -85,16 +91,19 @@ class RouteHelper {
 
   static String getPinInputForRegRoute() => '$pinInputForRegistration';
 
-  static String getRegFirstStepCompleteRoute(
+  static String getRegSuccessScreenRoute(
           String message, String buttonTitle, String fromPage) =>
-      '$regFirstStepComplete?message=$message&buttonTitle=$buttonTitle&fromPage=$fromPage';
+      '$regSuccessScreen?message=$message&buttonTitle=$buttonTitle&fromPage=$fromPage';
 
   static String getRegSecondStepStartScreen() => '$registrationStart';
+
+  static String getRegNidCameraRoute(String imageType) =>
+      '$registrationNidCamera?imageType=$imageType';
 
   static String getRegImagePreviewRoute(String imageType) =>
       '$registrationImagePreview?imageType=$imageType';
 
-  static String getRegistrationNidPinRoute() => '$registrationNidPin';
+  static String getRegistrationNidPinRoute() => '$registrationNidInstruction';
 
   static String getTechnicalErrorRoute(
           String message, String buttonTitle, String fromPage) =>
@@ -153,8 +162,8 @@ class RouteHelper {
     GetPage(name: termsConditions, page: () => TermsConditionsScreen()),
     GetPage(name: pinInputForRegistration, page: () => PinInputScreen()),
     GetPage(
-      name: regFirstStepComplete,
-      page: () => RegFirstStepSuccessScreen(
+      name: regSuccessScreen,
+      page: () => RegCircularSuccessScreen(
         message: Get.parameters['message'],
         buttonTitle: Get.parameters['buttonTitle'],
         fromPage: Get.parameters['fromPage'],
@@ -162,12 +171,18 @@ class RouteHelper {
     ),
     GetPage(name: registrationStart, page: () => RegSecondStepStartScreen()),
     GetPage(
+      name: registrationNidCamera,
+      page: () => RegNidCameraScreen(
+        imageType: Get.parameters['imageType'],
+      ),
+    ),
+    GetPage(
       name: registrationImagePreview,
       page: () => RegistrationImagePreviewScreen(
         imageType: Get.parameters['imageType'],
       ),
     ),
-    GetPage(name: registrationNidPin, page: () => RegistrationNid()),
+    GetPage(name: registrationNidInstruction, page: () => RegNidInstructionsScreen()),
     GetPage(
       name: technicalError,
       page: () => TechnicalError(

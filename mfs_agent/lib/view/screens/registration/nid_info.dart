@@ -37,7 +37,7 @@ class NidInfo extends StatelessWidget {
                     height: 20,
                   ),
                   FooterButton(
-                    title: 'CAPTURE NID PICTURE AGAIN',
+                    title: 'Take PICTURE AGAIN',
                     textColor: PrimaryColor,
                     color: Colors.white,
                     onPress: () {
