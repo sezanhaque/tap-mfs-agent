@@ -15,19 +15,19 @@ import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 
-class CameraScreen extends StatefulWidget {
-  CameraScreen({Key key, this.cameras}) : super(key: key);
+class RegSelfieCameraScreen extends StatefulWidget {
+  RegSelfieCameraScreen({Key key, this.cameras}) : super(key: key);
 
   final List<CameraDescription> cameras;
 
   @override
-  _CameraScreenState createState() => _CameraScreenState();
+  _RegSelfieCameraScreenState createState() => _RegSelfieCameraScreenState();
 }
 
-class _CameraScreenState extends State<CameraScreen> {
+class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
   CameraController _controller;
   Future<void> _initializeControllerFuture;
-  int selectedCamera = 0;
+  int selectedCamera = 1;
   List<File> capturedImages = [];
 
   initializeCamera(int cameraIndex) async {
@@ -101,7 +101,7 @@ class _CameraScreenState extends State<CameraScreen> {
                   alignment: Alignment.topCenter,
                   child: Container(
                     width: double.infinity,
-                    height: SizeConfig.screenHeight, //* .3, // 180.0,
+                    height: SizeConfig.screenHeight,
                     padding: EdgeInsets.all(20.0),
                     //color: Color.fromRGBO(00, 00, 00, 0.7),
                     child: Align(
@@ -113,33 +113,6 @@ class _CameraScreenState extends State<CameraScreen> {
                             SizedBox(
                               height: (SizeConfig.screenWidth) * 0.2,
                             ),
-                            Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(6),
-                                color: Colors.grey,
-                              ),
-                              padding: EdgeInsets.symmetric(
-                                vertical: 10,
-                                horizontal: 50,
-                              ),
-                              child: RichText(
-                                text: TextSpan(
-                                  text: 'Step 1: Take a photo of the\n',
-                                  style: RichTextNormaStyle,
-                                  children: [
-                                    TextSpan(
-                                        text: 'front portion ',
-                                        style: RichTextBoldStyle),
-                                    TextSpan(
-                                        text: 'of your NID card ',
-                                        style: RichTextNormaStyle),
-                                  ],
-                                ),
-                              ),
-                            ),
-                            SizedBox(
-                              height: 30,
-                            ),
                             TitleText(
                               text: 'Tap to focus',
                               color: Colors.white,
@@ -148,7 +121,7 @@ class _CameraScreenState extends State<CameraScreen> {
                               height: (SizeConfig.screenWidth) * 0.7,
                             ),
                             TitleText(
-                              text: 'Place your NID card within the frame',
+                              text: 'Position your face within the frame',
                               color: Colors.white,
                             ),
                           ],
@@ -219,11 +192,11 @@ class _CameraScreenState extends State<CameraScreen> {
     regController.isCameraInProcess.value = true;
     _controller.takePicture().then((file) async {
       File croppedFile =
-          await FlutterNativeImage.cropImage(file.path, 500, 200, 600, 700);
-      regController.nidFrontImageFile = croppedFile;
+          await FlutterNativeImage.cropImage(file.path, 900, 100, 700, 700);
+      regController.selfieImageFile = croppedFile;
       regController.isCameraInProcess.value = false;
       Get.toNamed(RouteHelper.getRegImagePreviewRoute(
-          AppConstants.REG_IMAGE_TYPE_NID_FRONT));
+          AppConstants.REG_IMAGE_TYPE_SELFIE));
     });
   }
 }
@@ -236,7 +209,7 @@ class InvertedCircleClipper extends CustomClipper<Path> {
       //     center: new Offset(size.width / 2, size.height / 2),
       //     radius: size.width * 0.45))
       ..addRect(new Rect.fromLTWH(
-          50, 250, size.width - 100, (size.width - 100) * 0.7))
+          80, 150, size.width - 160, (size.width - 160)))
       ..addRect(new Rect.fromLTWH(0.0, 0.0, size.width, size.height))
       ..fillType = PathFillType.evenOdd;
   }

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/localization_controller.dart';
+import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/controller/theme_controller.dart';
 import 'package:mfs_agent/helper/notification_helper.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
@@ -14,10 +15,6 @@ import 'package:mfs_agent/theme/dark_theme.dart';
 import 'package:mfs_agent/theme/light_theme.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/messages.dart';
-import 'package:mfs_agent/view/screens/auth/registration/camera_screen_nid.dart';
-import 'package:mfs_agent/view/screens/auth/registration/camera_screen_nid_back.dart';
-import 'package:mfs_agent/view/screens/auth/registration/camera_screen_selfie.dart';
-import 'package:mfs_agent/view/screens/auth/registration/camera_screen_tin.dart';
 import 'package:url_strategy/url_strategy.dart';
 
 import 'helper/get_di.dart' as di;
@@ -56,6 +53,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Get.find<RegistrationController>().cameras = cameras;
     return GetBuilder<ThemeController>(
       builder: (themeController) {
         return GetBuilder<LocalizationController>(
@@ -69,11 +67,10 @@ class MyApp extends StatelessWidget {
               translations: Messages(languages: languages),
               fallbackLocale: Locale(AppConstants.languages[0].languageCode,
                   AppConstants.languages[0].countryCode),
-              //initialRoute: RouteHelper.getRegistrationNidPinRoute(),
+              initialRoute: RouteHelper.getSplashRoute(),
               getPages: RouteHelper.routes,
               defaultTransition: Transition.topLevel,
               transitionDuration: Duration(milliseconds: 500),
-              home: CameraScreenTin(cameras: cameras),
             );
           },
         );

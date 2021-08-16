@@ -7,17 +7,18 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/screens/commonComponents/footer_button.dart';
+import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 
-class RegFirstStepSuccessScreen extends StatelessWidget {
+class RegCircularSuccessScreen extends StatelessWidget {
   final String message;
   final String buttonTitle;
   final String fromPage;
 
-  RegFirstStepSuccessScreen({
+  RegCircularSuccessScreen({
     @required this.message,
     @required this.buttonTitle,
     @required this.fromPage,
@@ -37,7 +38,10 @@ class RegFirstStepSuccessScreen extends StatelessWidget {
               child: FooterButton(
                 title: buttonTitle,
                 onPress: () {
+                  if(AppConstants.FROM_REG_FIRST_STEP == fromPage)
                   Get.offAllNamed(RouteHelper.getRegSecondStepStartScreen());
+                  else if(AppConstants.FROM_REG_SECOND_STEP == fromPage)
+                    Get.toNamed(RouteHelper.getNidInfoRoute());
                 },
               ),
             ),

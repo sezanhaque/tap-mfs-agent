@@ -15,20 +15,20 @@ import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 
-class CameraScreenTin extends StatefulWidget {
-  CameraScreenTin({Key key, this.cameras}) : super(key: key);
+class RegNidCameraScreen extends StatefulWidget {
+  RegNidCameraScreen({Key key, this.imageType}) : super(key: key);
 
-  final List<CameraDescription> cameras;
+  final String imageType;
+  List<CameraDescription> cameras;
 
   @override
-  _CameraScreenTinState createState() => _CameraScreenTinState();
+  _RegNidCameraScreenState createState() => _RegNidCameraScreenState();
 }
 
-class _CameraScreenTinState extends State<CameraScreenTin> {
+class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
   CameraController _controller;
   Future<void> _initializeControllerFuture;
   int selectedCamera = 0;
-  List<File> capturedImages = [];
 
   initializeCamera(int cameraIndex) async {
     _controller = CameraController(
@@ -41,6 +41,7 @@ class _CameraScreenTinState extends State<CameraScreenTin> {
 
   @override
   void initState() {
+    widget.cameras = Get.find<RegistrationController>().cameras;
     initializeCamera(selectedCamera);
     super.initState();
   }
@@ -101,7 +102,7 @@ class _CameraScreenTinState extends State<CameraScreenTin> {
                   alignment: Alignment.topCenter,
                   child: Container(
                     width: double.infinity,
-                    height: SizeConfig.screenHeight,
+                    height: SizeConfig.screenHeight, //* .3, // 180.0,
                     padding: EdgeInsets.all(20.0),
                     //color: Color.fromRGBO(00, 00, 00, 0.7),
                     child: Align(
@@ -113,16 +114,46 @@ class _CameraScreenTinState extends State<CameraScreenTin> {
                             SizedBox(
                               height: (SizeConfig.screenWidth) * 0.2,
                             ),
+                            Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(6),
+                                color: Colors.grey,
+                              ),
+                              padding: EdgeInsets.symmetric(
+                                vertical: 10,
+                                horizontal: 50,
+                              ),
+                              child: RichText(
+                                text: TextSpan(
+                                  text: 'Step 1: Take a photo of the\n',
+                                  style: RichTextNormaStyle,
+                                  children: [
+                                    TextSpan(
+                                        text: widget.imageType ==
+                                                AppConstants
+                                                    .REG_IMAGE_TYPE_NID_FRONT
+                                            ? 'front portion '
+                                            : 'back portion ',
+                                        style: RichTextBoldStyle),
+                                    TextSpan(
+                                        text: 'of your NID card ',
+                                        style: RichTextNormaStyle),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            SizedBox(
+                              height: 30,
+                            ),
                             TitleText(
                               text: 'Tap to focus',
                               color: Colors.white,
                             ),
                             SizedBox(
-                              height: (SizeConfig.screenWidth - 160) +
-                                  (SizeConfig.screenWidth - 160) * 0.8,
+                              height: (SizeConfig.screenWidth) * 0.7,
                             ),
                             TitleText(
-                              text: 'Place your paper within the frame',
+                              text: 'Place your NID card within the frame',
                               color: Colors.white,
                             ),
                           ],
@@ -194,10 +225,14 @@ class _CameraScreenTinState extends State<CameraScreenTin> {
     _controller.takePicture().then((file) async {
       File croppedFile =
           await FlutterNativeImage.cropImage(file.path, 500, 200, 600, 700);
-      regController.nidFrontImageFile = croppedFile;
+
+      if (widget.imageType == AppConstants.REG_IMAGE_TYPE_NID_FRONT)
+        regController.nidFrontImageFile = croppedFile;
+      else if (widget.imageType == AppConstants.REG_IMAGE_TYPE_NID_BACK)
+        regController.nidBackImageFile = croppedFile;
+
       regController.isCameraInProcess.value = false;
-      Get.toNamed(RouteHelper.getRegImagePreviewRoute(
-          AppConstants.REG_IMAGE_TYPE_NID_FRONT));
+      Get.toNamed(RouteHelper.getRegImagePreviewRoute(widget.imageType));
     });
   }
 }
@@ -209,8 +244,8 @@ class InvertedCircleClipper extends CustomClipper<Path> {
       // ..addOval(new Rect.fromCircle(
       //     center: new Offset(size.width / 2, size.height / 2),
       //     radius: size.width * 0.45))
-      ..addRect(new Rect.fromLTWH(80, 150, size.width - 160,
-          (size.width - 160) + (size.width - 160) * .7))
+      ..addRect(new Rect.fromLTWH(
+          50, 250, size.width - 100, (size.width - 100) * 0.7))
       ..addRect(new Rect.fromLTWH(0.0, 0.0, size.width, size.height))
       ..fillType = PathFillType.evenOdd;
   }
