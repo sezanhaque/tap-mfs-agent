@@ -119,6 +119,7 @@ class _PinInputScreenState extends State<PinInputScreen> {
                                     'agent_creation_success_msg'.tr,
                                     'next_step'.tr,
                                     AppConstants.FROM_REG_FIRST_STEP,
+                                    getPin(),
                                   ),
                                 );
                               } else {

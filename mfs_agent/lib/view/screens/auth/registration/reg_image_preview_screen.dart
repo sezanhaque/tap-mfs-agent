@@ -67,6 +67,7 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                                     'reg_second_step_success_msg'.tr,
                                     'next_step'.tr,
                                     AppConstants.FROM_REG_SECOND_STEP,
+                                    ""
                                   ),
                                 );
                               } else

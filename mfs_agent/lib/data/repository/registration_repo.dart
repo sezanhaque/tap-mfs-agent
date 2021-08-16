@@ -92,7 +92,7 @@ class RegistrationRepo {
     Map<String, String> _fields = Map();
     _fields.addAll(<String, String>{
       /*'_method': 'put',*/
-      'isNewRegistration': 'true',
+      'isNewRegistration': 'false',
       'msisdn': userPhoneNumber,
     });
     request.fields.addAll(_fields);
@@ -101,6 +101,8 @@ class RegistrationRepo {
     print(request.files.toString());
     showCustomSnackBar(request.toString());
     http.StreamedResponse response = await request.send();
+    Map map = jsonDecode(await response.stream.bytesToString());
+    print("nid response -> " + map.toString());
     return response;
   }
 
@@ -148,7 +150,11 @@ class RegistrationRepo {
         'mobile_number': userPhoneNumber,
       });
     request.fields.addAll(_fields);
+    print(request.headers.toString());
+    print(request.fields.toString());
+    print(request.files.toString());
     http.StreamedResponse response = await request.send();
-    return response;
+    Map map = jsonDecode(await response.stream.bytesToString());
+    print("Selfie response -> " + map.toString());    return response;
   }
 }

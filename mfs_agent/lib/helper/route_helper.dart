@@ -93,8 +93,8 @@ class RouteHelper {
   static String getPinInputForRegRoute() => '$pinInputForRegistration';
 
   static String getRegSuccessScreenRoute(
-          String message, String buttonTitle, String fromPage) =>
-      '$regSuccessScreen?message=$message&buttonTitle=$buttonTitle&fromPage=$fromPage';
+          String message, String buttonTitle, String fromPage, String userPin) =>
+      '$regSuccessScreen?message=$message&buttonTitle=$buttonTitle&fromPage=$fromPage&userPin=$userPin';
 
   static String getRegSecondStepStartScreen() => '$registrationStart';
 
@@ -170,6 +170,7 @@ class RouteHelper {
         message: Get.parameters['message'],
         buttonTitle: Get.parameters['buttonTitle'],
         fromPage: Get.parameters['fromPage'],
+        userPin: Get.parameters['userPin'],
       ),
     ),
     GetPage(name: registrationStart, page: () => RegSecondStepStartScreen()),
