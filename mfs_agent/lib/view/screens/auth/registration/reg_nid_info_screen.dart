@@ -94,18 +94,16 @@ class RegNidInfoScreen extends StatelessWidget {
                         fontSize: 18,
                         color: SubTextColor,
                       ),
-                      Obx(
-                        () => ShadowedTextField(
-                          ctrl: TextEditingController(
-                              text:
-                                  regController.nidInfoModel.applicantNameBen),
-                          keyboardType: TextInputType.name,
-                          canEdit: false,
-                          onChange: (value) {
-                            regController.nidInfoModel.applicantNameBen = value;
-                          },
-                        ),
+                      ShadowedTextField(
+                        ctrl: TextEditingController(
+                            text: regController.nidInfoModel.applicantNameBen),
+                        keyboardType: TextInputType.name,
+                        canEdit: false,
+                        onChange: (value) {
+                          regController.nidInfoModel.applicantNameBen = value;
+                        },
                       ),
+
                       // ShadowedTextField(
                       //   ctrl: TextEditingController(text: 'MD. Zahid Hossain'),
                       //   keyboardType: TextInputType.name,
@@ -119,16 +117,14 @@ class RegNidInfoScreen extends StatelessWidget {
                         fontSize: 18,
                         color: SubTextColor,
                       ),
-                      Obx(
-                        () => ShadowedTextField(
-                          ctrl: TextEditingController(
-                              text: regController.nidInfoModel.nidNo),
-                          keyboardType: TextInputType.name,
-                          canEdit: false,
-                          onChange: (value) {
-                            regController.nidInfoModel.nidNo = value;
-                          },
-                        ),
+                      ShadowedTextField(
+                        ctrl: TextEditingController(
+                            text: regController.nidInfoModel.nidNo),
+                        keyboardType: TextInputType.name,
+                        canEdit: false,
+                        onChange: (value) {
+                          regController.nidInfoModel.nidNo = value;
+                        },
                       ),
                       // ShadowedTextField(
                       //   ctrl: TextEditingController(text: '1994269600000130'),
@@ -143,17 +139,16 @@ class RegNidInfoScreen extends StatelessWidget {
                         fontSize: 18,
                         color: SubTextColor,
                       ),
-                      Obx(
-                        () => ShadowedTextField(
-                          ctrl: TextEditingController(
-                              text: regController.nidInfoModel.fatherName),
-                          keyboardType: TextInputType.name,
-                          canEdit: false,
-                          onChange: (value) {
-                            regController.nidInfoModel.fatherName = value;
-                          },
-                        ),
+                      ShadowedTextField(
+                        ctrl: TextEditingController(
+                            text: regController.nidInfoModel.fatherName),
+                        keyboardType: TextInputType.name,
+                        canEdit: false,
+                        onChange: (value) {
+                          regController.nidInfoModel.fatherName = value;
+                        },
                       ),
+
                       // ShadowedTextField(
                       //   ctrl: TextEditingController(text: 'MD. Zahid Hossain'),
                       //   keyboardType: TextInputType.name,
@@ -167,17 +162,16 @@ class RegNidInfoScreen extends StatelessWidget {
                         fontSize: 18,
                         color: SubTextColor,
                       ),
-                      Obx(
-                        () => ShadowedTextField(
-                          ctrl: TextEditingController(
-                              text: regController.nidInfoModel.motherName),
-                          keyboardType: TextInputType.name,
-                          canEdit: false,
-                          onChange: (value) {
-                            regController.nidInfoModel.motherName = value;
-                          },
-                        ),
+                      ShadowedTextField(
+                        ctrl: TextEditingController(
+                            text: regController.nidInfoModel.motherName),
+                        keyboardType: TextInputType.name,
+                        canEdit: false,
+                        onChange: (value) {
+                          regController.nidInfoModel.motherName = value;
+                        },
                       ),
+
                       // ShadowedTextField(
                       //   ctrl: TextEditingController(text: '1994269600000130'),
                       //   keyboardType: TextInputType.name,
@@ -191,17 +185,16 @@ class RegNidInfoScreen extends StatelessWidget {
                         fontSize: 18,
                         color: SubTextColor,
                       ),
-                      Obx(
-                        () => ShadowedTextField(
-                          ctrl: TextEditingController(
-                              text: regController.nidInfoModel.spouseName),
-                          keyboardType: TextInputType.name,
-                          canEdit: false,
-                          onChange: (value) {
-                            regController.nidInfoModel.spouseName = value;
-                          },
-                        ),
+                      ShadowedTextField(
+                        ctrl: TextEditingController(
+                            text: regController.nidInfoModel.spouseName),
+                        keyboardType: TextInputType.name,
+                        canEdit: false,
+                        onChange: (value) {
+                          regController.nidInfoModel.spouseName = value;
+                        },
                       ),
+
                       // ShadowedTextField(
                       //   ctrl: TextEditingController(text: 'Samia Haque'),
                       //   keyboardType: TextInputType.name,
@@ -215,17 +208,16 @@ class RegNidInfoScreen extends StatelessWidget {
                         fontSize: 18,
                         color: SubTextColor,
                       ),
-                      Obx(
-                        () => ShadowedTextField(
-                          ctrl: TextEditingController(
-                              text: regController.nidInfoModel.dob),
-                          keyboardType: TextInputType.name,
-                          canEdit: false,
-                          onChange: (value) {
-                            regController.nidInfoModel.dob = value;
-                          },
-                        ),
+                      ShadowedTextField(
+                        ctrl: TextEditingController(
+                            text: regController.nidInfoModel.dob),
+                        keyboardType: TextInputType.name,
+                        canEdit: false,
+                        onChange: (value) {
+                          regController.nidInfoModel.dob = value;
+                        },
                       ),
+
                       // ShadowedTextField(
                       //   ctrl: TextEditingController(text: '22/11/21'),
                       //   keyboardType: TextInputType.name,
@@ -239,17 +231,16 @@ class RegNidInfoScreen extends StatelessWidget {
                         fontSize: 18,
                         color: SubTextColor,
                       ),
-                      Obx(
-                        () => ShadowedTextField(
-                          ctrl: TextEditingController(
-                              text: regController.nidInfoModel.address),
-                          keyboardType: TextInputType.name,
-                          canEdit: false,
-                          onChange: (value) {
-                            regController.nidInfoModel.address = value;
-                          },
-                        ),
+                      ShadowedTextField(
+                        ctrl: TextEditingController(
+                            text: regController.nidInfoModel.address),
+                        keyboardType: TextInputType.name,
+                        canEdit: false,
+                        onChange: (value) {
+                          regController.nidInfoModel.address = value;
+                        },
                       ),
+
                       // ShadowedTextField(
                       //   ctrl: TextEditingController(
                       //       text: 'House 10, Road 9, Dhanmondi, Dhaka'),

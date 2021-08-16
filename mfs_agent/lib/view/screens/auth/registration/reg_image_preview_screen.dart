@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/registration_controller.dart';
+import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
@@ -64,11 +65,10 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                               if (_isSuccess) {
                                 Get.toNamed(
                                   RouteHelper.getRegSuccessScreenRoute(
-                                    'reg_second_step_success_msg'.tr,
-                                    'next_step'.tr,
-                                    AppConstants.FROM_REG_SECOND_STEP,
-                                    ""
-                                  ),
+                                      'reg_second_step_success_msg'.tr,
+                                      'next_step'.tr,
+                                      AppConstants.FROM_REG_SECOND_STEP,
+                                      ""),
                                 );
                               } else
                                 Get.toNamed(
@@ -180,8 +180,13 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                     child: Column(
                       children: [
                         SizedBox(
+                          height: 100,
+                        ),
+                        SizedBox(
                           child: CircularProgressIndicator(
                             strokeWidth: 8,
+                            color: PrimaryColor,
+                            value: null,
                           ),
                           width: 200,
                           height: 200,
