@@ -118,4 +118,38 @@ class RegistrationController extends GetxController implements GetxService {
     update();
     return _isSuccess;
   }
+
+  Future<bool> uploadSelfiePhoto() async {
+    _isLoading = true;
+    update();
+
+    http.StreamedResponse response = await regRepo.uploadSelfie(
+      nidInfoModel,
+      selfieImageFile,
+      getUserToken(),
+      getUserMobileNumber(),
+    );
+
+    _isLoading = false;
+
+    bool _isSuccess;
+    if (response.statusCode == 200) {
+      Map map = jsonDecode(await response.stream.bytesToString());
+      try {
+        String message = map["message"];
+        showCustomSnackBar(message, isError: false);
+      } catch (e) {
+        print(e);
+      }
+
+      _isSuccess = true;
+    } else {
+      ApiChecker.checkApi(Response(
+          statusCode: response.statusCode,
+          statusText: '${response.statusCode} ${response.reasonPhrase}'));
+      _isSuccess = false;
+    }
+    update();
+    return _isSuccess;
+  }
 }

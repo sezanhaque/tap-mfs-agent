@@ -7,7 +7,9 @@ import 'package:get/get.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:http/http.dart' as http;
 import 'package:mfs_agent/data/api/api_client.dart';
+import 'package:mfs_agent/models/nid_info_model.dart';
 import 'package:mfs_agent/util/app_constants.dart';
+import 'package:mfs_agent/view/base/custom_snackbar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class RegistrationRepo {
@@ -93,6 +95,58 @@ class RegistrationRepo {
       'isNewRegistration': 'true',
       'msisdn': userPhoneNumber,
     });
+    request.fields.addAll(_fields);
+    print(request.headers.toString());
+    print(request.fields.toString());
+    print(request.files.toString());
+    showCustomSnackBar(request.toString());
+    http.StreamedResponse response = await request.send();
+    return response;
+  }
+
+  Future<http.StreamedResponse> uploadSelfie(NidInfoModel nidInfo,
+      File selfieImage, String token, String userPhoneNumber) async {
+    http.MultipartRequest request = http.MultipartRequest('POST',
+        Uri.parse('${AppConstants.BASE_URL}${AppConstants.SELFIE_UPLOAD_URI}'));
+
+    request.headers.addAll(<String, String>{
+      'Authorization': 'Bearer $token',
+      'msisdn': userPhoneNumber,
+      'requestTime': DateTime.now().millisecondsSinceEpoch.toString(),
+      'Content-Type': 'multipart/form-data',
+    });
+
+    if (selfieImage != null) {
+      request.files.add(
+        http.MultipartFile(
+          'applicant_photo',
+          selfieImage.readAsBytes().asStream(),
+          selfieImage.lengthSync(),
+          filename: 'applicant_photo', /*nidFront.path.split('/').last*/
+        ),
+      );
+    }
+
+    Map<String, String> _fields = Map();
+    if (nidInfo != null)
+      _fields.addAll(<String, String>{
+        'nid_no': nidInfo.nidNo ?? "",
+        'dob': nidInfo.dob ?? "",
+        'applicant_name_ben': nidInfo.applicantNameBen ?? "",
+        'applicant_name_eng': nidInfo.applicantNameEng ?? "",
+        'father_name': nidInfo.fatherName ?? "",
+        'mother_name': nidInfo.motherName ?? "",
+        'spouse_name': nidInfo.spouseName ?? "",
+        'pres_address': nidInfo.address ?? "",
+        'perm_address': nidInfo.address ?? "",
+        'id_front_name': nidInfo.idFrontName ?? "",
+        'id_back_name': nidInfo.idBackName ?? "",
+        'gender': "",
+        'profession': "Agent",
+        'nominee': "Bruce Wayne",
+        'nominee_relation': "D/K",
+        'mobile_number': userPhoneNumber,
+      });
     request.fields.addAll(_fields);
     http.StreamedResponse response = await request.send();
     return response;

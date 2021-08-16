@@ -9,8 +9,8 @@ import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 import 'package:get/get.dart';
 
-class TakeSelfie extends StatelessWidget {
-  TakeSelfie({Key key}) : super(key: key);
+class RegSelfieInstructionScreen extends StatelessWidget {
+  RegSelfieInstructionScreen({Key key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -26,8 +26,7 @@ class TakeSelfie extends StatelessWidget {
               child: FooterButton(
                 title: 'সেলফি তুলুন',
                 onPress: () {
-                  //Navigator.pushNamed(context, '/nid-info-complete');
-                  Get.toNamed(RouteHelper.getNidInfoCompleteRoute());
+                  Get.toNamed(RouteHelper.getRegSelfieCaptureRoute());
                 },
               ),
             ),

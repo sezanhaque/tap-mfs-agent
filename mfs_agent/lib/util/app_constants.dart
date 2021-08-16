@@ -25,6 +25,7 @@ class AppConstants {
 
   static const String REGISTRATION_URI = '/async_registration';
   static const String NID_UPLOAD_URI = '/nidUpload';
+  static const String SELFIE_UPLOAD_URI = '/ekyc_verify';
 
   static const String BALANCE_CHECK = '/check_balance';
 

@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
-import 'package:mfs_agent/view/screens/commonComponents/shadowed_dropdown_field.dart';
 import 'package:mfs_agent/view/screens/commonComponents/shadowed_text_field.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
-import 'package:get/get.dart';
 
 class RegNidInfoScreen extends StatelessWidget {
   RegNidInfoScreen({Key key}) : super(key: key);
@@ -34,7 +34,7 @@ class RegNidInfoScreen extends StatelessWidget {
                         title: 'CONTINUE WITH THIS',
                         onPress: () {
                           //Navigator.pushNamed(context, '/take-selfie');
-                          Get.toNamed(RouteHelper.getTakeSelfieRoute());
+                          Get.toNamed(RouteHelper.getSelfieInstructionRoute());
                         },
                       ),
                       SizedBox(
@@ -45,13 +45,8 @@ class RegNidInfoScreen extends StatelessWidget {
                         textColor: PrimaryColor,
                         color: Colors.white,
                         onPress: () {
-                          Get.toNamed(
-                            RouteHelper.getTechnicalErrorRoute(
-                              'nid_info_extraction_failed_message'.tr,
-                              'capture_nid_again'.tr,
-                              'reg_second_step',
-                            ),
-                          );
+                          Get.offNamed(RouteHelper.getRegNidCameraRoute(
+                              AppConstants.REG_IMAGE_TYPE_NID_FRONT));
                         },
                       ),
                     ],
@@ -105,6 +100,7 @@ class RegNidInfoScreen extends StatelessWidget {
                               text:
                                   regController.nidInfoModel.applicantNameBen),
                           keyboardType: TextInputType.name,
+                          canEdit: false,
                           onChange: (value) {
                             regController.nidInfoModel.applicantNameBen = value;
                           },
@@ -128,6 +124,7 @@ class RegNidInfoScreen extends StatelessWidget {
                           ctrl: TextEditingController(
                               text: regController.nidInfoModel.nidNo),
                           keyboardType: TextInputType.name,
+                          canEdit: false,
                           onChange: (value) {
                             regController.nidInfoModel.nidNo = value;
                           },
@@ -151,6 +148,7 @@ class RegNidInfoScreen extends StatelessWidget {
                           ctrl: TextEditingController(
                               text: regController.nidInfoModel.fatherName),
                           keyboardType: TextInputType.name,
+                          canEdit: false,
                           onChange: (value) {
                             regController.nidInfoModel.fatherName = value;
                           },
@@ -174,6 +172,7 @@ class RegNidInfoScreen extends StatelessWidget {
                           ctrl: TextEditingController(
                               text: regController.nidInfoModel.motherName),
                           keyboardType: TextInputType.name,
+                          canEdit: false,
                           onChange: (value) {
                             regController.nidInfoModel.motherName = value;
                           },
@@ -197,6 +196,7 @@ class RegNidInfoScreen extends StatelessWidget {
                           ctrl: TextEditingController(
                               text: regController.nidInfoModel.spouseName),
                           keyboardType: TextInputType.name,
+                          canEdit: false,
                           onChange: (value) {
                             regController.nidInfoModel.spouseName = value;
                           },
@@ -220,6 +220,7 @@ class RegNidInfoScreen extends StatelessWidget {
                           ctrl: TextEditingController(
                               text: regController.nidInfoModel.dob),
                           keyboardType: TextInputType.name,
+                          canEdit: false,
                           onChange: (value) {
                             regController.nidInfoModel.dob = value;
                           },
@@ -243,6 +244,7 @@ class RegNidInfoScreen extends StatelessWidget {
                           ctrl: TextEditingController(
                               text: regController.nidInfoModel.address),
                           keyboardType: TextInputType.name,
+                          canEdit: false,
                           onChange: (value) {
                             regController.nidInfoModel.address = value;
                           },
