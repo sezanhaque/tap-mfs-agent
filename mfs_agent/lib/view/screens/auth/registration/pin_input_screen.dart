@@ -83,211 +83,217 @@ class _PinInputScreenState extends State<PinInputScreen> {
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     return SafeArea(
-      child: GetBuilder<RegistrationController>(builder: (controller) {
-        return Scaffold(
-          resizeToAvoidBottomInset: false,
-          bottomNavigationBar: BottomWidget(
-            children: [
-              Padding(
-                padding: EdgeInsets.only(
-                    bottom: SizeConfig.screenHeight * FooterTextPadding),
-                child: !controller.isLoading
-                    ? FooterButton(
-                        title: 'next_step'.tr,
-                        onPress: () {
-                          /*
+      child: GetBuilder<RegistrationController>(
+        builder: (controller) {
+          return Scaffold(
+            resizeToAvoidBottomInset: false,
+            bottomNavigationBar: BottomWidget(
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(
+                      bottom: SizeConfig.screenHeight * FooterTextPadding),
+                  child: !controller.isLoading
+                      ? FooterButton(
+                          title: 'next_step'.tr,
+                          onPress: () {
+                            /*
                       *todo call the registration API,
                       * if susccess, go to next step,
                       * if failed, get the pin again.try
                     * */
-                          controller
-                              .registerUserFirstStep(
-                            controller.getUserMobileNumber(),
-                            getPin(),
-                            "Bruce",
-                            "Wayne",
-                            "M",
-                            "GENERAL",
-                            "Service",
-                            controller.getUserMno(),
-                          )
-                              .then((status) async {
-                            if (status.isSuccess) {
-                              Get.offAllNamed(
-                                RouteHelper.getRegSuccessScreenRoute(
-                                  'agent_creation_success_msg'.tr,
-                                  'next_step'.tr,
-                                  AppConstants.FROM_REG_FIRST_STEP,
-                                ),
-                              );
-                            } else {
-                              Get.offAllNamed(
-                                RouteHelper.getTechnicalErrorRoute(
-                                  'reg_first_step_failed_msg'.tr,
-                                  'enter_pin_again'.tr,
-                                  'reg_first_step',
-                                ),
-                              );
-                            }
-                          });
-                        },
-                      )
-                    : Center(
-                        child: SizedBox(
-                        width: 10,
-                        height: 10,
-                      )),
-              ),
-            ],
-          ),
-          body: !controller.isLoading
-              ? Container(
-                  child: Padding(
-                    padding: EdgeInsets.only(
-                      left: AppLeftPadding,
-                      right: AppRightPadding,
-                      top: 20,
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        CustomIconButton(
-                          icon: Icons.arrow_back,
-                        ),
-                        SizedBox(
-                          height: 40,
-                        ),
-                        Center(
-                          child: Text(
-                            'enter_your_desired_pin'.tr,
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w300,
+                            controller
+                                .registerUserFirstStep(
+                              controller.getUserMobileNumber(),
+                              getPin(),
+                              "Bruce",
+                              "Wayne",
+                              "M",
+                              "GENERAL",
+                              "Service",
+                              controller.getUserMno(),
+                            )
+                                .then((status) async {
+                              if (status.isSuccess) {
+                                Get.offAllNamed(
+                                  RouteHelper.getRegSuccessScreenRoute(
+                                    'agent_creation_success_msg'.tr,
+                                    'next_step'.tr,
+                                    AppConstants.FROM_REG_FIRST_STEP,
+                                  ),
+                                );
+                              } else {
+                                Get.offAllNamed(
+                                  RouteHelper.getTechnicalErrorRoute(
+                                    'reg_first_step_failed_msg'.tr,
+                                    'enter_pin_again'.tr,
+                                    'reg_first_step',
+                                  ),
+                                );
+                              }
+                            });
+                          },
+                        )
+                      : Center(
+                          child: SizedBox(
+                          width: 10,
+                          height: 10,
+                        )),
+                ),
+              ],
+            ),
+            body: !controller.isLoading
+                ? Container(
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        left: AppLeftPadding,
+                        right: AppRightPadding,
+                        top: 20,
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CustomIconButton(
+                            icon: Icons.arrow_back,
+                          ),
+                          SizedBox(
+                            height: 40,
+                          ),
+                          Center(
+                            child: Text(
+                              'enter_your_desired_pin'.tr,
+                              style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w300,
+                              ),
+                              textAlign: TextAlign.center,
                             ),
-                            textAlign: TextAlign.center,
                           ),
-                        ),
-                        SizedBox(
-                          height: 60,
-                        ),
-                        Container(
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(
-                                width: 20,
-                              ),
-                              DigitInput(
-                                  ctrl: ctrl1,
-                                  currentCtrl: currCtrl,
-                                  focusNode: focusNode1,
-                                  onChange: (val) {
-                                    validation(ctrl1);
-                                    if (ctrl1.text.length != 0) {
-                                      FocusScope.of(context)
-                                          .requestFocus(focusNode2);
-                                      textSelection(ctrl2);
-                                    }
-                                  },
-                                  onTap: () => textSelection(ctrl1),
-                                  height: SizeConfig.screenHeight * 0.06,
-                                  width:
-                                      (SizeConfig.screenWidth - (60 + 80)) / 4),
-                              DigitInput(
-                                  ctrl: ctrl2,
-                                  currentCtrl: currCtrl,
-                                  focusNode: focusNode2,
-                                  onChange: (val) {
-                                    validation(ctrl2);
-                                    if (ctrl2.text.length == 0) {
-                                      FocusScope.of(context)
-                                          .requestFocus(focusNode1);
-                                      textSelection(ctrl1);
-                                    } else {
-                                      FocusScope.of(context)
-                                          .requestFocus(focusNode3);
-                                      textSelection(ctrl3);
-                                    }
-                                  },
-                                  onTap: () => textSelection(ctrl2),
-                                  height: SizeConfig.screenHeight * 0.06,
-                                  width:
-                                      (SizeConfig.screenWidth - (60 + 80)) / 4),
-                              DigitInput(
-                                  ctrl: ctrl3,
-                                  currentCtrl: currCtrl,
-                                  focusNode: focusNode3,
-                                  onChange: (val) {
-                                    validation(ctrl3);
-                                    if (ctrl3.text.length == 0) {
-                                      FocusScope.of(context)
-                                          .requestFocus(focusNode2);
-                                      textSelection(ctrl2);
-                                    } else {
-                                      FocusScope.of(context)
-                                          .requestFocus(focusNode4);
-                                      textSelection(ctrl4);
-                                    }
-                                  },
-                                  onTap: () => textSelection(ctrl3),
-                                  height: SizeConfig.screenHeight * 0.06,
-                                  width:
-                                      (SizeConfig.screenWidth - (60 + 80)) / 4),
-                              DigitInput(
-                                  ctrl: ctrl4,
-                                  currentCtrl: currCtrl,
-                                  focusNode: focusNode4,
-                                  onChange: (val) {
-                                    validation(ctrl4);
-                                    if (ctrl4.text.length == 0) {
-                                      FocusScope.of(context)
-                                          .requestFocus(focusNode3);
-                                      textSelection(ctrl3);
-                                    } else {
-                                      FocusScope.of(context).unfocus();
-                                    }
-                                  },
-                                  onTap: () => textSelection(ctrl4),
-                                  height: SizeConfig.screenHeight * 0.06,
-                                  width:
-                                      (SizeConfig.screenWidth - (60 + 80)) / 4),
-                              SizedBox(
-                                width: 20,
-                              ),
-                            ],
+                          SizedBox(
+                            height: 60,
                           ),
-                        ),
-                      ],
+                          Container(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SizedBox(
+                                  width: 20,
+                                ),
+                                DigitInput(
+                                    ctrl: ctrl1,
+                                    currentCtrl: currCtrl,
+                                    focusNode: focusNode1,
+                                    onChange: (val) {
+                                      validation(ctrl1);
+                                      if (ctrl1.text.length != 0) {
+                                        FocusScope.of(context)
+                                            .requestFocus(focusNode2);
+                                        textSelection(ctrl2);
+                                      }
+                                    },
+                                    onTap: () => textSelection(ctrl1),
+                                    height: SizeConfig.screenHeight * 0.06,
+                                    width:
+                                        (SizeConfig.screenWidth - (60 + 80)) /
+                                            4),
+                                DigitInput(
+                                    ctrl: ctrl2,
+                                    currentCtrl: currCtrl,
+                                    focusNode: focusNode2,
+                                    onChange: (val) {
+                                      validation(ctrl2);
+                                      if (ctrl2.text.length == 0) {
+                                        FocusScope.of(context)
+                                            .requestFocus(focusNode1);
+                                        textSelection(ctrl1);
+                                      } else {
+                                        FocusScope.of(context)
+                                            .requestFocus(focusNode3);
+                                        textSelection(ctrl3);
+                                      }
+                                    },
+                                    onTap: () => textSelection(ctrl2),
+                                    height: SizeConfig.screenHeight * 0.06,
+                                    width:
+                                        (SizeConfig.screenWidth - (60 + 80)) /
+                                            4),
+                                DigitInput(
+                                    ctrl: ctrl3,
+                                    currentCtrl: currCtrl,
+                                    focusNode: focusNode3,
+                                    onChange: (val) {
+                                      validation(ctrl3);
+                                      if (ctrl3.text.length == 0) {
+                                        FocusScope.of(context)
+                                            .requestFocus(focusNode2);
+                                        textSelection(ctrl2);
+                                      } else {
+                                        FocusScope.of(context)
+                                            .requestFocus(focusNode4);
+                                        textSelection(ctrl4);
+                                      }
+                                    },
+                                    onTap: () => textSelection(ctrl3),
+                                    height: SizeConfig.screenHeight * 0.06,
+                                    width:
+                                        (SizeConfig.screenWidth - (60 + 80)) /
+                                            4),
+                                DigitInput(
+                                    ctrl: ctrl4,
+                                    currentCtrl: currCtrl,
+                                    focusNode: focusNode4,
+                                    onChange: (val) {
+                                      validation(ctrl4);
+                                      if (ctrl4.text.length == 0) {
+                                        FocusScope.of(context)
+                                            .requestFocus(focusNode3);
+                                        textSelection(ctrl3);
+                                      } else {
+                                        FocusScope.of(context).unfocus();
+                                      }
+                                    },
+                                    onTap: () => textSelection(ctrl4),
+                                    height: SizeConfig.screenHeight * 0.06,
+                                    width:
+                                        (SizeConfig.screenWidth - (60 + 80)) /
+                                            4),
+                                SizedBox(
+                                  width: 20,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                )
-              : Center(
-                  child: CircularPercentIndicator(
-                  //circular progress indicator
-                  radius: 300.0,
-                  //radius for circle
-                  lineWidth: 10.0,
-                  //width of circle line
-                  animation: true,
-                  //animate when it shows progress indicator first
-                  //percent: 60 / 100,
-                  //vercentage value: 0.6 for 60% (60/100 = 0.6)
-                  center: Text(
-                    "agent_account_being_created".tr,
-                    style: TextStyle(fontSize: 18.0),
-                    textAlign: TextAlign.center,
-                  ),
-                  //center text, you can set Icon as well
-                  backgroundColor: Colors.grey.withOpacity(.3),
-                  //backround of progress bar
-                  circularStrokeCap: CircularStrokeCap.round,
-                  //corner shape of progress bar at start/end
-                  progressColor: PrimaryColor, //progress bar color
-                )),
-        );
-      }),
+                  )
+                : Center(
+                    child: CircularPercentIndicator(
+                    //circular progress indicator
+                    radius: 300.0,
+                    //radius for circle
+                    lineWidth: 10.0,
+                    //width of circle line
+                    animation: true,
+                    //animate when it shows progress indicator first
+                    //percent: 60 / 100,
+                    //vercentage value: 0.6 for 60% (60/100 = 0.6)
+                    center: Text(
+                      "agent_account_being_created".tr,
+                      style: TextStyle(fontSize: 18.0),
+                      textAlign: TextAlign.center,
+                    ),
+                    //center text, you can set Icon as well
+                    backgroundColor: Colors.grey.withOpacity(.3),
+                    //backround of progress bar
+                    circularStrokeCap: CircularStrokeCap.round,
+                    //corner shape of progress bar at start/end
+                    progressColor: PrimaryColor, //progress bar color
+                  )),
+          );
+        },
+      ),
     );
   }
 }

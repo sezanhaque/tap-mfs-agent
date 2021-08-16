@@ -13,7 +13,9 @@ class AppConstants {
 
   /*for mock test test  ae API bad*/
   static const String BASE_URL =
-      "http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT";
+      //"https://api.bdkepler.com/api_middleware-0.0.1-RELEASE"; -> live
+      "https://mwstaging.tadlbd.com/api_middleware-0.0.1-TESTING";
+  //"http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT";
 
   static const String USER_STATUS_CHECK_URI = "/checkUser";
   static const String GENERATE_OTP_URI = "/generate-otp";

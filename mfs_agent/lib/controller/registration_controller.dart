@@ -102,7 +102,7 @@ class RegistrationController extends GetxController implements GetxService {
       Map map = jsonDecode(await response.stream.bytesToString());
       try {
         //todo work needs to be done here. im not sure how the data is received, and how to parse, need to check it first
-        nidInfoModel = map["data"];
+        nidInfoModel = NidInfoModel.fromJson(map["data"]);
       } catch (e) {
         print(e);
       }
