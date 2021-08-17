@@ -119,7 +119,7 @@ class _RegDocumentCameraScreenState extends State<RegDocumentCameraScreen> {
                               height: (SizeConfig.screenWidth) * 0.2,
                             ),
                             TitleText(
-                              text: 'Tap to focus',
+                              text: 'tap_to_focus'.tr,
                               color: Colors.white,
                             ),
                             SizedBox(
@@ -127,7 +127,7 @@ class _RegDocumentCameraScreenState extends State<RegDocumentCameraScreen> {
                                   (SizeConfig.screenWidth - 160) * 0.8,
                             ),
                             TitleText(
-                              text: 'Place your paper within the frame',
+                              text: 'camera_document_instruction'.tr,
                               color: Colors.white,
                             ),
                           ],
@@ -177,7 +177,7 @@ class _RegDocumentCameraScreenState extends State<RegDocumentCameraScreen> {
                               height: 10,
                             ),
                             TitleText(
-                              text: 'Tap to take a photo',
+                              text: 'tap_to_take_photo'.tr,
                               color: Colors.white,
                             ),
                           ],

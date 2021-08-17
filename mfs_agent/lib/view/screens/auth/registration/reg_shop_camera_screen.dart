@@ -15,16 +15,16 @@ import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 
-class CameraScreenShop extends StatefulWidget {
-  CameraScreenShop({Key key, this.cameras}) : super(key: key);
+class RegShopCameraScreen extends StatefulWidget {
+  RegShopCameraScreen({Key key, this.cameras}) : super(key: key);
 
   final List<CameraDescription> cameras;
 
   @override
-  _CameraScreenShopState createState() => _CameraScreenShopState();
+  _RegShopCameraScreenState createState() => _RegShopCameraScreenState();
 }
 
-class _CameraScreenShopState extends State<CameraScreenShop> {
+class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
   CameraController _controller;
   Future<void> _initializeControllerFuture;
   int selectedCamera = 0;
@@ -114,7 +114,7 @@ class _CameraScreenShopState extends State<CameraScreenShop> {
                               height: (SizeConfig.screenWidth) * 0.2,
                             ),
                             TitleText(
-                              text: 'Tap to focus',
+                              text: 'tap_to_focus'.tr,
                               color: Colors.white,
                             ),
                             SizedBox(
@@ -176,7 +176,7 @@ class _CameraScreenShopState extends State<CameraScreenShop> {
                               height: 10,
                             ),
                             TitleText(
-                              text: 'Tap to take a photo',
+                              text: 'tap_to_take_photo'.tr,
                               color: Colors.white,
                             ),
                           ],

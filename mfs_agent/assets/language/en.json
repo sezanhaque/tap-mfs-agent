@@ -56,10 +56,16 @@
   "complete_registration": "Complete Registration",
   "select_from_gallery": "Select from gallery",
   "capture_photo": "Capture Photo",
-  "trade_license_instruction": "Capture a photo of your update Trade License or Select a photo from the gallery to complete registration.",
+  "trade_license_photo_instruction": "Capture a photo of your update Trade License or Select a photo from the gallery to complete registration.",
+  "tin_cert_photo_instruction": "Capture a photo of your update TIN Certificate or Select a photo from the gallery to complete registration.",
+  "shop_photo_instruction": "Capture or select a photo of your shop from the front side to complete registration.",
   "done_successfully": "Done successfully",
   "retake": "Retake",
   "save": "Save",
+  "tap_to_focus": "Tap to focus",
+  "tap_to_take_photo": "Tap to take a photo",
+  "camera_document_instruction": "Place your paper within the frame",
+  "camera_nid_instruction": "Place your NID card within the frame",
 
 
 

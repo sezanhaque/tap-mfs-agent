@@ -146,14 +146,14 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
                               height: 30,
                             ),
                             TitleText(
-                              text: 'Tap to focus',
+                              text: 'tap_to_focus'.tr,
                               color: Colors.white,
                             ),
                             SizedBox(
                               height: (SizeConfig.screenWidth) * 0.7,
                             ),
                             TitleText(
-                              text: 'Place your NID card within the frame',
+                              text: ''.tr,
                               color: Colors.white,
                             ),
                           ],
@@ -203,7 +203,7 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
                               height: 10,
                             ),
                             TitleText(
-                              text: 'Tap to take a photo',
+                              text: 'tap_to_take_photo'.tr,
                               color: Colors.white,
                             ),
                           ],

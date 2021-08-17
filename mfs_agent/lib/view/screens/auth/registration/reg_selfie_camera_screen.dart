@@ -114,7 +114,7 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
                               height: (SizeConfig.screenWidth) * 0.2,
                             ),
                             TitleText(
-                              text: 'Tap to focus',
+                              text: 'tap_to_focus'.tr,
                               color: Colors.white,
                             ),
                             SizedBox(
@@ -171,7 +171,7 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
                               height: 10,
                             ),
                             TitleText(
-                              text: 'Tap to take a photo',
+                              text: 'tap_to_take_photo'.tr,
                               color: Colors.white,
                             ),
                           ],

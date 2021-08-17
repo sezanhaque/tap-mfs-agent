@@ -4,6 +4,7 @@ import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
@@ -32,7 +33,11 @@ class RegOtherInfoScreen extends StatelessWidget {
                       FooterButton(
                         title: 'next_step'.tr,
                         onPress: () {
-                          Get.toNamed(RouteHelper.getTradeLicenseRoute());
+                          Get.toNamed(
+                            RouteHelper.getRegDocumentPhotoSelectionRoute(
+                              AppConstants.REG_IMAGE_TYPE_TRADE_LICENSE,
+                            ),
+                          );
                         },
                       ),
                     ],

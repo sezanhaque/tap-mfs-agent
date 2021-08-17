@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_circular_success_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_document_camera_screen.dart';
+import 'package:mfs_agent/view/screens/auth/registration/reg_document_photo_selection_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_document_preview_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_image_preview_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_nid_camera_screen.dart';
@@ -11,8 +12,9 @@ import 'package:mfs_agent/view/screens/auth/registration/reg_pin_input_screen.da
 import 'package:mfs_agent/view/screens/auth/registration/reg_second_step_start_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_selfie_camera_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_selfie_instruction_screen.dart';
-import 'package:mfs_agent/view/screens/auth/registration/reg_trade_license_screen.dart';
+import 'package:mfs_agent/view/screens/auth/registration/reg_shop_camera_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/technical_error_screen.dart';
+import 'package:mfs_agent/view/screens/auth/sign-in/sign_in_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/operator_selection_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/otp_input_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/terms_conditions_screen.dart';
@@ -25,8 +27,6 @@ import 'package:mfs_agent/view/screens/registration/info_extract.dart';
 import 'package:mfs_agent/view/screens/registration/nid_info_complete.dart';
 import 'package:mfs_agent/view/screens/registration/registration_complete.dart';
 import 'package:mfs_agent/view/screens/registration/shop_image.dart';
-import 'package:mfs_agent/view/screens/registration/sign_in_screen.dart';
-import 'package:mfs_agent/view/screens/registration/tin_certificate.dart';
 import 'package:mfs_agent/view/screens/splash/splash_screen.dart';
 
 class RouteHelper {
@@ -50,6 +50,7 @@ class RouteHelper {
   static const String registrationImagePreview = '/reg-image-preview';
   static const String regDocumentCamera = '/reg-document-camera';
   static const String regDocumentCameraPreview = '/reg-document-camera-preview';
+  static const String regShopCameraScreen = '/reg-shop-camera-screen';
 
   static const String technicalError = '/technical-error';
   static const String nidInfo = '/nid-info';
@@ -57,8 +58,7 @@ class RouteHelper {
   static const String nidInfoComplete = '/nid-info-complete';
   static const String registrationComplete = '/reg-complete';
   static const String otherInformation = '/other-information';
-  static const String tradeLicense = '/trade-license';
-  static const String tinCertificate = '/tin-certificate';
+  static const String regDocumentPhotoSelection = '/document-photo-selection';
   static const String showImage = '/show-image';
   static const String infoExtract = '/info-extract';
   static const String qrCode = '/qr-code';
@@ -121,9 +121,10 @@ class RouteHelper {
 
   static String getOtherInformationRoute() => '$otherInformation';
 
-  static String getTradeLicenseRoute() => '$tradeLicense';
+  static String getRegShopCameraRoute() => '$regShopCameraScreen';
 
-  static String getTinCertificateRoute() => '$tinCertificate';
+  static String getRegDocumentPhotoSelectionRoute(String imageType) =>
+      '$regDocumentPhotoSelection?imageType=$imageType';
 
   static String getShowImageRoute() => '$showImage';
 
@@ -196,7 +197,11 @@ class RouteHelper {
     GetPage(name: nidInfoComplete, page: () => NidInfoComplete()),
     GetPage(name: registrationComplete, page: () => RegistrationComplete()),
     GetPage(name: otherInformation, page: () => RegOtherInfoScreen()),
-    GetPage(name: tradeLicense, page: () => RegTradeLicenseScreen()),
+    GetPage(
+        name: regDocumentPhotoSelection,
+        page: () => RegDocumentPhotoSelectionScreen(
+              imageType: Get.parameters['imageType'],
+            )),
     GetPage(
       name: regDocumentCamera,
       page: () => RegDocumentCameraScreen(
@@ -209,7 +214,7 @@ class RouteHelper {
         imageType: Get.parameters['imageType'],
       ),
     ),
-    GetPage(name: tinCertificate, page: () => TinCertificate()),
+    GetPage(name: regShopCameraScreen, page: () => RegShopCameraScreen()),
     GetPage(name: showImage, page: () => ShopImage()),
     GetPage(name: infoExtract, page: () => InfoExtract()),
     GetPage(name: qrCode, page: () => QrCode()),

@@ -56,12 +56,16 @@
   "complete_registration": "রেজিস্ট্রেশন শেষ করুন",
   "select_from_gallery": "গ্যালারী থেকে সিলেক্ট করুন",
   "capture_photo": "ছবি তুলুন",
-  "trade_license_instruction": "রেজিস্ট্রেশান সম্পন্ন করতে অনুগ্রহপূর্বক আপনার আপডেটেড ট্রেড লাইসেন্সের ছবি তুলুন অথবা গ্যালারী থেকে সিলেক্ট করুন",
+  "trade_license_photo_instruction": "রেজিস্ট্রেশান সম্পন্ন করতে অনুগ্রহপূর্বক আপনার আপডেটেড ট্রেড লাইসেন্সের ছবি তুলুন অথবা গ্যালারী থেকে সিলেক্ট করুন",
+  "tin_cert_photo_instruction": "রেজিস্ট্রেশান সম্পন্ন করতে অনুগ্রহপূর্বক আপনার  আপডেটেড TIN সার্টিফিকেটের ছবি তুলুন অথবা গ্যালারী থেকে সিলেক্ট করুন",
+  "shop_photo_instruction": "রেজিস্ট্রেশান সম্পন্ন করতে অনুগ্রহপূর্বক আপনার দোকানের নামসহ সম্মুখ পাশের  ছবি তুলুন অথবা গ্যালারী থেকে সিলেক্ট করুন",
   "done_successfully": "সফলভাবে সম্পন্ন হয়েছে",
   "retake": "পুনরায় তুলুন",
   "save": "সেভ করুন",
-
-
+  "tap_to_focus": "Tap to focus",
+  "tap_to_take_photo": "Tap to take a photo",
+  "camera_document_instruction": "Place your paper within the frame",
+  "camera_nid_instruction": "Place your NID card within the frame",
 
 
 
