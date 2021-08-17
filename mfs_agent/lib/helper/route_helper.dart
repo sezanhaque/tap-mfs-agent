@@ -1,13 +1,17 @@
 import 'package:get/get.dart';
-import 'package:mfs_agent/view/screens/auth/registration/pin_input_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_circular_success_screen.dart';
+import 'package:mfs_agent/view/screens/auth/registration/reg_document_camera_screen.dart';
+import 'package:mfs_agent/view/screens/auth/registration/reg_document_preview_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_image_preview_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_nid_camera_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_nid_info_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_nid_instructions.dart';
+import 'package:mfs_agent/view/screens/auth/registration/reg_other_info_screen.dart';
+import 'package:mfs_agent/view/screens/auth/registration/reg_pin_input_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_second_step_start_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_selfie_camera_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_selfie_instruction_screen.dart';
+import 'package:mfs_agent/view/screens/auth/registration/reg_trade_license_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/technical_error_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/operator_selection_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/otp_input_screen.dart';
@@ -19,26 +23,15 @@ import 'package:mfs_agent/view/screens/home/qrcode.dart';
 import 'package:mfs_agent/view/screens/registration/forget_pin.dart';
 import 'package:mfs_agent/view/screens/registration/info_extract.dart';
 import 'package:mfs_agent/view/screens/registration/nid_info_complete.dart';
-import 'package:mfs_agent/view/screens/auth/registration/reg_other_info_screen.dart';
 import 'package:mfs_agent/view/screens/registration/registration_complete.dart';
 import 'package:mfs_agent/view/screens/registration/shop_image.dart';
 import 'package:mfs_agent/view/screens/registration/sign_in_screen.dart';
 import 'package:mfs_agent/view/screens/registration/tin_certificate.dart';
-import 'package:mfs_agent/view/screens/registration/trade_license.dart';
 import 'package:mfs_agent/view/screens/splash/splash_screen.dart';
 
 class RouteHelper {
   static const String initial = '/';
   static const String splash = '/splash';
-
-  /*static const String language = '/language';
-  static const String verification = '/verification';
-  static const String main = '/main';
-  static const String resetPassword = '/reset-password';
-  static const String orderDetails = '/order-details';
-  static const String profile = '/profile';
-  static const String updateProfile = '/update-profile';
-  static const String notification = '/notification';*/
 
   static const String userStatus = '/user-status';
   static const String operatorSelection = '/operator-selection';
@@ -50,19 +43,19 @@ class RouteHelper {
 
   static const String pinInputForRegistration = '/pin-input-for-registration';
   static const String regSuccessScreen = '/reg-first-step-complete';
-  static const String registrationStart = '/registartion-start';
-  static const String registrationNidInstruction =
-      '/registartion-nid-instruction';
-  static const String registrationNidCamera = '/registartion-nid-camera';
-  static const String regSelfieCapture = '/registartion-selfie-camera';
-  static const String registrationImagePreview = '/registartion-image-preview';
-  static const String registrationTinCamera = '/registartion-tin-camera';
+  static const String registrationStart = '/reg-start';
+  static const String registrationNidInstruction = '/reg-nid-instruction';
+  static const String registrationNidCamera = '/reg-nid-camera';
+  static const String regSelfieCapture = '/reg-selfie-camera';
+  static const String registrationImagePreview = '/reg-image-preview';
+  static const String regDocumentCamera = '/reg-document-camera';
+  static const String regDocumentCameraPreview = '/reg-document-camera-preview';
 
   static const String technicalError = '/technical-error';
   static const String nidInfo = '/nid-info';
   static const String regSelfieInstruction = '/reg-selfie-instruction';
   static const String nidInfoComplete = '/nid-info-complete';
-  static const String registrationComplete = '/registration-complete';
+  static const String registrationComplete = '/reg-complete';
   static const String otherInformation = '/other-information';
   static const String tradeLicense = '/trade-license';
   static const String tinCertificate = '/tin-certificate';
@@ -92,8 +85,8 @@ class RouteHelper {
 
   static String getPinInputForRegRoute() => '$pinInputForRegistration';
 
-  static String getRegSuccessScreenRoute(
-          String message, String buttonTitle, String fromPage, String userPin) =>
+  static String getRegSuccessScreenRoute(String message, String buttonTitle,
+          String fromPage, String userPin) =>
       '$regSuccessScreen?message=$message&buttonTitle=$buttonTitle&fromPage=$fromPage&userPin=$userPin';
 
   static String getRegSecondStepStartScreen() => '$registrationStart';
@@ -103,6 +96,12 @@ class RouteHelper {
 
   static String getRegImagePreviewRoute(String imageType) =>
       '$registrationImagePreview?imageType=$imageType';
+
+  static String getRegDocumentCameraRoute(String imageType) =>
+      '$regDocumentCamera?imageType=$imageType';
+
+  static String getRegDocumentPreviewRoute(String imageType) =>
+      '$regDocumentCameraPreview?imageType=$imageType';
 
   static String getRegSelfieCaptureRoute() => '$regSelfieCapture';
 
@@ -134,16 +133,6 @@ class RouteHelper {
 
   static String getNotificationRoute() => '$notification';
 
-  /*static String getLanguageRoute(String page) => '$language?page=$page';
-  static String getVerificationRoute(String number) => '$verification?number=$number';
-  static String getMainRoute(String page) => '$main?page=$page';
-  static String getForgotPassRoute() => '$forgotPin';
-  static String getResetPasswordRoute(String phone, String token, String page) => '$resetPassword?phone=$phone&token=$token&page=$page';
-  static String getOrderDetailsRoute(int orderID) => '$orderDetails?id=$orderID';
-  static String getProfileRoute() => '$profile';
-  static String getUpdateProfileRoute() => '$updateProfile';
-  static String getNotificationRoute() => '$notification';*/
-
   static List<GetPage> routes = [
     GetPage(
       name: initial,
@@ -163,7 +152,7 @@ class RouteHelper {
     ),
     GetPage(name: dashboard, page: () => DashboardScreen(pageIndex: 0)),
     GetPage(name: termsConditions, page: () => TermsConditionsScreen()),
-    GetPage(name: pinInputForRegistration, page: () => PinInputScreen()),
+    GetPage(name: pinInputForRegistration, page: () => RegPinInputScreen()),
     GetPage(
       name: regSuccessScreen,
       page: () => RegCircularSuccessScreen(
@@ -207,7 +196,19 @@ class RouteHelper {
     GetPage(name: nidInfoComplete, page: () => NidInfoComplete()),
     GetPage(name: registrationComplete, page: () => RegistrationComplete()),
     GetPage(name: otherInformation, page: () => RegOtherInfoScreen()),
-    GetPage(name: tradeLicense, page: () => TradeLicense()),
+    GetPage(name: tradeLicense, page: () => RegTradeLicenseScreen()),
+    GetPage(
+      name: regDocumentCamera,
+      page: () => RegDocumentCameraScreen(
+        imageType: Get.parameters['imageType'],
+      ),
+    ),
+    GetPage(
+      name: regDocumentCameraPreview,
+      page: () => RegDocumentCameraPreviewScreen(
+        imageType: Get.parameters['imageType'],
+      ),
+    ),
     GetPage(name: tinCertificate, page: () => TinCertificate()),
     GetPage(name: showImage, page: () => ShopImage()),
     GetPage(name: infoExtract, page: () => InfoExtract()),

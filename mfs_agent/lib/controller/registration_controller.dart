@@ -37,6 +37,16 @@ class RegistrationController extends GetxController implements GetxService {
   File nidFrontImageFile;
   File nidBackImageFile;
   File selfieImageFile;
+  File tradeLicenseImageFile;
+  File tinImageFile;
+  File shopImageFile;
+
+  var isTlSelectedFromGallery = false.obs;
+  var isTlSelectedFromCamera = false.obs;
+  var isTinSelectedFromGallery = false.obs;
+  var isTinSelectedFromCamera = false.obs;
+  var isShopSelectedFromGallery = false.obs;
+  var isShopSelectedFromCamera = false.obs;
 
   NidInfoModel nidInfoModel;
   RegOtherInfo regOtherInfo = new RegOtherInfo();
@@ -173,4 +183,5 @@ class RegistrationController extends GetxController implements GetxService {
   List<DropdownMenuItem<String>> getUnionList() {
     return regRepo.getUnionList();
   }
+
 }

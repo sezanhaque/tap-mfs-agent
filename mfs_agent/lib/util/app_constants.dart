@@ -15,6 +15,7 @@ class AppConstants {
   static const String BASE_URL =
       //"https://api.bdkepler.com/api_middleware-0.0.1-RELEASE"; -> live
       "https://mwstaging.tadlbd.com/api_middleware-0.0.1-TESTING";
+
   //"http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT";
 
   static const String USER_STATUS_CHECK_URI = "/checkUser";
@@ -70,6 +71,9 @@ class AppConstants {
   static const String REG_IMAGE_TYPE_SELFIE = "selfie-image";
   static const String REG_IMAGE_TYPE_NID_FRONT = "nid-front-image";
   static const String REG_IMAGE_TYPE_NID_BACK = "nid-back-image";
+  static const String REG_IMAGE_TYPE_TRADE_LICENSE = "trade-license-image";
+  static const String REG_IMAGE_TYPE_TIN_CERT = "tin-certificate-image";
+  static const String REG_IMAGE_TYPE_SHOP = "shop-image";
 
   static const String FROM_REG_FIRST_STEP = "reg_first_step";
   static const String FROM_REG_SECOND_STEP = "reg_second_step";

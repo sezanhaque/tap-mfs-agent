@@ -15,16 +15,23 @@ import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 
-class RegTinCameraScreen extends StatefulWidget {
-  RegTinCameraScreen({Key key, this.cameras}) : super(key: key);
+class RegDocumentCameraPreviewScreen extends StatefulWidget {
+  RegDocumentCameraPreviewScreen({
+    Key key,
+    this.cameras,
+    this.imageType,
+  }) : super(key: key);
 
+  final String imageType;
   final List<CameraDescription> cameras;
 
   @override
-  _RegTinCameraScreenState createState() => _RegTinCameraScreenState();
+  _RegDocumentCameraPreviewScreenState createState() =>
+      _RegDocumentCameraPreviewScreenState();
 }
 
-class _RegTinCameraScreenState extends State<RegTinCameraScreen> {
+class _RegDocumentCameraPreviewScreenState
+    extends State<RegDocumentCameraPreviewScreen> {
   CameraController _controller;
   Future<void> _initializeControllerFuture;
   int selectedCamera = 0;

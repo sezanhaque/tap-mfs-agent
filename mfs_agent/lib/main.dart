@@ -15,7 +15,7 @@ import 'package:mfs_agent/theme/dark_theme.dart';
 import 'package:mfs_agent/theme/light_theme.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/messages.dart';
-import 'package:mfs_agent/view/screens/auth/registration/reg_other_info_screen.dart';
+import 'package:mfs_agent/view/screens/auth/registration/reg_trade_license_screen.dart';
 import 'package:url_strategy/url_strategy.dart';
 
 import 'helper/get_di.dart' as di;
@@ -72,7 +72,7 @@ class MyApp extends StatelessWidget {
               getPages: RouteHelper.routes,
               defaultTransition: Transition.topLevel,
               transitionDuration: Duration(milliseconds: 500),
-              home: RegOtherInfoScreen(),
+              home: RegTradeLicenseScreen(),
             );
           },
         );

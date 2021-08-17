@@ -54,6 +54,12 @@
   "reg_second_step_failed_msg": "Due to some technical issues, we were unable to extract information from your NID. Please capture NID to try again.",
   "agent_nid_being_verified": "Please wait.\nWe are verifying your NID.",
   "complete_registration": "Complete Registration",
+  "select_from_gallery": "Select from gallery",
+  "capture_photo": "Capture Photo",
+  "trade_license_instruction": "Capture a photo of your update Trade License or Select a photo from the gallery to complete registration.",
+  "done_successfully": "Done successfully",
+
+
 
 
 
