@@ -89,7 +89,7 @@ class RegOtherInfoScreen extends StatelessWidget {
                         height: 15,
                       ),
                       ShadowedDropDownField(
-                        value:regController.regOtherInfo.shopType,
+                        value: regController.regOtherInfo.shopType,
                         list: getShopTypes(),
                         hintText: 'দোকানের টাইপ',
                         keyboardType: TextInputType.name,
@@ -115,15 +115,17 @@ class RegOtherInfoScreen extends StatelessWidget {
                           ShadowedDropDownField(
                             list: getDivisionList(),
                             width: (SizeConfig.screenWidth -
-                                (AppLeftPadding + AppRightPadding + 7.5)) /
+                                    (AppLeftPadding + AppRightPadding + 7.5)) /
                                 2,
                             hintText: 'বিভাগ',
                             keyboardType: TextInputType.name,
-                            onChange: null,
+                            onChange: (value) {
+                              regController.regOtherInfo.division = value;
+                            },
                           ),
                           ShadowedDropDownField(
                             width: (SizeConfig.screenWidth -
-                                (AppLeftPadding + AppRightPadding + 7.5)) /
+                                    (AppLeftPadding + AppRightPadding + 7.5)) /
                                 2,
                             hintText: 'জেলা',
                             keyboardType: TextInputType.name,
@@ -195,7 +197,7 @@ class RegOtherInfoScreen extends StatelessWidget {
 
   List<DropdownMenuItem<String>> getShopTypes() {
     List<String> shopTypes = ["Shop Type 1", "Shop Type 2", "Shop Type 3"];
-    shopTypes.map((item) {
+    return shopTypes.map((item) {
       return DropdownMenuItem<String>(
         value: item,
         child: Text(
@@ -217,7 +219,7 @@ class RegOtherInfoScreen extends StatelessWidget {
       "Rangpur",
       "Sylhet"
     ];
-    divisionList.map((item) {
+    return divisionList.map((item) {
       return DropdownMenuItem<String>(
         value: item,
         child: Text(
