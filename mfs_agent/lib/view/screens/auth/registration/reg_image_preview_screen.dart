@@ -37,9 +37,9 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
           } else if (AppConstants.REG_IMAGE_TYPE_SELFIE == imageType) {
             pageTitle = 'selfie_preview'.tr;
             imagePath = regController.selfieImageFile.path;
-          } else {
-            pageTitle = 'image_preview'.tr;
-            imagePath = 'assets/image/nid_card.png';
+          } else if (AppConstants.REG_IMAGE_TYPE_SHOP == imageType) {
+            pageTitle = 'photo_of_shop'.tr;
+            imagePath = regController.shopImageFile.path;
           }
 
           return Scaffold(
@@ -80,15 +80,17 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                                 );
                             } else if (AppConstants.REG_IMAGE_TYPE_SELFIE ==
                                 imageType) {
-                              //todo go to the next screen, but for now were calling the api and going to sign in again
                               bool _isSuccess =
                                   await regController.uploadSelfiePhoto();
                               if (_isSuccess) {
                                 Get.toNamed(
-                                  RouteHelper.getSignInRoute(
-                                      regController.getUserMobileNumber()),
+                                  RouteHelper.getOtherInformationRoute(),
                                 );
                               }
+                            }else if (AppConstants.REG_IMAGE_TYPE_SHOP ==
+                                imageType) {
+                              Get.back();
+                              Get.back();
                             }
                           },
                         ),

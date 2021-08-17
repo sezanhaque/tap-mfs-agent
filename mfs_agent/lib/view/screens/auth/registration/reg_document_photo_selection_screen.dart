@@ -53,7 +53,6 @@ class RegDocumentPhotoSelectionScreen extends StatelessWidget {
                       FooterButton(
                         title: 'next_step'.tr,
                         onPress: () {
-                          print("imageType = $imageType");
                           //todo call the upload API here, after success route to
                           if (AppConstants.REG_IMAGE_TYPE_TRADE_LICENSE ==
                               imageType) {
@@ -66,7 +65,7 @@ class RegDocumentPhotoSelectionScreen extends StatelessWidget {
                                 RouteHelper.getRegDocumentPhotoSelectionRoute(
                                     AppConstants.REG_IMAGE_TYPE_SHOP));
                           } else {
-                            //todo the registration process is done. Show the final screen
+                            Get.toNamed(RouteHelper.getRegistrationCompleteRoute());
                           }
                         },
                       ),

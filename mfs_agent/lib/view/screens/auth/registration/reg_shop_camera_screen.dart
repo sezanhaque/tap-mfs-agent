@@ -16,9 +16,9 @@ import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart'
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 
 class RegShopCameraScreen extends StatefulWidget {
-  RegShopCameraScreen({Key key, this.cameras}) : super(key: key);
+  RegShopCameraScreen({Key key}) : super(key: key);
 
-  final List<CameraDescription> cameras;
+  List<CameraDescription> cameras;
 
   @override
   _RegShopCameraScreenState createState() => _RegShopCameraScreenState();
@@ -28,7 +28,6 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
   CameraController _controller;
   Future<void> _initializeControllerFuture;
   int selectedCamera = 0;
-  List<File> capturedImages = [];
 
   initializeCamera(int cameraIndex) async {
     _controller = CameraController(
@@ -41,6 +40,7 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
 
   @override
   void initState() {
+    widget.cameras = Get.find<RegistrationController>().cameras;
     initializeCamera(selectedCamera);
     super.initState();
   }
@@ -124,7 +124,7 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
                               padding: const EdgeInsets.all(10.0),
                               child: TitleText(
                                 text:
-                                    'Take a picture of your shop with the shop name visible',
+                                    'camera_shop_instruction'.tr,
                                 color: Colors.white,
                                 textAlign: TextAlign.center,
                               ),
@@ -198,10 +198,13 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
     _controller.takePicture().then((file) async {
       File croppedFile =
           await FlutterNativeImage.cropImage(file.path, 500, 200, 600, 700);
-      regController.nidFrontImageFile = croppedFile;
+      regController.shopImageFile = croppedFile;
       regController.isCameraInProcess.value = false;
+
+      regController.isShopSelectedFromCamera.value = true;
+      regController.isShopSelectedFromGallery.value = false;
       Get.toNamed(RouteHelper.getRegImagePreviewRoute(
-          AppConstants.REG_IMAGE_TYPE_NID_FRONT));
+          AppConstants.REG_IMAGE_TYPE_SHOP));
     });
   }
 }

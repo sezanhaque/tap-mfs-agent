@@ -25,7 +25,7 @@ import 'package:mfs_agent/view/screens/home/qrcode.dart';
 import 'package:mfs_agent/view/screens/registration/forget_pin.dart';
 import 'package:mfs_agent/view/screens/registration/info_extract.dart';
 import 'package:mfs_agent/view/screens/registration/nid_info_complete.dart';
-import 'package:mfs_agent/view/screens/registration/registration_complete.dart';
+import 'package:mfs_agent/view/screens/auth/registration/registration_complete_screen.dart';
 import 'package:mfs_agent/view/screens/registration/shop_image.dart';
 import 'package:mfs_agent/view/screens/splash/splash_screen.dart';
 
@@ -195,7 +195,7 @@ class RouteHelper {
     GetPage(
         name: regSelfieInstruction, page: () => RegSelfieInstructionScreen()),
     GetPage(name: nidInfoComplete, page: () => NidInfoComplete()),
-    GetPage(name: registrationComplete, page: () => RegistrationComplete()),
+    GetPage(name: registrationComplete, page: () => RegistrationCompleteScreen()),
     GetPage(name: otherInformation, page: () => RegOtherInfoScreen()),
     GetPage(
         name: regDocumentPhotoSelection,
