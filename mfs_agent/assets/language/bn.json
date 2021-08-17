@@ -58,6 +58,8 @@
   "capture_photo": "ছবি তুলুন",
   "trade_license_instruction": "রেজিস্ট্রেশান সম্পন্ন করতে অনুগ্রহপূর্বক আপনার আপডেটেড ট্রেড লাইসেন্সের ছবি তুলুন অথবা গ্যালারী থেকে সিলেক্ট করুন",
   "done_successfully": "সফলভাবে সম্পন্ন হয়েছে",
+  "retake": "পুনরায় তুলুন",
+  "save": "সেভ করুন",
 
 
 
@@ -148,7 +150,6 @@
   "language": "Language",
   "choose_the_language": "Choose The Language",
   "find_language": "Find language",
-  "save": "Save",
   "select_language": "Select Language",
   "select_a_language": "Select a language",
   "you_can_change_language": "*You can change language later from menu bar"

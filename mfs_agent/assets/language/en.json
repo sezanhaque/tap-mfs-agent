@@ -58,7 +58,8 @@
   "capture_photo": "Capture Photo",
   "trade_license_instruction": "Capture a photo of your update Trade License or Select a photo from the gallery to complete registration.",
   "done_successfully": "Done successfully",
-
+  "retake": "Retake",
+  "save": "Save",
 
 
 
@@ -137,7 +138,6 @@
   "language": "Language",
   "choose_the_language": "Choose The Language",
   "find_language": "Find language",
-  "save": "Save",
   "select_language": "Select Language",
   "select_a_language": "Select a language",
   "you_can_change_language": "*You can change language later from menu bar"

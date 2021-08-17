@@ -198,7 +198,7 @@ class _RegDocumentCameraScreenState extends State<RegDocumentCameraScreen> {
     regController.isCameraInProcess.value = true;
     _controller.takePicture().then((file) async {
       File croppedFile =
-          await FlutterNativeImage.cropImage(file.path, 500, 200, 600, 700);
+          await FlutterNativeImage.cropImage(file.path, 250, 150, 1300, 800);
 
       if (widget.imageType == AppConstants.REG_IMAGE_TYPE_TRADE_LICENSE) {
         regController.tradeLicenseImageFile = croppedFile;
