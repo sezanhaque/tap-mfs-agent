@@ -3,6 +3,7 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 
 class ShadowedDropDownField extends StatefulWidget {
+  List<DropdownMenuItem<String>> list;
   String hintText;
   Function onChange;
   TextEditingController ctrl;
@@ -10,8 +11,11 @@ class ShadowedDropDownField extends StatefulWidget {
   TextInputType keyboardType;
   bool isError;
   double width;
+  String value;
 
   ShadowedDropDownField({
+    this.value,
+    this.list,
     this.hintText,
     this.onChange,
     this.ctrl,
@@ -46,6 +50,7 @@ class _ShadowedDropDownFieldState extends State<ShadowedDropDownField> {
         ],
       ),
       child: DropdownButtonFormField(
+        value: widget.value,
         //keyboardAppearance: Brightness.dark,
         focusNode: widget.focusNode,
         style: TextFieldTextStyle,
@@ -61,7 +66,7 @@ class _ShadowedDropDownFieldState extends State<ShadowedDropDownField> {
           enabledBorder: TextFieldInputBorder(),
         ),
         onChanged: widget.onChange,
-        items: [],
+        items: widget.list,
       ),
     );
   }

@@ -9,6 +9,7 @@ import 'package:mfs_agent/data/api/api_checker.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/registration_repo.dart';
 import 'package:mfs_agent/models/nid_info_model.dart';
+import 'package:mfs_agent/models/reg_other_info_model.dart';
 import 'package:mfs_agent/view/base/custom_snackbar.dart';
 
 class RegistrationController extends GetxController implements GetxService {
@@ -38,6 +39,7 @@ class RegistrationController extends GetxController implements GetxService {
   File selfieImageFile;
 
   NidInfoModel nidInfoModel;
+  RegOtherInfo regOtherInfo = new RegOtherInfo();
 
   Future<ResponseModel> registerUserFirstStep(
     String mobileNumber,
