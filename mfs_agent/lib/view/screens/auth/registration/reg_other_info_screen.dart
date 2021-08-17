@@ -83,14 +83,16 @@ class RegOtherInfoScreen extends StatelessWidget {
                       ShadowedTextField(
                         hintText: 'দোকানের নাম',
                         keyboardType: TextInputType.name,
-                        onChange: null,
+                        onChange: (value) {
+                          regController.regOtherInfo.shopName = value;
+                        },
                       ),
                       SizedBox(
                         height: 15,
                       ),
                       ShadowedDropDownField(
                         value: regController.regOtherInfo.shopType,
-                        list: getShopTypes(),
+                        list: regController.getShopTypes(),
                         hintText: 'দোকানের টাইপ',
                         keyboardType: TextInputType.name,
                         onChange: (value) {
@@ -103,7 +105,9 @@ class RegOtherInfoScreen extends StatelessWidget {
                       ShadowedTextField(
                         hintText: 'দোকানের ঠিকানা',
                         keyboardType: TextInputType.name,
-                        onChange: null,
+                        onChange: (value) {
+                          regController.regOtherInfo.shopAddress = value;
+                        },
                       ),
                       SizedBox(
                         height: 15,
@@ -113,7 +117,7 @@ class RegOtherInfoScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           ShadowedDropDownField(
-                            list: getDivisionList(),
+                            list: regController.getDivisionList(),
                             width: (SizeConfig.screenWidth -
                                     (AppLeftPadding + AppRightPadding + 7.5)) /
                                 2,
@@ -124,12 +128,15 @@ class RegOtherInfoScreen extends StatelessWidget {
                             },
                           ),
                           ShadowedDropDownField(
+                            list: regController.getDistrictList(),
                             width: (SizeConfig.screenWidth -
                                     (AppLeftPadding + AppRightPadding + 7.5)) /
                                 2,
                             hintText: 'জেলা',
                             keyboardType: TextInputType.name,
-                            onChange: null,
+                            onChange: (value) {
+                              regController.regOtherInfo.district = value;
+                            },
                           ),
                         ],
                       ),
@@ -137,49 +144,63 @@ class RegOtherInfoScreen extends StatelessWidget {
                         height: 15,
                       ),
                       ShadowedDropDownField(
+                        list: regController.getUpazillaList(),
                         hintText: 'উপজেলা',
                         keyboardType: TextInputType.name,
-                        onChange: null,
+                        onChange: (value) {
+                          regController.regOtherInfo.upazilla = value;
+                        },
                       ),
                       SizedBox(
                         height: 15,
                       ),
                       ShadowedDropDownField(
+                        list: regController.getUnionList(),
                         hintText: 'ইউনিয়ন',
                         keyboardType: TextInputType.name,
-                        onChange: null,
+                        onChange: (value) {
+                          regController.regOtherInfo.division = value;
+                        },
                       ),
                       SizedBox(
                         height: 15,
                       ),
                       ShadowedTextField(
                         hintText: 'কন্টাক্ট নাম্বার',
-                        keyboardType: TextInputType.name,
-                        onChange: null,
+                        keyboardType: TextInputType.phone,
+                        onChange: (value) {
+                          regController.regOtherInfo.contactNumber = value;
+                        },
                       ),
                       SizedBox(
                         height: 15,
                       ),
                       ShadowedTextField(
                         hintText: 'ট্রেড লাইসেন্স নাম্বার',
-                        keyboardType: TextInputType.name,
-                        onChange: null,
+                        keyboardType: TextInputType.number,
+                        onChange: (value) {
+                          regController.regOtherInfo.tradeLicenceNumber = value;
+                        },
                       ),
                       SizedBox(
                         height: 15,
                       ),
                       ShadowedTextField(
                         hintText: 'TIN নাম্বার',
-                        keyboardType: TextInputType.name,
-                        onChange: null,
+                        keyboardType: TextInputType.number,
+                        onChange: (value) {
+                          regController.regOtherInfo.tinNumber = value;
+                        },
                       ),
                       SizedBox(
                         height: 15,
                       ),
                       ShadowedTextField(
                         hintText: 'Email',
-                        keyboardType: TextInputType.name,
-                        onChange: null,
+                        keyboardType: TextInputType.emailAddress,
+                        onChange: (value) {
+                          regController.regOtherInfo.email = value;
+                        },
                       ),
                       SizedBox(
                         height: 15,
@@ -193,40 +214,5 @@ class RegOtherInfoScreen extends StatelessWidget {
         },
       ),
     );
-  }
-
-  List<DropdownMenuItem<String>> getShopTypes() {
-    List<String> shopTypes = ["Shop Type 1", "Shop Type 2", "Shop Type 3"];
-    return shopTypes.map((item) {
-      return DropdownMenuItem<String>(
-        value: item,
-        child: Text(
-          item,
-          style: TextStyle(color: Colors.black),
-        ),
-      );
-    }).toList();
-  }
-
-  List<DropdownMenuItem<String>> getDivisionList() {
-    List<String> divisionList = [
-      "Barisal",
-      "Chattogram",
-      "Dhaka",
-      "Khulna",
-      "Mymensingh",
-      "Rajshahi",
-      "Rangpur",
-      "Sylhet"
-    ];
-    return divisionList.map((item) {
-      return DropdownMenuItem<String>(
-        value: item,
-        child: Text(
-          item,
-          style: TextStyle(color: Colors.black),
-        ),
-      );
-    }).toList();
   }
 }

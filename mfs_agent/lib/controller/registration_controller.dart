@@ -153,4 +153,24 @@ class RegistrationController extends GetxController implements GetxService {
     update();
     return _isSuccess;
   }
+
+  List<DropdownMenuItem<String>> getShopTypes() {
+    return regRepo.getShopTypes();
+  }
+
+  List<DropdownMenuItem<String>> getDivisionList() {
+    return regRepo.getDivisionList();
+  }
+
+  List<DropdownMenuItem<String>> getDistrictList() {
+    return regRepo.getDistrictList();
+  }
+
+  List<DropdownMenuItem<String>> getUpazillaList() {
+    return regRepo.getUpazillaList();
+  }
+
+  List<DropdownMenuItem<String>> getUnionList() {
+    return regRepo.getUnionList();
+  }
 }

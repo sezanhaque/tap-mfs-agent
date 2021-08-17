@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:http/http.dart' as http;
@@ -186,5 +187,106 @@ class RegistrationRepo {
     //print("selfie response => " + await response.stream.bytesToString());
 
     return response;
+  }
+
+  List<DropdownMenuItem<String>> getShopTypes() {
+    List<String> shopTypes = ["Shop Type 1", "Shop Type 2", "Shop Type 3"];
+    return shopTypes.map((item) {
+      return DropdownMenuItem<String>(
+        value: item,
+        child: Text(
+          item,
+          style: TextStyle(color: Colors.black),
+        ),
+      );
+    }).toList();
+  }
+
+  List<DropdownMenuItem<String>> getDivisionList() {
+    List<String> divisionList = [
+      "Barisal",
+      "Chattogram",
+      "Dhaka",
+      "Khulna",
+      "Mymensingh",
+      "Rajshahi",
+      "Rangpur",
+      "Sylhet"
+    ];
+    return divisionList.map((item) {
+      return DropdownMenuItem<String>(
+        value: item,
+        child: Text(
+          item,
+          style: TextStyle(color: Colors.black),
+        ),
+      );
+    }).toList();
+  }
+
+  List<DropdownMenuItem<String>> getDistrictList() {
+    List<String> divisionList = [
+      "Barisal",
+      "Chattogram",
+      "Dhaka",
+      "Khulna",
+      "Mymensingh",
+      "Rajshahi",
+      "Rangpur",
+      "Sylhet"
+    ];
+    return divisionList.map((item) {
+      return DropdownMenuItem<String>(
+        value: item,
+        child: Text(
+          item,
+          style: TextStyle(color: Colors.black),
+        ),
+      );
+    }).toList();
+  }
+
+  List<DropdownMenuItem<String>> getUpazillaList() {
+    List<String> divisionList = [
+      "Barisal",
+      "Chattogram",
+      "Dhaka",
+      "Khulna",
+      "Mymensingh",
+      "Rajshahi",
+      "Rangpur",
+      "Sylhet"
+    ];
+    return divisionList.map((item) {
+      return DropdownMenuItem<String>(
+        value: item,
+        child: Text(
+          item,
+          style: TextStyle(color: Colors.black),
+        ),
+      );
+    }).toList();
+  }
+
+  List<DropdownMenuItem<String>> getUnionList() {
+    List<String> divisionList = [
+      "Barisal",
+      "Chattogram",
+      "Dhaka",
+      "Khulna",
+      "Mymensingh",
+      "Rajshahi",
+      "Rangpur",
+      "Sylhet"
+    ];
+    return divisionList.map((item) {
+      return DropdownMenuItem<String>(
+        value: item,
+        child: Text(
+          item,
+          style: TextStyle(color: Colors.black),
+        ),
+      );
+    }).toList();
   }
 }
