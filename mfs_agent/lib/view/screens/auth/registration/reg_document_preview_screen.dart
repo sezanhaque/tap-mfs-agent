@@ -1,53 +1,35 @@
-import 'dart:io';
-
-import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_native_image/flutter_native_image.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:mfs_agent/controller/registration_controller.dart';
-import 'package:mfs_agent/helper/route_helper.dart';
+import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
-import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 
-class RegTinCameraScreen extends StatefulWidget {
-  RegTinCameraScreen({Key key, this.cameras}) : super(key: key);
+class RegDocumentCameraPreviewScreen extends StatefulWidget {
+  RegDocumentCameraPreviewScreen({
+    Key key,
+    this.imageType,
+  }) : super(key: key);
 
-  final List<CameraDescription> cameras;
+  final String imageType;
 
   @override
-  _RegTinCameraScreenState createState() => _RegTinCameraScreenState();
+  _RegDocumentCameraPreviewScreenState createState() =>
+      _RegDocumentCameraPreviewScreenState();
 }
 
-class _RegTinCameraScreenState extends State<RegTinCameraScreen> {
-  CameraController _controller;
-  Future<void> _initializeControllerFuture;
-  int selectedCamera = 0;
-  List<File> capturedImages = [];
-
-  initializeCamera(int cameraIndex) async {
-    _controller = CameraController(
-      widget.cameras[cameraIndex],
-      ResolutionPreset.veryHigh,
-    );
-
-    _initializeControllerFuture = _controller.initialize();
-  }
-
+class _RegDocumentCameraPreviewScreenState
+    extends State<RegDocumentCameraPreviewScreen> {
   @override
   void initState() {
-    initializeCamera(selectedCamera);
     super.initState();
   }
 
   @override
   void dispose() {
-    _controller.dispose();
     super.dispose();
   }
 
@@ -62,19 +44,10 @@ class _RegTinCameraScreenState extends State<RegTinCameraScreen> {
               alignment: FractionalOffset.center,
               children: [
                 new Positioned.fill(
-                  child: FutureBuilder<void>(
-                    future: _initializeControllerFuture,
-                    builder: (context, snapshot) {
-                      if (snapshot.connectionState == ConnectionState.done) {
-                        // If the Future is complete, display the preview.
-                        return CameraPreview(_controller);
-                      } else {
-                        // Otherwise, display a loading indicator.
-                        return const Center(child: CircularProgressIndicator());
-                      }
-                    },
-                  ),
-                ),
+                    child: widget.imageType ==
+                            AppConstants.REG_IMAGE_TYPE_TRADE_LICENSE
+                        ? Image.file(regController.tradeLicenseImageFile)
+                        : Image.file(regController.tinImageFile)),
                 new IgnorePointer(
                   child: new ClipPath(
                     clipper: new InvertedCircleClipper(),
@@ -113,17 +86,9 @@ class _RegTinCameraScreenState extends State<RegTinCameraScreen> {
                             SizedBox(
                               height: (SizeConfig.screenWidth) * 0.2,
                             ),
-                            TitleText(
-                              text: 'Tap to focus',
-                              color: Colors.white,
-                            ),
                             SizedBox(
                               height: (SizeConfig.screenWidth - 160) +
                                   (SizeConfig.screenWidth - 160) * 0.8,
-                            ),
-                            TitleText(
-                              text: 'Place your paper within the frame',
-                              color: Colors.white,
                             ),
                           ],
                         ),
@@ -142,38 +107,41 @@ class _RegTinCameraScreenState extends State<RegTinCameraScreen> {
                       alignment: Alignment.center,
                       child: Material(
                         color: Colors.transparent,
-                        child: Column(
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Obx(
-                              () => regController.isCameraInProcess.value
-                                  ? CircularProgressIndicator()
-                                  : GestureDetector(
-                                      onTap: () {
-                                        captureImage(regController);
-                                      },
-                                      child: Container(
-                                        height:
-                                            getProportionateScreenHeight(70),
-                                        width: getProportionateScreenHeight(70),
-                                        padding: EdgeInsets.all(1.5),
-                                        decoration: BoxDecoration(
-                                          color: Colors.red,
-                                          border: Border.all(
-                                            //width: 1.5,
-                                            color: Colors.white,
-                                            width: 5,
-                                          ),
-                                          shape: BoxShape.circle,
-                                        ),
-                                      ),
-                                    ),
+                            OutlinedButton(
+                              child: Text(
+                                'retake'.tr,
+                                style: TextStyle(
+                                  fontSize: 14.0,
+                                  color: Colors.redAccent,
+                                ),
+                              ),
+                              onPressed: () {
+                                Get.back();
+                              },
                             ),
                             SizedBox(
-                              height: 10,
+                              width: 20,
                             ),
-                            TitleText(
-                              text: 'Tap to take a photo',
-                              color: Colors.white,
+                            TextButton(
+                              style: TextButton.styleFrom(
+                                primary: Colors.white,
+                                backgroundColor: PrimaryColor,
+                                onSurface: Colors.grey,
+                              ),
+                              child: Text(
+                                'save'.tr,
+                                style: TextStyle(
+                                  fontSize: 14.0,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              onPressed: () {
+                                Get.back();
+                                Get.back();
+                              },
                             ),
                           ],
                         ),
@@ -187,18 +155,6 @@ class _RegTinCameraScreenState extends State<RegTinCameraScreen> {
         },
       ),
     );
-  }
-
-  captureImage(RegistrationController regController) {
-    regController.isCameraInProcess.value = true;
-    _controller.takePicture().then((file) async {
-      File croppedFile =
-          await FlutterNativeImage.cropImage(file.path, 500, 200, 600, 700);
-      regController.nidFrontImageFile = croppedFile;
-      regController.isCameraInProcess.value = false;
-      Get.toNamed(RouteHelper.getRegImagePreviewRoute(
-          AppConstants.REG_IMAGE_TYPE_NID_FRONT));
-    });
   }
 }
 

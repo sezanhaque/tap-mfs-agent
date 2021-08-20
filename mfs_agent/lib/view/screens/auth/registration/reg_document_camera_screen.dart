@@ -1,0 +1,234 @@
+import 'dart:io';
+
+import 'package:camera/camera.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_native_image/flutter_native_image.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:get/get_state_manager/src/simple/get_state.dart';
+import 'package:mfs_agent/controller/registration_controller.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
+import 'package:mfs_agent/helper/size_config.dart';
+import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/app_constants.dart';
+import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
+import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
+
+class RegDocumentCameraScreen extends StatefulWidget {
+  RegDocumentCameraScreen({
+    Key key,
+    this.imageType,
+  }) : super(key: key);
+
+  final String imageType;
+  List<CameraDescription> cameras;
+
+  @override
+  _RegDocumentCameraScreenState createState() =>
+      _RegDocumentCameraScreenState();
+}
+
+class _RegDocumentCameraScreenState extends State<RegDocumentCameraScreen> {
+  CameraController _controller;
+  Future<void> _initializeControllerFuture;
+  int selectedCamera = 0;
+
+  initializeCamera(int cameraIndex) async {
+    _controller = CameraController(
+      widget.cameras[cameraIndex],
+      ResolutionPreset.veryHigh,
+    );
+
+    _initializeControllerFuture = _controller.initialize();
+  }
+
+  @override
+  void initState() {
+    widget.cameras = Get.find<RegistrationController>().cameras;
+    initializeCamera(selectedCamera);
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    SizeConfig().init(context);
+    return SafeArea(
+      child: GetBuilder<RegistrationController>(
+        builder: (regController) {
+          return Scaffold(
+            body: Stack(
+              alignment: FractionalOffset.center,
+              children: [
+                new Positioned.fill(
+                  child: FutureBuilder<void>(
+                    future: _initializeControllerFuture,
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.done) {
+                        // If the Future is complete, display the preview.
+                        return CameraPreview(_controller);
+                      } else {
+                        // Otherwise, display a loading indicator.
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                    },
+                  ),
+                ),
+                new IgnorePointer(
+                  child: new ClipPath(
+                    clipper: new InvertedCircleClipper(),
+                    child: new Container(
+                      color: Colors.black, // new Color.fromRGBO(0, 0, 0, 0.5),
+                    ),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.topLeft,
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      left: AppLeftPadding,
+                      right: AppRightPadding,
+                      top: 40,
+                    ),
+                    child: CustomIconButton(
+                      icon: Icons.arrow_back,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.topCenter,
+                  child: Container(
+                    width: double.infinity,
+                    height: SizeConfig.screenHeight,
+                    padding: EdgeInsets.all(20.0),
+                    //color: Color.fromRGBO(00, 00, 00, 0.7),
+                    child: Align(
+                      alignment: Alignment.center,
+                      child: Material(
+                        color: Colors.transparent,
+                        child: Column(
+                          children: [
+                            SizedBox(
+                              height: (SizeConfig.screenWidth) * 0.2,
+                            ),
+                            TitleText(
+                              text: 'tap_to_focus'.tr,
+                              color: Colors.white,
+                            ),
+                            SizedBox(
+                              height: (SizeConfig.screenWidth - 160) +
+                                  (SizeConfig.screenWidth - 160) * 0.8,
+                            ),
+                            TitleText(
+                              text: 'camera_document_instruction'.tr,
+                              color: Colors.white,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Container(
+                    width: double.infinity,
+                    height: SizeConfig.screenHeight * .2, // 180.0,
+                    padding: EdgeInsets.all(20.0),
+                    //color: Color.fromRGBO(00, 00, 00, 0.7),
+                    child: Align(
+                      alignment: Alignment.center,
+                      child: Material(
+                        color: Colors.transparent,
+                        child: Column(
+                          children: [
+                            Obx(
+                              () => regController.isCameraInProcess.value
+                                  ? CircularProgressIndicator()
+                                  : GestureDetector(
+                                      onTap: () {
+                                        captureImage(regController);
+                                      },
+                                      child: Container(
+                                        height:
+                                            getProportionateScreenHeight(70),
+                                        width: getProportionateScreenHeight(70),
+                                        padding: EdgeInsets.all(1.5),
+                                        decoration: BoxDecoration(
+                                          color: Colors.red,
+                                          border: Border.all(
+                                            //width: 1.5,
+                                            color: Colors.white,
+                                            width: 5,
+                                          ),
+                                          shape: BoxShape.circle,
+                                        ),
+                                      ),
+                                    ),
+                            ),
+                            SizedBox(
+                              height: 10,
+                            ),
+                            TitleText(
+                              text: 'tap_to_take_photo'.tr,
+                              color: Colors.white,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  captureImage(RegistrationController regController) {
+    regController.isCameraInProcess.value = true;
+    _controller.takePicture().then((file) async {
+      File croppedFile =
+          await FlutterNativeImage.cropImage(file.path, 250, 150, 1300, 800);
+
+      if (widget.imageType == AppConstants.REG_IMAGE_TYPE_TRADE_LICENSE) {
+        regController.tradeLicenseImageFile = croppedFile;
+        regController.isTlSelectedFromCamera.value = true;
+        regController.isTlSelectedFromGallery.value = false;
+      } else if (widget.imageType == AppConstants.REG_IMAGE_TYPE_TIN_CERT) {
+        regController.tinImageFile = croppedFile;
+        regController.isTinSelectedFromCamera.value = true;
+        regController.isTinSelectedFromGallery.value = false;
+      }
+
+      regController.isCameraInProcess.value = false;
+      Get.toNamed(RouteHelper.getRegDocumentPreviewRoute(widget.imageType));
+    });
+  }
+}
+
+class InvertedCircleClipper extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) {
+    return new Path()
+      // ..addOval(new Rect.fromCircle(
+      //     center: new Offset(size.width / 2, size.height / 2),
+      //     radius: size.width * 0.45))
+      ..addRect(new Rect.fromLTWH(80, 150, size.width - 160,
+          (size.width - 160) + (size.width - 160) * .7))
+      ..addRect(new Rect.fromLTWH(0.0, 0.0, size.width, size.height))
+      ..fillType = PathFillType.evenOdd;
+  }
+
+  @override
+  bool shouldReclip(CustomClipper<Path> oldClipper) => false;
+}

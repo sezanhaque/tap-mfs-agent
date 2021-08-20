@@ -23,7 +23,7 @@
   "tap_agent": "Welcome to",
   "welcome_to": "Tap Agent",
   "enter_your_desired_pin": "Enter your Desired PIN",
-  "agent_account_being_created": "Enter your Desired PIN",
+  "agent_account_being_created": "Please wait.\nYour agent account is being created.",
   "agent_creation_success_msg": "Your Agent Account was Created Successfully.",
   "capture_nid_again": "Capture NID Again",
   "nid_info_extraction_failed_message": "Due to some technical issues, we were unable to extract information from your NID.",
@@ -52,6 +52,21 @@
   "take_a_new_one": "Take a new one",
   "reg_second_step_success_msg": "We verified your NID successfully. TAP next step to check all information.",
   "reg_second_step_failed_msg": "Due to some technical issues, we were unable to extract information from your NID. Please capture NID to try again.",
+  "agent_nid_being_verified": "Please wait.\nWe are verifying your NID.",
+  "complete_registration": "Complete Registration",
+  "select_from_gallery": "Select from gallery",
+  "capture_photo": "Capture Photo",
+  "trade_license_photo_instruction": "Capture a photo of your update Trade License or Select a photo from the gallery to complete registration.",
+  "tin_cert_photo_instruction": "Capture a photo of your update TIN Certificate or Select a photo from the gallery to complete registration.",
+  "shop_photo_instruction": "Capture or select a photo of your shop from the front side to complete registration.",
+  "done_successfully": "Done successfully",
+  "retake": "Retake",
+  "save": "Save",
+  "tap_to_focus": "Tap to focus",
+  "tap_to_take_photo": "Tap to take a photo",
+  "camera_document_instruction": "Place your paper within the frame",
+  "camera_nid_instruction": "Place your NID card within the frame",
+  "camera_shop_instruction": "Take a picture of your shop with the shop name visible",
 
 
 
@@ -130,7 +145,6 @@
   "language": "Language",
   "choose_the_language": "Choose The Language",
   "find_language": "Find language",
-  "save": "Save",
   "select_language": "Select Language",
   "select_a_language": "Select a language",
   "you_can_change_language": "*You can change language later from menu bar"

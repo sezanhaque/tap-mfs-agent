@@ -24,14 +24,14 @@ class SignInController extends GetxController implements GetxService {
 
   var obscurePin = true.obs;
 
-  Future<ResponseModel> login(String phoneNUmber, String pin) async {
+  Future<ResponseModel> login(String phoneNumber, String pin) async {
     _isLoading = true;
     update();
-    Response response = await signInRepo.login(phoneNUmber, pin);
+    Response response = await signInRepo.login(phoneNumber, pin);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       signInRepo.saveUserToken(response.body["jwt"]);
-      saveUserMobileNumber();
+      saveUserMobileNumber(phoneNumber);
       responseModel = ResponseModel(true, 'successful');
     } else {
       responseModel = ResponseModel(false, response.body["message"]);
@@ -45,9 +45,13 @@ class SignInController extends GetxController implements GetxService {
     return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
   }
 
-  Future<void> saveUserMobileNumber() async {
+  Future<void> saveUserMobileNumber(String phoneNumber) async {
+    String newPhoneNumber;
+    if(phoneNumber == null || phoneNumber.isEmpty)
+      newPhoneNumber = mobileNumber;
+    else newPhoneNumber = phoneNumber;
     return await sharedPreferences.setString(
-        AppConstants.USER_MOBILE_NUMBER, mobileNumber);
+        AppConstants.USER_MOBILE_NUMBER, newPhoneNumber);
   }
 
   bool isInputsValid(String pin) {

@@ -21,7 +21,7 @@ dependencies:
   flutter_local_notifications: ^5.0.0-nullsafety.1
   url_strategy: ^0.2.0
   shimmer_animation: ^2.0.0
-  image_picker: ^0.8.0+4
+  image_picker: ^0.8.3+2
   http: ^0.13.3
   pin_code_fields: ^7.2.0
   page_transition: "^1.1.5"

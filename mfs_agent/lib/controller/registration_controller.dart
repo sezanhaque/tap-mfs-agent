@@ -9,6 +9,7 @@ import 'package:mfs_agent/data/api/api_checker.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/registration_repo.dart';
 import 'package:mfs_agent/models/nid_info_model.dart';
+import 'package:mfs_agent/models/reg_other_info_model.dart';
 import 'package:mfs_agent/view/base/custom_snackbar.dart';
 
 class RegistrationController extends GetxController implements GetxService {
@@ -36,8 +37,19 @@ class RegistrationController extends GetxController implements GetxService {
   File nidFrontImageFile;
   File nidBackImageFile;
   File selfieImageFile;
+  File tradeLicenseImageFile;
+  File tinImageFile;
+  File shopImageFile;
+
+  var isTlSelectedFromGallery = false.obs;
+  var isTlSelectedFromCamera = false.obs;
+  var isTinSelectedFromGallery = false.obs;
+  var isTinSelectedFromCamera = false.obs;
+  var isShopSelectedFromGallery = false.obs;
+  var isShopSelectedFromCamera = false.obs;
 
   NidInfoModel nidInfoModel;
+  RegOtherInfo regOtherInfo = new RegOtherInfo();
 
   Future<ResponseModel> registerUserFirstStep(
     String mobileNumber,
@@ -101,7 +113,6 @@ class RegistrationController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       Map map = jsonDecode(await response.stream.bytesToString());
       try {
-        //todo work needs to be done here. im not sure how the data is received, and how to parse, need to check it first
         nidInfoModel = NidInfoModel.fromJson(map["data"]);
       } catch (e) {
         print(e);
@@ -118,4 +129,59 @@ class RegistrationController extends GetxController implements GetxService {
     update();
     return _isSuccess;
   }
+
+  Future<bool> uploadSelfiePhoto() async {
+    _isLoading = true;
+    update();
+
+    http.StreamedResponse response = await regRepo.uploadSelfie(
+      nidInfoModel,
+      selfieImageFile,
+      getUserToken(),
+      getUserMobileNumber(),
+    );
+
+    _isLoading = false;
+
+    bool _isSuccess;
+    if (response.statusCode == 200) {
+      Map map = jsonDecode(await response.stream.bytesToString());
+      try {
+        String message = map["message"];
+        showCustomSnackBar(message, isError: false);
+      } catch (e) {
+        print(e);
+      }
+
+      _isSuccess = true;
+    } else {
+      ApiChecker.checkApi(Response(
+          statusCode: response.statusCode,
+          statusText: '${response.statusCode} ${response.reasonPhrase}'));
+      _isSuccess = false;
+    }
+    update();
+    return _isSuccess;
+  }
+
+  List<DropdownMenuItem<String>> getShopTypes() {
+    return regRepo.getShopTypes();
+  }
+
+  List<DropdownMenuItem<String>> getDivisionList() {
+    return regRepo.getDivisionList();
+  }
+
+  List<DropdownMenuItem<String>> getDistrictList() {
+    return regRepo.getDistrictList();
+  }
+
+  List<DropdownMenuItem<String>> getUpazillaList() {
+    return regRepo.getUpazillaList();
+  }
+
+  List<DropdownMenuItem<String>> getUnionList() {
+    return regRepo.getUnionList();
+  }
+
 }

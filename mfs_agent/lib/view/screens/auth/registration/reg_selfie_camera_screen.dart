@@ -16,9 +16,9 @@ import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart'
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 
 class RegSelfieCameraScreen extends StatefulWidget {
-  RegSelfieCameraScreen({Key key, this.cameras}) : super(key: key);
+  RegSelfieCameraScreen({Key key}) : super(key: key);
 
-  final List<CameraDescription> cameras;
+  List<CameraDescription> cameras;
 
   @override
   _RegSelfieCameraScreenState createState() => _RegSelfieCameraScreenState();
@@ -28,7 +28,6 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
   CameraController _controller;
   Future<void> _initializeControllerFuture;
   int selectedCamera = 1;
-  List<File> capturedImages = [];
 
   initializeCamera(int cameraIndex) async {
     _controller = CameraController(
@@ -41,6 +40,7 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
 
   @override
   void initState() {
+    widget.cameras = Get.find<RegistrationController>().cameras;
     initializeCamera(selectedCamera);
     super.initState();
   }
@@ -114,7 +114,7 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
                               height: (SizeConfig.screenWidth) * 0.2,
                             ),
                             TitleText(
-                              text: 'Tap to focus',
+                              text: 'tap_to_focus'.tr,
                               color: Colors.white,
                             ),
                             SizedBox(
@@ -171,7 +171,7 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
                               height: 10,
                             ),
                             TitleText(
-                              text: 'Tap to take a photo',
+                              text: 'tap_to_take_photo'.tr,
                               color: Colors.white,
                             ),
                           ],

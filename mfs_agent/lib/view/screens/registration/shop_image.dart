@@ -32,7 +32,7 @@ class ShopImage extends StatelessWidget {
                     title: 'পরবর্তী ধাপ',
                     onPress: () {
                       //Navigator.pushNamed(context, '/take-selfie');
-                      Get.toNamed(RouteHelper.getTakeSelfieRoute());
+                      Get.toNamed(RouteHelper.getSelfieInstructionRoute());
                     },
                   ),
                 ],
@@ -98,7 +98,7 @@ class ShopImage extends StatelessWidget {
                   ),
                   TitleText(
                     text:
-                        'রেজিস্ট্রেশান সম্পন্ন করতে অনুগ্রহপূর্বক আপনার দোকানের নামসহ সম্মুখ পাশের  ছবি তুলুন অথবা গ্যালারী থেকে সিলেক্ট করুন',
+                        '',
                     fontSize: 16,
                     color: SubTextColor,
                     textAlign: TextAlign.center,

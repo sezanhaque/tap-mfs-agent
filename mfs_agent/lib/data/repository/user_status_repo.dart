@@ -80,15 +80,6 @@ class UserStatusRepo {
         AppConstants.VERIFY_TOKEN_URI, {"phone": phone, "reset_token": token});
   }
 
-  Future<bool> saveUserToken(String token) async {
-    apiClient.token = token;
-    apiClient.mainHeaders = {
-      'Content-Type': 'application/json; charset=UTF-8',
-      'Authorization': 'Bearer $token'
-    };
-    return await sharedPreferences.setString(AppConstants.TOKEN, token);
-  }
-
   String getUserToken() {
     return sharedPreferences.getString(AppConstants.TOKEN) ?? "";
   }

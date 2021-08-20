@@ -15,20 +15,19 @@ import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 
-class CameraScreenShop extends StatefulWidget {
-  CameraScreenShop({Key key, this.cameras}) : super(key: key);
+class RegShopCameraScreen extends StatefulWidget {
+  RegShopCameraScreen({Key key}) : super(key: key);
 
-  final List<CameraDescription> cameras;
+  List<CameraDescription> cameras;
 
   @override
-  _CameraScreenShopState createState() => _CameraScreenShopState();
+  _RegShopCameraScreenState createState() => _RegShopCameraScreenState();
 }
 
-class _CameraScreenShopState extends State<CameraScreenShop> {
+class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
   CameraController _controller;
   Future<void> _initializeControllerFuture;
   int selectedCamera = 0;
-  List<File> capturedImages = [];
 
   initializeCamera(int cameraIndex) async {
     _controller = CameraController(
@@ -41,6 +40,7 @@ class _CameraScreenShopState extends State<CameraScreenShop> {
 
   @override
   void initState() {
+    widget.cameras = Get.find<RegistrationController>().cameras;
     initializeCamera(selectedCamera);
     super.initState();
   }
@@ -114,7 +114,7 @@ class _CameraScreenShopState extends State<CameraScreenShop> {
                               height: (SizeConfig.screenWidth) * 0.2,
                             ),
                             TitleText(
-                              text: 'Tap to focus',
+                              text: 'tap_to_focus'.tr,
                               color: Colors.white,
                             ),
                             SizedBox(
@@ -124,7 +124,7 @@ class _CameraScreenShopState extends State<CameraScreenShop> {
                               padding: const EdgeInsets.all(10.0),
                               child: TitleText(
                                 text:
-                                    'Take a picture of your shop with the shop name visible',
+                                    'camera_shop_instruction'.tr,
                                 color: Colors.white,
                                 textAlign: TextAlign.center,
                               ),
@@ -176,7 +176,7 @@ class _CameraScreenShopState extends State<CameraScreenShop> {
                               height: 10,
                             ),
                             TitleText(
-                              text: 'Tap to take a photo',
+                              text: 'tap_to_take_photo'.tr,
                               color: Colors.white,
                             ),
                           ],
@@ -197,11 +197,14 @@ class _CameraScreenShopState extends State<CameraScreenShop> {
     regController.isCameraInProcess.value = true;
     _controller.takePicture().then((file) async {
       File croppedFile =
-          await FlutterNativeImage.cropImage(file.path, 500, 200, 600, 700);
-      regController.nidFrontImageFile = croppedFile;
+          await FlutterNativeImage.cropImage(file.path, 300, 150, 700, 900);
+      regController.shopImageFile = croppedFile;
       regController.isCameraInProcess.value = false;
+
+      regController.isShopSelectedFromCamera.value = true;
+      regController.isShopSelectedFromGallery.value = false;
       Get.toNamed(RouteHelper.getRegImagePreviewRoute(
-          AppConstants.REG_IMAGE_TYPE_NID_FRONT));
+          AppConstants.REG_IMAGE_TYPE_SHOP));
     });
   }
 }

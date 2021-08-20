@@ -6,8 +6,10 @@ class ImageUpload extends StatelessWidget {
   String btnText;
   IconData icon;
   Color bgColor;
+  Function onClick;
 
   ImageUpload({
+    this.onClick,
     this.btnText,
     this.bgColor,
     this.icon,
@@ -37,7 +39,7 @@ class ImageUpload extends StatelessWidget {
               textColor: Colors.black,
               splashColor: bgColor,
               title: btnText,
-              onPress: () {},
+              onPress: onClick,
             ),
           ),
         ],

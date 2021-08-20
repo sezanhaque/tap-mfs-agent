@@ -3,11 +3,14 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:http/http.dart' as http;
 import 'package:mfs_agent/data/api/api_client.dart';
+import 'package:mfs_agent/models/nid_info_model.dart';
 import 'package:mfs_agent/util/app_constants.dart';
+import 'package:path/path.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class RegistrationRepo {
@@ -58,43 +61,232 @@ class RegistrationRepo {
 
   Future<http.StreamedResponse> uploadNidPhotos(
       File nidFront, File nidBack, String token, String userPhoneNumber) async {
-    http.MultipartRequest request = http.MultipartRequest('POST',
-        Uri.parse('${AppConstants.BASE_URL}${AppConstants.NID_UPLOAD_URI}'));
+    var nidFrontStream = new http.ByteStream(Stream.castFrom(
+        nidFront.openRead())); //DelegatingStream.typed(imageFile.openRead())
+    var nidBackStream =
+        new http.ByteStream(Stream.castFrom(nidBack.openRead()));
 
-    request.headers.addAll(<String, String>{
-      'Authorization': 'Bearer $token',
+    // get file length
+    var length = await nidFront.length();
+    var length2 = await nidBack.length();
+
+    Map<String, String> headers = {
+      "Accept": "application/json",
+      "Authorization": "Bearer $token",
       'msisdn': userPhoneNumber,
       'requestTime': DateTime.now().millisecondsSinceEpoch.toString(),
       'Content-Type': 'multipart/form-data',
-    });
+    };
 
-    if (nidFront != null && nidBack != null) {
-      request.files.add(
-        http.MultipartFile(
-          'id_front',
-          nidFront.readAsBytes().asStream(),
-          nidFront.lengthSync(),
-          filename: 'id_front', /*nidFront.path.split('/').last*/
-        ),
-      );
+    var uri =
+        Uri.parse('${AppConstants.BASE_URL}${AppConstants.NID_UPLOAD_URI}');
 
-      request.files.add(
-        http.MultipartFile(
-          'id_back',
-          nidBack.readAsBytes().asStream(),
-          nidBack.lengthSync(),
-          filename: 'id_back', /*nidBack.path.split('/').last*/
-        ),
-      );
-    }
-    Map<String, String> _fields = Map();
-    _fields.addAll(<String, String>{
-      /*'_method': 'put',*/
-      'isNewRegistration': 'true',
-      'msisdn': userPhoneNumber,
-    });
-    request.fields.addAll(_fields);
-    http.StreamedResponse response = await request.send();
+    // create multipart request
+    var request = new http.MultipartRequest("POST", uri);
+
+    // multipart that takes file
+    var nidFrontMultipart = new http.MultipartFile(
+      'id_front',
+      nidFrontStream,
+      length,
+      filename: basename(nidFront.path),
+    );
+    var nidBackMultipart = new http.MultipartFile(
+      'id_back',
+      nidBackStream,
+      length2,
+      filename: basename(nidBack.path),
+    );
+
+    // add file to multipart
+    request.files.add(nidFrontMultipart);
+    request.files.add(nidBackMultipart);
+
+    //add headers
+    request.headers.addAll(headers);
+
+    //adding params
+    request.fields['isNewRegistration'] = 'false';
+    request.fields['msisdn'] = userPhoneNumber;
+    // request.fields['lastName'] = 'efg';
+
+    // send
+    var response = await request.send();
+
+    print("nid header => " + request.headers.toString());
+    print("nid fields => " + request.fields.toString());
+    //print("nid response => " + await response.stream.bytesToString());
+
     return response;
+  }
+
+  Future<http.StreamedResponse> uploadSelfie(NidInfoModel nidInfo,
+      File selfieImage, String token, String userPhoneNumber) async {
+    var selfieFileStream = new http.ByteStream(Stream.castFrom(
+        selfieImage.openRead())); //DelegatingStream.typed(imageFile.openRead())
+
+    // get file length
+    var length = await selfieImage.length();
+
+    Map<String, String> headers = {
+      "Accept": "application/json",
+      "Authorization": "Bearer $token",
+      'msisdn': userPhoneNumber,
+      'requestTime': DateTime.now().millisecondsSinceEpoch.toString(),
+      'Content-Type': 'multipart/form-data',
+    };
+
+    var uri =
+        Uri.parse('${AppConstants.BASE_URL}${AppConstants.SELFIE_UPLOAD_URI}');
+
+    // create multipart request
+    var request = new http.MultipartRequest("POST", uri);
+
+    // multipart that takes file
+    var multipart = new http.MultipartFile(
+      'applicant_photo',
+      selfieFileStream,
+      length,
+      filename: basename(selfieImage.path),
+    );
+
+    // add file to multipart
+    request.files.add(multipart);
+
+    //add headers
+    request.headers.addAll(headers);
+
+    //adding params
+    Map<String, String> _fields = Map();
+    if (nidInfo != null)
+      _fields.addAll(<String, String>{
+        'nid_no': nidInfo.nidNo ?? "",
+        'dob': nidInfo.dob ?? "",
+        'applicant_name_ben': nidInfo.applicantNameBen ?? "",
+        'applicant_name_eng': nidInfo.applicantNameEng ?? "",
+        'father_name': nidInfo.fatherName ?? "",
+        'mother_name': nidInfo.motherName ?? "",
+        'spouse_name': nidInfo.spouseName ?? "",
+        'pres_address': nidInfo.address ?? "",
+        'perm_address': nidInfo.address ?? "",
+        'id_front_name': nidInfo.idFrontName ?? "",
+        'id_back_name': nidInfo.idBackName ?? "",
+        'gender': "",
+        'profession': "Agent",
+        'nominee': "Bruce Wayne",
+        'nominee_relation': "D/K",
+        'mobile_number': userPhoneNumber,
+      });
+
+    request.fields.addAll(_fields);
+    // send
+    var response = await request.send();
+
+    print("selfie header => " + request.headers.toString());
+    print("selfie fields => " + request.fields.toString());
+    //print("selfie response => " + await response.stream.bytesToString());
+
+    return response;
+  }
+
+  List<DropdownMenuItem<String>> getShopTypes() {
+    List<String> shopTypes = ["Shop Type 1", "Shop Type 2", "Shop Type 3"];
+    return shopTypes.map((item) {
+      return DropdownMenuItem<String>(
+        value: item,
+        child: Text(
+          item,
+          style: TextStyle(color: Colors.black),
+        ),
+      );
+    }).toList();
+  }
+
+  List<DropdownMenuItem<String>> getDivisionList() {
+    List<String> divisionList = [
+      "Barisal",
+      "Chattogram",
+      "Dhaka",
+      "Khulna",
+      "Mymensingh",
+      "Rajshahi",
+      "Rangpur",
+      "Sylhet"
+    ];
+    return divisionList.map((item) {
+      return DropdownMenuItem<String>(
+        value: item,
+        child: Text(
+          item,
+          style: TextStyle(color: Colors.black),
+        ),
+      );
+    }).toList();
+  }
+
+  List<DropdownMenuItem<String>> getDistrictList() {
+    List<String> divisionList = [
+      "Barisal",
+      "Chattogram",
+      "Dhaka",
+      "Khulna",
+      "Mymensingh",
+      "Rajshahi",
+      "Rangpur",
+      "Sylhet"
+    ];
+    return divisionList.map((item) {
+      return DropdownMenuItem<String>(
+        value: item,
+        child: Text(
+          item,
+          style: TextStyle(color: Colors.black),
+        ),
+      );
+    }).toList();
+  }
+
+  List<DropdownMenuItem<String>> getUpazillaList() {
+    List<String> divisionList = [
+      "Barisal",
+      "Chattogram",
+      "Dhaka",
+      "Khulna",
+      "Mymensingh",
+      "Rajshahi",
+      "Rangpur",
+      "Sylhet"
+    ];
+    return divisionList.map((item) {
+      return DropdownMenuItem<String>(
+        value: item,
+        child: Text(
+          item,
+          style: TextStyle(color: Colors.black),
+        ),
+      );
+    }).toList();
+  }
+
+  List<DropdownMenuItem<String>> getUnionList() {
+    List<String> divisionList = [
+      "Barisal",
+      "Chattogram",
+      "Dhaka",
+      "Khulna",
+      "Mymensingh",
+      "Rajshahi",
+      "Rangpur",
+      "Sylhet"
+    ];
+    return divisionList.map((item) {
+      return DropdownMenuItem<String>(
+        value: item,
+        child: Text(
+          item,
+          style: TextStyle(color: Colors.black),
+        ),
+      );
+    }).toList();
   }
 }

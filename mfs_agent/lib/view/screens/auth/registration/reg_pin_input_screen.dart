@@ -12,14 +12,14 @@ import 'package:mfs_agent/view/screens/commonComponents/digit_input.dart';
 import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 
-class PinInputScreen extends StatefulWidget {
-  PinInputScreen({Key key}) : super(key: key);
+class RegPinInputScreen extends StatefulWidget {
+  RegPinInputScreen({Key key}) : super(key: key);
 
   @override
-  _PinInputScreenState createState() => _PinInputScreenState();
+  _RegPinInputScreenState createState() => _RegPinInputScreenState();
 }
 
-class _PinInputScreenState extends State<PinInputScreen> {
+class _RegPinInputScreenState extends State<RegPinInputScreen> {
   bool isValid = false;
 
   bool isSuccess = false;
@@ -119,6 +119,7 @@ class _PinInputScreenState extends State<PinInputScreen> {
                                     'agent_creation_success_msg'.tr,
                                     'next_step'.tr,
                                     AppConstants.FROM_REG_FIRST_STEP,
+                                    getPin(),
                                   ),
                                 );
                               } else {
