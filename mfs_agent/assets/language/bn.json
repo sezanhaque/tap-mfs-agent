@@ -157,5 +157,13 @@
   "find_language": "Find language",
   "select_language": "Select Language",
   "select_a_language": "Select a language",
-  "you_can_change_language": "*You can change language later from menu bar"
+  "you_can_change_language": "*You can change language later from menu bar",
+
+  "text_change_pin" : "চেঞ্জ পিন",
+    "text_side_menu_tap_limit": "ট্যাপ লিমিট",
+    "text_side_menu_report_transaction" : "রিপোর্ট ট্রানজেকশন",
+    "text_side_menu_customer_care" : "কাস্টমার কেয়ার",
+    "text_side_menu_help_desk_support" : "হেল্পডেস্ক সাপোর্ট",
+    "text_side_menu_about" : "এবাউট",
+    "text_side_menu_logout" : "লগ আউট"
 }

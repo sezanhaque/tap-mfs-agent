@@ -147,5 +147,13 @@
   "find_language": "Find language",
   "select_language": "Select Language",
   "select_a_language": "Select a language",
-  "you_can_change_language": "*You can change language later from menu bar"
+  "you_can_change_language": "*You can change language later from menu bar",
+
+  "text_change_pin" : "Change Pin",
+  "text_side_menu_tap_limit": "Tap Limit",
+  "text_side_menu_report_transaction" : "Transaction Report",
+  "text_side_menu_customer_care" : "Customer Care",
+  "text_side_menu_help_desk_support" : "Help-Desk Support",
+  "text_side_menu_about" : "About",
+  "text_side_menu_logout" : "Log Out"
 }

@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:mfs_agent/controller/home_controller.dart';
 import 'package:mfs_agent/controller/sign_in_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
@@ -11,15 +12,16 @@ import 'package:mfs_agent/view/screens/commonComponents/bottom_navbar.dart';
 import 'package:mfs_agent/view/screens/commonComponents/svg_icon.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 import 'package:mfs_agent/util/image_constants.dart';
+import 'package:mfs_agent/view/screens/home/side_menu.dart';
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({Key key}) : super(key: key);
+// class HomeScreen extends StatefulWidget {
+//   const HomeScreen({Key key}) : super(key: key);
 
-  @override
-  _HomeScreenState createState() => _HomeScreenState();
-}
+//   @override
+//   _HomeScreenState createState() => _HomeScreenState();
+// }
 
-class _HomeScreenState extends State<HomeScreen> {
+class HomeScreen extends StatelessWidget {
   bool showBalance = false;
 
   @override
@@ -65,7 +67,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     Icons.format_align_right,
                     color: Color(0xFFB4B3B3),
                   ),
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(context,
+                        EnterFromRight(exitPage: this, enterPage: SideMenu()));
+                  },
                 ),
               ],
             ),
@@ -142,10 +147,10 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                           ),
                           onTap: () {
-                            setState(() {
-                              if (!showBalance) homeController.checkBalance();
-                              showBalance = !showBalance;
-                            });
+                            // setState(() {
+                            //   if (!showBalance) homeController.checkBalance();
+                            //   showBalance = !showBalance;
+                            // });
                           },
                         ),
                       ],

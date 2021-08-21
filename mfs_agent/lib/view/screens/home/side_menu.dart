@@ -1,0 +1,116 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:mfs_agent/view/screens/home/side_menu_list_item.dart';
+import 'package:get/get.dart';
+
+class SideMenu extends StatefulWidget {
+  const SideMenu();
+
+  @override
+  _SideMenuState createState() => _SideMenuState();
+}
+
+class _SideMenuState extends State<SideMenu> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Row(
+        children: [
+          Container(
+            color: Colors.white,
+            height: MediaQuery.of(context).size.height,
+            width: MediaQuery.of(context).size.width * .75,
+            child: Padding(
+              padding: EdgeInsets.only(left: 25, top: 25, bottom: 25),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: 50),
+                  SvgPicture.asset("assets/icons/tap_drawer_icon.svg"),
+                  SizedBox(height: 30),
+                  Text(
+                    "মায়ের দোয়া টেলিকম",
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
+                  ),
+                  SizedBox(height: 5),
+                  Text(
+                    "01738036557",
+                    style: TextStyle(color: Colors.grey.shade500),
+                  ),
+                  SizedBox(height: 10),
+                  Divider(thickness: 2, color: Colors.black12),
+                  SideMenuList(),
+                  SizedBox(
+                    height: 25,
+                  ),
+                  Text(
+                    "ভার্সন 0.0.1, বিল্ড 1",
+                    style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
+                  )
+                ],
+              ),
+            ),
+          ),
+          Container(
+            color: Colors.green.shade600,
+            height: MediaQuery.of(context).size.height,
+            width: MediaQuery.of(context).size.width * .25,
+            child: Column(
+              children: [
+                SizedBox(height: 80),
+                GestureDetector(
+                  child: SvgPicture.asset("assets/icons/ic_close_outline.svg"),
+                  onTap: () {
+                    Navigator.pop(context);
+                  },
+                ),
+                SizedBox(height: 20),
+                Container(
+                  child: ElevatedButton(
+                    child: Text(
+                      'language_toggle'.tr,
+                      style: TextStyle(fontSize: 12),
+                    ),
+                    onPressed: () {},
+                    style: ButtonStyle(
+                      backgroundColor: MaterialStateColor.resolveWith(
+                          (states) => Colors.green),
+                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                        RoundedRectangleBorder(
+                            borderRadius:
+                                BorderRadius.all(Radius.circular(8.0)),
+                            side: BorderSide(color: Colors.white)),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}
+
+class SideMenuList extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+        child: ListView(
+      children: [
+        SideMenuItem(
+            "assets/icons/ic_tap_limit.svg", "text_side_menu_tap_limit"),
+        SideMenuItem("assets/icons/ic_tap_report_transaction.svg",
+            "text_side_menu_report_transaction"),
+        SideMenuItem("assets/icons/ic_change_pin.svg", "text_change_pin"),
+        SideMenuItem("assets/icons/ic_customer_care.svg",
+            "text_side_menu_customer_care"),
+        SideMenuItem(
+            "assets/icons/ic_helpdesk.svg", "text_side_menu_help_desk_support"),
+        SideMenuItem("assets/icons/ic_about.svg", "text_side_menu_about"),
+        SideMenuItem("assets/icons/ic_logout.svg", "text_side_menu_logout"),
+      ],
+    ));
+  }
+}
