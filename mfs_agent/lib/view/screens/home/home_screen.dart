@@ -22,7 +22,7 @@ import 'package:mfs_agent/view/screens/home/side_menu.dart';
 // }
 
 class HomeScreen extends StatelessWidget {
-  bool showBalance = false;
+  //bool showBalance = false;
 
   @override
   Widget build(BuildContext context) {
@@ -111,7 +111,7 @@ class HomeScreen extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              showBalance
+                              Obx(() => homeController.showBalance.value
                                   ? Obx(() => TitleText(
                                         text:
                                             "৳ ${homeController.availableBalance}",
@@ -122,37 +122,48 @@ class HomeScreen extends StatelessWidget {
                                       text: 'মায়ের দোয়া টেলিকম',
                                       fontSize: 22,
                                       fontHeight: 1,
-                                    ),
-                              TitleText(
-                                text: showBalance
-                                    ? 'আজকের উত্তোলনযোগ্য ব্যালেন্স'
-                                    : 'ব্যালেন্স চেক করতে এখানে ট্যাপ করুন',
-                                fontSize: 14,
-                                fontHeight: 1,
-                                color: SubTextColor,
-                              ),
+                                    )),
+                              Obx(() => TitleText(
+                                    text: homeController.showBalance.value
+                                        ? 'আজকের উত্তোলনযোগ্য ব্যালেন্স'
+                                        : 'ব্যালেন্স চেক করতে এখানে ট্যাপ করুন',
+                                    fontSize: 14,
+                                    fontHeight: 1,
+                                    color: SubTextColor,
+                                  )),
+                              // TitleText(
+                              //   text: homeController.showBalance.value
+                              //       ? 'আজকের উত্তোলনযোগ্য ব্যালেন্স'
+                              //       : 'ব্যালেন্স চেক করতে এখানে ট্যাপ করুন',
+                              //   fontSize: 14,
+                              //   fontHeight: 1,
+                              //   color: SubTextColor,
+                              // ),
                             ],
                           ),
                         ),
-                        GestureDetector(
-                          child: Container(
-                            height: 40,
-                            width: 40,
-                            decoration: BoxDecoration(
-                              image: DecorationImage(
-                                  image: AssetImage(showBalance
-                                      ? ImageConstants.click_border
-                                      : ImageConstants.click),
-                                  fit: BoxFit.scaleDown),
-                            ),
-                          ),
-                          onTap: () {
-                            // setState(() {
-                            //   if (!showBalance) homeController.checkBalance();
-                            //   showBalance = !showBalance;
-                            // });
-                          },
-                        ),
+                        Obx(() => GestureDetector(
+                              child: Container(
+                                height: 40,
+                                width: 40,
+                                decoration: BoxDecoration(
+                                  image: DecorationImage(
+                                      image: AssetImage(
+                                          homeController.showBalance.value
+                                              ? ImageConstants.click_border
+                                              : ImageConstants.click),
+                                      fit: BoxFit.scaleDown),
+                                ),
+                              ),
+                              onTap: () {
+                                //setState(() {
+                                if (!homeController.showBalance.value)
+                                  homeController.checkBalance();
+                                homeController.showBalance.value =
+                                    !homeController.showBalance.value;
+                                //});
+                              },
+                            )),
                       ],
                     ),
                     SizedBox(

@@ -13,6 +13,7 @@ class HomeController extends GetxController implements GetxService {
   bool get isLoading => _isLoading;
 
   var availableBalance = "".obs;
+  var showBalance = false.obs;
 
   Future<ResponseModel> checkBalance() async {
     _isLoading = true;
