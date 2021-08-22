@@ -3,7 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/image_constants.dart';
+import 'package:mfs_agent/view/screens/commonComponents/common_appbar.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 
@@ -15,46 +15,15 @@ class CustomerRegistartionMainScreen extends StatelessWidget {
     SizeConfig().init(context);
     return SafeArea(
       child: Scaffold(
+        appBar: CommonAppBar(
+          text: 'কাস্টমার রেজিস্ট্রেশন',
+        ),
         body: SingleChildScrollView(
           child: Container(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(
-                  padding: EdgeInsets.only(
-                    left: AppLeftPadding,
-                    right: AppRightPadding,
-                    top: 20,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          CustomIconButton(
-                            icon: Icons.arrow_back,
-                            color: PrimaryColor,
-                          ),
-                          TitleText(
-                            text: 'কাস্টমার রেজিস্ট্রেশন',
-                            fontSize: 20,
-                            color: SubTextColor,
-                          ),
-                        ],
-                      ),
-                      CustomIconButton(
-                        icon: Icons.home,
-                        color: PrimaryColor,
-                        alignment: Alignment.centerRight,
-                      ),
-                    ],
-                  ),
-                ),
-                Container(
-                  height: .2,
-                  color: SubTextColor,
-                ),
                 SizedBox(
                   height: 20,
                 ),

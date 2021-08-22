@@ -5,6 +5,7 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/screens/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
+import 'package:mfs_agent/view/screens/commonComponents/common_appbar.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/shadowed_dropdown_field.dart';
 import 'package:mfs_agent/view/screens/commonComponents/shadowed_text_field.dart';
@@ -18,6 +19,9 @@ class CustomerRegistartionOtherInfoScreen extends StatelessWidget {
     SizeConfig().init(context);
     return SafeArea(
       child: Scaffold(
+        appBar: CommonAppBar(
+          text: 'কাস্টমার রেজিস্ট্রেশন',
+        ),
         resizeToAvoidBottomInset: false,
         bottomNavigationBar: BottomWidget(
           children: [
@@ -41,40 +45,6 @@ class CustomerRegistartionOtherInfoScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(
-                  padding: EdgeInsets.only(
-                    left: AppLeftPadding,
-                    right: AppRightPadding,
-                    top: 20,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          CustomIconButton(
-                            icon: Icons.arrow_back,
-                            color: PrimaryColor,
-                          ),
-                          TitleText(
-                            text: 'কাস্টমার রেজিস্ট্রেশন',
-                            fontSize: 20,
-                            color: SubTextColor,
-                          ),
-                        ],
-                      ),
-                      CustomIconButton(
-                        icon: Icons.home,
-                        color: PrimaryColor,
-                        alignment: Alignment.centerRight,
-                      ),
-                    ],
-                  ),
-                ),
-                Container(
-                  height: .2,
-                  color: SubTextColor,
-                ),
                 SizedBox(
                   height: 20,
                 ),
