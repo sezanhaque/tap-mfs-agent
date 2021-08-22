@@ -5,10 +5,14 @@ import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 
 class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
   String text;
+  Function action;
+  bool showAll;
 
   CommonAppBar({
     Key key,
     this.text,
+    this.action = null,
+    this.showAll = true,
   })  : preferredSize = Size.fromHeight(55.0),
         super(key: key);
 
@@ -19,7 +23,7 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       backgroundColor: Colors.white,
-      elevation: 1,
+      elevation: showAll ? 1 : 0,
       centerTitle: false,
       leadingWidth: 25,
       leading: IconButton(
@@ -31,19 +35,23 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
         onPressed: () {},
       ),
       title: TitleText(
-        text: text,
+        text: showAll ? text : '',
         fontSize: 18,
         color: SubTextColor,
       ),
       actions: [
-        Padding(
-          padding: const EdgeInsets.only(right: 20),
-          child: CustomIconButton(
-            icon: Icons.home,
-            color: PrimaryColor,
-            alignment: Alignment.centerRight,
+        if (showAll)
+          Padding(
+            padding: const EdgeInsets.only(right: 20),
+            child: IconButton(
+              iconSize: 24,
+              padding: EdgeInsets.zero,
+              alignment: Alignment.centerRight,
+              icon: Icon(Icons.home),
+              color: PrimaryColor,
+              onPressed: action,
+            ),
           ),
-        ),
       ],
     );
   }

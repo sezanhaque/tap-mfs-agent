@@ -15,6 +15,10 @@ import 'package:mfs_agent/theme/dark_theme.dart';
 import 'package:mfs_agent/theme/light_theme.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/messages.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_registration_complete_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_registration_main_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_registration_other_info_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_registration_second_step_complete_screen.dart';
 import 'package:mfs_agent/view/screens/home/home_screen.dart';
 import 'package:url_strategy/url_strategy.dart';
 
@@ -72,7 +76,7 @@ class MyApp extends StatelessWidget {
               getPages: RouteHelper.routes,
               defaultTransition: Transition.topLevel,
               transitionDuration: Duration(milliseconds: 500),
-              home: HomeScreen(),
+              home: CustomerRegistartionOtherInfoScreen(),
             );
           },
         );
