@@ -89,7 +89,7 @@ class CustomerRegistartionOtherInfoScreen extends StatelessWidget {
                         'অন্যান্য ইনফরমেশন',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 22,
+                          fontSize: 18,
                           fontWeight: FontWeight.w300,
                           //color: SubTextColor,
                         ),
