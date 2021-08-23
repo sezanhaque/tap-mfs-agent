@@ -19,6 +19,7 @@ import 'package:mfs_agent/view/screens/customer_registration/customer_registrati
 import 'package:mfs_agent/view/screens/customer_registration/customer_registration_main_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_registration_other_info_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_registration_second_step_complete_screen.dart';
+import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
 import 'package:mfs_agent/view/screens/home/home_screen.dart';
 import 'package:url_strategy/url_strategy.dart';
 
@@ -67,8 +68,12 @@ class MyApp extends StatelessWidget {
               title: AppConstants.APP_NAME,
               debugShowCheckedModeBanner: false,
               navigatorKey: Get.key,
-              theme: themeController.darkTheme ? dark : light,
+              //theme: themeController.darkTheme ? dark : light,
               locale: localizeController.locale,
+              theme: ThemeData(
+                primarySwatch: Colors.green,
+                primaryColor: Color(0xffffffff),
+              ),
               translations: Messages(languages: languages),
               fallbackLocale: Locale(AppConstants.languages[0].languageCode,
                   AppConstants.languages[0].countryCode),
@@ -76,7 +81,9 @@ class MyApp extends StatelessWidget {
               getPages: RouteHelper.routes,
               defaultTransition: Transition.topLevel,
               transitionDuration: Duration(milliseconds: 500),
-              home: CustomerRegistartionOtherInfoScreen(),
+              home: DashboardScreen(
+                pageIndex: 0,
+              ),
             );
           },
         );

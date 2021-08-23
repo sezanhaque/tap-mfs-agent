@@ -6,6 +6,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/view/screens/home/Offer.dart';
 import 'package:mfs_agent/view/screens/home/home_screen.dart';
+import 'package:mfs_agent/view/screens/home/statement.dart';
 
 class DashboardScreen extends StatefulWidget {
   final int pageIndex;
@@ -32,13 +33,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
     _screens = [
       //HomeScreen(navigateTo: (int pageIndex) => _setPage(pageIndex)),
       HomeScreen(),
+      StatementPage(),
       Offer(),
       // OrderRequestScreen(),
       // OrderScreen(),
       // ProfileScreen(),
       // Container(),
       //Container(),
-      Container(),
+      //Container(),
       //Container(),
     ];
 
