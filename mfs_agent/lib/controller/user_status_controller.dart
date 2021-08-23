@@ -120,7 +120,11 @@ class UserStatusController extends GetxController implements GetxService {
   }
 
   bool isMobileNumberValid() {
-    if (mobileNumber.value.length != 11) {
+    String pattern = r'\+?(88)?0?1[56789][0-9]{8}\b';
+    RegExp regExp = new RegExp(pattern);
+
+    if (mobileNumber.value.length != 11 ||
+        !regExp.hasMatch(mobileNumber.value)) {
       mobileNumberValidationError.value = 'mobile_number_error_msg'.tr;
       shouldShowError.value = true;
       return false;

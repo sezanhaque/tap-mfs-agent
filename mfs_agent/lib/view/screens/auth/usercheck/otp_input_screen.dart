@@ -128,6 +128,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
     ctrl4.dispose();
     ctrl5.dispose();
     ctrl6.dispose();
+    _timer.cancel();
   }
 
   @override
@@ -145,21 +146,25 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                 child: !userStatusController.isLoading
                     ? FooterButton(
                         title: 'next_step'.tr,
-                        onPress: () {
-                          userStatusController
-                              .validateOtp(
-                                  userStatusController.pin.value, //getOtp(),
-                                  userStatusController.otpReferenceId,
-                                  userStatusController.mobileNumber.value)
-                              .then((status) async {
-                            if (status.isSuccess) {
-                              Get.toNamed(
-                                  RouteHelper.getTermsConditionsRoute());
-                            } else {
-                              showCustomSnackBar(status.message);
-                            }
-                          });
-                        },
+                        onPress: userStatusController.pin.value != null &&
+                                userStatusController.pin.value.length == 6
+                            ? () {
+                                userStatusController
+                                    .validateOtp(
+                                        userStatusController
+                                            .pin.value, //getOtp(),
+                                        userStatusController.otpReferenceId,
+                                        userStatusController.mobileNumber.value)
+                                    .then((status) async {
+                                  if (status.isSuccess) {
+                                    Get.toNamed(
+                                        RouteHelper.getTermsConditionsRoute());
+                                  } else {
+                                    showCustomSnackBar(status.message);
+                                  }
+                                });
+                              }
+                            : null,
                       )
                     : Center(child: CircularProgressIndicator()),
               ),

@@ -57,11 +57,14 @@ class SignInController extends GetxController implements GetxService {
   }
 
   bool isInputsValid(String pin) {
+    String pattern = r'\+?(88)?0?1[56789][0-9]{8}\b';
+    RegExp regExp = new RegExp(pattern);
+
     if (mobileNumber == null) {
       errorMessage.value = 'mobile_number_error_msg'.tr;
       shouldShowError.value = true;
       return false;
-    } else if (mobileNumber.length != 11) {
+    } else if (mobileNumber.length != 11 || !regExp.hasMatch(mobileNumber)) {
       errorMessage.value = 'mobile_number_error_msg'.tr;
       shouldShowError.value = true;
       return false;

@@ -96,44 +96,47 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                   child: !controller.isLoading
                       ? FooterButton(
                           title: 'next_step'.tr,
-                          onPress: () {
-                            /*
+                          onPress: controller.pin.value != null &&
+                                  controller.pin.value.length == 4
+                              ? () {
+                                  /*
                       *todo call the registration API,
                       * if susccess, go to next step,
                       * if failed, get the pin again.try
                     * */
-                            controller
-                                .registerUserFirstStep(
-                              controller.getUserMobileNumber(),
-                              getPin(),
-                              "Bruce",
-                              "Wayne",
-                              "M",
-                              "GENERAL",
-                              "Service",
-                              controller.getUserMno(),
-                            )
-                                .then((status) async {
-                              if (status.isSuccess) {
-                                Get.offAllNamed(
-                                  RouteHelper.getRegSuccessScreenRoute(
-                                    'agent_creation_success_msg'.tr,
-                                    'next_step'.tr,
-                                    AppConstants.FROM_REG_FIRST_STEP,
+                                  controller
+                                      .registerUserFirstStep(
+                                    controller.getUserMobileNumber(),
                                     controller.pin.value, //getPin(),
-                                  ),
-                                );
-                              } else {
-                                Get.offAllNamed(
-                                  RouteHelper.getTechnicalErrorRoute(
-                                    'reg_first_step_failed_msg'.tr,
-                                    'enter_pin_again'.tr,
-                                    'reg_first_step',
-                                  ),
-                                );
-                              }
-                            });
-                          },
+                                    "Bruce",
+                                    "Wayne",
+                                    "M",
+                                    "GENERAL",
+                                    "Service",
+                                    controller.getUserMno(),
+                                  )
+                                      .then((status) async {
+                                    if (status.isSuccess) {
+                                      Get.offAllNamed(
+                                        RouteHelper.getRegSuccessScreenRoute(
+                                          'agent_creation_success_msg'.tr,
+                                          'next_step'.tr,
+                                          AppConstants.FROM_REG_FIRST_STEP,
+                                          controller.pin.value, //getPin(),
+                                        ),
+                                      );
+                                    } else {
+                                      Get.offAllNamed(
+                                        RouteHelper.getTechnicalErrorRoute(
+                                          'reg_first_step_failed_msg'.tr,
+                                          'enter_pin_again'.tr,
+                                          'reg_first_step',
+                                        ),
+                                      );
+                                    }
+                                  });
+                                }
+                              : null,
                         )
                       : Center(
                           child: SizedBox(
@@ -182,9 +185,9 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                             pinTheme: PinTheme(
                               shape: PinCodeFieldShape.box,
                               borderRadius: BorderRadius.circular(5),
-                              fieldHeight: SizeConfig.screenHeight * 0.06,
+                              fieldHeight: SizeConfig.screenHeight * 0.07,
                               fieldWidth:
-                                  (SizeConfig.screenWidth - (60 + 80)) / 4,
+                                  (SizeConfig.screenWidth - (60 + 100)) / 4,
                               activeFillColor: Colors.white,
                               activeColor: Colors.grey.withOpacity(.5),
                               selectedColor: PrimaryColor,

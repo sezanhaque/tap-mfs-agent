@@ -78,6 +78,8 @@ class AppConstants {
   static const String FROM_REG_FIRST_STEP = "reg_first_step";
   static const String FROM_REG_SECOND_STEP = "reg_second_step";
 
+  static const String CUSTOMER_CARE_NUMBER = "16733";
+
   static List<LanguageModel> languages = [
     LanguageModel(
         imageUrl: ImageConstants.english,
