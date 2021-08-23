@@ -8,6 +8,7 @@ class FooterButton extends StatelessWidget {
   final double fontSize;
   final FontWeight fontWeight;
   final Color color;
+  final Color borderColor;
   final Color textColor;
   final Color disableColor;
   final Color splashColor;
@@ -20,6 +21,7 @@ class FooterButton extends StatelessWidget {
       this.fontSize = BtnFontSize,
       this.fontWeight = FontWeight.w400,
       this.color = PrimaryColor,
+      this.borderColor = null,
       this.textColor = BtnTextColor,
       this.disableColor = BtnDisableColor,
       this.splashColor = PrimaryColor,
@@ -39,7 +41,12 @@ class FooterButton extends StatelessWidget {
         color: color,
         textColor: textColor,
         shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(borderRadious)),
+          side: borderColor != null
+              ? BorderSide(
+                  color: borderColor, width: 1, style: BorderStyle.solid)
+              : BorderSide.none,
+          borderRadius: BorderRadius.circular(borderRadious),
+        ),
         child: Text(
           title,
           style: TextStyle(fontSize: fontSize, fontWeight: fontWeight),

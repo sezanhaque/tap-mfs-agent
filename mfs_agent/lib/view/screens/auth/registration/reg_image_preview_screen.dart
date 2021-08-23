@@ -43,6 +43,7 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
           }
 
           return Scaffold(
+            backgroundColor: Colors.black,
             resizeToAvoidBottomInset: false,
             bottomNavigationBar: !regController.isLoading
                 ? BottomWidget(
@@ -87,7 +88,7 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                                   RouteHelper.getOtherInformationRoute(),
                                 );
                               }
-                            }else if (AppConstants.REG_IMAGE_TYPE_SHOP ==
+                            } else if (AppConstants.REG_IMAGE_TYPE_SHOP ==
                                 imageType) {
                               Get.back();
                               Get.back();
@@ -100,6 +101,9 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                             bottom:
                                 SizeConfig.screenHeight * FooterTextPadding),
                         child: FooterButton(
+                          textColor: PrimaryColor,
+                          color: Colors.black,
+                          borderColor: PrimaryColor,
                           title: 'take_a_new_one'.tr,
                           onPress: () {
                             Get.back();
@@ -130,6 +134,7 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                               children: [
                                 CustomIconButton(
                                   icon: Icons.arrow_back,
+                                  color: Colors.white,
                                 ),
                               ],
                             ),
@@ -140,15 +145,26 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                               text: pageTitle,
                               fontSize: 22,
                               fontWeight: FontWeight.bold,
+                              color: Colors.white,
                             ),
                             SizedBox(
                               height: 20,
                             ),
                             Container(
-                              height: getProportionateScreenHeight(250),
-                              //width: getProportionateScreenHeight(350),
+                              height: AppConstants.REG_IMAGE_TYPE_SELFIE ==
+                                      imageType
+                                  ? SizeConfig.screenWidth - 160
+                                  : AppConstants.REG_IMAGE_TYPE_SHOP ==
+                                          imageType
+                                      ? (SizeConfig.screenWidth - 100) * .75
+                                      : (SizeConfig.screenWidth - 100) * .70,
+                              width: AppConstants.REG_IMAGE_TYPE_SELFIE ==
+                                      imageType
+                                  ? SizeConfig.screenWidth - 160
+                                  : SizeConfig.screenWidth - 100,
                               decoration: BoxDecoration(
-                                color: Colors.white,
+                                border: Border.all(color: Colors.white),
+                                //color: Colors.red,
                                 borderRadius:
                                     BorderRadius.all(Radius.circular(10)),
                                 image: DecorationImage(
@@ -165,6 +181,7 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                               fontSize: 22,
                               textAlign: TextAlign.center,
                               fontWeight: FontWeight.bold,
+                              color: Colors.white,
                             ),
                             SizedBox(height: 20),
                             TitleText(
@@ -172,6 +189,7 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                               fontSize: 14,
                               textAlign: TextAlign.center,
                               fontWeight: FontWeight.normal,
+                              color: Colors.white,
                             ),
                           ],
                         ),
