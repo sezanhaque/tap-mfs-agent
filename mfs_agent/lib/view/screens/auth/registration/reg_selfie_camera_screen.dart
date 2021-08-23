@@ -192,7 +192,7 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
     regController.isCameraInProcess.value = true;
     _controller.takePicture().then((file) async {
       File croppedFile =
-          await FlutterNativeImage.cropImage(file.path, 900, 100, 700, 700);
+          await FlutterNativeImage.cropImage(file.path, 900, 180, 700, 700);
       regController.selfieImageFile = croppedFile;
       regController.isCameraInProcess.value = false;
       Get.toNamed(RouteHelper.getRegImagePreviewRoute(
