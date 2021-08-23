@@ -6,6 +6,7 @@ import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/screens/commonComponents/custom_raised_button.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class ForgetPin extends StatelessWidget {
   ForgetPin({Key key}) : super(key: key);
@@ -240,7 +241,14 @@ class ForgetPin extends StatelessWidget {
                         visualDensity: VisualDensity.compact,
                         padding:
                             EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-                        onPressed: () {},
+                        onPressed: () async {
+                          String url = 'tel:16733';
+                          if (await canLaunch(url) != null) {
+                            await launch(url);
+                          } else {
+                            throw 'Could not launch $url';
+                          }
+                        },
                         elevation: 1,
                         //textColor: Theme.of(context).primaryColor,
                         shape: RoundedRectangleBorder(

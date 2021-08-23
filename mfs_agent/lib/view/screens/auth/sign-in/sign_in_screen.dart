@@ -86,7 +86,8 @@ class _SignInScreenState extends State<SignInScreen> {
                           title: 'sign_in'.tr,
                           onPress: () {
                             signinController.mobileNumber = ctrl0.text;
-                            if (signinController.isInputsValid(getPin())) {
+                            if (signinController
+                                .isInputsValid(signinController.pin.value)) {
                               signinController
                                   .login(signinController.mobileNumber,
                                       signinController.pin.value)
