@@ -9,9 +9,12 @@ class StatementPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppBar(text: 'স্টেটমেন্ট',),
+      appBar: CommonAppBar(
+        text: 'স্টেটমেন্ট',
+        showAction: false,
+        showLeading: false,
+      ),
       body: StatementTabBarFeatures(),
     );
   }
 }
-
