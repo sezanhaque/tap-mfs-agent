@@ -197,7 +197,7 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
     regController.isCameraInProcess.value = true;
     _controller.takePicture().then((file) async {
       File croppedFile =
-          await FlutterNativeImage.cropImage(file.path, 300, 150, 700, 900);
+          await FlutterNativeImage.cropImage(file.path, 250, 150, 700, 900);
       regController.shopImageFile = croppedFile;
       regController.isCameraInProcess.value = false;
 
