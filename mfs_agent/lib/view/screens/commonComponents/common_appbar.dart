@@ -37,7 +37,9 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
                 size: 24,
                 color: PrimaryColor,
               ),
-              onPressed: () {},
+              onPressed: () {
+                Navigator.pop(context);
+              },
             )
           : null,
       title: TitleText(
