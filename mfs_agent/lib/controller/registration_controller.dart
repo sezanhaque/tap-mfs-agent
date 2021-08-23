@@ -26,6 +26,9 @@ class RegistrationController extends GetxController implements GetxService {
   var mobileNumberValidationError = "".obs;
   var shouldShowError = false.obs;
 
+  var pin = "".obs;
+  var obscurePin = true.obs;
+
   var mno = "";
 
   var otpReferenceId = "";
@@ -183,5 +186,4 @@ class RegistrationController extends GetxController implements GetxService {
   List<DropdownMenuItem<String>> getUnionList() {
     return regRepo.getUnionList();
   }
-
 }

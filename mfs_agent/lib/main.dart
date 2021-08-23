@@ -77,13 +77,13 @@ class MyApp extends StatelessWidget {
               translations: Messages(languages: languages),
               fallbackLocale: Locale(AppConstants.languages[0].languageCode,
                   AppConstants.languages[0].countryCode),
-              //initialRoute: RouteHelper.getSplashRoute(),
+              initialRoute: RouteHelper.getSplashRoute(),
               getPages: RouteHelper.routes,
               defaultTransition: Transition.topLevel,
               transitionDuration: Duration(milliseconds: 500),
-              home: DashboardScreen(
-                pageIndex: 0,
-              ),
+              // home: DashboardScreen(
+              //   pageIndex: 0,
+              // ),
             );
           },
         );

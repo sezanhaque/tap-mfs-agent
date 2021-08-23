@@ -16,6 +16,8 @@ class UserStatusController extends GetxController implements GetxService {
   var mobileNumberValidationError = "".obs;
   var shouldShowError = false.obs;
 
+  var pin = "".obs;
+
   var mno = "";
 
   var otpReferenceId = "";

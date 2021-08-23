@@ -20,6 +20,7 @@ class SignInController extends GetxController implements GetxService {
 
   var mobileNumber = "";
   var errorMessage = "".obs;
+  var pin = "".obs;
   var shouldShowError = false.obs;
 
   var obscurePin = true.obs;
@@ -47,9 +48,10 @@ class SignInController extends GetxController implements GetxService {
 
   Future<void> saveUserMobileNumber(String phoneNumber) async {
     String newPhoneNumber;
-    if(phoneNumber == null || phoneNumber.isEmpty)
+    if (phoneNumber == null || phoneNumber.isEmpty)
       newPhoneNumber = mobileNumber;
-    else newPhoneNumber = phoneNumber;
+    else
+      newPhoneNumber = phoneNumber;
     return await sharedPreferences.setString(
         AppConstants.USER_MOBILE_NUMBER, newPhoneNumber);
   }
@@ -63,7 +65,7 @@ class SignInController extends GetxController implements GetxService {
       errorMessage.value = 'mobile_number_error_msg'.tr;
       shouldShowError.value = true;
       return false;
-    } else if(pin == null || pin.length !=4){
+    } else if (pin == null || pin.length != 4) {
       errorMessage.value = 'pin_error_msg'.tr;
       return false;
     }

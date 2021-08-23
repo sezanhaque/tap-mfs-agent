@@ -11,6 +11,7 @@ import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart'
 import 'package:mfs_agent/view/screens/commonComponents/digit_input.dart';
 import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
+import 'package:pin_code_fields/pin_code_fields.dart';
 
 class RegPinInputScreen extends StatefulWidget {
   RegPinInputScreen({Key key}) : super(key: key);
@@ -119,7 +120,7 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                                     'agent_creation_success_msg'.tr,
                                     'next_step'.tr,
                                     AppConstants.FROM_REG_FIRST_STEP,
-                                    getPin(),
+                                    controller.pin.value, //getPin(),
                                   ),
                                 );
                               } else {
@@ -173,98 +174,136 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                           SizedBox(
                             height: 60,
                           ),
-                          Container(
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                SizedBox(
-                                  width: 20,
-                                ),
-                                DigitInput(
-                                    ctrl: ctrl1,
-                                    currentCtrl: currCtrl,
-                                    focusNode: focusNode1,
-                                    onChange: (val) {
-                                      validation(ctrl1);
-                                      if (ctrl1.text.length != 0) {
-                                        FocusScope.of(context)
-                                            .requestFocus(focusNode2);
-                                        textSelection(ctrl2);
-                                      }
-                                    },
-                                    onTap: () => textSelection(ctrl1),
-                                    height: SizeConfig.screenHeight * 0.06,
-                                    width:
-                                        (SizeConfig.screenWidth - (60 + 80)) /
-                                            4),
-                                DigitInput(
-                                    ctrl: ctrl2,
-                                    currentCtrl: currCtrl,
-                                    focusNode: focusNode2,
-                                    onChange: (val) {
-                                      validation(ctrl2);
-                                      if (ctrl2.text.length == 0) {
-                                        FocusScope.of(context)
-                                            .requestFocus(focusNode1);
-                                        textSelection(ctrl1);
-                                      } else {
-                                        FocusScope.of(context)
-                                            .requestFocus(focusNode3);
-                                        textSelection(ctrl3);
-                                      }
-                                    },
-                                    onTap: () => textSelection(ctrl2),
-                                    height: SizeConfig.screenHeight * 0.06,
-                                    width:
-                                        (SizeConfig.screenWidth - (60 + 80)) /
-                                            4),
-                                DigitInput(
-                                    ctrl: ctrl3,
-                                    currentCtrl: currCtrl,
-                                    focusNode: focusNode3,
-                                    onChange: (val) {
-                                      validation(ctrl3);
-                                      if (ctrl3.text.length == 0) {
-                                        FocusScope.of(context)
-                                            .requestFocus(focusNode2);
-                                        textSelection(ctrl2);
-                                      } else {
-                                        FocusScope.of(context)
-                                            .requestFocus(focusNode4);
-                                        textSelection(ctrl4);
-                                      }
-                                    },
-                                    onTap: () => textSelection(ctrl3),
-                                    height: SizeConfig.screenHeight * 0.06,
-                                    width:
-                                        (SizeConfig.screenWidth - (60 + 80)) /
-                                            4),
-                                DigitInput(
-                                    ctrl: ctrl4,
-                                    currentCtrl: currCtrl,
-                                    focusNode: focusNode4,
-                                    onChange: (val) {
-                                      validation(ctrl4);
-                                      if (ctrl4.text.length == 0) {
-                                        FocusScope.of(context)
-                                            .requestFocus(focusNode3);
-                                        textSelection(ctrl3);
-                                      } else {
-                                        FocusScope.of(context).unfocus();
-                                      }
-                                    },
-                                    onTap: () => textSelection(ctrl4),
-                                    height: SizeConfig.screenHeight * 0.06,
-                                    width:
-                                        (SizeConfig.screenWidth - (60 + 80)) /
-                                            4),
-                                SizedBox(
-                                  width: 20,
-                                ),
-                              ],
+                          PinCodeTextField(
+                            appContext: context,
+                            length: 4,
+                            obscureText: false, //controller.obscurePin.value,
+                            animationType: AnimationType.fade,
+                            pinTheme: PinTheme(
+                              shape: PinCodeFieldShape.box,
+                              borderRadius: BorderRadius.circular(5),
+                              fieldHeight: SizeConfig.screenHeight * 0.06,
+                              fieldWidth:
+                                  (SizeConfig.screenWidth - (60 + 80)) / 4,
+                              activeFillColor: Colors.white,
+                              activeColor: Colors.grey.withOpacity(.5),
+                              selectedColor: PrimaryColor,
+                              inactiveColor: Colors.grey.withOpacity(.5),
                             ),
+                            animationDuration: Duration(milliseconds: 300),
+                            backgroundColor: Colors.white,
+                            enableActiveFill: false,
+                            keyboardType: TextInputType.number,
+                            //errorAnimationController: errorController,
+                            controller: ctrl1,
+                            onCompleted: (v) {
+                              print("Completed");
+                            },
+                            onChanged: (value) {
+                              print(value);
+                              setState(() {
+                                controller.pin.value = value;
+                              });
+                            },
+                            beforeTextPaste: (text) {
+                              print("Allowing to paste $text");
+                              //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
+                              //but you can show anything you want here, like your pop up saying wrong paste format or etc
+                              return false;
+                            },
                           ),
+                          // Container(
+                          //   child: Row(
+                          //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          //     crossAxisAlignment: CrossAxisAlignment.start,
+                          //     children: [
+                          //       SizedBox(
+                          //         width: 20,
+                          //       ),
+                          //       DigitInput(
+                          //           ctrl: ctrl1,
+                          //           currentCtrl: currCtrl,
+                          //           focusNode: focusNode1,
+                          //           onChange: (val) {
+                          //             validation(ctrl1);
+                          //             if (ctrl1.text.length != 0) {
+                          //               FocusScope.of(context)
+                          //                   .requestFocus(focusNode2);
+                          //               textSelection(ctrl2);
+                          //             }
+                          //           },
+                          //           onTap: () => textSelection(ctrl1),
+                          //           height: SizeConfig.screenHeight * 0.06,
+                          //           width:
+                          //               (SizeConfig.screenWidth - (60 + 80)) /
+                          //                   4),
+                          //       DigitInput(
+                          //           ctrl: ctrl2,
+                          //           currentCtrl: currCtrl,
+                          //           focusNode: focusNode2,
+                          //           onChange: (val) {
+                          //             validation(ctrl2);
+                          //             if (ctrl2.text.length == 0) {
+                          //               FocusScope.of(context)
+                          //                   .requestFocus(focusNode1);
+                          //               textSelection(ctrl1);
+                          //             } else {
+                          //               FocusScope.of(context)
+                          //                   .requestFocus(focusNode3);
+                          //               textSelection(ctrl3);
+                          //             }
+                          //           },
+                          //           onTap: () => textSelection(ctrl2),
+                          //           height: SizeConfig.screenHeight * 0.06,
+                          //           width:
+                          //               (SizeConfig.screenWidth - (60 + 80)) /
+                          //                   4),
+                          //       DigitInput(
+                          //           ctrl: ctrl3,
+                          //           currentCtrl: currCtrl,
+                          //           focusNode: focusNode3,
+                          //           onChange: (val) {
+                          //             validation(ctrl3);
+                          //             if (ctrl3.text.length == 0) {
+                          //               FocusScope.of(context)
+                          //                   .requestFocus(focusNode2);
+                          //               textSelection(ctrl2);
+                          //             } else {
+                          //               FocusScope.of(context)
+                          //                   .requestFocus(focusNode4);
+                          //               textSelection(ctrl4);
+                          //             }
+                          //           },
+                          //           onTap: () => textSelection(ctrl3),
+                          //           height: SizeConfig.screenHeight * 0.06,
+                          //           width:
+                          //               (SizeConfig.screenWidth - (60 + 80)) /
+                          //                   4),
+                          //       DigitInput(
+                          //           ctrl: ctrl4,
+                          //           currentCtrl: currCtrl,
+                          //           focusNode: focusNode4,
+                          //           onChange: (val) {
+                          //             validation(ctrl4);
+                          //             if (ctrl4.text.length == 0) {
+                          //               FocusScope.of(context)
+                          //                   .requestFocus(focusNode3);
+                          //               textSelection(ctrl3);
+                          //             } else {
+                          //               FocusScope.of(context).unfocus();
+                          //             }
+                          //           },
+                          //           onTap: () => textSelection(ctrl4),
+                          //           height: SizeConfig.screenHeight * 0.06,
+                          //           width:
+                          //               (SizeConfig.screenWidth - (60 + 80)) /
+                          //                   4),
+                          //       SizedBox(
+                          //         width: 20,
+                          //       ),
+                          //     ],
+                          //   ),
+                          // ),
                         ],
                       ),
                     ),
