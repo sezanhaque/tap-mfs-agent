@@ -77,7 +77,7 @@ class MyApp extends StatelessWidget {
               translations: Messages(languages: languages),
               fallbackLocale: Locale(AppConstants.languages[0].languageCode,
                   AppConstants.languages[0].countryCode),
-              initialRoute: RouteHelper.getSignInRoute('01704320043'),
+              initialRoute: RouteHelper.getSplashRoute(),
               getPages: RouteHelper.routes,
               defaultTransition: Transition.topLevel,
               transitionDuration: Duration(milliseconds: 500),
