@@ -224,7 +224,7 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
     regController.isCameraInProcess.value = true;
     _controller.takePicture().then((file) async {
       File croppedFile =
-          await FlutterNativeImage.cropImage(file.path, 500, 200, 600, 700);
+          await FlutterNativeImage.cropImage(file.path, 500, 180, 570, 800);
 
       if (widget.imageType == AppConstants.REG_IMAGE_TYPE_NID_FRONT)
         regController.nidFrontImageFile = croppedFile;
