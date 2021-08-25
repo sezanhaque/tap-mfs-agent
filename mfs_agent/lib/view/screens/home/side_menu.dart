@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/view/screens/home/side_menu_list_item.dart';
 import 'package:get/get.dart';
 
@@ -100,16 +101,29 @@ class SideMenuList extends StatelessWidget {
         child: ListView(
       children: [
         SideMenuItem(
-            "assets/icons/ic_tap_limit.svg", "text_side_menu_tap_limit"),
-        SideMenuItem("assets/icons/ic_tap_report_transaction.svg",
-            "text_side_menu_report_transaction"),
-        SideMenuItem("assets/icons/ic_change_pin.svg", "text_change_pin"),
-        SideMenuItem("assets/icons/ic_customer_care.svg",
-            "text_side_menu_customer_care"),
+            icon: "assets/icons/ic_tap_limit.svg",
+            text: "text_side_menu_tap_limit"),
         SideMenuItem(
-            "assets/icons/ic_helpdesk.svg", "text_side_menu_help_desk_support"),
-        SideMenuItem("assets/icons/ic_about.svg", "text_side_menu_about"),
-        SideMenuItem("assets/icons/ic_logout.svg", "text_side_menu_logout"),
+            icon: "assets/icons/ic_tap_report_transaction.svg",
+            text: "text_side_menu_report_transaction"),
+        SideMenuItem(
+          icon: "assets/icons/ic_change_pin.svg",
+          text: "text_change_pin",
+          onTap: () {
+            Navigator.pushNamed(context, '/pin-change');
+            //Get.toNamed(RouteHelper.getPinChange());
+          },
+        ),
+        SideMenuItem(
+            icon: "assets/icons/ic_customer_care.svg",
+            text: "text_side_menu_customer_care"),
+        SideMenuItem(
+            icon: "assets/icons/ic_helpdesk.svg",
+            text: "text_side_menu_help_desk_support"),
+        SideMenuItem(
+            icon: "assets/icons/ic_about.svg", text: "text_side_menu_about"),
+        SideMenuItem(
+            icon: "assets/icons/ic_logout.svg", text: "text_side_menu_logout"),
       ],
     ));
   }

@@ -34,3 +34,6 @@ const GridColor4 = Color(0xFFFFE4E2);
 const GridColor5 = ImageBgColor;
 const GridColor6 = GridColor4;
 const GridColor7 = BtnDisableColor;
+
+const COLOR_INPUT_TEXT_BACKGROUND = Color(0xffF4F4F4);
+const COLOR_INPUT_TEXT = Color(0xff3C3C3C);

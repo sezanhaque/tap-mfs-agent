@@ -24,6 +24,7 @@ import 'package:mfs_agent/view/screens/billpay/billpay_main_screen.dart';
 import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
 import 'package:mfs_agent/view/screens/home/notification.dart';
 import 'package:mfs_agent/view/screens/home/qrcode.dart';
+import 'package:mfs_agent/view/screens/pin_change/pin_change_screen.dart';
 import 'package:mfs_agent/view/screens/registration/forget_pin.dart';
 import 'package:mfs_agent/view/screens/registration/info_extract.dart';
 import 'package:mfs_agent/view/screens/registration/nid_info_complete.dart';
@@ -41,6 +42,7 @@ class RouteHelper {
   static const String signIn = '/sign-in';
   static const String dashboard = '/dashboard';
   static const String forgotPin = '/forget-pin';
+  static const String pinChange = '/pin-change';
 
   static const String pinInputForRegistration = '/pin-input-for-registration';
   static const String regSuccessScreen = '/reg-first-step-complete';
@@ -86,6 +88,8 @@ class RouteHelper {
   static String getTermsConditionsRoute() => '$termsConditions';
 
   static String getForgotPinRoute() => '$forgotPin';
+
+  static String getPinChange() => '$pinChange';
 
   static String getPinInputForRegRoute() => '$pinInputForRegistration';
 
@@ -227,6 +231,7 @@ class RouteHelper {
     GetPage(name: qrCode, page: () => QrCode()),
     GetPage(name: notification, page: () => Notification()),
     GetPage(name: forgotPin, page: () => ForgetPin()),
+    GetPage(name: pinChange, page: () => PinChangeScreen()),
 
     // billpay
     GetPage(name: billpayMainScreeen, page: () => BillScreen()),
