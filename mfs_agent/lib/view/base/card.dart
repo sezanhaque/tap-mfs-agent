@@ -2,31 +2,85 @@ import 'dart:ui';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:mfs_agent/helper/size_config.dart';
+import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 
-class CardUnit extends StatelessWidget {
-  final String text;
+class CardWrapper extends StatelessWidget {
   final Color color;
-  final String img_path;
+  final String cardBodyImgPath;
+  final String cardBodyText;
+  final String cardFooterText;
   final double cardHeight;
   final double cardWidth;
-  const CardUnit(
+  const CardWrapper(
       {Key key,
       this.color,
-      this.img_path,
-      this.text,
-      this.cardHeight = null,
-      this.cardWidth = null})
+      this.cardHeight,
+      this.cardWidth,
+      this.cardFooterText,
+      this.cardBodyImgPath,
+      this.cardBodyText})
       : super(key: key);
+  @override
+  Widget build(BuildContext context) {
+    // TODO: implement build
+    return Container(
+      width: cardWidth ?? (SizeConfig.screenWidth - 90) / 2,
+      child: cardFooterText != null
+          ? Column(
+              children: [
+                CardBody(
+                  text: cardBodyText,
+                  imgPath: cardBodyImgPath,
+                  cardHeight: cardHeight,
+                  cardWidth: cardWidth,
+                  color: color,
+                ),
+                SpaceVerticalSmall(),
+                TitleText(
+                  text: cardFooterText,
+                  fontHeight: 1,
+                  fontSize: 14,
+                ),
+              ],
+            )
+          : CardBody(
+              text: cardBodyText,
+              imgPath: cardBodyImgPath,
+              cardHeight: cardHeight,
+              cardWidth: cardWidth,
+              color: color,
+            ),
+    );
+  }
+}
 
+class CardBody extends StatelessWidget {
+  final String text;
+  final String imgPath;
+  final double cardHeight;
+  final double cardWidth;
+  final Color color;
+
+  const CardBody(
+      {Key key,
+      this.cardHeight,
+      this.cardWidth,
+      this.color,
+      this.text,
+      this.imgPath})
+      : super(key: key);
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 60,
-      width: 60,
+      height: cardHeight ?? cardWidth != null
+          ? cardWidth / 1.2
+          : (SizeConfig.screenWidth - 90) / 2.4,
+      // width: cardWidth ?? (SizeConfig.screenWidth - 90) / 2,
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.all(Radius.circular(10)),
+        borderRadius: BorderRadiousMedium,
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -39,17 +93,23 @@ class CardUnit extends StatelessWidget {
               color: Colors.white,
               shape: BoxShape.circle,
               image: DecorationImage(
-                  image: AssetImage(img_path), fit: BoxFit.scaleDown),
+                  image: AssetImage(imgPath), fit: BoxFit.scaleDown),
             ),
           ),
-          SizedBox(
-            height: 15,
-          ),
-          TitleText(
-            text: text,
-            fontHeight: 1,
-            fontSize: 14,
-          ),
+          text != null
+              ? Column(
+                  children: [
+                    SizedBox(
+                      height: 15,
+                    ),
+                    TitleText(
+                      text: text,
+                      fontHeight: 1,
+                      fontSize: 14,
+                    ),
+                  ],
+                )
+              : Container()
         ],
       ),
     );
