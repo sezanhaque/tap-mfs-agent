@@ -1,0 +1,399 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:mfs_agent/controller/home_controller.dart';
+import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_controller.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
+import 'package:mfs_agent/helper/size_config.dart';
+import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/image_constants.dart';
+import 'package:mfs_agent/view/base/card.dart';
+import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
+import 'package:mfs_agent/view/screens/home/side_menu.dart';
+
+// class HomeScreen extends StatefulWidget {
+//   const HomeScreen({Key key}) : super(key: key);
+
+//   @override
+//   _HomeScreenState createState() => _HomeScreenState();
+// }
+
+class BillScreen extends StatelessWidget {
+  //bool showBalance = false;
+
+  @override
+  Widget build(BuildContext context) {
+    SizeConfig().init(context);
+    return SafeArea(
+      child: GetBuilder<HomeController>(
+        builder: (homeController) {
+          return Scaffold(
+            appBar: AppBar(
+              backgroundColor: Colors.white,
+              elevation: 3,
+              toolbarHeight: 60,
+              leading: Padding(
+                padding: EdgeInsets.only(left: 20),
+                child: Container(
+                  height: getProportionateScreenHeight(70),
+                  width: getProportionateScreenHeight(60),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.all(Radius.circular(10)),
+                    image: DecorationImage(
+                      image: AssetImage(ImageConstants.logo_tap),
+                      fit: BoxFit.scaleDown,
+                    ),
+                  ),
+                ),
+              ),
+              actions: <Widget>[
+                IconButton(
+                  padding: EdgeInsets.zero,
+                  icon: Icon(
+                    Icons.notifications_none,
+                    color: PrimaryColor,
+                  ),
+                  onPressed: () {
+                    Get.toNamed(RouteHelper.getNotificationRoute());
+                  },
+                ),
+                IconButton(
+                  padding: EdgeInsets.zero,
+                  icon: Icon(
+                    Icons.format_align_right,
+                    color: Color(0xFFB4B3B3),
+                  ),
+                  onPressed: () {
+                    Navigator.push(context,
+                        EnterFromRight(exitPage: this, enterPage: SideMenu()));
+                  },
+                ),
+              ],
+            ),
+            //bottomNavigationBar: BottomNavBar(),
+            body: SingleChildScrollView(
+              child: Padding(
+                padding: EdgeInsets.only(
+                    left: AppLeftPadding, right: AppRightPadding, top: 30),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          height: 40,
+                          width: 40,
+                          padding: EdgeInsets.all(1.5),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            border: Border.all(
+                              //width: 1.5,
+                              color: SubTextColor,
+                            ),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Icons.qr_code_2,
+                            //color: PrimaryColor,
+                            size: 25,
+                          ),
+                        ),
+                        SizedBox(
+                          width: 10,
+                        ),
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Obx(() => homeController.showBalance.value
+                                  ? Obx(() => TitleText(
+                                        text:
+                                            "৳ ${homeController.availableBalance}",
+                                        fontSize: 22,
+                                        fontHeight: 1,
+                                      ))
+                                  : TitleText(
+                                      text: 'মায়ের টেলিকম',
+                                      fontSize: 22,
+                                      fontHeight: 1,
+                                    )),
+                              Obx(() => TitleText(
+                                    text: homeController.showBalance.value
+                                        ? 'আজকের উত্তোলনযোগ্য ব্যালেন্স'
+                                        : 'ব্যালেন্স চেক করতে এখানে ট্যাপ করুন',
+                                    fontSize: 14,
+                                    fontHeight: 1,
+                                    color: SubTextColor,
+                                  )),
+                              // TitleText(
+                              //   text: homeController.showBalance.value
+                              //       ? 'আজকের উত্তোলনযোগ্য ব্যালেন্স'
+                              //       : 'ব্যালেন্স চেক করতে এখানে ট্যাপ করুন',
+                              //   fontSize: 14,
+                              //   fontHeight: 1,
+                              //   color: SubTextColor,
+                              // ),
+                            ],
+                          ),
+                        ),
+                        Obx(() => GestureDetector(
+                              child: Container(
+                                height: 40,
+                                width: 40,
+                                decoration: BoxDecoration(
+                                  image: DecorationImage(
+                                      image: AssetImage(
+                                          homeController.showBalance.value
+                                              ? ImageConstants.click_border
+                                              : ImageConstants.click),
+                                      fit: BoxFit.scaleDown),
+                                ),
+                              ),
+                              onTap: () {
+                                //setState(() {
+                                if (!homeController.showBalance.value)
+                                  homeController.checkBalance();
+                                homeController.showBalance.value =
+                                    !homeController.showBalance.value;
+                                //});
+                              },
+                            )),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    Container(
+                      height: .2,
+                      color: SubTextColor,
+                    ),
+                    SizedBox(
+                      height: 25,
+                    ),
+                    GridView.count(
+                      mainAxisSpacing: 25,
+                      crossAxisSpacing: 20,
+                      crossAxisCount: 2,
+                      shrinkWrap: true,
+                      primary: false,
+                      padding: EdgeInsets.all(10),
+                      children: [
+                        CardUnit(
+                          text: 'ফান্ড ট্রান্সফার',
+                          color: GridColor5,
+                          img_path: ImageConstants.fundtransfer,
+                        ),
+                        CardUnit(
+                          text: 'ফান্ড ট্রান্সফার',
+                          color: GridColor5,
+                          img_path: ImageConstants.fundtransfer,
+                        ),
+                        CardUnit(
+                          text: 'ফান্ড ট্রান্সফার',
+                          color: GridColor5,
+                          img_path: ImageConstants.fundtransfer,
+                        ),
+                        CardUnit(
+                          text: 'ফান্ড ট্রান্সফার',
+                          color: GridColor5,
+                          img_path: ImageConstants.fundtransfer,
+                        ),
+                      ],
+                    ),
+                    GridRow(
+                      text1: 'কাস্টমার রেজিস্ট্রেশন',
+                      text2: 'ক্যাশ ইন',
+                      color1: GridColor1,
+                      color2: GridColor2,
+                      path1: ImageConstants.customer_reg,
+                      path2: ImageConstants.cashin,
+                    ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    GridRow(
+                      text1: 'বি২বি',
+                      text2: 'বিল পে',
+                      color1: GridColor3,
+                      color2: GridColor4,
+                      path1: ImageConstants.b2b,
+                      path2: ImageConstants.bill_pay,
+                    ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    Container(
+                      height: .2,
+                      color: SubTextColor,
+                    ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class SmallerGridUnit extends StatelessWidget {
+  final String text;
+  final Color color;
+  final String path;
+
+  const SmallerGridUnit({
+    Key key,
+    this.color,
+    this.path,
+    this.text,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      child: Column(
+        children: [
+          Container(
+            height: (SizeConfig.screenWidth - 100) / 3 - 20,
+            width: (SizeConfig.screenWidth - 100) / 3,
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: BorderRadius.all(Radius.circular(10)),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  height: 40,
+                  width: 40,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                    image: DecorationImage(
+                        image: AssetImage(path), fit: BoxFit.scaleDown),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(
+            height: 10,
+          ),
+          TitleText(
+            text: text,
+            fontHeight: 1,
+            fontSize: 14,
+          ),
+        ],
+      ),
+      onTap: () {},
+    );
+  }
+}
+
+class GridRow extends StatelessWidget {
+  final String text1;
+  final String text2;
+  final Color color1;
+  final Color color2;
+  final String path1;
+  final String path2;
+
+  const GridRow(
+      {Key key,
+      this.color1,
+      this.color2,
+      this.text1,
+      this.text2,
+      this.path1,
+      this.path2})
+      : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        GestureDetector(
+          child: Container(
+            height: (SizeConfig.screenWidth - 90) / 2 - 20,
+            width: (SizeConfig.screenWidth - 90) / 2,
+            decoration: BoxDecoration(
+              color: color1,
+              borderRadius: BorderRadius.all(Radius.circular(10)),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  height: 50,
+                  width: 50,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                    image: DecorationImage(
+                        image: AssetImage(path1), fit: BoxFit.scaleDown),
+                  ),
+                ),
+                SizedBox(
+                  height: 15,
+                ),
+                TitleText(
+                  text: text1,
+                  fontHeight: 1,
+                  fontSize: 14,
+                ),
+              ],
+            ),
+          ),
+          onTap: () {},
+        ),
+        GestureDetector(
+          child: Container(
+            height: (SizeConfig.screenWidth - 90) / 2 - 20,
+            width: (SizeConfig.screenWidth - 90) / 2,
+            decoration: BoxDecoration(
+              color: color2,
+              borderRadius: BorderRadius.all(Radius.circular(10)),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  height: 50,
+                  width: 50,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                    image: DecorationImage(
+                        image: AssetImage(path2), fit: BoxFit.scaleDown),
+                  ),
+                ),
+                SizedBox(
+                  height: 15,
+                ),
+                TitleText(
+                  text: text2,
+                  fontHeight: 1,
+                  fontSize: 14,
+                ),
+              ],
+            ),
+          ),
+          onTap: () {},
+        ),
+      ],
+    );
+  }
+}

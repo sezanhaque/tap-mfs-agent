@@ -42,3 +42,5 @@ TextStyle RichTextBoldStyle = TextStyle(
   color: Colors.black,
   height: 1.5,
 );
+
+BorderRadius CardBorderRadious = BorderRadius.all(Radius.circular(10));

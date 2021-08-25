@@ -13,19 +13,20 @@ import 'package:mfs_agent/view/screens/auth/registration/reg_second_step_start_s
 import 'package:mfs_agent/view/screens/auth/registration/reg_selfie_camera_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_selfie_instruction_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_shop_camera_screen.dart';
+import 'package:mfs_agent/view/screens/auth/registration/registration_complete_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/technical_error_screen.dart';
 import 'package:mfs_agent/view/screens/auth/sign-in/sign_in_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/operator_selection_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/otp_input_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/terms_conditions_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/user_status_mobile_number_input_screen.dart';
+import 'package:mfs_agent/view/screens/billpay/billpay_main_screen.dart';
 import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
 import 'package:mfs_agent/view/screens/home/notification.dart';
 import 'package:mfs_agent/view/screens/home/qrcode.dart';
 import 'package:mfs_agent/view/screens/registration/forget_pin.dart';
 import 'package:mfs_agent/view/screens/registration/info_extract.dart';
 import 'package:mfs_agent/view/screens/registration/nid_info_complete.dart';
-import 'package:mfs_agent/view/screens/auth/registration/registration_complete_screen.dart';
 import 'package:mfs_agent/view/screens/registration/shop_image.dart';
 import 'package:mfs_agent/view/screens/splash/splash_screen.dart';
 
@@ -63,6 +64,9 @@ class RouteHelper {
   static const String infoExtract = '/info-extract';
   static const String qrCode = '/qr-code';
   static const String notification = '/notification';
+
+  //billpay
+  static const String billpayMainScreeen = '/bill-pay-main-screen';
 
   static String getInitialRoute() => '$initial';
 
@@ -134,6 +138,8 @@ class RouteHelper {
 
   static String getNotificationRoute() => '$notification';
 
+  static String getBillpayMainScreeenRoute() => '$billpayMainScreeen';
+
   static List<GetPage> routes = [
     GetPage(
       name: initial,
@@ -195,7 +201,8 @@ class RouteHelper {
     GetPage(
         name: regSelfieInstruction, page: () => RegSelfieInstructionScreen()),
     GetPage(name: nidInfoComplete, page: () => NidInfoComplete()),
-    GetPage(name: registrationComplete, page: () => RegistrationCompleteScreen()),
+    GetPage(
+        name: registrationComplete, page: () => RegistrationCompleteScreen()),
     GetPage(name: otherInformation, page: () => RegOtherInfoScreen()),
     GetPage(
         name: regDocumentPhotoSelection,
@@ -220,6 +227,9 @@ class RouteHelper {
     GetPage(name: qrCode, page: () => QrCode()),
     GetPage(name: notification, page: () => Notification()),
     GetPage(name: forgotPin, page: () => ForgetPin()),
+
+    // billpay
+    GetPage(name: billpayMainScreeen, page: () => BillScreen()),
 
     /*GetPage(name: language, page: () => LanguageScreen(fromSettings: Get.parameters['page'] == 'settings')),
     GetPage(name: verification, page: () => VerificationScreen(number: Get.parameters['number'])),
