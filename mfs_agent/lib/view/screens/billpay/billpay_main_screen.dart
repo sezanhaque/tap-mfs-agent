@@ -32,7 +32,7 @@ class BillScreen extends StatelessWidget {
               elevation: 3,
               toolbarHeight: 60,
               title: Text(
-                "Bill Pay",
+                "বিল পেমেন্ট",
                 style: TextStyle(color: SubTextColor),
               ),
               leading: Padding(
@@ -78,44 +78,23 @@ class BillScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        CardWrapper(
+                        GridCardUnit(
                           cardWidth: (SizeConfig.screenWidth - 60) / 3,
                           color: GridColor5,
                           cardBodyImgPath: ImageConstants.fundtransfer,
                           cardFooterText: 'টপ আপ',
                         ),
-                        CardWrapper(
-                          cardWidth: (SizeConfig.screenWidth - 60) / 3,
-                          color: GridColor5,
-                          cardBodyImgPath: ImageConstants.fundtransfer,
-                          cardFooterText: 'টপ আপ',
+                        InkWell(
+                          onTap: () =>
+                              Get.toNamed(RouteHelper.getNilFeesScreeenRoute()),
+                          child: GridCardUnit(
+                            cardWidth: (SizeConfig.screenWidth - 60) / 3,
+                            color: GridColor5,
+                            cardBodyImgPath: ImageConstants.nid,
+                            cardFooterText: 'জাতীয় পরিচয়পত্র',
+                          ),
                         ),
-                        CardWrapper(
-                          cardWidth: (SizeConfig.screenWidth - 60) / 3,
-                          color: GridColor5,
-                          cardBodyImgPath: ImageConstants.fundtransfer,
-                          cardFooterText: 'টপ আপ',
-                        ),
-                      ],
-                    ),
-                    SpaceVerticalMedium(),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        CardWrapper(
-                          cardWidth: (SizeConfig.screenWidth - 60) / 3,
-                          color: GridColor5,
-                          cardBodyImgPath: ImageConstants.fundtransfer,
-                          cardFooterText: 'টপ আপ',
-                        ),
-                        CardWrapper(
-                          cardWidth: (SizeConfig.screenWidth - 60) / 3,
-                          color: GridColor5,
-                          cardBodyImgPath: ImageConstants.fundtransfer,
-                          cardFooterText: 'টপ আপ',
-                        ),
-                        CardWrapper(
+                        GridCardUnit(
                           cardWidth: (SizeConfig.screenWidth - 60) / 3,
                           color: GridColor5,
                           cardBodyImgPath: ImageConstants.fundtransfer,
@@ -128,19 +107,44 @@ class BillScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        CardWrapper(
+                        GridCardUnit(
                           cardWidth: (SizeConfig.screenWidth - 60) / 3,
                           color: GridColor5,
                           cardBodyImgPath: ImageConstants.fundtransfer,
                           cardFooterText: 'টপ আপ',
                         ),
-                        CardWrapper(
+                        GridCardUnit(
                           cardWidth: (SizeConfig.screenWidth - 60) / 3,
                           color: GridColor5,
                           cardBodyImgPath: ImageConstants.fundtransfer,
                           cardFooterText: 'টপ আপ',
                         ),
-                        CardWrapper(
+                        GridCardUnit(
+                          cardWidth: (SizeConfig.screenWidth - 60) / 3,
+                          color: GridColor5,
+                          cardBodyImgPath: ImageConstants.fundtransfer,
+                          cardFooterText: 'টপ আপ',
+                        ),
+                      ],
+                    ),
+                    SpaceVerticalMedium(),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        GridCardUnit(
+                          cardWidth: (SizeConfig.screenWidth - 60) / 3,
+                          color: GridColor5,
+                          cardBodyImgPath: ImageConstants.fundtransfer,
+                          cardFooterText: 'টপ আপ',
+                        ),
+                        GridCardUnit(
+                          cardWidth: (SizeConfig.screenWidth - 60) / 3,
+                          color: GridColor5,
+                          cardBodyImgPath: ImageConstants.fundtransfer,
+                          cardFooterText: 'টপ আপ',
+                        ),
+                        GridCardUnit(
                           cardWidth: (SizeConfig.screenWidth - 60) / 3,
                           color: GridColor5,
                           cardBodyImgPath: ImageConstants.fundtransfer,

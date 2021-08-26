@@ -6,14 +6,14 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 
-class CardWrapper extends StatelessWidget {
+class GridCardUnit extends StatelessWidget {
   final Color color;
   final String cardBodyImgPath;
   final String cardBodyText;
   final String cardFooterText;
   final double cardHeight;
   final double cardWidth;
-  const CardWrapper(
+  const GridCardUnit(
       {Key key,
       this.color,
       this.cardHeight,
@@ -39,9 +39,10 @@ class CardWrapper extends StatelessWidget {
                 ),
                 SpaceVerticalSmall(),
                 TitleText(
+                  textAlign: TextAlign.center,
                   text: cardFooterText,
                   fontHeight: 1,
-                  fontSize: 14,
+                  fontSize: 10,
                 ),
               ],
             )

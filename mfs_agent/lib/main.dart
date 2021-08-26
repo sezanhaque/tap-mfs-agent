@@ -65,6 +65,7 @@ class MyApp extends StatelessWidget {
               theme: ThemeData(
                 primarySwatch: Colors.green,
                 primaryColor: Color(0xffffffff),
+                unselectedWidgetColor: Colors.green,
               ),
               translations: Messages(languages: languages),
               fallbackLocale: Locale(AppConstants.languages[0].languageCode,
