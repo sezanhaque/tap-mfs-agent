@@ -1,11 +1,17 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get_state_manager/src/simple/get_state.dart';
+import 'package:mfs_agent/controller/pin_change_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/util/image_constants.dart';
+import 'package:mfs_agent/helper/size_config.dart';
+import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/view/base/custom_text_field.dart';
+import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
 import 'dart:convert';
 
 import 'package:mfs_agent/view/screens/commonComponents/common_appbar.dart';
+import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
 
 class PinChangeScreen extends StatefulWidget {
   @override
@@ -36,36 +42,6 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
   hideConfirmNewPasswordError() {
     setState(() {
       isConfirmNewPasswordCorrect = true;
-    });
-  }
-
-  void _currentPin() {
-    setState(() {
-      _obscureTextCurrentPin = !_obscureTextCurrentPin;
-    });
-  }
-
-  void _newPin() {
-    setState(() {
-      _obscureTextNewPin = !_obscureTextNewPin;
-    });
-  }
-
-  void _newConfirmPin() {
-    setState(() {
-      _obscureTextNewConfirmPin = !_obscureTextNewConfirmPin;
-    });
-  }
-
-  enableButton() {
-    setState(() {
-      buttonStatus = true;
-    });
-  }
-
-  disableButton() {
-    setState(() {
-      buttonStatus = false;
     });
   }
 
@@ -127,91 +103,146 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: CommonAppBar(text: "পিন পরিবর্তন"),
-        body: SafeArea(
-          child: SingleChildScrollView(
+      appBar: CommonAppBar(text: "পিন পরিবর্তন"),
+      body: SafeArea(
+        child: GetBuilder<PinChangeController>(builder: (pinController) {
+          return SingleChildScrollView(
             child: Padding(
               padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  CustomInputText(
-                    title: "বর্তমান পিন",
-                    hint: '',
-                    suffixIcon: _obscureTextCurrentPin
-                        ? ImageConstants.ICON_HIDE_PASSWORD
-                        : ImageConstants.ICON_SHOW_PASSWORD,
-                    pinStatus: _currentPin,
-                    isObscureText: _obscureTextCurrentPin,
-                    textChangeListener: (value) {
+                  // ShadowedTextField(
+                  //   hintText: "বর্তমান পিন",
+                  // ),
+                  CustomTextField(
+                    hintText: "বর্তমান পিন",
+                    isPassword: true,
+                    onChanged: (value) {
                       if (value.length > 3) {
                         currentPin = base64.encode(utf8.encode(value.trim()));
-                        enableButton();
-                      } else {
-                        disableButton();
                       }
                     },
                   ),
-                  CustomInputText(
-                    title: "নতুন পিন",
-                    hint: '',
-                    suffixIcon: _obscureTextNewPin
-                        ? ImageConstants.ICON_HIDE_PASSWORD
-                        : ImageConstants.ICON_SHOW_PASSWORD,
-                    pinStatus: _newPin,
-                    isObscureText: _obscureTextNewPin,
-                    textChangeListener: (value) {
-                      print(value);
-                      newPassword = value.toString();
+                  SpaceVerticalLarge(),
+                  CustomTextField(
+                    hintText: "নতুন পিন",
+                    isPassword: true,
+                    onChanged: (value) {
                       if (value.length > 3) {
                         newPin = base64.encode(utf8.encode(value.trim()));
-                        enableButton();
-                      } else {
-                        disableButton();
                       }
                     },
                   ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  CustomInputText(
-                    title: "কনফার্ম নতুন পিন",
-                    hint: '',
-                    suffixIcon: _obscureTextNewConfirmPin
-                        ? ImageConstants.ICON_HIDE_PASSWORD
-                        : ImageConstants.ICON_SHOW_PASSWORD,
-                    pinStatus: _newConfirmPin,
-                    isObscureText: _obscureTextNewConfirmPin,
-                    textChangeListener: (value) {
-                      print(value);
-                      confirmNewPassword = value.toString();
+                  SpaceVerticalLarge(),
+                  CustomTextField(
+                    hintText: "কনফার্ম নতুন পিন",
+                    isPassword: true,
+                    onChanged: (value) {
                       if (value.length > 3) {
-                        enableButton();
-                      } else {
-                        disableButton();
+                        confirmNewPassword =
+                            base64.encode(utf8.encode(value.trim()));
                       }
                     },
-                    errorTitle: "পিন নাম্বার মিলে নি",
-                    isShowErrorMsg: isConfirmNewPasswordCorrect,
                   ),
+                  SpaceVerticalLarge(),
+                  // CustomInputText(
+                  //   title: "বর্তমান পিন",
+                  //   hint: '',
+                  //   suffixIcon: _obscureTextCurrentPin
+                  //       ? ImageConstants.ICON_HIDE_PASSWORD
+                  //       : ImageConstants.ICON_SHOW_PASSWORD,
+                  //   pinStatus: _currentPin,
+                  //   isObscureText: _obscureTextCurrentPin,
+                  //   textChangeListener: (value) {
+                  //     if (value.length > 3) {
+                  //       currentPin = base64.encode(utf8.encode(value.trim()));
+                  //       enableButton();
+                  //     } else {
+                  //       disableButton();
+                  //     }
+                  //   },
+                  // ),
+                  // CustomInputText(
+                  //   title: "নতুন পিন",
+                  //   hint: '',
+                  //   suffixIcon: _obscureTextNewPin
+                  //       ? ImageConstants.ICON_HIDE_PASSWORD
+                  //       : ImageConstants.ICON_SHOW_PASSWORD,
+                  //   pinStatus: _newPin,
+                  //   isObscureText: _obscureTextNewPin,
+                  //   textChangeListener: (value) {
+                  //     print(value);
+                  //     newPassword = value.toString();
+                  //     if (value.length > 3) {
+                  //       newPin = base64.encode(utf8.encode(value.trim()));
+                  //       enableButton();
+                  //     } else {
+                  //       disableButton();
+                  //     }
+                  //   },
+                  // ),
+                  // SizedBox(
+                  //   height: 10,
+                  // ),
+                  // CustomInputText(
+                  //   title: "কনফার্ম নতুন পিন",
+                  //   hint: '',
+                  //   suffixIcon: _obscureTextNewConfirmPin
+                  //       ? ImageConstants.ICON_HIDE_PASSWORD
+                  //       : ImageConstants.ICON_SHOW_PASSWORD,
+                  //   pinStatus: _newConfirmPin,
+                  //   isObscureText: _obscureTextNewConfirmPin,
+                  //   textChangeListener: (value) {
+                  //     print(value);
+                  //     confirmNewPassword = value.toString();
+                  //     if (value.length > 3) {
+                  //       enableButton();
+                  //     } else {
+                  //       disableButton();
+                  //     }
+                  //   },
+                  //   errorTitle: "পিন নাম্বার মিলে নি",
+                  //   isShowErrorMsg: isConfirmNewPasswordCorrect,
+                  // ),
                 ],
               ),
             ),
+          );
+        }),
+      ),
+      bottomNavigationBar: BottomWidget(
+        children: [
+          Padding(
+            padding: EdgeInsets.only(
+                bottom: SizeConfig.screenHeight * FooterTextPadding),
+            child: FooterButton(
+              title: 'পরবর্তী ধাপ',
+              onPress: buttonStatus
+                  ? () {
+                      newPassword == confirmNewPassword
+                          ? () {}
+                          : hideConfirmNewPasswordError();
+                    }
+                  : null,
+            ),
           ),
-        ),
-        bottomNavigationBar: Padding(
-          padding: EdgeInsets.only(left: 20, right: 20),
-          child: CommonButton(
-            title: "কনফার্ম করুন",
-            buttonColor: Colors.green,
-            callback: () {
-              newPassword == confirmNewPassword
-                  ? () {}
-                  : hideConfirmNewPasswordError();
-            },
-            isButtonEnabled: buttonStatus,
-          ),
-        ));
+        ],
+      ),
+      // bottomNavigationBar: Padding(
+      //   padding: EdgeInsets.only(left: 20, right: 20),
+      //   child: CommonButton(
+      //     title: "কনফার্ম করুন",
+      //     buttonColor: Colors.green,
+      //     callback: () {
+      //       newPassword == confirmNewPassword
+      //           ? () {}
+      //           : hideConfirmNewPasswordError();
+      //     },
+      //     isButtonEnabled: buttonStatus,
+      //   ),
+      // ),
+    );
   }
 }
 
