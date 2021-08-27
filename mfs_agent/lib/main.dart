@@ -11,16 +11,8 @@ import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/controller/theme_controller.dart';
 import 'package:mfs_agent/helper/notification_helper.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
-import 'package:mfs_agent/theme/dark_theme.dart';
-import 'package:mfs_agent/theme/light_theme.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/messages.dart';
-import 'package:mfs_agent/view/screens/customer_registration/customer_registration_complete_screen.dart';
-import 'package:mfs_agent/view/screens/customer_registration/customer_registration_main_screen.dart';
-import 'package:mfs_agent/view/screens/customer_registration/customer_registration_other_info_screen.dart';
-import 'package:mfs_agent/view/screens/customer_registration/customer_registration_second_step_complete_screen.dart';
-import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
-import 'package:mfs_agent/view/screens/home/home_screen.dart';
 import 'package:url_strategy/url_strategy.dart';
 
 import 'helper/get_di.dart' as di;
@@ -73,6 +65,7 @@ class MyApp extends StatelessWidget {
               theme: ThemeData(
                 primarySwatch: Colors.green,
                 primaryColor: Color(0xffffffff),
+                unselectedWidgetColor: Colors.green,
               ),
               translations: Messages(languages: languages),
               fallbackLocale: Locale(AppConstants.languages[0].languageCode,

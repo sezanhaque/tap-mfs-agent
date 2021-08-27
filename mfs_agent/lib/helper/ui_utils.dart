@@ -42,3 +42,31 @@ TextStyle RichTextBoldStyle = TextStyle(
   color: Colors.black,
   height: 1.5,
 );
+
+Widget SpaceVerticalSmall() => SizedBox(height: 10);
+Widget SpaceVerticalMedium() => SizedBox(height: 16);
+Widget SpaceVerticalLarge() => SizedBox(height: 25);
+
+Widget SpaceHorizontalSmall() => SizedBox(width: 10);
+Widget SpaceHorizontalMedium() => SizedBox(width: 16);
+Widget SpaceHorizontalLarge() => SizedBox(width: 25);
+
+Widget SpaceCustoom(height, width) => SizedBox(
+      height: height,
+      width: width,
+    );
+
+const BorderRadius BorderRadiousMedium = BorderRadius.all(Radius.circular(10));
+// const BorderRadius BorderRadiousSmall = BorderRadius.all(Radius.circular(8));
+
+Widget IconCircular({String iconPath, double height = 50, double width = 50}) =>
+    Container(
+      height: height,
+      width: width,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        shape: BoxShape.circle,
+        image:
+            DecorationImage(image: AssetImage(iconPath), fit: BoxFit.scaleDown),
+      ),
+    );
