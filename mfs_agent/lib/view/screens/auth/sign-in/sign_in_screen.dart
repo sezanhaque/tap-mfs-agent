@@ -33,7 +33,7 @@ class _SignInScreenState extends State<SignInScreen> {
   @override
   void dispose() {
     super.dispose();
-    ctrl1.dispose();
+    //ctrl1.dispose();
   }
 
   @override

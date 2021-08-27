@@ -8,6 +8,7 @@ import 'package:mfs_agent/controller/home_controller.dart';
 import 'package:mfs_agent/controller/localization_controller.dart';
 import 'package:mfs_agent/controller/notification_controller.dart';
 import 'package:mfs_agent/controller/order_controller.dart';
+import 'package:mfs_agent/controller/pin_change_controller.dart';
 import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/controller/sign_in_controller.dart';
 import 'package:mfs_agent/controller/splash_controller.dart';
@@ -72,6 +73,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => NotificationController(notificationRepo: Get.find()));
   Get.lazyPut(() => OrderController(orderRepo: Get.find()));
   Get.lazyPut(() => BillPayController(billPayRepo: Get.find()));
+  Get.lazyPut(() => PinChangeController(sharedPreferences: Get.find()));
 
   // Retrieving localized data
   Map<String, Map<String, String>> _languages = Map();
