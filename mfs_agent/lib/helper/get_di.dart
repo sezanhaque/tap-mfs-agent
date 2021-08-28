@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:mfs_agent/controller/about_controller.dart';
 import 'package:mfs_agent/controller/auth_controller.dart';
 import 'package:mfs_agent/controller/billpay_controller.dart';
 import 'package:mfs_agent/controller/home_controller.dart';
@@ -74,6 +75,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => OrderController(orderRepo: Get.find()));
   Get.lazyPut(() => BillPayController(billPayRepo: Get.find()));
   Get.lazyPut(() => PinChangeController(sharedPreferences: Get.find()));
+  Get.lazyPut(() => AboutController(sharedPreferences: Get.find()));
 
   // Retrieving localized data
   Map<String, Map<String, String>> _languages = Map();

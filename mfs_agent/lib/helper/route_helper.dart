@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:mfs_agent/view/screens/about/about_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_circular_success_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_document_camera_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_document_photo_selection_screen.dart';
@@ -44,6 +45,7 @@ class RouteHelper {
   static const String dashboard = '/dashboard';
   static const String forgotPin = '/forget-pin';
   static const String pinChange = '/pin-change';
+  static const String about = '/about';
 
   static const String pinInputForRegistration = '/pin-input-for-registration';
   static const String regSuccessScreen = '/reg-first-step-complete';
@@ -92,6 +94,8 @@ class RouteHelper {
   static String getForgotPinRoute() => '$forgotPin';
 
   static String getPinChange() => '$pinChange';
+
+  static String getAbout() => '$about';
 
   static String getPinInputForRegRoute() => '$pinInputForRegistration';
 
@@ -235,6 +239,7 @@ class RouteHelper {
     GetPage(name: notification, page: () => Notification()),
     GetPage(name: forgotPin, page: () => ForgetPin()),
     GetPage(name: pinChange, page: () => PinChangeScreen()),
+    GetPage(name: about, page: () => AboutScreen()),
 
     // billpay
     GetPage(name: billpayMainScreeen, page: () => BillScreen()),

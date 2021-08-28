@@ -110,8 +110,8 @@ class SideMenuList extends StatelessWidget {
           icon: "assets/icons/ic_change_pin.svg",
           text: "text_change_pin",
           onTap: () {
-            Navigator.pushNamed(context, '/pin-change');
-            //Get.toNamed(RouteHelper.getPinChange());
+            //Navigator.pushNamed(context, '/pin-change');
+            Get.toNamed(RouteHelper.getPinChange());
           },
         ),
         SideMenuItem(
@@ -121,7 +121,13 @@ class SideMenuList extends StatelessWidget {
             icon: "assets/icons/ic_helpdesk.svg",
             text: "text_side_menu_help_desk_support"),
         SideMenuItem(
-            icon: "assets/icons/ic_about.svg", text: "text_side_menu_about"),
+          icon: "assets/icons/ic_about.svg",
+          text: "text_side_menu_about",
+          onTap: () {
+            //Navigator.pushNamed(context, '/pin-change');
+            Get.toNamed(RouteHelper.getAbout());
+          },
+        ),
         SideMenuItem(
             icon: "assets/icons/ic_logout.svg", text: "text_side_menu_logout"),
       ],
