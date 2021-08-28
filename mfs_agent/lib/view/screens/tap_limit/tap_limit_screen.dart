@@ -15,6 +15,8 @@ import 'dart:convert';
 
 import 'package:mfs_agent/view/screens/commonComponents/common_appbar.dart';
 import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
+import 'package:mfs_agent/view/screens/commonComponents/shadowed_dropdown_field.dart';
+import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
 import 'package:path/path.dart';
 
 class TapLimitScreen extends StatefulWidget {
@@ -23,22 +25,83 @@ class TapLimitScreen extends StatefulWidget {
 }
 
 class _TapLimitScreenState extends State<TapLimitScreen> {
+  var list = ['Daily', 'Monthly'];
+  var selectedItem = '';
+
+  @override
+  void initState() {
+    selectedItem = list[0];
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppBar(text: "text_side_menu_about".tr),
+      appBar: CommonAppBar(text: "text_side_menu_tap_limit".tr),
       body: SafeArea(
         child: GetBuilder<TapLimitController>(builder: (tapController) {
           return SingleChildScrollView(
             child: Padding(
-              padding: const EdgeInsets.all(20),
+              padding: EdgeInsets.symmetric(horizontal: AppLeftPadding),
               child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  CustomTextField(
-                    hintText: "text_side_menu_about".tr,
-                    maxLines: 5,
-                    onChanged: (value) {},
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(top: 10),
+                        child: TitleText(
+                          text: "Top Up Limit Dashboard",
+                        ),
+                      ),
+                      DropdownButton<String>(
+                        isDense: false,
+                        hint: Text('Daily'),
+                        value: selectedItem,
+                        icon: IconButton(
+                          padding: EdgeInsets.zero,
+                          constraints: BoxConstraints(),
+                          icon: Icon(
+                            Icons.keyboard_arrow_down,
+                            size: 22,
+                          ),
+                          onPressed: null,
+                          disabledColor: PrimaryColor,
+                        ),
+                        elevation: 1,
+                        underline: SizedBox(),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Colors.black,
+                          fontWeight: FontWeight.normal,
+                        ),
+                        selectedItemBuilder: (BuildContext context) {
+                          return list.map<Widget>((String item) {
+                            return Container(
+                                alignment: Alignment.centerLeft,
+                                width: 80,
+                                child: Text(item, textAlign: TextAlign.end));
+                          }).toList();
+                        },
+                        items: list.map((String item) {
+                          return DropdownMenuItem<String>(
+                            child: Text(item),
+                            value: item,
+                          );
+                        }).toList(),
+                        onChanged: (String newValue) {
+                          setState(() {
+                            selectedItem = newValue;
+                          });
+                        },
+                      ),
+                    ],
+                  ),
+                  Divider(
+                    thickness: 1,
                   ),
                   SpaceVerticalLarge(),
                 ],
@@ -46,18 +109,6 @@ class _TapLimitScreenState extends State<TapLimitScreen> {
             ),
           );
         }),
-      ),
-      bottomNavigationBar: BottomWidget(
-        children: [
-          Padding(
-            padding: EdgeInsets.only(
-                bottom: SizeConfig.screenHeight * FooterTextPadding),
-            child: FooterButton(
-              title: 'next_step'.tr,
-              onPress: () {},
-            ),
-          ),
-        ],
       ),
     );
   }
