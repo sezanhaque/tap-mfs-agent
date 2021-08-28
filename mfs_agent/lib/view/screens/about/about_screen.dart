@@ -25,7 +25,7 @@ class _AboutScreenState extends State<AboutScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppBar(text: "এবাউট"),
+      appBar: CommonAppBar(text: "text_side_menu_about".tr),
       body: SafeArea(
         child: GetBuilder<AboutController>(builder: (aboutController) {
           return SingleChildScrollView(
@@ -35,7 +35,7 @@ class _AboutScreenState extends State<AboutScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   CustomTextField(
-                    hintText: "এবাউট",
+                    hintText: "text_side_menu_about".tr,
                     maxLines: 5,
                     onChanged: (value) {},
                   ),
@@ -52,7 +52,7 @@ class _AboutScreenState extends State<AboutScreen> {
             padding: EdgeInsets.only(
                 bottom: SizeConfig.screenHeight * FooterTextPadding),
             child: FooterButton(
-              title: 'পরবর্তী ধাপ',
+              title: 'next_step'.tr,
               onPress: () {},
             ),
           ),

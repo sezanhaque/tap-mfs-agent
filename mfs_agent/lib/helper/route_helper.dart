@@ -32,6 +32,7 @@ import 'package:mfs_agent/view/screens/registration/info_extract.dart';
 import 'package:mfs_agent/view/screens/registration/nid_info_complete.dart';
 import 'package:mfs_agent/view/screens/registration/shop_image.dart';
 import 'package:mfs_agent/view/screens/splash/splash_screen.dart';
+import 'package:mfs_agent/view/screens/tap_limit/tap_limit_screen.dart';
 
 class RouteHelper {
   static const String initial = '/';
@@ -46,6 +47,7 @@ class RouteHelper {
   static const String forgotPin = '/forget-pin';
   static const String pinChange = '/pin-change';
   static const String about = '/about';
+  static const String tapLimit = '/tap-limit';
 
   static const String pinInputForRegistration = '/pin-input-for-registration';
   static const String regSuccessScreen = '/reg-first-step-complete';
@@ -94,6 +96,8 @@ class RouteHelper {
   static String getForgotPinRoute() => '$forgotPin';
 
   static String getPinChange() => '$pinChange';
+
+  static String getTapLimit() => '$tapLimit';
 
   static String getAbout() => '$about';
 
@@ -240,6 +244,7 @@ class RouteHelper {
     GetPage(name: forgotPin, page: () => ForgetPin()),
     GetPage(name: pinChange, page: () => PinChangeScreen()),
     GetPage(name: about, page: () => AboutScreen()),
+    GetPage(name: tapLimit, page: () => TapLimitScreen()),
 
     // billpay
     GetPage(name: billpayMainScreeen, page: () => BillScreen()),

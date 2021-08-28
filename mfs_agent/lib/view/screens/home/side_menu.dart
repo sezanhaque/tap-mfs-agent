@@ -101,8 +101,12 @@ class SideMenuList extends StatelessWidget {
         child: ListView(
       children: [
         SideMenuItem(
-            icon: "assets/icons/ic_tap_limit.svg",
-            text: "text_side_menu_tap_limit"),
+          icon: "assets/icons/ic_tap_limit.svg",
+          text: "text_side_menu_tap_limit",
+          onTap: () {
+            Get.toNamed(RouteHelper.getTapLimit());
+          },
+        ),
         SideMenuItem(
             icon: "assets/icons/ic_tap_report_transaction.svg",
             text: "text_side_menu_report_transaction"),

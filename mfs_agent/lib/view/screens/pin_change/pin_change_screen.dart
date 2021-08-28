@@ -82,7 +82,7 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppBar(text: "পিন পরিবর্তন"),
+      appBar: CommonAppBar(text: "text_change_pin".tr),
       body: SafeArea(
         child: GetBuilder<PinChangeController>(builder: (pinController) {
           return SingleChildScrollView(
@@ -92,7 +92,7 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   CustomTextField(
-                    hintText: "বর্তমান পিন",
+                    hintText: "current_pin".tr,
                     isPassword: true,
                     onChanged: (value) {
                       pinController.currentPin = value;
@@ -117,7 +117,7 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
                   ),
                   SpaceVerticalLarge(),
                   CustomTextField(
-                    hintText: "নতুন পিন",
+                    hintText: "new_pin".tr,
                     isPassword: true,
                     onChanged: (value) {
                       pinController.newPin = value;
@@ -141,7 +141,7 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
                   ),
                   SpaceVerticalLarge(),
                   CustomTextField(
-                    hintText: "কনফার্ম নতুন পিন",
+                    hintText: "confirm_new_pin".tr,
                     isPassword: true,
                     onChanged: (value) {
                       pinController.confirmNewPin = value;
@@ -155,7 +155,7 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
 
                       pinController.confirmPinErrMsg.value =
                           pinController.confirmNewPin != pinController.newPin
-                              ? "Passwords do not match."
+                              ? "pin_do_not_match".tr
                               : "";
                     },
                   ),
@@ -183,7 +183,7 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
             padding: EdgeInsets.only(
                 bottom: SizeConfig.screenHeight * FooterTextPadding),
             child: FooterButton(
-              title: 'পরবর্তী ধাপ',
+              title: 'next_step'.tr,
               onPress: validCurrentPin && validNewpin && validconfirmPin
                   ? () {}
                   : null,

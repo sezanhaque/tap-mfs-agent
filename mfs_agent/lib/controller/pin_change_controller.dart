@@ -52,7 +52,7 @@ class PinChangeController extends GetxController implements GetxService {
     // RegExp regExp = new RegExp(pattern);
 
     if (pin == null || pin.trim() == '' || pin.length != 4) {
-      errorMsg.value = "Enter valid password";
+      errorMsg.value = "enter_a_valid_pin".tr;
 
       return false;
     } else {

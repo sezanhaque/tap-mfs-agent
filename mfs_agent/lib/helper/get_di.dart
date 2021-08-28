@@ -13,6 +13,7 @@ import 'package:mfs_agent/controller/pin_change_controller.dart';
 import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/controller/sign_in_controller.dart';
 import 'package:mfs_agent/controller/splash_controller.dart';
+import 'package:mfs_agent/controller/tap_limit_controller.dart';
 import 'package:mfs_agent/controller/theme_controller.dart';
 import 'package:mfs_agent/controller/user_status_controller.dart';
 import 'package:mfs_agent/data/api/api_client.dart';
@@ -76,6 +77,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => BillPayController(billPayRepo: Get.find()));
   Get.lazyPut(() => PinChangeController(sharedPreferences: Get.find()));
   Get.lazyPut(() => AboutController(sharedPreferences: Get.find()));
+  Get.lazyPut(() => TapLimitController(sharedPreferences: Get.find()));
 
   // Retrieving localized data
   Map<String, Map<String, String>> _languages = Map();
