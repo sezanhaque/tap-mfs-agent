@@ -2,15 +2,18 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:mfs_agent/controller/about_controller.dart';
 import 'package:mfs_agent/controller/auth_controller.dart';
 import 'package:mfs_agent/controller/billpay_controller.dart';
 import 'package:mfs_agent/controller/home_controller.dart';
 import 'package:mfs_agent/controller/localization_controller.dart';
 import 'package:mfs_agent/controller/notification_controller.dart';
 import 'package:mfs_agent/controller/order_controller.dart';
+import 'package:mfs_agent/controller/pin_change_controller.dart';
 import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/controller/sign_in_controller.dart';
 import 'package:mfs_agent/controller/splash_controller.dart';
+import 'package:mfs_agent/controller/tap_limit_controller.dart';
 import 'package:mfs_agent/controller/theme_controller.dart';
 import 'package:mfs_agent/controller/user_status_controller.dart';
 import 'package:mfs_agent/data/api/api_client.dart';
@@ -72,6 +75,9 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => NotificationController(notificationRepo: Get.find()));
   Get.lazyPut(() => OrderController(orderRepo: Get.find()));
   Get.lazyPut(() => BillPayController(billPayRepo: Get.find()));
+  Get.lazyPut(() => PinChangeController(sharedPreferences: Get.find()));
+  Get.lazyPut(() => AboutController(sharedPreferences: Get.find()));
+  Get.lazyPut(() => TapLimitController(sharedPreferences: Get.find()));
 
   // Retrieving localized data
   Map<String, Map<String, String>> _languages = Map();

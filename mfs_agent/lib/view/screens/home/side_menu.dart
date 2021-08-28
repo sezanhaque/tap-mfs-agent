@@ -101,8 +101,12 @@ class SideMenuList extends StatelessWidget {
         child: ListView(
       children: [
         SideMenuItem(
-            icon: "assets/icons/ic_tap_limit.svg",
-            text: "text_side_menu_tap_limit"),
+          icon: "assets/icons/ic_tap_limit.svg",
+          text: "text_side_menu_tap_limit",
+          onTap: () {
+            Get.toNamed(RouteHelper.getTapLimit());
+          },
+        ),
         SideMenuItem(
             icon: "assets/icons/ic_tap_report_transaction.svg",
             text: "text_side_menu_report_transaction"),
@@ -110,8 +114,8 @@ class SideMenuList extends StatelessWidget {
           icon: "assets/icons/ic_change_pin.svg",
           text: "text_change_pin",
           onTap: () {
-            Navigator.pushNamed(context, '/pin-change');
-            //Get.toNamed(RouteHelper.getPinChange());
+            //Navigator.pushNamed(context, '/pin-change');
+            Get.toNamed(RouteHelper.getPinChange());
           },
         ),
         SideMenuItem(
@@ -121,7 +125,13 @@ class SideMenuList extends StatelessWidget {
             icon: "assets/icons/ic_helpdesk.svg",
             text: "text_side_menu_help_desk_support"),
         SideMenuItem(
-            icon: "assets/icons/ic_about.svg", text: "text_side_menu_about"),
+          icon: "assets/icons/ic_about.svg",
+          text: "text_side_menu_about",
+          onTap: () {
+            //Navigator.pushNamed(context, '/pin-change');
+            Get.toNamed(RouteHelper.getAbout());
+          },
+        ),
         SideMenuItem(
             icon: "assets/icons/ic_logout.svg", text: "text_side_menu_logout"),
       ],

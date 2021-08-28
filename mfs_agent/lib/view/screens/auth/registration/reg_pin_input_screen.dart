@@ -26,58 +26,16 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
   bool isSuccess = false;
 
   TextEditingController ctrl1 = new TextEditingController();
-  TextEditingController ctrl2 = new TextEditingController();
-  TextEditingController ctrl3 = new TextEditingController();
-  TextEditingController ctrl4 = new TextEditingController();
-  TextEditingController currCtrl = new TextEditingController();
-
-  FocusNode focusNode1 = new FocusNode();
-  FocusNode focusNode2 = new FocusNode();
-  FocusNode focusNode3 = new FocusNode();
-  FocusNode focusNode4 = new FocusNode();
-
-  void validation(TextEditingController ctrl) async {
-    setState(() {
-      currCtrl = ctrl;
-    });
-    String pin = getPin();
-
-    if (pin.length < 4) {
-      setState(() {
-        this.isValid = false;
-        isSuccess = false;
-      });
-    } else {
-      setState(() {
-        this.isValid = true;
-      });
-    }
-  }
-
-  String getPin() {
-    return ctrl1.text + ctrl2.text + ctrl3.text + ctrl4.text;
-  }
-
-  void textSelection(TextEditingController ctrl) {
-    ctrl.selection = new TextSelection(
-      baseOffset: 0,
-      extentOffset: ctrl.text.length,
-    );
-  }
 
   @override
   void initState() {
     super.initState();
-    currCtrl = ctrl1;
   }
 
   @override
   void dispose() {
     super.dispose();
     ctrl1.dispose();
-    ctrl2.dispose();
-    ctrl3.dispose();
-    ctrl4.dispose();
   }
 
   @override
@@ -215,98 +173,6 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                               return false;
                             },
                           ),
-                          // Container(
-                          //   child: Row(
-                          //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          //     crossAxisAlignment: CrossAxisAlignment.start,
-                          //     children: [
-                          //       SizedBox(
-                          //         width: 20,
-                          //       ),
-                          //       DigitInput(
-                          //           ctrl: ctrl1,
-                          //           currentCtrl: currCtrl,
-                          //           focusNode: focusNode1,
-                          //           onChange: (val) {
-                          //             validation(ctrl1);
-                          //             if (ctrl1.text.length != 0) {
-                          //               FocusScope.of(context)
-                          //                   .requestFocus(focusNode2);
-                          //               textSelection(ctrl2);
-                          //             }
-                          //           },
-                          //           onTap: () => textSelection(ctrl1),
-                          //           height: SizeConfig.screenHeight * 0.06,
-                          //           width:
-                          //               (SizeConfig.screenWidth - (60 + 80)) /
-                          //                   4),
-                          //       DigitInput(
-                          //           ctrl: ctrl2,
-                          //           currentCtrl: currCtrl,
-                          //           focusNode: focusNode2,
-                          //           onChange: (val) {
-                          //             validation(ctrl2);
-                          //             if (ctrl2.text.length == 0) {
-                          //               FocusScope.of(context)
-                          //                   .requestFocus(focusNode1);
-                          //               textSelection(ctrl1);
-                          //             } else {
-                          //               FocusScope.of(context)
-                          //                   .requestFocus(focusNode3);
-                          //               textSelection(ctrl3);
-                          //             }
-                          //           },
-                          //           onTap: () => textSelection(ctrl2),
-                          //           height: SizeConfig.screenHeight * 0.06,
-                          //           width:
-                          //               (SizeConfig.screenWidth - (60 + 80)) /
-                          //                   4),
-                          //       DigitInput(
-                          //           ctrl: ctrl3,
-                          //           currentCtrl: currCtrl,
-                          //           focusNode: focusNode3,
-                          //           onChange: (val) {
-                          //             validation(ctrl3);
-                          //             if (ctrl3.text.length == 0) {
-                          //               FocusScope.of(context)
-                          //                   .requestFocus(focusNode2);
-                          //               textSelection(ctrl2);
-                          //             } else {
-                          //               FocusScope.of(context)
-                          //                   .requestFocus(focusNode4);
-                          //               textSelection(ctrl4);
-                          //             }
-                          //           },
-                          //           onTap: () => textSelection(ctrl3),
-                          //           height: SizeConfig.screenHeight * 0.06,
-                          //           width:
-                          //               (SizeConfig.screenWidth - (60 + 80)) /
-                          //                   4),
-                          //       DigitInput(
-                          //           ctrl: ctrl4,
-                          //           currentCtrl: currCtrl,
-                          //           focusNode: focusNode4,
-                          //           onChange: (val) {
-                          //             validation(ctrl4);
-                          //             if (ctrl4.text.length == 0) {
-                          //               FocusScope.of(context)
-                          //                   .requestFocus(focusNode3);
-                          //               textSelection(ctrl3);
-                          //             } else {
-                          //               FocusScope.of(context).unfocus();
-                          //             }
-                          //           },
-                          //           onTap: () => textSelection(ctrl4),
-                          //           height: SizeConfig.screenHeight * 0.06,
-                          //           width:
-                          //               (SizeConfig.screenWidth - (60 + 80)) /
-                          //                   4),
-                          //       SizedBox(
-                          //         width: 20,
-                          //       ),
-                          //     ],
-                          //   ),
-                          // ),
                         ],
                       ),
                     ),
