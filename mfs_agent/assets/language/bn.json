@@ -172,5 +172,9 @@
 
   "new_pin": "নতুন পিন",
   "current_pin": "বর্তমান পিন",
-  "confirm_new_pin": "কনফার্ম নতুন পিন"
+  "confirm_new_pin": "কনফার্ম নতুন পিন",
+
+  "top_up_limit_dashboard": "Top Up Limit Dashboard",
+  "cash_in_limit_dashboard": "Cash In Limit Dashboard",
+  "cash_out_limit_dashboard": "Cash Out Limit Dashboard"
 }

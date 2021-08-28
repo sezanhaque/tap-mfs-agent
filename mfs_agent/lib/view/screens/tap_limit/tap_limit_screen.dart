@@ -54,7 +54,7 @@ class _TapLimitScreenState extends State<TapLimitScreen> {
                       Padding(
                         padding: const EdgeInsets.only(top: 10),
                         child: TitleText(
-                          text: "Top Up Limit Dashboard",
+                          text: "top_up_limit_dashboard".tr,
                         ),
                       ),
                       DropdownButton<String>(
@@ -103,12 +103,138 @@ class _TapLimitScreenState extends State<TapLimitScreen> {
                   Divider(
                     thickness: 1,
                   ),
+                  SpaceVerticalSmall(),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      LimitUnit(
+                        titleColor: ErrorColor,
+                      ),
+                      LimitUnit(
+                        titleColor: ErrorColor,
+                      ),
+                    ],
+                  ),
                   SpaceVerticalLarge(),
+                  TitleText(
+                    text: "cash_in_limit_dashboard".tr,
+                  ),
+                  Divider(
+                    thickness: 1,
+                  ),
+                  SpaceVerticalSmall(),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      LimitUnit(
+                        titleColor: kPrimaryColor,
+                      ),
+                      LimitUnit(
+                        titleColor: kPrimaryColor,
+                      ),
+                    ],
+                  ),
+                  SpaceVerticalLarge(),
+                  TitleText(
+                    text: "cash_out_limit_dashboard".tr,
+                  ),
+                  Divider(
+                    thickness: 1,
+                  ),
+                  SpaceVerticalSmall(),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      LimitUnit(
+                        titleColor: ErrorColor,
+                      ),
+                      LimitUnit(
+                        titleColor: ErrorColor,
+                      ),
+                    ],
+                  ),
+                  SpaceVerticalLarge(),
+                  TitleText(
+                    text: "cash_in_limit_dashboard".tr,
+                  ),
+                  Divider(
+                    thickness: 1,
+                  ),
+                  SpaceVerticalSmall(),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      LimitUnit(
+                        titleColor: ErrorColor,
+                      ),
+                      LimitUnit(
+                        titleColor: ErrorColor,
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ),
           );
         }),
+      ),
+    );
+  }
+}
+
+class LimitUnit extends StatelessWidget {
+  Color titleColor;
+
+  LimitUnit({
+    this.titleColor,
+    Key key,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: (SizeConfig.screenWidth - 70) / 2,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TitleText(
+            text: "Total Top Up",
+            fontSize: 12,
+            fontWeight: FontWeight.bold,
+            color: titleColor,
+          ),
+          SizedBox(
+            height: 10,
+          ),
+          TitleText(
+            text: "50/500",
+            fontSize: 16,
+          ),
+          SizedBox(
+            height: 10,
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              TitleText(
+                text: "450টি বাকি ",
+                fontSize: 10,
+              ),
+              SizedBox(
+                width: 5,
+              ),
+              TitleText(
+                text: "রবিবার,  3:12pm",
+                fontSize: 10,
+              )
+            ],
+          )
+        ],
       ),
     );
   }
