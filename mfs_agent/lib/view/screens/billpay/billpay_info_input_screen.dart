@@ -2,19 +2,19 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/billpay_controller.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/screens/commonComponents/bottom_widget.dart';
-import 'package:mfs_agent/screens/commonComponents/footer_button.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/view/screens/commonComponents/shadowed_dropdown_field.dart';
-import 'package:mfs_agent/view/screens/commonComponents/shadowed_radio_button.dart';
-import 'package:mfs_agent/view/screens/commonComponents/shadowed_text_field.dart';
+import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
+import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
+import 'package:mfs_agent/view/commonComponents/footer_button.dart';
+import 'package:mfs_agent/view/commonComponents/shadowed_dropdown_field.dart';
+import 'package:mfs_agent/view/commonComponents/shadowed_radio_button.dart';
+import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
 
-class NidFeesScreen extends StatelessWidget {
+class BillPayInfoInputScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -28,48 +28,15 @@ class NidFeesScreen extends StatelessWidget {
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
                 title: 'পরবর্তী ধাপ',
-                onPress: () {},
+                onPress: () {
+                    Get.toNamed(RouteHelper.getFeesInfoConfirmationScreen());
+                },
               ),
             ),
           ],
         ),
-        appBar: AppBar(
-          backgroundColor: Colors.white,
-          elevation: 3,
-          toolbarHeight: 60,
-          title: Text(
-            "NID Fees",
-            style: TextStyle(color: SubTextColor),
-          ),
-          leading: Padding(
-            padding: EdgeInsets.only(left: 20),
-            child: Container(
-              height: getProportionateScreenHeight(70),
-              width: getProportionateScreenHeight(60),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.all(Radius.circular(10)),
-              ),
-              child: Icon(
-                Icons.arrow_back,
-                color: Colors.green,
-                size: 28,
-              ),
-            ),
-          ),
-          actions: <Widget>[
-            IconButton(
-              padding: EdgeInsets.zero,
-              icon: Icon(
-                Icons.home,
-                color: SubTextColor,
-                size: 28,
-              ),
-              onPressed: () {
-                Get.toNamed(RouteHelper.getDashboardRoute());
-              },
-            ),
-          ],
+        appBar: CustomAppBar(
+          title: "NID Fees",
         ),
         body: SingleChildScrollView(
           child: Padding(

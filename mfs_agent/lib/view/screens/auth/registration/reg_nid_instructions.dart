@@ -4,10 +4,10 @@ import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
-import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
-import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
-import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
-import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
+import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
+import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
+import 'package:mfs_agent/view/commonComponents/footer_button.dart';
+import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
 class RegNidInstructionsScreen extends StatelessWidget {
   RegNidInstructionsScreen({Key key}) : super(key: key);

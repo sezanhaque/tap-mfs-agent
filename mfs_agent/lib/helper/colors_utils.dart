@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 const PrimaryColor = Color(0xFF00B446);
-const Color SecondaryColor = Color(0xFF00B446);
 const MaterialColor kPrimaryColor = const MaterialColor(
   0xFF006E2D,
   const <int, Color>{
@@ -18,8 +17,9 @@ const MaterialColor kPrimaryColor = const MaterialColor(
   },
 );
 
+const Color Green100 = Color(0xFFCEE3D6);
 const Color BtnTextColor = Colors.white;
-const Color BtnDisableColor = Color(0xFFCEE3D6);
+const Color BtnDisableColor = Color(0xFFB2E8C7);
 const Color BtnSplashColor = Color(0xFFFBCEC9);
 const ErrorColor = Color(0xFFD63025);
 const RadiusColor = Color(0xFFC2C2C2);

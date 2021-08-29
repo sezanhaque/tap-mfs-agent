@@ -1,15 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/screens/commonComponents/footer_button.dart';
-import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
-import 'package:mfs_agent/view/screens/commonComponents/common_appbar.dart';
-import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
-import 'package:mfs_agent/view/screens/commonComponents/shadowed_dropdown_field.dart';
-import 'package:mfs_agent/view/screens/commonComponents/shadowed_text_field.dart';
-import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
+import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
+import 'package:mfs_agent/view/commonComponents/common_appbar.dart';
+import 'package:mfs_agent/view/commonComponents/footer_button.dart';
+import 'package:mfs_agent/view/commonComponents/shadowed_dropdown_field.dart';
+import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
 
 class CustomerRegistartionOtherInfoScreen extends StatelessWidget {
   const CustomerRegistartionOtherInfoScreen({Key key}) : super(key: key);

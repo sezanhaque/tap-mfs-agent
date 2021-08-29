@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
+import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
 import 'custom_icon_button.dart';
-import 'package:get/get.dart';
 
 class ConfirmDialog extends StatelessWidget {
   final String title;

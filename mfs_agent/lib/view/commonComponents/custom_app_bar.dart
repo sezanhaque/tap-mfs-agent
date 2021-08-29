@@ -1,0 +1,74 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_utils/get_utils.dart';
+import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
+
+class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
+  final String title;
+  final bool showLeadingIcon;
+  final String leadingIconPath;
+  final VoidCallback onLeadingIconPressed;
+  final List<Widget> actionButtons;
+  CustomAppBar(
+      {@required this.title,
+      this.showLeadingIcon = true,
+      this.leadingIconPath,
+      this.onLeadingIconPressed = null,
+      this.actionButtons});
+
+  @override
+  Widget build(BuildContext context) {
+    return AppBar(
+      backgroundColor: Colors.white,
+      elevation: 3,
+      toolbarHeight: 52,
+      title: Text(
+        title,
+        style: TextStyle(color: SubTextColor),
+      ),
+      leading: showLeadingIcon
+          ? GestureDetector(
+              onTap: () => onLeadingIconPressed != null
+                  ? onLeadingIconPressed
+                  : Get.back(),
+              child: Padding(
+                padding: EdgeInsets.only(left: 20, right: 12),
+                child: leadingIconPath != null
+                    ? AssetImage(leadingIconPath)
+                    : Icon(
+                        Icons.arrow_back,
+                        color: Colors.green,
+                        size: 28,
+                      ),
+              ),
+            )
+          : null,
+      actions: actionButtons != null
+          ? [
+              ...actionButtons,
+              Padding(
+                  padding: EdgeInsets.only(right: 20.0),
+                  child: SizedBox.shrink())
+            ]
+          : <Widget>[
+              GestureDetector(
+                // padding: EdgeInsets.zero,
+                child: Icon(
+                  Icons.home,
+                  color: SubTextColor,
+                ),
+                onTap: () {
+                  Get.toNamed(RouteHelper.getDashboardRoute());
+                },
+              ),
+              Padding(
+                  padding: EdgeInsets.only(right: 20.0),
+                  child: SizedBox.shrink()),
+            ],
+    );
+  }
+
+  @override
+  Size get preferredSize => Size(1170, GetPlatform.isDesktop ? 70 : 52);
+}

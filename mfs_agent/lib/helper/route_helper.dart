@@ -21,8 +21,10 @@ import 'package:mfs_agent/view/screens/auth/usercheck/operator_selection_screen.
 import 'package:mfs_agent/view/screens/auth/usercheck/otp_input_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/terms_conditions_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/user_status_mobile_number_input_screen.dart';
+import 'package:mfs_agent/view/screens/billpay/billpay_amount_input_screen.dart';
+import 'package:mfs_agent/view/screens/billpay/billpay_info_confirm_screen.dart';
+import 'package:mfs_agent/view/screens/billpay/billpay_info_input_screen.dart';
 import 'package:mfs_agent/view/screens/billpay/billpay_main_screen.dart';
-import 'package:mfs_agent/view/screens/billpay/nidfees_screen.dart';
 import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
 import 'package:mfs_agent/view/screens/home/notification.dart';
 import 'package:mfs_agent/view/screens/home/qrcode.dart';
@@ -74,7 +76,10 @@ class RouteHelper {
 
   //billpay
   static const String billpayMainScreeen = '/bill-pay-main-screen';
-  static const String nidFeesScreen = '/nid-fees-screen';
+  static const String feesInfoInputScreen = '/fees-info-input-screen';
+  static const String feesInfoConfirmationScreen =
+      '/fees-info-confirmation-screen';
+  static const String billAmountInputScreen = '/bill_amount_input_screen';
 
   static String getInitialRoute() => '$initial';
 
@@ -153,7 +158,10 @@ class RouteHelper {
   static String getNotificationRoute() => '$notification';
 
   static String getBillpayMainScreeenRoute() => '$billpayMainScreeen';
-  static String getNilFeesScreeenRoute() => '$nidFeesScreen';
+  static String getFeesInfoInputScreen() => '$feesInfoInputScreen';
+  static String getFeesInfoConfirmationScreen() =>
+      '$feesInfoConfirmationScreen';
+  static String getBillAmountInputScreen() => '$billAmountInputScreen';
 
   static List<GetPage> routes = [
     GetPage(
@@ -248,7 +256,11 @@ class RouteHelper {
 
     // billpay
     GetPage(name: billpayMainScreeen, page: () => BillScreen()),
-    GetPage(name: nidFeesScreen, page: () => NidFeesScreen()),
+    GetPage(name: feesInfoInputScreen, page: () => BillPayInfoInputScreen()),
+    GetPage(
+        name: feesInfoConfirmationScreen,
+        page: () => BillPayInfoConfirmScreen()),
+    GetPage(name: billAmountInputScreen, page: () => BillAmountInputScreen()),
 
     /*GetPage(name: language, page: () => LanguageScreen(fromSettings: Get.parameters['page'] == 'settings')),
     GetPage(name: verification, page: () => VerificationScreen(number: Get.parameters['number'])),

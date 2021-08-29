@@ -8,7 +8,8 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/view/base/card.dart';
+import 'package:mfs_agent/view/commonComponents/card.dart';
+import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 
 // class HomeScreen extends StatefulWidget {
 //   const HomeScreen({Key key}) : super(key: key);
@@ -27,43 +28,8 @@ class BillScreen extends StatelessWidget {
       child: GetBuilder<HomeController>(
         builder: (homeController) {
           return Scaffold(
-            appBar: AppBar(
-              backgroundColor: Colors.white,
-              elevation: 3,
-              toolbarHeight: 60,
-              title: Text(
-                "বিল পেমেন্ট",
-                style: TextStyle(color: SubTextColor),
-              ),
-              leading: Padding(
-                padding: EdgeInsets.only(left: 20),
-                child: Container(
-                  height: getProportionateScreenHeight(70),
-                  width: getProportionateScreenHeight(60),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.all(Radius.circular(10)),
-                  ),
-                  child: Icon(
-                    Icons.arrow_back,
-                    color: Colors.green,
-                    size: 28,
-                  ),
-                ),
-              ),
-              actions: <Widget>[
-                IconButton(
-                  padding: EdgeInsets.zero,
-                  icon: Icon(
-                    Icons.home,
-                    color: SubTextColor,
-                    size: 28,
-                  ),
-                  onPressed: () {
-                    Get.toNamed(RouteHelper.getDashboardRoute());
-                  },
-                ),
-              ],
+            appBar: CustomAppBar(
+              title: "বিল পেমেন্ট",
             ),
             //bottomNavigationBar: BottomNavBar(),
             body: SingleChildScrollView(
@@ -80,15 +46,17 @@ class BillScreen extends StatelessWidget {
                       children: [
                         GridCardUnit(
                           cardWidth: (SizeConfig.screenWidth - 60) / 3,
+                          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
                           color: GridColor5,
                           cardBodyImgPath: ImageConstants.fundtransfer,
                           cardFooterText: 'টপ আপ',
                         ),
                         InkWell(
                           onTap: () =>
-                              Get.toNamed(RouteHelper.getNilFeesScreeenRoute()),
+                              Get.toNamed(RouteHelper.getFeesInfoInputScreen()),
                           child: GridCardUnit(
                             cardWidth: (SizeConfig.screenWidth - 60) / 3,
+                            cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
                             color: GridColor5,
                             cardBodyImgPath: ImageConstants.nid,
                             cardFooterText: 'জাতীয় পরিচয়পত্র',
@@ -96,6 +64,7 @@ class BillScreen extends StatelessWidget {
                         ),
                         GridCardUnit(
                           cardWidth: (SizeConfig.screenWidth - 60) / 3,
+                          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
                           color: GridColor5,
                           cardBodyImgPath: ImageConstants.fundtransfer,
                           cardFooterText: 'টপ আপ',
@@ -109,18 +78,21 @@ class BillScreen extends StatelessWidget {
                       children: [
                         GridCardUnit(
                           cardWidth: (SizeConfig.screenWidth - 60) / 3,
+                          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
                           color: GridColor5,
                           cardBodyImgPath: ImageConstants.fundtransfer,
                           cardFooterText: 'টপ আপ',
                         ),
                         GridCardUnit(
                           cardWidth: (SizeConfig.screenWidth - 60) / 3,
+                          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
                           color: GridColor5,
                           cardBodyImgPath: ImageConstants.fundtransfer,
                           cardFooterText: 'টপ আপ',
                         ),
                         GridCardUnit(
                           cardWidth: (SizeConfig.screenWidth - 60) / 3,
+                          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
                           color: GridColor5,
                           cardBodyImgPath: ImageConstants.fundtransfer,
                           cardFooterText: 'টপ আপ',
@@ -134,18 +106,21 @@ class BillScreen extends StatelessWidget {
                       children: [
                         GridCardUnit(
                           cardWidth: (SizeConfig.screenWidth - 60) / 3,
+                          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
                           color: GridColor5,
                           cardBodyImgPath: ImageConstants.fundtransfer,
                           cardFooterText: 'টপ আপ',
                         ),
                         GridCardUnit(
                           cardWidth: (SizeConfig.screenWidth - 60) / 3,
+                          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
                           color: GridColor5,
                           cardBodyImgPath: ImageConstants.fundtransfer,
                           cardFooterText: 'টপ আপ',
                         ),
                         GridCardUnit(
                           cardWidth: (SizeConfig.screenWidth - 60) / 3,
+                          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
                           color: GridColor5,
                           cardBodyImgPath: ImageConstants.fundtransfer,
                           cardFooterText: 'টপ আপ',
@@ -237,7 +212,7 @@ class BillInfoCard extends StatelessWidget {
       // width: cardWidth ?? (SizeConfig.screenWidth - 90) / 2,
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadiousMedium,
+        borderRadius: BorderRadiusMedium,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -254,7 +229,7 @@ class BillInfoCard extends StatelessWidget {
                   padding: EdgeInsets.symmetric(vertical: 3, horizontal: 5),
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadiousMedium,
+                    borderRadius: BorderRadiusMedium,
                   ),
                   child: Text(date,
                       style: TextStyle(
@@ -275,7 +250,7 @@ class BillInfoCard extends StatelessWidget {
               padding: EdgeInsets.symmetric(vertical: 3, horizontal: 5),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadiousMedium,
+                borderRadius: BorderRadiusMedium,
               ),
               child: Center(
                 child: Text(amount.toString(),

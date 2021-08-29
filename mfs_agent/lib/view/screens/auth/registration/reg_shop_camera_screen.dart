@@ -12,8 +12,8 @@ import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
-import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
-import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
+import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
+import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
 class RegShopCameraScreen extends StatefulWidget {
   RegShopCameraScreen({Key key}) : super(key: key);
@@ -123,8 +123,7 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
                             Padding(
                               padding: const EdgeInsets.all(10.0),
                               child: TitleText(
-                                text:
-                                    'camera_shop_instruction'.tr,
+                                text: 'camera_shop_instruction'.tr,
                                 color: Colors.white,
                                 textAlign: TextAlign.center,
                               ),

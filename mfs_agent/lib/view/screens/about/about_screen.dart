@@ -1,20 +1,14 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:mfs_agent/controller/about_controller.dart';
-import 'package:mfs_agent/controller/pin_change_controller.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/view/base/custom_text_field.dart';
-import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
-import 'dart:convert';
-
-import 'package:mfs_agent/view/screens/commonComponents/common_appbar.dart';
-import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
-import 'package:path/path.dart';
+import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
+import 'package:mfs_agent/view/commonComponents/common_appbar.dart';
+import 'package:mfs_agent/view/commonComponents/custom_text_field.dart';
+import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 
 class AboutScreen extends StatefulWidget {
   @override

@@ -56,8 +56,10 @@ Widget SpaceCustoom(height, width) => SizedBox(
       width: width,
     );
 
-const BorderRadius BorderRadiousMedium = BorderRadius.all(Radius.circular(10));
-// const BorderRadius BorderRadiousSmall = BorderRadius.all(Radius.circular(8));
+const BorderRadius BorderRadiusMedium = BorderRadius.all(Radius.circular(10));
+const BorderRadius BorderRadiusSmall = BorderRadius.all(Radius.circular(8));
+const BorderRadius BorderRadiusExtraSmall =
+    BorderRadius.all(Radius.circular(4));
 
 Widget IconCircular({String iconPath, double height = 50, double width = 50}) =>
     Container(
@@ -70,3 +72,8 @@ Widget IconCircular({String iconPath, double height = 50, double width = 50}) =>
             DecorationImage(image: AssetImage(iconPath), fit: BoxFit.scaleDown),
       ),
     );
+const BoxShadow ShadowMedium = BoxShadow(
+  color: const Color(0x29000000),
+  offset: Offset(0, 3),
+  blurRadius: 5,
+);

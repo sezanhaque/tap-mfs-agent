@@ -1,19 +1,19 @@
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
+import 'package:image_picker/image_picker.dart';
 import 'package:mfs_agent/data/api/api_checker.dart';
 import 'package:mfs_agent/data/model/response/profile_model.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/auth_repo.dart';
-import 'package:mfs_agent/view/base/custom_snackbar.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:http/http.dart' as http;
+import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 
 class AuthController extends GetxController implements GetxService {
   final AuthRepo authRepo;
   AuthController({@required this.authRepo}) {
-   _notification = authRepo.isNotificationActive();
+    _notification = authRepo.isNotificationActive();
   }
 
   bool _isLoading = false;
@@ -53,10 +53,12 @@ class AuthController extends GetxController implements GetxService {
     update();
   }
 
-  Future<bool> updateUserInfo(ProfileModel updateUserModel, String token) async {
+  Future<bool> updateUserInfo(
+      ProfileModel updateUserModel, String token) async {
     _isLoading = true;
     update();
-    http.StreamedResponse response = await authRepo.updateProfile(updateUserModel, _pickedFile, token);
+    http.StreamedResponse response =
+        await authRepo.updateProfile(updateUserModel, _pickedFile, token);
     _isLoading = false;
     bool _isSuccess;
     if (response.statusCode == 200) {
@@ -66,7 +68,9 @@ class AuthController extends GetxController implements GetxService {
       showCustomSnackBar(message, isError: false);
       _isSuccess = true;
     } else {
-      ApiChecker.checkApi(Response(statusCode: response.statusCode, statusText: '${response.statusCode} ${response.reasonPhrase}'));
+      ApiChecker.checkApi(Response(
+          statusCode: response.statusCode,
+          statusText: '${response.statusCode} ${response.reasonPhrase}'));
       _isSuccess = false;
     }
     update();
@@ -78,11 +82,13 @@ class AuthController extends GetxController implements GetxService {
     update();
   }
 
-  Future<bool> changePassword(ProfileModel updatedUserModel, String password) async {
+  Future<bool> changePassword(
+      ProfileModel updatedUserModel, String password) async {
     _isLoading = true;
     update();
     bool _isSuccess;
-    Response response = await authRepo.changePassword(updatedUserModel, password);
+    Response response =
+        await authRepo.changePassword(updatedUserModel, password);
     _isLoading = false;
     if (response.statusCode == 200) {
       String message = response.body["message"];
@@ -131,10 +137,12 @@ class AuthController extends GetxController implements GetxService {
     return responseModel;
   }
 
-  Future<ResponseModel> resetPassword(String resetToken, String phone, String password, String confirmPassword) async {
+  Future<ResponseModel> resetPassword(String resetToken, String phone,
+      String password, String confirmPassword) async {
     _isLoading = true;
     update();
-    Response response = await authRepo.resetPassword(resetToken, phone, password, confirmPassword);
+    Response response = await authRepo.resetPassword(
+        resetToken, phone, password, confirmPassword);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       responseModel = ResponseModel(true, response.body["message"]);
@@ -154,7 +162,6 @@ class AuthController extends GetxController implements GetxService {
     _verificationCode = query;
     update();
   }
-
 
   bool _isActiveRememberMe = false;
 
@@ -180,6 +187,7 @@ class AuthController extends GetxController implements GetxService {
   String getUserNumber() {
     return authRepo.getUserNumber() ?? "";
   }
+
   String getUserPassword() {
     return authRepo.getUserPassword() ?? "";
   }

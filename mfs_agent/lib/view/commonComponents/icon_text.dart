@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mfs_agent/helper/size_config.dart';
-import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
+import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
 class IconText extends StatelessWidget {
   String image;

@@ -4,7 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
+import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
 class GridCardUnit extends StatelessWidget {
   final Color color;
@@ -57,6 +57,34 @@ class GridCardUnit extends StatelessWidget {
   }
 }
 
+class CardWrap extends StatelessWidget {
+  final double cardHeight;
+  final double cardWidth;
+  final Color color;
+  final Widget child;
+  const CardWrap(
+      {Key key, this.cardHeight, this.cardWidth, this.color, this.child})
+      : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    // TODO: implement build
+    return Container(
+        height: cardHeight,
+        width: cardWidth,
+        // cardHeight ?? cardWidth != null
+        //     ? cardWidth / 1.2
+        //     : (SizeConfig.screenWidth - 90) / 2.4,
+
+        // width: cardWidth ?? (SizeConfig.screenWidth - 90) / 2,
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadiusMedium,
+        ),
+        child: child);
+  }
+}
+
 class CardBody extends StatelessWidget {
   final String text;
   final String imgPath;
@@ -74,15 +102,10 @@ class CardBody extends StatelessWidget {
       : super(key: key);
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: cardHeight ?? cardWidth != null
-          ? cardWidth / 1.2
-          : (SizeConfig.screenWidth - 90) / 2.4,
-      // width: cardWidth ?? (SizeConfig.screenWidth - 90) / 2,
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadiousMedium,
-      ),
+    return CardWrap(
+      cardHeight: cardHeight,
+      cardWidth: cardWidth,
+      color: color,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
