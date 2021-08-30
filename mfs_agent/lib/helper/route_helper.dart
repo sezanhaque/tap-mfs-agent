@@ -25,6 +25,7 @@ import 'package:mfs_agent/view/screens/billpay/billpay_amount_input_screen.dart'
 import 'package:mfs_agent/view/screens/billpay/billpay_info_confirm_screen.dart';
 import 'package:mfs_agent/view/screens/billpay/billpay_info_input_screen.dart';
 import 'package:mfs_agent/view/screens/billpay/billpay_main_screen.dart';
+import 'package:mfs_agent/view/screens/billpay/billpay_submit_screen.dart';
 import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
 import 'package:mfs_agent/view/screens/home/notification.dart';
 import 'package:mfs_agent/view/screens/home/qrcode.dart';
@@ -80,6 +81,7 @@ class RouteHelper {
   static const String feesInfoConfirmationScreen =
       '/fees-info-confirmation-screen';
   static const String billAmountInputScreen = '/bill_amount_input_screen';
+  static const String billSubmitScreen = '/bill_submit_screen';
 
   static String getInitialRoute() => '$initial';
 
@@ -162,6 +164,7 @@ class RouteHelper {
   static String getFeesInfoConfirmationScreen() =>
       '$feesInfoConfirmationScreen';
   static String getBillAmountInputScreen() => '$billAmountInputScreen';
+  static String getBillSubmitScreen() => '$billSubmitScreen';
 
   static List<GetPage> routes = [
     GetPage(
@@ -261,6 +264,7 @@ class RouteHelper {
         name: feesInfoConfirmationScreen,
         page: () => BillPayInfoConfirmScreen()),
     GetPage(name: billAmountInputScreen, page: () => BillAmountInputScreen()),
+    GetPage(name: billSubmitScreen, page: () => BillPaySubmitScreen()),
 
     /*GetPage(name: language, page: () => LanguageScreen(fromSettings: Get.parameters['page'] == 'settings')),
     GetPage(name: verification, page: () => VerificationScreen(number: Get.parameters['number'])),
