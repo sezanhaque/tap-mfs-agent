@@ -1,0 +1,136 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:mfs_agent/controller/billpay_controller.dart';
+import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/size_config.dart';
+import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/dimensions.dart';
+import 'package:mfs_agent/util/image_constants.dart';
+import 'package:mfs_agent/view/commonComponents/amount_tag.dart';
+import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
+import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
+import 'package:mfs_agent/view/commonComponents/footer_button.dart';
+
+class BillAmountInputScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    SizeConfig().init(context);
+    return SafeArea(
+        child: GetBuilder<BillPayController>(builder: (billPayController) {
+      return Scaffold(
+        bottomNavigationBar: BottomWidget(
+          children: [
+            Padding(
+              padding: EdgeInsets.only(
+                  bottom: SizeConfig.screenHeight * FooterTextPadding),
+              child: FooterButton(
+                title: 'পরবর্তী ধাপ',
+                onPress: () {},
+              ),
+            ),
+          ],
+        ),
+        appBar: CustomAppBar(title: "NID Fees"),
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.only(
+                left: AppLeftPadding, right: AppRightPadding, top: 30),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "NID Fees",
+                      style: TextStyle(
+                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                          color: SubTextColor),
+                    ),
+                    Container(
+                      child: Image(
+                          image: AssetImage(ImageConstants.nid),
+                          height: 23,
+                          fit: BoxFit.fitHeight),
+                    ),
+                  ],
+                ),
+                SpaceVerticalMedium(),
+                Container(
+                  height: 176,
+                  decoration: BoxDecoration(
+                      border: Border.all(color: RadiusColor, width: 1),
+                      borderRadius: BorderRadiusMedium),
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  "৳ ",
+                                  style: TextStyle(
+                                      fontSize: Dimensions
+                                          .FONT_SIZE_EXTRA_OVER_LARGE),
+                                ),
+                                ConstrainedBox(
+                                  constraints: BoxConstraints(minWidth: 4),
+                                  child: IntrinsicWidth(
+                                    child: TextField(
+                                      style: TextStyle(
+                                          fontSize: Dimensions
+                                              .FONT_SIZE_EXTRA_OVER_LARGE),
+                                      keyboardType: TextInputType.number,
+                                      decoration: new InputDecoration(
+                                          prefixIconConstraints: BoxConstraints(
+                                            minWidth: 5,
+                                            minHeight: 5,
+                                          ),
+                                          border: InputBorder.none,
+                                          focusedBorder: InputBorder.none,
+                                          enabledBorder: InputBorder.none,
+                                          errorBorder: InputBorder.none,
+                                          disabledBorder: InputBorder.none,
+                                          contentPadding: EdgeInsets.zero,
+                                          hintText: "Amount"),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Text("বর্তমান ব্যালেন্স: 234567")
+                          ],
+                        ),
+                      ),
+                      Container(
+                        height: 43,
+                        color: Green100,
+                        child: Row(
+                          children: [
+                            SpaceHorizontalMedium(),
+                            AmountTag(amount: 233),
+                            SpaceHorizontalMedium(),
+                            AmountTag(amount: 233),
+                            SpaceHorizontalMedium(),
+                            AmountTag(amount: 233)
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              ],
+            ),
+          ),
+        ),
+      );
+    }));
+  }
+}

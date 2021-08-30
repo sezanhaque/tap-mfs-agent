@@ -3,9 +3,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/view/screens/commonComponents/common_appbar.dart';
-import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
-import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
+import 'package:mfs_agent/view/commonComponents/common_appbar.dart';
+import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
 class CustomerRegistartionMainScreen extends StatelessWidget {
   const CustomerRegistartionMainScreen({Key key}) : super(key: key);

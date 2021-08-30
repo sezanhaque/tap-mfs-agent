@@ -5,9 +5,9 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/view/base/custom_snackbar.dart';
-import 'package:mfs_agent/view/screens/commonComponents/custom_raised_button.dart';
-import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
+import 'package:mfs_agent/view/commonComponents/custom_raised_button.dart';
+import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
+import 'package:mfs_agent/view/commonComponents/title_text.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ForgetPin extends StatelessWidget {

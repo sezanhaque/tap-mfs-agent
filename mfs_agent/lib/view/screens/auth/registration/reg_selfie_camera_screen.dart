@@ -12,8 +12,8 @@ import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
-import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
-import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
+import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
+import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
 class RegSelfieCameraScreen extends StatefulWidget {
   RegSelfieCameraScreen({Key key}) : super(key: key);
@@ -208,8 +208,8 @@ class InvertedCircleClipper extends CustomClipper<Path> {
       // ..addOval(new Rect.fromCircle(
       //     center: new Offset(size.width / 2, size.height / 2),
       //     radius: size.width * 0.45))
-      ..addRect(new Rect.fromLTWH(
-          80, 150, size.width - 160, (size.width - 160)))
+      ..addRect(
+          new Rect.fromLTWH(80, 150, size.width - 160, (size.width - 160)))
       ..addRect(new Rect.fromLTWH(0.0, 0.0, size.width, size.height))
       ..fillType = PathFillType.evenOdd;
   }

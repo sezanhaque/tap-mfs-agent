@@ -5,6 +5,7 @@ class Dimensions {
   static const double FONT_SIZE_LARGE = 16.0;
   static const double FONT_SIZE_EXTRA_LARGE = 18.0;
   static const double FONT_SIZE_OVER_LARGE = 24.0;
+  static const double FONT_SIZE_EXTRA_OVER_LARGE = 36.0;
 
   static const double PADDING_2 = 2.0;
 

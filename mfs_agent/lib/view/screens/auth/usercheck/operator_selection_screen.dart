@@ -7,10 +7,10 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/models/static_data.dart';
 import 'package:mfs_agent/util/app_constants.dart';
-import 'package:mfs_agent/view/base/custom_snackbar.dart';
-import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
-import 'package:mfs_agent/view/screens/commonComponents/custom_icon_button.dart';
-import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
+import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
+import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
+import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
+import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 
 class OperatorSelectionScreen extends StatefulWidget {
   OperatorSelectionScreen({Key key}) : super(key: key);
@@ -100,7 +100,8 @@ class _OperatorSelectionScreenState extends State<OperatorSelectionScreen> {
                               color: Colors.white,
                               boxShadow: [
                                 BoxShadow(
-                                  color: selectedMnoKey == item.key ? PrimaryColor
+                                  color: selectedMnoKey == item.key
+                                      ? PrimaryColor
                                       : borderColor, //Colors.black,
                                   blurRadius: 5,
                                   spreadRadius: .2,

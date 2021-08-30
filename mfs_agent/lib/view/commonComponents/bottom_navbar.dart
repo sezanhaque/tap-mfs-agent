@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/view/screens/commonComponents/svg_icon.dart';
+import 'package:mfs_agent/view/commonComponents/svg_icon.dart';
 
 class BottomNavBar extends StatelessWidget {
   final int currentTab;

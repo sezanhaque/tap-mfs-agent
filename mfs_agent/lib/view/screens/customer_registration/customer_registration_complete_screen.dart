@@ -2,15 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/view/screens/commonComponents/bottom_widget.dart';
-import 'package:mfs_agent/view/screens/commonComponents/custom_raised_button.dart';
-import 'package:mfs_agent/view/screens/commonComponents/footer_button.dart';
-import 'package:mfs_agent/view/screens/commonComponents/icon_text.dart';
-import 'package:mfs_agent/view/screens/commonComponents/title_text.dart';
+import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
+import 'package:mfs_agent/view/commonComponents/custom_raised_button.dart';
+import 'package:mfs_agent/view/commonComponents/footer_button.dart';
+import 'package:mfs_agent/view/commonComponents/icon_text.dart';
+import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
 class CustomerRegistrationCompleteScreen extends StatelessWidget {
   CustomerRegistrationCompleteScreen({Key key}) : super(key: key);

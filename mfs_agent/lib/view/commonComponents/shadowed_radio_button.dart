@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/view/screens/clonedWidgets/custom_radio_button.dart';
+import 'package:mfs_agent/view/clonedWidgets/custom_radio_button.dart';
 
 class ShadowedRadioButton extends StatefulWidget {
   final String leadingImagePath;
