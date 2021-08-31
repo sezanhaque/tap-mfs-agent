@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/view/commonComponents/common_appbar.dart';
@@ -41,7 +43,9 @@ class CustomerRegistartionMainScreen extends StatelessWidget {
                         height: 20,
                       ),
                       InkWell(
-                        onTap: () {},
+                        onTap: () {
+                          Get.toNamed(RouteHelper.getCustomerRegMobileNumberRoute());
+                        },
                         child: Ink(
                           //height: 50,
                           width: double.infinity,

@@ -13,6 +13,8 @@ import 'package:mfs_agent/helper/notification_helper.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/messages.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_main_screen.dart';
+import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
 import 'package:url_strategy/url_strategy.dart';
 
 import 'helper/get_di.dart' as di;
@@ -70,13 +72,11 @@ class MyApp extends StatelessWidget {
               translations: Messages(languages: languages),
               fallbackLocale: Locale(AppConstants.languages[0].languageCode,
                   AppConstants.languages[0].countryCode),
-              initialRoute: RouteHelper.getSplashRoute(),
+              //initialRoute: RouteHelper.getSplashRoute(),
               getPages: RouteHelper.routes,
               defaultTransition: Transition.topLevel,
               transitionDuration: Duration(milliseconds: 500),
-              // home: DashboardScreen(
-              //   pageIndex: 0,
-              // ),
+              home: CustomerRegistartionMainScreen(),
             );
           },
         );

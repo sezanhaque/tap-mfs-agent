@@ -25,6 +25,12 @@ import 'package:mfs_agent/view/screens/billpay/billpay_amount_input_screen.dart'
 import 'package:mfs_agent/view/screens/billpay/billpay_info_confirm_screen.dart';
 import 'package:mfs_agent/view/screens/billpay/billpay_info_input_screen.dart';
 import 'package:mfs_agent/view/screens/billpay/billpay_main_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_mobile_number_input_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_operator_selection_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_otp_input_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_terms_conditions_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_main_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_other_info_screen.dart';
 import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
 import 'package:mfs_agent/view/screens/home/notification.dart';
 import 'package:mfs_agent/view/screens/home/qrcode.dart';
@@ -73,6 +79,20 @@ class RouteHelper {
   static const String infoExtract = '/info-extract';
   static const String qrCode = '/qr-code';
   static const String notification = '/notification';
+
+  //customer onboarding
+  static const String customerRegMainScreen = '/customer-reg-main-screen';
+
+  static const String customerRegMobileNumberInput =
+      '/customer-reg-mobile-number-input';
+
+  static const String customerRegOperatorSelection =
+      '/customer-reg-operator-selection';
+
+  static const String customerRegOtpInput = '/customer-reg-otp-input';
+  static const String customerRegTermsAndCondition =
+      '/customer-reg-terms-conditions';
+  static const String customerRegOtherInfo = '/customer-reg-other-info';
 
   //billpay
   static const String billpayMainScreeen = '/bill-pay-main-screen';
@@ -158,10 +178,27 @@ class RouteHelper {
   static String getNotificationRoute() => '$notification';
 
   static String getBillpayMainScreeenRoute() => '$billpayMainScreeen';
+
   static String getFeesInfoInputScreen() => '$feesInfoInputScreen';
+
   static String getFeesInfoConfirmationScreen() =>
       '$feesInfoConfirmationScreen';
+
   static String getBillAmountInputScreen() => '$billAmountInputScreen';
+
+  static String getCustomerRegMainScreenRoute() => '$customerRegMainScreen';
+
+  static String getCustomerRegMobileNumberRoute() =>
+      '$customerRegMobileNumberInput';
+
+  static String getCustomerRegOperatorSelectionRoute() =>
+      '$customerRegOperatorSelection';
+
+  static String getCustomerRegOtpInputRoute() => '$customerRegOtpInput';
+
+  static String getCustomerRegTermsRoute() => '$customerRegTermsAndCondition';
+
+  static String getCustomerRegOtherInfoRoute() => '$customerRegOtherInfo';
 
   static List<GetPage> routes = [
     GetPage(
@@ -261,6 +298,23 @@ class RouteHelper {
         name: feesInfoConfirmationScreen,
         page: () => BillPayInfoConfirmScreen()),
     GetPage(name: billAmountInputScreen, page: () => BillAmountInputScreen()),
+
+    GetPage(
+        name: customerRegMainScreen,
+        page: () => CustomerRegistartionMainScreen()),
+    GetPage(
+        name: customerRegMobileNumberInput,
+        page: () => CustomerRegMobileNumberInputScreen()),
+    GetPage(
+        name: customerRegOperatorSelection,
+        page: () => CustomerRegOperatorSelectionScreen()),
+    GetPage(name: customerRegOtpInput, page: () => CustomerRegOtpInputScreen()),
+    GetPage(
+        name: customerRegTermsAndCondition,
+        page: () => CustomerRegTermsConditionsScreen()),
+    GetPage(
+        name: customerRegOtherInfo,
+        page: () => CustomerRegOtherInfoScreen()),
 
     /*GetPage(name: language, page: () => LanguageScreen(fromSettings: Get.parameters['page'] == 'settings')),
     GetPage(name: verification, page: () => VerificationScreen(number: Get.parameters['number'])),
