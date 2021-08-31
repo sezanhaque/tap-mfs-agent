@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mfs_agent/helper/size_config.dart';
+import 'package:get/get.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/common_appbar.dart';
@@ -16,7 +17,7 @@ class CustomerRegistartionOtherInfoScreen extends StatelessWidget {
     return SafeArea(
       child: Scaffold(
         appBar: CommonAppBar(
-          text: 'কাস্টমার রেজিস্ট্রেশন',
+          text: 'customer_reg'.tr,
         ),
         resizeToAvoidBottomInset: false,
         bottomNavigationBar: BottomWidget(
@@ -27,7 +28,7 @@ class CustomerRegistartionOtherInfoScreen extends StatelessWidget {
               child: Column(
                 children: [
                   FooterButton(
-                    title: 'পরবর্তী ধাপ',
+                    title: 'next_step'.tr,
                     onPress: () {},
                   ),
                 ],
@@ -52,7 +53,7 @@ class CustomerRegistartionOtherInfoScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       Text(
-                        'অন্যান্য ইনফরমেশন',
+                        'other_info'.tr,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 18,
@@ -64,7 +65,7 @@ class CustomerRegistartionOtherInfoScreen extends StatelessWidget {
                         height: 15,
                       ),
                       ShadowedTextField(
-                        hintText: 'নাম',
+                        hintText: 'name'.tr,
                         keyboardType: TextInputType.name,
                         onChange: (value) {},
                       ),
@@ -72,7 +73,7 @@ class CustomerRegistartionOtherInfoScreen extends StatelessWidget {
                         height: 15,
                       ),
                       ShadowedDropDownField(
-                        hintText: 'লিঙ্গ',
+                        hintText: 'gender'.tr,
                         keyboardType: TextInputType.name,
                         onChange: (value) {},
                       ),
@@ -80,7 +81,7 @@ class CustomerRegistartionOtherInfoScreen extends StatelessWidget {
                         height: 15,
                       ),
                       ShadowedTextField(
-                        hintText: 'পেশা',
+                        hintText: 'occupation'.tr,
                         keyboardType: TextInputType.name,
                         onChange: (value) {},
                       ),

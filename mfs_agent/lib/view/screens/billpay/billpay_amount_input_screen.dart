@@ -25,13 +25,13 @@ class BillAmountInputScreen extends StatelessWidget {
               padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
-                title: 'পরবর্তী ধাপ',
+                title: 'next_step'.tr,
                 onPress: () {},
               ),
             ),
           ],
         ),
-        appBar: CustomAppBar(title: "NID Fees"),
+        appBar: CustomAppBar(title: "nid_fees".tr),
         body: SingleChildScrollView(
           child: Padding(
             padding: EdgeInsets.only(
@@ -45,7 +45,7 @@ class BillAmountInputScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "NID Fees",
+                      "nid_fees".tr,
                       style: TextStyle(
                           fontSize: Dimensions.FONT_SIZE_DEFAULT,
                           color: SubTextColor),
@@ -105,7 +105,7 @@ class BillAmountInputScreen extends StatelessWidget {
                                 ),
                               ],
                             ),
-                            Text("বর্তমান ব্যালেন্স: 234567")
+                            Text("current_balance".tr + ": 234567")
                           ],
                         ),
                       ),

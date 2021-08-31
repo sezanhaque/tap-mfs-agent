@@ -5,6 +5,7 @@ import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
+import 'package:get/get.dart';
 
 class Notification extends StatelessWidget {
   const Notification({Key key}) : super(key: key);
@@ -33,7 +34,7 @@ class Notification extends StatelessWidget {
                         color: PrimaryColor,
                       ),
                       TitleText(
-                        text: 'নোটিফিকেশন',
+                        text: 'notification'.tr,
                         fontSize: 20,
                         color: SubTextColor,
                       ),
@@ -106,7 +107,7 @@ class NotificationUnit extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     TitleText(
-                      text: 'New Customer Registration',
+                      text: 'new_customer_reg'.tr,
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
                       //fontHeight: 1,

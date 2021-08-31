@@ -74,7 +74,7 @@ class RegOtherInfoScreen extends StatelessWidget {
                         height: 20,
                       ),
                       Text(
-                        'অন্যান্য ইনফরমেশন',
+                        'other_info'.tr,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 22,
@@ -86,7 +86,7 @@ class RegOtherInfoScreen extends StatelessWidget {
                         height: 15,
                       ),
                       ShadowedTextField(
-                        hintText: 'দোকানের নাম',
+                        hintText: 'shop_name'.tr,
                         keyboardType: TextInputType.name,
                         onChange: (value) {
                           regController.regOtherInfo.shopName = value;
@@ -98,7 +98,7 @@ class RegOtherInfoScreen extends StatelessWidget {
                       ShadowedDropDownField(
                         value: regController.regOtherInfo.shopType,
                         list: regController.getShopTypes(),
-                        hintText: 'দোকানের টাইপ',
+                        hintText: 'shop_type'.tr,
                         keyboardType: TextInputType.name,
                         onChange: (value) {
                           regController.regOtherInfo.shopType = value;
@@ -108,7 +108,7 @@ class RegOtherInfoScreen extends StatelessWidget {
                         height: 15,
                       ),
                       ShadowedTextField(
-                        hintText: 'দোকানের ঠিকানা',
+                        hintText: 'shop_address'.tr,
                         keyboardType: TextInputType.name,
                         onChange: (value) {
                           regController.regOtherInfo.shopAddress = value;
@@ -126,7 +126,7 @@ class RegOtherInfoScreen extends StatelessWidget {
                             width: (SizeConfig.screenWidth -
                                     (AppLeftPadding + AppRightPadding + 7.5)) /
                                 2,
-                            hintText: 'বিভাগ',
+                            hintText: 'division'.tr,
                             keyboardType: TextInputType.name,
                             onChange: (value) {
                               regController.regOtherInfo.division = value;
@@ -137,7 +137,7 @@ class RegOtherInfoScreen extends StatelessWidget {
                             width: (SizeConfig.screenWidth -
                                     (AppLeftPadding + AppRightPadding + 7.5)) /
                                 2,
-                            hintText: 'জেলা',
+                            hintText: 'district'.tr,
                             keyboardType: TextInputType.name,
                             onChange: (value) {
                               regController.regOtherInfo.district = value;
@@ -150,7 +150,7 @@ class RegOtherInfoScreen extends StatelessWidget {
                       ),
                       ShadowedDropDownField(
                         list: regController.getUpazillaList(),
-                        hintText: 'উপজেলা',
+                        hintText: 'upozila'.tr,
                         keyboardType: TextInputType.name,
                         onChange: (value) {
                           regController.regOtherInfo.upazilla = value;
@@ -161,7 +161,7 @@ class RegOtherInfoScreen extends StatelessWidget {
                       ),
                       ShadowedDropDownField(
                         list: regController.getUnionList(),
-                        hintText: 'ইউনিয়ন',
+                        hintText: 'union'.tr,
                         keyboardType: TextInputType.name,
                         onChange: (value) {
                           regController.regOtherInfo.division = value;
@@ -171,7 +171,7 @@ class RegOtherInfoScreen extends StatelessWidget {
                         height: 15,
                       ),
                       ShadowedTextField(
-                        hintText: 'কন্টাক্ট নাম্বার',
+                        hintText: 'contact_number'.tr,
                         keyboardType: TextInputType.phone,
                         onChange: (value) {
                           regController.regOtherInfo.contactNumber = value;
@@ -181,7 +181,7 @@ class RegOtherInfoScreen extends StatelessWidget {
                         height: 15,
                       ),
                       ShadowedTextField(
-                        hintText: 'ট্রেড লাইসেন্স নাম্বার',
+                        hintText: 'trade_license_number'.tr,
                         keyboardType: TextInputType.number,
                         onChange: (value) {
                           regController.regOtherInfo.tradeLicenceNumber = value;
@@ -191,7 +191,7 @@ class RegOtherInfoScreen extends StatelessWidget {
                         height: 15,
                       ),
                       ShadowedTextField(
-                        hintText: 'TIN নাম্বার',
+                        hintText: 'tin_number'.tr,
                         keyboardType: TextInputType.number,
                         onChange: (value) {
                           regController.regOtherInfo.tinNumber = value;
@@ -201,7 +201,7 @@ class RegOtherInfoScreen extends StatelessWidget {
                         height: 15,
                       ),
                       ShadowedTextField(
-                        hintText: 'Email',
+                        hintText: 'email'.tr,
                         keyboardType: TextInputType.emailAddress,
                         onChange: (value) {
                           regController.regOtherInfo.email = value;

@@ -81,18 +81,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 items: <BottomNavigationBarItem>[
                   BottomNavigationBarItem(
                       icon: SvgPicture.asset("assets/icons/ic_home_u.svg"),
-                      label: "হোম",
+                      label: "home".tr,
                       backgroundColor: Colors.green.shade500,
                       activeIcon: SvgPicture.asset("assets/icons/ic_home.svg")),
                   BottomNavigationBarItem(
                       icon: SvgPicture.asset("assets/icons/ic_statement.svg"),
-                      label: "স্টেটমেন্ট",
+                      label: "statement".tr,
                       backgroundColor: Colors.green.shade500,
                       activeIcon: SvgPicture.asset(
                           "assets/icons/ic_statement_selected.svg")),
                   BottomNavigationBarItem(
                       icon: SvgPicture.asset("assets/icons/ic_offer.svg"),
-                      label: "অফার",
+                      label: "offer".tr,
                       backgroundColor: Colors.green.shade500,
                       activeIcon: SvgPicture.asset(
                           "assets/icons/ic_offer_selected.svg"))
