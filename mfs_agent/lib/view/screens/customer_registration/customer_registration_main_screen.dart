@@ -40,56 +40,64 @@ class CustomerRegistartionMainScreen extends StatelessWidget {
                       SizedBox(
                         height: 20,
                       ),
-                      Container(
-                        //height: 50,
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          color: BtnDisableColor,
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: kPrimaryColor),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 15, horizontal: 15),
-                          child: Row(
-                            children: [
-                              //Icon(Icons.pages),
-                              SvgPicture.asset('assets/icons/ic_tap_limit.svg'),
-                              SizedBox(
-                                width: 8,
-                              ),
-                              TitleText(
-                                text: 'ই-KYC',
-                              ),
-                            ],
+                      InkWell(
+                        onTap: () {},
+                        child: Ink(
+                          //height: 50,
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                            color: BtnDisableColor,
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(color: kPrimaryColor),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 15, horizontal: 15),
+                            child: Row(
+                              children: [
+                                //Icon(Icons.pages),
+                                SvgPicture.asset(
+                                    'assets/icons/ic_tap_limit.svg'),
+                                SizedBox(
+                                  width: 8,
+                                ),
+                                TitleText(
+                                  text: 'ই-KYC',
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
                       SizedBox(
                         height: 15,
                       ),
-                      Container(
-                        //height: 50,
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          color: BtnDisableColor,
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: kPrimaryColor),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 15, horizontal: 15),
-                          child: Row(
-                            children: [
-                              //Icon(Icons.pages),
-                              SvgPicture.asset('assets/icons/ic_tap_limit.svg'),
-                              SizedBox(
-                                width: 8,
-                              ),
-                              TitleText(
-                                text: 'পেপার KYC',
-                              ),
-                            ],
+                      InkWell(
+                        onTap: () {},
+                        child: Ink(
+                          //height: 50,
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                            color: BtnDisableColor,
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(color: kPrimaryColor),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 15, horizontal: 15),
+                            child: Row(
+                              children: [
+                                //Icon(Icons.pages),
+                                SvgPicture.asset(
+                                    'assets/icons/ic_tap_limit.svg'),
+                                SizedBox(
+                                  width: 8,
+                                ),
+                                TitleText(
+                                  text: 'পেপার KYC',
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
