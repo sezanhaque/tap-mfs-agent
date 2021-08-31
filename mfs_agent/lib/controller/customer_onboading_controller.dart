@@ -35,7 +35,7 @@ class CustomerOnboardingController extends GetxController
   var otpReferenceId = "";
 
   var name = "";
-  var gender = "";
+  var gender = "Male";
   var occupation = "";
 
   bool agreedToTerms = false;

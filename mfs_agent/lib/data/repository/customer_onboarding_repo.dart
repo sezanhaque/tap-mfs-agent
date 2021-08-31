@@ -214,8 +214,8 @@ class CustomerOnboardingRepo {
   }
 
   List<DropdownMenuItem<String>> getGenderList() {
-    List<String> shopTypes = ["Male", "Female", "Other"];
-    return shopTypes.map((item) {
+    List<String> genderValues = ["Male", "Female", "Other"];
+    return genderValues.map((item) {
       return DropdownMenuItem<String>(
         value: item,
         child: Text(
