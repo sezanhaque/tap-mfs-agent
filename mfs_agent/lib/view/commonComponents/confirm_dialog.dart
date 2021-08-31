@@ -63,20 +63,25 @@ class ConfirmDialog extends StatelessWidget {
           SizedBox(
             height: 30,
           ),
-          Container(
-            height: 60,
-            width: double.infinity,
-            color: ErrorColor,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                TitleText(
-                  text: 'please_try_again'.tr,
-                  fontSize: 20,
-                  color: Colors.white,
-                ),
-              ],
+          InkWell(
+            onTap: () {
+              Get.back();
+            },
+            child: Ink(
+              height: 60,
+              width: double.infinity,
+              color: ErrorColor,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  TitleText(
+                    text: 'please_try_again'.tr,
+                    fontSize: 20,
+                    color: Colors.white,
+                  ),
+                ],
+              ),
             ),
           )
         ],

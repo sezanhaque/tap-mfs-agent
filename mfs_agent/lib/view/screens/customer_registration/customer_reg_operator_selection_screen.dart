@@ -20,7 +20,8 @@ class CustomerRegOperatorSelectionScreen extends StatefulWidget {
       _CustomerRegOperatorSelectionScreenState();
 }
 
-class _CustomerRegOperatorSelectionScreenState extends State<CustomerRegOperatorSelectionScreen> {
+class _CustomerRegOperatorSelectionScreenState
+    extends State<CustomerRegOperatorSelectionScreen> {
   Color borderColor = RadiusColor;
   String selectedMnoKey = '0';
 
@@ -32,7 +33,8 @@ class _CustomerRegOperatorSelectionScreenState extends State<CustomerRegOperator
         resizeToAvoidBottomInset: false,
         bottomNavigationBar: BottomWidget(
           children: [
-            GetBuilder<CustomerOnboardingController>(builder: (custOnboardController) {
+            GetBuilder<CustomerOnboardingController>(
+                builder: (custOnboardController) {
               return Padding(
                 padding: EdgeInsets.only(
                     bottom: SizeConfig.screenHeight * FooterTextPadding),
@@ -41,11 +43,11 @@ class _CustomerRegOperatorSelectionScreenState extends State<CustomerRegOperator
                         title: 'next_step'.tr,
                         onPress: () {
                           custOnboardController
-                              .generateOtp(AppConstants.getDeviceTypeString(),
-                                  custOnboardController.mobileNumber.value)
+                              .generateOtp(AppConstants.getDeviceTypeString())
                               .then((status) async {
                             if (status.isSuccess) {
-                              Get.toNamed(RouteHelper.getOtpInputRoute());
+                              Get.toNamed(
+                                  RouteHelper.getCustomerRegOtpInputRoute());
                             } else {
                               showCustomSnackBar(status.message);
                             }
@@ -115,7 +117,8 @@ class _CustomerRegOperatorSelectionScreenState extends State<CustomerRegOperator
                             ),
                           ),
                           onTap: () {
-                            Get.find<CustomerOnboardingController>().mno = item.name;
+                            Get.find<CustomerOnboardingController>().mno =
+                                item.name;
                             setState(() {
                               selectedMnoKey = item.key;
                             });

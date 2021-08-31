@@ -76,15 +76,12 @@ class CustomerOnboardingController extends GetxController
     return responseModel;
   }
 
-  Future<ResponseModel> generateOtp(
-      String deviceType, String phoneNumber) async {
+  Future<ResponseModel> generateOtp(String deviceType) async {
     _isLoading = true;
     update();
-    Response response = await repository.generateOtp(deviceType, phoneNumber);
+    Response response = await repository.generateOtp(deviceType, mobileNumber.value);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      /*userStatusRepo.saveUserToken(response.body["token"]);
-      await userStatusRepo.updateToken();*/
       otpReferenceId = response.body["otpReferenceId"];
       responseModel = ResponseModel(true, 'successful');
     } else {
@@ -95,12 +92,11 @@ class CustomerOnboardingController extends GetxController
     return responseModel;
   }
 
-  Future<ResponseModel> validateOtp(
-      String otp, String otpReferenceId, String phoneNumber) async {
+  Future<ResponseModel> validateOtp() async {
     _isLoading = true;
     update();
-    Response response =
-        await repository.validateOtp(otp, otpReferenceId, phoneNumber);
+    Response response = await repository.validateOtp(
+        pin.value, otpReferenceId, mobileNumber.value);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       /*userStatusRepo.saveUserToken(response.body["token"]);
