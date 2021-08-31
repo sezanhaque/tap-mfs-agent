@@ -26,14 +26,14 @@ class BillPayInfoConfirmScreen extends StatelessWidget {
               padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
-                title: 'পরবর্তী ধাপ',
+                title: 'next_step'.tr,
                 onPress: () =>
                     Get.toNamed(RouteHelper.getBillAmountInputScreen()),
               ),
             ),
           ],
         ),
-        appBar: CustomAppBar(title: "NID Fees"),
+        appBar: CustomAppBar(title: "nid_fees".tr),
         body: SingleChildScrollView(
           child: Padding(
             padding: EdgeInsets.only(
@@ -47,7 +47,7 @@ class BillPayInfoConfirmScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "NID Fees",
+                      "nid_fees".tr,
                       style: TextStyle(
                           fontSize: Dimensions.FONT_SIZE_DEFAULT,
                           color: SubTextColor),
@@ -62,7 +62,7 @@ class BillPayInfoConfirmScreen extends StatelessWidget {
                 ),
                 SpaceVerticalMedium(),
                 Text(
-                  "Billing Information",
+                  "billing_information".tr,
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
                 ),
                 SpaceVerticalMedium(),
@@ -80,17 +80,17 @@ class BillPayInfoConfirmScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "NID Number: 123467542938",
+                          "nid_number".tr + ": 123467542938",
                           style:
                               TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                         ),
                         Text(
-                          "Correction Type: Renewal",
+                          "correction_type".tr + ": Renewal",
                           style:
                               TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                         ),
                         Text(
-                          "Notification Number: 123467542938",
+                          "notification_number".tr + ": 123467542938",
                           style:
                               TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                         ),

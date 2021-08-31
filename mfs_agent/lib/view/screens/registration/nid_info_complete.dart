@@ -25,7 +25,7 @@ class NidInfoComplete extends StatelessWidget {
               padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
-                title: 'রেজিস্ট্রেশনের বাকি ধাপ',
+                title: 'rest_of_the_reg'.tr,
                 onPress: () {
                   var mobileNumber =
                       Get.find<RegistrationController>().getUserMobileNumber();
@@ -47,7 +47,7 @@ class NidInfoComplete extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CustomRaisedButton(text: 'English'),
+                  CustomRaisedButton(text: 'language_toggle'.tr),
                   SizedBox(
                     height: 100,
                   ),
@@ -82,8 +82,7 @@ class NidInfoComplete extends StatelessWidget {
                               height: 10,
                             ),
                             TitleText(
-                              text:
-                                  'ধন্যবাদ! \nআপনার E-KYC এর জন্য প্রয়োজনীয় তথ্য সঠিকভাবে প্রদানের জন্য',
+                              text: 'thanks_for_info'.tr,
                               textAlign: TextAlign.center,
                               fontSize: 18,
                               color: kPrimaryColor,
@@ -92,8 +91,7 @@ class NidInfoComplete extends StatelessWidget {
                               height: 10,
                             ),
                             TitleText(
-                              text:
-                                  'আপনার প্রদানকৃত সকল তথ্য অতিদ্রুত যাচাই করা হবে।  যাচাই প্রক্রিয়ার ফলাফল আপনাকে মেসেজ করে জানিয়ে দেওয়া হবে।',
+                              text: 'result_will_be_delivered'.tr,
                               textAlign: TextAlign.center,
                               fontSize: 14,
                             ),
@@ -101,8 +99,7 @@ class NidInfoComplete extends StatelessWidget {
                               height: 10,
                             ),
                             TitleText(
-                              text:
-                                  'রেজিস্ট্রেশন সম্পূর্ণ করার জন্য বাকি প্রয়োজনীয় \nতথ্য প্রদানের জন্য অনুরোধ করা হল। ',
+                              text: 'request_to_provide_rest_of_the_info '.tr,
                               textAlign: TextAlign.center,
                               fontSize: 14,
                             ),

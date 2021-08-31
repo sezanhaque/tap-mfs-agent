@@ -30,7 +30,7 @@ class CustomerRegistrationSecondStepCompleteScreen extends StatelessWidget {
                       color: kPrimaryColor,
                     ),
                     Text(
-                      'হোম',
+                      'home'.tr,
                       style: TextStyle(color: kPrimaryColor, fontSize: 20),
                     ),
                   ],
@@ -84,8 +84,7 @@ class CustomerRegistrationSecondStepCompleteScreen extends StatelessWidget {
                                 height: 10,
                               ),
                               TitleText(
-                                text:
-                                    'অভিনন্দন!\n নতুন গ্রাহকের রেজিস্ট্রেশন সফলভাবে\n সম্পন্ন হয়েছে।',
+                                text: 'customer_reg_successfully_complete'.tr,
                                 textAlign: TextAlign.center,
                                 fontSize: 18,
                                 color: kPrimaryColor,
@@ -96,8 +95,7 @@ class CustomerRegistrationSecondStepCompleteScreen extends StatelessWidget {
                               Padding(
                                 padding: const EdgeInsets.all(20.0),
                                 child: TitleText(
-                                  text:
-                                      'গ্রাহকের প্রদানকৃত NID কার্ড এর তথ্য এবং ছবি যাচাই করা হবে। যাচাই প্রক্রিয়া চলাকালীন সময়ে গ্রাহক চাইলে অ্যাপ ব্যাবহার করতে  পারবে। এ জন্য গ্রাহককে প্লে ষ্টোর থেকে কাস্টমার অ্যাপটি নামিয়ে নিতে হবে।',
+                                  text: 'customer_scrutiny_nid_msg'.tr,
                                   textAlign: TextAlign.center,
                                   fontSize: 14,
                                 ),

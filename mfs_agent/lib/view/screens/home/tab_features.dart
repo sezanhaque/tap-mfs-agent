@@ -16,18 +16,19 @@ class StatementTabBarFeatures extends StatelessWidget {
                 TabBar(tabs: [
                   Tab(
                       child: FittedBox(
-                          child: Text("লেনদেন", textAlign: TextAlign.center))),
-                  Tab(
-                      child: FittedBox(
-                          child: Text("লেনদেনের \nসারসংক্ষেপ",
+                          child: Text("transaction".tr,
                               textAlign: TextAlign.center))),
                   Tab(
                       child: FittedBox(
-                          child: Text("সর্বমোট \nনিবন্ধন",
+                          child: Text("transaction_summary".tr,
                               textAlign: TextAlign.center))),
                   Tab(
                       child: FittedBox(
-                          child: Text("নিবন্ধন তথ্য",
+                          child: Text("total_transaction".tr,
+                              textAlign: TextAlign.center))),
+                  Tab(
+                      child: FittedBox(
+                          child: Text("reg_info".tr,
                               textAlign: TextAlign.center))),
                 ])
               ],

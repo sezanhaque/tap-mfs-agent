@@ -29,7 +29,7 @@ class BillScreen extends StatelessWidget {
         builder: (homeController) {
           return Scaffold(
             appBar: CustomAppBar(
-              title: "বিল পেমেন্ট",
+              title: "bill_payment".tr,
             ),
             //bottomNavigationBar: BottomNavBar(),
             body: SingleChildScrollView(
@@ -49,7 +49,7 @@ class BillScreen extends StatelessWidget {
                           cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
                           color: GridColor5,
                           cardBodyImgPath: ImageConstants.fundtransfer,
-                          cardFooterText: 'টপ আপ',
+                          cardFooterText: 'top_up'.tr,
                         ),
                         InkWell(
                           onTap: () =>
@@ -59,7 +59,7 @@ class BillScreen extends StatelessWidget {
                             cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
                             color: GridColor5,
                             cardBodyImgPath: ImageConstants.nid,
-                            cardFooterText: 'জাতীয় পরিচয়পত্র',
+                            cardFooterText: 'nid'.tr,
                           ),
                         ),
                         GridCardUnit(
@@ -67,7 +67,7 @@ class BillScreen extends StatelessWidget {
                           cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
                           color: GridColor5,
                           cardBodyImgPath: ImageConstants.fundtransfer,
-                          cardFooterText: 'টপ আপ',
+                          cardFooterText: 'top_up'.tr,
                         ),
                       ],
                     ),
@@ -81,21 +81,21 @@ class BillScreen extends StatelessWidget {
                           cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
                           color: GridColor5,
                           cardBodyImgPath: ImageConstants.fundtransfer,
-                          cardFooterText: 'টপ আপ',
+                          cardFooterText: 'top_up'.tr,
                         ),
                         GridCardUnit(
                           cardWidth: (SizeConfig.screenWidth - 60) / 3,
                           cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
                           color: GridColor5,
                           cardBodyImgPath: ImageConstants.fundtransfer,
-                          cardFooterText: 'টপ আপ',
+                          cardFooterText: 'top_up'.tr,
                         ),
                         GridCardUnit(
                           cardWidth: (SizeConfig.screenWidth - 60) / 3,
                           cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
                           color: GridColor5,
                           cardBodyImgPath: ImageConstants.fundtransfer,
-                          cardFooterText: 'টপ আপ',
+                          cardFooterText: 'top_up'.tr,
                         ),
                       ],
                     ),
@@ -109,27 +109,27 @@ class BillScreen extends StatelessWidget {
                           cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
                           color: GridColor5,
                           cardBodyImgPath: ImageConstants.fundtransfer,
-                          cardFooterText: 'টপ আপ',
+                          cardFooterText: 'top_up'.tr,
                         ),
                         GridCardUnit(
                           cardWidth: (SizeConfig.screenWidth - 60) / 3,
                           cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
                           color: GridColor5,
                           cardBodyImgPath: ImageConstants.fundtransfer,
-                          cardFooterText: 'টপ আপ',
+                          cardFooterText: 'top_up'.tr,
                         ),
                         GridCardUnit(
                           cardWidth: (SizeConfig.screenWidth - 60) / 3,
                           cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
                           color: GridColor5,
                           cardBodyImgPath: ImageConstants.fundtransfer,
-                          cardFooterText: 'টপ আপ',
+                          cardFooterText: 'top_up'.tr,
                         ),
                       ],
                     ),
                     SpaceVerticalMedium(),
                     Text(
-                      "Recent Bill",
+                      "recent_bill".tr,
                       style: TextStyle(
                           fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
                           color: SubTextColor),

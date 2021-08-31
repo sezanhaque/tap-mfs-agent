@@ -87,7 +87,7 @@ class _RegNidInstructionsScreenState extends State<RegNidInstructionsScreen> {
               padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
-                title: 'ছবি তুলুন',
+                title: 'capture_photo'.tr,
                 onPress: () {
                   Get.toNamed(RouteHelper.getRegNidCameraRoute(
                       AppConstants.REG_IMAGE_TYPE_NID_FRONT));
@@ -124,7 +124,7 @@ class _RegNidInstructionsScreenState extends State<RegNidInstructionsScreen> {
                     height: 20,
                   ),
                   TitleText(
-                    text: 'Capture Your NID Card',
+                    text: 'capture_your_nid_card'.tr,
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
                   ),

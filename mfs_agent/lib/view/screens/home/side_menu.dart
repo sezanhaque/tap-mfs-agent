@@ -45,7 +45,7 @@ class _SideMenuState extends State<SideMenu> {
                     height: 25,
                   ),
                   Text(
-                    "ভার্সন 0.0.1, বিল্ড 1",
+                    "version".tr,
                     style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
                   )
                 ],
@@ -102,17 +102,17 @@ class SideMenuList extends StatelessWidget {
       children: [
         SideMenuItem(
           icon: "assets/icons/ic_tap_limit.svg",
-          text: "text_side_menu_tap_limit",
+          text: "text_side_menu_tap_limit".tr,
           onTap: () {
             Get.toNamed(RouteHelper.getTapLimit());
           },
         ),
         SideMenuItem(
             icon: "assets/icons/ic_tap_report_transaction.svg",
-            text: "text_side_menu_report_transaction"),
+            text: "text_side_menu_report_transaction".tr),
         SideMenuItem(
           icon: "assets/icons/ic_change_pin.svg",
-          text: "text_change_pin",
+          text: "text_change_pin".tr,
           onTap: () {
             //Navigator.pushNamed(context, '/pin-change');
             Get.toNamed(RouteHelper.getPinChange());
@@ -120,20 +120,21 @@ class SideMenuList extends StatelessWidget {
         ),
         SideMenuItem(
             icon: "assets/icons/ic_customer_care.svg",
-            text: "text_side_menu_customer_care"),
+            text: "text_side_menu_customer_care".tr),
         SideMenuItem(
             icon: "assets/icons/ic_helpdesk.svg",
-            text: "text_side_menu_help_desk_support"),
+            text: "text_side_menu_help_desk_support".tr),
         SideMenuItem(
           icon: "assets/icons/ic_about.svg",
-          text: "text_side_menu_about",
+          text: "text_side_menu_about".tr,
           onTap: () {
             //Navigator.pushNamed(context, '/pin-change');
             Get.toNamed(RouteHelper.getAbout());
           },
         ),
         SideMenuItem(
-            icon: "assets/icons/ic_logout.svg", text: "text_side_menu_logout"),
+            icon: "assets/icons/ic_logout.svg",
+            text: "text_side_menu_logout".tr),
       ],
     ));
   }

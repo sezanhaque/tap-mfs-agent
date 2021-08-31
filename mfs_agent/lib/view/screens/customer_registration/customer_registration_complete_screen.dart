@@ -28,7 +28,7 @@ class CustomerRegistrationCompleteScreen extends StatelessWidget {
                   padding: EdgeInsets.only(
                       bottom: SizeConfig.screenHeight * FooterTextPadding),
                   child: FooterButton(
-                    title: 'কাস্টমার রেজিস্ট্রেশন শেষ করুন',
+                    title: 'complete_reg'.tr,
                     onPress: () {},
                   ),
                 ),
@@ -36,7 +36,7 @@ class CustomerRegistrationCompleteScreen extends StatelessWidget {
                   padding: EdgeInsets.only(
                       bottom: SizeConfig.screenHeight * FooterTextPadding),
                   child: FooterButton(
-                    title: 'হোম',
+                    title: 'home'.tr,
                     textColor: PrimaryColor,
                     color: Colors.white,
                     onPress: () {},
@@ -91,8 +91,7 @@ class CustomerRegistrationCompleteScreen extends StatelessWidget {
                                 height: 10,
                               ),
                               TitleText(
-                                text:
-                                    'অভিনন্দন! গ্রাহকের অ্যাকাউন্ট\n সফলভাবে তৈরি হয়েছে',
+                                text: 'customer_account_done'.tr,
                                 textAlign: TextAlign.center,
                                 fontSize: 18,
                                 color: kPrimaryColor,
@@ -101,8 +100,7 @@ class CustomerRegistrationCompleteScreen extends StatelessWidget {
                                 height: 10,
                               ),
                               TitleText(
-                                text:
-                                    ' রেজিস্ট্রেশন সম্পূর্ণ করার জন্য গ্রাহককে নিচের উল্লেখিত তথ্য প্রদানের জন্য অনুরোধ করুন। গ্রাহক চাইলে আপনার নিকট হতে কিংবা প্লে-ষ্টোর থেকে কাস্টমার অ্যাপ ডাউনলোড করে নিচের উল্লেখিত তথ্য প্রদান করতে পারে।',
+                                text: ' provide_below_info'.tr,
                                 textAlign: TextAlign.center,
                                 fontSize: 14,
                               ),
@@ -115,14 +113,14 @@ class CustomerRegistrationCompleteScreen extends StatelessWidget {
                                   children: [
                                     IconText(
                                       image: 'assets/image/nid.png',
-                                      message: 'NID কার্ড এর ডিজিটাল কপি',
+                                      message: 'digital_nid_copy'.tr,
                                     ),
                                     SizedBox(
                                       height: 20,
                                     ),
                                     IconText(
                                       image: 'assets/image/photo.png',
-                                      message: 'গ্রাহকের ডিজিটাল ছবি',
+                                      message: 'customer_digital_image'.tr,
                                     ),
                                   ],
                                 ),
