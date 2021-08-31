@@ -30,6 +30,8 @@ class AppConstants {
 
   static const String BALANCE_CHECK = '/check_balance';
 
+  static const String PIN_UPDATE = '/update_pin';
+
   //old Project API URLS
   static const String CONFIG_URI = '/api/v1/config';
   static const String FORGET_PASSWORD_URI =

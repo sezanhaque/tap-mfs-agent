@@ -8,6 +8,7 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/common_appbar.dart';
+import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/custom_text_field.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 
@@ -20,68 +21,40 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
   bool validCurrentPin = false;
   bool validNewpin = false;
   bool validconfirmPin = false;
-  // updatePin() async {
-  //   Map<String, dynamic> params = {
-  //     "oldPin" : "${currentPin}",
-  //     "newPin" : "${newPin}"
-  //   };
-
-  //   try {
-  //     await ApiClient(null).submitToUpdatePin(params).then((value) {
-  //       setState(() {
-  //         loadingStatus = true;
-  //       });
-  //       showDialog(context: context, builder: (BuildContext context){
-  //         return loadingStatus ? LoadingDialog(
-  //             context: context,
-  //             imageName: ICON_LOADING,
-  //             loadingMessage: TEXT_LOADING_PIN_CHANGE
-  //         ) : BasicDialogue(
-  //             context: context,
-  //             onPressed:    () =>  Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => LoginPage()), (Route<dynamic> route) => false),
-  //             imageName: ICON_SUCCESS_ICON,
-  //             loadingMessage: TEXT_PIN_CHANGE_SUCCESS,
-  //             buttonText: TEXT_SIGN_IN,
-  //             buttonColor: COLOR_ACCENT
-  //         ) ;
-  //       });
-  //       setState(() {
-  //         loadingStatus = false;
-  //       });
-  //     });
-  //   } catch (error, stacktrace) {
-  //     setState(() {
-  //       loadingStatus = true;
-  //     });
-  //     showDialog(context: context, builder: (BuildContext context){
-  //       return loadingStatus ? LoadingDialog(
-  //           context: context,
-  //           imageName: ICON_LOADING,
-  //           loadingMessage: TEXT_LOADING_PIN_CHANGE
-  //       ) : BasicDialogue(
-  //           context: context,
-  //           onPressed: () => Navigator.pop(context),
-  //           imageName: ICON_FAILED,
-  //           loadingMessage: TEXT_CURRENT_PIN_MATCH_ERROR,
-  //           buttonText: TEXT_TRY_AGAIN,
-  //           buttonColor: COLOR_ERROR_TEXT
-  //       );
-  //     });
-  //     setState(() {
-  //       loadingStatus = false;
-  //     });
-  //     print("Exception occurred: $error stackTrace: $stacktrace");
-  //     return BaseModel()..setException(ServerError.withError(error: error as DioError));
-  //   }
-  // }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CommonAppBar(text: "text_change_pin".tr),
-      body: SafeArea(
-        child: GetBuilder<PinChangeController>(builder: (pinController) {
-          return SingleChildScrollView(
+    return SafeArea(
+      child: GetBuilder<PinChangeController>(builder: (pinController) {
+        return Scaffold(
+          appBar: CommonAppBar(text: "text_change_pin".tr),
+          bottomNavigationBar: BottomWidget(
+            children: [
+              Padding(
+                padding: EdgeInsets.only(
+                    bottom: SizeConfig.screenHeight * FooterTextPadding),
+                child: !pinController.isLoading
+                    ? FooterButton(
+                        title: 'next_step'.tr,
+                        onPress: validCurrentPin &&
+                                validNewpin &&
+                                validconfirmPin
+                            ? () {
+                                pinController.pinUpdate().then((status) async {
+                                  if (status.isSuccess) {
+                                    showCustomSnackBar("Successfully updated.");
+                                  } else {
+                                    showCustomSnackBar(status.message);
+                                  }
+                                });
+                              }
+                            : null,
+                      )
+                    : Center(child: CircularProgressIndicator()),
+              ),
+            ],
+          ),
+          body: SingleChildScrollView(
             child: Padding(
               padding: const EdgeInsets.all(20),
               child: Column(
@@ -142,17 +115,14 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
                     onChanged: (value) {
                       pinController.confirmNewPin = value;
 
-                      setState(() {
-                        validconfirmPin = pinController.isInputsValid(
-                                pinController.confirmNewPin,
-                                pinController.confirmPinErrMsg) &&
-                            pinController.confirmPinErrMsg == '';
-                      });
-
                       pinController.confirmPinErrMsg.value =
                           pinController.confirmNewPin != pinController.newPin
                               ? "pin_do_not_match".tr
                               : "";
+
+                      setState(() {
+                        validconfirmPin = pinController.confirmPinErrMsg == '';
+                      });
                     },
                   ),
                   Obx(
@@ -170,23 +140,9 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
                 ],
               ),
             ),
-          );
-        }),
-      ),
-      bottomNavigationBar: BottomWidget(
-        children: [
-          Padding(
-            padding: EdgeInsets.only(
-                bottom: SizeConfig.screenHeight * FooterTextPadding),
-            child: FooterButton(
-              title: 'next_step'.tr,
-              onPress: validCurrentPin && validNewpin && validconfirmPin
-                  ? () {}
-                  : null,
-            ),
           ),
-        ],
-      ),
+        );
+      }),
     );
   }
 }
