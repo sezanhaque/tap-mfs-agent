@@ -18,7 +18,7 @@ class AppConstants {
 
   //"http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT";
 
-  static const String USER_STATUS_CHECK_URI = "/checkUser";
+  static const String REG_USER_PRESENCE_CHECK_URI = "/user_presence?userNumber=";
   static const String GENERATE_OTP_URI = "/generate-otp";
   static const String VALIDATE_OTP_URI = "/validate-otp";
 
@@ -81,6 +81,9 @@ class AppConstants {
   static const String FROM_REG_SECOND_STEP = "reg_second_step";
 
   static const String CUSTOMER_CARE_NUMBER = "16733";
+
+  static const String USER_STATUS_FOUND = "FOUND";
+  static const String USER_STATUS_NOT_FOUND = "NOTFOUND";
 
   static List<LanguageModel> languages = [
     LanguageModel(

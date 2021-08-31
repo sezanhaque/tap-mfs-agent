@@ -15,10 +15,7 @@ class UserStatusRepo {
   UserStatusRepo({@required this.apiClient, @required this.sharedPreferences});
 
   Future<Response> checkUserStatus(String phoneNumber, String operator) async {
-    return await apiClient.postData(AppConstants.USER_STATUS_CHECK_URI, {}, query: {
-      "msisdn": phoneNumber,
-      /*"operator": operator,*/
-    });
+    return await apiClient.getData(AppConstants.REG_USER_PRESENCE_CHECK_URI + phoneNumber);
   }
 
   Future<Response> generateOtp(String deviceType, String phoneNumber) async {
