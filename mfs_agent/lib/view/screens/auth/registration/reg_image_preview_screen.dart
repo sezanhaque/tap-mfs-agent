@@ -66,10 +66,11 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                               if (_isSuccess) {
                                 Get.toNamed(
                                   RouteHelper.getRegSuccessScreenRoute(
-                                      'reg_second_step_success_msg'.tr,
-                                      'next_step'.tr,
-                                      AppConstants.FROM_REG_SECOND_STEP,
-                                      ""),
+                                    'reg_second_step_success_msg'.tr,
+                                    'next_step'.tr,
+                                    AppConstants.FROM_REG_SECOND_STEP,
+                                    "",
+                                  ),
                                 );
                               } else
                                 Get.toNamed(
@@ -81,13 +82,9 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                                 );
                             } else if (AppConstants.REG_IMAGE_TYPE_SELFIE ==
                                 imageType) {
-                              bool _isSuccess =
-                                  await regController.uploadSelfiePhoto();
-                              if (_isSuccess) {
-                                Get.toNamed(
-                                  RouteHelper.getOtherInformationRoute(),
-                                );
-                              }
+                              Get.toNamed(
+                                RouteHelper.getOtherInformationRoute(),
+                              );
                             } else if (AppConstants.REG_IMAGE_TYPE_SHOP ==
                                 imageType) {
                               Get.back();

@@ -5,7 +5,6 @@ import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
@@ -53,45 +52,10 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                   child: !controller.isLoading
                       ? FooterButton(
                           title: 'next_step'.tr,
-                          onPress: controller.pin.value != null &&
-                                  controller.pin.value.length == 4
+                          onPress: controller.isPinValid()
                               ? () {
-                                  /*
-                      *todo call the registration API,
-                      * if susccess, go to next step,
-                      * if failed, get the pin again.try
-                    * */
-                                  controller
-                                      .registerUserFirstStep(
-                                    controller.getUserMobileNumber(),
-                                    controller.pin.value, //getPin(),
-                                    "Bruce",
-                                    "Wayne",
-                                    "M",
-                                    "GENERAL",
-                                    "Service",
-                                    controller.getUserMno(),
-                                  )
-                                      .then((status) async {
-                                    if (status.isSuccess) {
-                                      Get.offAllNamed(
-                                        RouteHelper.getRegSuccessScreenRoute(
-                                          'agent_creation_success_msg'.tr,
-                                          'next_step'.tr,
-                                          AppConstants.FROM_REG_FIRST_STEP,
-                                          controller.pin.value, //getPin(),
-                                        ),
-                                      );
-                                    } else {
-                                      Get.offAllNamed(
-                                        RouteHelper.getTechnicalErrorRoute(
-                                          'reg_first_step_failed_msg'.tr,
-                                          'enter_pin_again'.tr,
-                                          'reg_first_step',
-                                        ),
-                                      );
-                                    }
-                                  });
+                                  Get.toNamed(RouteHelper
+                                      .getRegSecondStepStartScreen());
                                 }
                               : null,
                         )
@@ -137,7 +101,8 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                           PinCodeTextField(
                             appContext: context,
                             length: 4,
-                            obscureText: false, //controller.obscurePin.value,
+                            obscureText: false,
+                            //controller.obscurePin.value,
                             animationType: AnimationType.fade,
                             pinTheme: PinTheme(
                               shape: PinCodeFieldShape.box,

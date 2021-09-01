@@ -4,11 +4,10 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:http/http.dart' as http;
 import 'package:mfs_agent/data/api/api_client.dart';
 import 'package:mfs_agent/models/nid_info_model.dart';
+import 'package:mfs_agent/models/reg_other_info_model.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:path/path.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -22,7 +21,7 @@ class RegistrationRepo {
     @required this.sharedPreferences,
   });
 
-  Future<Response> registerUser(
+  /*Future<Response> registerUser(
     String mobileNumber,
     String pin,
     String firstName,
@@ -45,22 +44,10 @@ class RegistrationRepo {
         "mno": mno,
       },
     );
-  }
-
-  String getUserMobileNumber() {
-    return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER) ?? "";
-  }
-
-  String getUserMno() {
-    return sharedPreferences.getString(AppConstants.USER_MNO) ?? "";
-  }
-
-  String getUserToken() {
-    return sharedPreferences.getString(AppConstants.TOKEN) ?? "";
-  }
+  }*/
 
   Future<http.StreamedResponse> uploadNidPhotos(
-      File nidFront, File nidBack, String token, String userPhoneNumber) async {
+      File nidFront, File nidBack, String userPhoneNumber) async {
     var nidFrontStream = new http.ByteStream(Stream.castFrom(
         nidFront.openRead())); //DelegatingStream.typed(imageFile.openRead())
     var nidBackStream =
@@ -72,7 +59,7 @@ class RegistrationRepo {
 
     Map<String, String> headers = {
       "Accept": "application/json",
-      "Authorization": "Bearer $token",
+      /*"Authorization": "Bearer $token",*/
       'msisdn': userPhoneNumber,
       'requestTime': DateTime.now().millisecondsSinceEpoch.toString(),
       'Content-Type': 'multipart/form-data',
@@ -106,28 +93,34 @@ class RegistrationRepo {
     request.headers.addAll(headers);
 
     //adding params
-    request.fields['isNewRegistration'] = 'false';
+    request.fields['isNewRegistration'] = 'true';
     request.fields['msisdn'] = userPhoneNumber;
-    // request.fields['lastName'] = 'efg';
 
     // send
     var response = await request.send();
 
-    print("nid header => " + request.headers.toString());
-    print("nid fields => " + request.fields.toString());
+    //print("nid header => " + request.headers.toString());
+    //print("nid fields => " + request.fields.toString());
     //print("nid response => " + await response.stream.bytesToString());
 
     return response;
   }
 
-  Future<http.StreamedResponse> uploadSelfie(NidInfoModel nidInfo,
-      File selfieImage, String token, String userPhoneNumber) async {
-    var selfieFileStream = new http.ByteStream(Stream.castFrom(
-        selfieImage.openRead())); //DelegatingStream.typed(imageFile.openRead())
-
-    // get file length
-    var length = await selfieImage.length();
-
+  Future<http.StreamedResponse> uploadData(
+    NidInfoModel nidInfo,
+    File tradeLicImage,
+    File tinImage,
+    File shopImage,
+    File selfieImage,
+    String gender,
+    String token,
+    String userPhoneNumber,
+    String pin,
+    String mno,
+    String nominee,
+    String nomineeRelation,
+    RegOtherInfo otherInfo,
+  ) async {
     Map<String, String> headers = {
       "Accept": "application/json",
       "Authorization": "Bearer $token",
@@ -137,56 +130,104 @@ class RegistrationRepo {
     };
 
     var uri =
-        Uri.parse('${AppConstants.BASE_URL}${AppConstants.SELFIE_UPLOAD_URI}');
+        Uri.parse('${AppConstants.BASE_URL}${AppConstants.REG_AGENT_URI}');
 
-    // create multipart request
     var request = new http.MultipartRequest("POST", uri);
 
-    // multipart that takes file
-    var multipart = new http.MultipartFile(
-      'applicant_photo',
-      selfieFileStream,
-      length,
+    var tradeStream =
+        new http.ByteStream(Stream.castFrom(tradeLicImage.openRead()));
+    var tinStream = new http.ByteStream(Stream.castFrom(tinImage.openRead()));
+    var shopStream = new http.ByteStream(Stream.castFrom(shopImage.openRead()));
+    var selfieStream =
+        new http.ByteStream(Stream.castFrom(selfieImage.openRead()));
+
+    var tradeLength = await tradeLicImage.length();
+    var tinLength = await tinImage.length();
+    var shopLength = await selfieImage.length();
+    var selfieLength = await selfieImage.length();
+
+    var tradeMultipart = new http.MultipartFile(
+      'trade_license',
+      tradeStream,
+      tradeLength,
+      filename: basename(tradeLicImage.path),
+    );
+
+    var tinMultipart = new http.MultipartFile(
+      'tin_certificate',
+      tinStream,
+      tinLength,
+      filename: basename(tinImage.path),
+    );
+
+    var shopMultipart = new http.MultipartFile(
+      'agent_shop_image',
+      shopStream,
+      shopLength,
+      filename: basename(shopImage.path),
+    );
+
+    var agentSelfieMultipart = new http.MultipartFile(
+      'agent_selfie',
+      selfieStream,
+      selfieLength,
       filename: basename(selfieImage.path),
     );
 
-    // add file to multipart
-    request.files.add(multipart);
-
-    //add headers
-    request.headers.addAll(headers);
-
-    //adding params
     Map<String, String> _fields = Map();
     if (nidInfo != null)
       _fields.addAll(<String, String>{
+        'agent_number': userPhoneNumber,
         'nid_no': nidInfo.nidNo ?? "",
-        'dob': nidInfo.dob ?? "",
-        'applicant_name_ben': nidInfo.applicantNameBen ?? "",
-        'applicant_name_eng': nidInfo.applicantNameEng ?? "",
-        'father_name': nidInfo.fatherName ?? "",
-        'mother_name': nidInfo.motherName ?? "",
-        'spouse_name': nidInfo.spouseName ?? "",
-        'pres_address': nidInfo.address ?? "",
-        'perm_address': nidInfo.address ?? "",
-        'id_front_name': nidInfo.idFrontName ?? "",
-        'id_back_name': nidInfo.idBackName ?? "",
-        'gender': "",
-        'profession': "Agent",
-        'nominee': "Bruce Wayne",
-        'nominee_relation': "D/K",
-        'mobile_number': userPhoneNumber,
+        'nid_dob': nidInfo.dob ?? "",
+        'nid_name_en': nidInfo.applicantNameEng ?? "",
+        'nid_name_bn': nidInfo.applicantNameBen ?? "",
+        'nid_father_name': nidInfo.fatherName ?? "",
+        'nid_mother_name': nidInfo.motherName ?? "",
+        'nid_present_address': nidInfo.address ?? "",
+        'nid_front_image_name': nidInfo.idFrontName ?? "",
+        'nid_back_image_name': nidInfo.idBackName ?? "",
+        'agent_gender': gender,
+        'agent_nominee': nominee,
+        'agent_nominee_relation': nomineeRelation,
+        'shop_name': otherInfo.shopName,
+        'shop_type': otherInfo.shopType,
+        'division': otherInfo.division,
+        'district': otherInfo.district,
+        'upazila': otherInfo.upazilla,
+        'union': otherInfo.unionName,
+        'nid_spouse_name': nidInfo.spouseName ?? "",
+        'agent_first_name': "",
+        'agent_last_name': "",
+        'agent_wallet_pin': base64.encode(utf8.encode(pin)),
+        'agent_occupation': "Business",
+        'agent_operator_name': mno,
+        'agent_trade_license_number': otherInfo.tradeLicenceNumber,
+        'agent_tin_number': otherInfo.tinNumber,
       });
 
+    request.headers.addAll(headers);
+    request.files.add(tradeMultipart);
+    request.files.add(tinMultipart);
+    request.files.add(shopMultipart);
+    request.files.add(agentSelfieMultipart);
     request.fields.addAll(_fields);
-    // send
+
     var response = await request.send();
 
-    print("selfie header => " + request.headers.toString());
-    print("selfie fields => " + request.fields.toString());
-    //print("selfie response => " + await response.stream.bytesToString());
-
     return response;
+  }
+
+  String getUserMobileNumber() {
+    return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER) ?? "";
+  }
+
+  String getUserMno() {
+    return sharedPreferences.getString(AppConstants.USER_MNO) ?? "";
+  }
+
+  String getUserToken() {
+    return sharedPreferences.getString(AppConstants.TOKEN) ?? "";
   }
 
   List<DropdownMenuItem<String>> getShopTypes() {

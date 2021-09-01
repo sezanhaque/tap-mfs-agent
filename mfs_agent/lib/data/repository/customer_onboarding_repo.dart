@@ -57,7 +57,7 @@ class CustomerOnboardingRepo {
     String mno,
   ) async {
     return await apiClient.postData(
-      AppConstants.REGISTRATION_URI,
+      AppConstants.CUSTOMER_REGISTRATION_URI,
       {
         "mobileNumber": mobileNumber,
         "pin": base64.encode(utf8.encode(pin)),

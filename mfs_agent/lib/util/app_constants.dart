@@ -24,8 +24,8 @@ class AppConstants {
 
   static const String LOGIN_URI = '/login';
 
-  static const String REGISTRATION_URI = '/async_registration';
   static const String NID_UPLOAD_URI = '/nidUpload';
+  static const String REG_AGENT_URI = '/agent_registration_kyc';
   static const String SELFIE_UPLOAD_URI = '/ekyc_verify';
 
   static const String BALANCE_CHECK = '/check_balance';
@@ -33,6 +33,7 @@ class AppConstants {
   static const String PIN_UPDATE = '/update_pin';
 
   static const String CUSTOMER_CHECK_URI = "/checkUser";
+  static const String CUSTOMER_REGISTRATION_URI = '/async_registration';
 
   //old Project API URLS
   static const String CONFIG_URI = '/api/v1/config';
