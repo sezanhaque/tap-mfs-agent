@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mfs_agent/data/model/response/response_model.dart';
+import 'package:mfs_agent/data/repository/menu_repo.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PinChangeController extends GetxController implements GetxService {
   final SharedPreferences sharedPreferences;
+  final MenuRepo menuRepo;
 
   PinChangeController({
     @required this.sharedPreferences,
+    @required this.menuRepo,
   });
 
   bool _isLoading = false;
@@ -26,25 +30,19 @@ class PinChangeController extends GetxController implements GetxService {
   String currentPin;
   String newPin;
 
-  // Future<ResponseModel> login(String phoneNumber, String pin) async {
-  //   _isLoading = true;
-  //   update();
-  //   Response response = await signInRepo.login(phoneNumber, pin);
-  //   ResponseModel responseModel;
-  //   if (response.statusCode == 200) {
-  //     signInRepo.saveUserToken(response.body["jwt"]);
-  //     saveUserMobileNumber(phoneNumber);
-  //     responseModel = ResponseModel(true, 'successful');
-  //   } else {
-  //     responseModel = ResponseModel(false, response.body["message"]);
-  //   }
-  //   _isLoading = false;
-  //   update();
-  //   return responseModel;
-  // }
-
-  String getUserMobileNumber() {
-    return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+  Future<ResponseModel> pinUpdate() async {
+    _isLoading = true;
+    update();
+    Response response = await menuRepo.pinUpdate(currentPin, newPin);
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      responseModel = ResponseModel(true, 'successful');
+    } else {
+      responseModel = ResponseModel(false, response.body["message"]);
+    }
+    _isLoading = false;
+    update();
+    return responseModel;
   }
 
   bool isInputsValid(String pin, RxString errorMsg) {

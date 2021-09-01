@@ -24,7 +24,7 @@ class RegSelfieInstructionScreen extends StatelessWidget {
               padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
-                title: 'সেলফি তুলুন',
+                title: 'take_selfie'.tr,
                 onPress: () {
                   Get.toNamed(RouteHelper.getRegSelfieCaptureRoute());
                 },
@@ -60,7 +60,7 @@ class RegSelfieInstructionScreen extends StatelessWidget {
                     height: 20,
                   ),
                   TitleText(
-                    text: 'Take Your Selfie',
+                    text: 'take_your_selfie'.tr,
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
                   ),
@@ -83,7 +83,7 @@ class RegSelfieInstructionScreen extends StatelessWidget {
                   ),
                   TitleText(
                     text:
-                        'Put your face inside the frame and make sure your photo is not blurry',
+                        'put_face_inside_frame'.tr,
                     fontSize: 22,
                     textAlign: TextAlign.center,
                     fontWeight: FontWeight.bold,
@@ -93,7 +93,7 @@ class RegSelfieInstructionScreen extends StatelessWidget {
                   ),
                   TitleText(
                     text:
-                        'Take in good lighting and take off your glasses, mask or cap.',
+                        'good_lighting'.tr,
                     fontSize: 18,
                     textAlign: TextAlign.center,
                     color: SubTextColor,

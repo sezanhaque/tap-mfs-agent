@@ -8,9 +8,72 @@ import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 
-class RegNidInstructionsScreen extends StatelessWidget {
+class RegNidInstructionsScreen extends StatefulWidget {
   RegNidInstructionsScreen({Key key}) : super(key: key);
+
+  @override
+  _RegNidInstructionsScreenState createState() =>
+      _RegNidInstructionsScreenState();
+}
+
+class _RegNidInstructionsScreenState extends State<RegNidInstructionsScreen> {
+  List<List<String>> list = [
+    [
+      'For best result, have your ID\n on Flat Surface',
+      'Fit your ID within the margins, and make sure\n you’re nor covering any information',
+    ],
+    [
+      'Make sure there is no glare or\n holograms',
+      'Both can be caused by strong frontal and\n overhead light'
+    ],
+    [
+      'Have your ID steady\n and in focus',
+      'Make sure that when capturing your ID, it’s\n not out of focus'
+    ]
+  ];
+
+  int _current = 0;
+
+  Container buildDot({int index}) {
+    return Container(
+      margin: EdgeInsets.only(right: 5),
+      height: 4,
+      width: _current == index ? 15 : 6,
+      decoration: BoxDecoration(
+          color: _current == index ? Colors.black : Colors.grey[400],
+          borderRadius: BorderRadius.circular(3)),
+    );
+  }
+
+  List<Widget> sliders(List<List<String>> list) {
+    return list
+        .map((item) => Container(
+              child: Container(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(5),
+                  child: Column(
+                    children: [
+                      TitleText(
+                        text: item[0],
+                        textAlign: TextAlign.center,
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      TitleText(
+                        text: item[1],
+                        //'Fit your ID within the margins, and make sure\n you’re nor covering any information',
+                        textAlign: TextAlign.center,
+                        fontSize: 16,
+                      )
+                    ],
+                  ),
+                ),
+              ),
+            ))
+        .toList();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +87,7 @@ class RegNidInstructionsScreen extends StatelessWidget {
               padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
-                title: 'ছবি তুলুন',
+                title: 'capture_photo'.tr,
                 onPress: () {
                   Get.toNamed(RouteHelper.getRegNidCameraRoute(
                       AppConstants.REG_IMAGE_TYPE_NID_FRONT));
@@ -61,7 +124,7 @@ class RegNidInstructionsScreen extends StatelessWidget {
                     height: 20,
                   ),
                   TitleText(
-                    text: 'Capture Your NID Card',
+                    text: 'capture_your_nid_card'.tr,
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
                   ),
@@ -82,11 +145,36 @@ class RegNidInstructionsScreen extends StatelessWidget {
                   SizedBox(
                     height: 20,
                   ),
-                  TitleText(
-                    text: 'For best result, have your ID on Flat Surface',
-                    fontSize: 22,
-                    textAlign: TextAlign.center,
-                    fontWeight: FontWeight.bold,
+                  Column(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(5.0),
+                        child: CarouselSlider(
+                          items: sliders(list),
+                          options: CarouselOptions(
+                              viewportFraction: 1.0,
+                              autoPlay: true,
+                              enlargeCenterPage: true,
+                              aspectRatio: 2.5,
+                              onPageChanged: (index, reason) {
+                                setState(() {
+                                  _current = index;
+                                });
+                              }),
+                        ),
+                      ),
+                      SizedBox(
+                        height: 10,
+                      ),
+                      Column(
+                        children: [
+                          Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: List.generate(list.length,
+                                  (index) => buildDot(index: index))),
+                        ],
+                      ),
+                    ],
                   )
                 ],
               ),

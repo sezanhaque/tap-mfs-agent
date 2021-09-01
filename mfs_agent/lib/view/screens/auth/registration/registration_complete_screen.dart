@@ -85,8 +85,7 @@ class RegistrationCompleteScreen extends StatelessWidget {
                                 height: 10,
                               ),
                               TitleText(
-                                text:
-                                    'অভিনন্দন! রেজিস্ট্রেশন এর জন্য প্রয়োজনীয় সকল তথ্য সফলভাবে প্রদান করার জন্য।',
+                                text: 'all_info_given'.tr,
                                 textAlign: TextAlign.center,
                                 fontSize: 18,
                                 color: kPrimaryColor,
@@ -95,8 +94,7 @@ class RegistrationCompleteScreen extends StatelessWidget {
                                 height: 10,
                               ),
                               TitleText(
-                                text:
-                                    'আপনার প্রদানকৃত সকল তথ্য অতিদ্রুত যাচাই করা হবে।  যাচাই প্রক্রিয়ার পর আপনাকে অ্যাপে লগইন করার পিন নাম্বার মেসেজ করা হবে।',
+                                text: 'scrutiny_msg'.tr,
                                 textAlign: TextAlign.center,
                                 fontSize: 14,
                               ),
@@ -104,8 +102,7 @@ class RegistrationCompleteScreen extends StatelessWidget {
                                 height: 10,
                               ),
                               TitleText(
-                                text:
-                                    'এছাড়া আমাদের রিপ্রেসেন্টেটিভ  আপনার  সাথে  যোগাযোগ করে আপনার এজেন্ট পয়েন্ট পরিদর্শনে যাবে।  দয়া করে নিচের কাগজপত্র আপনার এজেন্ট পয়েন্টে রেডি করে রাখবেন।',
+                                text: 'representative_visit'.tr,
                                 textAlign: TextAlign.center,
                                 fontSize: 14,
                               ),
@@ -118,21 +115,21 @@ class RegistrationCompleteScreen extends StatelessWidget {
                                   children: [
                                     IconText(
                                       image: 'assets/image/nid.png',
-                                      message: 'জাতীয় পরিচয়পত্রের ফটোকপি',
+                                      message: 'nid_photocopy'.tr,
                                     ),
                                     SizedBox(
                                       height: 20,
                                     ),
                                     IconText(
                                       image: 'assets/image/photo.png',
-                                      message: 'এক কপি পাসপোর্ট সাইজ ছবি',
+                                      message: 'passport_photo'.tr,
                                     ),
                                     SizedBox(
                                       height: 20,
                                     ),
                                     IconText(
                                       image: 'assets/image/trade.png',
-                                      message: 'ট্রেড লাইসেন্স এর ফটোকপি',
+                                      message: 'trade_license_photocopy'.tr,
                                     ),
                                   ],
                                 ),

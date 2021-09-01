@@ -4,6 +4,7 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
+import 'package:get/get.dart';
 
 class Offer extends StatefulWidget {
   const Offer({Key key}) : super(key: key);
@@ -35,7 +36,7 @@ class _OfferState extends State<Offer> {
                 child: Row(
                   children: [
                     TitleText(
-                      text: 'অফার',
+                      text: 'offer'.tr,
                       fontSize: 20,
                       color: SubTextColor,
                     ),
@@ -113,7 +114,7 @@ class OfferUnit extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       TitleText(
-                        text: 'New Agent Acquisition',
+                        text: 'new_agent_acquisition'.tr,
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
                         //fontHeight: 1,

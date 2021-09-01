@@ -22,6 +22,7 @@ import 'package:mfs_agent/data/repository/auth_repo.dart';
 import 'package:mfs_agent/data/repository/billspay_repo.dart';
 import 'package:mfs_agent/data/repository/home_repo.dart';
 import 'package:mfs_agent/data/repository/language_repo.dart';
+import 'package:mfs_agent/data/repository/menu_repo.dart';
 import 'package:mfs_agent/data/repository/notification_repo.dart';
 import 'package:mfs_agent/data/repository/order_repo.dart';
 import 'package:mfs_agent/data/repository/registration_repo.dart';
@@ -58,6 +59,8 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(
       () => OrderRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   Get.lazyPut(() => BillPayRepo(apiClient: Get.find()));
+  Get.lazyPut(
+      () => MenuRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
 
   // Controller
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
@@ -75,7 +78,10 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => NotificationController(notificationRepo: Get.find()));
   Get.lazyPut(() => OrderController(orderRepo: Get.find()));
   Get.lazyPut(() => BillPayController(billPayRepo: Get.find()));
-  Get.lazyPut(() => PinChangeController(sharedPreferences: Get.find()));
+  Get.lazyPut(() => PinChangeController(
+        sharedPreferences: Get.find(),
+        menuRepo: Get.find(),
+      ));
   Get.lazyPut(() => AboutController(sharedPreferences: Get.find()));
   Get.lazyPut(() => TapLimitController(sharedPreferences: Get.find()));
 
