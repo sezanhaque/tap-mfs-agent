@@ -15,7 +15,10 @@ class UserStatusRepo {
   UserStatusRepo({@required this.apiClient, @required this.sharedPreferences});
 
   Future<Response> checkUserStatus(String phoneNumber, String operator) async {
-    return await apiClient.getData(AppConstants.REG_USER_PRESENCE_CHECK_URI + phoneNumber);
+    return await apiClient.getData(
+      AppConstants.REG_USER_PRESENCE_CHECK_URI + phoneNumber,
+      headers: {'Content-Type': 'application/json; charset=UTF-8'},
+    );
   }
 
   Future<Response> generateOtp(String deviceType, String phoneNumber) async {
@@ -82,7 +85,8 @@ class UserStatusRepo {
   }
 
   Future<bool> saveUserMobileNumber(String mobileNumber) async {
-    return await sharedPreferences.setString(AppConstants.USER_MOBILE_NUMBER, mobileNumber);
+    return await sharedPreferences.setString(
+        AppConstants.USER_MOBILE_NUMBER, mobileNumber);
   }
 
   Future<bool> saveUserMno(String mno) async {

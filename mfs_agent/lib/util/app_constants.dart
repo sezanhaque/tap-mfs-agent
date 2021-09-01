@@ -14,7 +14,7 @@ class AppConstants {
   /*for mock test test  ae API bad*/
   static const String BASE_URL =
       //"https://api.bdkepler.com/api_middleware-0.0.1-RELEASE"; -> live
-      "https://mwstaging.tadlbd.com/api_middleware-0.0.1-TESTING";
+      "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING";
 
   //"http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT";
 
