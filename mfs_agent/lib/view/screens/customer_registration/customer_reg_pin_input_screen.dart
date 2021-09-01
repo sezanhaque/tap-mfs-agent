@@ -4,7 +4,6 @@ import 'package:mfs_agent/controller/customer_onboading_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
@@ -15,7 +14,8 @@ class CustomerRegPinInputScreen extends StatefulWidget {
   CustomerRegPinInputScreen({Key key}) : super(key: key);
 
   @override
-  _CustomerRegPinInputScreenState createState() => _CustomerRegPinInputScreenState();
+  _CustomerRegPinInputScreenState createState() =>
+      _CustomerRegPinInputScreenState();
 }
 
 class _CustomerRegPinInputScreenState extends State<CustomerRegPinInputScreen> {
@@ -52,27 +52,18 @@ class _CustomerRegPinInputScreenState extends State<CustomerRegPinInputScreen> {
                   child: !onboardController.isLoading
                       ? FooterButton(
                           title: 'next_step'.tr,
-                          onPress: onboardController.pin.value != null &&
-                                  onboardController.pin.value.length == 4
+                          onPress: onboardController.isPinValid()
                               ? () {
                                   /*
-                      *todo call the registration API,
-                      * if susccess, go to next step,
-                      * if failed, get the pin again.try
-                    * */
+                                    *todo call the registration API,
+                                    * if susccess, go to next step,
+                                    * if failed, get the pin again.try
+                                    * */
                                   onboardController
-                                      .registerUserFirstStep(
-                                    onboardController.getUserMobileNumber(),
-                                    onboardController.pin.value, //getPin(),
-                                    "Bruce",
-                                    "Wayne",
-                                    "M",
-                                    "GENERAL",
-                                    "Service",
-                                    onboardController.getUserMno(),
-                                  )
+                                      .registerCustomer()
                                       .then((status) async {
                                     if (status.isSuccess) {
+                                      //todo work from here
                                       /*Get.offAllNamed(
                                         RouteHelper.getRegSuccessScreenRoute(
                                           'agent_creation_success_msg'.tr,
@@ -136,7 +127,8 @@ class _CustomerRegPinInputScreenState extends State<CustomerRegPinInputScreen> {
                           PinCodeTextField(
                             appContext: context,
                             length: 4,
-                            obscureText: false, //controller.obscurePin.value,
+                            obscureText: false,
+                            //controller.obscurePin.value,
                             animationType: AnimationType.fade,
                             pinTheme: PinTheme(
                               shape: PinCodeFieldShape.box,
@@ -187,7 +179,7 @@ class _CustomerRegPinInputScreenState extends State<CustomerRegPinInputScreen> {
                     //percent: 60 / 100,
                     //vercentage value: 0.6 for 60% (60/100 = 0.6)
                     center: Text(
-                      "agent_account_being_created".tr,
+                      "customer_account_being_created".tr,
                       style: TextStyle(fontSize: 18.0),
                       textAlign: TextAlign.center,
                     ),

@@ -53,7 +53,6 @@ class RegDocumentPhotoSelectionScreen extends StatelessWidget {
                       FooterButton(
                         title: 'next_step'.tr,
                         onPress: () {
-                          //todo call the upload API here, after success route to
                           if (AppConstants.REG_IMAGE_TYPE_TRADE_LICENSE ==
                               imageType) {
                             Get.toNamed(

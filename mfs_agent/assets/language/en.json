@@ -69,7 +69,8 @@
   "camera_shop_instruction": "Take a picture of your shop with the shop name visible",
   "enter_customer_wallet_number": "Enter customer wallet number",
   "customer_mobile_number_error_msg": "Correctly enter customer wallet number",
-
+  "customer_account_being_created": "Please wait.\nCustomer account is being created.",
+  "customer_creation_success_msg": "Customer Account was Created Successfully.",
 
 
 

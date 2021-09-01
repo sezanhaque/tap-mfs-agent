@@ -23,7 +23,8 @@ class CustomerOnboardingRepo {
   });
 
   Future<Response> checkUserStatus(String phoneNumber, String operator) async {
-    return await apiClient.postData(AppConstants.CUSTOMER_CHECK_URI, {}, query: {
+    return await apiClient
+        .postData(AppConstants.CUSTOMER_CHECK_URI, {}, query: {
       "msisdn": phoneNumber,
       /*"operator": operator,*/
     });
@@ -46,13 +47,17 @@ class CustomerOnboardingRepo {
     });
   }
 
-  Future<Response> registerUser(
+  Future<Response> registerCustomerFirstStep(
+    String token,
+    String agentMobileNumber,
     String mobileNumber,
+    String nid,
     String pin,
     String firstName,
     String lastName,
     String gender,
     String accountType,
+    String dob,
     String occupation,
     String mno,
   ) async {
@@ -60,18 +65,24 @@ class CustomerOnboardingRepo {
       AppConstants.CUSTOMER_REGISTRATION_URI,
       {
         "mobileNumber": mobileNumber,
+        "nid": nid,
         "pin": base64.encode(utf8.encode(pin)),
         "firstName": firstName,
         "lastName": lastName,
         "gender": gender,
         "accountType": accountType,
+        "dob": dob,
         "occupation": occupation,
         "mno": mno,
+      },
+      headers: {
+        "Authorization": "Bearer $token",
+        'msisdn': agentMobileNumber,
       },
     );
   }
 
-  String getUserMobileNumber() {
+  String getAgentMobileNumber() {
     return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER) ?? "";
   }
 

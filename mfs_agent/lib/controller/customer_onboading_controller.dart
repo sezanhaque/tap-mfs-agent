@@ -37,6 +37,8 @@ class CustomerOnboardingController extends GetxController
   var name = "";
   var gender = "Male";
   var occupation = "";
+  var dob = "";
+  var nid = "";
 
   bool agreedToTerms = false;
   bool isExistingUser;
@@ -110,25 +112,30 @@ class CustomerOnboardingController extends GetxController
     return responseModel;
   }
 
-  Future<ResponseModel> registerUserFirstStep(
-    String mobileNumber,
-    String pin,
-    String firstName,
-    String lastName,
-    String gender,
-    String accountType,
-    String occupation,
-    String mno,
-  ) async {
+  Future<ResponseModel> registerCustomer() async {
     _isLoading = true;
     update();
-    Response response = await repository.registerUser(
-      mobileNumber,
-      pin,
+    String firstName;
+    String lastName;
+
+    try{
+      firstName = name.split(" ")[0];
+      lastName = name.split(" ")[1];
+    } catch(e){
+      firstName = name;
+      lastName = "";
+    }
+    Response response = await repository.registerCustomerFirstStep(
+      getUserToken(),
+      getAgentMobileNumber(),
+      mobileNumber.value,
+      nid,
+      pin.value,
       firstName,
       lastName,
       gender,
-      accountType,
+      "GENERAL",
+      dob,
       occupation,
       mno,
     );
@@ -143,8 +150,8 @@ class CustomerOnboardingController extends GetxController
     return responseModel;
   }
 
-  String getUserMobileNumber() {
-    return repository.getUserMobileNumber();
+  String getAgentMobileNumber() {
+    return repository.getAgentMobileNumber();
   }
 
   String getUserMno() {
@@ -163,7 +170,7 @@ class CustomerOnboardingController extends GetxController
       nidFrontImageFile,
       nidBackImageFile,
       getUserToken(),
-      getUserMobileNumber(),
+      getAgentMobileNumber(),
     );
 
     _isLoading = false;
@@ -197,7 +204,7 @@ class CustomerOnboardingController extends GetxController
       nidInfoModel,
       selfieImageFile,
       getUserToken(),
-      getUserMobileNumber(),
+      getAgentMobileNumber(),
     );
 
     _isLoading = false;
@@ -284,5 +291,9 @@ class CustomerOnboardingController extends GetxController
       newValue = "O";
 
     return newValue;
+  }
+
+  bool isPinValid() {
+    return pin.value != null && pin.value.length == 4;
   }
 }
