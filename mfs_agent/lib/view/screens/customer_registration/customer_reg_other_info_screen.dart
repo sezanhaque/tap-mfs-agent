@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/customer_onboading_controller.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
@@ -33,7 +34,7 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                       FooterButton(
                         title: 'পরবর্তী ধাপ',
                         onPress: () {
-                          //todo work from here
+                          Get.toNamed(RouteHelper.getCustomerRegPinInputRoute());
                         },
                       ),
                     ],
