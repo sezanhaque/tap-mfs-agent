@@ -160,6 +160,6 @@
   "tin_certificate": "TIN সার্টিফিকেট",
   "updated_tim_photo_upload": "রেজিস্ট্রেশান সম্পন্ন করতে অনুগ্রহপূর্বক আপনার  আপডেটেড TIN সার্টিফিকেটের ছবি তুলুন অথবা গ্যালারী থেকে সিলেক্ট করুন",
   "picture_preview": "Picture Preview",
-  "customer_reg_second_step_failed_msg": "Due to some technical issues, we were unable to complete the registration process."
-
+  "customer_reg_second_step_failed_msg": "Due to some technical issues, we were unable to complete the registration process.",
+  "uploading_data": "Uploading data"
 }

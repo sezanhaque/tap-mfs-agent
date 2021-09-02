@@ -143,7 +143,7 @@ class RegistrationRepo {
 
     var tradeLength = await tradeLicImage.length();
     var tinLength = await tinImage.length();
-    var shopLength = await selfieImage.length();
+    var shopLength = await shopImage.length();
     var selfieLength = await selfieImage.length();
 
     var tradeMultipart = new http.MultipartFile(

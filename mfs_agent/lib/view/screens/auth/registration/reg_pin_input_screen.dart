@@ -143,27 +143,28 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                   )
                 : Center(
                     child: CircularPercentIndicator(
-                    //circular progress indicator
-                    radius: 300.0,
-                    //radius for circle
-                    lineWidth: 10.0,
-                    //width of circle line
-                    animation: true,
-                    //animate when it shows progress indicator first
-                    //percent: 60 / 100,
-                    //vercentage value: 0.6 for 60% (60/100 = 0.6)
-                    center: Text(
-                      "agent_account_being_created".tr,
-                      style: TextStyle(fontSize: 18.0),
-                      textAlign: TextAlign.center,
+                      //circular progress indicator
+                      radius: 300.0,
+                      //radius for circle
+                      lineWidth: 10.0,
+                      //width of circle line
+                      animation: true,
+                      //animate when it shows progress indicator first
+                      //percent: 60 / 100,
+                      //vercentage value: 0.6 for 60% (60/100 = 0.6)
+                      center: Text(
+                        "agent_account_being_created".tr,
+                        style: TextStyle(fontSize: 18.0),
+                        textAlign: TextAlign.center,
+                      ),
+                      //center text, you can set Icon as well
+                      backgroundColor: Colors.grey.withOpacity(.3),
+                      //backround of progress bar
+                      circularStrokeCap: CircularStrokeCap.round,
+                      //corner shape of progress bar at start/end
+                      progressColor: PrimaryColor, //progress bar color
                     ),
-                    //center text, you can set Icon as well
-                    backgroundColor: Colors.grey.withOpacity(.3),
-                    //backround of progress bar
-                    circularStrokeCap: CircularStrokeCap.round,
-                    //corner shape of progress bar at start/end
-                    progressColor: PrimaryColor, //progress bar color
-                  )),
+                  ),
           );
         },
       ),

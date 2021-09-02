@@ -195,6 +195,8 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                   )
                 : Center(
                     child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         SizedBox(
                           height: 100,
@@ -209,11 +211,14 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                           height: 200,
                         ),
                         SizedBox(
-                          height: 40,
+                          height: 100,
                         ),
                         Text(
                           "agent_nid_being_verified".tr,
-                          style: TextStyle(fontSize: 18.0),
+                          style: TextStyle(
+                            fontSize: 18.0,
+                            color: Colors.white,
+                          ),
                           textAlign: TextAlign.center,
                         ),
                       ],

@@ -8,7 +8,6 @@ import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_raised_button.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/icon_text.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
@@ -31,14 +30,11 @@ class RegistrationCompleteScreen extends StatelessWidget {
                       bottom: SizeConfig.screenHeight * FooterTextPadding),
                   child: FooterButton(
                     title: 'sign_in'.tr,
-                    onPress: () async {
-                      bool _isSuccess = await regController.uploadData();
-                      if (_isSuccess) {
-                        Get.offAllNamed(
-                          RouteHelper.getSignInRoute(
-                              regController.getUserMobileNumber()),
-                        );
-                      }
+                    onPress: () {
+                      Get.offAllNamed(
+                        RouteHelper.getSignInRoute(
+                            regController.getUserMobileNumber()),
+                      );
                     },
                   ),
                 ),
