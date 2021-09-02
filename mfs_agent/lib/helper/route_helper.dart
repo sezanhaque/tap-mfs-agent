@@ -26,6 +26,7 @@ import 'package:mfs_agent/view/screens/billpay/billpay_info_confirm_screen.dart'
 import 'package:mfs_agent/view/screens/billpay/billpay_info_input_screen.dart';
 import 'package:mfs_agent/view/screens/billpay/billpay_main_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_circular_success_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_complete_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_main_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_mobile_number_input_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_operator_selection_screen.dart';
@@ -96,6 +97,7 @@ class RouteHelper {
   static const String _customerRegPinInput = '/customer-reg-pin-input';
   static const String _customerRegCircularSuccess =
       '/customer-reg-circular-success';
+  static const String _customerRegComplete = '/customer-reg-complete';
 
   //billpay
   static const String billpayMainScreeen = '/bill-pay-main-screen';
@@ -208,6 +210,8 @@ class RouteHelper {
   static String getCustomerRegCircularSuccessRoute(
           String message, String buttonTitle, String fromPage) =>
       '$_customerRegCircularSuccess?message=$message&buttonTitle=$buttonTitle&fromPage=$fromPage';
+
+  static String getCustomerRegCompleteRoute() => '$_customerRegComplete';
 
   static List<GetPage> routes = [
     GetPage(
@@ -335,7 +339,10 @@ class RouteHelper {
         fromPage: Get.parameters['fromPage'],
       ),
     ),
-
+    GetPage(
+      name: _customerRegComplete,
+      page: () => CustomerRegCompleteScreen(),
+    ),
     /*GetPage(name: language, page: () => LanguageScreen(fromSettings: Get.parameters['page'] == 'settings')),
     GetPage(name: verification, page: () => VerificationScreen(number: Get.parameters['number'])),
     GetPage(name: main, page: () => DashboardScreen(
