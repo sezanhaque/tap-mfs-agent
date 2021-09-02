@@ -12,8 +12,8 @@ import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/icon_text.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
-class CustomerRegCompleteScreen extends StatelessWidget {
-  CustomerRegCompleteScreen({Key key}) : super(key: key);
+class CustomerRegFirstStepCompleteScreen extends StatelessWidget {
+  CustomerRegFirstStepCompleteScreen({Key key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +31,9 @@ class CustomerRegCompleteScreen extends StatelessWidget {
                   child: FooterButton(
                     title: 'complete_reg'.tr,
                     onPress: () {
-                      //todo
+                      Get.toNamed(
+                        RouteHelper.getCustomerRegNidInstructionRoute(),
+                      );
                     },
                   ),
                 ),

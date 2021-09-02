@@ -26,9 +26,11 @@ import 'package:mfs_agent/view/screens/billpay/billpay_info_confirm_screen.dart'
 import 'package:mfs_agent/view/screens/billpay/billpay_info_input_screen.dart';
 import 'package:mfs_agent/view/screens/billpay/billpay_main_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_circular_success_screen.dart';
-import 'package:mfs_agent/view/screens/customer_registration/customer_reg_complete_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_first_step_complete_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_main_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_mobile_number_input_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_nid_camera_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_nid_instructions.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_operator_selection_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_other_info_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_otp_input_screen.dart';
@@ -97,7 +99,11 @@ class RouteHelper {
   static const String _customerRegPinInput = '/customer-reg-pin-input';
   static const String _customerRegCircularSuccess =
       '/customer-reg-circular-success';
-  static const String _customerRegComplete = '/customer-reg-complete';
+  static const String _customerRegFirstStepComplete =
+      '/customer-reg-first-step-complete';
+  static const String _customerRegNidInstruction =
+      '/customer-reg-nid-instruction';
+  static const String _customerRegNidCamera = '/customer-reg-nid-camera';
 
   //billpay
   static const String billpayMainScreeen = '/bill-pay-main-screen';
@@ -211,7 +217,14 @@ class RouteHelper {
           String message, String buttonTitle, String fromPage) =>
       '$_customerRegCircularSuccess?message=$message&buttonTitle=$buttonTitle&fromPage=$fromPage';
 
-  static String getCustomerRegCompleteRoute() => '$_customerRegComplete';
+  static String getCustomerRegFirstStepCompleteRoute() =>
+      '$_customerRegFirstStepComplete';
+
+  static String getCustomerRegNidInstructionRoute() =>
+      '$_customerRegNidInstruction';
+
+  static String getCustomerRegNidCameraRoute(String imageType) =>
+      '$_customerRegNidCamera?imageType=$imageType';
 
   static List<GetPage> routes = [
     GetPage(
@@ -340,8 +353,17 @@ class RouteHelper {
       ),
     ),
     GetPage(
-      name: _customerRegComplete,
-      page: () => CustomerRegCompleteScreen(),
+      name: _customerRegFirstStepComplete,
+      page: () => CustomerRegFirstStepCompleteScreen(),
+    ),
+    GetPage(
+      name: _customerRegNidInstruction,
+      page: () => CustomerRegNidInstructionsScreen(),
+    ),
+    GetPage(
+      name: _customerRegNidCamera,
+      page: () =>
+          CustomerRegNidCameraScreen(imageType: Get.parameters['imageType']),
     ),
     /*GetPage(name: language, page: () => LanguageScreen(fromSettings: Get.parameters['page'] == 'settings')),
     GetPage(name: verification, page: () => VerificationScreen(number: Get.parameters['number'])),

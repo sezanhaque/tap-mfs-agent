@@ -40,7 +40,7 @@ class CustomerRegCircularSuccessScreen extends StatelessWidget {
                   child: FooterButton(
                     title: buttonTitle,
                     onPress: () {
-                      Get.toNamed(RouteHelper.getCustomerRegCompleteRoute());
+                      Get.toNamed(RouteHelper.getCustomerRegFirstStepCompleteRoute());
                     },
                   ),
                 ),
