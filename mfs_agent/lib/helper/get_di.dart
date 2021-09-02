@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:mfs_agent/controller/about_controller.dart';
 import 'package:mfs_agent/controller/auth_controller.dart';
 import 'package:mfs_agent/controller/billpay_controller.dart';
-import 'package:mfs_agent/controller/customer_onboading_controller.dart';
+import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
 import 'package:mfs_agent/controller/home_controller.dart';
 import 'package:mfs_agent/controller/localization_controller.dart';
 import 'package:mfs_agent/controller/notification_controller.dart';

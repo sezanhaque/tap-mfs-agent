@@ -95,89 +95,92 @@ class CustomerOnboardingRepo {
   }
 
   Future<http.StreamedResponse> uploadNidPhotos(
-      File nidFront, File nidBack, String token, String userPhoneNumber) async {
-    var nidFrontStream = new http.ByteStream(Stream.castFrom(
-        nidFront.openRead())); //DelegatingStream.typed(imageFile.openRead())
-    var nidBackStream =
-        new http.ByteStream(Stream.castFrom(nidBack.openRead()));
+    File nidFront,
+    File nidBack,
+    String token,
+    String agentPhoneNumber,
+    String customerPhoneNumber,
+  ) async {
+    var uri =
+        Uri.parse('${AppConstants.BASE_URL}${AppConstants.NID_UPLOAD_URI}');
 
-    // get file length
-    var length = await nidFront.length();
-    var length2 = await nidBack.length();
+    var request = new http.MultipartRequest("POST", uri);
+
+    var nidFrontStream = new http.ByteStream(
+      Stream.castFrom(nidFront.openRead()),
+    );
+
+    var nidBackStream = new http.ByteStream(
+      Stream.castFrom(nidBack.openRead()),
+    );
+
+    var nidFrontLength = await nidFront.length();
+    var nidBackLength = await nidBack.length();
 
     Map<String, String> headers = {
       "Accept": "application/json",
       "Authorization": "Bearer $token",
-      'msisdn': userPhoneNumber,
+      'msisdn': agentPhoneNumber,
       'requestTime': DateTime.now().millisecondsSinceEpoch.toString(),
       'Content-Type': 'multipart/form-data',
     };
 
-    var uri =
-        Uri.parse('${AppConstants.BASE_URL}${AppConstants.NID_UPLOAD_URI}');
-
-    // create multipart request
-    var request = new http.MultipartRequest("POST", uri);
-
-    // multipart that takes file
     var nidFrontMultipart = new http.MultipartFile(
       'id_front',
       nidFrontStream,
-      length,
+      nidFrontLength,
       filename: basename(nidFront.path),
     );
+
     var nidBackMultipart = new http.MultipartFile(
       'id_back',
       nidBackStream,
-      length2,
+      nidBackLength,
       filename: basename(nidBack.path),
     );
 
-    // add file to multipart
     request.files.add(nidFrontMultipart);
     request.files.add(nidBackMultipart);
 
-    //add headers
     request.headers.addAll(headers);
 
-    //adding params
     request.fields['isNewRegistration'] = 'false';
-    request.fields['msisdn'] = userPhoneNumber;
-    // request.fields['lastName'] = 'efg';
+    request.fields['msisdn'] = customerPhoneNumber;
 
-    // send
     var response = await request.send();
 
     print("nid header => " + request.headers.toString());
     print("nid fields => " + request.fields.toString());
-    //print("nid response => " + await response.stream.bytesToString());
 
     return response;
   }
 
-  Future<http.StreamedResponse> uploadSelfie(NidInfoModel nidInfo,
-      File selfieImage, String token, String userPhoneNumber) async {
-    var selfieFileStream = new http.ByteStream(Stream.castFrom(
-        selfieImage.openRead())); //DelegatingStream.typed(imageFile.openRead())
+  Future<http.StreamedResponse> uploadCustomerPhotoWithData(
+    NidInfoModel nidInfo,
+    File selfieImage,
+    String token,
+    String agentPhoneNumber,
+    String customerPhoneNumber,
+  ) async {
+    var selfieFileStream = new http.ByteStream(
+      Stream.castFrom(selfieImage.openRead()),
+    );
 
-    // get file length
     var length = await selfieImage.length();
 
     Map<String, String> headers = {
       "Accept": "application/json",
       "Authorization": "Bearer $token",
-      'msisdn': userPhoneNumber,
+      'msisdn': agentPhoneNumber,
       'requestTime': DateTime.now().millisecondsSinceEpoch.toString(),
       'Content-Type': 'multipart/form-data',
     };
 
-    var uri =
-        Uri.parse('${AppConstants.BASE_URL}${AppConstants.SELFIE_UPLOAD_URI}');
+    var uri = Uri.parse(
+        '${AppConstants.BASE_URL}${AppConstants.CUSTOMER_PHOTO_UPLOAD_URI}');
 
-    // create multipart request
     var request = new http.MultipartRequest("POST", uri);
 
-    // multipart that takes file
     var multipart = new http.MultipartFile(
       'applicant_photo',
       selfieFileStream,
@@ -207,19 +210,15 @@ class CustomerOnboardingRepo {
         'id_front_name': nidInfo.idFrontName ?? "",
         'id_back_name': nidInfo.idBackName ?? "",
         'gender': "",
-        'profession': "Agent",
+        'profession': "",
         'nominee': "Bruce Wayne",
         'nominee_relation': "D/K",
-        'mobile_number': userPhoneNumber,
+        'mobile_number': customerPhoneNumber,
       });
 
     request.fields.addAll(_fields);
-    // send
-    var response = await request.send();
 
-    print("selfie header => " + request.headers.toString());
-    print("selfie fields => " + request.fields.toString());
-    //print("selfie response => " + await response.stream.bytesToString());
+    var response = await request.send();
 
     return response;
   }

@@ -23,7 +23,7 @@ class CustomerOnboardingController extends GetxController
 
   bool get isLoading => _isLoading;
 
-  var mobileNumber = "".obs;
+  var customerMobileNumber = "".obs;
   var mobileNumberValidationError = "".obs;
   var shouldShowError = false.obs;
 
@@ -46,7 +46,7 @@ class CustomerOnboardingController extends GetxController
   var isCameraInProcess = false.obs;
   File nidFrontImageFile;
   File nidBackImageFile;
-  File selfieImageFile;
+  File customerImageFile;
   File tradeLicenseImageFile;
   File tinImageFile;
   File shopImageFile;
@@ -81,7 +81,8 @@ class CustomerOnboardingController extends GetxController
   Future<ResponseModel> generateOtp(String deviceType) async {
     _isLoading = true;
     update();
-    Response response = await repository.generateOtp(deviceType, mobileNumber.value);
+    Response response =
+        await repository.generateOtp(deviceType, customerMobileNumber.value);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       otpReferenceId = response.body["otpReferenceId"];
@@ -98,7 +99,7 @@ class CustomerOnboardingController extends GetxController
     _isLoading = true;
     update();
     Response response = await repository.validateOtp(
-        pin.value, otpReferenceId, mobileNumber.value);
+        pin.value, otpReferenceId, customerMobileNumber.value);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       /*userStatusRepo.saveUserToken(response.body["token"]);
@@ -118,17 +119,17 @@ class CustomerOnboardingController extends GetxController
     String firstName;
     String lastName;
 
-    try{
+    try {
       firstName = name.split(" ")[0];
       lastName = name.split(" ")[1];
-    } catch(e){
+    } catch (e) {
       firstName = name;
       lastName = "";
     }
     Response response = await repository.registerCustomerFirstStep(
       getUserToken(),
       getAgentMobileNumber(),
-      mobileNumber.value,
+      customerMobileNumber.value,
       nid,
       pin.value,
       firstName,
@@ -171,6 +172,7 @@ class CustomerOnboardingController extends GetxController
       nidBackImageFile,
       getUserToken(),
       getAgentMobileNumber(),
+      customerMobileNumber.value,
     );
 
     _isLoading = false;
@@ -196,15 +198,17 @@ class CustomerOnboardingController extends GetxController
     return _isSuccess;
   }
 
-  Future<bool> uploadSelfiePhoto() async {
+  Future<bool> uploadCustomerPhotoWithData() async {
     _isLoading = true;
     update();
 
-    http.StreamedResponse response = await repository.uploadSelfie(
+    http.StreamedResponse response =
+        await repository.uploadCustomerPhotoWithData(
       nidInfoModel,
-      selfieImageFile,
+      customerImageFile,
       getUserToken(),
       getAgentMobileNumber(),
+      customerMobileNumber.value,
     );
 
     _isLoading = false;
@@ -258,8 +262,8 @@ class CustomerOnboardingController extends GetxController
     String pattern = r'\+?(88)?0?1[56789][0-9]{8}\b';
     RegExp regExp = new RegExp(pattern);
 
-    if (mobileNumber.value.length != 11 ||
-        !regExp.hasMatch(mobileNumber.value)) {
+    if (customerMobileNumber.value.length != 11 ||
+        !regExp.hasMatch(customerMobileNumber.value)) {
       mobileNumberValidationError.value = 'mobile_number_error_msg'.tr;
       shouldShowError.value = true;
       return false;

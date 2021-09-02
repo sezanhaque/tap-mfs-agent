@@ -27,14 +27,19 @@ import 'package:mfs_agent/view/screens/billpay/billpay_info_input_screen.dart';
 import 'package:mfs_agent/view/screens/billpay/billpay_main_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_circular_success_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_first_step_complete_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_image_preview_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_main_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_mobile_number_input_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_nid_camera_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_nid_info_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_nid_instructions.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_operator_selection_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_other_info_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_otp_input_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_photo_camera_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_photo_instruction_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_pin_input_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_second_step_complete_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_terms_conditions_screen.dart';
 import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
 import 'package:mfs_agent/view/screens/home/notification.dart';
@@ -104,6 +109,13 @@ class RouteHelper {
   static const String _customerRegNidInstruction =
       '/customer-reg-nid-instruction';
   static const String _customerRegNidCamera = '/customer-reg-nid-camera';
+  static const String _customerRegImagePreview = '/customer-reg-image-preview';
+  static const String _customerRegNidInfo = '/customer-reg-nid-info';
+  static const String _customerRegPhotoInstruction =
+      '/customer-reg-photo-instruction';
+  static const String _customerRegPhotoCamera = '/customer-reg-photo-camera';
+  static const String _customerRegSecondStepComplete =
+      '/customer-reg-second-step-complete';
 
   //billpay
   static const String billpayMainScreeen = '/bill-pay-main-screen';
@@ -225,6 +237,19 @@ class RouteHelper {
 
   static String getCustomerRegNidCameraRoute(String imageType) =>
       '$_customerRegNidCamera?imageType=$imageType';
+
+  static String getCustomerRegImagePreviewRoute(String imageType) =>
+      '$_customerRegImagePreview?imageType=$imageType';
+
+  static String getCustomerRegNidInfoRoute() => '$_customerRegNidInfo';
+
+  static String getCustomerRegPhotoInstructionRoute() =>
+      '$_customerRegPhotoInstruction';
+
+  static String getCustomerRegPhotoCameraRoute() => '$_customerRegPhotoCamera';
+
+  static String getCustomerRegSecondStepCompleteRoute() =>
+      '$_customerRegSecondStepComplete';
 
   static List<GetPage> routes = [
     GetPage(
@@ -364,6 +389,27 @@ class RouteHelper {
       name: _customerRegNidCamera,
       page: () =>
           CustomerRegNidCameraScreen(imageType: Get.parameters['imageType']),
+    ),
+    GetPage(
+      name: _customerRegImagePreview,
+      page: () =>
+          CustomerRegImagePreviewScreen(imageType: Get.parameters['imageType']),
+    ),
+    GetPage(
+      name: _customerRegNidInfo,
+      page: () => CustomerRegNidInfoScreen(),
+    ),
+    GetPage(
+      name: _customerRegPhotoInstruction,
+      page: () => CustomerRegPhotoInstructionScreen(),
+    ),
+    GetPage(
+      name: _customerRegPhotoCamera,
+      page: () => CustomerRegPhotoCameraScreen(),
+    ),
+    GetPage(
+      name: _customerRegSecondStepComplete,
+      page: () => CustomerRegSecondStepCompleteScreen(),
     ),
     /*GetPage(name: language, page: () => LanguageScreen(fromSettings: Get.parameters['page'] == 'settings')),
     GetPage(name: verification, page: () => VerificationScreen(number: Get.parameters['number'])),

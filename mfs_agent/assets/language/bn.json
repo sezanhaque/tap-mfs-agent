@@ -158,5 +158,8 @@
   "result_will_be_delivered": "আপনার প্রদানকৃত সকল তথ্য অতিদ্রুত যাচাই করা হবে।  যাচাই প্রক্রিয়ার ফলাফল আপনাকে মেসেজ করে জানিয়ে দেওয়া হবে।",
   "request_to_provide_rest_of_the_info": "রেজিস্ট্রেশন সম্পূর্ণ করার জন্য বাকি প্রয়োজনীয় \nতথ্য প্রদানের জন্য অনুরোধ করা হল।",
   "tin_certificate": "TIN সার্টিফিকেট",
-  "updated_tim_photo_upload": "রেজিস্ট্রেশান সম্পন্ন করতে অনুগ্রহপূর্বক আপনার  আপডেটেড TIN সার্টিফিকেটের ছবি তুলুন অথবা গ্যালারী থেকে সিলেক্ট করুন"
+  "updated_tim_photo_upload": "রেজিস্ট্রেশান সম্পন্ন করতে অনুগ্রহপূর্বক আপনার  আপডেটেড TIN সার্টিফিকেটের ছবি তুলুন অথবা গ্যালারী থেকে সিলেক্ট করুন",
+  "picture_preview": "Picture Preview",
+  "customer_reg_second_step_failed_msg": "Due to some technical issues, we were unable to complete the registration process."
+
 }

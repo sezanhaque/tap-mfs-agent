@@ -7,7 +7,7 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
-import 'package:mfs_agent/controller/customer_onboading_controller.dart';
+import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
@@ -232,8 +232,7 @@ class _CustomerRegNidCameraScreenState extends State<CustomerRegNidCameraScreen>
         onboardController.nidBackImageFile = croppedFile;
 
       onboardController.isCameraInProcess.value = false;
-      //todo
-      Get.toNamed(RouteHelper.getRegImagePreviewRoute(widget.imageType));
+      Get.toNamed(RouteHelper.getCustomerRegImagePreviewRoute(widget.imageType));
     });
   }
 }

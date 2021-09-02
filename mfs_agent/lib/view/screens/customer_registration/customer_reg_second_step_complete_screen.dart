@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/image_constants.dart';
@@ -9,8 +10,8 @@ import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_raised_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
-class CustomerRegistrationSecondStepCompleteScreen extends StatelessWidget {
-  CustomerRegistrationSecondStepCompleteScreen({Key key}) : super(key: key);
+class CustomerRegSecondStepCompleteScreen extends StatelessWidget {
+  CustomerRegSecondStepCompleteScreen({Key key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -22,18 +23,25 @@ class CustomerRegistrationSecondStepCompleteScreen extends StatelessWidget {
             resizeToAvoidBottomInset: false,
             bottomNavigationBar: BottomWidget(
               children: [
-                Column(
-                  children: [
-                    Icon(
-                      Icons.home,
-                      size: 50,
-                      color: kPrimaryColor,
+                InkWell(
+                  onTap: () {
+                    Get.offAllNamed(RouteHelper.getDashboardRoute());
+                  },
+                  child: Ink(
+                    child: Column(
+                      children: [
+                        Icon(
+                          Icons.home,
+                          size: 50,
+                          color: kPrimaryColor,
+                        ),
+                        Text(
+                          'home'.tr,
+                          style: TextStyle(color: kPrimaryColor, fontSize: 20),
+                        ),
+                      ],
                     ),
-                    Text(
-                      'home'.tr,
-                      style: TextStyle(color: kPrimaryColor, fontSize: 20),
-                    ),
-                  ],
+                  ),
                 ),
               ],
             ),

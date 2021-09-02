@@ -26,7 +26,7 @@ class AppConstants {
 
   static const String NID_UPLOAD_URI = '/nidUpload';
   static const String REG_AGENT_URI = '/agent_registration_kyc';
-  static const String SELFIE_UPLOAD_URI = '/ekyc_verify';
+  static const String CUSTOMER_PHOTO_UPLOAD_URI = '/ekyc_verify';
 
   static const String BALANCE_CHECK = '/check_balance';
 
@@ -74,6 +74,7 @@ class AppConstants {
 
   static const String REGISTRATION_SERVICE_NAME = "REGISTRATION";
   static const String REG_IMAGE_TYPE_SELFIE = "selfie-image";
+  static const String REG_IMAGE_TYPE_CUSTOMER = "customer-image";
   static const String REG_IMAGE_TYPE_NID_FRONT = "nid-front-image";
   static const String REG_IMAGE_TYPE_NID_BACK = "nid-back-image";
   static const String REG_IMAGE_TYPE_TRADE_LICENSE = "trade-license-image";
