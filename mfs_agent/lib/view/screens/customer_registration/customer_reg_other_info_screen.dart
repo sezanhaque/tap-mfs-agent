@@ -21,7 +21,7 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
         builder: (onboardController) {
           return Scaffold(
             appBar: CommonAppBar(
-              text: 'কাস্টমার রেজিস্ট্রেশন',
+              text: 'customer_reg'.tr,
             ),
             resizeToAvoidBottomInset: false,
             bottomNavigationBar: BottomWidget(
@@ -32,9 +32,10 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       FooterButton(
-                        title: 'পরবর্তী ধাপ',
+                        title: 'next_step'.tr,
                         onPress: () {
-                          Get.toNamed(RouteHelper.getCustomerRegPinInputRoute());
+                          Get.toNamed(
+                              RouteHelper.getCustomerRegPinInputRoute());
                         },
                       ),
                     ],
@@ -59,7 +60,7 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                       child: Column(
                         children: [
                           Text(
-                            'অন্যান্য ইনফরমেশন',
+                            'other_info'.tr,
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 18,
@@ -71,7 +72,7 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                             height: 15,
                           ),
                           ShadowedTextField(
-                            hintText: 'নাম',
+                            hintText: 'name'.tr,
                             keyboardType: TextInputType.name,
                             onChange: (value) {
                               onboardController.name = value;
@@ -83,7 +84,7 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                           ShadowedDropDownField(
                             value: onboardController.gender,
                             list: onboardController.getGenderList(),
-                            hintText: 'লিঙ্গ',
+                            hintText: 'gender'.tr,
                             keyboardType: TextInputType.name,
                             onChange: (value) {
                               onboardController.gender = value;
@@ -93,7 +94,7 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                             height: 15,
                           ),
                           ShadowedTextField(
-                            hintText: 'পেশা',
+                            hintText: 'occupation'.tr,
                             keyboardType: TextInputType.name,
                             onChange: (value) {
                               onboardController.occupation = value;

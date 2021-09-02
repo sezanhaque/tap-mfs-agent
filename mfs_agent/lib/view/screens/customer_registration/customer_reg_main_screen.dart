@@ -17,7 +17,7 @@ class CustomerRegistartionMainScreen extends StatelessWidget {
     return SafeArea(
       child: Scaffold(
         appBar: CommonAppBar(
-          text: 'কাস্টমার রেজিস্ট্রেশন',
+          text: 'customer_reg'.tr,
         ),
         body: SingleChildScrollView(
           child: Container(
@@ -36,8 +36,7 @@ class CustomerRegistartionMainScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       TitleText(
-                        text:
-                            'গ্রাহকের প্রয়োজন অনুযায়ী নিচের অপশন থেকে যে কোন একটি অপশন সিলেক্ট করুন।',
+                        text: 'select_any_option_below'.tr,
                       ),
                       SizedBox(
                         height: 20,
@@ -66,7 +65,7 @@ class CustomerRegistartionMainScreen extends StatelessWidget {
                                   width: 8,
                                 ),
                                 TitleText(
-                                  text: 'ই-KYC',
+                                  text: 'E_KYC'.tr,
                                 ),
                               ],
                             ),
@@ -98,7 +97,7 @@ class CustomerRegistartionMainScreen extends StatelessWidget {
                                   width: 8,
                                 ),
                                 TitleText(
-                                  text: 'পেপার KYC',
+                                  text: 'paper_KYC'.tr,
                                 ),
                               ],
                             ),
