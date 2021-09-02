@@ -57,7 +57,7 @@ class _CustomerRegPinInputScreenState extends State<CustomerRegPinInputScreen> {
                           onPress: onboardController.isPinValid()
                               ? () {
                                   /*
-                                    *todo call the registration API,
+                                    * call the registration API,
                                     * if susccess, go to next step,
                                     * if failed, get the pin again.try
                                     * */
@@ -65,7 +65,7 @@ class _CustomerRegPinInputScreenState extends State<CustomerRegPinInputScreen> {
                                       .registerCustomer()
                                       .then((status) async {
                                     if (status.isSuccess) {
-                                      Get.offAllNamed(
+                                      Get.toNamed(
                                         RouteHelper
                                             .getCustomerRegCircularSuccessRoute(
                                           'customer_creation_success_msg'.tr,
@@ -77,9 +77,11 @@ class _CustomerRegPinInputScreenState extends State<CustomerRegPinInputScreen> {
                                     } else {
                                       Get.offAllNamed(
                                         RouteHelper.getTechnicalErrorRoute(
-                                          'customer_reg_first_step_failed_msg'.tr,
+                                          'customer_reg_first_step_failed_msg'
+                                              .tr,
                                           'enter_pin_again'.tr,
-                                          AppConstants.FROM_CUSTOMER_REG_FIRST_STEP,
+                                          AppConstants
+                                              .FROM_CUSTOMER_REG_FIRST_STEP,
                                         ),
                                       );
                                     }
