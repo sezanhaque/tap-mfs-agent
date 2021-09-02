@@ -27,7 +27,7 @@ class TinCertificate extends StatelessWidget {
               child: Column(
                 children: [
                   FooterButton(
-                    title: 'পরবর্তী ধাপ',
+                    title: 'next_step'.tr,
                     onPress: () {
                       //Navigator.pushNamed(context, '/take-selfie');
                       Get.toNamed(RouteHelper.getSelfieInstructionRoute());
@@ -67,7 +67,7 @@ class TinCertificate extends StatelessWidget {
                     height: 20,
                   ),
                   Text(
-                    'TIN সার্টিফিকেট',
+                    'tin_certificate'.tr,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 22,
@@ -79,7 +79,7 @@ class TinCertificate extends StatelessWidget {
                     height: 20,
                   ),
                   ImageUpload(
-                    btnText: 'গ্যালারী থেকে সিলেক্ট করুন',
+                    btnText: 'select_from_gallery'.tr,
                     bgColor: BtnDisableColor,
                     icon: Icons.image,
                   ),
@@ -87,7 +87,7 @@ class TinCertificate extends StatelessWidget {
                     height: 40,
                   ),
                   ImageUpload(
-                    btnText: 'ছবি তুলুন',
+                    btnText: 'capture_photo'.tr,
                     bgColor: ImageBgColor,
                     icon: Icons.camera_alt,
                   ),
@@ -95,8 +95,7 @@ class TinCertificate extends StatelessWidget {
                     height: 40,
                   ),
                   TitleText(
-                    text:
-                        'রেজিস্ট্রেশান সম্পন্ন করতে অনুগ্রহপূর্বক আপনার  আপডেটেড TIN সার্টিফিকেটের ছবি তুলুন অথবা গ্যালারী থেকে সিলেক্ট করুন',
+                    text: 'updated_tim_photo_upload'.tr,
                     fontSize: 16,
                     color: SubTextColor,
                     textAlign: TextAlign.center,

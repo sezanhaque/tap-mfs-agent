@@ -27,16 +27,16 @@ class BillPayInfoInputScreen extends StatelessWidget {
               padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
-                title: 'পরবর্তী ধাপ',
+                title: 'next_step'.tr,
                 onPress: () {
-                    Get.toNamed(RouteHelper.getFeesInfoConfirmationScreen());
+                  Get.toNamed(RouteHelper.getFeesInfoConfirmationScreen());
                 },
               ),
             ),
           ],
         ),
         appBar: CustomAppBar(
-          title: "NID Fees",
+          title: "nid_fees".tr,
         ),
         body: SingleChildScrollView(
           child: Padding(
@@ -51,7 +51,7 @@ class BillPayInfoInputScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "NID Fees",
+                      "nid_fees".tr,
                       style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
                     ),
                     Container(
@@ -64,7 +64,7 @@ class BillPayInfoInputScreen extends StatelessWidget {
                 ),
                 SpaceVerticalMedium(),
                 ShadowedTextField(
-                  hintText: "NID Number",
+                  hintText: "nid_number".tr,
                 ),
                 SpaceVerticalMedium(),
                 ShadowedDropDownField(
@@ -112,7 +112,7 @@ class BillPayInfoInputScreen extends StatelessWidget {
                 ),
                 SpaceVerticalMedium(),
                 ShadowedTextField(
-                  hintText: "Notification Number",
+                  hintText: "notification_number".tr,
                 ),
               ],
             ),

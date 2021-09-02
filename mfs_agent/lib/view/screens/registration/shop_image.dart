@@ -30,7 +30,7 @@ class ShopImage extends StatelessWidget {
               child: Column(
                 children: [
                   FooterButton(
-                    title: 'পরবর্তী ধাপ',
+                    title: 'next_step'.tr,
                     onPress: () {
                       //Navigator.pushNamed(context, '/take-selfie');
                       Get.toNamed(RouteHelper.getSelfieInstructionRoute());
@@ -70,7 +70,7 @@ class ShopImage extends StatelessWidget {
                     height: 20,
                   ),
                   Text(
-                    'দোকানের ছবি',
+                    'photo_of_shop'.tr,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 22,
@@ -82,7 +82,7 @@ class ShopImage extends StatelessWidget {
                     height: 20,
                   ),
                   ImageUpload(
-                    btnText: 'গ্যালারী থেকে সিলেক্ট করুন',
+                    btnText: 'select_from_gallery'.tr,
                     bgColor: BtnDisableColor,
                     icon: Icons.image,
                   ),
@@ -90,7 +90,7 @@ class ShopImage extends StatelessWidget {
                     height: 40,
                   ),
                   ImageUpload(
-                    btnText: 'ছবি তুলুন',
+                    btnText: 'capture_photo'.tr,
                     bgColor: ImageBgColor,
                     icon: Icons.camera_alt,
                   ),
@@ -98,8 +98,7 @@ class ShopImage extends StatelessWidget {
                     height: 40,
                   ),
                   TitleText(
-                    text:
-                        '',
+                    text: '',
                     fontSize: 16,
                     color: SubTextColor,
                     textAlign: TextAlign.center,

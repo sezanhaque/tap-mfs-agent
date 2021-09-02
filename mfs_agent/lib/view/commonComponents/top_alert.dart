@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
+import 'package:get/get.dart';
 
 class TopAlert extends StatelessWidget {
   const TopAlert({
@@ -29,13 +30,12 @@ class TopAlert extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               TitleText(
-                text: 'Session Expired!',
+                text: 'session_expired'.tr,
                 color: Colors.white,
                 fontSize: 14,
               ),
               TitleText(
-                text:
-                    'Your session expired due to inactivity. Please log in again. Thanks!',
+                text: 'session_expired_due_to_inactivity'.tr,
                 color: Colors.white,
                 fontSize: 12,
               ),

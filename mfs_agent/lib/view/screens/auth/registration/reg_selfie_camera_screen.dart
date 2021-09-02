@@ -121,7 +121,7 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
                               height: (SizeConfig.screenWidth) * 0.7,
                             ),
                             TitleText(
-                              text: 'Position your face within the frame',
+                              text: 'position_face'.tr,
                               color: Colors.white,
                             ),
                           ],

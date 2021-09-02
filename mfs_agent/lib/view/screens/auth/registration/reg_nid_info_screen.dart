@@ -30,7 +30,7 @@ class RegNidInfoScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       FooterButton(
-                        title: 'CONTINUE WITH THIS',
+                        title: 'continue_with_this'.tr,
                         onPress: () {
                           //Navigator.pushNamed(context, '/take-selfie');
                           Get.toNamed(RouteHelper.getSelfieInstructionRoute());
@@ -40,7 +40,7 @@ class RegNidInfoScreen extends StatelessWidget {
                         height: 20,
                       ),
                       FooterButton(
-                        title: 'Take PICTURE AGAIN',
+                        title: 'take_picture_again'.tr,
                         textColor: PrimaryColor,
                         color: Colors.white,
                         onPress: () {
@@ -79,7 +79,7 @@ class RegNidInfoScreen extends StatelessWidget {
                         height: 20,
                       ),
                       Text(
-                        'জাতীয় পরিচয়পত্রের এর তথ্য',
+                        'national_id_info'.tr,
                         style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w300,
@@ -89,7 +89,7 @@ class RegNidInfoScreen extends StatelessWidget {
                         height: 15,
                       ),
                       TitleText(
-                        text: 'নাম',
+                        text: 'name'.tr,
                         fontSize: 18,
                         color: SubTextColor,
                       ),
@@ -112,7 +112,7 @@ class RegNidInfoScreen extends StatelessWidget {
                         height: 15,
                       ),
                       TitleText(
-                        text: 'NID নাম্বার',
+                        text: 'nid_number'.tr,
                         fontSize: 18,
                         color: SubTextColor,
                       ),
@@ -134,7 +134,7 @@ class RegNidInfoScreen extends StatelessWidget {
                         height: 15,
                       ),
                       TitleText(
-                        text: 'বাবার নাম',
+                        text: 'father_name'.tr,
                         fontSize: 18,
                         color: SubTextColor,
                       ),
@@ -157,7 +157,7 @@ class RegNidInfoScreen extends StatelessWidget {
                         height: 15,
                       ),
                       TitleText(
-                        text: 'মায়ের নাম',
+                        text: 'mother_name'.tr,
                         fontSize: 18,
                         color: SubTextColor,
                       ),
@@ -180,7 +180,7 @@ class RegNidInfoScreen extends StatelessWidget {
                         height: 15,
                       ),
                       TitleText(
-                        text: 'স্বামী/স্ত্রীর নাম',
+                        text: 'spouse_name'.tr,
                         fontSize: 18,
                         color: SubTextColor,
                       ),
@@ -203,7 +203,7 @@ class RegNidInfoScreen extends StatelessWidget {
                         height: 15,
                       ),
                       TitleText(
-                        text: 'জন্ম তারিখ',
+                        text: 'birth_date'.tr,
                         fontSize: 18,
                         color: SubTextColor,
                       ),
@@ -226,7 +226,7 @@ class RegNidInfoScreen extends StatelessWidget {
                         height: 15,
                       ),
                       TitleText(
-                        text: 'স্থায়ী ঠিকানা',
+                        text: 'permanent_address'.tr,
                         fontSize: 18,
                         color: SubTextColor,
                       ),
