@@ -25,13 +25,14 @@ import 'package:mfs_agent/view/screens/billpay/billpay_amount_input_screen.dart'
 import 'package:mfs_agent/view/screens/billpay/billpay_info_confirm_screen.dart';
 import 'package:mfs_agent/view/screens/billpay/billpay_info_input_screen.dart';
 import 'package:mfs_agent/view/screens/billpay/billpay_main_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_circular_success_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_main_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_mobile_number_input_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_operator_selection_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_other_info_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_otp_input_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_pin_input_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_terms_conditions_screen.dart';
-import 'package:mfs_agent/view/screens/customer_registration/customer_reg_main_screen.dart';
-import 'package:mfs_agent/view/screens/customer_registration/customer_reg_other_info_screen.dart';
 import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
 import 'package:mfs_agent/view/screens/home/notification.dart';
 import 'package:mfs_agent/view/screens/home/qrcode.dart';
@@ -66,7 +67,8 @@ class RouteHelper {
   static const String _regSelfieCapture = '/reg-selfie-camera';
   static const String _registrationImagePreview = '/reg-image-preview';
   static const String _regDocumentCamera = '/reg-document-camera';
-  static const String _regDocumentCameraPreview = '/reg-document-camera-preview';
+  static const String _regDocumentCameraPreview =
+      '/reg-document-camera-preview';
   static const String _regShopCameraScreen = '/reg-shop-camera-screen';
 
   static const String _technicalError = '/technical-error';
@@ -92,6 +94,8 @@ class RouteHelper {
       '/customer-reg-terms-conditions';
   static const String _customerRegOtherInfo = '/customer-reg-other-info';
   static const String _customerRegPinInput = '/customer-reg-pin-input';
+  static const String _customerRegCircularSuccess =
+      '/customer-reg-circular-success';
 
   //billpay
   static const String billpayMainScreeen = '/bill-pay-main-screen';
@@ -198,7 +202,12 @@ class RouteHelper {
   static String getCustomerRegTermsRoute() => '$_customerRegTermsAndCondition';
 
   static String getCustomerRegOtherInfoRoute() => '$_customerRegOtherInfo';
+
   static String getCustomerRegPinInputRoute() => '$_customerRegPinInput';
+
+  static String getCustomerRegCircularSuccessRoute(
+          String message, String buttonTitle, String fromPage) =>
+      '$_customerRegCircularSuccess?message=$message&buttonTitle=$buttonTitle&fromPage=$fromPage';
 
   static List<GetPage> routes = [
     GetPage(
@@ -251,7 +260,7 @@ class RouteHelper {
         page: () => RegNidInstructionsScreen()),
     GetPage(
       name: _technicalError,
-      page: () => TechnicalError(
+      page: () => TechnicalErrorScreen(
         message: Get.parameters['message'],
         buttonTitle: Get.parameters['buttonTitle'],
         fromPage: Get.parameters['fromPage'],
@@ -308,17 +317,24 @@ class RouteHelper {
     GetPage(
         name: _customerRegOperatorSelection,
         page: () => CustomerRegOperatorSelectionScreen()),
-    GetPage(name: _customerRegOtpInput, page: () => CustomerRegOtpInputScreen()),
+    GetPage(
+        name: _customerRegOtpInput, page: () => CustomerRegOtpInputScreen()),
     GetPage(
         name: _customerRegTermsAndCondition,
         page: () => CustomerRegTermsConditionsScreen()),
     GetPage(
-        name: _customerRegOtherInfo,
-        page: () => CustomerRegOtherInfoScreen()),
+        name: _customerRegOtherInfo, page: () => CustomerRegOtherInfoScreen()),
 
     GetPage(
-        name: _customerRegPinInput,
-        page: () => CustomerRegPinInputScreen()),
+        name: _customerRegPinInput, page: () => CustomerRegPinInputScreen()),
+    GetPage(
+      name: _customerRegCircularSuccess,
+      page: () => CustomerRegCircularSuccessScreen(
+        message: Get.parameters['message'],
+        buttonTitle: Get.parameters['buttonTitle'],
+        fromPage: Get.parameters['fromPage'],
+      ),
+    ),
 
     /*GetPage(name: language, page: () => LanguageScreen(fromSettings: Get.parameters['page'] == 'settings')),
     GetPage(name: verification, page: () => VerificationScreen(number: Get.parameters['number'])),

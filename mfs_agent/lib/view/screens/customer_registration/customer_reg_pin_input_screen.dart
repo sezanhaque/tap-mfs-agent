@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/customer_onboading_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
@@ -63,23 +65,23 @@ class _CustomerRegPinInputScreenState extends State<CustomerRegPinInputScreen> {
                                       .registerCustomer()
                                       .then((status) async {
                                     if (status.isSuccess) {
-                                      //todo work from here
-                                      /*Get.offAllNamed(
-                                        RouteHelper.getRegSuccessScreenRoute(
-                                          'agent_creation_success_msg'.tr,
+                                      Get.offAllNamed(
+                                        RouteHelper
+                                            .getCustomerRegCircularSuccessRoute(
+                                          'customer_creation_success_msg'.tr,
                                           'next_step'.tr,
-                                          AppConstants.FROM_REG_FIRST_STEP,
-                                          onboardController.pin.value, //getPin(),
+                                          AppConstants
+                                              .FROM_CUSTOMER_REG_FIRST_STEP,
                                         ),
-                                      );*/
+                                      );
                                     } else {
-                                      /*Get.offAllNamed(
+                                      Get.offAllNamed(
                                         RouteHelper.getTechnicalErrorRoute(
-                                          'reg_first_step_failed_msg'.tr,
+                                          'customer_reg_first_step_failed_msg'.tr,
                                           'enter_pin_again'.tr,
-                                          'reg_first_step',
+                                          AppConstants.FROM_CUSTOMER_REG_FIRST_STEP,
                                         ),
-                                      );*/
+                                      );
                                     }
                                   });
                                 }

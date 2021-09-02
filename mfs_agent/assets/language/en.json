@@ -71,6 +71,7 @@
   "customer_mobile_number_error_msg": "Correctly enter customer wallet number",
   "customer_account_being_created": "Please wait.\nCustomer account is being created.",
   "customer_creation_success_msg": "Customer Account was Created Successfully.",
+  "customer_reg_first_step_failed_msg": "Due to some technical issues, we were unable to create the customer account. Please enter PIN to try again.",
 
 
 

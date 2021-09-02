@@ -71,6 +71,7 @@
   "customer_mobile_number_error_msg": "গ্রাহকের ১১ ডিজিটের নাম্বার সঠিকভাবে দিন",
   "customer_account_being_created": "প্লিজ অপেক্ষা করুন\nগ্রাহকের একাউন্ট তৈরি করা হচ্ছে",
   "customer_creation_success_msg": "সফলভাবে গ্রাহকের একাউন্ট তৈরি হয়েছে।",
+  "customer_reg_first_step_failed_msg": "টেকনিকাল সমস্যার কারনে গ্রাহকের অ্যাকাউন্ট তৈরি হয়নি। পিন নাম্বার নতুন করে দিয়ে পুনরায় চেষ্টা করুন।",
 
 
 
