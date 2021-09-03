@@ -64,7 +64,7 @@ class _ShadowedRadioButtonState extends State<ShadowedRadioButton> {
               alignment: Alignment.centerRight,
               child: Container(
                 // width: 15,
-                child: CustomRadio(
+                child: AppRadio(
                   value: widget.value,
                   groupValue: widget.groupValue,
                   onChanged: (value) => widget.onChange,
