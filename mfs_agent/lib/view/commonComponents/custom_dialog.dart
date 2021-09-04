@@ -2,15 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class AppDialog extends StatelessWidget {
-  final Function onYesPressed;
   final Function onClose;
   final Widget child;
   final EdgeInsets padding;
   AppDialog(
-      {@required this.onYesPressed,
-      this.onClose,
-      this.child,
-      this.padding = const EdgeInsets.all(10)});
+      {this.onClose, this.child, this.padding = const EdgeInsets.all(10)});
   // LayoutBuilder(
   // builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
   @override
