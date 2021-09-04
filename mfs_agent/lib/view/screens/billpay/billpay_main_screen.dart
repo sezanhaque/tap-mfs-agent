@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/controller/home_controller.dart';
+import 'package:mfs_agent/controller/billpay_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
@@ -25,8 +25,8 @@ class BillScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     return SafeArea(
-      child: GetBuilder<HomeController>(
-        builder: (homeController) {
+      child: GetBuilder<BillPayController>(
+        builder: (billController) {
           return Scaffold(
             appBar: CustomAppBar(
               title: "bill_payment".tr,
@@ -52,8 +52,10 @@ class BillScreen extends StatelessWidget {
                           cardFooterText: 'top_up'.tr,
                         ),
                         InkWell(
-                          onTap: () =>
-                              Get.toNamed(RouteHelper.getFeesInfoInputScreen()),
+                          onTap: () {
+                            billController.setBillType(BillType.NIDFees.index);
+                            Get.toNamed(RouteHelper.getFeesInfoInputScreen());
+                          },
                           child: GridCardUnit(
                             cardWidth: (SizeConfig.screenWidth - 60) / 3,
                             cardHeight: (SizeConfig.screenWidth - 60) / 3.6,

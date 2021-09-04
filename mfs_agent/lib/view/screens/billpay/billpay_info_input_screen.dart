@@ -38,86 +38,127 @@ class BillPayInfoInputScreen extends StatelessWidget {
         appBar: CustomAppBar(
           title: "nid_fees".tr,
         ),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.only(
-                left: AppLeftPadding, right: AppRightPadding, top: 30),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "nid_fees".tr,
-                      style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                    ),
-                    Container(
-                      child: Image(
-                          image: AssetImage(ImageConstants.nid),
-                          height: 23,
-                          fit: BoxFit.fitHeight),
-                    ),
-                  ],
+        body: billPayController.isLoading
+            ? Container(
+                child: Center(
+                  child: CircularProgressIndicator(),
                 ),
-                SpaceVerticalMedium(),
-                ShadowedTextField(
-                  hintText: "nid_number".tr,
-                ),
-                SpaceVerticalMedium(),
-                ShadowedDropDownField(
-                    list: List.generate(
-                        5,
-                        (index) => DropdownMenuItem<String>(
-                              value: "a$index",
-                              child: Text(
-                                "a$index",
-                                style: TextStyle(color: Colors.black),
-                              ),
-                            ))),
-                SpaceVerticalMedium(),
-                LayoutBuilder(
-                  builder:
-                      (BuildContext lcontext, BoxConstraints lconstraints) =>
+              )
+            : billPayController.ErrorMessage != null
+                ? Text(billPayController.ErrorMessage)
+                : SingleChildScrollView(
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                          left: AppLeftPadding,
+                          right: AppRightPadding,
+                          top: 30),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
                           Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      ShadowedRadioButton(
-                        width: ((lconstraints.maxWidth) / 2) - 12.5,
-                        leadingImagePath: ImageConstants.nid,
-                        text: "Text1",
-                        value: 1,
-                        groupValue: 3,
-                        onChange: () {},
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "nid_fees".tr,
+                                style: TextStyle(
+                                    fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                              ),
+                              Container(
+                                child: Image(
+                                    image: AssetImage(ImageConstants.nid),
+                                    height: 23,
+                                    fit: BoxFit.fitHeight),
+                              ),
+                            ],
+                          ),
+                          SpaceVerticalMedium(),
+                          ShadowedTextField(
+                            ctrl: billPayController.nidNumberTextController,
+                            hintText: "nid_number".tr,
+                          ),
+                          SpaceVerticalMedium(),
+                          ShadowedDropDownField(
+                            // value: regController.regOtherInfo.shopType,
+                            list: List<DropdownMenuItem<String>>.from(
+                                billPayController.getNidServices
+                                    .map((item) => DropdownMenuItem<String>(
+                                          value: item.id.toString(),
+                                          child: Text(
+                                            item.description,
+                                            style:
+                                                TextStyle(color: Colors.black),
+                                          ),
+                                        ))),
+                            hintText: 'correction_type.tr',
+                            keyboardType: TextInputType.name,
+                            onChange: (value) {
+                              billPayController
+                                  .updateCorrectionType(int.parse(value));
+                            },
+                          ),
+                          SpaceVerticalMedium(),
+                          LayoutBuilder(
+                            builder: (BuildContext lcontext,
+                                    BoxConstraints lconstraints) =>
+                                Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: BillUserType.values
+                                  .map((e) => ShadowedRadioButton(
+                                        width: ((lconstraints.maxWidth) / 2) -
+                                            12.5,
+                                        leadingImagePath: ImageConstants.nid,
+                                        text: e.toString().split('.')[1],
+                                        value: e.index,
+                                        groupValue: billPayController
+                                            .selectedBillUserType,
+                                        onChange: (value) {
+                                          billPayController
+                                              .updateSelectedBillUserType(
+                                                  value);
+                                        },
+                                      ))
+                                  .toList()
+                              // ShadowedRadioButton(
+                              //   width: ((lconstraints.maxWidth) / 2) - 12.5,
+                              //   leadingImagePath: ImageConstants.nid,
+                              //   text: "Self",
+                              //   value: 1,
+                              //   groupValue: 3,
+                              //   onChange: () {},
+                              // ),
+                              // ShadowedRadioButton(
+                              //   width: ((lconstraints.maxWidth) / 2) - 12.5,
+                              //   leadingImagePath: ImageConstants.nid,
+                              //   text: "Other",
+                              //   value: 3,
+                              //   groupValue: 3,
+                              //   onChange: () {},
+                              // ),
+                              // ShadowedRadioButton(
+                              //   leadingImagePath: ImageConstants.nid,
+                              //   text: "Text1",
+                              //   value: 1,
+                              //   groupValue: 3,
+                              //   onChange: () {},
+                              // ),
+                              ,
+                            ),
+                          ),
+                          SpaceVerticalMedium(),
+                          billPayController.selectedBillUserType ==
+                                  BillUserType.Other.index
+                              ? ShadowedTextField(
+                                  ctrl: billPayController
+                                      .notificationTextController,
+                                  hintText: "notification_number".tr,
+                                )
+                              : SizedBox.shrink(),
+                        ],
                       ),
-                      ShadowedRadioButton(
-                        width: ((lconstraints.maxWidth) / 2) - 12.5,
-                        leadingImagePath: ImageConstants.nid,
-                        text: "Text1",
-                        value: 3,
-                        groupValue: 3,
-                        onChange: () {},
-                      ),
-                      // ShadowedRadioButton(
-                      //   leadingImagePath: ImageConstants.nid,
-                      //   text: "Text1",
-                      //   value: 1,
-                      //   groupValue: 3,
-                      //   onChange: () {},
-                      // ),
-                    ],
+                    ),
                   ),
-                ),
-                SpaceVerticalMedium(),
-                ShadowedTextField(
-                  hintText: "notification_number".tr,
-                ),
-              ],
-            ),
-          ),
-        ),
       );
     }));
   }

@@ -1,9 +1,300 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mfs_agent/data/model/response/nid_service_model.dart';
+import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/billspay_repo.dart';
+import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/dimensions.dart';
+import 'package:mfs_agent/util/image_constants.dart';
+import 'package:mfs_agent/view/commonComponents/card.dart';
+import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
+import 'package:mfs_agent/view/commonComponents/info_cell.dart';
+
+enum BillType { NIDFees, running, stopped, paused }
+enum BillUserType { Self, Other }
 
 class BillPayController extends GetxController implements GetxService {
   final BillPayRepo billPayRepo;
 
+  @override
+  void onInit() {
+    print('HomePageController initialized $_billType');
+  }
+
   BillPayController({@required this.billPayRepo});
+
+  List<NidServiceModel> _nidServices;
+  bool _isLoading = false;
+  String ErrorMessage;
+  int selectedBillUserType = BillUserType.Self.index;
+  int userPinInput;
+  int _billType;
+  NidServiceModel selectedCorrectionType;
+  TextEditingController notificationTextController =
+      new TextEditingController(text: "");
+  TextEditingController ammountTextController =
+      new TextEditingController(text: "");
+  TextEditingController nidNumberTextController =
+      new TextEditingController(text: "01727262490");
+  bool get isLoading => _isLoading;
+  List<NidServiceModel> get getNidServices => _nidServices;
+  void _fetchNidServices() async {
+    _isLoading = true;
+    update();
+    Response response = await billPayRepo.getNidServicesList();
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      _nidServices = List<NidServiceModel>.from(
+          response.body.map((e) => NidServiceModel.fromJson(e)).toList());
+    } else {
+      ErrorMessage = 'Something went wrong.';
+    }
+
+    _isLoading = false;
+    update();
+  }
+
+  setBillType(int type) {
+    _billType = type;
+    if (_billType == BillType.NIDFees.index) _fetchNidServices();
+  }
+
+  void updateSelectedBillUserType(value) {
+    selectedBillUserType = value;
+    if (selectedBillUserType == BillUserType.Self.index) {
+      notificationTextController.text = "01727262490";
+    } else {
+      notificationTextController.text = "";
+    }
+    update();
+  }
+
+  void updateCorrectionType(int value) {
+    selectedCorrectionType =
+        _nidServices.firstWhere((element) => element.id == value);
+  }
+
+  void nidFeesPayment() async {
+    _isLoading = true;
+    getProcessingDialog();
+    update();
+    Response response = await billPayRepo.nidFeePayment(
+        nidNo: nidNumberTextController.text,
+        correctionType: selectedCorrectionType.description,
+        notificationNumber: notificationTextController.text,
+        pin: "MTIzNA==");
+    ResponseModel responseModel;
+    Get.back();
+    if (response.statusCode == 200) {
+      getSuccessDialog();
+    } else {
+      getErrorDialog();
+      ErrorMessage = 'Something went wrong.';
+    }
+
+    _isLoading = false;
+
+    update();
+  }
+
+  void getProcessingDialog() {
+    Get.dialog(AppDialog(
+      child: Container(
+        child: LayoutBuilder(
+          builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
+              Container(
+            height: lcontext.height - 117,
+            child: (Column(
+              children: [
+                Container(
+                  height: 83,
+                  width: 83,
+                  decoration: BoxDecoration(
+                      color: Colors.white,
+                      // shape: BoxShape.circle,
+                      borderRadius: BorderRadius.all(Radius.circular(100)),
+                      border: Border.all(width: 4, color: PrimaryColor)),
+                  child: Icon(
+                    Icons.done,
+                    color: PrimaryColor,
+                    size: 48,
+                  ),
+                ),
+                SpaceVerticalMedium(),
+                Text("processing!"),
+                SpaceVerticalMedium(),
+              ],
+            )),
+          ),
+        ),
+      ),
+    ));
+  }
+
+  void getSuccessDialog() {
+    Get.dialog(AppDialog(
+      child: Container(
+        child: LayoutBuilder(
+          builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
+              Container(
+            height: lcontext.height - 117,
+            child: (Column(
+              children: [
+                Container(
+                  height: 83,
+                  width: 83,
+                  decoration: BoxDecoration(
+                      color: Colors.white,
+                      // shape: BoxShape.circle,
+                      borderRadius: BorderRadius.all(Radius.circular(100)),
+                      border: Border.all(width: 4, color: PrimaryColor)),
+                  child: Icon(
+                    Icons.done,
+                    color: PrimaryColor,
+                    size: 48,
+                  ),
+                ),
+                SpaceVerticalMedium(),
+                Text("অভিনন্দন!"),
+                SpaceVerticalMedium(),
+                Text(
+                    "৳ 2000.00 টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে"),
+                SpaceVerticalMedium(),
+                CardWrap(
+                  cardWidth: double.maxFinite,
+                  color: COLOR_INPUT_TEXT_BACKGROUND,
+                  child: Padding(
+                    padding: const EdgeInsets.all(15.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "NID Fees:",
+                          style: TextStyle(
+                              fontSize: Dimensions.FONT_SIZE_SMALL,
+                              color: PrimaryColor),
+                        ),
+                        Text(
+                          "NID Number: 123467542938",
+                          style:
+                              TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                        ),
+                        Text(
+                          "Correction Type: Renewal",
+                          style:
+                              TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SpaceVerticalMedium(),
+                Row(
+                  children: [
+                    InfoCell(title: "অ্যামাউণ্ট", text: "৳ 200.00"),
+                    SpaceHorizontalMedium(),
+                    InfoCell(title: "কমিশন", text: "-"),
+                  ],
+                ),
+                Row(
+                  children: [
+                    InfoCell(title: "অ্যামাউণ্ট", text: "৳ 200.00"),
+                    SpaceHorizontalMedium(),
+                    InfoCell(title: "কমিশন", text: "-"),
+                  ],
+                ),
+                Row(
+                  children: [
+                    InfoCell(title: "অ্যামাউণ্ট", text: "৳ 200.00"),
+                    SpaceHorizontalMedium(),
+                    InfoCell(title: "কমিশন", text: "-"),
+                  ],
+                ),
+                Expanded(
+                  child: Container(
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            alignment: Alignment.bottomCenter,
+                            child: Icon(
+                              Icons.home,
+                              color: PrimaryColor,
+                              size: 36,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          "হোম",
+                          style: TextStyle(
+                            fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                            color: PrimaryColor,
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            )),
+          ),
+        ),
+      ),
+    ));
+  }
+
+  void getErrorDialog() {
+    Get.dialog(AppDialog(
+      padding: EdgeInsets.only(top: 10),
+      child: Container(
+        child: Container(
+          constraints: BoxConstraints(
+            minHeight: 100,
+            minWidth: double.infinity,
+          ),
+          child: Container(
+              // color: Colors.red,
+              child: Column(
+            children: [
+              Container(
+                  height: 125,
+                  width: 140,
+                  // color: Colors.pink,
+                  child: Image(
+                    image: AssetImage(ImageConstants.logo_tap),
+                  )),
+              SpaceVerticalMedium(),
+              Text(
+                'আপনার দেওয়া পিন নাম্বারটি সঠিক নয়। অনুগ্রহ করে সঠিক পিন নাম্বার দিন।',
+                textAlign: TextAlign.center,
+              ),
+              SpaceVerticalMedium(),
+              GestureDetector(
+                onTap: () {
+                  Get.back();
+                  nidFeesPayment();
+                },
+                child: CardWrap(
+                  cardWidth: double.maxFinite,
+                  cardHeight: 51,
+                  color: ErrorColor,
+                  child: Container(
+                    child: Center(
+                        child: Text(
+                      "আবার চেষ্টা করুন",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          fontSize: Dimensions.FONT_SIZE_LARGE,
+                          color: BtnTextColor),
+                    )),
+                  ),
+                ),
+              )
+            ],
+          )),
+        ),
+      ),
+    ));
+  }
 }

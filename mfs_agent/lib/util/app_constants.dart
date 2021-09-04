@@ -50,6 +50,8 @@ class AppConstants {
   static const String NOTIFICATION_URI = '/api/v1/vendor/get-notifications';
   static const String PROFILE_URI = '/api/v1/vendor/profile?token=';
   static const String UPDATE_PROFILE_URI = '/api/v1/vendor/update-profile';
+  static const String NID_SERVICES_LIST = '/nid_services';
+  static const String NID_FEE_PAYMENT = '/nid_payment';
 
   // Shared Key
   static const String USER_MOBILE_NUMBER = "user_mobile_number";

@@ -5,7 +5,7 @@ import 'package:mfs_agent/view/clonedWidgets/custom_radio_button.dart';
 
 class ShadowedRadioButton extends StatefulWidget {
   final String leadingImagePath;
-  final VoidCallback onChange;
+  final ValueChanged<dynamic> onChange;
   final String text;
   final dynamic value;
   final dynamic groupValue;
@@ -48,31 +48,38 @@ class _ShadowedRadioButtonState extends State<ShadowedRadioButton> {
           ),
         ],
       ),
-      child: Row(
-        // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          widget.leadingImagePath != null
-              ? Image(
-                  image: AssetImage(ImageConstants.nid),
-                )
-              : SizedBox.shrink(),
-          SpaceHorizontalMedium(),
-          widget.text != null ? Text(widget.text) : SizedBox.shrink(),
-          SpaceHorizontalMedium(),
-          Expanded(
-            child: Container(
-              alignment: Alignment.centerRight,
+      child: GestureDetector(
+        onTap: () {
+          widget.onChange(widget.value);
+        },
+        child: Row(
+          // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            widget.leadingImagePath != null
+                ? Image(
+                    image: AssetImage(ImageConstants.nid),
+                  )
+                : SizedBox.shrink(),
+            SpaceHorizontalMedium(),
+            widget.text != null ? Text(widget.text) : SizedBox.shrink(),
+            SpaceHorizontalMedium(),
+            Expanded(
               child: Container(
-                // width: 15,
-                child: AppRadio(
-                  value: widget.value,
-                  groupValue: widget.groupValue,
-                  onChanged: (value) => widget.onChange,
+                alignment: Alignment.centerRight,
+                child: Container(
+                  // width: 15,
+                  child: AppRadio(
+                    value: widget.value,
+                    groupValue: widget.groupValue,
+                    onChanged: (value) {
+                      widget.onChange(value);
+                    },
+                  ),
                 ),
               ),
-            ),
-          )
-        ],
+            )
+          ],
+        ),
       ),
     );
   }

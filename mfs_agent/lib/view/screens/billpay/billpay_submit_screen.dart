@@ -7,200 +7,17 @@ import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/card.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
-import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
+import 'package:mfs_agent/view/commonComponents/info_cell.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:slider_button/slider_button.dart';
 
 class BillPaySubmitScreen extends StatelessWidget {
-  Widget infoCell({String title, String text}) {
-    return Expanded(
-      child: Container(
-        padding: EdgeInsets.symmetric(vertical: 10),
-        alignment: Alignment.centerLeft,
-        decoration: BoxDecoration(
-            // color: Colors.pink,
-            border: Border(bottom: BorderSide(color: SubTextColor, width: .2))),
-        child: Column(
-          children: [
-            Text(
-              title,
-              style: TextStyle(color: SubTextColor),
-            ),
-            Text(text)
-          ],
-        ),
-      ),
-    );
-  }
-
-  void getSuccessDialog() {
-    Get.dialog(AppDialog(
-        child: Container(
-          child: LayoutBuilder(
-            builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
-                Container(
-              height: lcontext.height - 117,
-              child: (Column(
-                children: [
-                  Container(
-                    height: 83,
-                    width: 83,
-                    decoration: BoxDecoration(
-                        color: Colors.white,
-                        // shape: BoxShape.circle,
-                        borderRadius: BorderRadius.all(Radius.circular(100)),
-                        border: Border.all(width: 4, color: PrimaryColor)),
-                    child: Icon(
-                      Icons.done,
-                      color: PrimaryColor,
-                      size: 48,
-                    ),
-                  ),
-                  SpaceVerticalMedium(),
-                  Text("অভিনন্দন!"),
-                  SpaceVerticalMedium(),
-                  Text(
-                      "৳ 2000.00 টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে"),
-                  SpaceVerticalMedium(),
-                  CardWrap(
-                    cardWidth: double.maxFinite,
-                    color: COLOR_INPUT_TEXT_BACKGROUND,
-                    child: Padding(
-                      padding: const EdgeInsets.all(15.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "NID Fees:",
-                            style: TextStyle(
-                                fontSize: Dimensions.FONT_SIZE_SMALL,
-                                color: PrimaryColor),
-                          ),
-                          Text(
-                            "NID Number: 123467542938",
-                            style:
-                                TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                          ),
-                          Text(
-                            "Correction Type: Renewal",
-                            style:
-                                TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  SpaceVerticalMedium(),
-                  Row(
-                    children: [
-                      infoCell(title: "অ্যামাউণ্ট", text: "৳ 200.00"),
-                      SpaceHorizontalMedium(),
-                      infoCell(title: "কমিশন", text: "-"),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      infoCell(title: "অ্যামাউণ্ট", text: "৳ 200.00"),
-                      SpaceHorizontalMedium(),
-                      infoCell(title: "কমিশন", text: "-"),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      infoCell(title: "অ্যামাউণ্ট", text: "৳ 200.00"),
-                      SpaceHorizontalMedium(),
-                      infoCell(title: "কমিশন", text: "-"),
-                    ],
-                  ),
-                  Expanded(
-                    child: Container(
-                      child: Column(
-                        children: [
-                          Expanded(
-                            child: Container(
-                              alignment: Alignment.bottomCenter,
-                              child: Icon(
-                                Icons.home,
-                                color: PrimaryColor,
-                                size: 36,
-                              ),
-                            ),
-                          ),
-                          Text(
-                            "হোম",
-                            style: TextStyle(
-                              fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-                              color: PrimaryColor,
-                            ),
-                          )
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              )),
-            ),
-          ),
-        ),
-        onYesPressed: () {}));
-  }
-
-  void getErrorDialog() {
-    Get.dialog(AppDialog(
-        padding: EdgeInsets.only(top: 10),
-        child: Container(
-          child: Container(
-            constraints: BoxConstraints(
-              minHeight: 100,
-              minWidth: double.infinity,
-            ),
-            child: Container(
-                // color: Colors.red,
-                child: Column(
-              children: [
-                Container(
-                    height: 125,
-                    width: 140,
-                    // color: Colors.pink,
-                    child: Image(
-                      image: AssetImage(ImageConstants.logo_tap),
-                    )),
-                SpaceVerticalMedium(),
-                Text(
-                  'আপনার দেওয়া পিন নাম্বারটি সঠিক নয়। অনুগ্রহ করে সঠিক পিন নাম্বার দিন।',
-                  textAlign: TextAlign.center,
-                ),
-                SpaceVerticalMedium(),
-                CardWrap(
-                  cardWidth: double.maxFinite,
-                  cardHeight: 51,
-                  color: ErrorColor,
-                  child: Container(
-                    child: Center(
-                        child: Text(
-                      "আবার চেষ্টা করুন",
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          fontSize: Dimensions.FONT_SIZE_LARGE,
-                          color: BtnTextColor),
-                    )),
-                  ),
-                )
-              ],
-            )),
-          ),
-        ),
-        onYesPressed: () {}));
-  }
-
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    return SafeArea(
-        child: GetBuilder<BillPayController>(builder: (billPayController) {
+    return SafeArea(child: GetBuilder<BillPayController>(builder: (controller) {
       return Scaffold(
         bottomNavigationBar: Padding(
           padding: const EdgeInsets.only(
@@ -223,9 +40,8 @@ class BillPaySubmitScreen extends StatelessWidget {
                 width: lconstraints.maxWidth,
                 boxShadow: BoxShadow(color: SubTextColor, spreadRadius: 1),
                 action: () {
-                  HapticFeedback.mediumImpact();
-                  // getSuccessDialog();
-                  getErrorDialog();
+                  controller.nidFeesPayment(); // getSuccessDialog();
+                  // getErrorDialog();
 
                   ///Do something here
                   // Navigator.of(context).pop();
@@ -299,12 +115,12 @@ class BillPaySubmitScreen extends StatelessWidget {
                               color: PrimaryColor),
                         ),
                         Text(
-                          "NID Number: 123467542938",
+                          "NID Number: ${controller.nidNumberTextController.text}",
                           style:
                               TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                         ),
                         Text(
-                          "Correction Type: Renewal",
+                          "Correction Type: ${controller.selectedCorrectionType.description}",
                           style:
                               TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                         ),
@@ -315,16 +131,20 @@ class BillPaySubmitScreen extends StatelessWidget {
                 SpaceVerticalMedium(),
                 Row(
                   children: [
-                    infoCell(title: "অ্যামাউণ্ট", text: "৳ 200.00"),
+                    InfoCell(
+                        title: "অ্যামাউণ্ট",
+                        text: "৳ ${controller.ammountTextController.text}"),
                     SpaceHorizontalMedium(),
-                    infoCell(title: "কমিশন", text: "-"),
+                    InfoCell(title: "কমিশন", text: "-"),
                   ],
                 ),
                 Row(
                   children: [
-                    infoCell(title: "অ্যামাউণ্ট", text: "৳ 200.00"),
+                    InfoCell(
+                        title: "টোটাল অ্যামাউণ্ট",
+                        text: "৳ ${controller.ammountTextController.text}"),
                     SpaceHorizontalMedium(),
-                    infoCell(title: "কমিশন", text: "-"),
+                    InfoCell(title: "কমিশন", text: "-"),
                   ],
                 ),
                 SpaceVerticalMedium(),
@@ -364,9 +184,7 @@ class BillPaySubmitScreen extends StatelessWidget {
                   },
                   onChanged: (value) {
                     print(value);
-                    // setState(() {
-                    //   signinController.pin.value = value;
-                    // });
+                    controller.userPinInput = int.parse(value);
                   },
                   beforeTextPaste: (text) {
                     print("Allowing to paste $text");

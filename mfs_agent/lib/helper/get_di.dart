@@ -58,7 +58,7 @@ Future<Map<String, Map<String, String>>> init() async {
       NotificationRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   Get.lazyPut(
       () => OrderRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
-  Get.lazyPut(() => BillPayRepo(apiClient: Get.find()));
+  Get.lazyPut(() => BillPayRepo(sharedPreferences: Get.find(),apiClient: Get.find()));
   Get.lazyPut(
       () => MenuRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
 

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 
 class ShadowedDropDownField extends StatefulWidget {
@@ -34,9 +33,10 @@ class _ShadowedDropDownFieldState extends State<ShadowedDropDownField> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: SizeConfig.screenHeight * TextFeildHeight,
+      // height: 48,
       width: widget.width,
       decoration: BoxDecoration(
+        color: Colors.pink,
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(TextFieldBorderRadious),
           bottom: Radius.circular(TextFieldBorderRadious),
@@ -50,6 +50,7 @@ class _ShadowedDropDownFieldState extends State<ShadowedDropDownField> {
         ],
       ),
       child: DropdownButtonFormField(
+        // itemHeight: 200,
         value: widget.value,
         //keyboardAppearance: Brightness.dark,
         focusNode: widget.focusNode,

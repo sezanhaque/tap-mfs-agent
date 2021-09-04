@@ -31,7 +31,7 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: SizeConfig.screenHeight * TextFeildHeight,
+      height: 48,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(TextFieldBorderRadious),
