@@ -37,19 +37,22 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
     _timer = new Timer.periodic(
       oneSec,
       (Timer timer) => {
-        setState(
-          () {
-            if (_start < 1) {
-              timer.cancel();
-              isTimeOut = false;
-              _start = 20;
-              isValid = false;
-              isSuccess = false;
-            } else {
-              _start = _start - 1;
-            }
-          },
-        )
+        if (mounted)
+          {
+            setState(
+              () {
+                if (_start < 1) {
+                  timer.cancel();
+                  isTimeOut = false;
+                  _start = 20;
+                  isValid = false;
+                  isSuccess = false;
+                } else {
+                  _start = _start - 1;
+                }
+              },
+            )
+          }
       },
     );
   }
@@ -63,7 +66,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
   @override
   void dispose() {
     super.dispose();
-    ctrl1.dispose();
+    //ctrl1.dispose();
     _timer.cancel();
   }
 
