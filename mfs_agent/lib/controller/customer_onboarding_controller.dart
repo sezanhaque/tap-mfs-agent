@@ -1,0 +1,303 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:camera/camera.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
+import 'package:mfs_agent/data/api/api_checker.dart';
+import 'package:mfs_agent/data/model/response/response_model.dart';
+import 'package:mfs_agent/data/repository/customer_onboarding_repo.dart';
+import 'package:mfs_agent/models/nid_info_model.dart';
+import 'package:mfs_agent/models/reg_other_info_model.dart';
+import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
+
+class CustomerOnboardingController extends GetxController
+    implements GetxService {
+  final CustomerOnboardingRepo repository;
+  List<CameraDescription> cameras;
+
+  CustomerOnboardingController({@required this.repository});
+
+  bool _isLoading = false;
+
+  bool get isLoading => _isLoading;
+
+  var customerMobileNumber = "".obs;
+  var mobileNumberValidationError = "".obs;
+  var shouldShowError = false.obs;
+
+  var pin = "".obs;
+  var obscurePin = true.obs;
+
+  var mno = "";
+
+  var otpReferenceId = "";
+
+  var name = "";
+  var gender = "Male";
+  var occupation = "";
+  var dob = "";
+  var nid = "";
+
+  bool agreedToTerms = false;
+  bool isExistingUser;
+
+  var isCameraInProcess = false.obs;
+  File nidFrontImageFile;
+  File nidBackImageFile;
+  File customerImageFile;
+  File tradeLicenseImageFile;
+  File tinImageFile;
+  File shopImageFile;
+
+  var isTlSelectedFromGallery = false.obs;
+  var isTlSelectedFromCamera = false.obs;
+  var isTinSelectedFromGallery = false.obs;
+  var isTinSelectedFromCamera = false.obs;
+  var isShopSelectedFromGallery = false.obs;
+  var isShopSelectedFromCamera = false.obs;
+
+  NidInfoModel nidInfoModel;
+  RegOtherInfo regOtherInfo = new RegOtherInfo();
+
+  Future<ResponseModel> checkUserStatus(
+      String phoneNUmber, String operator) async {
+    _isLoading = true;
+    update();
+    Response response = await repository.checkUserStatus(phoneNUmber, operator);
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      isExistingUser = response.body["userStatus"];
+      responseModel = ResponseModel(true, 'successful');
+    } else {
+      responseModel = ResponseModel(false, response.statusText);
+    }
+    _isLoading = false;
+    update();
+    return responseModel;
+  }
+
+  Future<ResponseModel> generateOtp(String deviceType) async {
+    _isLoading = true;
+    update();
+    Response response =
+        await repository.generateOtp(deviceType, customerMobileNumber.value);
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      otpReferenceId = response.body["otpReferenceId"];
+      responseModel = ResponseModel(true, 'successful');
+    } else {
+      responseModel = ResponseModel(false, response.body["message"]);
+    }
+    _isLoading = false;
+    update();
+    return responseModel;
+  }
+
+  Future<ResponseModel> validateOtp() async {
+    _isLoading = true;
+    update();
+    Response response = await repository.validateOtp(
+        pin.value, otpReferenceId, customerMobileNumber.value);
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      /*userStatusRepo.saveUserToken(response.body["token"]);
+      await userStatusRepo.updateToken();*/
+      responseModel = ResponseModel(true, 'successful');
+    } else {
+      responseModel = ResponseModel(false, response.body["message"]);
+    }
+    _isLoading = false;
+    update();
+    return responseModel;
+  }
+
+  Future<ResponseModel> registerCustomer() async {
+    _isLoading = true;
+    update();
+    String firstName;
+    String lastName;
+
+    try {
+      firstName = name.split(" ")[0];
+      lastName = name.split(" ")[1];
+    } catch (e) {
+      firstName = name;
+      lastName = "";
+    }
+    Response response = await repository.registerCustomerFirstStep(
+      getUserToken(),
+      getAgentMobileNumber(),
+      customerMobileNumber.value,
+      nid,
+      pin.value,
+      firstName,
+      lastName,
+      gender,
+      "GENERAL",
+      dob,
+      occupation,
+      mno,
+    );
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      responseModel = ResponseModel(true, 'successful');
+    } else {
+      responseModel = ResponseModel(false, response.statusText);
+    }
+    _isLoading = false;
+    update();
+    return responseModel;
+  }
+
+  String getAgentMobileNumber() {
+    return repository.getAgentMobileNumber();
+  }
+
+  String getUserMno() {
+    return repository.getUserMno();
+  }
+
+  String getUserToken() {
+    return repository.getUserToken();
+  }
+
+  Future<bool> uploadNidPhotos() async {
+    _isLoading = true;
+    update();
+
+    http.StreamedResponse response = await repository.uploadNidPhotos(
+      nidFrontImageFile,
+      nidBackImageFile,
+      getUserToken(),
+      getAgentMobileNumber(),
+      customerMobileNumber.value,
+    );
+
+    _isLoading = false;
+
+    bool _isSuccess;
+    if (response.statusCode == 200) {
+      Map map = jsonDecode(await response.stream.bytesToString());
+      try {
+        nidInfoModel = NidInfoModel.fromJson(map["data"]);
+      } catch (e) {
+        print(e);
+      }
+      String message = map["message"];
+      showCustomSnackBar(message, isError: false);
+      _isSuccess = true;
+    } else {
+      ApiChecker.checkApi(Response(
+          statusCode: response.statusCode,
+          statusText: '${response.statusCode} ${response.reasonPhrase}'));
+      _isSuccess = false;
+    }
+    update();
+    return _isSuccess;
+  }
+
+  Future<bool> uploadCustomerPhotoWithData() async {
+    _isLoading = true;
+    update();
+
+    http.StreamedResponse response =
+        await repository.uploadCustomerPhotoWithData(
+      nidInfoModel,
+      customerImageFile,
+      getUserToken(),
+      getAgentMobileNumber(),
+      customerMobileNumber.value,
+    );
+
+    _isLoading = false;
+
+    bool _isSuccess;
+    if (response.statusCode == 200) {
+      Map map = jsonDecode(await response.stream.bytesToString());
+      try {
+        String message = map["message"];
+        showCustomSnackBar(message, isError: false);
+      } catch (e) {
+        print(e);
+      }
+
+      _isSuccess = true;
+    } else {
+      ApiChecker.checkApi(Response(
+          statusCode: response.statusCode,
+          statusText: '${response.statusCode} ${response.reasonPhrase}'));
+      _isSuccess = false;
+    }
+    update();
+    return _isSuccess;
+  }
+
+  List<DropdownMenuItem<String>> getGenderList() {
+    return repository.getGenderList();
+  }
+
+  List<DropdownMenuItem<String>> getShopTypes() {
+    return repository.getShopTypes();
+  }
+
+  List<DropdownMenuItem<String>> getDivisionList() {
+    return repository.getDivisionList();
+  }
+
+  List<DropdownMenuItem<String>> getDistrictList() {
+    return repository.getDistrictList();
+  }
+
+  List<DropdownMenuItem<String>> getUpazillaList() {
+    return repository.getUpazillaList();
+  }
+
+  List<DropdownMenuItem<String>> getUnionList() {
+    return repository.getUnionList();
+  }
+
+  bool isMobileNumberValid() {
+    String pattern = r'\+?(88)?0?1[56789][0-9]{8}\b';
+    RegExp regExp = new RegExp(pattern);
+
+    if (customerMobileNumber.value.length != 11 ||
+        !regExp.hasMatch(customerMobileNumber.value)) {
+      mobileNumberValidationError.value = 'mobile_number_error_msg'.tr;
+      shouldShowError.value = true;
+      return false;
+    }
+    mobileNumberValidationError.value = "";
+    shouldShowError.value = false;
+    return true;
+  }
+
+  void toggleAgreeToTerms() {
+    agreedToTerms = agreedToTerms ? false : true;
+    update();
+  }
+
+  void agreeToTerms(bool value) {
+    agreedToTerms = value;
+    update();
+  }
+
+  String getGenderValue() {
+    var newValue;
+    if (gender == null || gender.isEmpty)
+      newValue = "";
+    else if (gender == "Male")
+      newValue = "M";
+    else if (gender == "Female")
+      newValue = "F";
+    else
+      newValue = "O";
+
+    return newValue;
+  }
+
+  bool isPinValid() {
+    return pin.value != null && pin.value.length == 4;
+  }
+}

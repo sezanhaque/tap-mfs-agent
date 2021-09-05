@@ -27,9 +27,6 @@ class ApiClient extends GetConnect implements GetxService {
     Map<String, String> headers, Function(dynamic) decoder,
   }) async {
     try {
-      if(Foundation.kDebugMode) {
-        print('====> GetX Call: $uri\nToken: $token');
-      }
       Response response = await get(
         uri,
         contentType: contentType,
@@ -39,6 +36,9 @@ class ApiClient extends GetConnect implements GetxService {
       );
       response = handleResponse(response);
       if(Foundation.kDebugMode) {
+        print('====> GetX Call: $uri\nToken: $token');
+        print("====> Query $query");
+        print("====> Header ${headers ?? mainHeaders}");
         print('====> GetX Response: [${response.statusCode}] $uri\n${response.body}');
       }
       return response;

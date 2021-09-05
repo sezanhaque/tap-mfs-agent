@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:mfs_agent/data/api/api_checker.dart';
-import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/registration_repo.dart';
 import 'package:mfs_agent/models/nid_info_model.dart';
 import 'package:mfs_agent/models/reg_other_info_model.dart';
@@ -54,7 +53,7 @@ class RegistrationController extends GetxController implements GetxService {
   NidInfoModel nidInfoModel;
   RegOtherInfo regOtherInfo = new RegOtherInfo();
 
-  Future<ResponseModel> registerUserFirstStep(
+  /*Future<ResponseModel> registerUserFirstStep(
     String mobileNumber,
     String pin,
     String firstName,
@@ -85,7 +84,7 @@ class RegistrationController extends GetxController implements GetxService {
     _isLoading = false;
     update();
     return responseModel;
-  }
+  }*/
 
   String getUserMobileNumber() {
     return regRepo.getUserMobileNumber();
@@ -106,7 +105,6 @@ class RegistrationController extends GetxController implements GetxService {
     http.StreamedResponse response = await regRepo.uploadNidPhotos(
       nidFrontImageFile,
       nidBackImageFile,
-      getUserToken(),
       getUserMobileNumber(),
     );
 
@@ -127,21 +125,31 @@ class RegistrationController extends GetxController implements GetxService {
       ApiChecker.checkApi(Response(
           statusCode: response.statusCode,
           statusText: '${response.statusCode} ${response.reasonPhrase}'));
+      showCustomSnackBar(response.reasonPhrase, isError: true);
       _isSuccess = false;
     }
     update();
     return _isSuccess;
   }
 
-  Future<bool> uploadSelfiePhoto() async {
+  Future<bool> uploadData() async {
     _isLoading = true;
     update();
 
-    http.StreamedResponse response = await regRepo.uploadSelfie(
+    http.StreamedResponse response = await regRepo.uploadData(
       nidInfoModel,
+      tradeLicenseImageFile,
+      tinImageFile,
+      shopImageFile,
       selfieImageFile,
+      "Male",
       getUserToken(),
       getUserMobileNumber(),
+      pin.value,
+      getUserMno(),
+      "Nominee",
+      "Relation",
+      regOtherInfo,
     );
 
     _isLoading = false;
@@ -155,12 +163,12 @@ class RegistrationController extends GetxController implements GetxService {
       } catch (e) {
         print(e);
       }
-
       _isSuccess = true;
     } else {
       ApiChecker.checkApi(Response(
           statusCode: response.statusCode,
           statusText: '${response.statusCode} ${response.reasonPhrase}'));
+      showCustomSnackBar(response.reasonPhrase, isError: true);
       _isSuccess = false;
     }
     update();
@@ -185,5 +193,9 @@ class RegistrationController extends GetxController implements GetxService {
 
   List<DropdownMenuItem<String>> getUnionList() {
     return regRepo.getUnionList();
+  }
+
+  bool isPinValid() {
+    return pin.value != null && pin.value.length == 4;
   }
 }

@@ -10,12 +10,12 @@ import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
-class TechnicalError extends StatelessWidget {
+class TechnicalErrorScreen extends StatelessWidget {
   String message;
   String buttonTitle;
   String fromPage;
 
-  TechnicalError({
+  TechnicalErrorScreen({
     @required this.message,
     @required this.buttonTitle,
     @required this.fromPage,
@@ -38,11 +38,21 @@ class TechnicalError extends StatelessWidget {
                   if (fromPage == AppConstants.FROM_REG_FIRST_STEP)
                     Get.offNamed(RouteHelper.getPinInputForRegRoute());
                   else if (fromPage == AppConstants.FROM_REG_SECOND_STEP)
-                    Get.toNamed(
+                    Get.offNamed(
                       RouteHelper.getRegNidCameraRoute(
                         AppConstants.REG_IMAGE_TYPE_NID_FRONT,
                       ),
                     );
+                  else if (fromPage ==
+                      AppConstants.FROM_CUSTOMER_REG_FIRST_STEP)
+                    Get.offNamed(
+                      RouteHelper.getCustomerRegPinInputRoute(),
+                    );
+                  else if (fromPage ==
+                      AppConstants.FROM_CUSTOMER_REG_SECOND_STEP){
+                    Get.back();
+                    Get.back();
+                  }
                 },
               ),
             ),

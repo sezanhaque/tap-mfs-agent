@@ -153,7 +153,7 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
                               height: (SizeConfig.screenWidth) * 0.7,
                             ),
                             TitleText(
-                              text: ''.tr,
+                              text: 'camera_nid_instruction'.tr,
                               color: Colors.white,
                             ),
                           ],

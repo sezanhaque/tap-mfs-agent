@@ -31,8 +31,10 @@ class RegistrationCompleteScreen extends StatelessWidget {
                   child: FooterButton(
                     title: 'sign_in'.tr,
                     onPress: () {
-                      Get.offAllNamed(RouteHelper.getSignInRoute(
-                          regController.getUserMobileNumber()));
+                      Get.offAllNamed(
+                        RouteHelper.getSignInRoute(
+                            regController.getUserMobileNumber()),
+                      );
                     },
                   ),
                 ),

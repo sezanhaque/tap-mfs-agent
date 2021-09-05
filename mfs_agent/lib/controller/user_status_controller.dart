@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/user_status_repo.dart';
+import 'package:mfs_agent/util/app_constants.dart';
 
 class UserStatusController extends GetxController implements GetxService {
   final UserStatusRepo userStatusRepo;
@@ -33,14 +34,19 @@ class UserStatusController extends GetxController implements GetxService {
         await userStatusRepo.checkUserStatus(phoneNUmber, operator);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      isExistingUser = response.body["userStatus"];
+      String userStatus = response.body["userStatus"];
+      isExistingUser =  userStatus != AppConstants.USER_STATUS_NOT_FOUND;
       saveUserMobileNumber();
       saveUserMno();
       /*userStatusRepo.saveUserToken(response.body["token"]);
       await userStatusRepo.updateToken();*/
       responseModel = ResponseModel(true, 'successful');
     } else {
-      responseModel = ResponseModel(false, response.statusText);
+      isExistingUser = false;
+      String message = response.body["message"];
+      if(message == null || message.isEmpty)
+        message = response.statusText;
+      responseModel = ResponseModel(false, message);
     }
     _isLoading = false;
     update();

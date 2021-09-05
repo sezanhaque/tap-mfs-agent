@@ -14,7 +14,6 @@ import 'package:mfs_agent/view/commonComponents/title_text.dart';
 class RegNidInfoScreen extends StatelessWidget {
   RegNidInfoScreen({Key key}) : super(key: key);
 
-  //todo work in this screen, show values from the controller nidInfoModel
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);

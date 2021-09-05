@@ -1,0 +1,255 @@
+import 'dart:io';
+
+import 'package:camera/camera.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_native_image/flutter_native_image.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:get/get_state_manager/src/simple/get_state.dart';
+import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
+import 'package:mfs_agent/helper/size_config.dart';
+import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/app_constants.dart';
+import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
+import 'package:mfs_agent/view/commonComponents/title_text.dart';
+
+class CustomerRegNidCameraScreen extends StatefulWidget {
+  CustomerRegNidCameraScreen({Key key, this.imageType}) : super(key: key);
+
+  final String imageType;
+  List<CameraDescription> cameras;
+
+  @override
+  _CustomerRegNidCameraScreenState createState() => _CustomerRegNidCameraScreenState();
+}
+
+class _CustomerRegNidCameraScreenState extends State<CustomerRegNidCameraScreen> {
+  CameraController _controller;
+  Future<void> _initializeControllerFuture;
+  int selectedCamera = 0;
+
+  initializeCamera(int cameraIndex) async {
+    _controller = CameraController(
+      widget.cameras[cameraIndex],
+      ResolutionPreset.veryHigh,
+    );
+
+    _initializeControllerFuture = _controller.initialize();
+  }
+
+  @override
+  void initState() {
+    widget.cameras = Get.find<CustomerOnboardingController>().cameras;
+    initializeCamera(selectedCamera);
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    SizeConfig().init(context);
+    return SafeArea(
+      child: GetBuilder<CustomerOnboardingController>(
+        builder: (onboardController) {
+          return Scaffold(
+            body: Stack(
+              alignment: FractionalOffset.center,
+              children: [
+                new Positioned.fill(
+                  child: FutureBuilder<void>(
+                    future: _initializeControllerFuture,
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.done) {
+                        // If the Future is complete, display the preview.
+                        return CameraPreview(_controller);
+                      } else {
+                        // Otherwise, display a loading indicator.
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                    },
+                  ),
+                ),
+                new IgnorePointer(
+                  child: new ClipPath(
+                    clipper: new InvertedCircleClipper(),
+                    child: new Container(
+                      color: Colors.black, // new Color.fromRGBO(0, 0, 0, 0.5),
+                    ),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.topLeft,
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      left: AppLeftPadding,
+                      right: AppRightPadding,
+                      top: 40,
+                    ),
+                    child: CustomIconButton(
+                      icon: Icons.arrow_back,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.topCenter,
+                  child: Container(
+                    width: double.infinity,
+                    height: SizeConfig.screenHeight, //* .3, // 180.0,
+                    padding: EdgeInsets.all(20.0),
+                    //color: Color.fromRGBO(00, 00, 00, 0.7),
+                    child: Align(
+                      alignment: Alignment.center,
+                      child: Material(
+                        color: Colors.transparent,
+                        child: Column(
+                          children: [
+                            SizedBox(
+                              height: (SizeConfig.screenWidth) * 0.2,
+                            ),
+                            Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(6),
+                                color: Colors.grey,
+                              ),
+                              padding: EdgeInsets.symmetric(
+                                vertical: 10,
+                                horizontal: 50,
+                              ),
+                              child: RichText(
+                                text: TextSpan(
+                                  text: 'Step 1: Take a photo of the\n',
+                                  style: RichTextNormaStyle,
+                                  children: [
+                                    TextSpan(
+                                        text: widget.imageType ==
+                                                AppConstants
+                                                    .REG_IMAGE_TYPE_NID_FRONT
+                                            ? 'front portion '
+                                            : 'back portion ',
+                                        style: RichTextBoldStyle),
+                                    TextSpan(
+                                        text: 'of your NID card ',
+                                        style: RichTextNormaStyle),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            SizedBox(
+                              height: 30,
+                            ),
+                            TitleText(
+                              text: 'tap_to_focus'.tr,
+                              color: Colors.white,
+                            ),
+                            SizedBox(
+                              height: (SizeConfig.screenWidth) * 0.7,
+                            ),
+                            TitleText(
+                              text: 'camera_nid_instruction'.tr,
+                              color: Colors.white,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Container(
+                    width: double.infinity,
+                    height: SizeConfig.screenHeight * .2, // 180.0,
+                    padding: EdgeInsets.all(20.0),
+                    //color: Color.fromRGBO(00, 00, 00, 0.7),
+                    child: Align(
+                      alignment: Alignment.center,
+                      child: Material(
+                        color: Colors.transparent,
+                        child: Column(
+                          children: [
+                            Obx(
+                              () => onboardController.isCameraInProcess.value
+                                  ? CircularProgressIndicator()
+                                  : GestureDetector(
+                                      onTap: () {
+                                        captureImage(onboardController);
+                                      },
+                                      child: Container(
+                                        height:
+                                            getProportionateScreenHeight(70),
+                                        width: getProportionateScreenHeight(70),
+                                        padding: EdgeInsets.all(1.5),
+                                        decoration: BoxDecoration(
+                                          color: Colors.red,
+                                          border: Border.all(
+                                            //width: 1.5,
+                                            color: Colors.white,
+                                            width: 5,
+                                          ),
+                                          shape: BoxShape.circle,
+                                        ),
+                                      ),
+                                    ),
+                            ),
+                            SizedBox(
+                              height: 10,
+                            ),
+                            TitleText(
+                              text: 'tap_to_take_photo'.tr,
+                              color: Colors.white,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  captureImage(CustomerOnboardingController onboardController) {
+    onboardController.isCameraInProcess.value = true;
+    _controller.takePicture().then((file) async {
+      File croppedFile =
+          await FlutterNativeImage.cropImage(file.path, 500, 180, 570, 800);
+
+      if (widget.imageType == AppConstants.REG_IMAGE_TYPE_NID_FRONT)
+        onboardController.nidFrontImageFile = croppedFile;
+      else if (widget.imageType == AppConstants.REG_IMAGE_TYPE_NID_BACK)
+        onboardController.nidBackImageFile = croppedFile;
+
+      onboardController.isCameraInProcess.value = false;
+      Get.toNamed(RouteHelper.getCustomerRegImagePreviewRoute(widget.imageType));
+    });
+  }
+}
+
+class InvertedCircleClipper extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) {
+    return new Path()
+      // ..addOval(new Rect.fromCircle(
+      //     center: new Offset(size.width / 2, size.height / 2),
+      //     radius: size.width * 0.45))
+      ..addRect(new Rect.fromLTWH(
+          50, 250, size.width - 100, (size.width - 100) * 0.7))
+      ..addRect(new Rect.fromLTWH(0.0, 0.0, size.width, size.height))
+      ..fillType = PathFillType.evenOdd;
+  }
+
+  @override
+  bool shouldReclip(CustomClipper<Path> oldClipper) => false;
+}
