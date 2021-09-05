@@ -54,8 +54,8 @@ class HomeScreen extends StatelessWidget {
                     color: PrimaryColor,
                   ),
                   onPressed: () {
-                    Get.toNamed(RouteHelper.getNotificationRoute());
-                    // Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
+                    // Get.toNamed(RouteHelper.getNotificationRoute());
+                    Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
                   },
                 ),
                 IconButton(

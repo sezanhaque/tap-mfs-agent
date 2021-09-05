@@ -33,7 +33,7 @@ class _ShadowedDropDownFieldState extends State<ShadowedDropDownField> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      // height: 48,
+      height: 50,
       width: widget.width,
       decoration: BoxDecoration(
         color: Colors.pink,

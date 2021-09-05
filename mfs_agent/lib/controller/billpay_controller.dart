@@ -24,19 +24,20 @@ class BillPayController extends GetxController implements GetxService {
 
   BillPayController({@required this.billPayRepo});
 
+  final formKey = GlobalKey<FormState>();
   List<NidServiceModel> _nidServices;
   bool _isLoading = false;
-  String ErrorMessage;
+  String ErrorMessage = "";
   int selectedBillUserType = BillUserType.Self.index;
   int userPinInput;
   int _billType;
   NidServiceModel selectedCorrectionType;
   TextEditingController notificationTextController =
-      new TextEditingController(text: "");
+      new TextEditingController(text: "01727262490");
   TextEditingController ammountTextController =
       new TextEditingController(text: "");
   TextEditingController nidNumberTextController =
-      new TextEditingController(text: "01727262490");
+      new TextEditingController(text: "");
   bool get isLoading => _isLoading;
   List<NidServiceModel> get getNidServices => _nidServices;
   void _fetchNidServices() async {

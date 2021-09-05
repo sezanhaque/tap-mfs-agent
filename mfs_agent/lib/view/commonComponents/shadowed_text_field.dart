@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 
 class ShadowedTextField extends StatefulWidget {
@@ -11,6 +10,7 @@ class ShadowedTextField extends StatefulWidget {
   TextInputType keyboardType;
   bool isError;
   bool canEdit;
+  Function validator;
 
   ShadowedTextField({
     this.hintText,
@@ -20,6 +20,7 @@ class ShadowedTextField extends StatefulWidget {
     this.keyboardType = TextInputType.number,
     this.isError = false,
     this.canEdit = true,
+    this.validator,
     Key key,
   }) : super(key: key);
 
@@ -30,50 +31,59 @@ class ShadowedTextField extends StatefulWidget {
 class _ShadowedTextFieldState extends State<ShadowedTextField> {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 48,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(TextFieldBorderRadious),
-          bottom: Radius.circular(TextFieldBorderRadious),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: TextFieldBorderColor.withOpacity(.5),
-            blurRadius: 1,
-            offset: const Offset(2, 2),
+    return Stack(
+      children: [
+        Container(
+          height: 50,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(TextFieldBorderRadious),
+              bottom: Radius.circular(TextFieldBorderRadious),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: TextFieldBorderColor.withOpacity(.5),
+                blurRadius: 1,
+                offset: const Offset(2, 2),
+              ),
+            ],
           ),
-        ],
-      ),
-      child: TextField(
-        //keyboardAppearance: Brightness.dark,
-        controller: widget.ctrl,
-        focusNode: widget.focusNode,
-        keyboardType: widget.keyboardType,
-        cursorColor: Colors.black,
-        style: TextFieldTextStyle,
-        obscureText: false,
-        enabled: widget.canEdit,
-        readOnly: !widget.canEdit,
-        decoration: InputDecoration(
-          filled: true,
-          fillColor: TextFieldFillColor,
-          hintText: widget.hintText,
-          hintStyle: TextFieldPlaceholderStyle,
-          contentPadding: EdgeInsets.symmetric(
-              vertical: TextfieldVerticalPadding,
-              horizontal: TextfieldHorizontalPadding),
-          focusedBorder: TextFieldInputBorder(),
-          enabledBorder: TextFieldInputBorder(),
-          suffixIcon: widget.isError
-              ? Icon(
-                  Icons.error,
-                  color: ErrorColor,
-                )
-              : Icon(null),
         ),
-        onChanged: widget.onChange,
-      ),
+        TextFormField(
+          validator: widget.validator,
+          //keyboardAppearance: Brightness.dark,
+          controller: widget.ctrl,
+          focusNode: widget.focusNode,
+          keyboardType: widget.keyboardType,
+          cursorColor: Colors.black,
+          style: TextFieldTextStyle,
+          obscureText: false,
+          enabled: widget.canEdit,
+          readOnly: !widget.canEdit,
+
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: TextFieldFillColor,
+            hintText: widget.hintText,
+            hintStyle: TextFieldPlaceholderStyle,
+            border: TextFieldInputBorder(),
+            contentPadding: EdgeInsets.symmetric(
+                vertical: TextfieldVerticalPadding,
+                horizontal: TextfieldHorizontalPadding),
+            focusedBorder: TextFieldInputBorder(),
+            enabledBorder: TextFieldInputBorder(),
+            focusedErrorBorder: TextFieldInputBorder(),
+            errorBorder: TextFieldInputBorder(),
+            suffixIcon: widget.isError
+                ? Icon(
+                    Icons.error,
+                    color: ErrorColor,
+                  )
+                : Icon(null),
+          ),
+          onChanged: widget.onChange,
+        ),
+      ],
     );
   }
 }

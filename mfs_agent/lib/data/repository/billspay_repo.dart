@@ -13,14 +13,13 @@ class BillPayRepo {
     return sharedPreferences.getString(AppConstants.TOKEN) ?? "";
   }
 
+  String get tempToken =>
+      "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwMTcyNzI2MjQ5MCIsImV4cCI6MTYzMDg3Nzk4OCwiaWF0IjoxNjMwODc0OTg4fQ.IvVSwDbH840VxJCmJoieJpg6BjJmCGPQfL2N81KdMDU";
   BillPayRepo({@required this.sharedPreferences, @required this.apiClient});
 
   Future<Response> getNidServicesList() async {
-    String temptoken =
-        "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwMTcyNzI2MjQ5MCIsImV4cCI6MTYzMDc3MDUyMywiaWF0IjoxNjMwNzY3NTIzfQ.205llrIoafFEfg3mXp78rYBDlfoZ9Jw6-gJoVk1XFGA";
-
     return await apiClient.getData(AppConstants.NID_SERVICES_LIST,
-        headers: {"msisdn": tempphone, 'Authorization': 'Bearer $temptoken'});
+        headers: {"msisdn": tempphone, 'Authorization': 'Bearer $tempToken'});
   }
 
   Future<Response> nidFeePayment({
@@ -30,8 +29,6 @@ class BillPayRepo {
     String pin,
     String serviceType = 'correction',
   }) async {
-    String temptoken =
-        "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwMTcyNzI2MjQ5MCIsImV4cCI6MTYzMDc3MzYyMywiaWF0IjoxNjMwNzcwNjIzfQ.KcD_-EEKO3DAAWGPlTkqoGSCqUf1-ER2uRGKd-sz3W4";
     var body = {
       nidNo: nidNo,
       correctionType: correctionType,
@@ -40,6 +37,6 @@ class BillPayRepo {
       serviceType: serviceType
     };
     return await apiClient.postData(AppConstants.NID_FEE_PAYMENT, body,
-        headers: {"msisdn": tempphone, 'Authorization': 'Bearer $temptoken'});
+        headers: {"msisdn": tempphone, 'Authorization': 'Bearer $tempToken'});
   }
 }

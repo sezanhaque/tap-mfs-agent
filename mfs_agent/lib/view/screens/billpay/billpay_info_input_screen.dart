@@ -21,20 +21,6 @@ class BillPayInfoInputScreen extends StatelessWidget {
     return SafeArea(
         child: GetBuilder<BillPayController>(builder: (billPayController) {
       return Scaffold(
-        bottomNavigationBar: BottomWidget(
-          children: [
-            Padding(
-              padding: EdgeInsets.only(
-                  bottom: SizeConfig.screenHeight * FooterTextPadding),
-              child: FooterButton(
-                title: 'next_step'.tr,
-                onPress: () {
-                  Get.toNamed(RouteHelper.getFeesInfoConfirmationScreen());
-                },
-              ),
-            ),
-          ],
-        ),
         appBar: CustomAppBar(
           title: "nid_fees".tr,
         ),
@@ -44,7 +30,7 @@ class BillPayInfoInputScreen extends StatelessWidget {
                   child: CircularProgressIndicator(),
                 ),
               )
-            : billPayController.ErrorMessage != null
+            : billPayController.ErrorMessage != ""
                 ? Text(billPayController.ErrorMessage)
                 : SingleChildScrollView(
                     child: Padding(
@@ -52,113 +38,142 @@ class BillPayInfoInputScreen extends StatelessWidget {
                           left: AppLeftPadding,
                           right: AppRightPadding,
                           top: 30),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "nid_fees".tr,
-                                style: TextStyle(
-                                    fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                              ),
-                              Container(
-                                child: Image(
-                                    image: AssetImage(ImageConstants.nid),
-                                    height: 23,
-                                    fit: BoxFit.fitHeight),
-                              ),
-                            ],
-                          ),
-                          SpaceVerticalMedium(),
-                          ShadowedTextField(
-                            ctrl: billPayController.nidNumberTextController,
-                            hintText: "nid_number".tr,
-                          ),
-                          SpaceVerticalMedium(),
-                          ShadowedDropDownField(
-                            // value: regController.regOtherInfo.shopType,
-                            list: List<DropdownMenuItem<String>>.from(
-                                billPayController.getNidServices
-                                    .map((item) => DropdownMenuItem<String>(
-                                          value: item.id.toString(),
-                                          child: Text(
-                                            item.description,
-                                            style:
-                                                TextStyle(color: Colors.black),
-                                          ),
-                                        ))),
-                            hintText: 'correction_type.tr',
-                            keyboardType: TextInputType.name,
-                            onChange: (value) {
-                              billPayController
-                                  .updateCorrectionType(int.parse(value));
-                            },
-                          ),
-                          SpaceVerticalMedium(),
-                          LayoutBuilder(
-                            builder: (BuildContext lcontext,
-                                    BoxConstraints lconstraints) =>
-                                Row(
+                      child: Form(
+                        autovalidateMode: AutovalidateMode.always,
+                        key: billPayController.formKey,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: BillUserType.values
-                                  .map((e) => ShadowedRadioButton(
-                                        width: ((lconstraints.maxWidth) / 2) -
-                                            12.5,
-                                        leadingImagePath: ImageConstants.nid,
-                                        text: e.toString().split('.')[1],
-                                        value: e.index,
-                                        groupValue: billPayController
-                                            .selectedBillUserType,
-                                        onChange: (value) {
-                                          billPayController
-                                              .updateSelectedBillUserType(
-                                                  value);
-                                        },
-                                      ))
-                                  .toList()
-                              // ShadowedRadioButton(
-                              //   width: ((lconstraints.maxWidth) / 2) - 12.5,
-                              //   leadingImagePath: ImageConstants.nid,
-                              //   text: "Self",
-                              //   value: 1,
-                              //   groupValue: 3,
-                              //   onChange: () {},
-                              // ),
-                              // ShadowedRadioButton(
-                              //   width: ((lconstraints.maxWidth) / 2) - 12.5,
-                              //   leadingImagePath: ImageConstants.nid,
-                              //   text: "Other",
-                              //   value: 3,
-                              //   groupValue: 3,
-                              //   onChange: () {},
-                              // ),
-                              // ShadowedRadioButton(
-                              //   leadingImagePath: ImageConstants.nid,
-                              //   text: "Text1",
-                              //   value: 1,
-                              //   groupValue: 3,
-                              //   onChange: () {},
-                              // ),
-                              ,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "nid_fees".tr,
+                                  style: TextStyle(
+                                      fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                                ),
+                                Container(
+                                  child: Image(
+                                      image: AssetImage(ImageConstants.nid),
+                                      height: 23,
+                                      fit: BoxFit.fitHeight),
+                                ),
+                              ],
                             ),
-                          ),
-                          SpaceVerticalMedium(),
-                          billPayController.selectedBillUserType ==
-                                  BillUserType.Other.index
-                              ? ShadowedTextField(
-                                  ctrl: billPayController
-                                      .notificationTextController,
-                                  hintText: "notification_number".tr,
-                                )
-                              : SizedBox.shrink(),
-                        ],
+                            SpaceVerticalMedium(),
+                            ShadowedTextField(
+                              validator: (value) {
+                                if (value == null || value.trim() == "")
+                                  return "Required";
+                                else
+                                  return null;
+                              },
+                              ctrl: billPayController.nidNumberTextController,
+                              hintText: "nid_number".tr,
+                            ),
+                            SpaceVerticalMedium(),
+                            ShadowedTextField(
+                              isError: true,
+                              validator: (value) {
+                                if (value == null || value.trim() == "")
+                                  return "Required";
+                                else
+                                  return null;
+                              },
+                              // ctrl: billPayController.nidNumberTextController,
+                              hintText: "nid_number".tr,
+                            ),
+                            SpaceVerticalMedium(),
+                            ShadowedDropDownField(
+                              // value: regController.regOtherInfo.shopType,
+                              list: List<DropdownMenuItem<String>>.from(
+                                  billPayController.getNidServices.map((item) =>
+                                      DropdownMenuItem<String>(
+                                        value: item.id.toString(),
+                                        child: Text(
+                                          item.description,
+                                          style: TextStyle(color: Colors.black),
+                                        ),
+                                      ))),
+                              hintText: 'correction_type.tr',
+                              keyboardType: TextInputType.name,
+                              onChange: (value) {
+                                billPayController
+                                    .updateCorrectionType(int.parse(value));
+                              },
+                            ),
+                            SpaceVerticalMedium(),
+                            LayoutBuilder(
+                              builder: (BuildContext lcontext,
+                                      BoxConstraints lconstraints) =>
+                                  Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: BillUserType.values
+                                          .map((e) => ShadowedRadioButton(
+                                                width:
+                                                    ((lconstraints.maxWidth) /
+                                                            2) -
+                                                        12.5,
+                                                leadingImagePath:
+                                                    ImageConstants.nid,
+                                                text:
+                                                    e.toString().split('.')[1],
+                                                value: e.index,
+                                                groupValue: billPayController
+                                                    .selectedBillUserType,
+                                                onChange: (value) {
+                                                  billPayController
+                                                      .updateSelectedBillUserType(
+                                                          value);
+                                                },
+                                              ))
+                                          .toList()),
+                            ),
+                            SpaceVerticalMedium(),
+                            billPayController.selectedBillUserType ==
+                                    BillUserType.Other.index
+                                ? ShadowedTextField(
+                                    validator: (value) {
+                                      if (value == null || value.trim() == "")
+                                        return "Required";
+                                      else if (value.length != 11)
+                                        return "Enter a valid phone number.";
+                                      else
+                                        return null;
+                                    },
+                                    ctrl: billPayController
+                                        .notificationTextController,
+                                    hintText: "notification_number".tr,
+                                  )
+                                : SizedBox.shrink(),
+                          ],
+                        ),
                       ),
                     ),
                   ),
+        bottomNavigationBar: billPayController.isLoading
+            ? SizedBox.shrink()
+            : BottomWidget(
+                children: [
+                  Padding(
+                    padding: EdgeInsets.only(
+                        bottom: SizeConfig.screenHeight * FooterTextPadding),
+                    child: FooterButton(
+                      title: 'next_step'.tr,
+                      onPress: billPayController.formKey.currentState != null &&
+                              billPayController.formKey.currentState.validate()
+                          ? () {
+                              Get.toNamed(
+                                  RouteHelper.getFeesInfoConfirmationScreen());
+                            }
+                          : null,
+                    ),
+                  ),
+                ],
+              ),
       );
     }));
   }
