@@ -34,38 +34,25 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
 
   void startTimer() {
     const oneSec = const Duration(seconds: 1);
-    _timer = Timer.periodic(
+    _timer = new Timer.periodic(
       oneSec,
-      (_timer) => {
-        if (_start < 1)
+      (Timer timer) => {
+        if (mounted)
           {
-            _timer.cancel(),
-            setState(() {
-              isTimeOut = false;
-              _start = 0;
-              isValid = false;
-              isSuccess = false;
-            })
+            setState(
+              () {
+                if (_start < 1) {
+                  timer.cancel();
+                  isTimeOut = false;
+                  _start = 20;
+                  isValid = false;
+                  isSuccess = false;
+                } else {
+                  _start = _start - 1;
+                }
+              },
+            )
           }
-        else
-          {
-            setState(() {
-              _start = _start - 1;
-            })
-          }
-        // setState(
-        //   () {
-        //     if (_start < 1) {
-        //       _timer.cancel();
-        //       isTimeOut = false;
-        //       _start = 20;
-        //       isValid = false;
-        //       isSuccess = false;
-        //     } else {
-        //       _start = _start - 1;
-        //     }
-        //   },
-        // )
       },
     );
   }
