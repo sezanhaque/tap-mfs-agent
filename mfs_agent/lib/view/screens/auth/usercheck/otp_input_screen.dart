@@ -62,9 +62,9 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
 
   @override
   void dispose() {
-    super.dispose();
     ctrl1.dispose();
     _timer.cancel();
+    super.dispose();
   }
 
   @override

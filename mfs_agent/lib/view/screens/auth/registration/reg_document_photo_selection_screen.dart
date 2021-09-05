@@ -234,10 +234,12 @@ class RegDocumentPhotoSelectionScreen extends StatelessWidget {
                               height: 100,
                             ),
                             SizedBox(
-                              child: CircularProgressIndicator(
-                                strokeWidth: 8,
-                                color: PrimaryColor,
-                                value: null,
+                              child: Center(
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 8,
+                                  color: PrimaryColor,
+                                  value: null,
+                                ),
                               ),
                               width: 200,
                               height: 200,

@@ -99,9 +99,9 @@ class RegistrationRepo {
     // send
     var response = await request.send();
 
-    //print("nid header => " + request.headers.toString());
-    //print("nid fields => " + request.fields.toString());
-    //print("nid response => " + await response.stream.bytesToString());
+    print("nid header => " + request.headers.toString());
+    print("nid fields => " + request.fields.toString());
+    print("nid response => " + response.statusCode.toString());
 
     return response;
   }
@@ -123,7 +123,7 @@ class RegistrationRepo {
   ) async {
     Map<String, String> headers = {
       "Accept": "application/json",
-      "Authorization": "Bearer $token",
+      /*"Authorization": "Bearer $token",*/
       'msisdn': userPhoneNumber,
       'requestTime': DateTime.now().millisecondsSinceEpoch.toString(),
       'Content-Type': 'multipart/form-data',
@@ -187,23 +187,23 @@ class RegistrationRepo {
         'nid_present_address': nidInfo.address ?? "",
         'nid_front_image_name': nidInfo.idFrontName ?? "",
         'nid_back_image_name': nidInfo.idBackName ?? "",
-        'agent_gender': gender,
-        'agent_nominee': nominee,
-        'agent_nominee_relation': nomineeRelation,
-        'shop_name': otherInfo.shopName,
-        'shop_type': otherInfo.shopType,
-        'division': otherInfo.division,
-        'district': otherInfo.district,
-        'upazila': otherInfo.upazilla,
-        'union': otherInfo.unionName,
+        'agent_gender': gender?? "",
+        'agent_nominee': nominee??"",
+        'agent_nominee_relation': nomineeRelation??"",
+        'shop_name': otherInfo.shopName??"",
+        'shop_type': otherInfo.shopType??"",
+        'division': otherInfo.division??"",
+        'district': otherInfo.district??"",
+        'upazila': otherInfo.upazilla??"",
+        'union': otherInfo.unionName??"",
         'nid_spouse_name': nidInfo.spouseName ?? "",
         'agent_first_name': "",
         'agent_last_name': "",
         'agent_wallet_pin': base64.encode(utf8.encode(pin)),
         'agent_occupation': "Business",
-        'agent_operator_name': mno,
-        'agent_trade_license_number': otherInfo.tradeLicenceNumber,
-        'agent_tin_number': otherInfo.tinNumber,
+        'agent_operator_name': mno??"",
+        'agent_trade_license_number': otherInfo.tradeLicenceNumber??"",
+        'agent_tin_number': otherInfo.tinNumber??"",
       });
 
     request.headers.addAll(headers);
@@ -213,7 +213,13 @@ class RegistrationRepo {
     request.files.add(agentSelfieMultipart);
     request.fields.addAll(_fields);
 
+    print("document header => " + request.headers.toString());
+    print("document fields => " + request.fields.toString());
+    print("document files => " + request.files.toString());
+
     var response = await request.send();
+
+    print("document response => " + response.statusCode.toString());
 
     return response;
   }

@@ -113,6 +113,8 @@ class RegistrationController extends GetxController implements GetxService {
     bool _isSuccess;
     if (response.statusCode == 200) {
       Map map = jsonDecode(await response.stream.bytesToString());
+      print("nid response after decode => " + map.toString());
+
       try {
         nidInfoModel = NidInfoModel.fromJson(map["data"]);
       } catch (e) {
@@ -157,6 +159,8 @@ class RegistrationController extends GetxController implements GetxService {
     bool _isSuccess;
     if (response.statusCode == 200) {
       Map map = jsonDecode(await response.stream.bytesToString());
+      print("document response after decode => " + map.toString());
+
       try {
         String message = map["message"];
         showCustomSnackBar(message, isError: false);
