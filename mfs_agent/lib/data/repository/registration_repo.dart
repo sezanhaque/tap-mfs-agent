@@ -9,6 +9,7 @@ import 'package:mfs_agent/data/api/api_client.dart';
 import 'package:mfs_agent/models/nid_info_model.dart';
 import 'package:mfs_agent/models/reg_other_info_model.dart';
 import 'package:mfs_agent/util/app_constants.dart';
+import 'package:mfs_agent/util/date_time_util.dart';
 import 'package:path/path.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -179,7 +180,7 @@ class RegistrationRepo {
       _fields.addAll(<String, String>{
         'agent_number': userPhoneNumber,
         'nid_no': nidInfo.nidNo ?? "",
-        'nid_dob': nidInfo.dob ?? "",
+        'nid_dob': DateTimeUtil.formatDate(nidInfo.dob, DateTimeUtil.DATE_FORMAT_1),
         'nid_name_en': nidInfo.applicantNameEng ?? "",
         'nid_name_bn': nidInfo.applicantNameBen ?? "",
         'nid_father_name': nidInfo.fatherName ?? "",

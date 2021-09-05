@@ -86,11 +86,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                                 userStatusController.pin.value.length == 6
                             ? () {
                                 userStatusController
-                                    .validateOtp(
-                                        userStatusController
-                                            .pin.value, //getOtp(),
-                                        userStatusController.otpReferenceId,
-                                        userStatusController.mobileNumber.value)
+                                    .validateOtp()
                                     .then((status) async {
                                   if (status.isSuccess) {
                                     Get.toNamed(
@@ -218,8 +214,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                         fontSize: 18,
                         onPress: () {
                           userStatusController
-                              .generateOtp(AppConstants.getDeviceTypeString(),
-                                  userStatusController.mobileNumber.value)
+                              .generateOtp()
                               .then((status) async {
                             if (status.isSuccess) {
                               setState(() {

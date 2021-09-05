@@ -26,14 +26,14 @@ class AppConstants {
 
   static const String NID_UPLOAD_URI = '/nidUpload';
   static const String REG_AGENT_URI = '/agent_registration_kyc';
-  static const String CUSTOMER_PHOTO_UPLOAD_URI = '/ekyc_verify';
 
   static const String BALANCE_CHECK = '/check_balance';
 
   static const String PIN_UPDATE = '/update_pin';
 
   static const String CUSTOMER_CHECK_URI = "/checkUser";
-  static const String CUSTOMER_REGISTRATION_URI = '/async_registration';
+  static const String CUSTOMER_PHOTO_UPLOAD_URI = '/ekyc_verify';
+  static const String CUSTOMER_REGISTRATION_URI = '/user_basic_registration';
 
   //old Project API URLS
   static const String CONFIG_URI = '/api/v1/config';
@@ -86,8 +86,10 @@ class AppConstants {
 
   static const String CUSTOMER_CARE_NUMBER = "16733";
 
-  static const String USER_STATUS_FOUND = "FOUND";
+  static const String USER_STATUS_PRESENT = "PRESENT";
   static const String USER_STATUS_NOT_FOUND = "NOTFOUND";
+  static const String VERIFICATION_STATUS_NOT_FOUND = "NOTFOUND";
+  static const String VERIFICATION_STATUS_PENDING = "PENDING";
 
   static const String FROM_CUSTOMER_REG_FIRST_STEP = "cust_reg_first_step";
   static const String FROM_CUSTOMER_REG_SECOND_STEP = "cust_reg_second_step";

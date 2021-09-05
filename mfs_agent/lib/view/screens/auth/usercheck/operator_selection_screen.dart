@@ -41,8 +41,7 @@ class _OperatorSelectionScreenState extends State<OperatorSelectionScreen> {
                         title: 'next_step'.tr,
                         onPress: () {
                           userStatusController
-                              .generateOtp(AppConstants.getDeviceTypeString(),
-                                  userStatusController.mobileNumber.value)
+                              .generateOtp()
                               .then((status) async {
                             if (status.isSuccess) {
                               Get.toNamed(RouteHelper.getOtpInputRoute());

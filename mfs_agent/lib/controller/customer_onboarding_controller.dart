@@ -10,6 +10,7 @@ import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/customer_onboarding_repo.dart';
 import 'package:mfs_agent/models/nid_info_model.dart';
 import 'package:mfs_agent/models/reg_other_info_model.dart';
+import 'package:mfs_agent/util/date_time_util.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 
 class CustomerOnboardingController extends GetxController
@@ -136,7 +137,7 @@ class CustomerOnboardingController extends GetxController
       lastName,
       gender,
       "GENERAL",
-      dob,
+      DateTimeUtil.formatDateToString(DateTime.now(), DateTimeUtil.DATE_FORMAT_1),
       occupation,
       mno,
     );

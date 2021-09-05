@@ -10,7 +10,6 @@ import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
@@ -44,21 +43,7 @@ class RegCircularSuccessScreen extends StatelessWidget {
                   child: FooterButton(
                     title: buttonTitle,
                     onPress: () {
-                      if (AppConstants.FROM_REG_FIRST_STEP == fromPage) {
-                        controller
-                            .login(
-                          controller.getUserMobileNumber(),
-                          userPin,
-                        )
-                            .then((status) async {
-                          if (status.isSuccess) {
-                            Get.offAllNamed(
-                                RouteHelper.getRegSecondStepStartScreen());
-                          } else {
-                            showCustomSnackBar(status.message);
-                          }
-                        });
-                      } else if (AppConstants.FROM_REG_SECOND_STEP == fromPage)
+                      if (AppConstants.FROM_REG_SECOND_STEP == fromPage)
                         Get.toNamed(RouteHelper.getNidInfoRoute());
                     },
                   ),
