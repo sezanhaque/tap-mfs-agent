@@ -40,12 +40,11 @@ class UserStatusController extends GetxController implements GetxService {
       saveUserMno();
       /*userStatusRepo.saveUserToken(response.body["token"]);
       await userStatusRepo.updateToken();*/
-      responseModel = ResponseModel(true, 'successful');
+      responseModel =
+          ResponseModel(true, response?.body["message"] ?? 'Successful');
     } else {
       isExistingUser = false;
-      String message = response.body["message"];
-      if (message == null || message.isEmpty) message = response.statusText;
-      responseModel = ResponseModel(false, message);
+      responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
     }
     _isLoading = false;
     update();
@@ -63,9 +62,10 @@ class UserStatusController extends GetxController implements GetxService {
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       otpReferenceId = response.body["otpReferenceId"];
-      responseModel = ResponseModel(true, 'successful');
+      responseModel =
+          ResponseModel(true, response?.body["message"] ?? 'Successful');
     } else {
-      responseModel = ResponseModel(false, response.body["message"]);
+      responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
     }
     _isLoading = false;
     update();
@@ -84,9 +84,9 @@ class UserStatusController extends GetxController implements GetxService {
 
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      responseModel = ResponseModel(true, 'Successful');
+      responseModel = ResponseModel(true, response?.body["message"] ?? "");
     } else {
-      responseModel = ResponseModel(false, response.body["message"]);
+      responseModel = ResponseModel(false, response?.statusText) ?? "Failed!";
     }
     _isLoading = false;
     update();
@@ -104,9 +104,9 @@ class UserStatusController extends GetxController implements GetxService {
         await userStatusRepo.verifyToken(email, _verificationCode);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      responseModel = ResponseModel(true, response.body["message"]);
+      responseModel = ResponseModel(true, response?.body["message"] ?? "Successful");
     } else {
-      responseModel = ResponseModel(false, response.statusText);
+      responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
     }
     _isLoading = false;
     update();

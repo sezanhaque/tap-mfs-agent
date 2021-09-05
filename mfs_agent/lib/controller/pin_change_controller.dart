@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/menu_repo.dart';
-import 'package:mfs_agent/util/app_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PinChangeController extends GetxController implements GetxService {
@@ -36,9 +35,10 @@ class PinChangeController extends GetxController implements GetxService {
     Response response = await menuRepo.pinUpdate(currentPin, newPin);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      responseModel = ResponseModel(true, 'successful');
+      responseModel =
+          ResponseModel(true, response?.body["message"] ?? "Successful");
     } else {
-      responseModel = ResponseModel(false, response.body["message"]);
+      responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
     }
     _isLoading = false;
     update();
@@ -59,11 +59,11 @@ class PinChangeController extends GetxController implements GetxService {
     }
   }
 
-  // bool isLoggedIn() {
-  //   return signInRepo.isLoggedIn();
-  // }
+// bool isLoggedIn() {
+//   return signInRepo.isLoggedIn();
+// }
 
-  // String getUserToken() {
-  //   return signInRepo.getUserToken();
-  // }
+// String getUserToken() {
+//   return signInRepo.getUserToken();
+// }
 }

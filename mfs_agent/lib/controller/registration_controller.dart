@@ -111,10 +111,11 @@ class RegistrationController extends GetxController implements GetxService {
     _isLoading = false;
 
     bool _isSuccess;
-    if (response.statusCode == 200) {
-      Map map = jsonDecode(await response.stream.bytesToString());
-      print("nid response after decode => " + map.toString());
 
+    Map map = jsonDecode(await response.stream.bytesToString());
+    print("nid response after decode => " + map.toString());
+
+    if (response.statusCode == 200) {
       try {
         nidInfoModel = NidInfoModel.fromJson(map["data"]);
       } catch (e) {
@@ -157,10 +158,10 @@ class RegistrationController extends GetxController implements GetxService {
     _isLoading = false;
 
     bool _isSuccess;
-    if (response.statusCode == 200) {
-      Map map = jsonDecode(await response.stream.bytesToString());
-      print("document response after decode => " + map.toString());
+    Map map = jsonDecode(await response.stream.bytesToString());
+    print("document response after decode => " + map.toString());
 
+    if (response.statusCode == 200) {
       try {
         String message = map["message"];
         showCustomSnackBar(message, isError: false);
@@ -169,9 +170,12 @@ class RegistrationController extends GetxController implements GetxService {
       }
       _isSuccess = true;
     } else {
-      ApiChecker.checkApi(Response(
+      ApiChecker.checkApi(
+        Response(
           statusCode: response.statusCode,
-          statusText: '${response.statusCode} ${response.reasonPhrase}'));
+          statusText: '${response.statusCode} ${response.reasonPhrase}',
+        ),
+      );
       showCustomSnackBar(response.reasonPhrase, isError: true);
       _isSuccess = false;
     }

@@ -38,11 +38,10 @@ class SignInController extends GetxController implements GetxService {
         responseModel = ResponseModel(
             false, 'Agent not verified. Please contact customer care.');
       else
-        responseModel = ResponseModel(true, 'Successful');
+        responseModel =
+            ResponseModel(true, response.body["message"] ?? 'Successful');
     } else {
-      String message = response.body["message"];
-      if (message == null || message.isEmpty) message = response.statusText;
-      responseModel = ResponseModel(false, message);
+      responseModel = ResponseModel(false, response.statusText ?? "Failed!");
     }
     _isLoading = false;
     update();
@@ -57,9 +56,10 @@ class SignInController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       signInRepo.saveUserToken(response.body["jwt"]);
       saveUserMobileNumber(mobileNumber);
-      responseModel = ResponseModel(true, 'Successful');
+      responseModel =
+          ResponseModel(true, response?.body["message"] ?? 'Successful');
     } else {
-      responseModel = ResponseModel(false, response.body["message"]);
+      responseModel = ResponseModel(false, response?.statusText ?? 'Failed');
     }
     _isLoading = false;
     update();

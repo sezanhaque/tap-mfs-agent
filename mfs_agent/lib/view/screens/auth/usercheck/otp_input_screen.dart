@@ -7,7 +7,6 @@ import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
@@ -37,27 +36,28 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
     _timer = new Timer.periodic(
       oneSec,
       (Timer timer) => {
-        setState(
-          () {
-            if (_start < 1) {
-              timer.cancel();
-              isTimeOut = false;
-              _start = 20;
-              isValid = false;
-              isSuccess = false;
-            } else {
-              _start = _start - 1;
-            }
-          },
-        )
+        if (mounted)
+          setState(
+            () {
+              if (_start < 1) {
+                timer.cancel();
+                isTimeOut = false;
+                _start = 20;
+                isValid = false;
+                isSuccess = false;
+              } else {
+                _start = _start - 1;
+              }
+            },
+          )
       },
     );
   }
 
   @override
   void initState() {
-    super.initState();
     startTimer();
+    super.initState();
   }
 
   @override

@@ -70,9 +70,9 @@ class CustomerOnboardingController extends GetxController
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       isExistingUser = response.body["userStatus"];
-      responseModel = ResponseModel(true, 'successful');
+      responseModel = ResponseModel(true, response.body["message"] ?? 'successful');
     } else {
-      responseModel = ResponseModel(false, response.statusText);
+      responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
     }
     _isLoading = false;
     update();
@@ -87,9 +87,9 @@ class CustomerOnboardingController extends GetxController
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       otpReferenceId = response.body["otpReferenceId"];
-      responseModel = ResponseModel(true, 'successful');
+      responseModel = ResponseModel(true, response.body["message"] ?? 'Successful');
     } else {
-      responseModel = ResponseModel(false, response.body["message"]);
+      responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
     }
     _isLoading = false;
     update();
@@ -105,9 +105,9 @@ class CustomerOnboardingController extends GetxController
     if (response.statusCode == 200) {
       /*userStatusRepo.saveUserToken(response.body["token"]);
       await userStatusRepo.updateToken();*/
-      responseModel = ResponseModel(true, 'successful');
+      responseModel = ResponseModel(true, response.body["message"] ?? 'Successful');
     } else {
-      responseModel = ResponseModel(false, response.body["message"]);
+      responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
     }
     _isLoading = false;
     update();
@@ -179,8 +179,10 @@ class CustomerOnboardingController extends GetxController
     _isLoading = false;
 
     bool _isSuccess;
+    Map map = jsonDecode(await response.stream.bytesToString());
+    print("Customer NID response after decode => " + map.toString());
+
     if (response.statusCode == 200) {
-      Map map = jsonDecode(await response.stream.bytesToString());
       try {
         nidInfoModel = NidInfoModel.fromJson(map["data"]);
       } catch (e) {
@@ -215,8 +217,10 @@ class CustomerOnboardingController extends GetxController
     _isLoading = false;
 
     bool _isSuccess;
+    Map map = jsonDecode(await response.stream.bytesToString());
+    print("document response after decode => " + map.toString());
+
     if (response.statusCode == 200) {
-      Map map = jsonDecode(await response.stream.bytesToString());
       try {
         String message = map["message"];
         showCustomSnackBar(message, isError: false);
