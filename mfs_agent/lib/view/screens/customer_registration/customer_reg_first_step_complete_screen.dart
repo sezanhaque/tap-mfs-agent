@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/image_constants.dart';
@@ -11,8 +12,8 @@ import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/icon_text.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
-class CustomerRegistrationCompleteScreen extends StatelessWidget {
-  CustomerRegistrationCompleteScreen({Key key}) : super(key: key);
+class CustomerRegFirstStepCompleteScreen extends StatelessWidget {
+  CustomerRegFirstStepCompleteScreen({Key key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +30,11 @@ class CustomerRegistrationCompleteScreen extends StatelessWidget {
                       bottom: SizeConfig.screenHeight * FooterTextPadding),
                   child: FooterButton(
                     title: 'complete_reg'.tr,
-                    onPress: () {},
+                    onPress: () {
+                      Get.toNamed(
+                        RouteHelper.getCustomerRegNidInstructionRoute(),
+                      );
+                    },
                   ),
                 ),
                 Padding(
@@ -39,7 +44,9 @@ class CustomerRegistrationCompleteScreen extends StatelessWidget {
                     title: 'home'.tr,
                     textColor: PrimaryColor,
                     color: Colors.white,
-                    onPress: () {},
+                    onPress: () {
+                      Get.offAllNamed(RouteHelper.getDashboardRoute());
+                    },
                   ),
                 ),
               ],

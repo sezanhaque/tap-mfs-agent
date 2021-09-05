@@ -66,10 +66,11 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                               if (_isSuccess) {
                                 Get.toNamed(
                                   RouteHelper.getRegSuccessScreenRoute(
-                                      'reg_second_step_success_msg'.tr,
-                                      'next_step'.tr,
-                                      AppConstants.FROM_REG_SECOND_STEP,
-                                      ""),
+                                    'reg_second_step_success_msg'.tr,
+                                    'next_step'.tr,
+                                    AppConstants.FROM_REG_SECOND_STEP,
+                                    "",
+                                  ),
                                 );
                               } else
                                 Get.toNamed(
@@ -81,13 +82,9 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                                 );
                             } else if (AppConstants.REG_IMAGE_TYPE_SELFIE ==
                                 imageType) {
-                              bool _isSuccess =
-                                  await regController.uploadSelfiePhoto();
-                              if (_isSuccess) {
-                                Get.toNamed(
-                                  RouteHelper.getOtherInformationRoute(),
-                                );
-                              }
+                              Get.toNamed(
+                                RouteHelper.getOtherInformationRoute(),
+                              );
                             } else if (AppConstants.REG_IMAGE_TYPE_SHOP ==
                                 imageType) {
                               Get.back();
@@ -198,6 +195,8 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                   )
                 : Center(
                     child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         SizedBox(
                           height: 100,
@@ -212,11 +211,14 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                           height: 200,
                         ),
                         SizedBox(
-                          height: 40,
+                          height: 100,
                         ),
                         Text(
                           "agent_nid_being_verified".tr,
-                          style: TextStyle(fontSize: 18.0),
+                          style: TextStyle(
+                            fontSize: 18.0,
+                            color: Colors.white,
+                          ),
                           textAlign: TextAlign.center,
                         ),
                       ],

@@ -52,8 +52,7 @@ class RegDocumentPhotoSelectionScreen extends StatelessWidget {
                     children: [
                       FooterButton(
                         title: 'next_step'.tr,
-                        onPress: () {
-                          //todo call the upload API here, after success route to
+                        onPress: () async {
                           if (AppConstants.REG_IMAGE_TYPE_TRADE_LICENSE ==
                               imageType) {
                             Get.toNamed(
@@ -65,8 +64,12 @@ class RegDocumentPhotoSelectionScreen extends StatelessWidget {
                                 RouteHelper.getRegDocumentPhotoSelectionRoute(
                                     AppConstants.REG_IMAGE_TYPE_SHOP));
                           } else {
-                            Get.toNamed(
-                                RouteHelper.getRegistrationCompleteRoute());
+                            bool _isSuccess = await regController.uploadData();
+                            if (_isSuccess) {
+                              Get.offAllNamed(
+                                RouteHelper.getRegistrationCompleteRoute(),
+                              );
+                            }
                           }
                         },
                       ),
@@ -83,133 +86,175 @@ class RegDocumentPhotoSelectionScreen extends StatelessWidget {
                     right: AppRightPadding,
                     top: 20,
                   ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          CustomIconButton(
-                            icon: Icons.arrow_back,
-                          ),
-                          TitleText(
-                            textAlign: TextAlign.right,
-                            text: 'Step 3/5',
-                          )
-                        ],
-                      ),
-                      SizedBox(
-                        height: 20,
-                      ),
-                      Text(
-                        pageTitle,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.w300,
-                          //color: SubTextColor,
-                        ),
-                      ),
-                      SizedBox(
-                        height: 20,
-                      ),
-                      Obx(
-                        () => ImageUpload(
-                          onClick: () async {
-                            final ImagePicker _picker = ImagePicker();
-                            // Pick an image
-                            final XFile image = await _picker.pickImage(
-                                source: ImageSource.gallery);
+                  child: !regController.isLoading
+                      ? Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                CustomIconButton(
+                                  icon: Icons.arrow_back,
+                                ),
+                                TitleText(
+                                  textAlign: TextAlign.right,
+                                  text: 'Step 3/5',
+                                )
+                              ],
+                            ),
+                            SizedBox(
+                              height: 20,
+                            ),
+                            Text(
+                              pageTitle,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 22,
+                                fontWeight: FontWeight.w300,
+                                //color: SubTextColor,
+                              ),
+                            ),
+                            SizedBox(
+                              height: 20,
+                            ),
+                            Obx(
+                              () => ImageUpload(
+                                onClick: () async {
+                                  final ImagePicker _picker = ImagePicker();
+                                  // Pick an image
+                                  final XFile image = await _picker.pickImage(
+                                      source: ImageSource.gallery);
 
-                            if (AppConstants.REG_IMAGE_TYPE_TRADE_LICENSE ==
-                                imageType) {
-                              regController.tradeLicenseImageFile =
-                                  File(image.path);
-                              regController.isTlSelectedFromGallery.value =
-                                  true;
-                              regController.isTlSelectedFromCamera.value =
-                                  false;
-                            } else if (AppConstants.REG_IMAGE_TYPE_TIN_CERT ==
-                                imageType) {
-                              regController.tinImageFile = File(image.path);
-                              regController.isTinSelectedFromGallery.value =
-                                  true;
-                              regController.isTinSelectedFromCamera.value =
-                                  false;
-                            } else {
-                              regController.shopImageFile = File(image.path);
-                              regController.isShopSelectedFromGallery.value =
-                                  true;
-                              regController.isShopSelectedFromCamera.value =
-                                  false;
-                            }
-                          },
-                          btnText: AppConstants.REG_IMAGE_TYPE_TRADE_LICENSE ==
-                                  imageType
-                              ? (regController.isTlSelectedFromGallery.value
-                                  ? 'done_successfully'.tr
-                                  : 'select_from_gallery'.tr)
-                              : AppConstants.REG_IMAGE_TYPE_TIN_CERT ==
-                                      imageType
-                                  ? (regController
-                                          .isTinSelectedFromGallery.value
-                                      ? 'done_successfully'.tr
-                                      : 'select_from_gallery'.tr)
-                                  : (regController
-                                          .isShopSelectedFromGallery.value
-                                      ? 'done_successfully'.tr
-                                      : 'select_from_gallery'.tr),
-                          bgColor: BtnDisableColor,
-                          icon: Icons.image,
+                                  if (AppConstants
+                                          .REG_IMAGE_TYPE_TRADE_LICENSE ==
+                                      imageType) {
+                                    regController.tradeLicenseImageFile =
+                                        File(image.path);
+                                    regController
+                                        .isTlSelectedFromGallery.value = true;
+                                    regController.isTlSelectedFromCamera.value =
+                                        false;
+                                  } else if (AppConstants
+                                          .REG_IMAGE_TYPE_TIN_CERT ==
+                                      imageType) {
+                                    regController.tinImageFile =
+                                        File(image.path);
+                                    regController
+                                        .isTinSelectedFromGallery.value = true;
+                                    regController
+                                        .isTinSelectedFromCamera.value = false;
+                                  } else {
+                                    regController.shopImageFile =
+                                        File(image.path);
+                                    regController
+                                        .isShopSelectedFromGallery.value = true;
+                                    regController
+                                        .isShopSelectedFromCamera.value = false;
+                                  }
+                                },
+                                btnText: AppConstants
+                                            .REG_IMAGE_TYPE_TRADE_LICENSE ==
+                                        imageType
+                                    ? (regController
+                                            .isTlSelectedFromGallery.value
+                                        ? 'done_successfully'.tr
+                                        : 'select_from_gallery'.tr)
+                                    : AppConstants.REG_IMAGE_TYPE_TIN_CERT ==
+                                            imageType
+                                        ? (regController
+                                                .isTinSelectedFromGallery.value
+                                            ? 'done_successfully'.tr
+                                            : 'select_from_gallery'.tr)
+                                        : (regController
+                                                .isShopSelectedFromGallery.value
+                                            ? 'done_successfully'.tr
+                                            : 'select_from_gallery'.tr),
+                                bgColor: BtnDisableColor,
+                                icon: Icons.image,
+                              ),
+                            ),
+                            SizedBox(
+                              height: 40,
+                            ),
+                            Obx(
+                              () => ImageUpload(
+                                onClick: () {
+                                  if (AppConstants
+                                              .REG_IMAGE_TYPE_TRADE_LICENSE ==
+                                          imageType ||
+                                      AppConstants.REG_IMAGE_TYPE_TIN_CERT ==
+                                          imageType) {
+                                    Get.toNamed(
+                                        RouteHelper.getRegDocumentCameraRoute(
+                                            imageType));
+                                  } else {
+                                    Get.toNamed(
+                                        RouteHelper.getRegShopCameraRoute());
+                                  }
+                                },
+                                btnText: AppConstants
+                                            .REG_IMAGE_TYPE_TRADE_LICENSE ==
+                                        imageType
+                                    ? (regController
+                                            .isTlSelectedFromCamera.value
+                                        ? 'done_successfully'.tr
+                                        : 'capture_photo'.tr)
+                                    : AppConstants.REG_IMAGE_TYPE_TIN_CERT ==
+                                            imageType
+                                        ? (regController
+                                                .isTinSelectedFromCamera.value
+                                            ? 'done_successfully'.tr
+                                            : 'capture_photo'.tr)
+                                        : (regController
+                                                .isShopSelectedFromCamera.value
+                                            ? 'done_successfully'.tr
+                                            : 'capture_photo'.tr),
+                                bgColor: ImageBgColor,
+                                icon: Icons.camera_alt,
+                              ),
+                            ),
+                            SizedBox(
+                              height: 40,
+                            ),
+                            TitleText(
+                              text: pageFooter,
+                              fontSize: 16,
+                              color: SubTextColor,
+                              textAlign: TextAlign.center,
+                            )
+                          ],
+                        )
+                      : Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            SizedBox(
+                              height: 100,
+                            ),
+                            SizedBox(
+                              child: CircularProgressIndicator(
+                                strokeWidth: 8,
+                                color: PrimaryColor,
+                                value: null,
+                              ),
+                              width: 200,
+                              height: 200,
+                            ),
+                            SizedBox(
+                              height: 100,
+                            ),
+                            Text(
+                              "uploading_data".tr,
+                              style: TextStyle(
+                                fontSize: 18.0,
+                                color: Colors.white,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
                         ),
-                      ),
-                      SizedBox(
-                        height: 40,
-                      ),
-                      Obx(
-                        () => ImageUpload(
-                          onClick: () {
-                            if (AppConstants.REG_IMAGE_TYPE_TRADE_LICENSE ==
-                                    imageType ||
-                                AppConstants.REG_IMAGE_TYPE_TIN_CERT ==
-                                    imageType) {
-                              Get.toNamed(RouteHelper.getRegDocumentCameraRoute(
-                                  imageType));
-                            } else {
-                              Get.toNamed(RouteHelper.getRegShopCameraRoute());
-                            }
-                          },
-                          btnText: AppConstants.REG_IMAGE_TYPE_TRADE_LICENSE ==
-                                  imageType
-                              ? (regController.isTlSelectedFromCamera.value
-                                  ? 'done_successfully'.tr
-                                  : 'capture_photo'.tr)
-                              : AppConstants.REG_IMAGE_TYPE_TIN_CERT ==
-                                      imageType
-                                  ? (regController.isTinSelectedFromCamera.value
-                                      ? 'done_successfully'.tr
-                                      : 'capture_photo'.tr)
-                                  : (regController
-                                          .isShopSelectedFromCamera.value
-                                      ? 'done_successfully'.tr
-                                      : 'capture_photo'.tr),
-                          bgColor: ImageBgColor,
-                          icon: Icons.camera_alt,
-                        ),
-                      ),
-                      SizedBox(
-                        height: 40,
-                      ),
-                      TitleText(
-                        text: pageFooter,
-                        fontSize: 16,
-                        color: SubTextColor,
-                        textAlign: TextAlign.center,
-                      )
-                    ],
-                  ),
                 ),
               ),
             ),

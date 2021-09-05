@@ -14,23 +14,26 @@ class AppConstants {
   /*for mock test test  ae API bad*/
   static const String BASE_URL =
       //"https://api.bdkepler.com/api_middleware-0.0.1-RELEASE"; -> live
-      "https://mwstaging.tadlbd.com/api_middleware-0.0.1-TESTING";
+      "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING";
 
   //"http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT";
 
-  static const String USER_STATUS_CHECK_URI = "/checkUser";
+  static const String REG_USER_PRESENCE_CHECK_URI = "/user_presence?userNumber=";
   static const String GENERATE_OTP_URI = "/generate-otp";
   static const String VALIDATE_OTP_URI = "/validate-otp";
 
   static const String LOGIN_URI = '/login';
 
-  static const String REGISTRATION_URI = '/async_registration';
   static const String NID_UPLOAD_URI = '/nidUpload';
-  static const String SELFIE_UPLOAD_URI = '/ekyc_verify';
+  static const String REG_AGENT_URI = '/agent_registration_kyc';
+  static const String CUSTOMER_PHOTO_UPLOAD_URI = '/ekyc_verify';
 
   static const String BALANCE_CHECK = '/check_balance';
 
   static const String PIN_UPDATE = '/update_pin';
+
+  static const String CUSTOMER_CHECK_URI = "/checkUser";
+  static const String CUSTOMER_REGISTRATION_URI = '/async_registration';
 
   //old Project API URLS
   static const String CONFIG_URI = '/api/v1/config';
@@ -71,6 +74,7 @@ class AppConstants {
 
   static const String REGISTRATION_SERVICE_NAME = "REGISTRATION";
   static const String REG_IMAGE_TYPE_SELFIE = "selfie-image";
+  static const String REG_IMAGE_TYPE_CUSTOMER = "customer-image";
   static const String REG_IMAGE_TYPE_NID_FRONT = "nid-front-image";
   static const String REG_IMAGE_TYPE_NID_BACK = "nid-back-image";
   static const String REG_IMAGE_TYPE_TRADE_LICENSE = "trade-license-image";
@@ -81,6 +85,12 @@ class AppConstants {
   static const String FROM_REG_SECOND_STEP = "reg_second_step";
 
   static const String CUSTOMER_CARE_NUMBER = "16733";
+
+  static const String USER_STATUS_FOUND = "FOUND";
+  static const String USER_STATUS_NOT_FOUND = "NOTFOUND";
+
+  static const String FROM_CUSTOMER_REG_FIRST_STEP = "cust_reg_first_step";
+  static const String FROM_CUSTOMER_REG_SECOND_STEP = "cust_reg_second_step";
 
   static List<LanguageModel> languages = [
     LanguageModel(

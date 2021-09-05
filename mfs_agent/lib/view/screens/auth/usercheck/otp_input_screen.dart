@@ -37,22 +37,19 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
     _timer = new Timer.periodic(
       oneSec,
       (Timer timer) => {
-        if (mounted)
-          {
-            setState(
-              () {
-                if (_start < 1) {
-                  timer.cancel();
-                  isTimeOut = false;
-                  _start = 20;
-                  isValid = false;
-                  isSuccess = false;
-                } else {
-                  _start = _start - 1;
-                }
-              },
-            )
-          }
+        setState(
+          () {
+            if (_start < 1) {
+              timer.cancel();
+              isTimeOut = false;
+              _start = 20;
+              isValid = false;
+              isSuccess = false;
+            } else {
+              _start = _start - 1;
+            }
+          },
+        )
       },
     );
   }
@@ -140,7 +137,8 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                   PinCodeTextField(
                     appContext: context,
                     length: 6,
-                    obscureText: false, //controller.obscurePin.value,
+                    obscureText: false,
+                    //controller.obscurePin.value,
                     animationType: AnimationType.fade,
                     pinTheme: PinTheme(
                       shape: PinCodeFieldShape.box,
