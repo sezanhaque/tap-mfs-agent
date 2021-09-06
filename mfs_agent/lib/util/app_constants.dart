@@ -5,35 +5,29 @@ import 'package:mfs_agent/util/image_constants.dart';
 class AppConstants {
   static const String APP_NAME = 'TAP Agent';
 
-  /*For Live API*/
-  //static const String BASE_URL = "https://api.bdkepler.com/api_middleware-0.0.1-RELEASE/";
-
-  /*for developer test- stage*/
-  //static const String BASE_URL = "https://mwstaging.tadlbd.com/api_middleware-0.0.1-TESTING/";
-
-  /*for mock test test  ae API bad*/
   static const String BASE_URL =
-      //"https://api.bdkepler.com/api_middleware-0.0.1-RELEASE"; -> live
-      "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING";
+      "https://mwstaging.tadlbd.com";
 
-  //"http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT";
+  static const String AGENT_MIDDLEWARE = "/agent_middleware-0.0.1-TESTING";
+  static const String API_MIDDLEWARE = "/api_middleware-0.0.1-TESTING";
 
-  static const String REG_USER_PRESENCE_CHECK_URI = "/user_presence?userNumber=";
-  static const String GENERATE_OTP_URI = "/generate-otp";
-  static const String VALIDATE_OTP_URI = "/validate-otp";
+  static const String REG_USER_PRESENCE_CHECK_URI = AGENT_MIDDLEWARE + "/user_presence?userNumber=";
+  static const String GENERATE_OTP_URI =  AGENT_MIDDLEWARE + "/generate-otp";
+  static const String VALIDATE_OTP_URI =  AGENT_MIDDLEWARE + "/validate-otp";
 
-  static const String LOGIN_URI = '/login';
+  static const String LOGIN_URI =  AGENT_MIDDLEWARE + '/login';
 
-  static const String NID_UPLOAD_URI = '/nidUpload';
-  static const String REG_AGENT_URI = '/agent_registration_kyc';
+  static const String AGENT_NID_UPLOAD_URI = AGENT_MIDDLEWARE +  '/nidUpload';
+  static const String REG_AGENT_URI = AGENT_MIDDLEWARE +  '/agent_registration_kyc';
 
-  static const String BALANCE_CHECK = '/check_balance';
+  static const String BALANCE_CHECK =  AGENT_MIDDLEWARE + '/check_balance';
 
-  static const String PIN_UPDATE = '/update_pin';
+  static const String PIN_UPDATE =  AGENT_MIDDLEWARE + '/update_pin';
 
-  static const String CUSTOMER_CHECK_URI = "/checkUser";
-  static const String CUSTOMER_PHOTO_UPLOAD_URI = '/ekyc_verify';
-  static const String CUSTOMER_REGISTRATION_URI = '/user_basic_registration';
+  static const String CUSTOMER_CHECK_URI =  API_MIDDLEWARE + "/checkUser";
+  static const String CUSTOMER_NID_UPLOAD_URI = AGENT_MIDDLEWARE +  '/nidUpload';
+  static const String CUSTOMER_PHOTO_UPLOAD_URI = AGENT_MIDDLEWARE +  '/ekyc_verify';
+  static const String CUSTOMER_REGISTRATION_URI =  AGENT_MIDDLEWARE + '/user_basic_registration';
 
   //old Project API URLS
   static const String CONFIG_URI = '/api/v1/config';

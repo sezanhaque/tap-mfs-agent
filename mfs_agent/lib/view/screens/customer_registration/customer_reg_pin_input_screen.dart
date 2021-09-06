@@ -34,7 +34,7 @@ class _CustomerRegPinInputScreenState extends State<CustomerRegPinInputScreen> {
 
   @override
   void dispose() {
-    ctrl1.dispose();
+    //ctrl1.dispose();
     super.dispose();
   }
 
@@ -75,7 +75,7 @@ class _CustomerRegPinInputScreenState extends State<CustomerRegPinInputScreen> {
                                         ),
                                       );
                                     } else {
-                                      Get.offAllNamed(
+                                      Get.toNamed(
                                         RouteHelper.getTechnicalErrorRoute(
                                           'customer_reg_first_step_failed_msg'
                                               .tr,

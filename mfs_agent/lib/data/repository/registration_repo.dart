@@ -67,7 +67,7 @@ class RegistrationRepo {
     };
 
     var uri =
-        Uri.parse('${AppConstants.BASE_URL}${AppConstants.NID_UPLOAD_URI}');
+        Uri.parse('${AppConstants.BASE_URL}${AppConstants.AGENT_NID_UPLOAD_URI}');
 
     // create multipart request
     var request = new http.MultipartRequest("POST", uri);

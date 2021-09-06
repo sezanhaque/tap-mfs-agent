@@ -102,7 +102,7 @@ class CustomerOnboardingRepo {
     String customerPhoneNumber,
   ) async {
     var uri =
-        Uri.parse('${AppConstants.BASE_URL}${AppConstants.NID_UPLOAD_URI}');
+        Uri.parse('${AppConstants.BASE_URL}${AppConstants.CUSTOMER_NID_UPLOAD_URI}');
 
     var request = new http.MultipartRequest("POST", uri);
 
