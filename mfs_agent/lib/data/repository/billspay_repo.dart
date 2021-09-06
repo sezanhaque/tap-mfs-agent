@@ -4,6 +4,9 @@ import 'package:mfs_agent/data/api/api_client.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+String get tempToken =>
+    "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwMTcyNzI2MjQ5MCIsImV4cCI6MTYzMDk2NjAxOCwiaWF0IjoxNjMwOTYzMDE4fQ.Ux-Zkf3Jpqn3CoXeKebXFAqjNXMOwRWBR5ogpS83WW4";
+
 class BillPayRepo {
   final ApiClient apiClient;
   final SharedPreferences sharedPreferences;
@@ -13,12 +16,26 @@ class BillPayRepo {
     return sharedPreferences.getString(AppConstants.TOKEN) ?? "";
   }
 
-  String get tempToken =>
-      "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwMTcyNzI2MjQ5MCIsImV4cCI6MTYzMDg3Nzk4OCwiaWF0IjoxNjMwODc0OTg4fQ.IvVSwDbH840VxJCmJoieJpg6BjJmCGPQfL2N81KdMDU";
   BillPayRepo({@required this.sharedPreferences, @required this.apiClient});
 
   Future<Response> getNidServicesList() async {
     return await apiClient.getData(AppConstants.NID_SERVICES_LIST,
+        headers: {"msisdn": tempphone, 'Authorization': 'Bearer $tempToken'});
+  }
+
+  Future<Response> getPaymentChange(
+      {transactionType,
+      amount,
+      toUserNumber,
+      fromUserNumber = 01704320043}) async {
+    var body = {
+      "fromUserNumber": fromUserNumber,
+      "toUserNumber": toUserNumber,
+      "transactionType": transactionType,
+      "amount": amount
+    };
+
+    return await apiClient.postData(AppConstants.BILL_CHARGE, body,
         headers: {"msisdn": tempphone, 'Authorization': 'Bearer $tempToken'});
   }
 

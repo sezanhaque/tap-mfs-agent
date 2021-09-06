@@ -32,7 +32,7 @@ class BillPaySubmitScreen extends StatelessWidget {
                   // shape: BoxShape.circle,
                   borderRadius: BorderRadius.all(Radius.circular(100)),
                   border: Border.all(width: 1, color: SubTextColor)),
-              child: SliderButton(
+              child: !controller.pinValid? SizedBox.shrink() : SliderButton(
                 dismissible: false,
                 backgroundColor: Colors.white,
                 shimmer: false,
@@ -84,119 +84,143 @@ class BillPaySubmitScreen extends StatelessWidget {
           ),
         ),
         appBar: CustomAppBar(title: "NID Fees"),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.only(
-                left: AppLeftPadding, right: AppRightPadding, top: 30),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                  child: Text(
-                    "লেনদেনের বিবরণী",
-                    style:
-                        TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
-                  ),
+        body: controller.isLoading
+            ? Container(
+                child: Center(
+                  child: CircularProgressIndicator(),
                 ),
-                SpaceVerticalMedium(),
-                CardWrap(
-                  cardWidth: double.maxFinite,
-                  color: COLOR_INPUT_TEXT_BACKGROUND,
-                  child: Padding(
-                    padding: const EdgeInsets.all(15.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "NID Fees:",
-                          style: TextStyle(
-                              fontSize: Dimensions.FONT_SIZE_SMALL,
-                              color: PrimaryColor),
-                        ),
-                        Text(
-                          "NID Number: ${controller.nidNumberTextController.text}",
-                          style:
-                              TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                        ),
-                        Text(
-                          "Correction Type: ${controller.selectedCorrectionType.description}",
-                          style:
-                              TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                        ),
-                      ],
+              )
+            : controller.ErrorMessage != ""
+                ? Container(
+                    child: Center(
+                        child: Text(
+                    controller.ErrorMessage,
+                    style: TextStyle(color: ErrorColor),
+                  )))
+                : SingleChildScrollView(
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                          left: AppLeftPadding,
+                          right: AppRightPadding,
+                          top: 30),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Center(
+                            child: Text(
+                              "লেনদেনের বিবরণী",
+                              style: TextStyle(
+                                  fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
+                            ),
+                          ),
+                          SpaceVerticalMedium(),
+                          CardWrap(
+                            cardWidth: double.maxFinite,
+                            color: COLOR_INPUT_TEXT_BACKGROUND,
+                            child: Padding(
+                              padding: const EdgeInsets.all(15.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "NID Fees:",
+                                    style: TextStyle(
+                                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                                        color: PrimaryColor),
+                                  ),
+                                  Text(
+                                    "NID Number: ${controller.nidNumberTextController.text}",
+                                    style: TextStyle(
+                                        fontSize: Dimensions.FONT_SIZE_SMALL),
+                                  ),
+                                  Text(
+                                    "Correction Type: ${controller.selectedCorrectionType.description}",
+                                    style: TextStyle(
+                                        fontSize: Dimensions.FONT_SIZE_SMALL),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          SpaceVerticalMedium(),
+                          Row(
+                            children: [
+                              InfoCell(
+                                  title: "অ্যামাউণ্ট",
+                                  text:
+                                      "৳ ${controller.ammountTextController.text}"),
+                              SpaceHorizontalMedium(),
+                              InfoCell(
+                                  title: "কমিশন",
+                                  text: controller.chargeAmount.toString()),
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              InfoCell(
+                                  title: "টোটাল অ্যামাউণ্ট",
+                                  text:
+                                      "৳ ${double.parse(controller.ammountTextController.text) + controller.chargeAmount}"),
+                              SpaceHorizontalMedium(),
+                              InfoCell(
+                                  title: "বর্তমান ব্যালেন্স",
+                                  text: controller.walletBanance.toString()),
+                            ],
+                          ),
+                          SpaceVerticalMedium(),
+                          Center(
+                            child: Text(
+                              "সঠিকভাবে আপনার পিন নাম্বার লিখুন",
+                            ),
+                          ),
+                          SpaceVerticalMedium(),
+                          PinCodeTextField(
+                            appContext: context,
+                            length: 4,
+                            // obscureText: signinController.obscurePin.value,
+                            animationType: AnimationType.fade,
+                            pinTheme: PinTheme(
+                              shape: PinCodeFieldShape.box,
+                              borderRadius: BorderRadius.circular(5),
+                              fieldHeight: SizeConfig.screenHeight * 0.07,
+                              fieldWidth:
+                                  (SizeConfig.screenWidth - (40 + 120)) / 4,
+                              activeColor: Colors.grey.withOpacity(.5),
+                              selectedColor: PrimaryColor,
+                              inactiveColor: Colors.grey.withOpacity(.5),
+                              inactiveFillColor: Colors.white,
+                              activeFillColor: Colors.white,
+                              selectedFillColor: Colors.white,
+                            ),
+                            animationDuration: Duration(milliseconds: 300),
+                            backgroundColor: Colors.white,
+                            enableActiveFill: true,
+
+                            keyboardType: TextInputType.number,
+                            boxShadows: [ShadowMedium],
+                            //errorAnimationController: errorController,
+                            // controller: ctrl1,
+                            onCompleted: (v) {
+                              print("Completed");
+                              controller.pinValid = true;
+                            },
+                            onChanged: (value) {
+                              print(value);
+                              controller.pinValid = false;
+                              controller.userPinInput = int.parse(value);
+                            },
+                            beforeTextPaste: (text) {
+                              print("Allowing to paste $text");
+                              //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
+                              //but you can show anything you want here, like your pop up saying wrong paste format or etc
+                              return false;
+                            },
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                SpaceVerticalMedium(),
-                Row(
-                  children: [
-                    InfoCell(
-                        title: "অ্যামাউণ্ট",
-                        text: "৳ ${controller.ammountTextController.text}"),
-                    SpaceHorizontalMedium(),
-                    InfoCell(title: "কমিশন", text: "-"),
-                  ],
-                ),
-                Row(
-                  children: [
-                    InfoCell(
-                        title: "টোটাল অ্যামাউণ্ট",
-                        text: "৳ ${controller.ammountTextController.text}"),
-                    SpaceHorizontalMedium(),
-                    InfoCell(title: "কমিশন", text: "-"),
-                  ],
-                ),
-                SpaceVerticalMedium(),
-                Center(
-                  child: Text(
-                    "সঠিকভাবে আপনার পিন নাম্বার লিখুন",
-                  ),
-                ),
-                SpaceVerticalMedium(),
-                PinCodeTextField(
-                  appContext: context,
-                  length: 4,
-                  // obscureText: signinController.obscurePin.value,
-                  animationType: AnimationType.fade,
-                  pinTheme: PinTheme(
-                    shape: PinCodeFieldShape.box,
-                    borderRadius: BorderRadius.circular(5),
-                    fieldHeight: SizeConfig.screenHeight * 0.07,
-                    fieldWidth: (SizeConfig.screenWidth - (40 + 120)) / 4,
-                    activeColor: Colors.grey.withOpacity(.5),
-                    selectedColor: PrimaryColor,
-                    inactiveColor: Colors.grey.withOpacity(.5),
-                    inactiveFillColor: Colors.white,
-                    activeFillColor: Colors.white,
-                    selectedFillColor: Colors.white,
-                  ),
-                  animationDuration: Duration(milliseconds: 300),
-                  backgroundColor: Colors.white,
-                  enableActiveFill: true,
-
-                  keyboardType: TextInputType.number,
-                  boxShadows: [ShadowMedium],
-                  //errorAnimationController: errorController,
-                  // controller: ctrl1,
-                  onCompleted: (v) {
-                    print("Completed");
-                  },
-                  onChanged: (value) {
-                    print(value);
-                    controller.userPinInput = int.parse(value);
-                  },
-                  beforeTextPaste: (text) {
-                    print("Allowing to paste $text");
-                    //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
-                    //but you can show anything you want here, like your pop up saying wrong paste format or etc
-                    return false;
-                  },
-                ),
-              ],
-            ),
-          ),
-        ),
       );
     }));
   }

@@ -26,8 +26,9 @@ class BillPayInfoConfirmScreen extends StatelessWidget {
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
                 title: 'next_step'.tr,
-                onPress: () =>
-                    Get.toNamed(RouteHelper.getBillAmountInputScreen()),
+                onPress: () {
+                  Get.toNamed(RouteHelper.getBillAmountInputScreen());
+                },
               ),
             ),
           ],

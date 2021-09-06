@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 
@@ -11,6 +12,7 @@ class ShadowedTextField extends StatefulWidget {
   bool isError;
   bool canEdit;
   Function validator;
+  String formControlName;
 
   ShadowedTextField({
     this.hintText,
@@ -21,6 +23,7 @@ class ShadowedTextField extends StatefulWidget {
     this.isError = false,
     this.canEdit = true,
     this.validator,
+    this.formControlName = '',
     Key key,
   }) : super(key: key);
 
@@ -49,7 +52,8 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
             ],
           ),
         ),
-        TextFormField(
+        FormBuilderTextField(
+          name: widget.formControlName,
           validator: widget.validator,
           //keyboardAppearance: Brightness.dark,
           controller: widget.ctrl,

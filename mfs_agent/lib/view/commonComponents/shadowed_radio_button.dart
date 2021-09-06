@@ -28,30 +28,28 @@ class ShadowedRadioButton extends StatefulWidget {
 class _ShadowedRadioButtonState extends State<ShadowedRadioButton> {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.all(15),
-      height: 48,
-      width: widget.width,
-      decoration: BoxDecoration(
-        color: widget.value == widget.groupValue
-            ? Colors.tealAccent
-            : Colors.white,
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(TextFieldBorderRadious),
-          bottom: Radius.circular(TextFieldBorderRadious),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: TextFieldBorderColor.withOpacity(.5),
-            blurRadius: 1,
-            offset: const Offset(2, 2),
+    return GestureDetector(
+      onTap: () => widget.onChange(widget.value),
+      child: Container(
+        padding: EdgeInsets.all(15),
+        height: 48,
+        width: widget.width,
+        decoration: BoxDecoration(
+          color: widget.value == widget.groupValue
+              ? Colors.tealAccent
+              : Colors.white,
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(TextFieldBorderRadious),
+            bottom: Radius.circular(TextFieldBorderRadious),
           ),
-        ],
-      ),
-      child: GestureDetector(
-        onTap: () {
-          widget.onChange(widget.value);
-        },
+          boxShadow: [
+            BoxShadow(
+              color: TextFieldBorderColor.withOpacity(.5),
+              blurRadius: 1,
+              offset: const Offset(2, 2),
+            ),
+          ],
+        ),
         child: Row(
           // mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [

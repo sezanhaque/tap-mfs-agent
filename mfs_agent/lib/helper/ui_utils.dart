@@ -22,6 +22,7 @@ const TextStyle TextFieldPlaceholderStyle = TextStyle(
     fontWeight: FontWeight.w400);
 const double TextfieldHorizontalPadding = 10;
 const double TextfieldVerticalPadding = 17;
+const double DropdownVerticalPadding = 13;
 const double TextFieldBorderRadious = 10.0;
 
 const double SvgIconHeight = 18;

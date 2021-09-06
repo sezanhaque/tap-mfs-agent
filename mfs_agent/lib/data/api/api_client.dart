@@ -1,9 +1,9 @@
-import 'package:mfs_agent/data/model/response/error_response.dart';
-import 'package:mfs_agent/util/app_constants.dart';
+import 'package:flutter/foundation.dart' as Foundation;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mfs_agent/data/model/response/error_response.dart';
+import 'package:mfs_agent/util/app_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:flutter/foundation.dart' as Foundation;
 
 class ApiClient extends GetConnect implements GetxService {
   final String appBaseUrl;
@@ -23,8 +23,12 @@ class ApiClient extends GetConnect implements GetxService {
     };
   }
 
-  Future<Response> getData(String uri, {Map<String, dynamic> query, String contentType,
-    Map<String, String> headers, Function(dynamic) decoder,
+  Future<Response> getData(
+    String uri, {
+    Map<String, dynamic> query,
+    String contentType,
+    Map<String, String> headers,
+    Function(dynamic) decoder,
   }) async {
     try {
       Response response = await get(
@@ -35,11 +39,12 @@ class ApiClient extends GetConnect implements GetxService {
         decoder: decoder,
       );
       response = handleResponse(response);
-      if(Foundation.kDebugMode) {
+      if (Foundation.kDebugMode) {
         print('====> GetX Call: $uri\nToken: $token');
         print("====> Query $query");
         print("====> Header ${headers ?? mainHeaders}");
-        print('====> GetX Response: [${response.statusCode}] $uri\n${response.body}');
+        print(
+            '====> GetX Response: [${response.statusCode}] $uri\n${response.body}');
       }
       return response;
     } catch (e) {
@@ -47,16 +52,23 @@ class ApiClient extends GetConnect implements GetxService {
     }
   }
 
-  Future<Response> postData(String uri, dynamic body, {Map<String, dynamic> query, String contentType,
-    Map<String, String> headers, Function(dynamic) decoder, Function(double) uploadProgress,
+  Future<Response> postData(
+    String uri,
+    dynamic body, {
+    Map<String, dynamic> query,
+    String contentType,
+    Map<String, String> headers,
+    Function(dynamic) decoder,
+    Function(double) uploadProgress,
   }) async {
     try {
-      if(Foundation.kDebugMode) {
+      if (Foundation.kDebugMode) {
         print('====> GetX Call: $uri\nToken: $token');
         print('====> GetX Body: $body');
       }
       Response response = await post(
-        uri, body,
+        uri,
+        body,
         query: query,
         contentType: contentType,
         headers: headers ?? mainHeaders,
@@ -64,34 +76,9 @@ class ApiClient extends GetConnect implements GetxService {
         uploadProgress: uploadProgress,
       );
       response = handleResponse(response);
-      if(Foundation.kDebugMode) {
-        print('====> GetX Response: [${response.statusCode}] $uri\n${response.body}');
-      }
-      return response;
-    }catch (e) {
-      return Response(statusCode: 1, statusText: e.toString());
-    }
-  }
-
-  Future<Response> putData(String uri, dynamic body, {Map<String, dynamic> query, String contentType,
-    Map<String, String> headers, Function(dynamic) decoder, Function(double) uploadProgress,
-  }) async {
-    try {
-      if(Foundation.kDebugMode) {
-        print('====> GetX Call: $uri\nToken: $token');
-        print('====> GetX Body: $body');
-      }
-      Response response = await put(
-        uri, body,
-        query: query,
-        contentType: contentType,
-        headers: headers ?? mainHeaders,
-        decoder: decoder,
-        uploadProgress: uploadProgress,
-      );
-      response = handleResponse(response);
-      if(Foundation.kDebugMode) {
-        print('====> GetX Response: [${response.statusCode}] $uri\n${response.body}');
+      if (Foundation.kDebugMode) {
+        print(
+            '====> GetX Response: [${response.statusCode}] $uri\n${response.body}');
       }
       return response;
     } catch (e) {
@@ -99,11 +86,49 @@ class ApiClient extends GetConnect implements GetxService {
     }
   }
 
-  Future<Response> deleteData(String uri, {Map<String, dynamic> query, String contentType,
-    Map<String, String> headers, Function(dynamic) decoder,
+  Future<Response> putData(
+    String uri,
+    dynamic body, {
+    Map<String, dynamic> query,
+    String contentType,
+    Map<String, String> headers,
+    Function(dynamic) decoder,
+    Function(double) uploadProgress,
   }) async {
     try {
-      if(Foundation.kDebugMode) {
+      if (Foundation.kDebugMode) {
+        print('====> GetX Call: $uri\nToken: $token');
+        print('====> GetX Body: $body');
+      }
+      Response response = await put(
+        uri,
+        body,
+        query: query,
+        contentType: contentType,
+        headers: headers ?? mainHeaders,
+        decoder: decoder,
+        uploadProgress: uploadProgress,
+      );
+      response = handleResponse(response);
+      if (Foundation.kDebugMode) {
+        print(
+            '====> GetX Response: [${response.statusCode}] $uri\n${response.body}');
+      }
+      return response;
+    } catch (e) {
+      return Response(statusCode: 1, statusText: e.toString());
+    }
+  }
+
+  Future<Response> deleteData(
+    String uri, {
+    Map<String, dynamic> query,
+    String contentType,
+    Map<String, String> headers,
+    Function(dynamic) decoder,
+  }) async {
+    try {
+      if (Foundation.kDebugMode) {
         print('====> GetX Call: $uri\nToken: $token');
       }
       Response response = await delete(
@@ -114,8 +139,9 @@ class ApiClient extends GetConnect implements GetxService {
         decoder: decoder,
       );
       response = handleResponse(response);
-      if(Foundation.kDebugMode) {
-        print('====> GetX Response: [${response.statusCode}] $uri\n${response.body}');
+      if (Foundation.kDebugMode) {
+        print(
+            '====> GetX Response: [${response.statusCode}] $uri\n${response.body}');
       }
       return response;
     } catch (e) {
@@ -125,15 +151,26 @@ class ApiClient extends GetConnect implements GetxService {
 
   Response handleResponse(Response response) {
     Response _response = response;
-    if(_response.hasError && _response.body != null && _response.body is !String) {
-      if(_response.body.toString().startsWith('{errors: [{code:')) {
+    if (_response.hasError &&
+        _response.body != null &&
+        _response.body is! String) {
+      if (_response.body.toString().startsWith('{errors: [{code:')) {
         ErrorResponse _errorResponse = ErrorResponse.fromJson(_response.body);
-        _response = Response(statusCode: _response.statusCode, body: _response.body, statusText: _errorResponse.errors[0].message);
-      }else if(_response.body.toString().startsWith('{message')) {
-        _response = Response(statusCode: _response.statusCode, body: _response.body, statusText: _response.body['message']);
+        _response = Response(
+            statusCode: _response.statusCode,
+            body: _response.body,
+            statusText: _errorResponse.errors[0].message);
+      } else if (_response.body.toString().startsWith('{message')) {
+        _response = Response(
+            statusCode: _response.statusCode,
+            body: _response.body,
+            statusText: _response.body['message']);
       }
-    }else if(_response.hasError && _response.body == null) {
-      _response = Response(statusCode: 0, statusText: 'Connection to API server failed due to internet connection');
+    } else if (_response.hasError && _response.body == null) {
+      _response = Response(
+          statusCode: 0,
+          statusText:
+              'Connection to API server failed due to internet connection');
     }
     return _response;
   }

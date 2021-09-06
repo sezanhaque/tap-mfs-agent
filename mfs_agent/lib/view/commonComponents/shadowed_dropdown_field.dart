@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 
 class ShadowedDropDownField extends StatefulWidget {
@@ -11,7 +12,8 @@ class ShadowedDropDownField extends StatefulWidget {
   bool isError;
   double width;
   String value;
-
+  Function validator;
+  String formControlName;
   ShadowedDropDownField({
     this.value,
     this.list,
@@ -22,6 +24,8 @@ class ShadowedDropDownField extends StatefulWidget {
     this.width = double.infinity,
     this.keyboardType = TextInputType.number,
     this.isError = false,
+    this.formControlName,
+    this.validator,
     Key key,
   }) : super(key: key);
 
@@ -32,43 +36,52 @@ class ShadowedDropDownField extends StatefulWidget {
 class _ShadowedDropDownFieldState extends State<ShadowedDropDownField> {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 50,
-      width: widget.width,
-      decoration: BoxDecoration(
-        color: Colors.pink,
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(TextFieldBorderRadious),
-          bottom: Radius.circular(TextFieldBorderRadious),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: TextFieldBorderColor.withOpacity(.5),
-            blurRadius: 1,
-            offset: const Offset(2, 2),
+    return Stack(
+      children: [
+        Container(
+          height: 50,
+          width: widget.width,
+          decoration: BoxDecoration(
+            color: Colors.pink,
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(TextFieldBorderRadious),
+              bottom: Radius.circular(TextFieldBorderRadious),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: TextFieldBorderColor.withOpacity(.5),
+                blurRadius: 1,
+                offset: const Offset(2, 2),
+              ),
+            ],
           ),
-        ],
-      ),
-      child: DropdownButtonFormField(
-        // itemHeight: 200,
-        value: widget.value,
-        //keyboardAppearance: Brightness.dark,
-        focusNode: widget.focusNode,
-        style: TextFieldTextStyle,
-        decoration: InputDecoration(
-          filled: true,
-          fillColor: TextFieldFillColor,
-          hintText: widget.hintText,
-          hintStyle: TextFieldPlaceholderStyle,
-          contentPadding: EdgeInsets.symmetric(
-              vertical: TextfieldVerticalPadding,
-              horizontal: TextfieldHorizontalPadding),
-          focusedBorder: TextFieldInputBorder(),
-          enabledBorder: TextFieldInputBorder(),
         ),
-        onChanged: widget.onChange,
-        items: widget.list,
-      ),
+        FormBuilderDropdown(
+          name: widget.formControlName,
+          // itemHeight: 200,
+          initialValue: widget.value,
+          //keyboardAppearance: Brightness.dark,
+          focusNode: widget.focusNode,
+          style: TextFieldTextStyle,
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: TextFieldFillColor,
+            hintText: widget.hintText,
+            hintStyle: TextFieldPlaceholderStyle,
+            border: TextFieldInputBorder(),
+            contentPadding: EdgeInsets.symmetric(
+                vertical: DropdownVerticalPadding,
+                horizontal: TextfieldHorizontalPadding),
+            focusedBorder: TextFieldInputBorder(),
+            enabledBorder: TextFieldInputBorder(),
+            focusedErrorBorder: TextFieldInputBorder(),
+            errorBorder: TextFieldInputBorder(),
+          ),
+          onChanged: widget.onChange,
+          items: widget.list,
+          validator: widget.validator,
+        ),
+      ],
     );
   }
 }

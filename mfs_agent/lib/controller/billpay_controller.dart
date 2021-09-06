@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/data/model/response/nid_service_model.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/billspay_repo.dart';
+import 'package:mfs_agent/data/repository/home_repo.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/dimensions.dart';
@@ -22,13 +24,19 @@ class BillPayController extends GetxController implements GetxService {
     print('HomePageController initialized $_billType');
   }
 
-  BillPayController({@required this.billPayRepo});
+  BillPayController({@required this.billPayRepo, @required this.homeRepo});
 
-  final formKey = GlobalKey<FormState>();
+  final formKey = GlobalKey<FormBuilderState>();
   List<NidServiceModel> _nidServices;
   bool _isLoading = false;
+  bool pinValid = false;
   String ErrorMessage = "";
   int selectedBillUserType = BillUserType.Self.index;
+  FocusNode f1 = FocusNode();
+  double chargeAmount = 0;
+  double walletBanance = 0;
+  final HomeRepo homeRepo;
+
   int userPinInput;
   int _billType;
   NidServiceModel selectedCorrectionType;
@@ -38,8 +46,40 @@ class BillPayController extends GetxController implements GetxService {
       new TextEditingController(text: "");
   TextEditingController nidNumberTextController =
       new TextEditingController(text: "");
+
   bool get isLoading => _isLoading;
+
   List<NidServiceModel> get getNidServices => _nidServices;
+  bool checkFieldHasError(formControlName) {
+    if (formKey.currentState != null &&
+        formKey.currentState.fields != null &&
+        formKey.currentState.fields.containsKey(formControlName)) {
+      return formKey?.currentState?.fields[formControlName]?.hasError;
+    }
+    print('here');
+    return false;
+  }
+
+  Future<ResponseModel> checkBalanceAndFetchCharges() async {
+    update();
+    _isLoading = true;
+    List<Response> responses = await Future.wait([
+      homeRepo.balanceCheck(),
+      billPayRepo.getPaymentChange(
+          transactionType: "NID",
+          toUserNumber: "0",
+          amount: double.parse(ammountTextController.text))
+    ]);
+    if (responses.any((element) => element.statusCode != 200)) {
+      ErrorMessage = 'Something Went Wrong.';
+    } else {
+      walletBanance = responses[0].body["currentBalance"];
+      chargeAmount = responses[1].body["chargeAmount"];
+    }
+    _isLoading = false;
+    update();
+  }
+
   void _fetchNidServices() async {
     _isLoading = true;
     update();
@@ -67,8 +107,13 @@ class BillPayController extends GetxController implements GetxService {
       notificationTextController.text = "01727262490";
     } else {
       notificationTextController.text = "";
+      f1.requestFocus();
     }
     update();
+
+    print(formKey.currentState.fields);
+    // if (selectedBillUserType == BillUserType.Other.index)
+    //   formKey.currentState.fields['notificationNumber'].requestFocus();
   }
 
   void updateCorrectionType(int value) {

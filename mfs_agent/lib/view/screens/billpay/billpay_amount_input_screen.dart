@@ -26,7 +26,12 @@ class BillAmountInputScreen extends StatelessWidget {
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
                 title: 'next_step'.tr,
-                onPress: () => Get.toNamed(RouteHelper.billSubmitScreen),
+                onPress: controller.ammountTextController.text == ""
+                    ? null
+                    : () {
+                  controller.checkBalanceAndFetchCharges();
+                      Get.toNamed(RouteHelper.billSubmitScreen);
+                },
               ),
             ),
           ],
@@ -114,16 +119,33 @@ class BillAmountInputScreen extends StatelessWidget {
                       Container(
                         height: 43,
                         color: Green100,
-                        child: Row(
-                          children: [
-                            SpaceHorizontalMedium(),
-                            AmountTag(amount: 233),
-                            SpaceHorizontalMedium(),
-                            AmountTag(amount: 233),
-                            SpaceHorizontalMedium(),
-                            AmountTag(amount: 233)
-                          ],
-                        ),
+                        child: ListView(
+                            scrollDirection: Axis.horizontal,
+                            children: List.generate(
+                                5,
+                                (index) => Row(
+                                      children: [
+                                        SpaceHorizontalMedium(),
+                                        GestureDetector(
+                                          onTap: (){
+
+                                            controller.ammountTextController.text = ((index + 1) * 100.00).toString();
+                                            controller.update();
+                                          },
+                                          child: AmountTag(
+                                              amount: ((index + 1) * 100.00)),
+                                        )
+                                      ],
+                                    ))
+                            // [
+                            //   SpaceHorizontalMedium(),
+                            //   AmountTag(amount: 100),
+                            //   SpaceHorizontalMedium(),
+                            //   AmountTag(amount: 200),
+                            //   SpaceHorizontalMedium(),
+                            //   AmountTag(amount: 300)
+                            // ],
+                            ),
                       ),
                     ],
                   ),

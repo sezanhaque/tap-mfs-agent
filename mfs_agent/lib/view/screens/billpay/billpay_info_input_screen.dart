@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/billpay_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
@@ -38,7 +39,7 @@ class BillPayInfoInputScreen extends StatelessWidget {
                           left: AppLeftPadding,
                           right: AppRightPadding,
                           top: 30),
-                      child: Form(
+                      child: FormBuilder(
                         autovalidateMode: AutovalidateMode.always,
                         key: billPayController.formKey,
                         child: Column(
@@ -64,6 +65,9 @@ class BillPayInfoInputScreen extends StatelessWidget {
                             ),
                             SpaceVerticalMedium(),
                             ShadowedTextField(
+                              isError: billPayController
+                                  .checkFieldHasError('nidNumber'),
+                              formControlName: 'nidNumber',
                               validator: (value) {
                                 if (value == null || value.trim() == "")
                                   return "Required";
@@ -73,20 +77,23 @@ class BillPayInfoInputScreen extends StatelessWidget {
                               ctrl: billPayController.nidNumberTextController,
                               hintText: "nid_number".tr,
                             ),
-                            SpaceVerticalMedium(),
-                            ShadowedTextField(
-                              isError: true,
-                              validator: (value) {
-                                if (value == null || value.trim() == "")
-                                  return "Required";
-                                else
-                                  return null;
-                              },
-                              // ctrl: billPayController.nidNumberTextController,
-                              hintText: "nid_number".tr,
-                            ),
+                            // SpaceVerticalMedium(),
+                            // ShadowedTextField(
+                            //   isError: true,
+                            //   validator: (value) {
+                            //     if (value == null || value.trim() == "")
+                            //       return "Required";
+                            //     else
+                            //       return null;
+                            //   },
+                            //   // ctrl: billPayController.nidNumberTextController,
+                            //   hintText: "nid_number".tr,
+                            // ),
                             SpaceVerticalMedium(),
                             ShadowedDropDownField(
+                              validator: FormBuilderValidators.required(context,
+                                  errorText: "Required"),
+                              formControlName: 'serviceTypeSelector',
                               // value: regController.regOtherInfo.shopType,
                               list: List<DropdownMenuItem<String>>.from(
                                   billPayController.getNidServices.map((item) =>
@@ -97,7 +104,7 @@ class BillPayInfoInputScreen extends StatelessWidget {
                                           style: TextStyle(color: Colors.black),
                                         ),
                                       ))),
-                              hintText: 'correction_type.tr',
+                              hintText: 'Correction Type',
                               keyboardType: TextInputType.name,
                               onChange: (value) {
                                 billPayController
@@ -135,7 +142,14 @@ class BillPayInfoInputScreen extends StatelessWidget {
                             SpaceVerticalMedium(),
                             billPayController.selectedBillUserType ==
                                     BillUserType.Other.index
-                                ? ShadowedTextField(
+                                ?
+                                // SizedBox.shrink()
+                                ShadowedTextField(
+                                    isError:
+                                        billPayController.checkFieldHasError(
+                                            'notificationNumber'),
+                                    focusNode: billPayController.f1,
+                                    formControlName: 'notificationNumber',
                                     validator: (value) {
                                       if (value == null || value.trim() == "")
                                         return "Required";
@@ -154,7 +168,8 @@ class BillPayInfoInputScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-        bottomNavigationBar: billPayController.isLoading
+        bottomNavigationBar: billPayController.isLoading ||
+                billPayController.ErrorMessage != ""
             ? SizedBox.shrink()
             : BottomWidget(
                 children: [

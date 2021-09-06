@@ -36,7 +36,7 @@ dependencies:
   url_launcher: ^6.0.9
   slider_button: ^1.0.0
   carousel_slider: ^4.0.0
-
+  flutter_form_builder: ^6.1.0+1
 dev_dependencies:
   flutter_test:
     sdk: flutter
