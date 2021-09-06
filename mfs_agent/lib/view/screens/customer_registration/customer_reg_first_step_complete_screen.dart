@@ -107,7 +107,7 @@ class CustomerRegFirstStepCompleteScreen extends StatelessWidget {
                                 height: 10,
                               ),
                               TitleText(
-                                text: ' provide_below_info'.tr,
+                                text: 'provide_below_info'.tr,
                                 textAlign: TextAlign.center,
                                 fontSize: 14,
                               ),

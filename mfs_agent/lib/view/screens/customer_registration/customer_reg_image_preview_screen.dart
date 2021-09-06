@@ -74,11 +74,11 @@ class CustomerRegImagePreviewScreen extends StatelessWidget {
                                 );
                             } else if (AppConstants.REG_IMAGE_TYPE_CUSTOMER ==
                                 imageType) {
-                              bool _isSuccess =
-                                  await onboardController.uploadCustomerPhotoWithData();
+                              bool _isSuccess = await onboardController
+                                  .uploadCustomerPhotoWithData();
                               if (_isSuccess) {
-                                Get.toNamed(
-                                    RouteHelper.getCustomerRegSecondStepCompleteRoute());
+                                Get.toNamed(RouteHelper
+                                    .getCustomerRegSecondStepCompleteRoute());
                               } else
                                 Get.toNamed(
                                   RouteHelper.getTechnicalErrorRoute(
@@ -211,7 +211,10 @@ class CustomerRegImagePreviewScreen extends StatelessWidget {
                         ),
                         Text(
                           "agent_nid_being_verified".tr,
-                          style: TextStyle(fontSize: 18.0),
+                          style: TextStyle(
+                            fontSize: 18.0,
+                            color: Colors.white,
+                          ),
                           textAlign: TextAlign.center,
                         ),
                       ],

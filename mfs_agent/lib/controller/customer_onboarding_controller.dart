@@ -135,7 +135,7 @@ class CustomerOnboardingController extends GetxController
       pin.value,
       firstName,
       lastName,
-      gender,
+      getGenderValue(),
       "GENERAL",
       DateTimeUtil.formatDateToString(DateTime.now(), DateTimeUtil.DATE_FORMAT_1),
       occupation,

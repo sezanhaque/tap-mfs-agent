@@ -24,7 +24,7 @@ class AppConstants {
 
   static const String PIN_UPDATE =  AGENT_MIDDLEWARE + '/update_pin';
 
-  static const String CUSTOMER_CHECK_URI =  API_MIDDLEWARE + "/checkUser";
+  static const String CUSTOMER_CHECK_URI =  API_MIDDLEWARE + "/checkUser?msisdn=";
   static const String CUSTOMER_NID_UPLOAD_URI = AGENT_MIDDLEWARE +  '/nidUpload';
   static const String CUSTOMER_PHOTO_UPLOAD_URI = AGENT_MIDDLEWARE +  '/ekyc_verify';
   static const String CUSTOMER_REGISTRATION_URI =  AGENT_MIDDLEWARE + '/user_basic_registration';

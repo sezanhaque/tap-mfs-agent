@@ -23,28 +23,36 @@ class CustomerOnboardingRepo {
   });
 
   Future<Response> checkUserStatus(String phoneNumber, String operator) async {
-    return await apiClient
-        .postData(AppConstants.CUSTOMER_CHECK_URI, {}, query: {
-      "msisdn": phoneNumber,
-      /*"operator": operator,*/
-    });
+    return await apiClient.postData(
+      "${AppConstants.CUSTOMER_CHECK_URI}$phoneNumber",
+      {},
+      headers: {},
+    );
   }
 
   Future<Response> generateOtp(String deviceType, String phoneNumber) async {
-    return await apiClient.postData(AppConstants.GENERATE_OTP_URI, {
-      "serviceName": AppConstants.REGISTRATION_SERVICE_NAME,
-      "deviceType": deviceType,
-      "receiverInfo": phoneNumber,
-    });
+    return await apiClient.postData(
+      AppConstants.GENERATE_OTP_URI,
+      {
+        "serviceName": AppConstants.REGISTRATION_SERVICE_NAME,
+        "deviceType": deviceType,
+        "receiverInfo": phoneNumber,
+      },
+      headers: {},
+    );
   }
 
   Future<Response> validateOtp(
       String otp, String otpReferenceId, String phoneNumber) async {
-    return await apiClient.postData(AppConstants.VALIDATE_OTP_URI, {
-      "otp": otp,
-      "otpReferenceId": otpReferenceId,
-      "receiverInfo": phoneNumber
-    });
+    return await apiClient.postData(
+      AppConstants.VALIDATE_OTP_URI,
+      {
+        "otp": otp,
+        "otpReferenceId": otpReferenceId,
+        "receiverInfo": phoneNumber
+      },
+      headers: {},
+    );
   }
 
   Future<Response> registerCustomerFirstStep(
@@ -101,8 +109,8 @@ class CustomerOnboardingRepo {
     String agentPhoneNumber,
     String customerPhoneNumber,
   ) async {
-    var uri =
-        Uri.parse('${AppConstants.BASE_URL}${AppConstants.CUSTOMER_NID_UPLOAD_URI}');
+    var uri = Uri.parse(
+        '${AppConstants.BASE_URL}${AppConstants.CUSTOMER_NID_UPLOAD_URI}');
 
     var request = new http.MultipartRequest("POST", uri);
 
