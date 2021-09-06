@@ -1,12 +1,13 @@
 import 'package:intl/intl.dart';
 
 class DateTimeUtil {
-  static const String DATE_FORMAT_1 = "yyyy-MM-dd";
+  static const String DATE_FORMAT_1 = 'yyyy-MM-dd';
+  static const String DATE_FORMAT_2 = 'yyyy/MM/dd';
 
-  static String formatDate(String dateStr, String format) {
+  static String formatDate(String dateStr, String toFormat, String fromFormat) {
     if (dateStr.isEmpty) return "";
     try {
-      var date = DateTime.parse(dateStr);
+      var date = DateFormat(fromFormat).parse(dateStr);
       final DateFormat formatter = DateFormat(DATE_FORMAT_1);
       final String formatted = formatter.format(date);
       print(formatted);

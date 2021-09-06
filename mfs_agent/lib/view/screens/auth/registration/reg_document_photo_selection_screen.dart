@@ -66,7 +66,7 @@ class RegDocumentPhotoSelectionScreen extends StatelessWidget {
                           } else {
                             bool _isSuccess = await regController.uploadData();
                             if (_isSuccess) {
-                              Get.offAllNamed(
+                              Get.toNamed(
                                 RouteHelper.getRegistrationCompleteRoute(),
                               );
                             }
@@ -226,36 +226,36 @@ class RegDocumentPhotoSelectionScreen extends StatelessWidget {
                             )
                           ],
                         )
-                      : Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            SizedBox(
-                              height: 100,
-                            ),
-                            SizedBox(
-                              child: Center(
+                      : Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              SizedBox(
+                                height: 100,
+                              ),
+                              SizedBox(
                                 child: CircularProgressIndicator(
                                   strokeWidth: 8,
                                   color: PrimaryColor,
                                   value: null,
                                 ),
+                                width: 200,
+                                height: 200,
                               ),
-                              width: 200,
-                              height: 200,
-                            ),
-                            SizedBox(
-                              height: 100,
-                            ),
-                            Text(
-                              "uploading_data".tr,
-                              style: TextStyle(
-                                fontSize: 18.0,
-                                color: Colors.white,
+                              SizedBox(
+                                height: 100,
                               ),
-                              textAlign: TextAlign.center,
-                            ),
-                          ],
+                              Text(
+                                "uploading_data".tr,
+                                style: TextStyle(
+                                  fontSize: 18.0,
+                                  color: Colors.white,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                            ],
+                          ),
                         ),
                 ),
               ),

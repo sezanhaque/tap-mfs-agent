@@ -18,6 +18,7 @@ class RegistrationCompleteScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
+
     return SafeArea(
       child: GetBuilder<RegistrationController>(
         builder: (regController) {
