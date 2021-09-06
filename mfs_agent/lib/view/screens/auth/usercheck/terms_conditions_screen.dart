@@ -65,7 +65,7 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
                         .checkUserStatus()
                         .then((status) async {
                       if (status.isSuccess) {
-                        if (userStatusController.isExistingUser)
+                        if (userStatusController.shouldGoToSignInScreen)
                           Get.offAllNamed(
                             RouteHelper.getSignInRoute(
                               userStatusController.mobileNumber.value,

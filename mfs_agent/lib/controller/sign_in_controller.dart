@@ -35,11 +35,11 @@ class SignInController extends GetxController implements GetxService {
       String verificationStatus = response.body["verificationStatus"];
 
       if (shouldAllowLogin(userStatus, verificationStatus))
-        responseModel = ResponseModel(
-            false, 'Agent not verified. Please contact customer care.');
-      else
         responseModel =
-            ResponseModel(true, response.body["message"] ?? 'Successful');
+            ResponseModel(true, response?.body["message"] ?? 'Successful');
+      else
+      responseModel = ResponseModel(
+          false, 'Agent not verified. Please contact customer care.');
     } else {
       responseModel = ResponseModel(false, response.statusText ?? "Failed!");
     }
