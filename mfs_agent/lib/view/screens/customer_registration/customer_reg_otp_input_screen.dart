@@ -66,9 +66,9 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
 
   @override
   void dispose() {
-    ctrl1.dispose();
-    _timer.cancel();
     super.dispose();
+    //ctrl1.dispose();
+    _timer.cancel();
   }
 
   @override

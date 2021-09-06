@@ -32,8 +32,8 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
 
   @override
   void dispose() {
-    ctrl1.dispose();
     super.dispose();
+    //ctrl1.dispose();
   }
 
   @override
