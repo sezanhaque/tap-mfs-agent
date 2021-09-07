@@ -62,7 +62,7 @@ class _CustomerRegPinInputScreenState extends State<CustomerRegPinInputScreen> {
                                     * if failed, get the pin again.try
                                     * */
                                   onboardController
-                                      .registerCustomer()
+                                      .registerCustomer(AppConstants.REG_E_KYC)
                                       .then((status) async {
                                     if (status.isSuccess) {
                                       Get.toNamed(

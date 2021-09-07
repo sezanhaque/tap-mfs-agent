@@ -70,7 +70,8 @@ class CustomerOnboardingController extends GetxController
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       isExistingUser = response.body["userStatus"];
-      responseModel = ResponseModel(true, response.body["message"] ?? 'successful');
+      responseModel =
+          ResponseModel(true, response.body["message"] ?? 'successful');
     } else {
       responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
     }
@@ -87,7 +88,8 @@ class CustomerOnboardingController extends GetxController
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       otpReferenceId = response.body["otpReferenceId"];
-      responseModel = ResponseModel(true, response.body["message"] ?? 'Successful');
+      responseModel =
+          ResponseModel(true, response.body["message"] ?? 'Successful');
     } else {
       responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
     }
@@ -105,7 +107,8 @@ class CustomerOnboardingController extends GetxController
     if (response.statusCode == 200) {
       /*userStatusRepo.saveUserToken(response.body["token"]);
       await userStatusRepo.updateToken();*/
-      responseModel = ResponseModel(true, response.body["message"] ?? 'Successful');
+      responseModel =
+          ResponseModel(true, response.body["message"] ?? 'Successful');
     } else {
       responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
     }
@@ -114,7 +117,7 @@ class CustomerOnboardingController extends GetxController
     return responseModel;
   }
 
-  Future<ResponseModel> registerCustomer() async {
+  Future<ResponseModel> registerCustomer(String regType) async {
     _isLoading = true;
     update();
     String firstName;
@@ -137,9 +140,11 @@ class CustomerOnboardingController extends GetxController
       lastName,
       getGenderValue(),
       "GENERAL",
-      DateTimeUtil.formatDateToString(DateTime.now(), DateTimeUtil.DATE_FORMAT_1),
+      DateTimeUtil.formatDateToString(
+          DateTime.now(), DateTimeUtil.DATE_FORMAT_1),
       occupation,
       mno,
+      regType,
     );
     ResponseModel responseModel;
     if (response.statusCode == 200) {

@@ -43,7 +43,7 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                             );
                           else {
                             onboardController
-                                .registerCustomer()
+                                .registerCustomer(regType)
                                 .then((status) async {
                               if (status.isSuccess) {
                                 Get.toNamed(
