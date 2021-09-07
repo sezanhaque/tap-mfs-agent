@@ -91,6 +91,7 @@ class AppConstants {
 
   static const String FROM_CUSTOMER_REG_FIRST_STEP = "cust_reg_first_step";
   static const String FROM_CUSTOMER_REG_SECOND_STEP = "cust_reg_second_step";
+  static const String FROM_CUSTOMER_REG_PAPER_KYC = "cust_reg_paper_kyc";
 
   static const String REG_PAPER_KYC = "paper_kyc";
   static const String REG_E_KYC = "e_kyc";

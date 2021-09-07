@@ -37,9 +37,32 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                       FooterButton(
                         title: 'next_step'.tr,
                         onPress: () {
-                          //todo change here
-                          Get.toNamed(
-                              RouteHelper.getCustomerRegPinInputRoute());
+                          if (regType == AppConstants.REG_E_KYC)
+                            Get.toNamed(
+                              RouteHelper.getCustomerRegPinInputRoute(),
+                            );
+                          else {
+                            onboardController
+                                .registerCustomer()
+                                .then((status) async {
+                              if (status.isSuccess) {
+                                Get.toNamed(
+                                  RouteHelper
+                                      .getCustomerRegFirstStepCompleteRoute(
+                                    regType,
+                                  ),
+                                );
+                              } else {
+                                Get.toNamed(
+                                  RouteHelper.getTechnicalErrorRoute(
+                                    'customer_reg_first_step_failed_msg'.tr,
+                                    'please_try_again'.tr,
+                                    AppConstants.FROM_CUSTOMER_REG_PAPER_KYC,
+                                  ),
+                                );
+                              }
+                            });
+                          }
                         },
                       ),
                     ],

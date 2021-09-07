@@ -54,7 +54,10 @@ class TechnicalErrorScreen extends StatelessWidget {
                       RouteHelper.getCustomerRegNidCameraRoute(
                           AppConstants.REG_IMAGE_TYPE_NID_FRONT),
                     );
-                  }
+                  } else if (fromPage ==
+                      AppConstants.FROM_CUSTOMER_REG_PAPER_KYC) {
+                    Get.back();
+                  } else Get.back();
                 },
               ),
             ),
