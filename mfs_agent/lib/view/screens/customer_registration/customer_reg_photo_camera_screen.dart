@@ -27,7 +27,7 @@ class CustomerRegPhotoCameraScreen extends StatefulWidget {
 class _CustomerRegPhotoCameraScreenState extends State<CustomerRegPhotoCameraScreen> {
   CameraController _controller;
   Future<void> _initializeControllerFuture;
-  int selectedCamera = 0;
+  int selectedCamera = 1;
 
   initializeCamera(int cameraIndex) async {
     _controller = CameraController(

@@ -13,7 +13,9 @@ import 'package:mfs_agent/view/commonComponents/icon_text.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
 class CustomerRegFirstStepCompleteScreen extends StatelessWidget {
-  CustomerRegFirstStepCompleteScreen({Key key}) : super(key: key);
+  final String regType;
+
+  CustomerRegFirstStepCompleteScreen(this.regType, {Key key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

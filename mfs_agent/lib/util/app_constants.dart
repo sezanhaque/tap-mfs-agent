@@ -5,29 +5,33 @@ import 'package:mfs_agent/util/image_constants.dart';
 class AppConstants {
   static const String APP_NAME = 'TAP Agent';
 
-  static const String BASE_URL =
-      "https://mwstaging.tadlbd.com";
+  static const String BASE_URL = "https://mwstaging.tadlbd.com";
 
   static const String AGENT_MIDDLEWARE = "/agent_middleware-0.0.1-TESTING";
   static const String API_MIDDLEWARE = "/api_middleware-0.0.1-TESTING";
 
-  static const String REG_USER_PRESENCE_CHECK_URI = AGENT_MIDDLEWARE + "/user_presence?userNumber=";
-  static const String GENERATE_OTP_URI =  AGENT_MIDDLEWARE + "/generate-otp";
-  static const String VALIDATE_OTP_URI =  AGENT_MIDDLEWARE + "/validate-otp";
+  static const String REG_USER_PRESENCE_CHECK_URI =
+      AGENT_MIDDLEWARE + "/user_presence?userNumber=";
+  static const String GENERATE_OTP_URI = AGENT_MIDDLEWARE + "/generate-otp";
+  static const String VALIDATE_OTP_URI = AGENT_MIDDLEWARE + "/validate-otp";
 
-  static const String LOGIN_URI =  AGENT_MIDDLEWARE + '/login';
+  static const String LOGIN_URI = AGENT_MIDDLEWARE + '/login';
 
-  static const String AGENT_NID_UPLOAD_URI = AGENT_MIDDLEWARE +  '/nidUpload';
-  static const String REG_AGENT_URI = AGENT_MIDDLEWARE +  '/agent_registration_kyc';
+  static const String AGENT_NID_UPLOAD_URI = AGENT_MIDDLEWARE + '/nidUpload';
+  static const String REG_AGENT_URI =
+      AGENT_MIDDLEWARE + '/agent_registration_kyc';
 
-  static const String BALANCE_CHECK =  AGENT_MIDDLEWARE + '/check_balance';
+  static const String BALANCE_CHECK = AGENT_MIDDLEWARE + '/check_balance';
 
-  static const String PIN_UPDATE =  AGENT_MIDDLEWARE + '/update_pin';
+  static const String PIN_UPDATE = AGENT_MIDDLEWARE + '/update_pin';
 
-  static const String CUSTOMER_CHECK_URI =  API_MIDDLEWARE + "/checkUser?msisdn=";
-  static const String CUSTOMER_NID_UPLOAD_URI = AGENT_MIDDLEWARE +  '/nidUpload';
-  static const String CUSTOMER_PHOTO_UPLOAD_URI = AGENT_MIDDLEWARE +  '/ekyc_verify';
-  static const String CUSTOMER_REGISTRATION_URI =  AGENT_MIDDLEWARE + '/user_basic_registration';
+  static const String CUSTOMER_CHECK_URI =
+      API_MIDDLEWARE + "/checkUser?msisdn=";
+  static const String CUSTOMER_NID_UPLOAD_URI = AGENT_MIDDLEWARE + '/nidUpload';
+  static const String CUSTOMER_PHOTO_UPLOAD_URI =
+      AGENT_MIDDLEWARE + '/ekyc_verify';
+  static const String CUSTOMER_REGISTRATION_URI =
+      AGENT_MIDDLEWARE + '/user_basic_registration';
 
   //old Project API URLS
   static const String CONFIG_URI = '/api/v1/config';
@@ -87,6 +91,9 @@ class AppConstants {
 
   static const String FROM_CUSTOMER_REG_FIRST_STEP = "cust_reg_first_step";
   static const String FROM_CUSTOMER_REG_SECOND_STEP = "cust_reg_second_step";
+
+  static const String REG_PAPER_KYC = "paper_kyc";
+  static const String REG_E_KYC = "e_kyc";
 
   static List<LanguageModel> languages = [
     LanguageModel(

@@ -1,3 +1,4 @@
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
@@ -8,7 +9,6 @@ import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
-import 'package:carousel_slider/carousel_slider.dart';
 
 class CustomerRegNidInstructionsScreen extends StatefulWidget {
   CustomerRegNidInstructionsScreen({Key key}) : super(key: key);
@@ -18,7 +18,8 @@ class CustomerRegNidInstructionsScreen extends StatefulWidget {
       _CustomerRegNidInstructionsScreenState();
 }
 
-class _CustomerRegNidInstructionsScreenState extends State<CustomerRegNidInstructionsScreen> {
+class _CustomerRegNidInstructionsScreenState
+    extends State<CustomerRegNidInstructionsScreen> {
   List<List<String>> list = [
     [
       'For best result, have your ID\n on Flat Surface',
@@ -89,8 +90,10 @@ class _CustomerRegNidInstructionsScreenState extends State<CustomerRegNidInstruc
               child: FooterButton(
                 title: 'capture_photo'.tr,
                 onPress: () {
-                  Get.toNamed(RouteHelper.getCustomerRegNidCameraRoute(
-                      AppConstants.REG_IMAGE_TYPE_NID_FRONT));
+                  Get.toNamed(
+                    RouteHelper.getCustomerRegNidCameraRoute(
+                        AppConstants.REG_IMAGE_TYPE_NID_FRONT),
+                  );
                 },
               ),
             ),

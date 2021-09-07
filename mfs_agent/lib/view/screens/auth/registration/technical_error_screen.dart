@@ -49,9 +49,11 @@ class TechnicalErrorScreen extends StatelessWidget {
                       RouteHelper.getCustomerRegPinInputRoute(),
                     );
                   else if (fromPage ==
-                      AppConstants.FROM_CUSTOMER_REG_SECOND_STEP){
-                    Get.back();
-                    Get.back();
+                      AppConstants.FROM_CUSTOMER_REG_SECOND_STEP) {
+                    Get.offNamed(
+                      RouteHelper.getCustomerRegNidCameraRoute(
+                          AppConstants.REG_IMAGE_TYPE_NID_FRONT),
+                    );
                   }
                 },
               ),

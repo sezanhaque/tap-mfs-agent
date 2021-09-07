@@ -4,6 +4,7 @@ import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/common_appbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
@@ -11,7 +12,9 @@ import 'package:mfs_agent/view/commonComponents/shadowed_dropdown_field.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
 
 class CustomerRegOtherInfoScreen extends StatelessWidget {
-  const CustomerRegOtherInfoScreen({Key key}) : super(key: key);
+  final String regType;
+
+  const CustomerRegOtherInfoScreen(this.regType, {Key key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +37,7 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                       FooterButton(
                         title: 'next_step'.tr,
                         onPress: () {
+                          //todo change here
                           Get.toNamed(
                               RouteHelper.getCustomerRegPinInputRoute());
                         },
@@ -90,6 +94,20 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                               onboardController.gender = value;
                             },
                           ),
+                          isPaperKyc(regType)
+                              ? SizedBox(
+                                  height: 15,
+                                )
+                              : SizedBox.shrink(),
+                          isPaperKyc(regType)
+                              ? ShadowedTextField(
+                                  hintText: 'nid_number'.tr,
+                                  keyboardType: TextInputType.name,
+                                  onChange: (value) {
+                                    onboardController.nid = value;
+                                  },
+                                )
+                              : SizedBox.shrink(),
                           SizedBox(
                             height: 15,
                           ),
@@ -114,5 +132,12 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
         },
       ),
     );
+  }
+
+  bool isPaperKyc(String regType) {
+    if (regType == AppConstants.REG_PAPER_KYC)
+      return true;
+    else
+      return false;
   }
 }

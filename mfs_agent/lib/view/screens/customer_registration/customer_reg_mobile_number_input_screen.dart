@@ -13,7 +13,10 @@ import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
 
 class CustomerRegMobileNumberInputScreen extends StatelessWidget {
-  const CustomerRegMobileNumberInputScreen({Key key}) : super(key: key);
+  final String regType;
+
+  const CustomerRegMobileNumberInputScreen(this.regType, {Key key})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -35,14 +38,20 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                             if (onboardController.isMobileNumberValid()) {
                               onboardController
                                   .checkUserStatus(
-                                      onboardController.customerMobileNumber.value, "")
+                                      onboardController
+                                          .customerMobileNumber.value,
+                                      "")
                                   .then((status) async {
                                 if (status.isSuccess) {
                                   if (onboardController.isExistingUser)
                                     Get.dialog(ConfirmDialog());
                                   else
-                                    Get.toNamed(RouteHelper
-                                        .getCustomerRegOperatorSelectionRoute());
+                                    Get.toNamed(
+                                      RouteHelper
+                                          .getCustomerRegOperatorSelectionRoute(
+                                        regType,
+                                      ),
+                                    );
                                 } else {
                                   showCustomSnackBar(status.message);
                                 }

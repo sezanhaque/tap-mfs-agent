@@ -6,6 +6,7 @@ import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
@@ -40,7 +41,10 @@ class CustomerRegCircularSuccessScreen extends StatelessWidget {
                   child: FooterButton(
                     title: buttonTitle,
                     onPress: () {
-                      Get.toNamed(RouteHelper.getCustomerRegFirstStepCompleteRoute());
+                      Get.toNamed(
+                        RouteHelper.getCustomerRegFirstStepCompleteRoute(
+                            AppConstants.REG_E_KYC),
+                      );
                     },
                   ),
                 ),
