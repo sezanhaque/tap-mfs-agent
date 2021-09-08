@@ -23,7 +23,8 @@ class AppDialog extends StatelessWidget {
                 // alignment: Alignment.topRight,
                 child: Container(
               child: GestureDetector(
-                  onTap: () => Get.back(), child: Icon(Icons.close)),
+                  onTap: () => onClose == null ? Get.back() : onClose,
+                  child: Icon(Icons.close)),
             )),
           ),
           Padding(

@@ -14,15 +14,13 @@ class HomeRepo {
   HomeRepo({@required this.apiClient, @required this.sharedPreferences});
 
   Future<Response> balanceCheck() async {
-    // String token =  sharedPreferences.getString(AppConstants.TOKEN);
-    String token =
-        "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwMTcyNzI2MjQ5MCIsImV4cCI6MTYzMDk2NjAxOCwiaWF0IjoxNjMwOTYzMDE4fQ.Ux-Zkf3Jpqn3CoXeKebXFAqjNXMOwRWBR5ogpS83WW4";
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
     return await apiClient.postData(
       AppConstants.BALANCE_CHECK,
       {},
-      headers: {"msisdn": "01727262490", 'Authorization': 'Bearer $token'},
+      headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'},
     );
   }
 }

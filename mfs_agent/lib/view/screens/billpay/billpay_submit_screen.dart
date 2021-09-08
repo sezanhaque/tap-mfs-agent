@@ -32,54 +32,59 @@ class BillPaySubmitScreen extends StatelessWidget {
                   // shape: BoxShape.circle,
                   borderRadius: BorderRadius.all(Radius.circular(100)),
                   border: Border.all(width: 1, color: SubTextColor)),
-              child: !controller.pinValid? SizedBox.shrink() : SliderButton(
-                dismissible: false,
-                backgroundColor: Colors.white,
-                shimmer: false,
-                alignLabel: Alignment.center,
-                width: lconstraints.maxWidth,
-                boxShadow: BoxShadow(color: SubTextColor, spreadRadius: 1),
-                action: () {
-                  controller.nidFeesPayment(); // getSuccessDialog();
-                  // getErrorDialog();
+              child: !controller.pinValid
+                  ? SizedBox.shrink()
+                  : SliderButton(
+                      dismissible: false,
+                      backgroundColor: Colors.white,
+                      shimmer: false,
+                      alignLabel: Alignment.center,
+                      width: lconstraints.maxWidth,
+                      boxShadow:
+                          BoxShadow(color: SubTextColor, spreadRadius: 1),
+                      action: () {
+                        controller.nidFeesPayment(); // getSuccessDialog();
+                        // getErrorDialog();
 
-                  ///Do something here
-                  // Navigator.of(context).pop();
-                  // Get.back();
-                },
-                label: Text(
-                  "স্লাইড টু পে",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                      color: PrimaryColor,
-                      fontSize: Dimensions.FONT_SIZE_LARGE),
-                ),
-                // icon: Container(
-                //   color: Colors.pink,
-                //   child: Icon(
-                //     Icons.chevron_right,
-                //     size: 36,
-                //     color: PrimaryColor,
-                //   ),
-                // ),
-                child: Padding(
-                  padding: const EdgeInsets.all(4.0),
-                  child: Container(
-                    height: 52,
-                    width: 52,
-                    decoration: BoxDecoration(
-                        color: PrimaryColor,
-                        // shape: BoxShape.circle,
-                        borderRadius: BorderRadius.all(Radius.circular(100)),
-                        border: Border.all(width: 1, color: SubTextColor)),
-                    child: Icon(
-                      Icons.chevron_right,
-                      size: 36,
-                      color: Colors.white,
+                        ///Do something here
+                        // Navigator.of(context).pop();
+                        // Get.back();
+                      },
+                      label: Text(
+                        "স্লাইড টু পে",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: PrimaryColor,
+                            fontSize: Dimensions.FONT_SIZE_LARGE),
+                      ),
+                      // icon: Container(
+                      //   color: Colors.pink,
+                      //   child: Icon(
+                      //     Icons.chevron_right,
+                      //     size: 36,
+                      //     color: PrimaryColor,
+                      //   ),
+                      // ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(4.0),
+                        child: Container(
+                          height: 52,
+                          width: 52,
+                          decoration: BoxDecoration(
+                              color: PrimaryColor,
+                              // shape: BoxShape.circle,
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(100)),
+                              border:
+                                  Border.all(width: 1, color: SubTextColor)),
+                          child: Icon(
+                            Icons.chevron_right,
+                            size: 36,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-              ),
             ),
           ),
         ),
@@ -208,7 +213,7 @@ class BillPaySubmitScreen extends StatelessWidget {
                             onChanged: (value) {
                               print(value);
                               controller.pinValid = false;
-                              controller.userPinInput = int.parse(value);
+                              controller.userPinInput = value;
                             },
                             beforeTextPaste: (text) {
                               print("Allowing to paste $text");

@@ -21,6 +21,13 @@ class ApiClient extends GetConnect implements GetxService {
       'Content-Type': 'application/json; charset=UTF-8',
       'Authorization': 'Bearer $token'
     };
+    httpClient.addRequestModifier<void>((request) {
+      if (request.url.toString().contains('nidfeesSubmit'))
+        return request.copyWith(
+            url: Uri.parse(
+                'http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT/nid_payment'));
+      return request;
+    });
   }
 
   Future<Response> getData(
