@@ -382,7 +382,11 @@ class GridRow extends StatelessWidget {
               ],
             ),
           ),
-          onTap: () {},
+          onTap: () {
+            if(text2 =='বিল পে') {
+              Get.to(RouteHelper.getBillpayMainScreeenRoute());
+            }
+          },
         ),
       ],
     );
