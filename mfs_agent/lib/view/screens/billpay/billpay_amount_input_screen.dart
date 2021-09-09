@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/billpay_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/dimensions.dart';
@@ -16,8 +17,7 @@ class BillAmountInputScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    return SafeArea(
-        child: GetBuilder<BillPayController>(builder: (billPayController) {
+    return SafeArea(child: GetBuilder<BillPayController>(builder: (controller) {
       return Scaffold(
         bottomNavigationBar: BottomWidget(
           children: [
@@ -26,7 +26,12 @@ class BillAmountInputScreen extends StatelessWidget {
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
                 title: 'next_step'.tr,
-                onPress: () {},
+                onPress: controller.ammountTextController.text == ""
+                    ? null
+                    : () {
+                  controller.checkBalanceAndFetchCharges();
+                      Get.toNamed(RouteHelper.billSubmitScreen);
+                },
               ),
             ),
           ],
@@ -84,6 +89,8 @@ class BillAmountInputScreen extends StatelessWidget {
                                   constraints: BoxConstraints(minWidth: 4),
                                   child: IntrinsicWidth(
                                     child: TextField(
+                                      controller:
+                                          controller.ammountTextController,
                                       style: TextStyle(
                                           fontSize: Dimensions
                                               .FONT_SIZE_EXTRA_OVER_LARGE),
@@ -112,16 +119,33 @@ class BillAmountInputScreen extends StatelessWidget {
                       Container(
                         height: 43,
                         color: Green100,
-                        child: Row(
-                          children: [
-                            SpaceHorizontalMedium(),
-                            AmountTag(amount: 233),
-                            SpaceHorizontalMedium(),
-                            AmountTag(amount: 233),
-                            SpaceHorizontalMedium(),
-                            AmountTag(amount: 233)
-                          ],
-                        ),
+                        child: ListView(
+                            scrollDirection: Axis.horizontal,
+                            children: List.generate(
+                                5,
+                                (index) => Row(
+                                      children: [
+                                        SpaceHorizontalMedium(),
+                                        GestureDetector(
+                                          onTap: (){
+
+                                            controller.ammountTextController.text = ((index + 1) * 100.00).toString();
+                                            controller.update();
+                                          },
+                                          child: AmountTag(
+                                              amount: ((index + 1) * 100.00)),
+                                        )
+                                      ],
+                                    ))
+                            // [
+                            //   SpaceHorizontalMedium(),
+                            //   AmountTag(amount: 100),
+                            //   SpaceHorizontalMedium(),
+                            //   AmountTag(amount: 200),
+                            //   SpaceHorizontalMedium(),
+                            //   AmountTag(amount: 300)
+                            // ],
+                            ),
                       ),
                     ],
                   ),

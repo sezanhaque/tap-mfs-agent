@@ -1,14 +1,14 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-class CustomRadio<T> extends StatelessWidget {
+class AppRadio<T> extends StatelessWidget {
   final T value;
   final T groupValue;
   final ValueChanged<T> onChanged;
   final double width;
   final double height;
 
-  CustomRadio(
+  AppRadio(
       {this.value,
       this.groupValue,
       this.onChanged,

@@ -41,6 +41,7 @@ import 'package:mfs_agent/view/screens/customer_registration/customer_reg_photo_
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_pin_input_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_second_step_complete_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_terms_conditions_screen.dart';
+import 'package:mfs_agent/view/screens/billpay/billpay_submit_screen.dart';
 import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
 import 'package:mfs_agent/view/screens/home/notification.dart';
 import 'package:mfs_agent/view/screens/home/qrcode.dart';
@@ -123,6 +124,7 @@ class RouteHelper {
   static const String feesInfoConfirmationScreen =
       '/fees-info-confirmation-screen';
   static const String billAmountInputScreen = '/bill_amount_input_screen';
+  static const String billSubmitScreen = '/bill_submit_screen';
 
   static String getInitialRoute() => '$_initial';
 
@@ -208,6 +210,7 @@ class RouteHelper {
       '$feesInfoConfirmationScreen';
 
   static String getBillAmountInputScreen() => '$billAmountInputScreen';
+  static String getBillSubmitScreen() => '$billSubmitScreen';
 
   static String getCustomerRegMainScreenRoute() => '$_customerRegMainScreen';
 
@@ -349,6 +352,7 @@ class RouteHelper {
         name: feesInfoConfirmationScreen,
         page: () => BillPayInfoConfirmScreen()),
     GetPage(name: billAmountInputScreen, page: () => BillAmountInputScreen()),
+    GetPage(name: billSubmitScreen, page: () => BillPaySubmitScreen()),
 
     GetPage(
         name: _customerRegMainScreen,

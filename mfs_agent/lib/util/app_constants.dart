@@ -18,7 +18,8 @@ class AppConstants {
 
   //"http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT";
 
-  static const String REG_USER_PRESENCE_CHECK_URI = "/user_presence?userNumber=";
+  static const String REG_USER_PRESENCE_CHECK_URI =
+      "/user_presence?userNumber=";
   static const String GENERATE_OTP_URI = "/generate-otp";
   static const String VALIDATE_OTP_URI = "/validate-otp";
 
@@ -53,6 +54,9 @@ class AppConstants {
   static const String NOTIFICATION_URI = '/api/v1/vendor/get-notifications';
   static const String PROFILE_URI = '/api/v1/vendor/profile?token=';
   static const String UPDATE_PROFILE_URI = '/api/v1/vendor/update-profile';
+  static const String NID_SERVICES_LIST = '/nid_services';
+  static const String NID_FEE_PAYMENT = '/nid_payment';
+  static const String BILL_CHARGE = '/fee_charge';
 
   // Shared Key
   static const String USER_MOBILE_NUMBER = "user_mobile_number";

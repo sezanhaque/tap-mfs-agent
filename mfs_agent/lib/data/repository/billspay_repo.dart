@@ -1,8 +1,61 @@
 import 'package:flutter/foundation.dart';
+import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:mfs_agent/data/api/api_client.dart';
+import 'package:mfs_agent/util/app_constants.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class BillPayRepo {
   final ApiClient apiClient;
+  final SharedPreferences sharedPreferences;
 
-  BillPayRepo({@required this.apiClient});
+  String getUserToken() {
+    return sharedPreferences.getString(AppConstants.TOKEN) ?? "";
+  }
+
+  BillPayRepo({@required this.sharedPreferences, @required this.apiClient});
+
+  Future<Response> getNidServicesList() async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.getData(AppConstants.NID_SERVICES_LIST,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  Future<Response> getPaymentChange(
+      {transactionType, amount, toUserNumber}) async {
+    var body = {
+      "fromUserNumber":
+          sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER),
+      "toUserNumber": toUserNumber,
+      "transactionType": transactionType,
+      "amount": amount
+    };
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.postData(AppConstants.BILL_CHARGE, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  Future<Response> nidFeePayment({
+    String nidNo,
+    String correctionType,
+    String notificationNumber,
+    String pin,
+    int serviceType = 1,
+  }) async {
+    var body = {
+      nidNo: nidNo,
+      correctionType: correctionType,
+      notificationNumber: notificationNumber,
+      pin: pin,
+      serviceType: serviceType
+    };
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.postData('nidfeesSubmit', body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
 }
