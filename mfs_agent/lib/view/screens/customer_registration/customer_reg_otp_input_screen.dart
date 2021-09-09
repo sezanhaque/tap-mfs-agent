@@ -45,7 +45,7 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
                 if (_start < 1) {
                   timer.cancel();
                   isTimeOut = false;
-                  _start = 20;
+                  _start = 0;
                   isValid = false;
                   isSuccess = false;
                 } else {
@@ -189,15 +189,17 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
                         SizedBox(
                           width: 10,
                         ),
-                        SizedBox(
-                          height: 14,
-                          width: 14,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            valueColor:
-                                AlwaysStoppedAnimation<Color>(PrimaryColor),
-                          ),
-                        ),
+                        _start > 0
+                            ? SizedBox(
+                                height: 14,
+                                width: 14,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                      PrimaryColor),
+                                ),
+                              )
+                            : SizedBox(),
                       ],
                     ),
                     SizedBox(

@@ -41,18 +41,21 @@ class _CustomerRegOperatorSelectionScreenState
                 child: !custOnboardController.isLoading
                     ? FooterButton(
                         title: 'next_step'.tr,
-                        onPress: () {
-                          custOnboardController
-                              .generateOtp(AppConstants.getDeviceTypeString())
-                              .then((status) async {
-                            if (status.isSuccess) {
-                              Get.toNamed(
-                                  RouteHelper.getCustomerRegOtpInputRoute());
-                            } else {
-                              showCustomSnackBar(status.message);
-                            }
-                          });
-                        },
+                        onPress: selectedMnoKey == '0'
+                            ? null
+                            : () {
+                                custOnboardController
+                                    .generateOtp(
+                                        AppConstants.getDeviceTypeString())
+                                    .then((status) async {
+                                  if (status.isSuccess) {
+                                    Get.toNamed(RouteHelper
+                                        .getCustomerRegOtpInputRoute());
+                                  } else {
+                                    showCustomSnackBar(status.message);
+                                  }
+                                });
+                              },
                       )
                     : Center(child: CircularProgressIndicator()),
               );
