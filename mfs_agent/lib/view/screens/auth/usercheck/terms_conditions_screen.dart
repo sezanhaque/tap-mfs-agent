@@ -65,14 +65,15 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
                         .checkUserStatus()
                         .then((status) async {
                       if (status.isSuccess) {
-                        if (userStatusController.shouldGoToSignInScreen)
+                        if (userStatusController.shouldGoToRegistration)
+                          Get.offAllNamed(RouteHelper.getPinInputForRegRoute());
+                        else
                           Get.offAllNamed(
                             RouteHelper.getSignInRoute(
                               userStatusController.mobileNumber.value,
                             ),
                           );
-                        else
-                          Get.offAllNamed(RouteHelper.getPinInputForRegRoute());
+
                       } else {
                         showCustomSnackBar(status.message);
                       }

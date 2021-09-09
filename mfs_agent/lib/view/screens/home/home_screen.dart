@@ -6,6 +6,7 @@ import 'package:mfs_agent/helper/route_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 import 'package:mfs_agent/view/screens/home/side_menu.dart';
@@ -181,8 +182,13 @@ class HomeScreen extends StatelessWidget {
                       path1: ImageConstants.customer_reg,
                       path2: ImageConstants.cashin,
                       onTap1: () {
+                        /*Get.toNamed(
+                            RouteHelper.getCustomerRegMainScreenRoute());*/
                         Get.toNamed(
-                            RouteHelper.getCustomerRegMainScreenRoute());
+                          RouteHelper.getCustomerRegMobileNumberRoute(
+                            AppConstants.REG_E_KYC,
+                          ),
+                        );
                       },
                       onTap2: () {
                         //todo add click listener

@@ -24,7 +24,7 @@ class UserStatusController extends GetxController implements GetxService {
   var otpReferenceId = "";
 
   bool agreedToTerms = false;
-  bool shouldGoToSignInScreen;
+  bool shouldGoToRegistration;
 
   Future<ResponseModel> checkUserStatus() async {
     _isLoading = true;
@@ -35,7 +35,7 @@ class UserStatusController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       String userStatus = response.body["userStatus"];
       String verificationStatus = response.body["verificationStatus"];
-      shouldGoToSignInScreen = shouldAllowLogin(userStatus, verificationStatus);
+      shouldGoToRegistration = shouldRegisterUser(userStatus, verificationStatus);
       saveUserMobileNumber();
       saveUserMno();
       /*userStatusRepo.saveUserToken(response.body["token"]);
@@ -43,7 +43,7 @@ class UserStatusController extends GetxController implements GetxService {
       responseModel =
           ResponseModel(true, response?.body["message"] ?? 'Successful');
     } else {
-      shouldGoToSignInScreen = false;
+      shouldGoToRegistration = true;
       responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
     }
     _isLoading = false;
@@ -159,7 +159,7 @@ class UserStatusController extends GetxController implements GetxService {
     await userStatusRepo.saveUserMno(mno);
   }
 
-  bool shouldAllowLogin(String userStatus, String verificationStatus) {
-    return userStatus != AppConstants.USER_STATUS_NOT_FOUND && verificationStatus != AppConstants.VERIFICATION_STATUS_NOT_FOUND ;
+  bool shouldRegisterUser(String userStatus, String verificationStatus) {
+    return userStatus == AppConstants.USER_STATUS_NOT_FOUND && verificationStatus == AppConstants.VERIFICATION_STATUS_NOT_FOUND ;
   }
 }
