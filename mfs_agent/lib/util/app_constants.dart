@@ -10,11 +10,25 @@ class AppConstants {
   static const String AGENT_MIDDLEWARE = "/agent_middleware-0.0.1-TESTING";
   static const String API_MIDDLEWARE = "/api_middleware-0.0.1-TESTING";
 
+  //"https://api.bdkepler.com/api_middleware-0.0.1-RELEASE"; -> live
+  "
+
+  https
+
+      : //mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING
+
+  "
+
+  ;
+
+  //"http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT";
+
+  static const String REG_USER_PRESENCE_CHECK_URI =
+      "/user_presence?userNumber=";
   static const String REG_USER_PRESENCE_CHECK_URI =
       AGENT_MIDDLEWARE + "/user_presence?userNumber=";
   static const String GENERATE_OTP_URI = AGENT_MIDDLEWARE + "/generate-otp";
   static const String VALIDATE_OTP_URI = AGENT_MIDDLEWARE + "/validate-otp";
-
   static const String LOGIN_URI = AGENT_MIDDLEWARE + '/login';
 
   static const String AGENT_NID_UPLOAD_URI = AGENT_MIDDLEWARE + '/nidUpload';
@@ -32,6 +46,10 @@ class AppConstants {
       AGENT_MIDDLEWARE + '/ekyc_verify';
   static const String CUSTOMER_REGISTRATION_URI =
       AGENT_MIDDLEWARE + '/user_basic_registration';
+
+  static const String NID_SERVICES_LIST = AGENT_MIDDLEWARE + '/nid_services';
+  static const String NID_FEE_PAYMENT = AGENT_MIDDLEWARE + '/nid_payment';
+  static const String BILL_CHARGE = AGENT_MIDDLEWARE + '/fee_charge';
 
   //old Project API URLS
   static const String CONFIG_URI = '/api/v1/config';
@@ -51,6 +69,7 @@ class AppConstants {
   static const String NOTIFICATION_URI = '/api/v1/vendor/get-notifications';
   static const String PROFILE_URI = '/api/v1/vendor/profile?token=';
   static const String UPDATE_PROFILE_URI = '/api/v1/vendor/update-profile';
+
 
   // Shared Key
   static const String USER_MOBILE_NUMBER = "user_mobile_number";

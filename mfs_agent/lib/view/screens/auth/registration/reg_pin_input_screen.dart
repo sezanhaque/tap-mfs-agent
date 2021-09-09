@@ -32,6 +32,7 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
 
   @override
   void dispose() {
+    //ctrl1.dispose();
     super.dispose();
     //ctrl1.dispose();
   }
@@ -98,44 +99,52 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                           SizedBox(
                             height: 60,
                           ),
-                          PinCodeTextField(
-                            appContext: context,
-                            length: 4,
-                            obscureText: false,
-                            //controller.obscurePin.value,
-                            animationType: AnimationType.fade,
-                            pinTheme: PinTheme(
-                              shape: PinCodeFieldShape.box,
-                              borderRadius: BorderRadius.circular(5),
-                              fieldHeight: SizeConfig.screenHeight * 0.07,
-                              fieldWidth:
-                                  (SizeConfig.screenWidth - (60 + 100)) / 4,
-                              activeFillColor: Colors.white,
-                              activeColor: Colors.grey.withOpacity(.5),
-                              selectedColor: PrimaryColor,
-                              inactiveColor: Colors.grey.withOpacity(.5),
-                            ),
-                            animationDuration: Duration(milliseconds: 300),
-                            backgroundColor: Colors.white,
-                            enableActiveFill: false,
-                            keyboardType: TextInputType.number,
-                            //errorAnimationController: errorController,
-                            controller: ctrl1,
-                            onCompleted: (v) {
-                              print("Completed");
-                            },
-                            onChanged: (value) {
-                              print(value);
-                              setState(() {
-                                controller.pin.value = value;
-                              });
-                            },
-                            beforeTextPaste: (text) {
-                              print("Allowing to paste $text");
-                              //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
-                              //but you can show anything you want here, like your pop up saying wrong paste format or etc
-                              return false;
-                            },
+                          Row(
+                            children: [
+                              Expanded(
+                                child: PinCodeTextField(
+                                  appContext: context,
+                                  length: 4,
+                                  obscureText: false,
+                                  //controller.obscurePin.value,
+                                  animationType: AnimationType.fade,
+                                  pinTheme: PinTheme(
+                                    shape: PinCodeFieldShape.box,
+                                    borderRadius: BorderRadius.circular(5),
+                                    fieldHeight: SizeConfig.screenHeight * 0.07,
+                                    fieldWidth:
+                                        (SizeConfig.screenWidth - (60 + 100)) /
+                                            4,
+                                    activeFillColor: Colors.white,
+                                    activeColor: Colors.grey.withOpacity(.5),
+                                    selectedColor: PrimaryColor,
+                                    inactiveColor: Colors.grey.withOpacity(.5),
+                                  ),
+                                  animationDuration:
+                                      Duration(milliseconds: 300),
+                                  backgroundColor: Colors.white,
+                                  enableActiveFill: false,
+                                  keyboardType: TextInputType.number,
+                                  //errorAnimationController: errorController,
+                                  controller: TextEditingController(), //ctrl1,
+                                  onCompleted: (v) {
+                                    print("Completed");
+                                  },
+                                  onChanged: (value) {
+                                    print(value);
+                                    setState(() {
+                                      controller.pin.value = value;
+                                    });
+                                  },
+                                  beforeTextPaste: (text) {
+                                    print("Allowing to paste $text");
+                                    //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
+                                    //but you can show anything you want here, like your pop up saying wrong paste format or etc
+                                    return false;
+                                  },
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),

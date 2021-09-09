@@ -39,7 +39,9 @@ class _OperatorSelectionScreenState extends State<OperatorSelectionScreen> {
                 child: !Get.find<UserStatusController>().isLoading
                     ? FooterButton(
                         title: 'next_step'.tr,
-                        onPress: () {
+                        onPress:selectedMnoKey == '0'
+                            ? null
+                            : () {
                           userStatusController
                               .generateOtp()
                               .then((status) async {

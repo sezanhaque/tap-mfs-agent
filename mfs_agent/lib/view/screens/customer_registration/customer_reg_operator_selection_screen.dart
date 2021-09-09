@@ -43,7 +43,9 @@ class _CustomerRegOperatorSelectionScreenState
                 child: !custOnboardController.isLoading
                     ? FooterButton(
                         title: 'next_step'.tr,
-                        onPress: () {
+                        onPress:selectedMnoKey == '0'
+                            ? null
+                            :  () {
                           custOnboardController
                               .generateOtp(AppConstants.getDeviceTypeString())
                               .then((status) async {
