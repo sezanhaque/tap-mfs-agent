@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/user_status_repo.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 
 class UserStatusController extends GetxController implements GetxService {
@@ -35,7 +36,8 @@ class UserStatusController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       String userStatus = response.body["userStatus"];
       String verificationStatus = response.body["verificationStatus"];
-      shouldGoToRegistration = shouldRegisterUser(userStatus, verificationStatus);
+      shouldGoToRegistration =
+          shouldRegisterUser(userStatus, verificationStatus);
       saveUserMobileNumber();
       saveUserMno();
       /*userStatusRepo.saveUserToken(response.body["token"]);
@@ -104,7 +106,8 @@ class UserStatusController extends GetxController implements GetxService {
         await userStatusRepo.verifyToken(email, _verificationCode);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      responseModel = ResponseModel(true, response?.body["message"] ?? "Successful");
+      responseModel =
+          ResponseModel(true, response?.body["message"] ?? "Successful");
     } else {
       responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
     }
@@ -160,6 +163,15 @@ class UserStatusController extends GetxController implements GetxService {
   }
 
   bool shouldRegisterUser(String userStatus, String verificationStatus) {
-    return userStatus == AppConstants.USER_STATUS_NOT_FOUND && verificationStatus == AppConstants.VERIFICATION_STATUS_NOT_FOUND ;
+    return userStatus == AppConstants.USER_STATUS_NOT_FOUND &&
+        verificationStatus == AppConstants.VERIFICATION_STATUS_NOT_FOUND;
+  }
+
+  void logout() async {
+    _isLoading = true;
+    if (getUserToken() != '' || getUserToken() != null)
+      await userStatusRepo.logoutUser();
+    _isLoading = false;
+    Get.offAllNamed(RouteHelper.getSignInRoute(userStatusRepo.getUserMobile()));
   }
 }

@@ -84,6 +84,10 @@ class UserStatusRepo {
     return sharedPreferences.getString(AppConstants.TOKEN) ?? "";
   }
 
+  String getUserMobile() {
+    return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER) ?? "";
+  }
+
   Future<bool> saveUserMobileNumber(String mobileNumber) async {
     return await sharedPreferences.setString(
         AppConstants.USER_MOBILE_NUMBER, mobileNumber);
@@ -91,5 +95,12 @@ class UserStatusRepo {
 
   Future<bool> saveUserMno(String mno) async {
     return await sharedPreferences.setString(AppConstants.USER_MNO, mno);
+  }
+
+  Future<Response> logoutUser() async {
+    return await apiClient.postData(AppConstants.SIGN_OUT, {
+      "phone": sharedPreferences.getString(AppConstants.USER_MNO),
+      "reset_token": getUserToken()
+    });
   }
 }

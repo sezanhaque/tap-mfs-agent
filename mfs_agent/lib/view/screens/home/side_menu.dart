@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:mfs_agent/controller/user_status_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/view/screens/home/side_menu_list_item.dart';
-import 'package:get/get.dart';
 
 class SideMenu extends StatefulWidget {
   const SideMenu();
@@ -14,128 +15,134 @@ class SideMenu extends StatefulWidget {
 class _SideMenuState extends State<SideMenu> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Row(
-        children: [
-          Container(
-            color: Colors.white,
-            height: MediaQuery.of(context).size.height,
-            width: MediaQuery.of(context).size.width * .75,
-            child: Padding(
-              padding: EdgeInsets.only(left: 25, top: 25, bottom: 25),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(height: 50),
-                  SvgPicture.asset("assets/icons/tap_drawer_icon.svg"),
-                  SizedBox(height: 30),
-                  Text(
-                    "মায়ের দোয়া টেলিকম",
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
-                  ),
-                  SizedBox(height: 5),
-                  Text(
-                    "01738036557",
-                    style: TextStyle(color: Colors.grey.shade500),
-                  ),
-                  SizedBox(height: 10),
-                  Divider(thickness: 2, color: Colors.black12),
-                  SideMenuList(),
-                  SizedBox(
-                    height: 25,
-                  ),
-                  Text(
-                    "version".tr,
-                    style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
-                  )
-                ],
+    return GetBuilder<UserStatusController>(builder: (userStatusController) {
+      return Scaffold(
+        body: Row(
+          children: [
+            Container(
+              color: Colors.white,
+              height: MediaQuery.of(context).size.height,
+              width: MediaQuery.of(context).size.width * .75,
+              child: Padding(
+                padding: EdgeInsets.only(left: 25, top: 25, bottom: 25),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(height: 50),
+                    SvgPicture.asset("assets/icons/tap_drawer_icon.svg"),
+                    SizedBox(height: 30),
+                    Text(
+                      "মায়ের দোয়া টেলিকম",
+                      style:
+                          TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
+                    ),
+                    SizedBox(height: 5),
+                    Text(
+                      "01738036557",
+                      style: TextStyle(color: Colors.grey.shade500),
+                    ),
+                    SizedBox(height: 10),
+                    Divider(thickness: 2, color: Colors.black12),
+                    SideMenuList(userStatusController),
+                    SizedBox(
+                      height: 25,
+                    ),
+                    Text(
+                      "version".tr,
+                      style:
+                          TextStyle(fontSize: 12, color: Colors.grey.shade500),
+                    )
+                  ],
+                ),
               ),
             ),
-          ),
-          Container(
-            color: Colors.green.shade600,
-            height: MediaQuery.of(context).size.height,
-            width: MediaQuery.of(context).size.width * .25,
-            child: Column(
-              children: [
-                SizedBox(height: 80),
-                GestureDetector(
-                  child: SvgPicture.asset("assets/icons/ic_close_outline.svg"),
-                  onTap: () {
-                    Navigator.pop(context);
-                  },
-                ),
-                SizedBox(height: 20),
-                Container(
-                  child: ElevatedButton(
-                    child: Text(
-                      'language_toggle'.tr,
-                      style: TextStyle(fontSize: 12),
-                    ),
-                    onPressed: () {},
-                    style: ButtonStyle(
-                      backgroundColor: MaterialStateColor.resolveWith(
-                          (states) => Colors.green),
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                        RoundedRectangleBorder(
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(8.0)),
-                            side: BorderSide(color: Colors.white)),
+            Container(
+              color: Colors.green.shade600,
+              height: MediaQuery.of(context).size.height,
+              width: MediaQuery.of(context).size.width * .25,
+              child: Column(
+                children: [
+                  SizedBox(height: 80),
+                  GestureDetector(
+                    child:
+                        SvgPicture.asset("assets/icons/ic_close_outline.svg"),
+                    onTap: () {
+                      Navigator.pop(context);
+                    },
+                  ),
+                  SizedBox(height: 20),
+                  Container(
+                    child: ElevatedButton(
+                      child: Text(
+                        'language_toggle'.tr,
+                        style: TextStyle(fontSize: 12),
+                      ),
+                      onPressed: () {},
+                      style: ButtonStyle(
+                        backgroundColor: MaterialStateColor.resolveWith(
+                            (states) => Colors.green),
+                        shape:
+                            MaterialStateProperty.all<RoundedRectangleBorder>(
+                          RoundedRectangleBorder(
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(8.0)),
+                              side: BorderSide(color: Colors.white)),
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
-            ),
-          )
-        ],
-      ),
-    );
+                ],
+              ),
+            )
+          ],
+        ),
+      );
+    });
   }
 }
 
-class SideMenuList extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-        child: ListView(
-      children: [
-        SideMenuItem(
-          icon: "assets/icons/ic_tap_limit.svg",
-          text: "text_side_menu_tap_limit".tr,
-          onTap: () {
-            Get.toNamed(RouteHelper.getTapLimit());
-          },
-        ),
-        SideMenuItem(
-            icon: "assets/icons/ic_tap_report_transaction.svg",
-            text: "text_side_menu_report_transaction".tr),
-        SideMenuItem(
-          icon: "assets/icons/ic_change_pin.svg",
-          text: "text_change_pin".tr,
-          onTap: () {
-            //Navigator.pushNamed(context, '/pin-change');
-            Get.toNamed(RouteHelper.getPinChange());
-          },
-        ),
-        SideMenuItem(
-            icon: "assets/icons/ic_customer_care.svg",
-            text: "text_side_menu_customer_care".tr),
-        SideMenuItem(
-            icon: "assets/icons/ic_helpdesk.svg",
-            text: "text_side_menu_help_desk_support".tr),
-        SideMenuItem(
-          icon: "assets/icons/ic_about.svg",
-          text: "text_side_menu_about".tr,
-          onTap: () {
-            //Navigator.pushNamed(context, '/pin-change');
-            Get.toNamed(RouteHelper.getAbout());
-          },
-        ),
-        SideMenuItem(
+Widget SideMenuList(controller) {
+  return Expanded(
+      child: ListView(
+    children: [
+      SideMenuItem(
+        icon: "assets/icons/ic_tap_limit.svg",
+        text: "text_side_menu_tap_limit".tr,
+        onTap: () {
+          Get.toNamed(RouteHelper.getTapLimit());
+        },
+      ),
+      SideMenuItem(
+          icon: "assets/icons/ic_tap_report_transaction.svg",
+          text: "text_side_menu_report_transaction".tr),
+      SideMenuItem(
+        icon: "assets/icons/ic_change_pin.svg",
+        text: "text_change_pin".tr,
+        onTap: () {
+          //Navigator.pushNamed(context, '/pin-change');
+          Get.toNamed(RouteHelper.getPinChange());
+        },
+      ),
+      SideMenuItem(
+          icon: "assets/icons/ic_customer_care.svg",
+          text: "text_side_menu_customer_care".tr),
+      SideMenuItem(
+          icon: "assets/icons/ic_helpdesk.svg",
+          text: "text_side_menu_help_desk_support".tr),
+      SideMenuItem(
+        icon: "assets/icons/ic_about.svg",
+        text: "text_side_menu_about".tr,
+        onTap: () {
+          //Navigator.pushNamed(context, '/pin-change');
+          Get.toNamed(RouteHelper.getAbout());
+        },
+      ),
+      GestureDetector(
+        onTap: () => controller.logout(),
+        child: SideMenuItem(
             icon: "assets/icons/ic_logout.svg",
             text: "text_side_menu_logout".tr),
-      ],
-    ));
-  }
+      ),
+    ],
+  ));
 }
