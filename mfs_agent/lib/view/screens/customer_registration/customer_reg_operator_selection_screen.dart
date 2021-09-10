@@ -13,7 +13,9 @@ import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 
 class CustomerRegOperatorSelectionScreen extends StatefulWidget {
-  CustomerRegOperatorSelectionScreen({Key key}) : super(key: key);
+  final String regType;
+
+  CustomerRegOperatorSelectionScreen(this.regType, {Key key}) : super(key: key);
 
   @override
   _CustomerRegOperatorSelectionScreenState createState() =>
@@ -41,21 +43,23 @@ class _CustomerRegOperatorSelectionScreenState
                 child: !custOnboardController.isLoading
                     ? FooterButton(
                         title: 'next_step'.tr,
-                        onPress: selectedMnoKey == '0'
+                        onPress:selectedMnoKey == '0'
                             ? null
-                            : () {
-                                custOnboardController
-                                    .generateOtp(
-                                        AppConstants.getDeviceTypeString())
-                                    .then((status) async {
-                                  if (status.isSuccess) {
-                                    Get.toNamed(RouteHelper
-                                        .getCustomerRegOtpInputRoute());
-                                  } else {
-                                    showCustomSnackBar(status.message);
-                                  }
-                                });
-                              },
+                            :  () {
+                          custOnboardController
+                              .generateOtp(AppConstants.getDeviceTypeString())
+                              .then((status) async {
+                            if (status.isSuccess) {
+                              Get.toNamed(
+                                RouteHelper.getCustomerRegOtpInputRoute(
+                                  widget.regType,
+                                ),
+                              );
+                            } else {
+                              showCustomSnackBar(status.message);
+                            }
+                          });
+                        },
                       )
                     : Center(child: CircularProgressIndicator()),
               );

@@ -60,11 +60,12 @@ Future<Map<String, Map<String, String>>> init() async {
       NotificationRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   Get.lazyPut(
       () => OrderRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
-  Get.lazyPut(() => BillPayRepo(apiClient: Get.find()));
+  Get.lazyPut(
+      () => BillPayRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
   Get.lazyPut(
       () => MenuRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
-  Get.lazyPut(
-          () => CustomerOnboardingRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
+  Get.lazyPut(() => CustomerOnboardingRepo(
+      sharedPreferences: Get.find(), apiClient: Get.find()));
 
   // Controller
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
@@ -81,7 +82,8 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => AuthController(authRepo: Get.find()));
   Get.lazyPut(() => NotificationController(notificationRepo: Get.find()));
   Get.lazyPut(() => OrderController(orderRepo: Get.find()));
-  Get.lazyPut(() => BillPayController(billPayRepo: Get.find()));
+  Get.lazyPut(
+      () => BillPayController(billPayRepo: Get.find(), homeRepo: Get.find()));
   Get.lazyPut(() => PinChangeController(
         sharedPreferences: Get.find(),
         menuRepo: Get.find(),

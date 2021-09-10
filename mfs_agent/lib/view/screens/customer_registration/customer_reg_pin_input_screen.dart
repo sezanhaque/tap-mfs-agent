@@ -34,8 +34,8 @@ class _CustomerRegPinInputScreenState extends State<CustomerRegPinInputScreen> {
 
   @override
   void dispose() {
+    //ctrl1.dispose();
     super.dispose();
-    ctrl1.dispose();
   }
 
   @override
@@ -62,7 +62,7 @@ class _CustomerRegPinInputScreenState extends State<CustomerRegPinInputScreen> {
                                     * if failed, get the pin again.try
                                     * */
                                   onboardController
-                                      .registerCustomer()
+                                      .registerCustomer(AppConstants.REG_E_KYC)
                                       .then((status) async {
                                     if (status.isSuccess) {
                                       Get.toNamed(
@@ -75,7 +75,7 @@ class _CustomerRegPinInputScreenState extends State<CustomerRegPinInputScreen> {
                                         ),
                                       );
                                     } else {
-                                      Get.offAllNamed(
+                                      Get.toNamed(
                                         RouteHelper.getTechnicalErrorRoute(
                                           'customer_reg_first_step_failed_msg'
                                               .tr,

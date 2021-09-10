@@ -17,8 +17,7 @@ class BillPayInfoConfirmScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    return SafeArea(
-        child: GetBuilder<BillPayController>(builder: (billPayController) {
+    return SafeArea(child: GetBuilder<BillPayController>(builder: (controller) {
       return Scaffold(
         bottomNavigationBar: BottomWidget(
           children: [
@@ -27,8 +26,9 @@ class BillPayInfoConfirmScreen extends StatelessWidget {
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
                 title: 'next_step'.tr,
-                onPress: () =>
-                    Get.toNamed(RouteHelper.getBillAmountInputScreen()),
+                onPress: () {
+                  Get.toNamed(RouteHelper.getBillAmountInputScreen());
+                },
               ),
             ),
           ],
@@ -80,17 +80,20 @@ class BillPayInfoConfirmScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "nid_number".tr + ": 123467542938",
+                          "nid_number".tr +
+                              ": ${controller.nidNumberTextController.text ?? ""}",
                           style:
                               TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                         ),
                         Text(
-                          "correction_type".tr + ": Renewal",
+                          "correction_type".tr +
+                              ": ${controller.selectedCorrectionType.description}",
                           style:
                               TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                         ),
                         Text(
-                          "notification_number".tr + ": 123467542938",
+                          "notification_number".tr +
+                              ": ${controller.notificationTextController.text ?? ""}",
                           style:
                               TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                         ),

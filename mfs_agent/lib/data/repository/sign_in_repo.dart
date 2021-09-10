@@ -14,6 +14,13 @@ class SignInRepo {
 
   SignInRepo({@required this.apiClient, @required this.sharedPreferences});
 
+  Future<Response> checkUserStatus(String phoneNumber) async {
+    return await apiClient.getData(
+      AppConstants.REG_USER_PRESENCE_CHECK_URI + phoneNumber,
+      headers: {'Content-Type': 'application/json; charset=UTF-8'},
+    );
+  }
+
   Future<Response> login(String phoneNumber, String pin) async {
     return await apiClient.postData(
       AppConstants.LOGIN_URI,

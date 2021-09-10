@@ -62,15 +62,19 @@ class _SignInScreenState extends State<SignInScreen> {
                           title: 'sign_in'.tr,
                           onPress: () {
                             signinController.mobileNumber = ctrl0.text;
-                            if (signinController
-                                .isInputsValid(signinController.pin.value)) {
+                            if (signinController.isInputsValid()) {
                               signinController
-                                  .login(signinController.mobileNumber,
-                                      signinController.pin.value)
+                                  .checkUserStatus()
                                   .then((status) async {
                                 if (status.isSuccess) {
-                                  Get.offAllNamed(
-                                      RouteHelper.getDashboardRoute());
+                                  signinController.login().then((status) async {
+                                    if (status.isSuccess) {
+                                      Get.offAllNamed(
+                                          RouteHelper.getDashboardRoute());
+                                    } else {
+                                      showCustomSnackBar(status.message);
+                                    }
+                                  });
                                 } else {
                                   showCustomSnackBar(status.message);
                                 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/user_status_repo.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 
 class UserStatusController extends GetxController implements GetxService {
@@ -24,68 +25,70 @@ class UserStatusController extends GetxController implements GetxService {
   var otpReferenceId = "";
 
   bool agreedToTerms = false;
-  bool isExistingUser;
+  bool shouldGoToRegistration;
 
-  Future<ResponseModel> checkUserStatus(
-      String phoneNUmber, String operator) async {
+  Future<ResponseModel> checkUserStatus() async {
     _isLoading = true;
     update();
     Response response =
-        await userStatusRepo.checkUserStatus(phoneNUmber, operator);
+        await userStatusRepo.checkUserStatus(mobileNumber.value, mno);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       String userStatus = response.body["userStatus"];
-      isExistingUser =  userStatus != AppConstants.USER_STATUS_NOT_FOUND;
+      String verificationStatus = response.body["verificationStatus"];
+      shouldGoToRegistration =
+          shouldRegisterUser(userStatus, verificationStatus);
       saveUserMobileNumber();
       saveUserMno();
       /*userStatusRepo.saveUserToken(response.body["token"]);
       await userStatusRepo.updateToken();*/
-      responseModel = ResponseModel(true, 'successful');
+      responseModel =
+          ResponseModel(true, response?.body["message"] ?? 'Successful');
     } else {
-      isExistingUser = false;
-      String message = response.body["message"];
-      if(message == null || message.isEmpty)
-        message = response.statusText;
-      responseModel = ResponseModel(false, message);
+      shouldGoToRegistration = true;
+      responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
     }
     _isLoading = false;
     update();
     return responseModel;
   }
 
-  Future<ResponseModel> generateOtp(
-      String deviceType, String phoneNumber) async {
+  Future<ResponseModel> generateOtp() async {
     _isLoading = true;
     update();
-    Response response =
-        await userStatusRepo.generateOtp(deviceType, phoneNumber);
+    Response response = await userStatusRepo.generateOtp(
+      AppConstants.getDeviceTypeString(),
+      mobileNumber.value,
+    );
+
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      /*userStatusRepo.saveUserToken(response.body["token"]);
-      await userStatusRepo.updateToken();*/
       otpReferenceId = response.body["otpReferenceId"];
-      responseModel = ResponseModel(true, 'successful');
+      responseModel =
+          ResponseModel(true, response?.body["message"] ?? 'Successful');
     } else {
-      responseModel = ResponseModel(false, response.body["message"]);
+      responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
     }
     _isLoading = false;
     update();
     return responseModel;
   }
 
-  Future<ResponseModel> validateOtp(
-      String otp, String otpReferenceId, String phoneNumber) async {
+  Future<ResponseModel> validateOtp() async {
     _isLoading = true;
     update();
-    Response response =
-        await userStatusRepo.validateOtp(otp, otpReferenceId, phoneNumber);
+
+    Response response = await userStatusRepo.validateOtp(
+      pin.value,
+      otpReferenceId,
+      mobileNumber.value,
+    );
+
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      /*userStatusRepo.saveUserToken(response.body["token"]);
-      await userStatusRepo.updateToken();*/
-      responseModel = ResponseModel(true, 'successful');
+      responseModel = ResponseModel(true, response?.body["message"] ?? "");
     } else {
-      responseModel = ResponseModel(false, response.body["message"]);
+      responseModel = ResponseModel(false, response?.statusText) ?? "Failed!";
     }
     _isLoading = false;
     update();
@@ -103,9 +106,10 @@ class UserStatusController extends GetxController implements GetxService {
         await userStatusRepo.verifyToken(email, _verificationCode);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      responseModel = ResponseModel(true, response.body["message"]);
+      responseModel =
+          ResponseModel(true, response?.body["message"] ?? "Successful");
     } else {
-      responseModel = ResponseModel(false, response.statusText);
+      responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
     }
     _isLoading = false;
     update();
@@ -156,5 +160,18 @@ class UserStatusController extends GetxController implements GetxService {
 
   Future<void> saveUserMno() async {
     await userStatusRepo.saveUserMno(mno);
+  }
+
+  bool shouldRegisterUser(String userStatus, String verificationStatus) {
+    return userStatus == AppConstants.USER_STATUS_NOT_FOUND &&
+        verificationStatus == AppConstants.VERIFICATION_STATUS_NOT_FOUND;
+  }
+
+  void logout() async {
+    _isLoading = true;
+    if (getUserToken() != '' || getUserToken() != null)
+      await userStatusRepo.logoutUser();
+    _isLoading = false;
+    Get.offAllNamed(RouteHelper.getSignInRoute(userStatusRepo.getUserMobile()));
   }
 }

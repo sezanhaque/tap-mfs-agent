@@ -10,6 +10,7 @@ import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/customer_onboarding_repo.dart';
 import 'package:mfs_agent/models/nid_info_model.dart';
 import 'package:mfs_agent/models/reg_other_info_model.dart';
+import 'package:mfs_agent/util/date_time_util.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 
 class CustomerOnboardingController extends GetxController
@@ -69,9 +70,10 @@ class CustomerOnboardingController extends GetxController
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       isExistingUser = response.body["userStatus"];
-      responseModel = ResponseModel(true, 'successful');
+      responseModel =
+          ResponseModel(true, response.body["message"] ?? 'successful');
     } else {
-      responseModel = ResponseModel(false, response.statusText);
+      responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
     }
     _isLoading = false;
     update();
@@ -86,9 +88,10 @@ class CustomerOnboardingController extends GetxController
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       otpReferenceId = response.body["otpReferenceId"];
-      responseModel = ResponseModel(true, 'successful');
+      responseModel =
+          ResponseModel(true, response.body["message"] ?? 'Successful');
     } else {
-      responseModel = ResponseModel(false, response.body["message"]);
+      responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
     }
     _isLoading = false;
     update();
@@ -104,16 +107,17 @@ class CustomerOnboardingController extends GetxController
     if (response.statusCode == 200) {
       /*userStatusRepo.saveUserToken(response.body["token"]);
       await userStatusRepo.updateToken();*/
-      responseModel = ResponseModel(true, 'successful');
+      responseModel =
+          ResponseModel(true, response.body["message"] ?? 'Successful');
     } else {
-      responseModel = ResponseModel(false, response.body["message"]);
+      responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
     }
     _isLoading = false;
     update();
     return responseModel;
   }
 
-  Future<ResponseModel> registerCustomer() async {
+  Future<ResponseModel> registerCustomer(String regType) async {
     _isLoading = true;
     update();
     String firstName;
@@ -134,11 +138,13 @@ class CustomerOnboardingController extends GetxController
       pin.value,
       firstName,
       lastName,
-      gender,
+      getGenderValue(),
       "GENERAL",
-      dob,
+      DateTimeUtil.formatDateToString(
+          DateTime.now(), DateTimeUtil.DATE_FORMAT_1),
       occupation,
       mno,
+      regType,
     );
     ResponseModel responseModel;
     if (response.statusCode == 200) {
@@ -178,8 +184,10 @@ class CustomerOnboardingController extends GetxController
     _isLoading = false;
 
     bool _isSuccess;
+    Map map = jsonDecode(await response.stream.bytesToString());
+    print("Customer NID response after decode => " + map.toString());
+
     if (response.statusCode == 200) {
-      Map map = jsonDecode(await response.stream.bytesToString());
       try {
         nidInfoModel = NidInfoModel.fromJson(map["data"]);
       } catch (e) {
@@ -214,8 +222,10 @@ class CustomerOnboardingController extends GetxController
     _isLoading = false;
 
     bool _isSuccess;
+    Map map = jsonDecode(await response.stream.bytesToString());
+    print("document response after decode => " + map.toString());
+
     if (response.statusCode == 200) {
-      Map map = jsonDecode(await response.stream.bytesToString());
       try {
         String message = map["message"];
         showCustomSnackBar(message, isError: false);
@@ -236,26 +246,6 @@ class CustomerOnboardingController extends GetxController
 
   List<DropdownMenuItem<String>> getGenderList() {
     return repository.getGenderList();
-  }
-
-  List<DropdownMenuItem<String>> getShopTypes() {
-    return repository.getShopTypes();
-  }
-
-  List<DropdownMenuItem<String>> getDivisionList() {
-    return repository.getDivisionList();
-  }
-
-  List<DropdownMenuItem<String>> getDistrictList() {
-    return repository.getDistrictList();
-  }
-
-  List<DropdownMenuItem<String>> getUpazillaList() {
-    return repository.getUpazillaList();
-  }
-
-  List<DropdownMenuItem<String>> getUnionList() {
-    return repository.getUnionList();
   }
 
   bool isMobileNumberValid() {

@@ -25,17 +25,41 @@ class SignInController extends GetxController implements GetxService {
 
   var obscurePin = true.obs;
 
-  Future<ResponseModel> login(String phoneNumber, String pin) async {
+  Future<ResponseModel> checkUserStatus() async {
     _isLoading = true;
     update();
-    Response response = await signInRepo.login(phoneNumber, pin);
+    Response response = await signInRepo.checkUserStatus(mobileNumber);
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      String userStatus = response.body["userStatus"];
+      String verificationStatus = response.body["verificationStatus"];
+
+      if (shouldAllowLogin(userStatus, verificationStatus))
+        responseModel =
+            ResponseModel(true, response?.body["message"] ?? 'Successful');
+      else
+        responseModel = ResponseModel(
+            false, 'Agent not verified. Please contact customer care.');
+    } else {
+      responseModel = ResponseModel(false, response.statusText ?? "Failed!");
+    }
+    _isLoading = false;
+    update();
+    return responseModel;
+  }
+
+  Future<ResponseModel> login() async {
+    _isLoading = true;
+    update();
+    Response response = await signInRepo.login(mobileNumber, pin.value);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       signInRepo.saveUserToken(response.body["jwt"]);
-      saveUserMobileNumber(phoneNumber);
-      responseModel = ResponseModel(true, 'successful');
+      saveUserMobileNumber(mobileNumber);
+      responseModel =
+          ResponseModel(true, response?.body["message"] ?? 'Successful');
     } else {
-      responseModel = ResponseModel(false, response.body["message"]);
+      responseModel = ResponseModel(false, response?.statusText ?? 'Failed');
     }
     _isLoading = false;
     update();
@@ -56,7 +80,7 @@ class SignInController extends GetxController implements GetxService {
         AppConstants.USER_MOBILE_NUMBER, newPhoneNumber);
   }
 
-  bool isInputsValid(String pin) {
+  bool isInputsValid() {
     String pattern = r'\+?(88)?0?1[56789][0-9]{8}\b';
     RegExp regExp = new RegExp(pattern);
 
@@ -68,7 +92,7 @@ class SignInController extends GetxController implements GetxService {
       errorMessage.value = 'mobile_number_error_msg'.tr;
       shouldShowError.value = true;
       return false;
-    } else if (pin == null || pin.length != 4) {
+    } else if (pin.value == null || pin.value.length != 4) {
       errorMessage.value = 'pin_error_msg'.tr;
       return false;
     }
@@ -83,5 +107,10 @@ class SignInController extends GetxController implements GetxService {
 
   String getUserToken() {
     return signInRepo.getUserToken();
+  }
+
+  bool shouldAllowLogin(String userStatus, String verificationStatus) {
+    return userStatus == AppConstants.USER_STATUS_PRESENT &&
+        (verificationStatus == null || verificationStatus == "null");
   }
 }

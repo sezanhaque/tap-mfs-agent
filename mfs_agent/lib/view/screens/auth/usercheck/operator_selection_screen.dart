@@ -39,21 +39,19 @@ class _OperatorSelectionScreenState extends State<OperatorSelectionScreen> {
                 child: !Get.find<UserStatusController>().isLoading
                     ? FooterButton(
                         title: 'next_step'.tr,
-                        onPress: selectedMnoKey == '0'
+                        onPress:selectedMnoKey == '0'
                             ? null
                             : () {
-                                userStatusController
-                                    .generateOtp(
-                                        AppConstants.getDeviceTypeString(),
-                                        userStatusController.mobileNumber.value)
-                                    .then((status) async {
-                                  if (status.isSuccess) {
-                                    Get.toNamed(RouteHelper.getOtpInputRoute());
-                                  } else {
-                                    showCustomSnackBar(status.message);
-                                  }
-                                });
-                              },
+                          userStatusController
+                              .generateOtp()
+                              .then((status) async {
+                            if (status.isSuccess) {
+                              Get.toNamed(RouteHelper.getOtpInputRoute());
+                            } else {
+                              showCustomSnackBar(status.message);
+                            }
+                          });
+                        },
                       )
                     : Center(child: CircularProgressIndicator()),
               );

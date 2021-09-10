@@ -9,6 +9,7 @@ import 'package:mfs_agent/data/api/api_client.dart';
 import 'package:mfs_agent/models/nid_info_model.dart';
 import 'package:mfs_agent/models/reg_other_info_model.dart';
 import 'package:mfs_agent/util/app_constants.dart';
+import 'package:mfs_agent/util/date_time_util.dart';
 import 'package:path/path.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -66,7 +67,7 @@ class RegistrationRepo {
     };
 
     var uri =
-        Uri.parse('${AppConstants.BASE_URL}${AppConstants.NID_UPLOAD_URI}');
+        Uri.parse('${AppConstants.BASE_URL}${AppConstants.AGENT_NID_UPLOAD_URI}');
 
     // create multipart request
     var request = new http.MultipartRequest("POST", uri);
@@ -99,9 +100,9 @@ class RegistrationRepo {
     // send
     var response = await request.send();
 
-    //print("nid header => " + request.headers.toString());
-    //print("nid fields => " + request.fields.toString());
-    //print("nid response => " + await response.stream.bytesToString());
+    print("nid header => " + request.headers.toString());
+    print("nid fields => " + request.fields.toString());
+    print("nid response => " + response.statusCode.toString());
 
     return response;
   }
@@ -123,7 +124,7 @@ class RegistrationRepo {
   ) async {
     Map<String, String> headers = {
       "Accept": "application/json",
-      "Authorization": "Bearer $token",
+      /*"Authorization": "Bearer $token",*/
       'msisdn': userPhoneNumber,
       'requestTime': DateTime.now().millisecondsSinceEpoch.toString(),
       'Content-Type': 'multipart/form-data',
@@ -179,7 +180,11 @@ class RegistrationRepo {
       _fields.addAll(<String, String>{
         'agent_number': userPhoneNumber,
         'nid_no': nidInfo.nidNo ?? "",
-        'nid_dob': nidInfo.dob ?? "",
+        'nid_dob': DateTimeUtil.formatDate(
+          nidInfo.dob,
+          DateTimeUtil.DATE_FORMAT_1,
+          DateTimeUtil.DATE_FORMAT_2,
+        ),
         'nid_name_en': nidInfo.applicantNameEng ?? "",
         'nid_name_bn': nidInfo.applicantNameBen ?? "",
         'nid_father_name': nidInfo.fatherName ?? "",
@@ -187,23 +192,23 @@ class RegistrationRepo {
         'nid_present_address': nidInfo.address ?? "",
         'nid_front_image_name': nidInfo.idFrontName ?? "",
         'nid_back_image_name': nidInfo.idBackName ?? "",
-        'agent_gender': gender,
-        'agent_nominee': nominee,
-        'agent_nominee_relation': nomineeRelation,
-        'shop_name': otherInfo.shopName,
-        'shop_type': otherInfo.shopType,
-        'division': otherInfo.division,
-        'district': otherInfo.district,
-        'upazila': otherInfo.upazilla,
-        'union': otherInfo.unionName,
+        'agent_gender': gender ?? "",
+        'agent_nominee': nominee ?? "",
+        'agent_nominee_relation': nomineeRelation ?? "",
+        'shop_name': otherInfo.shopName ?? "",
+        'shop_type': otherInfo.shopType ?? "",
+        'division': otherInfo.division ?? "",
+        'district': otherInfo.district ?? "",
+        'upazila': otherInfo.upazilla ?? "",
+        'union': otherInfo.unionName ?? "",
         'nid_spouse_name': nidInfo.spouseName ?? "",
         'agent_first_name': "",
         'agent_last_name': "",
         'agent_wallet_pin': base64.encode(utf8.encode(pin)),
         'agent_occupation': "Business",
-        'agent_operator_name': mno,
-        'agent_trade_license_number': otherInfo.tradeLicenceNumber,
-        'agent_tin_number': otherInfo.tinNumber,
+        'agent_operator_name': mno ?? "",
+        'agent_trade_license_number': otherInfo.tradeLicenceNumber ?? "",
+        'agent_tin_number': otherInfo.tinNumber ?? "",
       });
 
     request.headers.addAll(headers);
@@ -213,7 +218,13 @@ class RegistrationRepo {
     request.files.add(agentSelfieMultipart);
     request.fields.addAll(_fields);
 
+    print("document header => " + request.headers.toString());
+    print("document fields => " + request.fields.toString());
+    print("document files => " + request.files.toString());
+
     var response = await request.send();
+
+    print("document response => " + response.statusCode.toString());
 
     return response;
   }

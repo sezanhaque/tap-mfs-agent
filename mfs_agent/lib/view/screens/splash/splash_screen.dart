@@ -52,15 +52,14 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   void dispose() {
-    super.dispose();
-
     _onConnectivityChanged.cancel();
+    super.dispose();
   }
 
   void _route() {
     /*Get.find<SplashController>().getConfigData().then((isSuccess) {
       if (isSuccess) {*/
-    Timer(Duration(seconds: 3), () async {
+    Timer(Duration(seconds: 5), () async {
       if (Get.find<SplashController>().isLoggedIn()) {
         //Get.find<SignInController>().updateToken();
         var mobileNumber = Get.find<SplashController>().getUserMobileNumber();
@@ -85,52 +84,54 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       key: _globalKey,
-      body: Center(
-        child: Padding(
-          padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Image.asset(
-              ImageConstants.logo_tap,
-              width: 150,
-              height: 150,
-              fit: BoxFit.scaleDown,
-            ),
-            /*Lottie.asset(
-              'assets/lottie/tap_lottie.json',
-              fit: BoxFit.scaleDown,
-              width: 200,
-              height: 250,
-              */ /*alignment: Alignment(0, 0),*/ /*
-              animate: true,
-              repeat: true,
-            ),*/
-            SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-            Container(
-              width: 100,
-              padding: const EdgeInsets.all(2.0),
-              decoration: BoxDecoration(
-                border: Border.all(width: .7),
-                color: Colors.transparent,
-                borderRadius: BorderRadius.all(Radius.circular(10)),
+      body: Container(
+        child: Center(
+          child: Padding(
+            padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Image.asset(
+                ImageConstants.logo_tap_gif,
+                width: 150,
+                height: 150,
+                fit: BoxFit.fitHeight,
               ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.all(Radius.circular(10)),
-                child: LinearProgressIndicator(
-                  backgroundColor: Colors.white,
-                  valueColor:
-                      new AlwaysStoppedAnimation<Color>(Colors.lightBlueAccent),
-                ),
-              ),
-            ),
-            /*Text(AppConstants.APP_NAME,
-                style: robotoMedium.copyWith(fontSize: 25),
-                textAlign: TextAlign.center),
-            SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-            Text('suffix_name'.tr,
-                style: robotoRegular.copyWith(
-                    fontSize: Dimensions.FONT_SIZE_LARGE),
-                textAlign: TextAlign.center),*/
-          ]),
+              /*Lottie.asset(
+                'assets/lottie/tap_lottie.json',
+                fit: BoxFit.scaleDown,
+                width: 200,
+                height: 250,
+                */ /*alignment: Alignment(0, 0),*/ /*
+                animate: true,
+                repeat: true,
+              ),*/
+              // SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+              // Container(
+              //   width: 100,
+              //   padding: const EdgeInsets.all(2.0),
+              //   decoration: BoxDecoration(
+              //     border: Border.all(width: .7),
+              //     color: Colors.transparent,
+              //     borderRadius: BorderRadius.all(Radius.circular(10)),
+              //   ),
+              //   child: ClipRRect(
+              //     borderRadius: BorderRadius.all(Radius.circular(10)),
+              //     child: LinearProgressIndicator(
+              //       backgroundColor: Colors.white,
+              //       valueColor:
+              //           new AlwaysStoppedAnimation<Color>(Colors.lightBlueAccent),
+              //     ),
+              //   ),
+              // ),
+              /*Text(AppConstants.APP_NAME,
+                  style: robotoMedium.copyWith(fontSize: 25),
+                  textAlign: TextAlign.center),
+              SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+              Text('suffix_name'.tr,
+                  style: robotoRegular.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_LARGE),
+                  textAlign: TextAlign.center),*/
+            ]),
+          ),
         ),
       ),
     );

@@ -23,28 +23,36 @@ class CustomerOnboardingRepo {
   });
 
   Future<Response> checkUserStatus(String phoneNumber, String operator) async {
-    return await apiClient
-        .postData(AppConstants.CUSTOMER_CHECK_URI, {}, query: {
-      "msisdn": phoneNumber,
-      /*"operator": operator,*/
-    });
+    return await apiClient.postData(
+      "${AppConstants.CUSTOMER_CHECK_URI}$phoneNumber",
+      {},
+      headers: {},
+    );
   }
 
   Future<Response> generateOtp(String deviceType, String phoneNumber) async {
-    return await apiClient.postData(AppConstants.GENERATE_OTP_URI, {
-      "serviceName": AppConstants.REGISTRATION_SERVICE_NAME,
-      "deviceType": deviceType,
-      "receiverInfo": phoneNumber,
-    });
+    return await apiClient.postData(
+      AppConstants.GENERATE_OTP_URI,
+      {
+        "serviceName": AppConstants.REGISTRATION_SERVICE_NAME,
+        "deviceType": deviceType,
+        "receiverInfo": phoneNumber,
+      },
+      headers: {},
+    );
   }
 
   Future<Response> validateOtp(
       String otp, String otpReferenceId, String phoneNumber) async {
-    return await apiClient.postData(AppConstants.VALIDATE_OTP_URI, {
-      "otp": otp,
-      "otpReferenceId": otpReferenceId,
-      "receiverInfo": phoneNumber
-    });
+    return await apiClient.postData(
+      AppConstants.VALIDATE_OTP_URI,
+      {
+        "otp": otp,
+        "otpReferenceId": otpReferenceId,
+        "receiverInfo": phoneNumber
+      },
+      headers: {},
+    );
   }
 
   Future<Response> registerCustomerFirstStep(
@@ -60,10 +68,24 @@ class CustomerOnboardingRepo {
     String dob,
     String occupation,
     String mno,
+    String regType,
   ) async {
-    return await apiClient.postData(
-      AppConstants.CUSTOMER_REGISTRATION_URI,
-      {
+    var body;
+    if (regType == AppConstants.REG_PAPER_KYC) {
+      body = {
+        "mobileNumber": mobileNumber,
+        "nid": nid,
+        "pin": base64.encode(utf8.encode("1234")),
+        "firstName": firstName,
+        "lastName": lastName,
+        "gender": gender,
+        "accountType": accountType,
+        "dob": dob,
+        "occupation": occupation,
+        "mno": mno,
+      };
+    } else {
+      body = {
         "mobileNumber": mobileNumber,
         "nid": nid,
         "pin": base64.encode(utf8.encode(pin)),
@@ -74,7 +96,11 @@ class CustomerOnboardingRepo {
         "dob": dob,
         "occupation": occupation,
         "mno": mno,
-      },
+      };
+    }
+    return await apiClient.postData(
+      AppConstants.CUSTOMER_REGISTRATION_URI,
+      body,
       headers: {
         "Authorization": "Bearer $token",
         'msisdn': agentMobileNumber,
@@ -101,8 +127,8 @@ class CustomerOnboardingRepo {
     String agentPhoneNumber,
     String customerPhoneNumber,
   ) async {
-    var uri =
-        Uri.parse('${AppConstants.BASE_URL}${AppConstants.NID_UPLOAD_URI}');
+    var uri = Uri.parse(
+        '${AppConstants.BASE_URL}${AppConstants.CUSTOMER_NID_UPLOAD_URI}');
 
     var request = new http.MultipartRequest("POST", uri);
 
@@ -119,8 +145,8 @@ class CustomerOnboardingRepo {
 
     Map<String, String> headers = {
       "Accept": "application/json",
-      "Authorization": "Bearer $token",
-      'msisdn': agentPhoneNumber,
+      /*"Authorization": "Bearer $token",
+      'msisdn': agentPhoneNumber,*/
       'requestTime': DateTime.now().millisecondsSinceEpoch.toString(),
       'Content-Type': 'multipart/form-data',
     };
@@ -226,107 +252,6 @@ class CustomerOnboardingRepo {
   List<DropdownMenuItem<String>> getGenderList() {
     List<String> genderValues = ["Male", "Female", "Other"];
     return genderValues.map((item) {
-      return DropdownMenuItem<String>(
-        value: item,
-        child: Text(
-          item,
-          style: TextStyle(color: Colors.black),
-        ),
-      );
-    }).toList();
-  }
-
-  List<DropdownMenuItem<String>> getShopTypes() {
-    List<String> shopTypes = ["Shop Type 1", "Shop Type 2", "Shop Type 3"];
-    return shopTypes.map((item) {
-      return DropdownMenuItem<String>(
-        value: item,
-        child: Text(
-          item,
-          style: TextStyle(color: Colors.black),
-        ),
-      );
-    }).toList();
-  }
-
-  List<DropdownMenuItem<String>> getDivisionList() {
-    List<String> divisionList = [
-      "Barisal",
-      "Chattogram",
-      "Dhaka",
-      "Khulna",
-      "Mymensingh",
-      "Rajshahi",
-      "Rangpur",
-      "Sylhet"
-    ];
-    return divisionList.map((item) {
-      return DropdownMenuItem<String>(
-        value: item,
-        child: Text(
-          item,
-          style: TextStyle(color: Colors.black),
-        ),
-      );
-    }).toList();
-  }
-
-  List<DropdownMenuItem<String>> getDistrictList() {
-    List<String> divisionList = [
-      "Barisal",
-      "Chattogram",
-      "Dhaka",
-      "Khulna",
-      "Mymensingh",
-      "Rajshahi",
-      "Rangpur",
-      "Sylhet"
-    ];
-    return divisionList.map((item) {
-      return DropdownMenuItem<String>(
-        value: item,
-        child: Text(
-          item,
-          style: TextStyle(color: Colors.black),
-        ),
-      );
-    }).toList();
-  }
-
-  List<DropdownMenuItem<String>> getUpazillaList() {
-    List<String> divisionList = [
-      "Barisal",
-      "Chattogram",
-      "Dhaka",
-      "Khulna",
-      "Mymensingh",
-      "Rajshahi",
-      "Rangpur",
-      "Sylhet"
-    ];
-    return divisionList.map((item) {
-      return DropdownMenuItem<String>(
-        value: item,
-        child: Text(
-          item,
-          style: TextStyle(color: Colors.black),
-        ),
-      );
-    }).toList();
-  }
-
-  List<DropdownMenuItem<String>> getUnionList() {
-    List<String> divisionList = [
-      "Barisal",
-      "Chattogram",
-      "Dhaka",
-      "Khulna",
-      "Mymensingh",
-      "Rajshahi",
-      "Rangpur",
-      "Sylhet"
-    ];
-    return divisionList.map((item) {
       return DropdownMenuItem<String>(
         value: item,
         child: Text(

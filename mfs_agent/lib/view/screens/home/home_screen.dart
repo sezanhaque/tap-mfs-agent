@@ -6,6 +6,7 @@ import 'package:mfs_agent/helper/route_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 import 'package:mfs_agent/view/screens/home/side_menu.dart';
@@ -55,7 +56,7 @@ class HomeScreen extends StatelessWidget {
                   ),
                   onPressed: () {
                     Get.toNamed(RouteHelper.getNotificationRoute());
-                    // Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
+                    //Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
                   },
                 ),
                 IconButton(
@@ -180,6 +181,18 @@ class HomeScreen extends StatelessWidget {
                       color2: GridColor2,
                       path1: ImageConstants.customer_reg,
                       path2: ImageConstants.cashin,
+                      onTap1: () {
+                        /*Get.toNamed(
+                            RouteHelper.getCustomerRegMainScreenRoute());*/
+                        Get.toNamed(
+                          RouteHelper.getCustomerRegMobileNumberRoute(
+                            AppConstants.REG_E_KYC,
+                          ),
+                        );
+                      },
+                      onTap2: () {
+                        //todo add click listener
+                      },
                     ),
                     SizedBox(
                       height: 20,
@@ -191,6 +204,12 @@ class HomeScreen extends StatelessWidget {
                       color2: GridColor4,
                       path1: ImageConstants.b2b,
                       path2: ImageConstants.bill_pay,
+                      onTap1: () {
+                        //todo add click listener
+                      },
+                      onTap2: () {
+                        Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
+                      },
                     ),
                     SizedBox(
                       height: 20,
@@ -210,16 +229,25 @@ class HomeScreen extends StatelessWidget {
                           text: 'ফান্ড ট্রান্সফার',
                           color: GridColor5,
                           path: ImageConstants.fundtransfer,
+                          onTap: () {
+                            //todo add click listener
+                          },
                         ),
                         SmallerGridUnit(
                           text: 'টপ আপ',
                           color: GridColor6,
                           path: ImageConstants.topup,
+                          onTap: () {
+                            //todo add click listener
+                          },
                         ),
                         SmallerGridUnit(
                           text: 'অ্যাড মানি',
                           color: GridColor7,
                           path: ImageConstants.add_money,
+                          onTap: () {
+                            //todo add click listener
+                          },
                         ),
                       ],
                     ),
@@ -238,12 +266,14 @@ class SmallerGridUnit extends StatelessWidget {
   final String text;
   final Color color;
   final String path;
+  final Function onTap;
 
   const SmallerGridUnit({
     Key key,
     this.color,
     this.path,
     this.text,
+    this.onTap,
   }) : super(key: key);
 
   @override
@@ -285,7 +315,7 @@ class SmallerGridUnit extends StatelessWidget {
           ),
         ],
       ),
-      onTap: () {},
+      onTap: onTap,
     );
   }
 }
@@ -298,15 +328,20 @@ class GridRow extends StatelessWidget {
   final String path1;
   final String path2;
 
-  const GridRow(
-      {Key key,
-      this.color1,
-      this.color2,
-      this.text1,
-      this.text2,
-      this.path1,
-      this.path2})
-      : super(key: key);
+  final Function onTap1;
+  final Function onTap2;
+
+  const GridRow({
+    Key key,
+    this.color1,
+    this.color2,
+    this.text1,
+    this.text2,
+    this.path1,
+    this.path2,
+    this.onTap1,
+    this.onTap2,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -347,7 +382,7 @@ class GridRow extends StatelessWidget {
               ],
             ),
           ),
-          onTap: () {},
+          onTap: onTap1,
         ),
         GestureDetector(
           child: Container(
@@ -382,7 +417,7 @@ class GridRow extends StatelessWidget {
               ],
             ),
           ),
-          onTap: () {},
+          onTap: onTap2,
         ),
       ],
     );

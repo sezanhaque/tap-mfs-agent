@@ -16,7 +16,9 @@ import 'package:mfs_agent/view/commonComponents/title_text.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class CustomerRegOtpInputScreen extends StatefulWidget {
-  CustomerRegOtpInputScreen({Key key}) : super(key: key);
+  final String regType;
+
+  CustomerRegOtpInputScreen(this.regType, {Key key}) : super(key: key);
 
   @override
   _CustomerRegOtpInputScreenState createState() =>
@@ -94,8 +96,7 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
                                       .validateOtp()
                                       .then((status) async {
                                     if (status.isSuccess) {
-                                      Get.toNamed(RouteHelper
-                                          .getCustomerRegTermsRoute());
+                                      goToRoute(widget.regType);
                                     } else {
                                       showCustomSnackBar(status.message);
                                     }
@@ -246,5 +247,12 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
         },
       ),
     );
+  }
+
+  void goToRoute(String regType) {
+    if (widget.regType == AppConstants.REG_E_KYC)
+      Get.toNamed(RouteHelper.getCustomerRegTermsRoute());
+    else
+      Get.toNamed(RouteHelper.getCustomerRegOtherInfoRoute(regType));
   }
 }

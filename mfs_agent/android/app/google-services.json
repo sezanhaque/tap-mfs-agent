@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:410522356318:android:276cb46e784381183dc2cf",
         "android_client_info": {
-          "package_name": "com.sixamtech.efood_multivendor_restaurant_driver"
+          "package_name": "com.tap.agent"
         }
       },
       "oauth_client": [
@@ -45,7 +45,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:410522356318:android:afae8e1c693511e63dc2cf",
         "android_client_info": {
-          "package_name": "com.sixamtech.efood_multivendor_restaurant_restaurant"
+          "package_name": "com.tap.agent"
         }
       },
       "oauth_client": [

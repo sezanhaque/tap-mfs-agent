@@ -18,6 +18,7 @@ class RegistrationCompleteScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
+
     return SafeArea(
       child: GetBuilder<RegistrationController>(
         builder: (regController) {
@@ -31,7 +32,8 @@ class RegistrationCompleteScreen extends StatelessWidget {
                   child: FooterButton(
                     title: 'sign_in'.tr,
                     onPress: () {
-                      Get.offAllNamed(
+                      //todo user offAllNamed, toNamed used to avoid error
+                      Get.toNamed(
                         RouteHelper.getSignInRoute(
                             regController.getUserMobileNumber()),
                       );

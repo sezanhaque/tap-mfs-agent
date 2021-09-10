@@ -51,7 +51,6 @@ class RegSecondStepStartScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   CustomRaisedButton(text: 'language_toggle'.tr),
-                  //todo add onpress action
                   SizedBox(
                     height: 40,
                   ),

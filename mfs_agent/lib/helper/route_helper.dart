@@ -25,6 +25,7 @@ import 'package:mfs_agent/view/screens/billpay/billpay_amount_input_screen.dart'
 import 'package:mfs_agent/view/screens/billpay/billpay_info_confirm_screen.dart';
 import 'package:mfs_agent/view/screens/billpay/billpay_info_input_screen.dart';
 import 'package:mfs_agent/view/screens/billpay/billpay_main_screen.dart';
+import 'package:mfs_agent/view/screens/billpay/billpay_submit_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_circular_success_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_first_step_complete_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_image_preview_screen.dart';
@@ -123,6 +124,7 @@ class RouteHelper {
   static const String feesInfoConfirmationScreen =
       '/fees-info-confirmation-screen';
   static const String billAmountInputScreen = '/bill_amount_input_screen';
+  static const String billSubmitScreen = '/bill_submit_screen';
 
   static String getInitialRoute() => '$_initial';
 
@@ -209,19 +211,23 @@ class RouteHelper {
 
   static String getBillAmountInputScreen() => '$billAmountInputScreen';
 
+  static String getBillSubmitScreen() => '$billSubmitScreen';
+
   static String getCustomerRegMainScreenRoute() => '$_customerRegMainScreen';
 
-  static String getCustomerRegMobileNumberRoute() =>
-      '$_customerRegMobileNumberInput';
+  static String getCustomerRegMobileNumberRoute(String regType) =>
+      '$_customerRegMobileNumberInput?regType=$regType';
 
-  static String getCustomerRegOperatorSelectionRoute() =>
-      '$_customerRegOperatorSelection';
+  static String getCustomerRegOperatorSelectionRoute(String regType) =>
+      '$_customerRegOperatorSelection?regType=$regType';
 
-  static String getCustomerRegOtpInputRoute() => '$_customerRegOtpInput';
+  static String getCustomerRegOtpInputRoute(String regType) =>
+      '$_customerRegOtpInput?regType=$regType';
 
   static String getCustomerRegTermsRoute() => '$_customerRegTermsAndCondition';
 
-  static String getCustomerRegOtherInfoRoute() => '$_customerRegOtherInfo';
+  static String getCustomerRegOtherInfoRoute(String regType) =>
+      '$_customerRegOtherInfo?regType=$regType';
 
   static String getCustomerRegPinInputRoute() => '$_customerRegPinInput';
 
@@ -229,8 +235,8 @@ class RouteHelper {
           String message, String buttonTitle, String fromPage) =>
       '$_customerRegCircularSuccess?message=$message&buttonTitle=$buttonTitle&fromPage=$fromPage';
 
-  static String getCustomerRegFirstStepCompleteRoute() =>
-      '$_customerRegFirstStepComplete';
+  static String getCustomerRegFirstStepCompleteRoute(String regType) =>
+      '$_customerRegFirstStepComplete?regType=$regType';
 
   static String getCustomerRegNidInstructionRoute() =>
       '$_customerRegNidInstruction';
@@ -258,19 +264,40 @@ class RouteHelper {
         userPhoneNumber: Get.parameters['mobile'],
       ),
     ) /*DashboardScreen(pageIndex: 0))*/,
-    GetPage(name: _splash, page: () => SplashScreen()),
-    GetPage(name: _userStatus, page: () => UserStatusMobileNumberInputScreen()),
-    GetPage(name: _operatorSelection, page: () => OperatorSelectionScreen()),
-    GetPage(name: _otpInput, page: () => OtpInputScreen()),
+    GetPage(
+      name: _splash,
+      page: () => SplashScreen(),
+    ),
+    GetPage(
+      name: _userStatus,
+      page: () => UserStatusMobileNumberInputScreen(),
+    ),
+    GetPage(
+      name: _operatorSelection,
+      page: () => OperatorSelectionScreen(),
+    ),
+    GetPage(
+      name: _otpInput,
+      page: () => OtpInputScreen(),
+    ),
     GetPage(
       name: _signIn,
       page: () => SignInScreen(
         userPhoneNumber: Get.parameters['mobile'],
       ),
     ),
-    GetPage(name: _dashboard, page: () => DashboardScreen(pageIndex: 0)),
-    GetPage(name: _termsConditions, page: () => TermsConditionsScreen()),
-    GetPage(name: _pinInputForRegistration, page: () => RegPinInputScreen()),
+    GetPage(
+      name: _dashboard,
+      page: () => DashboardScreen(pageIndex: 0),
+    ),
+    GetPage(
+      name: _termsConditions,
+      page: () => TermsConditionsScreen(),
+    ),
+    GetPage(
+      name: _pinInputForRegistration,
+      page: () => RegPinInputScreen(),
+    ),
     GetPage(
       name: _regSuccessScreen,
       page: () => RegCircularSuccessScreen(
@@ -280,7 +307,10 @@ class RouteHelper {
         userPin: Get.parameters['userPin'],
       ),
     ),
-    GetPage(name: _registrationStart, page: () => RegSecondStepStartScreen()),
+    GetPage(
+      name: _registrationStart,
+      page: () => RegSecondStepStartScreen(),
+    ),
     GetPage(
       name: _registrationNidCamera,
       page: () => RegNidCameraScreen(
@@ -308,13 +338,26 @@ class RouteHelper {
         fromPage: Get.parameters['fromPage'],
       ),
     ),
-    GetPage(name: _nidInfo, page: () => RegNidInfoScreen()),
     GetPage(
-        name: _regSelfieInstruction, page: () => RegSelfieInstructionScreen()),
-    GetPage(name: _nidInfoComplete, page: () => NidInfoComplete()),
+      name: _nidInfo,
+      page: () => RegNidInfoScreen(),
+    ),
     GetPage(
-        name: _registrationComplete, page: () => RegistrationCompleteScreen()),
-    GetPage(name: _otherInformation, page: () => RegOtherInfoScreen()),
+      name: _regSelfieInstruction,
+      page: () => RegSelfieInstructionScreen(),
+    ),
+    GetPage(
+      name: _nidInfoComplete,
+      page: () => NidInfoComplete(),
+    ),
+    GetPage(
+      name: _registrationComplete,
+      page: () => RegistrationCompleteScreen(),
+    ),
+    GetPage(
+      name: _otherInformation,
+      page: () => RegOtherInfoScreen(),
+    ),
     GetPage(
         name: _regDocumentPhotoSelection,
         page: () => RegDocumentPhotoSelectionScreen(
@@ -332,43 +375,87 @@ class RouteHelper {
         imageType: Get.parameters['imageType'],
       ),
     ),
-    GetPage(name: _regShopCameraScreen, page: () => RegShopCameraScreen()),
-    GetPage(name: _showImage, page: () => ShopImage()),
-    GetPage(name: _infoExtract, page: () => InfoExtract()),
-    GetPage(name: _qrCode, page: () => QrCode()),
-    GetPage(name: _notification, page: () => Notification()),
-    GetPage(name: _forgotPin, page: () => ForgetPin()),
-    GetPage(name: _pinChange, page: () => PinChangeScreen()),
-    GetPage(name: _about, page: () => AboutScreen()),
-    GetPage(name: _tapLimit, page: () => TapLimitScreen()),
+    GetPage(
+      name: _regShopCameraScreen,
+      page: () => RegShopCameraScreen(),
+    ),
+    GetPage(
+      name: _showImage,
+      page: () => ShopImage(),
+    ),
+    GetPage(
+      name: _infoExtract,
+      page: () => InfoExtract(),
+    ),
+    GetPage(
+      name: _qrCode,
+      page: () => QrCode(),
+    ),
+    GetPage(
+      name: _notification,
+      page: () => Notification(),
+    ),
+    GetPage(
+      name: _forgotPin,
+      page: () => ForgetPin(),
+    ),
+    GetPage(
+      name: _pinChange,
+      page: () => PinChangeScreen(),
+    ),
+    GetPage(
+      name: _about,
+      page: () => AboutScreen(),
+    ),
+    GetPage(
+      name: _tapLimit,
+      page: () => TapLimitScreen(),
+    ),
 
     // billpay
-    GetPage(name: billpayMainScreeen, page: () => BillScreen()),
-    GetPage(name: feesInfoInputScreen, page: () => BillPayInfoInputScreen()),
+    GetPage(
+      name: billpayMainScreeen,
+      page: () => BillScreen(),
+    ),
+    GetPage(
+      name: feesInfoInputScreen,
+      page: () => BillPayInfoInputScreen(),
+    ),
     GetPage(
         name: feesInfoConfirmationScreen,
         page: () => BillPayInfoConfirmScreen()),
     GetPage(name: billAmountInputScreen, page: () => BillAmountInputScreen()),
+    GetPage(name: billSubmitScreen, page: () => BillPaySubmitScreen()),
 
     GetPage(
-        name: _customerRegMainScreen,
-        page: () => CustomerRegistartionMainScreen()),
+      name: _customerRegMainScreen,
+      page: () => CustomerRegistartionMainScreen(),
+    ),
     GetPage(
-        name: _customerRegMobileNumberInput,
-        page: () => CustomerRegMobileNumberInputScreen()),
+      name: _customerRegMobileNumberInput,
+      page: () => CustomerRegMobileNumberInputScreen(Get.parameters['regType']),
+    ),
     GetPage(
-        name: _customerRegOperatorSelection,
-        page: () => CustomerRegOperatorSelectionScreen()),
+      name: _customerRegOperatorSelection,
+      page: () => CustomerRegOperatorSelectionScreen(Get.parameters['regType']),
+    ),
     GetPage(
-        name: _customerRegOtpInput, page: () => CustomerRegOtpInputScreen()),
+      name: _customerRegOtpInput,
+      page: () => CustomerRegOtpInputScreen(Get.parameters['regType']),
+    ),
     GetPage(
-        name: _customerRegTermsAndCondition,
-        page: () => CustomerRegTermsConditionsScreen()),
+      name: _customerRegTermsAndCondition,
+      page: () => CustomerRegTermsConditionsScreen(),
+    ),
     GetPage(
-        name: _customerRegOtherInfo, page: () => CustomerRegOtherInfoScreen()),
+      name: _customerRegOtherInfo,
+      page: () => CustomerRegOtherInfoScreen(Get.parameters['regType']),
+    ),
 
     GetPage(
-        name: _customerRegPinInput, page: () => CustomerRegPinInputScreen()),
+      name: _customerRegPinInput,
+      page: () => CustomerRegPinInputScreen(),
+    ),
     GetPage(
       name: _customerRegCircularSuccess,
       page: () => CustomerRegCircularSuccessScreen(
@@ -379,7 +466,7 @@ class RouteHelper {
     ),
     GetPage(
       name: _customerRegFirstStepComplete,
-      page: () => CustomerRegFirstStepCompleteScreen(),
+      page: () => CustomerRegFirstStepCompleteScreen(Get.parameters['regType']),
     ),
     GetPage(
       name: _customerRegNidInstruction,

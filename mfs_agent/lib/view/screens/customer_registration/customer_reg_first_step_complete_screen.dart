@@ -5,6 +5,7 @@ import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_raised_button.dart';
@@ -13,7 +14,9 @@ import 'package:mfs_agent/view/commonComponents/icon_text.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
 class CustomerRegFirstStepCompleteScreen extends StatelessWidget {
-  CustomerRegFirstStepCompleteScreen({Key key}) : super(key: key);
+  final String regType;
+
+  CustomerRegFirstStepCompleteScreen(this.regType, {Key key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -25,30 +28,60 @@ class CustomerRegFirstStepCompleteScreen extends StatelessWidget {
             resizeToAvoidBottomInset: false,
             bottomNavigationBar: BottomWidget(
               children: [
-                Padding(
-                  padding: EdgeInsets.only(
-                      bottom: SizeConfig.screenHeight * FooterTextPadding),
-                  child: FooterButton(
-                    title: 'complete_reg'.tr,
-                    onPress: () {
-                      Get.toNamed(
-                        RouteHelper.getCustomerRegNidInstructionRoute(),
-                      );
-                    },
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.only(
-                      bottom: SizeConfig.screenHeight * FooterTextPadding),
-                  child: FooterButton(
-                    title: 'home'.tr,
-                    textColor: PrimaryColor,
-                    color: Colors.white,
-                    onPress: () {
-                      Get.offAllNamed(RouteHelper.getDashboardRoute());
-                    },
-                  ),
-                ),
+                !isPaperKyc(regType)
+                    ? Padding(
+                        padding: EdgeInsets.only(
+                            bottom:
+                                SizeConfig.screenHeight * FooterTextPadding),
+                        child: FooterButton(
+                          title: 'complete_reg'.tr,
+                          onPress: () {
+                            Get.toNamed(
+                              RouteHelper.getCustomerRegNidInstructionRoute(),
+                            );
+                          },
+                        ),
+                      )
+                    : SizedBox.shrink(),
+                !isPaperKyc(regType)
+                    ? Padding(
+                        padding: EdgeInsets.only(
+                            bottom:
+                                SizeConfig.screenHeight * FooterTextPadding),
+                        child: FooterButton(
+                          title: 'home'.tr,
+                          textColor: PrimaryColor,
+                          color: Colors.white,
+                          onPress: () {
+                            //todo use offAllNamed, toNamed used for the time being because of a crash
+                            Get.toNamed(RouteHelper.getDashboardRoute());
+                          },
+                        ),
+                      )
+                    : SizedBox.shrink(),
+                isPaperKyc(regType)
+                    ? InkWell(
+                        onTap: () {
+                          Get.offAllNamed(RouteHelper.getDashboardRoute());
+                        },
+                        child: Ink(
+                          child: Column(
+                            children: [
+                              Icon(
+                                Icons.home,
+                                size: 50,
+                                color: kPrimaryColor,
+                              ),
+                              Text(
+                                'home'.tr,
+                                style: TextStyle(
+                                    color: kPrimaryColor, fontSize: 20),
+                              ),
+                            ],
+                          ),
+                        ),
+                      )
+                    : SizedBox.shrink(),
               ],
             ),
             body: SingleChildScrollView(
@@ -98,7 +131,9 @@ class CustomerRegFirstStepCompleteScreen extends StatelessWidget {
                                 height: 10,
                               ),
                               TitleText(
-                                text: 'customer_account_done'.tr,
+                                text: isPaperKyc(regType)
+                                    ? 'customer_account_request_done'.tr
+                                    : 'customer_account_done'.tr,
                                 textAlign: TextAlign.center,
                                 fontSize: 18,
                                 color: kPrimaryColor,
@@ -107,7 +142,9 @@ class CustomerRegFirstStepCompleteScreen extends StatelessWidget {
                                 height: 10,
                               ),
                               TitleText(
-                                text: ' provide_below_info'.tr,
+                                text: isPaperKyc(regType)
+                                    ? 'provide_below_info_paper_kyc'.tr
+                                    : 'provide_below_info'.tr,
                                 textAlign: TextAlign.center,
                                 fontSize: 14,
                               ),
@@ -120,14 +157,18 @@ class CustomerRegFirstStepCompleteScreen extends StatelessWidget {
                                   children: [
                                     IconText(
                                       image: 'assets/image/nid.png',
-                                      message: 'digital_nid_copy'.tr,
+                                      message: isPaperKyc(regType)
+                                          ? 'nid_photocopy'.tr
+                                          : 'digital_nid_copy'.tr,
                                     ),
                                     SizedBox(
                                       height: 20,
                                     ),
                                     IconText(
                                       image: 'assets/image/photo.png',
-                                      message: 'customer_digital_image'.tr,
+                                      message: isPaperKyc(regType)
+                                          ? 'passport_photo'.tr
+                                          : 'customer_digital_image'.tr,
                                     ),
                                   ],
                                 ),
@@ -145,5 +186,12 @@ class CustomerRegFirstStepCompleteScreen extends StatelessWidget {
         },
       ),
     );
+  }
+
+  bool isPaperKyc(String regType) {
+    if (regType == AppConstants.REG_PAPER_KYC)
+      return true;
+    else
+      return false;
   }
 }

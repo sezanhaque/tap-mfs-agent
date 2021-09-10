@@ -15,7 +15,6 @@ class NotificationHelper {
     flutterLocalNotificationsPlugin.initialize(initializationsSettings, onSelectNotification: (String payload) async {
       try{
         if(payload != null && payload.isNotEmpty) {
-          // TODO: set to order details
           /*MyApp.navigatorKey.currentState.push(
               MaterialPageRoute(builder: (context) => OrderDetailsScreen(orderModel: null, orderId: int.parse(payload))));*/
         }
