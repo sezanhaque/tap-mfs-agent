@@ -81,7 +81,7 @@ class SignInController extends GetxController implements GetxService {
   }
 
   bool isInputsValid() {
-    String pattern = r'\+?(88)?0?1[56789][0-9]{8}\b';
+    String pattern = r'\+?(88)?0?1[3456789][0-9]{8}\b';
     RegExp regExp = new RegExp(pattern);
 
     if (mobileNumber == null) {
