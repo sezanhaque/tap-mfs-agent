@@ -5,9 +5,14 @@ import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
-class QrCode extends StatelessWidget {
-  const QrCode({Key key}) : super(key: key);
+class QrCodeScreen extends StatelessWidget {
+  final String businessName;
+  final String phoneNumber;
+
+  const QrCodeScreen(this.businessName, this.phoneNumber, {Key key})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -38,8 +43,9 @@ class QrCode extends StatelessWidget {
                     width: getProportionateScreenHeight(40),
                     decoration: BoxDecoration(
                       image: DecorationImage(
-                          image: AssetImage(ImageConstants.qrcode),
-                          fit: BoxFit.contain),
+                        image: AssetImage(ImageConstants.qrcode),
+                        fit: BoxFit.contain,
+                      ),
                     ),
                   ),
                 ),
@@ -48,13 +54,13 @@ class QrCode extends StatelessWidget {
                 ),
                 Center(
                   child: TitleText(
-                    text: 'মায়ের দোয়া টেলিকম',
+                    text: businessName,
                     fontSize: 22,
                   ),
                 ),
                 Center(
                   child: TitleText(
-                    text: '01874398934',
+                    text: phoneNumber,
                     fontSize: 16,
                     color: SubTextColor,
                   ),
@@ -63,14 +69,10 @@ class QrCode extends StatelessWidget {
                   height: 60,
                 ),
                 Center(
-                  child: Container(
-                    height: SizeConfig.screenWidth - 140,
-                    width: SizeConfig.screenWidth - 140,
-                    decoration: BoxDecoration(
-                      image: DecorationImage(
-                          image: AssetImage(ImageConstants.scan_qr),
-                          fit: BoxFit.contain),
-                    ),
+                  child: QrImage(
+                    data: phoneNumber,
+                    version: QrVersions.auto,
+                    size: getProportionateScreenHeight(250),
                   ),
                 ),
               ],

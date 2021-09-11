@@ -31,4 +31,8 @@ class HomeController extends GetxController implements GetxService {
     update();
     return responseModel;
   }
+
+  String getUserPhoneNumber() {
+    return homeRepo.getUserMobile();
+  }
 }

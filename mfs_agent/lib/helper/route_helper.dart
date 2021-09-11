@@ -44,7 +44,7 @@ import 'package:mfs_agent/view/screens/customer_registration/customer_reg_second
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_terms_conditions_screen.dart';
 import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
 import 'package:mfs_agent/view/screens/home/notification.dart';
-import 'package:mfs_agent/view/screens/home/qrcode.dart';
+import 'package:mfs_agent/view/screens/home/qrcode_screen.dart';
 import 'package:mfs_agent/view/screens/pin_change/pin_change_screen.dart';
 import 'package:mfs_agent/view/screens/registration/forget_pin.dart';
 import 'package:mfs_agent/view/screens/registration/info_extract.dart';
@@ -198,7 +198,8 @@ class RouteHelper {
 
   static String getInfoExtractRoute() => '$_infoExtract';
 
-  static String getQrCodeRoute() => '$_qrCode';
+  static String getQrCodeRoute(String businessName,String phoneNumber) =>
+      '$_qrCode?businessName=$businessName&phoneNumber=$phoneNumber';
 
   static String getNotificationRoute() => '$_notification';
 
@@ -389,7 +390,10 @@ class RouteHelper {
     ),
     GetPage(
       name: _qrCode,
-      page: () => QrCode(),
+      page: () => QrCodeScreen(
+        Get.parameters['businessName'],
+        Get.parameters['phoneNumber'],
+      ),
     ),
     GetPage(
       name: _notification,

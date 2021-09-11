@@ -83,22 +83,34 @@ class HomeScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Container(
-                          height: 40,
-                          width: 40,
-                          padding: EdgeInsets.all(1.5),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            border: Border.all(
-                              //width: 1.5,
-                              color: SubTextColor,
+                        InkWell(
+                          onTap: () {
+                            Get.toNamed(
+                              RouteHelper.getQrCodeRoute(
+                                'মায়ের দোয়া টেলিকম',
+                                homeController.getUserPhoneNumber(),
+                              ),
+                            );
+                          },
+                          child: Ink(
+                            child: Container(
+                              height: 40,
+                              width: 40,
+                              padding: EdgeInsets.all(1.5),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                border: Border.all(
+                                  //width: 1.5,
+                                  color: SubTextColor,
+                                ),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                Icons.qr_code_2,
+                                //color: PrimaryColor,
+                                size: 25,
+                              ),
                             ),
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            Icons.qr_code_2,
-                            //color: PrimaryColor,
-                            size: 25,
                           ),
                         ),
                         SizedBox(
