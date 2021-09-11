@@ -8,9 +8,7 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
-import 'package:mfs_agent/view/screens/home/qr_reader_screen.dart';
 import 'package:mfs_agent/view/screens/home/side_menu.dart';
 
 // class HomeScreen extends StatefulWidget {
@@ -87,12 +85,9 @@ class HomeScreen extends StatelessWidget {
                       children: [
                         InkWell(
                           onTap: () {
-                            Get.toNamed(
-                              RouteHelper.getQrCodeRoute(
+                            Get.toNamed(RouteHelper.getQrCodeRoute(
                                 'মায়ের দোয়া টেলিকম',
-                                homeController.getUserPhoneNumber(),
-                              ),
-                            );
+                                homeController.getUserPhoneNumber()));
                             /*
                             todo get the data from qr reader like this
                             String data = await Get.to(QrReaderScreen());
