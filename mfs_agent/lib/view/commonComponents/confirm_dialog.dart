@@ -12,6 +12,7 @@ class ConfirmDialog extends StatelessWidget {
   final String negativeBtn;
   final Function positivePressed;
   final Function negativePressed;
+  final String text;
 
   const ConfirmDialog({
     this.header = '',
@@ -20,6 +21,7 @@ class ConfirmDialog extends StatelessWidget {
     this.negativeBtn = '',
     this.negativePressed,
     this.positivePressed,
+    this.text = '',
     Key key,
   }) : super(key: key);
 
@@ -55,7 +57,7 @@ class ConfirmDialog extends StatelessWidget {
             height: 30,
           ),
           TitleText(
-            text: 'number_already_used_message'.tr,
+            text: text, //'number_already_used_message'.tr,
             textAlign: TextAlign.center,
             fontSize: 18,
             fontHeight: 1,
