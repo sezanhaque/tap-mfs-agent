@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
+import 'package:image/image.dart' as img;
 import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
@@ -22,10 +23,12 @@ class CustomerRegNidCameraScreen extends StatefulWidget {
   List<CameraDescription> cameras;
 
   @override
-  _CustomerRegNidCameraScreenState createState() => _CustomerRegNidCameraScreenState();
+  _CustomerRegNidCameraScreenState createState() =>
+      _CustomerRegNidCameraScreenState();
 }
 
-class _CustomerRegNidCameraScreenState extends State<CustomerRegNidCameraScreen> {
+class _CustomerRegNidCameraScreenState
+    extends State<CustomerRegNidCameraScreen> {
   CameraController _controller;
   Future<void> _initializeControllerFuture;
   int selectedCamera = 0;
@@ -223,8 +226,21 @@ class _CustomerRegNidCameraScreenState extends State<CustomerRegNidCameraScreen>
   captureImage(CustomerOnboardingController onboardController) {
     onboardController.isCameraInProcess.value = true;
     _controller.takePicture().then((file) async {
-      File croppedFile =
-          await FlutterNativeImage.cropImage(file.path, 500, 180, 570, 800);
+      final bytes = await File(file.path).readAsBytes();
+      final img.Image image = img.decodeImage(bytes);
+
+      int originX = getOriginX(image.height);
+      int originY = getOriginY(image.width);
+      int newWidth = getNewWidth(image.height);
+      int newHeight = getNewHeight(image.width);
+
+      File croppedFile = await FlutterNativeImage.cropImage(
+        file.path,
+        originX,
+        originY,
+        newWidth,
+        newHeight,
+      );
 
       if (widget.imageType == AppConstants.REG_IMAGE_TYPE_NID_FRONT)
         onboardController.nidFrontImageFile = croppedFile;
@@ -232,7 +248,8 @@ class _CustomerRegNidCameraScreenState extends State<CustomerRegNidCameraScreen>
         onboardController.nidBackImageFile = croppedFile;
 
       onboardController.isCameraInProcess.value = false;
-      Get.toNamed(RouteHelper.getCustomerRegImagePreviewRoute(widget.imageType));
+      Get.toNamed(
+          RouteHelper.getCustomerRegImagePreviewRoute(widget.imageType));
     });
   }
 }
@@ -252,4 +269,28 @@ class InvertedCircleClipper extends CustomClipper<Path> {
 
   @override
   bool shouldReclip(CustomClipper<Path> oldClipper) => false;
+}
+
+int getOriginX(int width) {
+  int value = (500 * width) ~/ 1920;
+  print("Calculated OriginX => $value");
+  return value;
+}
+
+int getOriginY(int height) {
+  int value = (180 * height) ~/ 1080;
+  print("Calculated OriginY => $value");
+  return value;
+}
+
+int getNewWidth(int width) {
+  int value = (570 * width) ~/ 1920;
+  print("Calculated New Width => $value");
+  return value;
+}
+
+int getNewHeight(int height) {
+  int value = (800 * height) ~/ 1080;
+  print("Calculated New height => $value");
+  return value;
 }
