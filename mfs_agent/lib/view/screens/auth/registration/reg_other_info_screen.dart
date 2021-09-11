@@ -22,7 +22,7 @@ class RegOtherInfoScreen extends StatelessWidget {
       child: GetBuilder<RegistrationController>(
         builder: (regController) {
           return Scaffold(
-            resizeToAvoidBottomInset: false,
+            resizeToAvoidBottomInset: true,
             bottomNavigationBar: BottomWidget(
               children: [
                 Padding(
@@ -46,6 +46,7 @@ class RegOtherInfoScreen extends StatelessWidget {
               ],
             ),
             body: SingleChildScrollView(
+              physics: ScrollPhysics(),
               child: Container(
                 child: Padding(
                   padding: EdgeInsets.only(
@@ -97,6 +98,7 @@ class RegOtherInfoScreen extends StatelessWidget {
                       ),
                       ShadowedDropDownField(
                         value: regController.regOtherInfo.shopType,
+                        width: double.infinity,
                         list: regController.getShopTypes(),
                         hintText: 'shop_type'.tr,
                         keyboardType: TextInputType.name,
@@ -150,6 +152,7 @@ class RegOtherInfoScreen extends StatelessWidget {
                       ),
                       ShadowedDropDownField(
                         list: regController.getUpazillaList(),
+                        width: double.infinity,
                         hintText: 'upozila'.tr,
                         keyboardType: TextInputType.name,
                         onChange: (value) {
@@ -161,6 +164,7 @@ class RegOtherInfoScreen extends StatelessWidget {
                       ),
                       ShadowedDropDownField(
                         list: regController.getUnionList(),
+                        width: double.infinity,
                         hintText: 'union'.tr,
                         keyboardType: TextInputType.name,
                         onChange: (value) {
