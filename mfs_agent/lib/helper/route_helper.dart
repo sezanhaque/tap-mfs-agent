@@ -90,6 +90,8 @@ class RouteHelper {
   static const String _showImage = '/show-image';
   static const String _infoExtract = '/info-extract';
   static const String _qrCode = '/qr-code';
+
+  //static const String _qrCodeReader = '/qr-code-reader';
   static const String _notification = '/notification';
 
   //customer onboarding
@@ -198,8 +200,10 @@ class RouteHelper {
 
   static String getInfoExtractRoute() => '$_infoExtract';
 
-  static String getQrCodeRoute(String businessName,String phoneNumber) =>
+  static String getQrCodeRoute(String businessName, String phoneNumber) =>
       '$_qrCode?businessName=$businessName&phoneNumber=$phoneNumber';
+
+  //static String getQrReaderRoute() => '$_qrCodeReader';
 
   static String getNotificationRoute() => '$_notification';
 
@@ -502,6 +506,12 @@ class RouteHelper {
       name: _customerRegSecondStepComplete,
       page: () => CustomerRegSecondStepCompleteScreen(),
     ),
+
+    /*GetPage(
+      name: _qrCodeReader,
+      page: () => QrReaderScreen(),
+    ),*/
+
     /*GetPage(name: language, page: () => LanguageScreen(fromSettings: Get.parameters['page'] == 'settings')),
     GetPage(name: verification, page: () => VerificationScreen(number: Get.parameters['number'])),
     GetPage(name: main, page: () => DashboardScreen(
