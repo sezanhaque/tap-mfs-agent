@@ -26,7 +26,7 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: !Get.find<UserStatusController>().isLoading
                   ? FooterButton(
-                      title: 'next_step'.tr,
+                      title: 'next'.tr,
                       onPress: Get.find<UserStatusController>()
                               .isMobileNumberValid()
                           ? () {
@@ -69,7 +69,8 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                     height: 20,
                   ),
                   ShadowedTextField(
-                    hintText: 'mobile_number'.tr,
+                    hintText: '017XXXXXXXX', //'mobile_number'.tr,
+                    keyboardType: TextInputType.text,
                     onChange: (text) {
                       userStatusController.mobileNumber.value = text;
                     },

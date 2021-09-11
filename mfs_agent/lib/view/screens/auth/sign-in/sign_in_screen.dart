@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/sign_in_controller.dart';
+import 'package:mfs_agent/data/model/response/config_model.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
+import 'package:mfs_agent/view/commonComponents/confirm_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/custom_raised_button.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
@@ -72,16 +74,25 @@ class _SignInScreenState extends State<SignInScreen> {
                                       Get.offAllNamed(
                                           RouteHelper.getDashboardRoute());
                                     } else {
-                                      showCustomSnackBar(status.message);
+                                      //showCustomSnackBar(status.message);
+                                      Get.dialog(ConfirmDialog(
+                                        text: status.message,
+                                      ));
                                     }
                                   });
                                 } else {
-                                  showCustomSnackBar(status.message);
+                                  //showCustomSnackBar(status.message);
+                                  Get.dialog(ConfirmDialog(
+                                    text: status.message,
+                                  ));
                                 }
                               });
                             } else
-                              showCustomSnackBar(
-                                  signinController.errorMessage.value);
+                              // showCustomSnackBar(
+                              //     signinController.errorMessage.value);
+                              Get.dialog(ConfirmDialog(
+                                text: signinController.errorMessage.value,
+                              ));
                           },
                         )
                       : Center(child: CircularProgressIndicator()),

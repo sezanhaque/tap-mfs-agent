@@ -44,7 +44,9 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                                   .then((status) async {
                                 if (status.isSuccess) {
                                   if (onboardController.isExistingUser)
-                                    Get.dialog(ConfirmDialog());
+                                    Get.dialog(ConfirmDialog(
+                                      text: 'number_already_used_message'.tr,
+                                    ));
                                   else
                                     Get.toNamed(
                                       RouteHelper

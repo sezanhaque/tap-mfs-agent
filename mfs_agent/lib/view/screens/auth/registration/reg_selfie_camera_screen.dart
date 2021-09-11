@@ -118,7 +118,7 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
                               color: Colors.white,
                             ),
                             SizedBox(
-                              height: (SizeConfig.screenWidth) * 0.7,
+                              height: (SizeConfig.screenWidth) * 0.9,
                             ),
                             TitleText(
                               text: 'position_face'.tr,
@@ -209,7 +209,7 @@ class InvertedCircleClipper extends CustomClipper<Path> {
       //     center: new Offset(size.width / 2, size.height / 2),
       //     radius: size.width * 0.45))
       ..addRect(
-          new Rect.fromLTWH(80, 150, size.width - 160, (size.width - 160)))
+          new Rect.fromLTWH(50, 150, size.width - 100, (size.width - 100)))
       ..addRect(new Rect.fromLTWH(0.0, 0.0, size.width, size.height))
       ..fillType = PathFillType.evenOdd;
   }
