@@ -44,7 +44,7 @@ import 'package:mfs_agent/view/screens/customer_registration/customer_reg_second
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_terms_conditions_screen.dart';
 import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
 import 'package:mfs_agent/view/screens/home/notification.dart';
-import 'package:mfs_agent/view/screens/home/qrcode.dart';
+import 'package:mfs_agent/view/screens/home/qrcode_screen.dart';
 import 'package:mfs_agent/view/screens/pin_change/pin_change_screen.dart';
 import 'package:mfs_agent/view/screens/registration/forget_pin.dart';
 import 'package:mfs_agent/view/screens/registration/info_extract.dart';
@@ -90,6 +90,8 @@ class RouteHelper {
   static const String _showImage = '/show-image';
   static const String _infoExtract = '/info-extract';
   static const String _qrCode = '/qr-code';
+
+  //static const String _qrCodeReader = '/qr-code-reader';
   static const String _notification = '/notification';
 
   //customer onboarding
@@ -198,7 +200,10 @@ class RouteHelper {
 
   static String getInfoExtractRoute() => '$_infoExtract';
 
-  static String getQrCodeRoute() => '$_qrCode';
+  static String getQrCodeRoute(String businessName, String phoneNumber) =>
+      '$_qrCode?businessName=$businessName&phoneNumber=$phoneNumber';
+
+  //static String getQrReaderRoute() => '$_qrCodeReader';
 
   static String getNotificationRoute() => '$_notification';
 
@@ -389,7 +394,10 @@ class RouteHelper {
     ),
     GetPage(
       name: _qrCode,
-      page: () => QrCode(),
+      page: () => QrCodeScreen(
+        Get.parameters['businessName'],
+        Get.parameters['phoneNumber'],
+      ),
     ),
     GetPage(
       name: _notification,
@@ -498,6 +506,12 @@ class RouteHelper {
       name: _customerRegSecondStepComplete,
       page: () => CustomerRegSecondStepCompleteScreen(),
     ),
+
+    /*GetPage(
+      name: _qrCodeReader,
+      page: () => QrReaderScreen(),
+    ),*/
+
     /*GetPage(name: language, page: () => LanguageScreen(fromSettings: Get.parameters['page'] == 'settings')),
     GetPage(name: verification, page: () => VerificationScreen(number: Get.parameters['number'])),
     GetPage(name: main, page: () => DashboardScreen(

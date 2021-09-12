@@ -23,4 +23,8 @@ class HomeRepo {
       headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'},
     );
   }
+
+  String getUserMobile() {
+    return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER) ?? "";
+  }
 }

@@ -30,16 +30,17 @@
 		<string>This app needs access to location to manage coverage of restaurant and when add a new address.</string>
 		<key>NSPhotoLibraryUsageDescription</key>
 		<string>This app requires access to the camera.</string>
-		<key>NSCameraUsageDescription</key>
-		<string>This app requires access to the camera.</string>
+
 		<key>NSMicrophoneUsageDescription</key>
 		<string>This app requires access to the microphone.</string>
+
 		<key>UISupportedInterfaceOrientations</key>
 		<array>
 			<string>UIInterfaceOrientationPortrait</string>
 			<string>UIInterfaceOrientationLandscapeLeft</string>
 			<string>UIInterfaceOrientationLandscapeRight</string>
 		</array>
+
 		<key>UISupportedInterfaceOrientations~ipad</key>
 		<array>
 			<string>UIInterfaceOrientationPortrait</string>
@@ -47,15 +48,20 @@
 			<string>UIInterfaceOrientationLandscapeLeft</string>
 			<string>UIInterfaceOrientationLandscapeRight</string>
 		</array>
+
 		<key>UIViewControllerBasedStatusBarAppearance</key>
 		<false/>
+
 		<key>UIStatusBarHidden</key>
 		<false/>
 
 		<key>NSCameraUsageDescription</key>
-        <string>TAP Agent needs Camera permission to capture Selfie and photos of Documents.</string>
+        <string>TAP Agent needs Camera permission to capture Selfie and photo of Documents and to scan QR codes.</string>
 
         <key>NSPhotoLibraryUsageDescription </key>
         <string>Can I use the mic please?</string>
+
+        <key>io.flutter.embedded_views_preview</key>
+        <true/>
 	</dict>
 </plist>

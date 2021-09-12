@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
+import 'package:image/image.dart' as img;
 import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
@@ -21,10 +22,12 @@ class CustomerRegPhotoCameraScreen extends StatefulWidget {
   List<CameraDescription> cameras;
 
   @override
-  _CustomerRegPhotoCameraScreenState createState() => _CustomerRegPhotoCameraScreenState();
+  _CustomerRegPhotoCameraScreenState createState() =>
+      _CustomerRegPhotoCameraScreenState();
 }
 
-class _CustomerRegPhotoCameraScreenState extends State<CustomerRegPhotoCameraScreen> {
+class _CustomerRegPhotoCameraScreenState
+    extends State<CustomerRegPhotoCameraScreen> {
   CameraController _controller;
   Future<void> _initializeControllerFuture;
   int selectedCamera = 1;
@@ -190,14 +193,33 @@ class _CustomerRegPhotoCameraScreenState extends State<CustomerRegPhotoCameraScr
 
   captureImage(CustomerOnboardingController onboardController) {
     onboardController.isCameraInProcess.value = true;
-    _controller.takePicture().then((file) async {
-      File croppedFile =
-          await FlutterNativeImage.cropImage(file.path, 900, 180, 700, 700);
-      onboardController.customerImageFile = croppedFile;
-      onboardController.isCameraInProcess.value = false;
-      Get.toNamed(RouteHelper.getCustomerRegImagePreviewRoute(
-          AppConstants.REG_IMAGE_TYPE_CUSTOMER));
-    });
+    _controller.takePicture().then(
+      (file) async {
+        final bytes = await File(file.path).readAsBytes();
+        final img.Image image = img.decodeImage(bytes);
+
+        int originX = getOriginX(image.height);
+        int originY = getOriginY(image.width);
+        int newWidth = getNewWidth(image.height);
+        int newHeight = getNewHeight(image.width);
+
+        File croppedFile = await FlutterNativeImage.cropImage(
+          file.path,
+          originX,
+          originY,
+          newWidth,
+          newHeight,
+        );
+
+        onboardController.customerImageFile = croppedFile;
+        onboardController.isCameraInProcess.value = false;
+        Get.toNamed(
+          RouteHelper.getCustomerRegImagePreviewRoute(
+            AppConstants.REG_IMAGE_TYPE_CUSTOMER,
+          ),
+        );
+      },
+    );
   }
 }
 
@@ -216,4 +238,28 @@ class InvertedCircleClipper extends CustomClipper<Path> {
 
   @override
   bool shouldReclip(CustomClipper<Path> oldClipper) => false;
+}
+
+int getOriginX(int width) {
+  int value = (900 * width) ~/ 1920;
+  print("Calculated OriginX => $value");
+  return value;
+}
+
+int getOriginY(int height) {
+  int value = (180 * height) ~/ 1080;
+  print("Calculated OriginY => $value");
+  return value;
+}
+
+int getNewWidth(int width) {
+  int value = (700 * width) ~/ 1920;
+  print("Calculated New Width => $value");
+  return value;
+}
+
+int getNewHeight(int height) {
+  int value = (700 * height) ~/ 1080;
+  print("Calculated New height => $value");
+  return value;
 }
