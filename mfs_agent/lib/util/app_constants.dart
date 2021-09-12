@@ -100,6 +100,8 @@ class AppConstants {
   static const String REG_E_KYC = "e_kyc";
   static const String SIGN_OUT = "signOut";
 
+  static const String FIRST_REG_DONE = "first_reg_done";
+
   static List<LanguageModel> languages = [
     LanguageModel(
         imageUrl: ImageConstants.english,

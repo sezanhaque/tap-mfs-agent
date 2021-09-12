@@ -341,4 +341,8 @@ class RegistrationRepo {
       );
     }).toList();
   }
+
+  void setRegDone(bool isRegDone){
+    sharedPreferences.setBool(AppConstants.FIRST_REG_DONE, isRegDone);
+  }
 }

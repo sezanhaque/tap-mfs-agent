@@ -66,6 +66,7 @@ class RegDocumentPhotoSelectionScreen extends StatelessWidget {
                           } else {
                             bool _isSuccess = await regController.uploadData();
                             if (_isSuccess) {
+                              regController.setRegDone(true);
                               Get.toNamed(
                                 RouteHelper.getRegistrationCompleteRoute(),
                               );
