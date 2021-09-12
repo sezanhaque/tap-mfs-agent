@@ -27,51 +27,85 @@ class TrnsSubmitScreen extends StatelessWidget {
     }
   }
 
-  List<Widget> getTransactionAmountInfoCells(controller) {
+  List<Widget> getTransactionAmountInfoCells({controller, payload = null}) {
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
       return getNidTransactionAmountInfoCells(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.CashIn.index)) {
-      return getCashInTransactionAmountInfoCells(controller);
+      return getCashInTransactionAmountInfoCells(controller, payload);
     }
   }
 
-  List<Widget> getNidTransactionAmountInfoCells(controller) => [
-        Row(
-          children: [
-            InfoCell(
-                title: "অ্যামাউণ্ট",
-                text: "৳ ${controller.ammountTextController.text}"),
-            SpaceHorizontalMedium(),
-            InfoCell(title: "কমিশন", text: controller.chargeAmount.toString()),
-          ],
-        ),
-        Row(
-          children: [
-            InfoCell(
-                title: "টোটাল অ্যামাউণ্ট",
-                text:
-                    "৳ ${double.parse(controller.ammountTextController.text) + controller.chargeAmount}"),
-            SpaceHorizontalMedium(),
-            InfoCell(
-                title: "বর্তমান ব্যালেন্স",
-                text: controller.walletBanance.toString()),
-          ],
-        ),
-      ];
-  List<Widget> getCashInTransactionAmountInfoCells(controller) => [
-        Row(
-          children: [
-            InfoCell(
-                title: "অ্যামাউণ্ট",
-                text: "৳ ${controller.ammountTextController.text}"),
-            SpaceHorizontalMedium(),
-            InfoCell(
-                title: "বর্তমান ব্যালেন্স",
-                text: "৳ " + controller.walletBanance.toString()),
-          ],
-        ),
-      ];
+  List<Widget> getNidTransactionAmountInfoCells(controller) {
+    return [
+      Row(
+        children: [
+          InfoCell(
+              title: "অ্যামাউণ্ট",
+              text: "৳ ${controller.ammountTextController.text}"),
+          SpaceHorizontalMedium(),
+          InfoCell(title: "কমিশন", text: controller.chargeAmount.toString()),
+        ],
+      ),
+      Row(
+        children: [
+          InfoCell(
+              title: "টোটাল অ্যামাউণ্ট",
+              text:
+                  "৳ ${double.parse(controller.ammountTextController.text) + controller.chargeAmount}"),
+          SpaceHorizontalMedium(),
+          InfoCell(
+              title: "বর্তমান ব্যালেন্স",
+              text: controller.walletBanance.toString()),
+        ],
+      ),
+    ];
+  }
+
+  List<Widget> getCashInTransactionAmountInfoCells(
+      TrnsController controller, payload) {
+    double charge =
+        (payload != null ? payload['charge'] : controller.chargeAmount);
+    return [
+      payload != null
+          ? Row(
+              children: [
+                InfoCell(
+                    title: "ট্রানজেকশন নাম্বার", text: "${payload['trxId']}"),
+                SpaceHorizontalMedium(),
+                InfoCell(
+                    title: "সময়",
+                    text: DateTime.now().hour.toString() +
+                        ':' +
+                        DateTime.now().minute.toString()),
+              ],
+            )
+          : SizedBox.shrink(),
+      Row(
+        children: [
+          InfoCell(
+              title: "অ্যামাউণ্ট",
+              text: "৳ ${controller.ammountTextController.text}"),
+          SpaceHorizontalMedium(),
+          InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
+        ],
+      ),
+      Row(
+        children: [
+          InfoCell(
+              title: "টোটাল অ্যামাউণ্ট",
+              text:
+                  "৳ ${double.parse(controller.ammountTextController.text) - charge}"),
+          SpaceHorizontalMedium(),
+          InfoCell(
+              title: "নতুন ব্যালেন্স",
+              text: "৳ " +
+                  (controller.walletBanance - charge).toStringAsFixed(2)),
+        ],
+      ),
+    ];
+  }
+
   Widget getNidTransactionSummary(controller) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -113,11 +147,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                   // shape: BoxShape.circle,
                   borderRadius: BorderRadius.all(Radius.circular(100)),
                   border: Border.all(width: 4, color: PrimaryColor)),
-              child: Icon(
-                Icons.done,
-                color: PrimaryColor,
-                size: 48,
-              ),
+              child: Center(child: CircularProgressIndicator()),
             ),
             SpaceVerticalMedium(),
             Text("processing!"),
@@ -128,11 +158,19 @@ class TrnsSubmitScreen extends StatelessWidget {
     ));
   }
 
-  void getSuccessDialog(TrnsController controller) {
+  void getSuccessDialog(TrnsController controller, payload) {
+    String descText = '';
+    if (Get.parameters['trnsType'] == TrnsType.CashIn.index.toString())
+      descText =
+          '৳ ${controller.ammountTextController.text} টাকা ট্রান্সফার সফলভাবে সম্পন্ন হয়েছে';
+    else
+      descText =
+          "৳ ${controller.ammountTextController.text} টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
+
     Get.dialog(WillPopScope(
-      onWillPop: () => Get.offAll(RouteHelper.getDashboardRoute()),
+      onWillPop: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
       child: AppDialog(
-        onClose: () => Get.offAll(RouteHelper.getDashboardRoute()),
+        onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
         child: Container(
           child: LayoutBuilder(
             builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
@@ -158,7 +196,9 @@ class TrnsSubmitScreen extends StatelessWidget {
                   Text("অভিনন্দন!"),
                   SpaceVerticalMedium(),
                   Text(
-                      "৳ ${controller.ammountTextController.text} টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে"),
+                    descText,
+                    textAlign: TextAlign.center,
+                  ),
                   SpaceVerticalMedium(),
                   CardWrap(
                     cardWidth: double.maxFinite,
@@ -169,12 +209,13 @@ class TrnsSubmitScreen extends StatelessWidget {
                     ),
                   ),
                   SpaceVerticalMedium(),
-                  ...getTransactionAmountInfoCells(controller),
+                  ...getTransactionAmountInfoCells(
+                      controller: controller, payload: payload),
                   Expanded(
                     child: Container(
                       child: GestureDetector(
                         onTap: () =>
-                            Get.offAll(RouteHelper.getDashboardRoute()),
+                            Get.offAllNamed(RouteHelper.getDashboardRoute()),
                         child: Column(
                           children: [
                             Expanded(
@@ -385,7 +426,8 @@ class TrnsSubmitScreen extends StatelessWidget {
                             ),
                           ),
                           SpaceVerticalMedium(),
-                          ...getTransactionAmountInfoCells(controller),
+                          ...getTransactionAmountInfoCells(
+                              controller: controller),
                           SpaceVerticalMedium(),
                           Center(
                             child: Text(

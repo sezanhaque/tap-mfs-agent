@@ -18,6 +18,8 @@ class TrnsController extends GetxController implements GetxService {
   @override
   void onInit() {
     print('HomePageController initialized $_billType');
+    // fetchBalance();
+    checkBalanceAndFetchCharges();
   }
 
   TrnsController({@required this.billPayRepo, @required this.homeRepo});
@@ -66,15 +68,29 @@ class TrnsController extends GetxController implements GetxService {
     List<Response> responses = await Future.wait([
       homeRepo.balanceCheck(),
       billPayRepo.getPaymentChange(
-          transactionType: "NID",
-          toUserNumber: notificationTextController.text,
-          amount: double.parse(ammountTextController.text))
+          transactionType: "DP", toUserNumber: '01727262490', amount: 200.00)
     ]);
     if (responses.any((element) => element.statusCode != 200)) {
       ErrorMessage = 'Something Went Wrong.';
     } else {
       walletBanance = double.parse(responses[0].body["currentBalance"]);
       chargeAmount = double.parse(responses[1].body["chargeAmount"]);
+      print(responses[1].body);
+    }
+    _isLoading = false;
+    update();
+  }
+
+  Future<ResponseModel> fetchBalance() async {
+    update();
+    _isLoading = true;
+    Response response = await homeRepo.balanceCheck();
+    if (response.statusCode != 200) {
+      ErrorMessage = 'Something Went Wrong.';
+    } else {
+      walletBanance = double.parse(
+          double.parse(response.body["currentBalance"]).toStringAsFixed(2));
+      print(response.body);
     }
     _isLoading = false;
     update();
@@ -125,11 +141,11 @@ class TrnsController extends GetxController implements GetxService {
     if (trnsType == TrnsType.NIDFees.index) {
       nidFeesSubmit(that);
     } else {
-      CashinSubmit(that);
+      cashinSubmit(that);
     }
   }
 
-  void CashinSubmit(TrnsSubmitScreen that) async {
+  void cashinSubmit(TrnsSubmitScreen that) async {
     _isLoading = true;
     that.getProcessingDialog();
     update();
@@ -140,7 +156,15 @@ class TrnsController extends GetxController implements GetxService {
         pin: base64.encode(utf8.encode(userPinInput)));
     Get.back();
     if (response.statusCode == 200) {
-      that.getSuccessDialog(this);
+      var trxId = response.body['message'].toString().split('TxID:')[1].trim();
+      chargeAmount = double.parse(response.body['message']
+          .toString()
+          .split('Received TK.')[1]
+          .split('. Paid')[0]);
+
+      var payload = {'trxId': trxId, 'charge': chargeAmount};
+      await fetchBalance();
+      that.getSuccessDialog(this, payload);
     } else {
       that.getErrorDialog(this);
       ErrorMessage = 'Something went wrong.';
@@ -155,6 +179,7 @@ class TrnsController extends GetxController implements GetxService {
     _isLoading = true;
     that.getProcessingDialog();
     update();
+    await checkBalanceAndFetchCharges();
     Response response = await billPayRepo.nidFeePayment(
         nidNo: nidNumberTextController.text,
         correctionType: selectedCorrectionType.description,
@@ -163,7 +188,8 @@ class TrnsController extends GetxController implements GetxService {
     ResponseModel responseModel;
     Get.back();
     if (response.statusCode == 200) {
-      that.getSuccessDialog(this);
+      await checkBalanceAndFetchCharges();
+      that.getSuccessDialog(this, {});
     } else {
       that.getErrorDialog(this);
       ErrorMessage = 'Something went wrong.';

@@ -31,6 +31,7 @@ class BillPayRepo {
       "transactionType": transactionType,
       "amount": amount
     };
+    print(body);
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
