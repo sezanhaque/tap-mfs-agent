@@ -55,9 +55,9 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CustomIconButton(
-                    icon: Icons.arrow_back,
-                  ),
+                  // CustomIconButton(
+                  //   icon: Icons.arrow_back,
+                  // ),
                   SizedBox(
                     height: 20,
                   ),
