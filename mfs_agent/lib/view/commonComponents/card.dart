@@ -61,9 +61,15 @@ class CardWrap extends StatelessWidget {
   final double cardHeight;
   final double cardWidth;
   final Color color;
+  final BoxConstraints boxConstraints;
   final Widget child;
   const CardWrap(
-      {Key key, this.cardHeight, this.cardWidth, this.color, this.child})
+      {Key key,
+      this.cardHeight,
+      this.cardWidth,
+      this.color,
+      this.child,
+      this.boxConstraints})
       : super(key: key);
 
   @override
@@ -77,11 +83,12 @@ class CardWrap extends StatelessWidget {
         //     : (SizeConfig.screenWidth - 90) / 2.4,
 
         // width: cardWidth ?? (SizeConfig.screenWidth - 90) / 2,
+        constraints: boxConstraints,
         decoration: BoxDecoration(
           color: color,
           borderRadius: BorderRadiusMedium,
         ),
-        child: child);
+        child: Container(alignment: Alignment(-1, 0), child: child));
   }
 }
 

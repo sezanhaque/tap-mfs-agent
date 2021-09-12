@@ -12,12 +12,63 @@ import 'package:mfs_agent/view/commonComponents/amount_tag.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
+import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
-class BillAmountInputScreen extends StatelessWidget {
+class TrnsAmountInputScreen extends StatefulWidget {
+  @override
+  _TrnsAmountInputScreenState createState() => _TrnsAmountInputScreenState();
+}
+
+class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
+  Widget nidHeaderInfo() => Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Text(
+            "nid_fees".tr,
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
+          ),
+          Container(
+            child: Image(
+                image: AssetImage(ImageConstants.nid),
+                height: 23,
+                fit: BoxFit.fitHeight),
+          ),
+        ],
+      );
+
+  Widget cashInHeaderInfo(String recipientNumber) => Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Text(
+            "To:",
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
+          ),
+          SpaceHorizontalSmall(),
+          Text(
+            recipientNumber,
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
+          ),
+        ],
+      );
+
+  Widget getHeaderInfo({payload}) {
+    if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
+      return nidHeaderInfo();
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.CashIn.index)) {
+      return cashInHeaderInfo(payload['recipientNumber']);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    return SafeArea(child: GetBuilder<BillPayController>(builder: (controller) {
+    return SafeArea(child: GetBuilder<TrnsController>(builder: (controller) {
       return Scaffold(
         bottomNavigationBar: BottomWidget(
           children: [
@@ -29,14 +80,17 @@ class BillAmountInputScreen extends StatelessWidget {
                 onPress: controller.ammountTextController.text == ""
                     ? null
                     : () {
-                  controller.checkBalanceAndFetchCharges();
-                      Get.toNamed(RouteHelper.billSubmitScreen);
-                },
+                        // controller.checkBalanceAndFetchCharges();
+                        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+                            int.parse(Get.parameters['trnsType'])));
+                      },
               ),
             ),
           ],
         ),
-        appBar: CustomAppBar(title: "nid_fees".tr),
+        appBar: CustomAppBar(
+          title: getTrnsAppBarTitle(int.parse(Get.parameters['trnsType'])),
+        ),
         body: SingleChildScrollView(
           child: Padding(
             padding: EdgeInsets.only(
@@ -45,24 +99,9 @@ class BillAmountInputScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "nid_fees".tr,
-                      style: TextStyle(
-                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                          color: SubTextColor),
-                    ),
-                    Container(
-                      child: Image(
-                          image: AssetImage(ImageConstants.nid),
-                          height: 23,
-                          fit: BoxFit.fitHeight),
-                    ),
-                  ],
-                ),
+                getHeaderInfo(payload: {
+                  'recipientNumber': controller.notificationTextController.text
+                }),
                 SpaceVerticalMedium(),
                 Container(
                   height: 176,
@@ -112,7 +151,8 @@ class BillAmountInputScreen extends StatelessWidget {
                                 ),
                               ],
                             ),
-                            Text("current_balance".tr + ": 234567")
+                            Text("current_balance".tr +
+                                ": ৳${controller.walletBanance}")
                           ],
                         ),
                       ),
@@ -127,9 +167,11 @@ class BillAmountInputScreen extends StatelessWidget {
                                       children: [
                                         SpaceHorizontalMedium(),
                                         GestureDetector(
-                                          onTap: (){
-
-                                            controller.ammountTextController.text = ((index + 1) * 100.00).toString();
+                                          onTap: () {
+                                            controller.ammountTextController
+                                                    .text =
+                                                ((index + 1) * 100.00)
+                                                    .toString();
                                             controller.update();
                                           },
                                           child: AmountTag(

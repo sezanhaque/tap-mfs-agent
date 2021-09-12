@@ -21,11 +21,6 @@ import 'package:mfs_agent/view/screens/auth/usercheck/operator_selection_screen.
 import 'package:mfs_agent/view/screens/auth/usercheck/otp_input_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/terms_conditions_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/user_status_mobile_number_input_screen.dart';
-import 'package:mfs_agent/view/screens/billpay/billpay_amount_input_screen.dart';
-import 'package:mfs_agent/view/screens/billpay/billpay_info_confirm_screen.dart';
-import 'package:mfs_agent/view/screens/billpay/billpay_info_input_screen.dart';
-import 'package:mfs_agent/view/screens/billpay/billpay_main_screen.dart';
-import 'package:mfs_agent/view/screens/billpay/billpay_submit_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_circular_success_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_first_step_complete_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_image_preview_screen.dart';
@@ -52,6 +47,11 @@ import 'package:mfs_agent/view/screens/registration/nid_info_complete.dart';
 import 'package:mfs_agent/view/screens/registration/shop_image.dart';
 import 'package:mfs_agent/view/screens/splash/splash_screen.dart';
 import 'package:mfs_agent/view/screens/tap_limit/tap_limit_screen.dart';
+import 'package:mfs_agent/view/screens/transactions/billpay_main_screen.dart';
+import 'package:mfs_agent/view/screens/transactions/trns_amount_input_screen.dart';
+import 'package:mfs_agent/view/screens/transactions/trns_info_confirm_screen.dart';
+import 'package:mfs_agent/view/screens/transactions/trns_info_input_screen.dart';
+import 'package:mfs_agent/view/screens/transactions/trns_submit_screen.dart';
 
 class RouteHelper {
   static const String _initial = '/';
@@ -120,13 +120,13 @@ class RouteHelper {
   static const String _customerRegSecondStepComplete =
       '/customer-reg-second-step-complete';
 
-  //billpay
-  static const String billpayMainScreeen = '/bill-pay-main-screen';
-  static const String feesInfoInputScreen = '/fees-info-input-screen';
-  static const String feesInfoConfirmationScreen =
-      '/fees-info-confirmation-screen';
-  static const String billAmountInputScreen = '/bill_amount_input_screen';
-  static const String billSubmitScreen = '/bill_submit_screen';
+  //transactions
+  static const String _billpayMainScreeen = '/bill-pay-main-screen';
+  static const String _trnsInfoInputScreen = '/trns-info-input-screen';
+  static const String _trnsInfoConfirmationScreen =
+      '/trns-info-confirmation-screen';
+  static const String _trnsAmountInputScreen = '/trns_amount_input_screen';
+  static const String _trnsSubmitScreen = '/trns_submit_screen';
 
   static String getInitialRoute() => '$_initial';
 
@@ -207,16 +207,19 @@ class RouteHelper {
 
   static String getNotificationRoute() => '$_notification';
 
-  static String getBillpayMainScreeenRoute() => '$billpayMainScreeen';
+  static String getBillpayMainScreeenRoute() => '$_billpayMainScreeen';
 
-  static String getFeesInfoInputScreen() => '$feesInfoInputScreen';
+  static String getTrnsInfoInputScreen(int trnsType) =>
+      '$_trnsInfoInputScreen?trnsType=$trnsType';
 
-  static String getFeesInfoConfirmationScreen() =>
-      '$feesInfoConfirmationScreen';
+  static String getTrnsInfoConfirmationScreen() =>
+      '$_trnsInfoConfirmationScreen';
 
-  static String getBillAmountInputScreen() => '$billAmountInputScreen';
+  static String getTrnsAmountInputScreen(int trnsType) =>
+      '$_trnsAmountInputScreen?trnsType=$trnsType';
 
-  static String getBillSubmitScreen() => '$billSubmitScreen';
+  static String getTrnsSubmitScreen(int trnsType) =>
+      '$_trnsSubmitScreen?trnsType=$trnsType';
 
   static String getCustomerRegMainScreenRoute() => '$_customerRegMainScreen';
 
@@ -401,7 +404,7 @@ class RouteHelper {
     ),
     GetPage(
       name: _notification,
-      page: () => Notification(),
+      page: () => Notifications(),
     ),
     GetPage(
       name: _forgotPin,
@@ -422,18 +425,17 @@ class RouteHelper {
 
     // billpay
     GetPage(
-      name: billpayMainScreeen,
+      name: _billpayMainScreeen,
       page: () => BillScreen(),
     ),
     GetPage(
-      name: feesInfoInputScreen,
-      page: () => BillPayInfoInputScreen(),
+      name: _trnsInfoInputScreen,
+      page: () => TrnsPayInfoInputScreen(),
     ),
     GetPage(
-        name: feesInfoConfirmationScreen,
-        page: () => BillPayInfoConfirmScreen()),
-    GetPage(name: billAmountInputScreen, page: () => BillAmountInputScreen()),
-    GetPage(name: billSubmitScreen, page: () => BillPaySubmitScreen()),
+        name: _trnsInfoConfirmationScreen, page: () => TrnsInfoConfirmScreen()),
+    GetPage(name: _trnsAmountInputScreen, page: () => TrnsAmountInputScreen()),
+    GetPage(name: _trnsSubmitScreen, page: () => TrnsSubmitScreen()),
 
     GetPage(
       name: _customerRegMainScreen,
