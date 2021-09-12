@@ -102,34 +102,28 @@ class TrnsSubmitScreen extends StatelessWidget {
 
   void getProcessingDialog() {
     Get.dialog(AppDialog(
-      child: Container(
-        child: LayoutBuilder(
-          builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
-              Container(
-            height: lcontext.height - 117,
-            child: (Column(
-              children: [
-                Container(
-                  height: 83,
-                  width: 83,
-                  decoration: BoxDecoration(
-                      color: Colors.white,
-                      // shape: BoxShape.circle,
-                      borderRadius: BorderRadius.all(Radius.circular(100)),
-                      border: Border.all(width: 4, color: PrimaryColor)),
-                  child: Icon(
-                    Icons.done,
-                    color: PrimaryColor,
-                    size: 48,
-                  ),
-                ),
-                SpaceVerticalMedium(),
-                Text("processing!"),
-                SpaceVerticalMedium(),
-              ],
-            )),
-          ),
-        ),
+      child: Center(
+        child: (Column(
+          children: [
+            Container(
+              height: 83,
+              width: 83,
+              decoration: BoxDecoration(
+                  color: Colors.white,
+                  // shape: BoxShape.circle,
+                  borderRadius: BorderRadius.all(Radius.circular(100)),
+                  border: Border.all(width: 4, color: PrimaryColor)),
+              child: Icon(
+                Icons.done,
+                color: PrimaryColor,
+                size: 48,
+              ),
+            ),
+            SpaceVerticalMedium(),
+            Text("processing!"),
+            SpaceVerticalMedium(),
+          ],
+        )),
       ),
     ));
   }
@@ -243,7 +237,8 @@ class TrnsSubmitScreen extends StatelessWidget {
               GestureDetector(
                 onTap: () {
                   Get.back();
-                  controller.nidFeesSubmit(this);
+                  controller.transactionSubmit(
+                      this, int.parse(Get.parameters['trnsType']));
                 },
                 child: CardWrap(
                   cardWidth: double.maxFinite,
@@ -297,7 +292,10 @@ class TrnsSubmitScreen extends StatelessWidget {
                       boxShadow:
                           BoxShadow(color: SubTextColor, spreadRadius: 1),
                       action: () {
-                        controller.nidFeesSubmit(this); // getSuccessDialog();
+                        controller.transactionSubmit(
+                            this,
+                            int.parse(Get.parameters[
+                                'trnsType'])); // getSuccessDialog();
                         // getErrorDialog();
 
                         ///Do something here
@@ -425,6 +423,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                               print("Completed");
                               controller.userPinInput = v;
                               controller.pinValid = true;
+                              controller.update();
                             },
                             onChanged: (value) {
                               print(value);

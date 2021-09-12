@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
@@ -5,19 +7,25 @@ import 'package:mfs_agent/data/model/response/nid_service_model.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/billspay_repo.dart';
 import 'package:mfs_agent/data/repository/home_repo.dart';
+import 'package:mfs_agent/data/repository/user_status_repo.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
+import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_submit_screen.dart';
 
 class TrnsController extends GetxController implements GetxService {
   final BillPayRepo billPayRepo;
+  final UserStatusRepo userStatusRepo;
 
   @override
   void onInit() {
     print('HomePageController initialized $_billType');
   }
 
-  TrnsController({@required this.billPayRepo, @required this.homeRepo});
+  TrnsController(
+      {@required this.userStatusRepo,
+      @required this.billPayRepo,
+      @required this.homeRepo});
 
   final formKey = GlobalKey<FormBuilderState>();
   List<NidServiceModel> _nidServices;
@@ -70,8 +78,8 @@ class TrnsController extends GetxController implements GetxService {
     if (responses.any((element) => element.statusCode != 200)) {
       ErrorMessage = 'Something Went Wrong.';
     } else {
-      walletBanance = responses[0].body["currentBalance"];
-      chargeAmount = responses[1].body["chargeAmount"];
+      walletBanance = double.parse(responses[0].body["currentBalance"]);
+      chargeAmount = double.parse(responses[1].body["chargeAmount"]);
     }
     _isLoading = false;
     update();
@@ -118,7 +126,7 @@ class TrnsController extends GetxController implements GetxService {
         _nidServices.firstWhere((element) => element.id == value);
   }
 
-  transactionSubmit(that, trnsType) {
+  transactionSubmit(that, int trnsType) {
     if (trnsType == TrnsType.NIDFees.index) {
       nidFeesSubmit(that);
     } else {
@@ -130,11 +138,11 @@ class TrnsController extends GetxController implements GetxService {
     _isLoading = true;
     that.getProcessingDialog();
     update();
+    await checkBalanceAndFetchCharges();
     Response response = await billPayRepo.cashinSubmit(
-        amount: ammountTextController.text,
+        amount: double.parse(ammountTextController.text),
         recipientNumber: notificationTextController.text,
-        pin: userPinInput);
-    ResponseModel responseModel;
+        pin: base64.encode(utf8.encode(userPinInput)));
     Get.back();
     if (response.statusCode == 200) {
       that.getSuccessDialog(this);
@@ -177,8 +185,33 @@ class TrnsController extends GetxController implements GetxService {
         notificationTextController.text = billPayRepo.getUserMobile();
       }
       Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen());
-    } else
-      Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-          int.parse(Get.parameters['trnsType'])));
+    } else {
+      checkUserStatus();
+      // Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+      //     int.parse(Get.parameters['trnsType'])));
+    }
+  }
+
+  Future<ResponseModel> checkUserStatus() async {
+    _isLoading = true;
+    update();
+    Response response = await userStatusRepo.checkUserStatus(
+        notificationTextController.text, '');
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      if (response.body["userStatus"] == "NOTFOUND")
+        showCustomSnackBar("User not found.");
+      else {
+        _isLoading = false;
+        update();
+        Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+            int.parse(Get.parameters['trnsType'])));
+      }
+    } else {
+      showCustomSnackBar("User not found.");
+    }
+    _isLoading = false;
+    update();
+    return responseModel;
   }
 }

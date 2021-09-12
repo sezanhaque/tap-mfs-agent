@@ -19,7 +19,7 @@ class ImageConstants {
   static const String scan_qr = 'assets/image/scan_qr.png';
 
   static const String add_money = 'assets/image/addmoney.png';
-  static const String bill_pay = 'assets/image/transactions.png';
+  static const String bill_pay = 'assets/image/billpay.png';
   static const String customer_reg = 'assets/image/customer_reg.png';
   static const String b2b = 'assets/image/b2b.png';
   static const String cashin = 'assets/image/cashin.png';

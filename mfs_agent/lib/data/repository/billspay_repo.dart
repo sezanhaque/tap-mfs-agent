@@ -60,7 +60,7 @@ class BillPayRepo {
   }
 
   Future<Response> cashinSubmit(
-      {String recipientNumber, String amount, String pin}) async {
+      {String recipientNumber, double amount, String pin}) async {
     var body = {
       "recipientNumber": recipientNumber,
       "amount": amount,
