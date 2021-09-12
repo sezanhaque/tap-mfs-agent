@@ -58,4 +58,22 @@ class BillPayRepo {
     return await apiClient.postData('nidfeesSubmit', body,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
+
+  Future<Response> cashinSubmit(
+      {String recipientNumber, String amount, String pin}) async {
+    var body = {
+      "recipientNumber": recipientNumber,
+      "amount": amount,
+      "pin": pin
+    };
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.postData(AppConstants.CASH_IN, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  String getUserMobile() {
+    return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER) ?? "";
+  }
 }

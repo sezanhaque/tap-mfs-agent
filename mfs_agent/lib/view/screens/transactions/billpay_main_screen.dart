@@ -10,6 +10,7 @@ import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/card.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
+import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
 // class HomeScreen extends StatefulWidget {
 //   const HomeScreen({Key key}) : super(key: key);
@@ -25,7 +26,7 @@ class BillScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     return SafeArea(
-      child: GetBuilder<BillPayController>(
+      child: GetBuilder<TrnsController>(
         builder: (billController) {
           return Scaffold(
             appBar: CustomAppBar(
@@ -53,8 +54,9 @@ class BillScreen extends StatelessWidget {
                         ),
                         InkWell(
                           onTap: () {
-                            billController.setBillType(BillType.NIDFees.index);
-                            Get.toNamed(RouteHelper.getFeesInfoInputScreen());
+                            billController.setBillType(TrnsType.NIDFees.index);
+                            Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
+                                TrnsType.NIDFees.index));
                           },
                           child: GridCardUnit(
                             cardWidth: (SizeConfig.screenWidth - 60) / 3,

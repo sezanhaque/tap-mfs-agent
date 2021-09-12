@@ -13,11 +13,11 @@ import 'package:mfs_agent/view/commonComponents/card.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 
-class BillPayInfoConfirmScreen extends StatelessWidget {
+class TrnsInfoConfirmScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    return SafeArea(child: GetBuilder<BillPayController>(builder: (controller) {
+    return SafeArea(child: GetBuilder<TrnsController>(builder: (controller) {
       return Scaffold(
         bottomNavigationBar: BottomWidget(
           children: [
@@ -27,7 +27,8 @@ class BillPayInfoConfirmScreen extends StatelessWidget {
               child: FooterButton(
                 title: 'next_step'.tr,
                 onPress: () {
-                  Get.toNamed(RouteHelper.getBillAmountInputScreen());
+                  Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+                      int.parse(Get.parameters['trnsType'])));
                 },
               ),
             ),
