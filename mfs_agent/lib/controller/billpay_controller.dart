@@ -194,7 +194,7 @@ class TrnsController extends GetxController implements GetxService {
         await billPayRepo.checkUserStatus(notificationTextController.text, '');
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      if (response.body["userStatus"] == "NOTFOUND")
+      if (response.body["userStatus"] == false)
         showCustomSnackBar("User not found.");
       else {
         _isLoading = false;
