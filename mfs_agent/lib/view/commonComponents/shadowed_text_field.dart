@@ -51,41 +51,41 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
               ),
             ],
           ),
-          child: FormBuilderTextField(
-            name: widget.formControlName,
-            validator: widget.validator,
-            //keyboardAppearance: Brightness.dark,
-            controller: widget.ctrl,
-            focusNode: widget.focusNode,
-            keyboardType: widget.keyboardType,
-            cursorColor: Colors.black,
-            style: TextFieldTextStyle,
-            obscureText: false,
-            enabled: widget.canEdit,
-            readOnly: !widget.canEdit,
+        ),
+        FormBuilderTextField(
+          name: widget.formControlName,
+          validator: widget.validator,
+          //keyboardAppearance: Brightness.dark,
+          controller: widget.ctrl,
+          focusNode: widget.focusNode,
+          keyboardType: widget.keyboardType,
+          cursorColor: Colors.black,
+          style: TextFieldTextStyle,
+          obscureText: false,
+          enabled: widget.canEdit,
+          readOnly: !widget.canEdit,
 
-            decoration: InputDecoration(
-              filled: true,
-              fillColor: TextFieldFillColor,
-              hintText: widget.hintText,
-              hintStyle: TextFieldPlaceholderStyle,
-              border: TextFieldInputBorder(),
-              contentPadding: EdgeInsets.symmetric(
-                  vertical: TextfieldVerticalPadding,
-                  horizontal: TextfieldHorizontalPadding),
-              focusedBorder: TextFieldInputBorder(),
-              enabledBorder: TextFieldInputBorder(),
-              focusedErrorBorder: TextFieldInputBorder(),
-              errorBorder: TextFieldInputBorder(),
-              suffixIcon: widget.isError
-                  ? Icon(
-                      Icons.error,
-                      color: ErrorColor,
-                    )
-                  : Icon(null),
-            ),
-            onChanged: widget.onChange,
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: TextFieldFillColor,
+            hintText: widget.hintText,
+            hintStyle: TextFieldPlaceholderStyle,
+            border: TextFieldInputBorder(),
+            contentPadding: EdgeInsets.symmetric(
+                vertical: TextfieldVerticalPadding,
+                horizontal: TextfieldHorizontalPadding),
+            focusedBorder: TextFieldInputBorder(),
+            enabledBorder: TextFieldInputBorder(),
+            focusedErrorBorder: TextFieldInputBorder(),
+            errorBorder: TextFieldInputBorder(),
+            suffixIcon: widget.isError
+                ? Icon(
+                    Icons.error,
+                    color: ErrorColor,
+                  )
+                : Icon(null),
           ),
+          onChanged: widget.onChange,
         ),
       ],
     );
