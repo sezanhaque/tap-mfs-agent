@@ -76,4 +76,11 @@ class BillPayRepo {
   String getUserMobile() {
     return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER) ?? "";
   }
+
+  Future<Response> checkUserStatus(String phoneNumber, String operator) async {
+    return await apiClient.getData(
+      AppConstants.REG_USER_PRESENCE_CHECK_URI + phoneNumber,
+      headers: {'Content-Type': 'application/json; charset=UTF-8'},
+    );
+  }
 }

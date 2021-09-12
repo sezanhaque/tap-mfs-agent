@@ -7,7 +7,6 @@ import 'package:mfs_agent/data/model/response/nid_service_model.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/billspay_repo.dart';
 import 'package:mfs_agent/data/repository/home_repo.dart';
-import 'package:mfs_agent/data/repository/user_status_repo.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
@@ -15,17 +14,13 @@ import 'package:mfs_agent/view/screens/transactions/trns_submit_screen.dart';
 
 class TrnsController extends GetxController implements GetxService {
   final BillPayRepo billPayRepo;
-  final UserStatusRepo userStatusRepo;
 
   @override
   void onInit() {
     print('HomePageController initialized $_billType');
   }
 
-  TrnsController(
-      {@required this.userStatusRepo,
-      @required this.billPayRepo,
-      @required this.homeRepo});
+  TrnsController({@required this.billPayRepo, @required this.homeRepo});
 
   final formKey = GlobalKey<FormBuilderState>();
   List<NidServiceModel> _nidServices;
@@ -195,8 +190,8 @@ class TrnsController extends GetxController implements GetxService {
   Future<ResponseModel> checkUserStatus() async {
     _isLoading = true;
     update();
-    Response response = await userStatusRepo.checkUserStatus(
-        notificationTextController.text, '');
+    Response response =
+        await billPayRepo.checkUserStatus(notificationTextController.text, '');
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       if (response.body["userStatus"] == "NOTFOUND")
