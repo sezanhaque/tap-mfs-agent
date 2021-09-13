@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/billpay_controller.dart';
+import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/dimensions.dart';
@@ -13,6 +14,7 @@ import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_dropdown_field.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_radio_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
+import 'package:mfs_agent/view/screens/home/qr_reader_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
 class TrnsPayInfoInputScreen extends StatelessWidget {
@@ -62,8 +64,8 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           ),
           SpaceVerticalMedium(),
           ShadowedDropDownField(
-            validator:
-                FormBuilderValidators.required(context, errorText: "Required"),
+            validator: FormBuilderValidators.required(context,
+                errorText: "required".tr),
             formControlName: 'serviceTypeSelector',
             // value: regController.regOtherInfo.shopType,
             list: List<DropdownMenuItem<String>>.from(controller.getNidServices
@@ -74,7 +76,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                         style: TextStyle(color: Colors.black),
                       ),
                     ))),
-            hintText: 'Correction Type',
+            hintText: 'correction_type'.tr,
             keyboardType: TextInputType.name,
             onChange: (value) {
               controller.updateCorrectionType(int.parse(value));
@@ -108,9 +110,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   formControlName: 'notificationNumber',
                   validator: (value) {
                     if (value == null || value.trim() == "")
-                      return "Required";
+                      return "required".tr;
                     else if (value.length != 11)
-                      return "Enter a valid phone number.";
+                      return "invalid_phone_message".tr;
                     else
                       return null;
                   },
@@ -120,10 +122,40 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               : SizedBox.shrink(),
         ],
       );
-  Widget cashInFormFields(controller, context) => Column(
+  Widget cashInFormFields(TrnsController controller, context) => Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          SpaceVerticalMedium(),
+          Center(
+            child: Text(
+              "scan_qr_code".tr,
+              textAlign: TextAlign.center,
+            ),
+          ),
+          SpaceVerticalExtraLarge(),
+          Container(
+            alignment: Alignment(0, 0),
+            height: 163,
+            child: GestureDetector(
+              onTap: () async {
+                controller.notificationTextController.text =
+                    await Get.to(QrReaderScreen());
+                controller.update();
+              },
+              child: Image(
+                image: AssetImage(ImageConstants.scan_qr),
+              ),
+            ),
+          ),
+          SpaceVerticalExtraLarge(),
+          Center(
+            child: Text(
+              "or".tr,
+              style: TextStyle(color: SubTextColor),
+              textAlign: TextAlign.center,
+            ),
+          ),
           SpaceVerticalMedium(),
           ShadowedTextField(
             isError: controller.checkFieldHasError('notificationNumber'),
@@ -131,14 +163,14 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             formControlName: 'notificationNumber',
             validator: (value) {
               if (value == null || value.trim() == "")
-                return "Required";
+                return "required".tr;
               else if (value.length != 11)
-                return "Enter a valid phone number.";
+                return "invalid_phone_message".tr;
               else
                 return null;
             },
             ctrl: controller.notificationTextController,
-            hintText: "Customer Mobile Number",
+            hintText: "customer_mobile_number".tr,
           )
         ],
       );

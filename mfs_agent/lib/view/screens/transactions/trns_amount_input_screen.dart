@@ -80,7 +80,8 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                 onPress: controller.ammountTextController.text == ""
                     ? null
                     : () {
-                        // controller.checkBalanceAndFetchCharges();
+                        controller.checkBalanceAndFetchCharges();
+                        controller.ErrorMessage = '';
                         Get.toNamed(RouteHelper.getTrnsSubmitScreen(
                             int.parse(Get.parameters['trnsType'])));
                       },

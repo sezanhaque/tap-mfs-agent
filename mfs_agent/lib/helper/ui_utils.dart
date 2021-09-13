@@ -11,6 +11,7 @@ const double BtnFontSize = 20.0;
 const double BtnHeight = 0.08;
 const double FooterTextPadding = 0.03;
 const double AppBottomPadding = 0.05;
+const double FooterButtonPadding = 48;
 
 const TextStyle TextFieldTextStyle = TextStyle(
     color: Colors.black,
@@ -52,6 +53,7 @@ TextStyle RichTextBoldStyle = TextStyle(
 Widget SpaceVerticalSmall() => SizedBox(height: 10);
 Widget SpaceVerticalMedium() => SizedBox(height: 16);
 Widget SpaceVerticalLarge() => SizedBox(height: 25);
+Widget SpaceVerticalExtraLarge() => SizedBox(height: 32);
 
 Widget SpaceHorizontalSmall() => SizedBox(width: 10);
 Widget SpaceHorizontalMedium() => SizedBox(width: 16);

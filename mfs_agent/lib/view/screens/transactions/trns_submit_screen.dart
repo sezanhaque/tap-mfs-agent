@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/billpay_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/dimensions.dart';
@@ -66,6 +65,11 @@ class TrnsSubmitScreen extends StatelessWidget {
       TrnsController controller, payload) {
     double charge =
         (payload != null ? payload['charge'] : controller.chargeAmount);
+    double balance = payload != null
+        ? controller.walletBanance
+        : (controller.walletBanance -
+            double.parse(controller.ammountTextController.text) +
+            charge);
     return [
       payload != null
           ? Row(
@@ -99,8 +103,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           SpaceHorizontalMedium(),
           InfoCell(
               title: "নতুন ব্যালেন্স",
-              text: "৳ " +
-                  (controller.walletBanance - charge).toStringAsFixed(2)),
+              text: "৳ " + (balance).toStringAsFixed(2)),
         ],
       ),
     ];
@@ -135,25 +138,28 @@ class TrnsSubmitScreen extends StatelessWidget {
       );
 
   void getProcessingDialog() {
-    Get.dialog(AppDialog(
-      child: Center(
-        child: (Column(
-          children: [
-            Container(
-              height: 83,
-              width: 83,
-              decoration: BoxDecoration(
-                  color: Colors.white,
-                  // shape: BoxShape.circle,
-                  borderRadius: BorderRadius.all(Radius.circular(100)),
-                  border: Border.all(width: 4, color: PrimaryColor)),
-              child: Center(child: CircularProgressIndicator()),
-            ),
-            SpaceVerticalMedium(),
-            Text("processing!"),
-            SpaceVerticalMedium(),
-          ],
-        )),
+    Get.dialog(WillPopScope(
+      onWillPop: () {},
+      child: AppDialog(
+        child: Center(
+          child: (Column(
+            children: [
+              Container(
+                height: 83,
+                width: 83,
+                decoration: BoxDecoration(
+                    color: Colors.white,
+                    // shape: BoxShape.circle,
+                    borderRadius: BorderRadius.all(Radius.circular(100)),
+                    border: Border.all(width: 4, color: PrimaryColor)),
+                child: Center(child: CircularProgressIndicator()),
+              ),
+              SpaceVerticalMedium(),
+              Text("processing!"),
+              SpaceVerticalMedium(),
+            ],
+          )),
+        ),
       ),
     ));
   }
@@ -168,9 +174,9 @@ class TrnsSubmitScreen extends StatelessWidget {
           "৳ ${controller.ammountTextController.text} টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
 
     Get.dialog(WillPopScope(
-      onWillPop: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+      onWillPop: () => controller.backToHome(),
       child: AppDialog(
-        onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+        onClose: () => controller.backToHome(),
         child: Container(
           child: LayoutBuilder(
             builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
@@ -214,8 +220,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                   Expanded(
                     child: Container(
                       child: GestureDetector(
-                        onTap: () =>
-                            Get.offAllNamed(RouteHelper.getDashboardRoute()),
+                        onTap: () => controller.backToHome(),
                         child: Column(
                           children: [
                             Expanded(
@@ -249,56 +254,60 @@ class TrnsSubmitScreen extends StatelessWidget {
     ));
   }
 
-  void getErrorDialog(TrnsController controller) {
-    Get.dialog(AppDialog(
-      padding: EdgeInsets.only(top: 10),
-      child: Container(
+  void getErrorDialog(TrnsController controller, String errorText) {
+    Get.dialog(WillPopScope(
+      onWillPop: () => controller.backToHome(),
+      child: AppDialog(
+        onClose: () => controller.backToHome(),
+        padding: EdgeInsets.only(top: 10),
         child: Container(
-          constraints: BoxConstraints(
-            minHeight: 100,
-            minWidth: double.infinity,
-          ),
           child: Container(
-              // color: Colors.red,
-              child: Column(
-            children: [
-              Container(
-                  height: 125,
-                  width: 140,
-                  // color: Colors.pink,
-                  child: Image(
-                    image: AssetImage(ImageConstants.logo_tap),
-                  )),
-              SpaceVerticalMedium(),
-              Text(
-                'আপনার দেওয়া পিন নাম্বারটি সঠিক নয়। অনুগ্রহ করে সঠিক পিন নাম্বার দিন।',
-                textAlign: TextAlign.center,
-              ),
-              SpaceVerticalMedium(),
-              GestureDetector(
-                onTap: () {
-                  Get.back();
-                  controller.transactionSubmit(
-                      this, int.parse(Get.parameters['trnsType']));
-                },
-                child: CardWrap(
-                  cardWidth: double.maxFinite,
-                  cardHeight: 51,
-                  color: ErrorColor,
-                  child: Container(
-                    child: Center(
-                        child: Text(
-                      "আবার চেষ্টা করুন",
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          fontSize: Dimensions.FONT_SIZE_LARGE,
-                          color: BtnTextColor),
+            constraints: BoxConstraints(
+              minHeight: 100,
+              minWidth: double.infinity,
+            ),
+            child: Container(
+                // color: Colors.red,
+                child: Column(
+              children: [
+                Container(
+                    height: 125,
+                    width: 140,
+                    // color: Colors.pink,
+                    child: Image(
+                      image: AssetImage(ImageConstants.logo_tap),
                     )),
-                  ),
+                SpaceVerticalMedium(),
+                Text(
+                  errorText,
+                  textAlign: TextAlign.center,
                 ),
-              )
-            ],
-          )),
+                SpaceVerticalMedium(),
+                GestureDetector(
+                  onTap: () {
+                    Get.back();
+                    controller.transactionSubmit(
+                        this, int.parse(Get.parameters['trnsType']));
+                  },
+                  child: CardWrap(
+                    cardWidth: double.maxFinite,
+                    cardHeight: 51,
+                    color: ErrorColor,
+                    child: Container(
+                      child: Center(
+                          child: Text(
+                        "আবার চেষ্টা করুন",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            fontSize: Dimensions.FONT_SIZE_LARGE,
+                            color: BtnTextColor),
+                      )),
+                    ),
+                  ),
+                )
+              ],
+            )),
+          ),
         ),
       ),
     ));
@@ -313,7 +322,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           padding: const EdgeInsets.only(
               left: AppLeftPadding,
               right: AppRightPadding,
-              bottom: AppBottomPadding),
+              bottom: FooterButtonPadding),
           child: LayoutBuilder(
             builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
                 Container(

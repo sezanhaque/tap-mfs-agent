@@ -85,4 +85,15 @@ class BillPayRepo {
       headers: {'Content-Type': 'application/json; charset=UTF-8'},
     );
   }
+
+  Future<Response> balanceCheck() async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.postData(
+      AppConstants.BALANCE_CHECK,
+      {},
+      headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'},
+    );
+  }
 }
