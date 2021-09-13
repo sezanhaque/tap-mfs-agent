@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
-import 'package:get/get.dart';
 
-class Notification extends StatelessWidget {
-  const Notification({Key key}) : super(key: key);
+class Notifications extends StatelessWidget {
+  const Notifications({Key key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

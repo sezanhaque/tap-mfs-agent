@@ -31,6 +31,7 @@ class BillPayRepo {
       "transactionType": transactionType,
       "amount": amount
     };
+    print(body);
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
@@ -57,5 +58,31 @@ class BillPayRepo {
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
     return await apiClient.postData('nidfeesSubmit', body,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  Future<Response> cashinSubmit(
+      {String recipientNumber, double amount, String pin}) async {
+    var body = {
+      "recipientNumber": recipientNumber,
+      "amount": amount,
+      "pin": pin
+    };
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.postData(AppConstants.CASH_IN, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  String getUserMobile() {
+    return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER) ?? "";
+  }
+
+  Future<Response> checkUserStatus(String phoneNumber, String operator) async {
+    return await apiClient.postData(
+      AppConstants.CUSTOMER_CHECK_URI + phoneNumber,
+      {},
+      headers: {'Content-Type': 'application/json; charset=UTF-8'},
+    );
   }
 }

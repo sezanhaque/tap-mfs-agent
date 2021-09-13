@@ -43,8 +43,12 @@ class SplashController extends GetxController implements GetxService {
     return splashRepo.getUserMobileNumber();
   }
 
-  bool isLoggedIn() {
-    return splashRepo.isLoggedIn();
+  bool shouldGoToLoginScreen() {
+    return splashRepo.shouldGoToLoginScreen();
+  }
+
+  void clearRegDone() {
+    splashRepo.clearRegDone();
   }
 
   bool showIntro() {

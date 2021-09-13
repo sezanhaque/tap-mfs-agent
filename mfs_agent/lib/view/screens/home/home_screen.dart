@@ -10,6 +10,7 @@ import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 import 'package:mfs_agent/view/screens/home/side_menu.dart';
+import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
 // class HomeScreen extends StatefulWidget {
 //   const HomeScreen({Key key}) : super(key: key);
@@ -204,7 +205,8 @@ class HomeScreen extends StatelessWidget {
                         );
                       },
                       onTap2: () {
-                        //todo add click listener
+                        Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
+                            TrnsType.CashIn.index));
                       },
                     ),
                     SizedBox(

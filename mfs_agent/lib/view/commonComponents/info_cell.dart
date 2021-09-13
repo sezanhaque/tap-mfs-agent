@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 
 Widget InfoCell({String title, String text}) {
@@ -10,6 +11,7 @@ Widget InfoCell({String title, String text}) {
           // color: Colors.pink,
           border: Border(bottom: BorderSide(color: SubTextColor, width: .2))),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             title,

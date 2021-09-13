@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
@@ -5,27 +7,22 @@ import 'package:mfs_agent/data/model/response/nid_service_model.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/billspay_repo.dart';
 import 'package:mfs_agent/data/repository/home_repo.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/view/commonComponents/card.dart';
-import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
-import 'package:mfs_agent/view/commonComponents/info_cell.dart';
+import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
+import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
+import 'package:mfs_agent/view/screens/transactions/trns_submit_screen.dart';
 
-enum BillType { NIDFees, running, stopped, paused }
-enum BillUserType { Self, Other }
-
-class BillPayController extends GetxController implements GetxService {
+class TrnsController extends GetxController implements GetxService {
   final BillPayRepo billPayRepo;
 
   @override
   void onInit() {
     print('HomePageController initialized $_billType');
+    // fetchBalance();
+    checkBalanceAndFetchCharges();
   }
 
-  BillPayController({@required this.billPayRepo, @required this.homeRepo});
+  TrnsController({@required this.billPayRepo, @required this.homeRepo});
 
   final formKey = GlobalKey<FormBuilderState>();
   List<NidServiceModel> _nidServices;
@@ -42,7 +39,7 @@ class BillPayController extends GetxController implements GetxService {
   int _billType;
   NidServiceModel selectedCorrectionType;
   TextEditingController notificationTextController =
-      new TextEditingController(text: "01727262490");
+      new TextEditingController(text: "");
   TextEditingController ammountTextController =
       new TextEditingController(text: "");
   TextEditingController nidNumberTextController =
@@ -61,21 +58,39 @@ class BillPayController extends GetxController implements GetxService {
     return false;
   }
 
+  Map cashinModel = {
+    'recipientNumber': '',
+    'amount': 0,
+  };
   Future<ResponseModel> checkBalanceAndFetchCharges() async {
     update();
     _isLoading = true;
     List<Response> responses = await Future.wait([
       homeRepo.balanceCheck(),
       billPayRepo.getPaymentChange(
-          transactionType: "NID",
-          toUserNumber: notificationTextController.text,
-          amount: double.parse(ammountTextController.text))
+          transactionType: "DP", toUserNumber: '01727262490', amount: 200.00)
     ]);
     if (responses.any((element) => element.statusCode != 200)) {
       ErrorMessage = 'Something Went Wrong.';
     } else {
-      walletBanance = responses[0].body["currentBalance"];
-      chargeAmount = responses[1].body["chargeAmount"];
+      walletBanance = double.parse(responses[0].body["currentBalance"]);
+      chargeAmount = double.parse(responses[1].body["chargeAmount"]);
+      print(responses[1].body);
+    }
+    _isLoading = false;
+    update();
+  }
+
+  Future<ResponseModel> fetchBalance() async {
+    update();
+    _isLoading = true;
+    Response response = await homeRepo.balanceCheck();
+    if (response.statusCode != 200) {
+      ErrorMessage = 'Something Went Wrong.';
+    } else {
+      walletBanance = double.parse(
+          double.parse(response.body["currentBalance"]).toStringAsFixed(2));
+      print(response.body);
     }
     _isLoading = false;
     update();
@@ -99,7 +114,7 @@ class BillPayController extends GetxController implements GetxService {
 
   setBillType(int type) {
     _billType = type;
-    if (_billType == BillType.NIDFees.index) _fetchNidServices();
+    if (_billType == TrnsType.NIDFees.index) _fetchNidServices();
   }
 
   void updateSelectedBillUserType(value) {
@@ -122,21 +137,36 @@ class BillPayController extends GetxController implements GetxService {
         _nidServices.firstWhere((element) => element.id == value);
   }
 
-  void nidFeesPayment() async {
+  transactionSubmit(that, int trnsType) {
+    if (trnsType == TrnsType.NIDFees.index) {
+      nidFeesSubmit(that);
+    } else {
+      cashinSubmit(that);
+    }
+  }
+
+  void cashinSubmit(TrnsSubmitScreen that) async {
     _isLoading = true;
-    getProcessingDialog();
+    that.getProcessingDialog();
     update();
-    Response response = await billPayRepo.nidFeePayment(
-        nidNo: nidNumberTextController.text,
-        correctionType: selectedCorrectionType.description,
-        notificationNumber: notificationTextController.text,
-        pin: userPinInput);
-    ResponseModel responseModel;
+    await checkBalanceAndFetchCharges();
+    Response response = await billPayRepo.cashinSubmit(
+        amount: double.parse(ammountTextController.text),
+        recipientNumber: notificationTextController.text,
+        pin: base64.encode(utf8.encode(userPinInput)));
     Get.back();
     if (response.statusCode == 200) {
-      getSuccessDialog();
+      var trxId = response.body['message'].toString().split('TxID:')[1].trim();
+      chargeAmount = double.parse(response.body['message']
+          .toString()
+          .split('Received TK.')[1]
+          .split('. Paid')[0]);
+
+      var payload = {'trxId': trxId, 'charge': chargeAmount};
+      await fetchBalance();
+      that.getSuccessDialog(this, payload);
     } else {
-      getErrorDialog();
+      that.getErrorDialog(this);
       ErrorMessage = 'Something went wrong.';
     }
 
@@ -145,220 +175,64 @@ class BillPayController extends GetxController implements GetxService {
     update();
   }
 
-  void getProcessingDialog() {
-    Get.dialog(AppDialog(
-      child: Container(
-        child: LayoutBuilder(
-          builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
-              Container(
-            height: lcontext.height - 117,
-            child: (Column(
-              children: [
-                Container(
-                  height: 83,
-                  width: 83,
-                  decoration: BoxDecoration(
-                      color: Colors.white,
-                      // shape: BoxShape.circle,
-                      borderRadius: BorderRadius.all(Radius.circular(100)),
-                      border: Border.all(width: 4, color: PrimaryColor)),
-                  child: Icon(
-                    Icons.done,
-                    color: PrimaryColor,
-                    size: 48,
-                  ),
-                ),
-                SpaceVerticalMedium(),
-                Text("processing!"),
-                SpaceVerticalMedium(),
-              ],
-            )),
-          ),
-        ),
-      ),
-    ));
+  void nidFeesSubmit(TrnsSubmitScreen that) async {
+    _isLoading = true;
+    that.getProcessingDialog();
+    update();
+    await checkBalanceAndFetchCharges();
+    Response response = await billPayRepo.nidFeePayment(
+        nidNo: nidNumberTextController.text,
+        correctionType: selectedCorrectionType.description,
+        notificationNumber: notificationTextController.text,
+        pin: userPinInput);
+    ResponseModel responseModel;
+    Get.back();
+    if (response.statusCode == 200) {
+      await checkBalanceAndFetchCharges();
+      that.getSuccessDialog(this, {});
+    } else {
+      that.getErrorDialog(this);
+      ErrorMessage = 'Something went wrong.';
+    }
+
+    _isLoading = false;
+
+    update();
   }
 
-  void getSuccessDialog() {
-    Get.dialog(WillPopScope(
-      onWillPop: () => Get.offAll(RouteHelper.getDashboardRoute()),
-      child: AppDialog(
-        onClose: () => Get.offAll(RouteHelper.getDashboardRoute()),
-        child: Container(
-          child: LayoutBuilder(
-            builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
-                Container(
-              height: lcontext.height - 117,
-              child: (Column(
-                children: [
-                  Container(
-                    height: 83,
-                    width: 83,
-                    decoration: BoxDecoration(
-                        color: Colors.white,
-                        // shape: BoxShape.circle,
-                        borderRadius: BorderRadius.all(Radius.circular(100)),
-                        border: Border.all(width: 4, color: PrimaryColor)),
-                    child: Icon(
-                      Icons.done,
-                      color: PrimaryColor,
-                      size: 48,
-                    ),
-                  ),
-                  SpaceVerticalMedium(),
-                  Text("অভিনন্দন!"),
-                  SpaceVerticalMedium(),
-                  Text(
-                      "৳ ${ammountTextController.text} টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে"),
-                  SpaceVerticalMedium(),
-                  CardWrap(
-                    cardWidth: double.maxFinite,
-                    color: COLOR_INPUT_TEXT_BACKGROUND,
-                    child: Padding(
-                      padding: const EdgeInsets.all(15.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "NID Fees:",
-                            style: TextStyle(
-                                fontSize: Dimensions.FONT_SIZE_SMALL,
-                                color: PrimaryColor),
-                          ),
-                          Text(
-                            "NID Number: ${nidNumberTextController.text}",
-                            style:
-                                TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                          ),
-                          Text(
-                            "Correction Type: ${selectedCorrectionType.description}",
-                            style:
-                                TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  SpaceVerticalMedium(),
-                  Row(
-                    children: [
-                      InfoCell(
-                          title: "অ্যামাউণ্ট",
-                          text: "৳ ${ammountTextController.text}"),
-                      SpaceHorizontalMedium(),
-                      InfoCell(title: "কমিশন", text: "৳ ${chargeAmount}"),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      InfoCell(
-                        title: "টোটাল অ্যামাউণ্ট",
-                        text:
-                            "৳ ${double.parse(ammountTextController.text) + chargeAmount}",
-                      ),
-                      SpaceHorizontalMedium(),
-                      InfoCell(
-                          title: "নতুন ব্যালেন্স ",
-                          text:
-                              "৳ ${walletBanance - (double.parse(ammountTextController.text) + chargeAmount)}"),
-                    ],
-                  ),
-                  // Row(
-                  //   children: [
-                  //     InfoCell(title: "অ্যামাউণ্ট", text: "৳ 200.00"),
-                  //     SpaceHorizontalMedium(),
-                  //     InfoCell(title: "কমিশন", text: "-"),
-                  //   ],
-                  // ),
-                  Expanded(
-                    child: Container(
-                      child: GestureDetector(
-                        onTap: () =>
-                            Get.offAll(RouteHelper.getDashboardRoute()),
-                        child: Column(
-                          children: [
-                            Expanded(
-                              child: Container(
-                                alignment: Alignment.bottomCenter,
-                                child: Icon(
-                                  Icons.home,
-                                  color: PrimaryColor,
-                                  size: 36,
-                                ),
-                              ),
-                            ),
-                            Text(
-                              "হোম",
-                              style: TextStyle(
-                                fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-                                color: PrimaryColor,
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              )),
-            ),
-          ),
-        ),
-      ),
-    ));
+  void gotoNextScreen() {
+    if (Get.parameters['trnsType'] == TrnsType.NIDFees.index) {
+      if (selectedBillUserType == BillUserType.Self.index) {
+        notificationTextController.text = billPayRepo.getUserMobile();
+      }
+      Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen());
+    } else {
+      checkUserStatus();
+      // Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+      //     int.parse(Get.parameters['trnsType'])));
+    }
   }
 
-  void getErrorDialog() {
-    Get.dialog(AppDialog(
-      padding: EdgeInsets.only(top: 10),
-      child: Container(
-        child: Container(
-          constraints: BoxConstraints(
-            minHeight: 100,
-            minWidth: double.infinity,
-          ),
-          child: Container(
-              // color: Colors.red,
-              child: Column(
-            children: [
-              Container(
-                  height: 125,
-                  width: 140,
-                  // color: Colors.pink,
-                  child: Image(
-                    image: AssetImage(ImageConstants.logo_tap),
-                  )),
-              SpaceVerticalMedium(),
-              Text(
-                'আপনার দেওয়া পিন নাম্বারটি সঠিক নয়। অনুগ্রহ করে সঠিক পিন নাম্বার দিন।',
-                textAlign: TextAlign.center,
-              ),
-              SpaceVerticalMedium(),
-              GestureDetector(
-                onTap: () {
-                  Get.back();
-                  nidFeesPayment();
-                },
-                child: CardWrap(
-                  cardWidth: double.maxFinite,
-                  cardHeight: 51,
-                  color: ErrorColor,
-                  child: Container(
-                    child: Center(
-                        child: Text(
-                      "আবার চেষ্টা করুন",
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          fontSize: Dimensions.FONT_SIZE_LARGE,
-                          color: BtnTextColor),
-                    )),
-                  ),
-                ),
-              )
-            ],
-          )),
-        ),
-      ),
-    ));
+  Future<ResponseModel> checkUserStatus() async {
+    _isLoading = true;
+    update();
+    Response response =
+        await billPayRepo.checkUserStatus(notificationTextController.text, '');
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      if (response.body["userStatus"] == false)
+        showCustomSnackBar("User not found.");
+      else {
+        _isLoading = false;
+        update();
+        Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+            int.parse(Get.parameters['trnsType'])));
+      }
+    } else {
+      showCustomSnackBar("User not found.");
+    }
+    _isLoading = false;
+    update();
+    return responseModel;
   }
 }
