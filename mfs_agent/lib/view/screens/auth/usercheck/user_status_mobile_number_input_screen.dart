@@ -6,7 +6,6 @@ import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
-import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
 
@@ -45,59 +44,62 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
             ),
           ],
         ),
-        body: Container(
-          child:
-              GetBuilder<UserStatusController>(builder: (userStatusController) {
-            return Padding(
-              padding: EdgeInsets.only(
-                left: AppLeftPadding,
-                right: AppRightPadding,
-                top: 20,
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // CustomIconButton(
-                  //   icon: Icons.arrow_back,
-                  // ),
-                  SizedBox(
-                    height: 20,
-                  ),
-                  Text(
-                    'enter_your_mobile_number'.tr,
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w300),
-                  ),
-                  SizedBox(
-                    height: 20,
-                  ),
-                  ShadowedTextField(
-                    autofocus: true,
-                    hintText: '017XXXXXXXX', //'mobile_number'.tr,
-                    keyboardType: TextInputType.number,
-                    onChange: (text) {
-                      userStatusController.mobileNumber.value = text;
-                    },
-                  ),
-                  SizedBox(
-                    height: 15,
-                  ),
-                  Obx(
-                    () => userStatusController.shouldShowError.value
-                        ? Text(
-                            userStatusController
-                                .mobileNumberValidationError.value,
-                            style: TextStyle(
-                                color: ErrorColor,
-                                fontWeight: FontWeight.w300,
-                                fontSize: 16),
-                          )
-                        : SizedBox(height: 10),
-                  ),
-                ],
-              ),
-            );
-          }),
+        body: SingleChildScrollView(
+          child: Container(
+            child: GetBuilder<UserStatusController>(
+                builder: (userStatusController) {
+              return Padding(
+                padding: EdgeInsets.only(
+                  left: AppLeftPadding,
+                  right: AppRightPadding,
+                  top: 20,
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // CustomIconButton(
+                    //   icon: Icons.arrow_back,
+                    // ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    Text(
+                      'enter_your_mobile_number'.tr,
+                      style:
+                          TextStyle(fontSize: 20, fontWeight: FontWeight.w300),
+                    ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    ShadowedTextField(
+                      autofocus: true,
+                      hintText: '017XXXXXXXX', //'mobile_number'.tr,
+                      keyboardType: TextInputType.number,
+                      onChange: (text) {
+                        userStatusController.mobileNumber.value = text;
+                      },
+                    ),
+                    SizedBox(
+                      height: 15,
+                    ),
+                    Obx(
+                      () => userStatusController.shouldShowError.value
+                          ? Text(
+                              userStatusController
+                                  .mobileNumberValidationError.value,
+                              style: TextStyle(
+                                  color: ErrorColor,
+                                  fontWeight: FontWeight.w300,
+                                  fontSize: 16),
+                            )
+                          : SizedBox(height: 10),
+                    ),
+                  ],
+                ),
+              );
+            }),
+          ),
         ),
       ),
     );
