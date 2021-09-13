@@ -11,7 +11,7 @@ import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
 
 class UserStatusMobileNumberInputScreen extends StatelessWidget {
-  const UserStatusMobileNumberInputScreen({Key key}) : super(key: key);
+  UserStatusMobileNumberInputScreen({Key key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +28,10 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                   ? FooterButton(
                       title: 'next'.tr,
                       onPress: Get.find<UserStatusController>()
-                              .isMobileNumberValid()
+                                  .mobileNumber
+                                  .value
+                                  .length >
+                              10
                           ? () {
                               if (Get.find<UserStatusController>()
                                   .isMobileNumberValid()) {
@@ -69,8 +72,9 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                     height: 20,
                   ),
                   ShadowedTextField(
+                    autofocus: true,
                     hintText: '017XXXXXXXX', //'mobile_number'.tr,
-                    keyboardType: TextInputType.text,
+                    keyboardType: TextInputType.number,
                     onChange: (text) {
                       userStatusController.mobileNumber.value = text;
                     },

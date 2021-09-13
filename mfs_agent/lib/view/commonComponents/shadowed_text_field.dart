@@ -11,6 +11,7 @@ class ShadowedTextField extends StatefulWidget {
   TextInputType keyboardType;
   bool isError;
   bool canEdit;
+  bool autofocus;
   Function validator;
   String formControlName;
   String suffixIconPath;
@@ -23,6 +24,7 @@ class ShadowedTextField extends StatefulWidget {
     this.keyboardType = TextInputType.number,
     this.isError = false,
     this.canEdit = true,
+    this.autofocus = false,
     this.validator,
     this.formControlName = '',
     this.suffixIconPath,
@@ -57,6 +59,7 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
         FormBuilderTextField(
           name: widget.formControlName,
           validator: widget.validator,
+          autofocus: widget.autofocus,
           //keyboardAppearance: Brightness.dark,
           controller: widget.ctrl,
           focusNode: widget.focusNode,
