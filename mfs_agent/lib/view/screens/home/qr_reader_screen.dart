@@ -13,7 +13,6 @@ class _QrReaderScreenState extends State<QrReaderScreen> {
   Barcode result;
   QRViewController controller;
   final GlobalKey qrKey = GlobalKey(debugLabel: 'QR');
-
   // In order to get hot reload to work we need to pause the camera if the platform
   // is android, or resume the camera if the platform is iOS.
   @override
@@ -65,6 +64,7 @@ class _QrReaderScreenState extends State<QrReaderScreen> {
       setState(() {
         result = scanData;
         if (result != null) {
+          controller.pauseCamera();
           Get.back(result: result.code);
         }
       });

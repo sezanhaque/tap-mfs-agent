@@ -11,6 +11,7 @@ const double BtnFontSize = 20.0;
 const double BtnHeight = 0.08;
 const double FooterTextPadding = 0.03;
 const double AppBottomPadding = 0.05;
+const double FooterButtonPadding = 48;
 
 const TextStyle TextFieldTextStyle = TextStyle(
     color: Colors.black,

@@ -6,7 +6,6 @@ import 'package:get/get.dart';
 import 'package:mfs_agent/data/model/response/nid_service_model.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/billspay_repo.dart';
-import 'package:mfs_agent/data/repository/home_repo.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
@@ -22,7 +21,7 @@ class TrnsController extends GetxController implements GetxService {
     checkBalanceAndFetchCharges();
   }
 
-  TrnsController({@required this.billPayRepo, @required this.homeRepo});
+  TrnsController({@required this.billPayRepo});
 
   final formKey = GlobalKey<FormBuilderState>();
   List<NidServiceModel> _nidServices;
@@ -33,7 +32,6 @@ class TrnsController extends GetxController implements GetxService {
   FocusNode f1 = FocusNode();
   double chargeAmount = 0;
   double walletBanance = 0;
-  final HomeRepo homeRepo;
 
   String userPinInput;
   int _billType;
@@ -58,15 +56,29 @@ class TrnsController extends GetxController implements GetxService {
     return false;
   }
 
-  Map cashinModel = {
-    'recipientNumber': '',
-    'amount': 0,
-  };
+  backToHome() {
+    resetValues();
+    Get.offAllNamed(RouteHelper.getDashboardRoute());
+  }
+
+  resetValues() {
+    _isLoading = false;
+    pinValid = false;
+    ErrorMessage = '';
+    selectedBillUserType = BillUserType.Self.index;
+    chargeAmount = 0;
+    walletBanance = 0;
+    userPinInput = null;
+    notificationTextController.text = '';
+    ammountTextController.text = '';
+    nidNumberTextController.text = '';
+  }
+
   Future<ResponseModel> checkBalanceAndFetchCharges() async {
     update();
     _isLoading = true;
     List<Response> responses = await Future.wait([
-      homeRepo.balanceCheck(),
+      billPayRepo.balanceCheck(),
       billPayRepo.getPaymentChange(
           transactionType: "DP", toUserNumber: '01727262490', amount: 200.00)
     ]);
@@ -84,7 +96,7 @@ class TrnsController extends GetxController implements GetxService {
   Future<ResponseModel> fetchBalance() async {
     update();
     _isLoading = true;
-    Response response = await homeRepo.balanceCheck();
+    Response response = await billPayRepo.balanceCheck();
     if (response.statusCode != 200) {
       ErrorMessage = 'something_went_wrong'.tr;
     } else {
@@ -166,7 +178,7 @@ class TrnsController extends GetxController implements GetxService {
       await fetchBalance();
       that.getSuccessDialog(this, payload);
     } else {
-      that.getErrorDialog(this);
+      that.getErrorDialog(this, response.body['message']);
       ErrorMessage = 'something_went_wrong'.tr;
     }
 
@@ -191,7 +203,7 @@ class TrnsController extends GetxController implements GetxService {
       await checkBalanceAndFetchCharges();
       that.getSuccessDialog(this, {});
     } else {
-      that.getErrorDialog(this);
+      that.getErrorDialog(this, response.body['message']);
       ErrorMessage = 'something_went_wrong'.tr;
     }
 
