@@ -52,6 +52,7 @@ TextStyle RichTextBoldStyle = TextStyle(
 Widget SpaceVerticalSmall() => SizedBox(height: 10);
 Widget SpaceVerticalMedium() => SizedBox(height: 16);
 Widget SpaceVerticalLarge() => SizedBox(height: 25);
+Widget SpaceVerticalExtraLarge() => SizedBox(height: 32);
 
 Widget SpaceHorizontalSmall() => SizedBox(width: 10);
 Widget SpaceHorizontalMedium() => SizedBox(width: 16);

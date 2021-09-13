@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/billpay_controller.dart';
+import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/dimensions.dart';
@@ -13,6 +14,7 @@ import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_dropdown_field.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_radio_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
+import 'package:mfs_agent/view/screens/home/qr_reader_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
 class TrnsPayInfoInputScreen extends StatelessWidget {
@@ -120,10 +122,40 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               : SizedBox.shrink(),
         ],
       );
-  Widget cashInFormFields(controller, context) => Column(
+  Widget cashInFormFields(TrnsController controller, context) => Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          SpaceVerticalMedium(),
+          Center(
+            child: Text(
+              "স্ক্যান QR কোড",
+              textAlign: TextAlign.center,
+            ),
+          ),
+          SpaceVerticalExtraLarge(),
+          Container(
+            alignment: Alignment(0, 0),
+            height: 163,
+            child: GestureDetector(
+              onTap: () async {
+                controller.notificationTextController.text =
+                    await Get.to(QrReaderScreen());
+                controller.update();
+              },
+              child: Image(
+                image: AssetImage(ImageConstants.scan_qr),
+              ),
+            ),
+          ),
+          SpaceVerticalExtraLarge(),
+          Center(
+            child: Text(
+              "অথবা",
+              style: TextStyle(color: SubTextColor),
+              textAlign: TextAlign.center,
+            ),
+          ),
           SpaceVerticalMedium(),
           ShadowedTextField(
             isError: controller.checkFieldHasError('notificationNumber'),

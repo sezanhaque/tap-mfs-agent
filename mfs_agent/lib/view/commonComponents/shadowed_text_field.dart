@@ -13,6 +13,7 @@ class ShadowedTextField extends StatefulWidget {
   bool canEdit;
   Function validator;
   String formControlName;
+  String suffixIconPath;
 
   ShadowedTextField({
     this.hintText,
@@ -24,6 +25,7 @@ class ShadowedTextField extends StatefulWidget {
     this.canEdit = true,
     this.validator,
     this.formControlName = '',
+    this.suffixIconPath,
     Key key,
   }) : super(key: key);
 
@@ -83,7 +85,11 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
                     Icons.error,
                     color: ErrorColor,
                   )
-                : Icon(null),
+                : widget.suffixIconPath != null
+                    ? Image(
+                        image: AssetImage(widget.suffixIconPath),
+                      )
+                    : SizedBox.shrink(),
           ),
           onChanged: widget.onChange,
         ),
