@@ -71,7 +71,7 @@ class TrnsController extends GetxController implements GetxService {
           transactionType: "DP", toUserNumber: '01727262490', amount: 200.00)
     ]);
     if (responses.any((element) => element.statusCode != 200)) {
-      ErrorMessage = 'Something Went Wrong.';
+      ErrorMessage = 'something_went_wrong'.tr;
     } else {
       walletBanance = double.parse(responses[0].body["currentBalance"]);
       chargeAmount = double.parse(responses[1].body["chargeAmount"]);
@@ -86,7 +86,7 @@ class TrnsController extends GetxController implements GetxService {
     _isLoading = true;
     Response response = await homeRepo.balanceCheck();
     if (response.statusCode != 200) {
-      ErrorMessage = 'Something Went Wrong.';
+      ErrorMessage = 'something_went_wrong'.tr;
     } else {
       walletBanance = double.parse(
           double.parse(response.body["currentBalance"]).toStringAsFixed(2));
@@ -105,7 +105,7 @@ class TrnsController extends GetxController implements GetxService {
       _nidServices = List<NidServiceModel>.from(
           response.body.map((e) => NidServiceModel.fromJson(e)).toList());
     } else {
-      ErrorMessage = 'Something went wrong.';
+      ErrorMessage = 'something_went_wrong'.tr;
     }
 
     _isLoading = false;
@@ -167,7 +167,7 @@ class TrnsController extends GetxController implements GetxService {
       that.getSuccessDialog(this, payload);
     } else {
       that.getErrorDialog(this);
-      ErrorMessage = 'Something went wrong.';
+      ErrorMessage = 'something_went_wrong'.tr;
     }
 
     _isLoading = false;
@@ -192,7 +192,7 @@ class TrnsController extends GetxController implements GetxService {
       that.getSuccessDialog(this, {});
     } else {
       that.getErrorDialog(this);
-      ErrorMessage = 'Something went wrong.';
+      ErrorMessage = 'something_went_wrong'.tr;
     }
 
     _isLoading = false;
@@ -221,7 +221,7 @@ class TrnsController extends GetxController implements GetxService {
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       if (response.body["userStatus"] == false)
-        showCustomSnackBar("User not found.");
+        showCustomSnackBar("user_not_found".tr);
       else {
         _isLoading = false;
         update();
@@ -229,7 +229,7 @@ class TrnsController extends GetxController implements GetxService {
             int.parse(Get.parameters['trnsType'])));
       }
     } else {
-      showCustomSnackBar("User not found.");
+      showCustomSnackBar("user_not_found".tr);
     }
     _isLoading = false;
     update();

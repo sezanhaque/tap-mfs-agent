@@ -64,8 +64,8 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           ),
           SpaceVerticalMedium(),
           ShadowedDropDownField(
-            validator:
-                FormBuilderValidators.required(context, errorText: "Required"),
+            validator: FormBuilderValidators.required(context,
+                errorText: "required".tr),
             formControlName: 'serviceTypeSelector',
             // value: regController.regOtherInfo.shopType,
             list: List<DropdownMenuItem<String>>.from(controller.getNidServices
@@ -76,7 +76,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                         style: TextStyle(color: Colors.black),
                       ),
                     ))),
-            hintText: 'Correction Type',
+            hintText: 'correction_type'.tr,
             keyboardType: TextInputType.name,
             onChange: (value) {
               controller.updateCorrectionType(int.parse(value));
@@ -110,9 +110,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   formControlName: 'notificationNumber',
                   validator: (value) {
                     if (value == null || value.trim() == "")
-                      return "Required";
+                      return "required".tr;
                     else if (value.length != 11)
-                      return "Enter a valid phone number.";
+                      return "invalid_phone_message".tr;
                     else
                       return null;
                   },
@@ -129,7 +129,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           SpaceVerticalMedium(),
           Center(
             child: Text(
-              "স্ক্যান QR কোড",
+              "scan_qr_code".tr,
               textAlign: TextAlign.center,
             ),
           ),
@@ -151,7 +151,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           SpaceVerticalExtraLarge(),
           Center(
             child: Text(
-              "অথবা",
+              "or".tr,
               style: TextStyle(color: SubTextColor),
               textAlign: TextAlign.center,
             ),
@@ -163,14 +163,14 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             formControlName: 'notificationNumber',
             validator: (value) {
               if (value == null || value.trim() == "")
-                return "Required";
+                return "required".tr;
               else if (value.length != 11)
-                return "Enter a valid phone number.";
+                return "invalid_phone_message".tr;
               else
                 return null;
             },
             ctrl: controller.notificationTextController,
-            hintText: "Customer Mobile Number",
+            hintText: "customer_mobile_number".tr,
           )
         ],
       );

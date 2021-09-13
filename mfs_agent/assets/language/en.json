@@ -165,6 +165,14 @@
   "updated_tim_photo_upload": "রেজিস্ট্রেশান সম্পন্ন করতে অনুগ্রহপূর্বক আপনার  আপডেটেড TIN সার্টিফিকেটের ছবি তুলুন অথবা গ্যালারী থেকে সিলেক্ট করুন",
   "picture_preview": "Picture Preview",
   "customer_reg_second_step_failed_msg": "Due to some technical issues, we were unable to complete the registration process.",
-  "uploading_data": "Uploading data"
+  "uploading_data": "Uploading data",
+  "invalid_phone_message": "Enter a valid phone number.",
+  "correction_type": "Correction Type.",
+  "required": "Required",
+  "scan_qr_code": "স্ক্যান QR কোড",
+  "or": "or",
+  "customer_mobile_number": "Customer Mobile Number",
+  "something_went_wrong": "Something Went Wrong",
+"user_not_found": "User not found"
 
 }
