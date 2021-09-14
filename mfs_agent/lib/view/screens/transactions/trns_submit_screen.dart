@@ -35,13 +35,13 @@ class TrnsSubmitScreen extends StatelessWidget {
     }
   }
 
-  List<Widget> getNidTransactionAmountInfoCells(controller) {
+  List<Widget> getNidTransactionAmountInfoCells(TrnsController controller) {
     return [
       Row(
         children: [
           InfoCell(
               title: "অ্যামাউণ্ট",
-              text: "৳ ${controller.ammountTextController.text}"),
+              text: "৳ ${controller.amountTextController.text}"),
           SpaceHorizontalMedium(),
           InfoCell(title: "কমিশন", text: controller.chargeAmount.toString()),
         ],
@@ -51,7 +51,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           InfoCell(
               title: "টোটাল অ্যামাউণ্ট",
               text:
-                  "৳ ${double.parse(controller.ammountTextController.text) + controller.chargeAmount}"),
+                  "৳ ${double.parse(controller.amountTextController.text) + controller.chargeAmount}"),
           SpaceHorizontalMedium(),
           InfoCell(
               title: "বর্তমান ব্যালেন্স",
@@ -68,7 +68,7 @@ class TrnsSubmitScreen extends StatelessWidget {
     double balance = payload != null
         ? controller.walletBanance
         : (controller.walletBanance -
-            double.parse(controller.ammountTextController.text) +
+            double.parse(controller.amountTextController.text) +
             charge);
     return [
       payload != null
@@ -89,7 +89,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           InfoCell(
               title: "অ্যামাউণ্ট",
-              text: "৳ ${controller.ammountTextController.text}"),
+              text: "৳ ${controller.amountTextController.text}"),
           SpaceHorizontalMedium(),
           InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
         ],
@@ -99,7 +99,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           InfoCell(
               title: "টোটাল অ্যামাউণ্ট",
               text:
-                  "৳ ${double.parse(controller.ammountTextController.text) - charge}"),
+                  "৳ ${double.parse(controller.amountTextController.text) - charge}"),
           SpaceHorizontalMedium(),
           InfoCell(
               title: "নতুন ব্যালেন্স",
@@ -109,7 +109,7 @@ class TrnsSubmitScreen extends StatelessWidget {
     ];
   }
 
-  Widget getNidTransactionSummary(controller) => Column(
+  Widget getNidTransactionSummary(TrnsController controller) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
@@ -118,7 +118,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                 fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
           ),
           Text(
-            "NID Number: ${controller.notification.text}",
+            "NID Number: ${controller.notificationTextController.text}",
             style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
           ),
           Text(
@@ -168,10 +168,10 @@ class TrnsSubmitScreen extends StatelessWidget {
     String descText = '';
     if (Get.parameters['trnsType'] == TrnsType.CashIn.index.toString())
       descText =
-          '৳ ${controller.ammountTextController.text} টাকা ট্রান্সফার সফলভাবে সম্পন্ন হয়েছে';
+          '৳ ${controller.amountTextController.text} টাকা ট্রান্সফার সফলভাবে সম্পন্ন হয়েছে';
     else
       descText =
-          "৳ ${controller.ammountTextController.text} টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
+          "৳ ${controller.amountTextController.text} টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
 
     Get.dialog(WillPopScope(
       onWillPop: () => controller.backToHome(),
@@ -323,17 +323,18 @@ class TrnsSubmitScreen extends StatelessWidget {
               left: AppLeftPadding,
               right: AppRightPadding,
               bottom: FooterButtonPadding),
-          child: LayoutBuilder(
-            builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
-                Container(
-              width: lconstraints.maxWidth,
-              decoration: BoxDecoration(
-                  // shape: BoxShape.circle,
-                  borderRadius: BorderRadius.all(Radius.circular(100)),
-                  border: Border.all(width: 1, color: SubTextColor)),
-              child: !controller.pinValid
-                  ? SizedBox.shrink()
-                  : SliderButton(
+          child: !controller.pinValid
+              ? SizedBox.shrink()
+              : LayoutBuilder(
+                  builder:
+                      (BuildContext lcontext, BoxConstraints lconstraints) =>
+                          Container(
+                    width: lconstraints.maxWidth,
+                    decoration: BoxDecoration(
+                        // shape: BoxShape.circle,
+                        borderRadius: BorderRadius.all(Radius.circular(100)),
+                        border: Border.all(width: 1, color: SubTextColor)),
+                    child: SliderButton(
                       dismissible: false,
                       backgroundColor: Colors.white,
                       shimmer: false,
@@ -387,8 +388,8 @@ class TrnsSubmitScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-            ),
-          ),
+                  ),
+                ),
         ),
         appBar: CustomAppBar(
             title: getTrnsAppBarTitle(int.parse(Get.parameters['trnsType']))),

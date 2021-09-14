@@ -6,3 +6,10 @@ String getTrnsAppBarTitle(int transactionType) {
   else if (transactionType == TrnsType.CashIn.index) return "Cash In";
   return "Transaction";
 }
+
+String getTrnsFeeType(int transactionType) {
+  if (transactionType == TrnsType.NIDFees.index)
+    return "NID";
+  else if (transactionType == TrnsType.CashIn.index) return "DP";
+  return "";
+}

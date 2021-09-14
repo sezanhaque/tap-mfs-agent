@@ -212,8 +212,8 @@ class RouteHelper {
   static String getTrnsInfoInputScreen(int trnsType) =>
       '$_trnsInfoInputScreen?trnsType=$trnsType';
 
-  static String getTrnsInfoConfirmationScreen() =>
-      '$_trnsInfoConfirmationScreen';
+  static String getTrnsInfoConfirmationScreen(int trnsType) =>
+      '$_trnsInfoConfirmationScreen?trnsType=$trnsType';
 
   static String getTrnsAmountInputScreen(int trnsType) =>
       '$_trnsAmountInputScreen?trnsType=$trnsType';

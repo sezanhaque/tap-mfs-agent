@@ -186,21 +186,20 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    return SafeArea(
-        child: GetBuilder<TrnsController>(builder: (billPayController) {
+    return SafeArea(child: GetBuilder<TrnsController>(builder: (controller) {
       // billPayController.setBillType(int.parse(Get.parameters['trnsType']));
       return Scaffold(
         appBar: CustomAppBar(
           title: getTrnsAppBarTitle(int.parse(Get.parameters['trnsType'])),
         ),
-        body: billPayController.isLoading
+        body: controller.isLoading
             ? Container(
                 child: Center(
                   child: CircularProgressIndicator(),
                 ),
               )
-            : billPayController.ErrorMessage != ""
-                ? Text(billPayController.ErrorMessage)
+            : controller.ErrorMessage != ""
+                ? Text(controller.ErrorMessage)
                 : SingleChildScrollView(
                     child: Padding(
                       padding: EdgeInsets.only(
@@ -209,18 +208,19 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                           top: 30),
                       child: FormBuilder(
                         autovalidateMode: AutovalidateMode.always,
-                        key: billPayController.formKey,
+                        key: controller.formKey,
                         child: Column(
                           children: [
                             getHeaderInfo(),
-                            getFormFields(billPayController, context),
+                            SpaceVerticalMedium(),
+                            getFormFields(controller, context),
                           ],
                         ),
                       ),
                     ),
                   ),
-        bottomNavigationBar: billPayController.isLoading ||
-                billPayController.ErrorMessage != ""
+        bottomNavigationBar: controller.isLoading ||
+                controller.ErrorMessage != ""
             ? SizedBox.shrink()
             : BottomWidget(
                 children: [
@@ -228,14 +228,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     padding: EdgeInsets.only(
                         bottom: SizeConfig.screenHeight * FooterTextPadding),
                     child: FooterButton(
-                      title: 'next_step'.tr,
-                      onPress: billPayController.formKey.currentState != null &&
-                              billPayController.formKey.currentState.validate()
-                          ? () {
-                              billPayController.gotoNextScreen();
-                            }
-                          : null,
-                    ),
+                        title: 'next_step'.tr,
+                        onPress: () {
+                          controller.gotoNextScreen();
+                        }),
                   ),
                 ],
               ),

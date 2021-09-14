@@ -77,7 +77,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
                 title: 'next_step'.tr,
-                onPress: controller.ammountTextController.text == ""
+                onPress: controller.amountTextController.text == ""
                     ? null
                     : () {
                         controller.checkBalanceAndFetchCharges();
@@ -130,7 +130,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                                   child: IntrinsicWidth(
                                     child: TextField(
                                       controller:
-                                          controller.ammountTextController,
+                                          controller.amountTextController,
                                       style: TextStyle(
                                           fontSize: Dimensions
                                               .FONT_SIZE_EXTRA_OVER_LARGE),
@@ -169,8 +169,8 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                                         SpaceHorizontalMedium(),
                                         GestureDetector(
                                           onTap: () {
-                                            controller.ammountTextController
-                                                    .text =
+                                            controller
+                                                    .amountTextController.text =
                                                 ((index + 1) * 100.00)
                                                     .toString();
                                             controller.update();
