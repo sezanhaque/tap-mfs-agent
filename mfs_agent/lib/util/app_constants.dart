@@ -101,6 +101,9 @@ class AppConstants {
   static const String SIGN_OUT = "signOut";
   static const String CASH_IN = AGENT_MIDDLEWARE + "/cash-in";
 
+  //bill apis
+  static const String GET_INSTITUTIONS = AGENT_MIDDLEWARE + "/getInstitution";
+
   static const String FIRST_REG_DONE = "first_reg_done";
 
   static List<LanguageModel> languages = [

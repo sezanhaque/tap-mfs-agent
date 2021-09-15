@@ -40,22 +40,7 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        Container(
-          height: 50,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.vertical(
-              top: Radius.circular(TextFieldBorderRadious),
-              bottom: Radius.circular(TextFieldBorderRadious),
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: TextFieldBorderColor.withOpacity(.5),
-                blurRadius: 1,
-                offset: const Offset(2, 2),
-              ),
-            ],
-          ),
-        ),
+        inputShadowBox(),
         FormBuilderTextField(
           name: widget.formControlName,
           validator: widget.validator,

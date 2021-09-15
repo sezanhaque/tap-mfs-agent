@@ -85,3 +85,22 @@ const BoxShadow ShadowMedium = BoxShadow(
   offset: Offset(0, 3),
   blurRadius: 5,
 );
+
+Widget inputShadowBox({color, child}) => Container(
+      child: child,
+      height: 50,
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(TextFieldBorderRadious),
+          bottom: Radius.circular(TextFieldBorderRadious),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: TextFieldBorderColor.withOpacity(.5),
+            blurRadius: 3,
+            offset: const Offset(0, 0),
+          ),
+        ],
+      ),
+    );

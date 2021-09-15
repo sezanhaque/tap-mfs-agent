@@ -118,7 +118,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                 fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
           ),
           Text(
-            "NID Number: ${controller.notificationTextController.text}",
+            "NID Number: ${controller.recipientPhoneNumberController.text}",
             style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
           ),
           Text(
@@ -131,7 +131,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "To: " + controller.notificationTextController.text,
+            "To: " + controller.recipientPhoneNumberController.text,
             style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
           ),
         ],

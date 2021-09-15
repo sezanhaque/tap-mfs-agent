@@ -61,7 +61,7 @@ class BillScreen extends StatelessWidget {
                           child: GridCardUnit(
                             cardWidth: (SizeConfig.screenWidth - 60) / 3,
                             cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
-                            color: GridColor5,
+                            color: Green100,
                             cardBodyImgPath: ImageConstants.nid,
                             cardFooterText: 'nid'.tr,
                           ),
@@ -87,40 +87,17 @@ class BillScreen extends StatelessWidget {
                           cardBodyImgPath: ImageConstants.fundtransfer,
                           cardFooterText: 'top_up'.tr,
                         ),
-                        GridCardUnit(
-                          cardWidth: (SizeConfig.screenWidth - 60) / 3,
-                          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
-                          color: GridColor5,
-                          cardBodyImgPath: ImageConstants.fundtransfer,
-                          cardFooterText: 'top_up'.tr,
-                        ),
-                        GridCardUnit(
-                          cardWidth: (SizeConfig.screenWidth - 60) / 3,
-                          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
-                          color: GridColor5,
-                          cardBodyImgPath: ImageConstants.fundtransfer,
-                          cardFooterText: 'top_up'.tr,
-                        ),
-                      ],
-                    ),
-                    SpaceVerticalMedium(),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        GridCardUnit(
-                          cardWidth: (SizeConfig.screenWidth - 60) / 3,
-                          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
-                          color: GridColor5,
-                          cardBodyImgPath: ImageConstants.fundtransfer,
-                          cardFooterText: 'top_up'.tr,
-                        ),
-                        GridCardUnit(
-                          cardWidth: (SizeConfig.screenWidth - 60) / 3,
-                          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
-                          color: GridColor5,
-                          cardBodyImgPath: ImageConstants.fundtransfer,
-                          cardFooterText: 'top_up'.tr,
+                        GestureDetector(
+                          onTap: () => Get.toNamed(
+                              RouteHelper.getTrnsCompaniesScreen(
+                                  TrnsType.Institution.index)),
+                          child: GridCardUnit(
+                            cardWidth: (SizeConfig.screenWidth - 60) / 3,
+                            cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
+                            color: GridColor3,
+                            cardBodyImgPath: ImageConstants.INSTITUTION,
+                            cardFooterText: 'institution_bill'.tr,
+                          ),
                         ),
                         GridCardUnit(
                           cardWidth: (SizeConfig.screenWidth - 60) / 3,

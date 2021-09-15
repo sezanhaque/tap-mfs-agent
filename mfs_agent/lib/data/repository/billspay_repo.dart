@@ -96,4 +96,14 @@ class BillPayRepo {
       headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'},
     );
   }
+
+  Future<Response> getBillInstitutions() async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phoneNumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.getData(
+      AppConstants.GET_INSTITUTIONS,
+      headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'},
+    );
+  }
 }

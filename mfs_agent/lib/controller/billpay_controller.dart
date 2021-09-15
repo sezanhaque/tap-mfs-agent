@@ -7,6 +7,7 @@ import 'package:mfs_agent/data/model/response/nid_service_model.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/billspay_repo.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
+import 'package:mfs_agent/models/institution_model.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_submit_screen.dart';
@@ -25,6 +26,7 @@ class TrnsController extends GetxController implements GetxService {
 
   final formKey = GlobalKey<FormBuilderState>();
   List<NidServiceModel> _nidServices;
+  InstitutionModel selectedInstitution;
   bool _isLoading = false;
   bool pinValid = false;
   String ErrorMessage = "";
@@ -36,7 +38,9 @@ class TrnsController extends GetxController implements GetxService {
   String userPinInput;
   int _billType;
   NidServiceModel selectedCorrectionType;
-  TextEditingController notificationTextController =
+  TextEditingController recipientPhoneNumberController =
+      new TextEditingController(text: "");
+  TextEditingController recipientShortName =
       new TextEditingController(text: "");
   TextEditingController amountTextController =
       new TextEditingController(text: "");
@@ -69,7 +73,7 @@ class TrnsController extends GetxController implements GetxService {
     chargeAmount = 0;
     walletBanance = 0;
     userPinInput = null;
-    notificationTextController.text = '';
+    recipientPhoneNumberController.text = '';
     amountTextController.text = '';
     nidNumberTextController.text = '';
   }
@@ -79,7 +83,7 @@ class TrnsController extends GetxController implements GetxService {
     _isLoading = true;
     Response response = await billPayRepo.getPaymentChange(
         transactionType: getTrnsFeeType(int.parse(Get.parameters['trnsType'])),
-        toUserNumber: notificationTextController.text,
+        toUserNumber: recipientPhoneNumberController.text,
         amount: double.parse(amountTextController.text));
     if (response.statusCode != 200) {
       ErrorMessage = 'something_went_wrong'.tr;
@@ -108,6 +112,17 @@ class TrnsController extends GetxController implements GetxService {
     }
     _isLoading = false;
     update();
+  }
+
+  fetchCompanies(int trnsType) {
+    if (trnsType == TrnsType.Institution.index) {
+      return fetchInstitutions();
+    }
+  }
+
+  Future<Response> fetchInstitutions() async {
+    Response response = await billPayRepo.getBillInstitutions();
+    return response;
   }
 
   Future<ResponseModel> fetchBalance() async {
@@ -149,9 +164,9 @@ class TrnsController extends GetxController implements GetxService {
   void updateSelectedBillUserType(value) {
     selectedBillUserType = value;
     if (selectedBillUserType == BillUserType.Self.index) {
-      notificationTextController.text = "01727262490";
+      recipientPhoneNumberController.text = "01727262490";
     } else {
-      notificationTextController.text = "";
+      recipientPhoneNumberController.text = "";
       f1.requestFocus();
     }
     update();
@@ -181,7 +196,7 @@ class TrnsController extends GetxController implements GetxService {
     await checkBalanceAndFetchCharges();
     Response response = await billPayRepo.cashinSubmit(
         amount: double.parse(amountTextController.text),
-        recipientNumber: notificationTextController.text,
+        recipientNumber: recipientPhoneNumberController.text,
         pin: base64.encode(utf8.encode(userPinInput)));
     Get.back();
     if (response.statusCode == 200) {
@@ -212,7 +227,7 @@ class TrnsController extends GetxController implements GetxService {
     Response response = await billPayRepo.nidFeePayment(
         nidNo: nidNumberTextController.text,
         correctionType: selectedCorrectionType.description,
-        notificationNumber: notificationTextController.text,
+        notificationNumber: recipientPhoneNumberController.text,
         pin: userPinInput);
     ResponseModel responseModel;
     Get.back();
@@ -233,7 +248,7 @@ class TrnsController extends GetxController implements GetxService {
     if (formKey.currentState != null && formKey.currentState.validate()) {
       if (Get.parameters['trnsType'] == TrnsType.NIDFees.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
-          notificationTextController.text = billPayRepo.getUserMobile();
+          recipientPhoneNumberController.text = billPayRepo.getUserMobile();
         }
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
             int.parse(Get.parameters['trnsType'])));
@@ -248,8 +263,8 @@ class TrnsController extends GetxController implements GetxService {
   Future<ResponseModel> checkUserStatus() async {
     _isLoading = true;
     update();
-    Response response =
-        await billPayRepo.checkUserStatus(notificationTextController.text, '');
+    Response response = await billPayRepo.checkUserStatus(
+        recipientPhoneNumberController.text, '');
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       if (response.body["userStatus"] == false)

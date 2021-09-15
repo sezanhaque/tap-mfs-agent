@@ -173,6 +173,10 @@
   "or": "or",
   "customer_mobile_number": "Customer Mobile Number",
   "something_went_wrong": "Something Went Wrong",
-"user_not_found": "User not found"
-
+  "user_not_found": "User not found",
+  "institution_bill": "প্রাতিষ্ঠানিক বিল",
+  "to": "To",
+  "student_id": "Student ID",
+  "short_name": "Short Name",
+  "number_of_months": "Number of Months"
 }

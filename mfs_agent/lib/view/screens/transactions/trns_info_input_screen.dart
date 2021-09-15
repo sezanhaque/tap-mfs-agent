@@ -11,6 +11,7 @@ import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
+import 'package:mfs_agent/view/commonComponents/shadowed_counter.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_dropdown_field.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_radio_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
@@ -35,14 +36,39 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         ],
       );
 
+  Widget institutionHeaderInfo(TrnsController controller) => Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "to".tr + ': ',
+            style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+          ),
+          SpaceHorizontalMedium(),
+          Expanded(
+            child: Text(
+              controller.selectedInstitution.description,
+              style: TextStyle(color: SubTextColor),
+            ),
+          ),
+          SpaceHorizontalMedium(),
+          Container(
+            child: Image.network(controller.selectedInstitution.iconSource,
+                height: 40, fit: BoxFit.fitHeight),
+          ),
+        ],
+      );
   Widget cashInHeaderInfo() => SizedBox.shrink();
 
-  Widget getHeaderInfo() {
+  Widget getHeaderInfo(controller) {
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
       return nidHeaderInfo();
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.CashIn.index)) {
       return cashInHeaderInfo();
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Institution.index)) {
+      return institutionHeaderInfo(controller);
     }
   }
 
@@ -139,7 +165,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             height: 163,
             child: GestureDetector(
               onTap: () async {
-                controller.notificationTextController.text =
+                controller.recipientPhoneNumberController.text =
                     await Get.to(QrReaderScreen());
                 controller.update();
               },
@@ -169,8 +195,47 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               else
                 return null;
             },
-            ctrl: controller.notificationTextController,
+            ctrl: controller.recipientPhoneNumberController,
             hintText: "customer_mobile_number".tr,
+          )
+        ],
+      );
+  Widget institutionFormFields(TrnsController controller, context) => Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SpaceVerticalMedium(),
+          ShadowedTextField(
+            isError: controller.checkFieldHasError('recipientID'),
+            focusNode: controller.f1,
+            formControlName: 'recipientID',
+            validator: (value) {
+              if (value == null || value.trim() == "")
+                return "required".tr;
+              else
+                return null;
+            },
+            ctrl: controller.recipientPhoneNumberController,
+            hintText: "student_id".tr,
+          ),
+          SpaceVerticalMedium(),
+          ShadowedTextField(
+            isError: controller.checkFieldHasError('recipientShortName'),
+            focusNode: controller.f1,
+            formControlName: 'recipientShortName',
+            validator: (value) {
+              if (value == null || value.trim() == "")
+                return "required".tr;
+              else
+                return null;
+            },
+            ctrl: controller.recipientShortName,
+            hintText: "short_name".tr,
+          ),
+          SpaceVerticalMedium(),
+          ShadowedCounterField(
+            titleText: 'number_of_months'.tr,
+            minValue: 1,
           )
         ],
       );
@@ -180,6 +245,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.CashIn.index)) {
       return cashInFormFields(controller, context);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Institution.index)) {
+      return institutionFormFields(controller, context);
     }
   }
 
@@ -211,7 +279,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                         key: controller.formKey,
                         child: Column(
                           children: [
-                            getHeaderInfo(),
+                            getHeaderInfo(controller),
                             SpaceVerticalMedium(),
                             getFormFields(controller, context),
                           ],

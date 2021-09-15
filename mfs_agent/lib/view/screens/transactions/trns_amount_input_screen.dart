@@ -101,7 +101,8 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 getHeaderInfo(payload: {
-                  'recipientNumber': controller.notificationTextController.text
+                  'recipientNumber':
+                      controller.recipientPhoneNumberController.text
                 }),
                 SpaceVerticalMedium(),
                 Container(

@@ -38,24 +38,7 @@ class _ShadowedDropDownFieldState extends State<ShadowedDropDownField> {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        Container(
-          height: 50,
-          width: widget.width,
-          decoration: BoxDecoration(
-            color: Colors.pink,
-            borderRadius: BorderRadius.vertical(
-              top: Radius.circular(TextFieldBorderRadious),
-              bottom: Radius.circular(TextFieldBorderRadious),
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: TextFieldBorderColor.withOpacity(.5),
-                blurRadius: 1,
-                offset: const Offset(2, 2),
-              ),
-            ],
-          ),
-        ),
+        inputShadowBox(),
         FormBuilderDropdown(
           name: widget.formControlName,
           // itemHeight: 200,

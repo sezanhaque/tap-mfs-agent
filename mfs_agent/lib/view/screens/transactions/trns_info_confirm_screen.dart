@@ -94,7 +94,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                         ),
                         Text(
                           "notification_number".tr +
-                              ": ${controller.notificationTextController.text ?? ""}",
+                              ": ${controller.recipientPhoneNumberController.text ?? ""}",
                           style:
                               TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                         ),

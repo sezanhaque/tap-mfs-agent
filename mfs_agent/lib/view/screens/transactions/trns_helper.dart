@@ -1,4 +1,4 @@
-enum TrnsType { NIDFees, CashIn, stopped, paused }
+enum TrnsType { NIDFees, CashIn, Institution, paused }
 enum BillUserType { Self, Other }
 String getTrnsAppBarTitle(int transactionType) {
   if (transactionType == TrnsType.NIDFees.index)
