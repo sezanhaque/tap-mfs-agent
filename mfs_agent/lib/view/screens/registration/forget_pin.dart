@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mfs_agent/controller/localization_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
@@ -48,7 +49,7 @@ class ForgetPin extends StatelessWidget {
                   CustomRaisedButton(
                     text: 'language_toggle'.tr,
                     onTap: () {
-                      //todo call language change function here
+                      Get.find<LocalizationController>().toggleLanguage();
                     },
                   ),
                   SizedBox(
