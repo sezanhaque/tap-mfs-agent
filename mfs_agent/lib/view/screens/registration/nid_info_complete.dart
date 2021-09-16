@@ -47,7 +47,12 @@ class NidInfoComplete extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CustomRaisedButton(text: 'language_toggle'.tr),
+                  CustomRaisedButton(
+                    text: 'language_toggle'.tr,
+                    onTap: () {
+                      //todo call language change function here
+                    },
+                  ),
                   SizedBox(
                     height: 100,
                   ),

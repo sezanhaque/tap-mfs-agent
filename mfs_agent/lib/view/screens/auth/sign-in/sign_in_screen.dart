@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/sign_in_controller.dart';
-import 'package:mfs_agent/data/model/response/config_model.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
@@ -10,7 +9,6 @@ import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/confirm_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/custom_raised_button.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
@@ -116,7 +114,12 @@ class _SignInScreenState extends State<SignInScreen> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          CustomRaisedButton(text: 'language_toggle'.tr),
+                          CustomRaisedButton(
+                            text: 'language_toggle'.tr,
+                            onTap: () {
+                              //todo call language change function here
+                            },
+                          ),
                           SizedBox(
                             height: 30,
                           ),

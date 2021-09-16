@@ -77,16 +77,20 @@ class _SideMenuState extends State<SideMenu> {
                         'language_toggle'.tr,
                         style: TextStyle(fontSize: 12),
                       ),
-                      onPressed: () {},
+                      onPressed: () {
+                        //todo call language change function here
+                      },
                       style: ButtonStyle(
                         backgroundColor: MaterialStateColor.resolveWith(
                             (states) => Colors.green),
                         shape:
                             MaterialStateProperty.all<RoundedRectangleBorder>(
                           RoundedRectangleBorder(
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(8.0)),
-                              side: BorderSide(color: Colors.white)),
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(8.0),
+                            ),
+                            side: BorderSide(color: Colors.white),
+                          ),
                         ),
                       ),
                     ),
