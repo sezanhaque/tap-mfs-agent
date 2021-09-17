@@ -23,7 +23,12 @@ class AppDialog extends StatelessWidget {
                 // alignment: Alignment.topRight,
                 child: Container(
               child: GestureDetector(
-                  onTap: () => onClose == null ? Get.back() : onClose,
+                  onTap: () {
+                    if (onClose != null) {
+                    onClose;
+                    } else
+                      Get.back();
+                  },
                   child: Icon(Icons.close)),
             )),
           ),

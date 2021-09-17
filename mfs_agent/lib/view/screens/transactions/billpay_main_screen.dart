@@ -27,7 +27,7 @@ class BillScreen extends StatelessWidget {
     SizeConfig().init(context);
     return SafeArea(
       child: GetBuilder<TrnsController>(
-        builder: (billController) {
+        builder: (controller) {
           return Scaffold(
             appBar: CustomAppBar(
               title: "bill_payment".tr,
@@ -54,7 +54,7 @@ class BillScreen extends StatelessWidget {
                         ),
                         InkWell(
                           onTap: () {
-                            billController.setBillType(TrnsType.NIDFees.index);
+                            controller.setBillType(TrnsType.NIDFees.index);
                             Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
                                 TrnsType.NIDFees.index));
                           },
@@ -88,9 +88,12 @@ class BillScreen extends StatelessWidget {
                           cardFooterText: 'top_up'.tr,
                         ),
                         GestureDetector(
-                          onTap: () => Get.toNamed(
-                              RouteHelper.getTrnsCompaniesScreen(
-                                  TrnsType.Institution.index)),
+                          onTap: () {
+                            controller
+                                .fetchCompanies(TrnsType.Institution.index);
+                            Get.toNamed(RouteHelper.getTrnsCompaniesScreen(
+                                TrnsType.Institution.index));
+                          },
                           child: GridCardUnit(
                             cardWidth: (SizeConfig.screenWidth - 60) / 3,
                             cardHeight: (SizeConfig.screenWidth - 60) / 3.6,

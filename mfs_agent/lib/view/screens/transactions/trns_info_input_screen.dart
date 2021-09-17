@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/billpay_controller.dart';
@@ -185,7 +186,6 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           SpaceVerticalMedium(),
           ShadowedTextField(
             isError: controller.checkFieldHasError('notificationNumber'),
-            focusNode: controller.f1,
             formControlName: 'notificationNumber',
             validator: (value) {
               if (value == null || value.trim() == "")
@@ -206,9 +206,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         children: [
           SpaceVerticalMedium(),
           ShadowedTextField(
-            isError: controller.checkFieldHasError('recipientID'),
-            focusNode: controller.f1,
-            formControlName: 'recipientID',
+            keyboardType: TextInputType.text,
+            isError: controller.checkFieldHasError('recipientSortName'),
+            formControlName: 'recipientSortName',
             validator: (value) {
               if (value == null || value.trim() == "")
                 return "required".tr;
@@ -220,9 +220,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           ),
           SpaceVerticalMedium(),
           ShadowedTextField(
+            inputFormatters: [BlacklistingTextInputFormatter(RegExp(r'\s'))],
             isError: controller.checkFieldHasError('recipientShortName'),
-            focusNode: controller.f1,
             formControlName: 'recipientShortName',
+            keyboardType: TextInputType.text,
             validator: (value) {
               if (value == null || value.trim() == "")
                 return "required".tr;
@@ -236,6 +237,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           ShadowedCounterField(
             titleText: 'number_of_months'.tr,
             minValue: 1,
+            value: controller.noOfMonths,
+            onChange: (int value) {
+              controller.noOfMonths = value;
+            },
           )
         ],
       );
@@ -297,9 +302,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                         bottom: SizeConfig.screenHeight * FooterTextPadding),
                     child: FooterButton(
                         title: 'next_step'.tr,
-                        onPress: () {
-                          controller.gotoNextScreen();
-                        }),
+                        onPress: () => controller.gotoNextScreen()),
                   ),
                 ],
               ),

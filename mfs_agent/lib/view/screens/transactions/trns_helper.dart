@@ -1,9 +1,14 @@
+import "package:get/get_utils/src/extensions/internacionalization.dart";
+
 enum TrnsType { NIDFees, CashIn, Institution, paused }
 enum BillUserType { Self, Other }
 String getTrnsAppBarTitle(int transactionType) {
   if (transactionType == TrnsType.NIDFees.index)
-    return "Nid Fees";
-  else if (transactionType == TrnsType.CashIn.index) return "Cash In";
+    return "nid_fees".tr;
+  else if (transactionType == TrnsType.CashIn.index)
+    return "cash_in".tr;
+  else if (transactionType == TrnsType.Institution.index)
+    return "institution_bill".tr;
   return "Transaction";
 }
 

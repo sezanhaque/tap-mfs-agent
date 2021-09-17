@@ -99,10 +99,11 @@ class AppConstants {
   static const String REG_PAPER_KYC = "paper_kyc";
   static const String REG_E_KYC = "e_kyc";
   static const String SIGN_OUT = "signOut";
-  static const String CASH_IN = AGENT_MIDDLEWARE + "/cash-in";
 
   //bill apis
   static const String GET_INSTITUTIONS = AGENT_MIDDLEWARE + "/getInstitution";
+  static const String CASH_IN = AGENT_MIDDLEWARE + "/cash-in";
+  static const String TUITION_PAYMENT = AGENT_MIDDLEWARE + "/tuitionPayment";
 
   static const String FIRST_REG_DONE = "first_reg_done";
 

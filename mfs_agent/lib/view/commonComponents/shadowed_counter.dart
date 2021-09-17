@@ -35,14 +35,18 @@ class ShadowedCounterField extends StatefulWidget {
 
 class _ShadowedCounterFieldState extends State<ShadowedCounterField> {
   onCountUpdate(bool isAdd) {
-    if (isAdd &&
-        widget.maxValue != null &&
-        widget.value + 1 <= widget.maxValue) {
-      widget.value + 1;
-    } else if (isAdd &&
-        widget.minValue != null &&
-        widget.value - 1 >= widget.minValue) {
-      widget.value - 1;
+    if (isAdd) {
+      if (widget.maxValue != null && widget.value + 1 <= widget.maxValue) {
+        widget.value = widget.value + 1;
+      } else if (widget.maxValue == null) {
+        widget.value = widget.value + 1;
+      }
+    } else if (!isAdd) {
+      if (widget.minValue != null && widget.value - 1 >= widget.minValue) {
+        widget.value = widget.value - 1;
+      } else if (widget.minValue == null) {
+        widget.value = widget.value - 1;
+      }
     }
     if (widget.onChange != null) widget.onChange(widget.value);
     setState(() {});

@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/billpay_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
@@ -23,6 +24,9 @@ class TrnsSubmitScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.CashIn.index)) {
       return getCashInTransactionSummary(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Institution.index)) {
+      return getInstitutionTransactionSummary(controller);
     }
   }
 
@@ -32,33 +36,38 @@ class TrnsSubmitScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.CashIn.index)) {
       return getCashInTransactionAmountInfoCells(controller, payload);
-    }
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Institution.index)) {
+      return [SizedBox.shrink()];
+    } else
+      return [SizedBox.shrink()];
   }
 
   List<Widget> getNidTransactionAmountInfoCells(TrnsController controller) {
-    return [
-      Row(
-        children: [
-          InfoCell(
-              title: "অ্যামাউণ্ট",
-              text: "৳ ${controller.amountTextController.text}"),
-          SpaceHorizontalMedium(),
-          InfoCell(title: "কমিশন", text: controller.chargeAmount.toString()),
-        ],
-      ),
-      Row(
-        children: [
-          InfoCell(
-              title: "টোটাল অ্যামাউণ্ট",
-              text:
-                  "৳ ${double.parse(controller.amountTextController.text) + controller.chargeAmount}"),
-          SpaceHorizontalMedium(),
-          InfoCell(
-              title: "বর্তমান ব্যালেন্স",
-              text: controller.walletBanance.toString()),
-        ],
-      ),
-    ];
+    return [SizedBox.shrink()];
+    // return [
+    //   Row(
+    //     children: [
+    //       InfoCell(
+    //           title: "অ্যামাউণ্ট",
+    //           text: "৳ ${controller.amountTextController.text}"),
+    //       SpaceHorizontalMedium(),
+    //       InfoCell(title: "কমিশন", text: controller.chargeAmount.toString()),
+    //     ],
+    //   ),
+    //   Row(
+    //     children: [
+    //       InfoCell(
+    //           title: "টোটাল অ্যামাউণ্ট",
+    //           text:
+    //               "৳ ${double.parse(controller.amountTextController.text) + controller.chargeAmount}"),
+    //       SpaceHorizontalMedium(),
+    //       InfoCell(
+    //           title: "বর্তমান ব্যালেন্স",
+    //           text: controller.walletBanance.toString()),
+    //     ],
+    //   ),
+    // ];
   }
 
   List<Widget> getCashInTransactionAmountInfoCells(
@@ -132,6 +141,25 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           Text(
             "To: " + controller.recipientPhoneNumberController.text,
+            style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+          ),
+        ],
+      );
+
+  Widget getInstitutionTransactionSummary(TrnsController controller) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            getTrnsAppBarTitle(int.parse(Get.parameters['trnsType'])),
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
+          ),
+          Text(
+            "Student ID: " + controller.recipientPhoneNumberController.text,
+            style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+          ),
+          Text(
+            "Short Name: " + controller.recipientShortName.text,
             style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
           ),
         ],
@@ -271,16 +299,19 @@ class TrnsSubmitScreen extends StatelessWidget {
                 child: Column(
               children: [
                 Container(
-                    height: 125,
-                    width: 140,
                     // color: Colors.pink,
-                    child: Image(
-                      image: AssetImage(ImageConstants.logo_tap),
-                    )),
+                    child: SvgPicture.asset(
+                  ImageConstants.TRNS_ALERT,
+                  height: 125,
+                  fit: BoxFit.fitHeight,
+                )),
                 SpaceVerticalMedium(),
-                Text(
-                  errorText,
-                  textAlign: TextAlign.center,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Text(
+                    errorText,
+                    textAlign: TextAlign.center,
+                  ),
                 ),
                 SpaceVerticalMedium(),
                 GestureDetector(

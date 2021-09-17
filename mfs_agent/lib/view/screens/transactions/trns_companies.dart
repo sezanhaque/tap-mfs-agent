@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/billpay_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/models/institution_model.dart';
@@ -12,6 +11,7 @@ import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/card.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/header_underlined.dart';
+import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
 // class HomeScreen extends StatefulWidget {
 //   const HomeScreen({Key key}) : super(key: key);
@@ -31,155 +31,121 @@ class TrnsCompaniesScreen extends StatelessWidget {
         builder: (controller) {
           return Scaffold(
             appBar: CustomAppBar(
-              title: "bill_payment".tr,
+              title: getTrnsAppBarTitle(int.parse(Get.parameters['trnsType'])),
             ),
             //bottomNavigationBar: BottomNavBar(),
-            body: Container(
-              child: FutureBuilder(
-                  future: controller
-                      .fetchCompanies(int.parse(Get.parameters['trnsType'])),
-                  builder: (context, AsyncSnapshot<dynamic> snapshot) {
-                    if (snapshot.hasData) {
-                      List<InstitutionModel> institutions =
-                          List<InstitutionModel>.from(snapshot.data.body
-                              .map((e) => InstitutionModel.fromJson(e))
-                              .toList());
-                      var institutionsChunks = [];
-                      for (var i = 0; i < institutions.length; i += 3) {
-                        institutionsChunks.add(institutions.sublist(
-                            i,
-                            i + 3 > institutions.length
-                                ? institutions.length
-                                : i + 3));
-                      }
-                      if (institutionsChunks[institutionsChunks.length - 1]
-                              .length <
-                          3) {
-                        var nulls = List.generate(
-                            3 -
-                                institutionsChunks[
-                                        institutionsChunks.length - 1]
-                                    .length,
-                            (index) => null);
-                        institutionsChunks[institutionsChunks.length - 1]
-                            .addAll(nulls);
-                      }
-                      return SingleChildScrollView(
-                        child: Padding(
-                          padding: EdgeInsets.only(
-                              left: AppLeftPadding,
-                              right: AppRightPadding,
-                              top: 30),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              HeaderUnderlined(
-                                  title: "institution_bill".tr,
-                                  textColor: COLOR_INPUT_TEXT),
-                              SpaceVerticalMedium(),
-                              ...institutionsChunks.map((institutions) {
-                                return Column(
-                                  children: [
-                                    Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: List<Widget>.from(institutions
-                                            .map(
-                                                (InstitutionModel institution) {
-                                          return institution == null
-                                              ? Container(
-                                                  width:
+            body: controller.isLoading
+                ? Container(child: Center(child: CircularProgressIndicator()))
+                : Container(
+                    child: SingleChildScrollView(
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                            left: AppLeftPadding,
+                            right: AppRightPadding,
+                            top: 30),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            HeaderUnderlined(
+                                title: "institution_bill".tr,
+                                textColor: COLOR_INPUT_TEXT),
+                            SpaceVerticalMedium(),
+                            ...controller
+                                .getInstitutionChunks()
+                                .map((institutions) {
+                              return Column(
+                                children: [
+                                  Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: List<Widget>.from(institutions
+                                          .map((InstitutionModel institution) {
+                                        return institution == null
+                                            ? Container(
+                                                width: (SizeConfig.screenWidth -
+                                                        60) /
+                                                    3,
+                                                height:
+                                                    (SizeConfig.screenWidth -
+                                                            60) /
+                                                        3.6,
+                                              )
+                                            : GestureDetector(
+                                                onTap: () {
+                                                  controller
+                                                      .resetCompanyValues();
+                                                  controller
+                                                          .selectedInstitution =
+                                                      institution;
+                                                  controller
+                                                      .nextPageFromCompanies();
+                                                },
+                                                child: GridCardUnit(
+                                                  cardWidth:
                                                       (SizeConfig.screenWidth -
                                                               60) /
                                                           3,
-                                                  height:
+                                                  cardHeight:
                                                       (SizeConfig.screenWidth -
                                                               60) /
                                                           3.6,
-                                                )
-                                              : GestureDetector(
-                                                  onTap: () {
-                                                    controller
-                                                            .selectedInstitution =
-                                                        institution;
-                                                    Get.toNamed(RouteHelper
-                                                        .getTrnsInfoInputScreen(
-                                                            int.parse(Get
-                                                                    .parameters[
-                                                                'trnsType'])));
-                                                  },
-                                                  child: GridCardUnit(
-                                                    cardWidth: (SizeConfig
-                                                                .screenWidth -
-                                                            60) /
-                                                        3,
-                                                    cardHeight: (SizeConfig
-                                                                .screenWidth -
-                                                            60) /
-                                                        3.6,
-                                                    color: GridColor5,
-                                                    cardBodyImgPath:
-                                                        // ImageConstants.scan_qr,
-                                                        institution.iconSource,
-                                                    cardFooterText:
-                                                        institution.description,
-                                                  ),
-                                                );
-                                        }).toList())),
-                                    SpaceVerticalMedium()
-                                  ],
-                                );
-                              }),
-                              SpaceVerticalMedium(),
-                              HeaderUnderlined(
-                                  title: "institution_bill".tr,
-                                  textColor: COLOR_INPUT_TEXT),
-                              SpaceVerticalMedium(),
-                              SingleChildScrollView(
-                                scrollDirection: Axis.horizontal,
-                                child: Row(
-                                    children: List.generate(10, (index) {
-                                  return Padding(
-                                    padding: const EdgeInsets.only(right: 10),
-                                    child: BillInfoCard(
-                                      width: (SizeConfig.screenWidth) / 3,
-                                      date: "24 feb 2021",
-                                      color: Colors.blue,
-                                      headerIconPath:
-                                          ImageConstants.fundtransfer,
-                                      title: "Cool",
-                                      subTitle: "Very Nice",
-                                      amount: 9000.00,
-                                      description: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            "Power Lever: 9000",
-                                            style: TextStyle(
-                                                fontSize: Dimensions
-                                                    .FONT_SIZE_EXTRA_SMALL),
-                                          ),
-                                          Text("Race: Sayan")
-                                        ],
-                                      ),
+                                                  color: GridColor5,
+                                                  cardBodyImgPath:
+                                                      // ImageConstants.scan_qr,
+                                                      institution.iconSource,
+                                                  cardFooterText:
+                                                      institution.description,
+                                                ),
+                                              );
+                                      }).toList())),
+                                  SpaceVerticalMedium()
+                                ],
+                              );
+                            }),
+                            SpaceVerticalMedium(),
+                            HeaderUnderlined(
+                                title: "institution_bill".tr,
+                                textColor: COLOR_INPUT_TEXT),
+                            SpaceVerticalMedium(),
+                            SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: Row(
+                                  children: List.generate(10, (index) {
+                                return Padding(
+                                  padding: const EdgeInsets.only(right: 10),
+                                  child: BillInfoCard(
+                                    width: (SizeConfig.screenWidth) / 3,
+                                    date: "24 feb 2021",
+                                    color: Colors.blue,
+                                    headerIconPath: ImageConstants.fundtransfer,
+                                    title: "Cool",
+                                    subTitle: "Very Nice",
+                                    amount: 9000.00,
+                                    description: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          "Power Lever: 9000",
+                                          style: TextStyle(
+                                              fontSize: Dimensions
+                                                  .FONT_SIZE_EXTRA_SMALL),
+                                        ),
+                                        Text("Race: Sayan")
+                                      ],
                                     ),
-                                  );
-                                })),
-                              )
-                            ],
-                          ),
+                                  ),
+                                );
+                              })),
+                            )
+                          ],
                         ),
-                      );
-                    } else {
-                      return Container(
-                          child: Center(child: CircularProgressIndicator()));
-                    }
-                  }),
-            ),
+                      ),
+                    ),
+                  ),
           );
         },
       ),
