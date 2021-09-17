@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
@@ -92,21 +93,54 @@ class CardWrap extends StatelessWidget {
   }
 }
 
+enum ImgType { Default, SVG, Network }
+
 class CardBody extends StatelessWidget {
   final String text;
   final String imgPath;
   final double cardHeight;
   final double cardWidth;
   final Color color;
-
-  const CardBody(
+  int imageType = 0;
+  bool isNetWorkImage = false;
+  CardBody(
       {Key key,
       this.cardHeight,
       this.cardWidth,
       this.color,
       this.text,
       this.imgPath})
-      : super(key: key);
+      : super(key: key) {
+    List<String> fractions = this.imgPath.split('.');
+    if (fractions[fractions.length - 1] == ('svg') ||
+        fractions[fractions.length - 1] == ('SVG')) {
+      this.imageType = ImgType.SVG.index;
+    } else if (Uri.parse(this.imgPath).isAbsolute) {
+      this.imageType = ImgType.Network.index;
+    } else {
+      this.imageType = ImgType.Default.index;
+    }
+  }
+
+  nonDefaultImageWidget() {
+    if (this.imageType == ImgType.SVG.index) {
+      return SvgPicture.asset(
+        imgPath,
+        fit: BoxFit.scaleDown,
+        height: 18,
+        width: 18,
+      );
+    } else if (this.imageType == ImgType.Network.index) {
+      return Image.network(
+        imgPath,
+        fit: BoxFit.scaleDown,
+        height: 18,
+        width: 18,
+      );
+    } else
+      return SizedBox.shrink();
+  }
+
   @override
   Widget build(BuildContext context) {
     return CardWrap(
@@ -120,12 +154,16 @@ class CardBody extends StatelessWidget {
           Container(
             height: 50,
             width: 50,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              shape: BoxShape.circle,
-              image: DecorationImage(
-                  image: AssetImage(imgPath), fit: BoxFit.scaleDown),
-            ),
+            child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  shape: BoxShape.circle,
+                  image: this.imageType != ImgType.Default.index
+                      ? null
+                      : DecorationImage(
+                          image: AssetImage(imgPath), fit: BoxFit.scaleDown),
+                ),
+                child: nonDefaultImageWidget()),
           ),
           text != null
               ? Column(
