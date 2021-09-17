@@ -4,9 +4,11 @@ import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
 class CustomRaisedButton extends StatelessWidget {
   String text;
+  Function onTap;
 
   CustomRaisedButton({
     this.text = '',
+    this.onTap,
     Key key,
   }) : super(key: key);
 
@@ -19,7 +21,7 @@ class CustomRaisedButton extends StatelessWidget {
         RaisedButton(
           visualDensity: VisualDensity.compact,
           padding: EdgeInsets.symmetric(horizontal: 25),
-          onPressed: () {},
+          onPressed: onTap,
           elevation: 1,
           textColor: Theme.of(context).primaryColor,
           shape: RoundedRectangleBorder(

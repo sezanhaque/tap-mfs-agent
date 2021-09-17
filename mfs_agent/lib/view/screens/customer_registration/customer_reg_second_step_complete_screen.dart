@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mfs_agent/controller/localization_controller.dart';
 import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
@@ -57,7 +58,12 @@ class CustomerRegSecondStepCompleteScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      CustomRaisedButton(text: 'language_toggle'.tr),
+                      CustomRaisedButton(
+                        text: 'language_toggle'.tr,
+                        onTap: () {
+                          Get.find<LocalizationController>().toggleLanguage();
+                        },
+                      ),
                       SizedBox(
                         height: 40,
                       ),
