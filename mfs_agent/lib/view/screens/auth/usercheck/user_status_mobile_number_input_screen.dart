@@ -74,7 +74,7 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                     ),
                     ShadowedTextField(
                       autofocus: true,
-                      hintText: '017XXXXXXXX', //'mobile_number'.tr,
+                      hintText: '01XXXXXXXXX', //'mobile_number'.tr,
                       keyboardType: TextInputType.number,
                       onChange: (text) {
                         userStatusController.mobileNumber.value = text;
