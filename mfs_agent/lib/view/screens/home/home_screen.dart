@@ -126,7 +126,7 @@ class HomeScreen extends StatelessWidget {
                               Obx(() => homeController.showBalance.value
                                   ? Obx(() => TitleText(
                                         text:
-                                            "৳ ${homeController.availableBalance}",
+                                            "৳ ${double.parse(homeController.availableBalance.toString()).toStringAsFixed(2)}",
                                         fontSize: 22,
                                         fontHeight: 1,
                                       ))
