@@ -168,12 +168,7 @@ class HomeScreen extends StatelessWidget {
                                 ),
                               ),
                               onTap: () {
-                                //setState(() {
-                                if (!homeController.showBalance.value)
-                                  homeController.checkBalance();
-                                homeController.showBalance.value =
-                                    !homeController.showBalance.value;
-                                //});
+                                homeController.viewBalance();
                               },
                             )),
                       ],
