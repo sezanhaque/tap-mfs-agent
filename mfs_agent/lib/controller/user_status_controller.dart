@@ -26,7 +26,7 @@ class UserStatusController extends GetxController implements GetxService {
 
   bool agreedToTerms = false;
   bool shouldGoToRegistration;
-
+  TextEditingController mobileNumberController;
   Future<ResponseModel> checkUserStatus() async {
     _isLoading = true;
     update();

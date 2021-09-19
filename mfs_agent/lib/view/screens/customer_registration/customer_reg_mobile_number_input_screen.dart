@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
@@ -89,26 +90,42 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                   SizedBox(
                     height: 20,
                   ),
-                  ShadowedTextField(
-                    hintText: 'mobile_number'.tr,
-                    onChange: (text) {
-                      onboardController.customerMobileNumber.value = text;
-                    },
+                  FormBuilder(
+                    autovalidateMode: AutovalidateMode.always,
+                    child: ShadowedTextField(
+                      ctrl: onboardController.customerMobileNumberController,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                        LengthLimitingTextInputFormatter(11),
+                      ],
+                      validator: (value) {
+                        if (value == null || value.trim() == "")
+                          return "required".tr;
+                        else if (value.length != 11)
+                          return "invalid_phone_message".tr;
+                        else
+                          return null;
+                      },
+                      hintText: 'mobile_number'.tr,
+                      onChange: (text) {
+                        onboardController.customerMobileNumber.value = text;
+                      },
+                    ),
                   ),
                   SizedBox(
                     height: 15,
                   ),
-                  Obx(
-                    () => onboardController.shouldShowError.value
-                        ? Text(
-                            onboardController.mobileNumberValidationError.value,
-                            style: TextStyle(
-                                color: ErrorColor,
-                                fontWeight: FontWeight.w300,
-                                fontSize: 16),
-                          )
-                        : SizedBox(height: 10),
-                  ),
+                  // Obx(
+                  //   () => onboardController.shouldShowError.value
+                  //       ? Text(
+                  //           onboardController.mobileNumberValidationError.value,
+                  //           style: TextStyle(
+                  //               color: ErrorColor,
+                  //               fontWeight: FontWeight.w300,
+                  //               fontSize: 16),
+                  //         )
+                  //       : SizedBox(height: 10),
+                  // ),
                 ],
               ),
             )),

@@ -27,7 +27,7 @@ class CustomerOnboardingController extends GetxController
   var customerMobileNumber = "".obs;
   var mobileNumberValidationError = "".obs;
   var shouldShowError = false.obs;
-
+  TextEditingController customerMobileNumberController;
   var pin = "".obs;
   var obscurePin = true.obs;
 

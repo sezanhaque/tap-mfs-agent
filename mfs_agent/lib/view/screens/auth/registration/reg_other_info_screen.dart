@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
@@ -175,6 +176,10 @@ class RegOtherInfoScreen extends StatelessWidget {
                         height: 15,
                       ),
                       ShadowedTextField(
+                        maxLength: 11,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                        ],
                         hintText: 'contact_number'.tr,
                         keyboardType: TextInputType.phone,
                         onChange: (value) {
