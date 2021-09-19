@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/clonedWidgets/custom_radio_button.dart';
@@ -35,9 +36,7 @@ class _ShadowedRadioButtonState extends State<ShadowedRadioButton> {
         height: 48,
         width: widget.width,
         decoration: BoxDecoration(
-          color: widget.value == widget.groupValue
-              ? Colors.tealAccent
-              : Colors.white,
+          color: widget.value == widget.groupValue ? Green100 : Colors.white,
           borderRadius: BorderRadius.vertical(
             top: Radius.circular(TextFieldBorderRadious),
             bottom: Radius.circular(TextFieldBorderRadious),

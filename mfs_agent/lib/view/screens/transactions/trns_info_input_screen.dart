@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/billpay_controller.dart';
@@ -11,6 +12,7 @@ import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
+import 'package:mfs_agent/view/commonComponents/shadowed_counter.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_dropdown_field.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_radio_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
@@ -35,14 +37,39 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         ],
       );
 
+  Widget institutionHeaderInfo(TrnsController controller) => Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "to".tr + ': ',
+            style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+          ),
+          SpaceHorizontalMedium(),
+          Expanded(
+            child: Text(
+              controller.selectedInstitution.description,
+              style: TextStyle(color: SubTextColor),
+            ),
+          ),
+          SpaceHorizontalMedium(),
+          Container(
+            child: Image.network(controller.selectedInstitution.iconSource,
+                height: 40, fit: BoxFit.fitHeight),
+          ),
+        ],
+      );
   Widget cashInHeaderInfo() => SizedBox.shrink();
 
-  Widget getHeaderInfo() {
+  Widget getHeaderInfo(controller) {
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
       return nidHeaderInfo();
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.CashIn.index)) {
       return cashInHeaderInfo();
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Institution.index)) {
+      return institutionHeaderInfo(controller);
     }
   }
 
@@ -108,6 +135,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   isError: controller.checkFieldHasError('notificationNumber'),
                   focusNode: controller.f1,
                   formControlName: 'notificationNumber',
+                  maxLength: 11,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                  ],
                   validator: (value) {
                     if (value == null || value.trim() == "")
                       return "required".tr;
@@ -139,7 +170,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             height: 163,
             child: GestureDetector(
               onTap: () async {
-                controller.notificationTextController.text =
+                controller.recipientPhoneNumberController.text =
                     await Get.to(QrReaderScreen());
                 controller.update();
               },
@@ -159,8 +190,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           SpaceVerticalMedium(),
           ShadowedTextField(
             isError: controller.checkFieldHasError('notificationNumber'),
-            focusNode: controller.f1,
             formControlName: 'notificationNumber',
+            maxLength: 11,
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+            ],
             validator: (value) {
               if (value == null || value.trim() == "")
                 return "required".tr;
@@ -169,8 +203,52 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               else
                 return null;
             },
-            ctrl: controller.notificationTextController,
+            ctrl: controller.recipientPhoneNumberController,
             hintText: "customer_mobile_number".tr,
+          )
+        ],
+      );
+  Widget institutionFormFields(TrnsController controller, context) => Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SpaceVerticalMedium(),
+          ShadowedTextField(
+            keyboardType: TextInputType.text,
+            isError: controller.checkFieldHasError('recipientSortName'),
+            formControlName: 'recipientSortName',
+            validator: (value) {
+              if (value == null || value.trim() == "")
+                return "required".tr;
+              else
+                return null;
+            },
+            ctrl: controller.recipientPhoneNumberController,
+            hintText: "student_id".tr,
+          ),
+          SpaceVerticalMedium(),
+          ShadowedTextField(
+            inputFormatters: [BlacklistingTextInputFormatter(RegExp(r'\s'))],
+            isError: controller.checkFieldHasError('recipientShortName'),
+            formControlName: 'recipientShortName',
+            keyboardType: TextInputType.text,
+            validator: (value) {
+              if (value == null || value.trim() == "")
+                return "required".tr;
+              else
+                return null;
+            },
+            ctrl: controller.recipientShortName,
+            hintText: "short_name".tr,
+          ),
+          SpaceVerticalMedium(),
+          ShadowedCounterField(
+            titleText: 'number_of_months'.tr,
+            minValue: 1,
+            value: controller.noOfMonths,
+            onChange: (int value) {
+              controller.noOfMonths = value;
+            },
           )
         ],
       );
@@ -180,27 +258,29 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.CashIn.index)) {
       return cashInFormFields(controller, context);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Institution.index)) {
+      return institutionFormFields(controller, context);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    return SafeArea(
-        child: GetBuilder<TrnsController>(builder: (billPayController) {
+    return SafeArea(child: GetBuilder<TrnsController>(builder: (controller) {
       // billPayController.setBillType(int.parse(Get.parameters['trnsType']));
       return Scaffold(
         appBar: CustomAppBar(
           title: getTrnsAppBarTitle(int.parse(Get.parameters['trnsType'])),
         ),
-        body: billPayController.isLoading
+        body: controller.isLoading
             ? Container(
                 child: Center(
                   child: CircularProgressIndicator(),
                 ),
               )
-            : billPayController.ErrorMessage != ""
-                ? Text(billPayController.ErrorMessage)
+            : controller.ErrorMessage != ""
+                ? Text(controller.ErrorMessage)
                 : SingleChildScrollView(
                     child: Padding(
                       padding: EdgeInsets.only(
@@ -209,18 +289,19 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                           top: 30),
                       child: FormBuilder(
                         autovalidateMode: AutovalidateMode.always,
-                        key: billPayController.formKey,
+                        key: controller.formKey,
                         child: Column(
                           children: [
-                            getHeaderInfo(),
-                            getFormFields(billPayController, context),
+                            getHeaderInfo(controller),
+                            SpaceVerticalMedium(),
+                            getFormFields(controller, context),
                           ],
                         ),
                       ),
                     ),
                   ),
-        bottomNavigationBar: billPayController.isLoading ||
-                billPayController.ErrorMessage != ""
+        bottomNavigationBar: controller.isLoading ||
+                controller.ErrorMessage != ""
             ? SizedBox.shrink()
             : BottomWidget(
                 children: [
@@ -228,14 +309,8 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     padding: EdgeInsets.only(
                         bottom: SizeConfig.screenHeight * FooterTextPadding),
                     child: FooterButton(
-                      title: 'next_step'.tr,
-                      onPress: billPayController.formKey.currentState != null &&
-                              billPayController.formKey.currentState.validate()
-                          ? () {
-                              billPayController.gotoNextScreen();
-                            }
-                          : null,
-                    ),
+                        title: 'next_step'.tr,
+                        onPress: () => controller.gotoNextScreen()),
                   ),
                 ],
               ),

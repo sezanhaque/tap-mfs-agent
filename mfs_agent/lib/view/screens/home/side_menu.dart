@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:mfs_agent/controller/localization_controller.dart';
 import 'package:mfs_agent/controller/user_status_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/view/screens/home/side_menu_list_item.dart';
@@ -77,16 +78,20 @@ class _SideMenuState extends State<SideMenu> {
                         'language_toggle'.tr,
                         style: TextStyle(fontSize: 12),
                       ),
-                      onPressed: () {},
+                      onPressed: () {
+                        Get.find<LocalizationController>().toggleLanguage();
+                      },
                       style: ButtonStyle(
                         backgroundColor: MaterialStateColor.resolveWith(
                             (states) => Colors.green),
                         shape:
                             MaterialStateProperty.all<RoundedRectangleBorder>(
                           RoundedRectangleBorder(
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(8.0)),
-                              side: BorderSide(color: Colors.white)),
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(8.0),
+                            ),
+                            side: BorderSide(color: Colors.white),
+                          ),
                         ),
                       ),
                     ),

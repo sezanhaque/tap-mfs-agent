@@ -47,11 +47,11 @@ class BillPayRepo {
     int serviceType = 1,
   }) async {
     var body = {
-      nidNo: nidNo,
-      correctionType: correctionType,
-      notificationNumber: notificationNumber,
-      pin: pin,
-      serviceType: serviceType
+      'nidNo': nidNo,
+      'correctionType': correctionType,
+      'notificationNumber': notificationNumber,
+      'pin': pin,
+      'serviceType': serviceType
     };
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
@@ -71,6 +71,26 @@ class BillPayRepo {
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
     return await apiClient.postData(AppConstants.CASH_IN, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  Future<Response> institutionPaymentSubmit(
+      {String regNo,
+      String numberOfMonth,
+      String shortName,
+      String pin,
+      String institutionCode}) async {
+    var body = {
+      "regNo": regNo,
+      "numberOfMonth": numberOfMonth,
+      "shortName": shortName,
+      "pin": pin,
+      "institutionCode": institutionCode
+    };
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.postData(AppConstants.TUITION_PAYMENT, body,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
@@ -94,6 +114,16 @@ class BillPayRepo {
       AppConstants.BALANCE_CHECK,
       {},
       headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'},
+    );
+  }
+
+  Future<Response> getBillInstitutions() async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phoneNumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.getData(
+      AppConstants.GET_INSTITUTIONS,
+      headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'},
     );
   }
 }

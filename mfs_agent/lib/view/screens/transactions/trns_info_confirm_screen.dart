@@ -27,7 +27,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               child: FooterButton(
                 title: 'next_step'.tr,
                 onPress: () {
-                  Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+                  Get.toNamed(RouteHelper.getTrnsSubmitScreen(
                       int.parse(Get.parameters['trnsType'])));
                 },
               ),
@@ -94,7 +94,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                         ),
                         Text(
                           "notification_number".tr +
-                              ": ${controller.notificationTextController.text ?? ""}",
+                              ": ${controller.recipientPhoneNumberController.text ?? ""}",
                           style:
                               TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                         ),

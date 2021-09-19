@@ -28,7 +28,7 @@ const ImageBgColor = Color(0xFFD0E3E7);
 
 const GridColor1 = Color(0xFFB7E9CB);
 const GridColor2 = ImageBgColor;
-const GridColor3 = Color(0xFFC3F5FD);
+const GridColor3 = Color(0xFFBCEEF6);
 const GridColor4 = Color(0xFFFFE4E2);
 
 const GridColor5 = ImageBgColor;

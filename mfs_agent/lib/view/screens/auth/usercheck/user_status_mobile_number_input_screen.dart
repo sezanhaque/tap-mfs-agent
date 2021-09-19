@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/user_status_controller.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
@@ -29,8 +30,8 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                       onPress: Get.find<UserStatusController>()
                                   .mobileNumber
                                   .value
-                                  .length >
-                              10
+                                  .length ==
+                              11
                           ? () {
                               if (Get.find<UserStatusController>()
                                   .isMobileNumberValid()) {
@@ -72,29 +73,45 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                     SizedBox(
                       height: 20,
                     ),
-                    ShadowedTextField(
-                      autofocus: true,
-                      hintText: '017XXXXXXXX', //'mobile_number'.tr,
-                      keyboardType: TextInputType.number,
-                      onChange: (text) {
-                        userStatusController.mobileNumber.value = text;
-                      },
+                    FormBuilder(
+                      autovalidateMode: AutovalidateMode.always,
+                      child: ShadowedTextField(
+                        maxLength: 11,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                        ],
+                        validator: (value) {
+                          if (value == null || value.trim() == "")
+                            return "required".tr;
+                          else if (value.length != 11)
+                            return "invalid_phone_message".tr;
+                          else
+                            return null;
+                        },
+                        autofocus: true,
+                        hintText: '01XXXXXXXXX', //'mobile_number'.tr,
+                        keyboardType: TextInputType.number,
+                        onChange: (text) {
+                          userStatusController.mobileNumber.value = text;
+                        },
+                        ctrl: userStatusController.mobileNumberController,
+                      ),
                     ),
                     SizedBox(
                       height: 15,
                     ),
-                    Obx(
-                      () => userStatusController.shouldShowError.value
-                          ? Text(
-                              userStatusController
-                                  .mobileNumberValidationError.value,
-                              style: TextStyle(
-                                  color: ErrorColor,
-                                  fontWeight: FontWeight.w300,
-                                  fontSize: 16),
-                            )
-                          : SizedBox(height: 10),
-                    ),
+                    // Obx(
+                    //   () => userStatusController.shouldShowError.value
+                    //       ? Text(
+                    //           userStatusController
+                    //               .mobileNumberValidationError.value,
+                    //           style: TextStyle(
+                    //               color: ErrorColor,
+                    //               fontWeight: FontWeight.w300,
+                    //               fontSize: 16),
+                    //         )
+                    //       : SizedBox(height: 10),
+                    // ),
                   ],
                 ),
               );

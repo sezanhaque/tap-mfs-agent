@@ -13,6 +13,7 @@ import 'package:mfs_agent/view/screens/language/widget/language_widget.dart';
 
 class LanguageScreen extends StatelessWidget {
   final bool fromSettings;
+
   LanguageScreen({@required this.fromSettings});
 
   @override

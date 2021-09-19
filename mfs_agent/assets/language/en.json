@@ -21,8 +21,8 @@
   "forgot_pin_call_customer_care": "Forgot your pin? Call to customer care.",
   "show_pin_number": "Show PIN Number",
   "hide_pin_number": "Hide PIN Number",
-  "tap_agent": "Welcome to",
-  "welcome_to": "Tap Agent",
+  "tap_agent": "Tap Agent",
+  "welcome_to": "Welcome to",
   "enter_your_desired_pin": "Enter your Desired PIN",
   "agent_account_being_created": "Please wait.\nYour agent account is being created.",
   "agent_creation_success_msg": "Your Agent Account was Created Successfully.",
@@ -167,12 +167,16 @@
   "customer_reg_second_step_failed_msg": "Due to some technical issues, we were unable to complete the registration process.",
   "uploading_data": "Uploading data",
   "invalid_phone_message": "Enter a valid phone number.",
-  "correction_type": "Correction Type.",
   "required": "Required",
   "scan_qr_code": "স্ক্যান QR কোড",
   "or": "or",
   "customer_mobile_number": "Customer Mobile Number",
   "something_went_wrong": "Something Went Wrong",
-"user_not_found": "User not found"
-
+  "user_not_found": "User not found",
+  "institution_bill": "প্রাতিষ্ঠানিক বিল",
+  "cash_in": "Cash In",
+  "to": "To",
+  "student_id": "Student ID",
+  "short_name": "Short Name",
+  "number_of_months": "Number of Months"
 }
