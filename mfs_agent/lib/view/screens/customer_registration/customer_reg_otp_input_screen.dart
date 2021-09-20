@@ -159,7 +159,7 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
                       ),
                       animationDuration: Duration(milliseconds: 300),
                       backgroundColor: Colors.white,
-                      enableActiveFill: false,
+                      enableActiveFill: true,
 
                       keyboardType: TextInputType.number,
                       boxShadows: [ShadowMedium],

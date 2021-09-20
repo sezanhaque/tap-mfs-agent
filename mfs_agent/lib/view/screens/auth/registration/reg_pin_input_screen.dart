@@ -130,7 +130,7 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                                   animationDuration:
                                       Duration(milliseconds: 300),
                                   backgroundColor: Colors.white,
-                                  enableActiveFill: false,
+                                  enableActiveFill: true,
 
                                   keyboardType: TextInputType.number,
                                   boxShadows: [ShadowMedium],
