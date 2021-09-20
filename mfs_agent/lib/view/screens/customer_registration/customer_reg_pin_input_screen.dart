@@ -65,7 +65,7 @@ class _CustomerRegPinInputScreenState extends State<CustomerRegPinInputScreen> {
                                       .registerCustomer(AppConstants.REG_E_KYC)
                                       .then((status) async {
                                     if (status.isSuccess) {
-                                      Get.toNamed(
+                                      Get.offAllNamed(
                                         RouteHelper
                                             .getCustomerRegCircularSuccessRoute(
                                           'customer_creation_success_msg'.tr,
@@ -111,6 +111,9 @@ class _CustomerRegPinInputScreenState extends State<CustomerRegPinInputScreen> {
                         children: [
                           CustomIconButton(
                             icon: Icons.arrow_back,
+                            onPressed: () {
+                              Navigator.pop(context);
+                            },
                           ),
                           SizedBox(
                             height: 40,

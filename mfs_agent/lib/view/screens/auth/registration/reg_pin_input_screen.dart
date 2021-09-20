@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
@@ -55,7 +56,7 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                           title: 'next_step'.tr,
                           onPress: controller.isPinValid()
                               ? () {
-                                  Get.toNamed(RouteHelper
+                                  Get.offAllNamed(RouteHelper
                                       .getRegSecondStepStartScreen());
                                 }
                               : null,
@@ -82,6 +83,10 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                         children: [
                           CustomIconButton(
                             icon: Icons.arrow_back,
+                            onPressed: () {
+                              SystemChannels.platform
+                                  .invokeMethod('SystemNavigator.pop');
+                            },
                           ),
                           SizedBox(
                             height: 40,

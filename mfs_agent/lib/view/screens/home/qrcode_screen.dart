@@ -33,6 +33,9 @@ class QrCodeScreen extends StatelessWidget {
                 CustomIconButton(
                   icon: Icons.arrow_back,
                   color: PrimaryColor,
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
                 ),
                 SizedBox(
                   height: 30,

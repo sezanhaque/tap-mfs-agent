@@ -117,6 +117,9 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                 children: [
                   CustomIconButton(
                     icon: Icons.arrow_back,
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
                   ),
                   SizedBox(
                     height: 20,

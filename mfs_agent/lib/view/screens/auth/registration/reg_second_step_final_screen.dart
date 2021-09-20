@@ -73,6 +73,9 @@ class RegSecondStepFinalScreen extends StatelessWidget {
                         children: [
                           CustomIconButton(
                             icon: Icons.arrow_back,
+                            onPressed: () {
+                              Navigator.pop(context);
+                            },
                           ),
                         ],
                       ),

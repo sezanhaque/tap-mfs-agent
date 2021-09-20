@@ -34,6 +34,7 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
     _controller = CameraController(
       widget.cameras[cameraIndex],
       ResolutionPreset.veryHigh,
+      enableAudio: false
     );
 
     _initializeControllerFuture = _controller.initialize();
@@ -95,6 +96,9 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
                     child: CustomIconButton(
                       icon: Icons.arrow_back,
                       color: Colors.white,
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
                     ),
                   ),
                 ),

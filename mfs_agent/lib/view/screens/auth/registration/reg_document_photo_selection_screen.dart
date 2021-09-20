@@ -98,6 +98,9 @@ class RegDocumentPhotoSelectionScreen extends StatelessWidget {
                               children: [
                                 CustomIconButton(
                                   icon: Icons.arrow_back,
+                                  onPressed: () {
+                                    Navigator.pop(context);
+                                  },
                                 ),
                                 TitleText(
                                   textAlign: TextAlign.right,

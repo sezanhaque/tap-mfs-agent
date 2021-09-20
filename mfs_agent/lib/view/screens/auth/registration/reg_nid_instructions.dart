@@ -22,7 +22,7 @@ class _RegNidInstructionsScreenState extends State<RegNidInstructionsScreen> {
   List<List<String>> list = [
     [
       'For best result, have your ID\n on Flat Surface',
-      'Fit your ID within the margins, and make sure\n you’re nor covering any information',
+      'Fit your ID within the margins, and make sure\n you’re not covering any information',
     ],
     [
       'Make sure there is no glare or\n holograms',
@@ -114,6 +114,9 @@ class _RegNidInstructionsScreenState extends State<RegNidInstructionsScreen> {
                     children: [
                       CustomIconButton(
                         icon: Icons.arrow_back,
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
                       ),
                       TitleText(
                         text: 'Step 1/5',
