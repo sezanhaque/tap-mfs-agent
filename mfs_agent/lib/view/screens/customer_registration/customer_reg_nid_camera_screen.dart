@@ -37,6 +37,7 @@ class _CustomerRegNidCameraScreenState
     _controller = CameraController(
       widget.cameras[cameraIndex],
       ResolutionPreset.veryHigh,
+      enableAudio: false
     );
 
     _initializeControllerFuture = _controller.initialize();

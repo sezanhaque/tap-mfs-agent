@@ -35,6 +35,7 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
     _controller = CameraController(
       widget.cameras[cameraIndex],
       ResolutionPreset.veryHigh,
+      enableAudio: false
     );
 
     _initializeControllerFuture = _controller.initialize();
