@@ -3,7 +3,7 @@ import 'package:mfs_agent/data/model/response/language_model.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 
 class AppConstants {
-  static const String APP_NAME = 'TAP Agent';
+  static const String APP_NAME = 'tap Agent';
 
   static const String BASE_URL = "https://mwstaging.tadlbd.com";
 

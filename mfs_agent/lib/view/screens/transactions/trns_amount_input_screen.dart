@@ -65,6 +65,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     }
   }
 
+  List<double> amounts = [100, 200, 1000, 5000];
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -164,7 +165,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                         child: ListView(
                             scrollDirection: Axis.horizontal,
                             children: List.generate(
-                                5,
+                                4,
                                 (index) => Row(
                                       children: [
                                         SpaceHorizontalMedium(),
@@ -172,12 +173,11 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                                           onTap: () {
                                             controller
                                                     .amountTextController.text =
-                                                ((index + 1) * 100.00)
-                                                    .toString();
+                                                amounts[index].toString();
                                             controller.update();
                                           },
-                                          child: AmountTag(
-                                              amount: ((index + 1) * 100.00)),
+                                          child:
+                                              AmountTag(amount: amounts[index]),
                                         )
                                       ],
                                     ))
