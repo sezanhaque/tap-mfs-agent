@@ -79,6 +79,9 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                 children: [
                   CustomIconButton(
                     icon: Icons.arrow_back,
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
                   ),
                   SizedBox(
                     height: 20,

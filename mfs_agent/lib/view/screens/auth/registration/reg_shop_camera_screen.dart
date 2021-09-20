@@ -95,6 +95,9 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
                     child: CustomIconButton(
                       icon: Icons.arrow_back,
                       color: Colors.white,
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
                     ),
                   ),
                 ),

@@ -43,23 +43,24 @@ class _CustomerRegOperatorSelectionScreenState
                 child: !custOnboardController.isLoading
                     ? FooterButton(
                         title: 'next_step'.tr,
-                        onPress:selectedMnoKey == '0'
+                        onPress: selectedMnoKey == '0'
                             ? null
-                            :  () {
-                          custOnboardController
-                              .generateOtp(AppConstants.getDeviceTypeString())
-                              .then((status) async {
-                            if (status.isSuccess) {
-                              Get.toNamed(
-                                RouteHelper.getCustomerRegOtpInputRoute(
-                                  widget.regType,
-                                ),
-                              );
-                            } else {
-                              showCustomSnackBar(status.message);
-                            }
-                          });
-                        },
+                            : () {
+                                custOnboardController
+                                    .generateOtp(
+                                        AppConstants.getDeviceTypeString())
+                                    .then((status) async {
+                                  if (status.isSuccess) {
+                                    Get.toNamed(
+                                      RouteHelper.getCustomerRegOtpInputRoute(
+                                        widget.regType,
+                                      ),
+                                    );
+                                  } else {
+                                    showCustomSnackBar(status.message);
+                                  }
+                                });
+                              },
                       )
                     : Center(child: CircularProgressIndicator()),
               );
@@ -79,6 +80,9 @@ class _CustomerRegOperatorSelectionScreenState
               children: [
                 CustomIconButton(
                   icon: Icons.arrow_back,
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
                 ),
                 SizedBox(
                   height: 20,

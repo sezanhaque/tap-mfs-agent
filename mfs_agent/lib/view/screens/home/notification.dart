@@ -32,6 +32,9 @@ class Notifications extends StatelessWidget {
                       CustomIconButton(
                         icon: Icons.arrow_back,
                         color: PrimaryColor,
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
                       ),
                       TitleText(
                         text: 'notification'.tr,

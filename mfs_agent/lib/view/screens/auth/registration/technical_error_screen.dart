@@ -57,7 +57,8 @@ class TechnicalErrorScreen extends StatelessWidget {
                   } else if (fromPage ==
                       AppConstants.FROM_CUSTOMER_REG_PAPER_KYC) {
                     Get.back();
-                  } else Get.back();
+                  } else
+                    Get.back();
                 },
               ),
             ),
@@ -81,6 +82,9 @@ class TechnicalErrorScreen extends StatelessWidget {
                     children: [
                       CustomIconButton(
                         icon: Icons.arrow_back,
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
                       ),
                     ],
                   ),
