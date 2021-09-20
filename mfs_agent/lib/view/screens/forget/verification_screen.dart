@@ -2,6 +2,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/auth_controller.dart';
+import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/size_config.dart';
+import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/styles.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
@@ -44,31 +47,28 @@ class VerificationScreen extends StatelessWidget {
                       padding:
                           EdgeInsets.symmetric(horizontal: 39, vertical: 35),
                       child: PinCodeTextField(
-                        length: 4,
                         appContext: context,
-                        keyboardType: TextInputType.number,
-                        animationType: AnimationType.slide,
+                        length: 4,
+                        // obscureText: signinController.obscurePin.value,
+                        animationType: AnimationType.fade,
                         pinTheme: PinTheme(
                           shape: PinCodeFieldShape.box,
-                          fieldHeight: 60,
-                          fieldWidth: 60,
-                          borderWidth: 1,
-                          borderRadius: BorderRadius.circular(10),
-                          selectedColor:
-                              Theme.of(context).primaryColor.withOpacity(0.2),
+                          borderRadius: BorderRadius.circular(5),
+                          fieldHeight: SizeConfig.screenHeight * 0.07,
+                          fieldWidth: (SizeConfig.screenWidth - (40 + 120)) / 4,
+                          activeColor: Colors.grey.withOpacity(.5),
+                          selectedColor: PrimaryColor,
+                          inactiveColor: Colors.grey.withOpacity(.5),
+                          inactiveFillColor: Colors.white,
+                          activeFillColor: Colors.white,
                           selectedFillColor: Colors.white,
-                          inactiveFillColor:
-                              Theme.of(context).disabledColor.withOpacity(0.2),
-                          inactiveColor:
-                              Theme.of(context).primaryColor.withOpacity(0.2),
-                          activeColor:
-                              Theme.of(context).primaryColor.withOpacity(0.4),
-                          activeFillColor:
-                              Theme.of(context).disabledColor.withOpacity(0.2),
                         ),
                         animationDuration: Duration(milliseconds: 300),
-                        backgroundColor: Colors.transparent,
+                        backgroundColor: Colors.white,
                         enableActiveFill: true,
+
+                        keyboardType: TextInputType.number,
+                        boxShadows: [ShadowMedium],
                         onChanged: authController.updateVerificationCode,
                         beforeTextPaste: (text) => true,
                       ),

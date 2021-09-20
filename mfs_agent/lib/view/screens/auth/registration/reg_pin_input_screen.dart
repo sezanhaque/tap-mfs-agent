@@ -108,28 +108,32 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                             children: [
                               Expanded(
                                 child: PinCodeTextField(
+                                  obscureText: false,
                                   appContext: context,
                                   length: 4,
-                                  obscureText: false,
-                                  //controller.obscurePin.value,
+                                  // obscureText: signinController.obscurePin.value,
                                   animationType: AnimationType.fade,
                                   pinTheme: PinTheme(
                                     shape: PinCodeFieldShape.box,
                                     borderRadius: BorderRadius.circular(5),
                                     fieldHeight: SizeConfig.screenHeight * 0.07,
                                     fieldWidth:
-                                        (SizeConfig.screenWidth - (60 + 100)) /
+                                        (SizeConfig.screenWidth - (40 + 120)) /
                                             4,
-                                    activeFillColor: Colors.white,
                                     activeColor: Colors.grey.withOpacity(.5),
                                     selectedColor: PrimaryColor,
                                     inactiveColor: Colors.grey.withOpacity(.5),
+                                    inactiveFillColor: Colors.white,
+                                    activeFillColor: Colors.white,
+                                    selectedFillColor: Colors.white,
                                   ),
                                   animationDuration:
                                       Duration(milliseconds: 300),
                                   backgroundColor: Colors.white,
                                   enableActiveFill: false,
+
                                   keyboardType: TextInputType.number,
+                                  boxShadows: [ShadowMedium],
                                   //errorAnimationController: errorController,
                                   controller: TextEditingController(), //ctrl1,
                                   onCompleted: (v) {

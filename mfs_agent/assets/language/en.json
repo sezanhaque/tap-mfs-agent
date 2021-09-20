@@ -178,5 +178,7 @@
   "to": "To",
   "student_id": "Student ID",
   "short_name": "Short Name",
-  "number_of_months": "Number of Months"
+  "number_of_months": "Number of Months",
+  "slide_to_pay": "Slide to pay"
+
 }

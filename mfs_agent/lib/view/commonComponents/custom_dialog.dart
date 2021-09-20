@@ -25,7 +25,7 @@ class AppDialog extends StatelessWidget {
               child: GestureDetector(
                   onTap: () {
                     if (onClose != null) {
-                    onClose;
+                      onClose();
                     } else
                       Get.back();
                   },
