@@ -28,13 +28,12 @@ class RegSelfieCameraScreen extends StatefulWidget {
 class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
   CameraController _controller;
   Future<void> _initializeControllerFuture;
-  int selectedCamera = 1;
+  int selectedCamera = 0;
 
   initializeCamera(int cameraIndex) async {
     _controller = CameraController(
-      widget.cameras[cameraIndex],
-      ResolutionPreset.veryHigh,
-    );
+        widget.cameras[cameraIndex], ResolutionPreset.veryHigh,
+        enableAudio: false);
 
     _initializeControllerFuture = _controller.initialize();
   }
@@ -95,6 +94,9 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
                     child: CustomIconButton(
                       icon: Icons.arrow_back,
                       color: Colors.white,
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
                     ),
                   ),
                 ),

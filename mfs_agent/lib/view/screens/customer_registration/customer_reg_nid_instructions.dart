@@ -117,6 +117,9 @@ class _CustomerRegNidInstructionsScreenState
                     children: [
                       CustomIconButton(
                         icon: Icons.arrow_back,
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
                       ),
                       TitleText(
                         text: 'Step 1/5',

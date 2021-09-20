@@ -39,6 +39,9 @@ class ConfirmDialog extends StatelessWidget {
             icon: Icons.clear,
             alignment: Alignment.topRight,
             color: ErrorColor,
+            onPressed: () {
+              Navigator.pop(context);
+            },
           ),
         ],
       ),
@@ -52,6 +55,9 @@ class ConfirmDialog extends StatelessWidget {
             alignment: Alignment.center,
             color: ErrorColor,
             size: 140,
+            onPressed: () {
+              Navigator.pop(context);
+            },
           ),
           SizedBox(
             height: 30,

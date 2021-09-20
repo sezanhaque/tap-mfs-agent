@@ -34,7 +34,7 @@ class RegistrationCompleteScreen extends StatelessWidget {
                     title: 'sign_in'.tr,
                     onPress: () {
                       //todo user offAllNamed, toNamed used to avoid error
-                      Get.toNamed(
+                      Get.offAllNamed(
                         RouteHelper.getSignInRoute(
                             regController.getUserMobileNumber()),
                       );

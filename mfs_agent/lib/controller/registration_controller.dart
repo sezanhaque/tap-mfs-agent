@@ -207,7 +207,7 @@ class RegistrationController extends GetxController implements GetxService {
     return pin.value != null && pin.value.length == 4;
   }
 
-  void setRegDone(bool isRegDone){
+  void setRegDone(bool isRegDone) {
     regRepo.setRegDone(isRegDone);
   }
 }

@@ -61,9 +61,7 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
                   //Navigator.pushNamed(context, '/sign-in');
                   //Get.toNamed(RouteHelper.getSignInRoute());
                   if (userStatusController.agreedToTerms) {
-                    userStatusController
-                        .checkUserStatus()
-                        .then((status) async {
+                    userStatusController.checkUserStatus().then((status) async {
                       if (status.isSuccess) {
                         if (userStatusController.shouldGoToRegistration)
                           Get.offAllNamed(RouteHelper.getPinInputForRegRoute());
@@ -73,7 +71,6 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
                               userStatusController.mobileNumber.value,
                             ),
                           );
-
                       } else {
                         showCustomSnackBar(status.message);
                       }
@@ -97,6 +94,9 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
               children: [
                 CustomIconButton(
                   icon: Icons.arrow_back,
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
                 ),
                 SizedBox(
                   height: 20,

@@ -50,6 +50,9 @@ class RegSelfieInstructionScreen extends StatelessWidget {
                     children: [
                       CustomIconButton(
                         icon: Icons.arrow_back,
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
                       ),
                       TitleText(
                         text: 'Step 1/5',
@@ -82,8 +85,7 @@ class RegSelfieInstructionScreen extends StatelessWidget {
                     height: 40,
                   ),
                   TitleText(
-                    text:
-                        'put_face_inside_frame'.tr,
+                    text: 'put_face_inside_frame'.tr,
                     fontSize: 22,
                     textAlign: TextAlign.center,
                     fontWeight: FontWeight.bold,
@@ -92,8 +94,7 @@ class RegSelfieInstructionScreen extends StatelessWidget {
                     height: 20,
                   ),
                   TitleText(
-                    text:
-                        'good_lighting'.tr,
+                    text: 'good_lighting'.tr,
                     fontSize: 18,
                     textAlign: TextAlign.center,
                     color: SubTextColor,

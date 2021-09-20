@@ -67,6 +67,9 @@ class _RegDocumentCameraPreviewScreenState
                     child: CustomIconButton(
                       icon: Icons.arrow_back,
                       color: Colors.white,
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
                     ),
                   ),
                 ),
