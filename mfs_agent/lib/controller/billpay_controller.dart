@@ -210,6 +210,7 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   transactionSubmit(that, int trnsType) {
+    pinValid = false;
     if (trnsType == TrnsType.NIDFees.index) {
       nidFeesSubmit(that);
     } else if (trnsType == TrnsType.CashIn.index) {
@@ -243,7 +244,7 @@ class TrnsController extends GetxController implements GetxService {
       that.getSuccessDialog(this, payload);
     } else {
       that.getErrorDialog(this, response.body['message']);
-      ErrorMessage = 'something_went_wrong'.tr;
+      // ErrorMessage = 'something_went_wrong'.tr;
     }
 
     _isLoading = false;
@@ -273,7 +274,7 @@ class TrnsController extends GetxController implements GetxService {
       that.getSuccessDialog(this, payload);
     } else {
       that.getErrorDialog(this, response.body['message']);
-      ErrorMessage = 'something_went_wrong'.tr;
+      // ErrorMessage = 'something_went_wrong'.tr;
     }
 
     _isLoading = false;
@@ -297,7 +298,7 @@ class TrnsController extends GetxController implements GetxService {
       that.getSuccessDialog(this, {});
     } else {
       that.getErrorDialog(this, "response.body['message']");
-      ErrorMessage = 'something_went_wrong'.tr;
+      // ErrorMessage = 'something_went_wrong'.tr;
     }
 
     _isLoading = false;

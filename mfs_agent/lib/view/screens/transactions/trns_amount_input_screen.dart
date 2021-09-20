@@ -83,6 +83,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                     : () {
                         controller.checkBalanceAndFetchCharges();
                         controller.ErrorMessage = '';
+                        controller.pinValid = false;
                         Get.toNamed(RouteHelper.getTrnsSubmitScreen(
                             int.parse(Get.parameters['trnsType'])));
                       },
