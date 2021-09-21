@@ -9,13 +9,13 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
+import 'package:mfs_agent/view/clonedWidgets/slide_to_confirm.dart';
 import 'package:mfs_agent/view/commonComponents/card.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/info_cell.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
-import 'package:slider_button/slider_button.dart';
 
 class TrnsSubmitScreen extends StatelessWidget {
   Widget getTransactionSummary(controller) {
@@ -286,7 +286,6 @@ class TrnsSubmitScreen extends StatelessWidget {
     Get.dialog(WillPopScope(
       onWillPop: () => controller.backToHome(),
       child: AppDialog(
-        onClose: () => controller.backToHome(),
         padding: EdgeInsets.only(top: 10),
         child: Container(
           child: Container(
@@ -354,73 +353,40 @@ class TrnsSubmitScreen extends StatelessWidget {
               left: AppLeftPadding,
               right: AppRightPadding,
               bottom: FooterButtonPadding),
-          child: !controller.pinValid
-              ? SizedBox.shrink()
-              : LayoutBuilder(
-                  builder:
-                      (BuildContext lcontext, BoxConstraints lconstraints) =>
-                          Container(
-                    width: lconstraints.maxWidth,
-                    decoration: BoxDecoration(
-                        // shape: BoxShape.circle,
-                        borderRadius: BorderRadius.all(Radius.circular(100)),
-                        border: Border.all(width: 1, color: SubTextColor)),
-                    child: SliderButton(
-                      dismissible: false,
-                      backgroundColor: Colors.white,
-                      shimmer: false,
-                      alignLabel: Alignment.center,
-                      width: lconstraints.maxWidth,
-                      boxShadow:
-                          BoxShadow(color: SubTextColor, spreadRadius: 1),
-                      action: () {
-                        controller.transactionSubmit(
-                            this,
-                            int.parse(Get.parameters[
-                                'trnsType'])); // getSuccessDialog();
-                        // getErrorDialog();
-
-                        ///Do something here
-                        // Navigator.of(context).pop();
-                        // Get.back();
-                      },
-                      label: Text(
-                        "স্লাইড টু পে",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                            color: PrimaryColor,
-                            fontSize: Dimensions.FONT_SIZE_LARGE),
-                      ),
-                      // icon: Container(
-                      //   color: Colors.pink,
-                      //   child: Icon(
-                      //     Icons.chevron_right,
-                      //     size: 36,
-                      //     color: PrimaryColor,
-                      //   ),
-                      // ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(4.0),
-                        child: Container(
-                          height: 52,
-                          width: 52,
-                          decoration: BoxDecoration(
-                              color: PrimaryColor,
-                              // shape: BoxShape.circle,
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(100)),
-                              border:
-                                  Border.all(width: 1, color: SubTextColor)),
-                          child: Icon(
-                            Icons.chevron_right,
-                            size: 36,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ),
-                    ),
+          child: LayoutBuilder(
+            builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
+                Stack(
+              children: [
+                Container(
+                  width: lconstraints.maxWidth,
+                  decoration: BoxDecoration(
+                    // shape: BoxShape.circle,
+                    borderRadius: BorderRadius.all(Radius.circular(100)),
+                  ),
+                  child: ConfirmationSlider(
+                    text: 'slide_to_pay'.tr,
+                    backgroundColorEnd: Colors.green,
+                    onConfirmation: () {
+                      controller.transactionSubmit(
+                          this, int.parse(Get.parameters['trnsType']));
+                    },
                   ),
                 ),
+                controller.pinValid
+                    ? SizedBox.shrink()
+                    : Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.6),
+
+                          // shape: BoxShape.circle,
+                          borderRadius: BorderRadius.all(Radius.circular(100)),
+                        ),
+                        width: lconstraints.maxWidth,
+                        height: 72,
+                      ),
+              ],
+            ),
+          ),
         ),
         appBar: CustomAppBar(
             title: getTrnsAppBarTitle(int.parse(Get.parameters['trnsType']))),
@@ -477,6 +443,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                           ),
                           SpaceVerticalMedium(),
                           PinCodeTextField(
+                            obscureText: true,
                             appContext: context,
                             length: 4,
                             // obscureText: signinController.obscurePin.value,

@@ -84,7 +84,7 @@ class ForgetPin extends StatelessWidget {
                   ),
                   TitleText(
                     text:
-                        'Don\'t worry, we\'ve got your back! Just call our helpline using the mobile number you have registered on your TAP account. ',
+                        'Don\'t worry, we\'ve got your back! Just call our helpline using the mobile number you have registered on your tap account. ',
                     fontSize: 14,
                   ),
                   SizedBox(

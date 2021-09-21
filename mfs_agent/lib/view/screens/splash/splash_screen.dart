@@ -92,8 +92,7 @@ class _SplashScreenState extends State<SplashScreen> {
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               Image.asset(
                 ImageConstants.logo_tap_gif,
-                width: 150,
-                height: 150,
+                height: 130,
                 fit: BoxFit.fitHeight,
               ),
               /*Lottie.asset(
