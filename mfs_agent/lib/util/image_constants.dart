@@ -10,6 +10,8 @@ class ImageConstants {
   static const String logo_robi = 'assets/image/robi.png';
   static const String logo_teletalk = 'assets/image/teletalk.png';
 
+  static const String icon_on_boarding = 'assets/image/ic_onboarding.png';
+
   static const String click = 'assets/image/click.png';
   static const String click_border = 'assets/image/click_border.png';
 

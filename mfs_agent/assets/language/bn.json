@@ -178,5 +178,9 @@
   "short_name": "Short Name",
   "number_of_months": "Number of Months",
   "cash_in": "Cash In",
-  "slide_to_pay": "স্লাইড টু পে"
+  "slide_to_pay": "স্লাইড টু পে",
+
+  "text_send_money_easily" : "টাকা পাঠান সহজেই",
+  "text_pay_our_merchants" : "Pay at our participating merchants.",
+  "text_start" : "শুরু করুন"
 }

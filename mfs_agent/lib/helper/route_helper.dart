@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:mfs_agent/view/screens/about/about_screen.dart';
+import 'package:mfs_agent/view/screens/auth/registration/on_boarding_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_circular_success_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_document_camera_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_document_photo_selection_screen.dart';
@@ -80,6 +81,8 @@ class RouteHelper {
   static const String _regDocumentCameraPreview =
       '/reg-document-camera-preview';
   static const String _regShopCameraScreen = '/reg-shop-camera-screen';
+
+  static const String _onBoardingScreen = '/on-boarding-screen';
 
   static const String _technicalError = '/technical-error';
   static const String _nidInfo = '/nid-info';
@@ -194,6 +197,8 @@ class RouteHelper {
   static String getOtherInformationRoute() => '$_otherInformation';
 
   static String getRegShopCameraRoute() => '$_regShopCameraScreen';
+
+  static String getOnBoardingRoute() => '$_onBoardingScreen';
 
   static String getRegDocumentPhotoSelectionRoute(String imageType) =>
       '$_regDocumentPhotoSelection?imageType=$imageType';
@@ -391,6 +396,10 @@ class RouteHelper {
     GetPage(
       name: _regShopCameraScreen,
       page: () => RegShopCameraScreen(),
+    ),
+    GetPage(
+      name: _onBoardingScreen,
+      page: () => OnBoardingPage(),
     ),
     GetPage(
       name: _showImage,
