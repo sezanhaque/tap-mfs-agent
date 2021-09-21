@@ -182,5 +182,7 @@
 
   "text_send_money_easily" : "টাকা পাঠান সহজেই",
   "text_pay_our_merchants" : "Pay at our participating merchants.",
-  "text_start" : "শুরু করুন"
+  "text_start" : "শুরু করুন",
+  "congratulations" : "অভিনন্দন!",
+  "transaction_number" : "ট্রানজেকশন নাম্বার"
 }

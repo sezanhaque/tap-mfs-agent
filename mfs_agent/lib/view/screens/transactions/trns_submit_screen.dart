@@ -84,7 +84,9 @@ class TrnsSubmitScreen extends StatelessWidget {
           ? Row(
               children: [
                 InfoCell(
-                    title: "ট্রানজেকশন নাম্বার", text: "${payload['trxId']}"),
+                    title: "টtransaction_number".tr,
+                    text: "${payload['trxId']}",
+                    enableCopy: true),
                 SpaceHorizontalMedium(),
                 InfoCell(
                     title: "সময়",
@@ -227,7 +229,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                     ),
                   ),
                   SpaceVerticalMedium(),
-                  Text("অভিনন্দন!"),
+                  Text("congratulations".tr),
                   SpaceVerticalMedium(),
                   Text(
                     descText,
@@ -262,7 +264,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              "হোম",
+                              "home".tr,
                               style: TextStyle(
                                 fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
                                 color: PrimaryColor,

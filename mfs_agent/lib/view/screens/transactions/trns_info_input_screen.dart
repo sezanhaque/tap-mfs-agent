@@ -196,12 +196,17 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             maxLength: 11,
             inputFormatters: [
               FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+              // FilteringTextInputFormatter.allow(
+              //     RegExp(r'(^(\+8801|8801|01|008801))[1|3-9]{1}(\d){8}')),
             ],
             validator: (value) {
+              var reg = RegExp(r'/^(?:\+88|01)?(?:\d{11}|\d{13})$/');
               if (value == null || value.trim() == "")
                 return "required".tr;
               else if (value.length != 11)
                 return "invalid_phone_message".tr;
+              else if (reg.hasMatch(value))
+                return "invalid_phone_message";
               else
                 return null;
             },
@@ -292,7 +297,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                           right: AppRightPadding,
                           top: 30),
                       child: FormBuilder(
-                        autovalidateMode: AutovalidateMode.always,
+                        autovalidateMode: AutovalidateMode.onUserInteraction,
                         key: controller.formKey,
                         child: Column(
                           children: [

@@ -74,7 +74,7 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                       height: 20,
                     ),
                     FormBuilder(
-                      autovalidateMode: AutovalidateMode.always,
+                      autovalidateMode: AutovalidateMode.onUserInteraction,
                       child: ShadowedTextField(
                         maxLength: 11,
                         inputFormatters: [
@@ -88,7 +88,7 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                           else
                             return null;
                         },
-                        autofocus: true,
+                        autofocus: false,
                         hintText: '01XXXXXXXXX', //'mobile_number'.tr,
                         keyboardType: TextInputType.number,
                         onChange: (text) {

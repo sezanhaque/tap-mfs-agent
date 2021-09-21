@@ -59,7 +59,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                   color: SubTextColor,
                 ),
                 onTap: () {
-                  Get.toNamed(RouteHelper.getDashboardRoute());
+                  Get.offAllNamed(RouteHelper.getDashboardRoute());
                 },
               ),
               Padding(
