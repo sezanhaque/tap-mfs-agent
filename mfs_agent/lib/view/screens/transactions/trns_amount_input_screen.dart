@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/billpay_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
@@ -69,7 +70,11 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    return SafeArea(child: GetBuilder<TrnsController>(builder: (controller) {
+    return SafeArea(
+        child: GetBuilder<TrnsController>(initState: (_) {
+      Get.find<TrnsController>().isLoading = true;
+      Get.find<TrnsController>().fetchBalance();
+    }, builder: (controller) {
       return Scaffold(
         bottomNavigationBar: BottomWidget(
           children: [
@@ -94,111 +99,127 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
         appBar: CustomAppBar(
           title: getTrnsAppBarTitle(int.parse(Get.parameters['trnsType'])),
         ),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.only(
-                left: AppLeftPadding, right: AppRightPadding, top: 30),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                getHeaderInfo(payload: {
-                  'recipientNumber':
-                      controller.recipientPhoneNumberController.text
-                }),
-                SpaceVerticalMedium(),
-                Container(
-                  height: 176,
-                  decoration: BoxDecoration(
-                      border: Border.all(color: RadiusColor, width: 1),
-                      borderRadius: BorderRadiusMedium),
+        body: controller.isLoading
+            ? Container(
+                child: Center(
+                  child: CircularProgressIndicator(),
+                ),
+              )
+            : SingleChildScrollView(
+                child: Padding(
+                  padding: EdgeInsets.only(
+                      left: AppLeftPadding, right: AppRightPadding, top: 30),
                   child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(
+                      getHeaderInfo(payload: {
+                        'recipientNumber':
+                            controller.recipientPhoneNumberController.text
+                      }),
+                      SpaceVerticalMedium(),
+                      Container(
+                        height: 176,
+                        decoration: BoxDecoration(
+                            border: Border.all(color: RadiusColor, width: 1),
+                            borderRadius: BorderRadiusMedium),
                         child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  "৳ ",
-                                  style: TextStyle(
-                                      fontSize: Dimensions
-                                          .FONT_SIZE_EXTRA_OVER_LARGE),
-                                ),
-                                ConstrainedBox(
-                                  constraints: BoxConstraints(minWidth: 4),
-                                  child: IntrinsicWidth(
-                                    child: TextField(
-                                      controller:
-                                          controller.amountTextController,
-                                      style: TextStyle(
-                                          fontSize: Dimensions
-                                              .FONT_SIZE_EXTRA_OVER_LARGE),
-                                      keyboardType: TextInputType.number,
-                                      decoration: new InputDecoration(
-                                          prefixIconConstraints: BoxConstraints(
-                                            minWidth: 5,
-                                            minHeight: 5,
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        "৳ ",
+                                        style: TextStyle(
+                                            fontSize: Dimensions
+                                                .FONT_SIZE_EXTRA_OVER_LARGE),
+                                      ),
+                                      ConstrainedBox(
+                                        constraints:
+                                            BoxConstraints(minWidth: 4),
+                                        child: IntrinsicWidth(
+                                          child: TextField(
+                                            maxLength: 7,
+                                            inputFormatters: [
+                                              FilteringTextInputFormatter.allow(
+                                                  RegExp(r'[0-9]')),
+                                            ],
+                                            controller:
+                                                controller.amountTextController,
+                                            style: TextStyle(
+                                                fontSize: Dimensions
+                                                    .FONT_SIZE_EXTRA_OVER_LARGE),
+                                            keyboardType: TextInputType.number,
+                                            decoration: new InputDecoration(
+                                                counterText: "",
+                                                prefixIconConstraints:
+                                                    BoxConstraints(
+                                                  minWidth: 5,
+                                                  minHeight: 5,
+                                                ),
+                                                border: InputBorder.none,
+                                                focusedBorder: InputBorder.none,
+                                                enabledBorder: InputBorder.none,
+                                                errorBorder: InputBorder.none,
+                                                disabledBorder:
+                                                    InputBorder.none,
+                                                contentPadding: EdgeInsets.zero,
+                                                hintText: "Amount"),
                                           ),
-                                          border: InputBorder.none,
-                                          focusedBorder: InputBorder.none,
-                                          enabledBorder: InputBorder.none,
-                                          errorBorder: InputBorder.none,
-                                          disabledBorder: InputBorder.none,
-                                          contentPadding: EdgeInsets.zero,
-                                          hintText: "Amount"),
-                                    ),
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                ),
-                              ],
+                                  Text("current_balance".tr +
+                                      ": ৳${controller.walletBanance}")
+                                ],
+                              ),
                             ),
-                            Text("current_balance".tr +
-                                ": ৳${controller.walletBanance}")
+                            Container(
+                              height: 43,
+                              color: Green100,
+                              child: ListView(
+                                  scrollDirection: Axis.horizontal,
+                                  children: List.generate(
+                                      4,
+                                      (index) => Row(
+                                            children: [
+                                              SpaceHorizontalMedium(),
+                                              GestureDetector(
+                                                onTap: () {
+                                                  controller
+                                                          .amountTextController
+                                                          .text =
+                                                      amounts[index].toString();
+                                                  controller.update();
+                                                },
+                                                child: AmountTag(
+                                                    amount: amounts[index]),
+                                              )
+                                            ],
+                                          ))
+                                  // [
+                                  //   SpaceHorizontalMedium(),
+                                  //   AmountTag(amount: 100),
+                                  //   SpaceHorizontalMedium(),
+                                  //   AmountTag(amount: 200),
+                                  //   SpaceHorizontalMedium(),
+                                  //   AmountTag(amount: 300)
+                                  // ],
+                                  ),
+                            ),
                           ],
                         ),
-                      ),
-                      Container(
-                        height: 43,
-                        color: Green100,
-                        child: ListView(
-                            scrollDirection: Axis.horizontal,
-                            children: List.generate(
-                                4,
-                                (index) => Row(
-                                      children: [
-                                        SpaceHorizontalMedium(),
-                                        GestureDetector(
-                                          onTap: () {
-                                            controller
-                                                    .amountTextController.text =
-                                                amounts[index].toString();
-                                            controller.update();
-                                          },
-                                          child:
-                                              AmountTag(amount: amounts[index]),
-                                        )
-                                      ],
-                                    ))
-                            // [
-                            //   SpaceHorizontalMedium(),
-                            //   AmountTag(amount: 100),
-                            //   SpaceHorizontalMedium(),
-                            //   AmountTag(amount: 200),
-                            //   SpaceHorizontalMedium(),
-                            //   AmountTag(amount: 300)
-                            // ],
-                            ),
-                      ),
+                      )
                     ],
                   ),
-                )
-              ],
-            ),
-          ),
-        ),
+                ),
+              ),
       );
     }));
   }

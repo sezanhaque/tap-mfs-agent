@@ -18,7 +18,7 @@ class TrnsController extends GetxController implements GetxService {
   @override
   void onInit() {
     print('HomePageController initialized $_billType');
-    fetchBalance();
+    // fetchBalance();
     // checkBalanceAndFetchCharges();
   }
 
@@ -95,6 +95,7 @@ class TrnsController extends GetxController implements GetxService {
     recipientPhoneNumberController.text = '';
     amountTextController.text = '';
     nidNumberTextController.text = '';
+    update();
   }
 
   fetchCharge() async {
@@ -155,8 +156,12 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   Future<ResponseModel> fetchBalance() async {
-    update();
-    _isLoading = true;
+    walletBanance = 0.00;
+    if (!_isLoading) {
+      _isLoading = true;
+      update();
+    }
+
     Response response = await billPayRepo.balanceCheck();
     if (response.statusCode != 200) {
       ErrorMessage = 'something_went_wrong'.tr;

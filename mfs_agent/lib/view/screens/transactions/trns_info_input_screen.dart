@@ -20,6 +20,8 @@ import 'package:mfs_agent/view/screens/home/qr_reader_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
 class TrnsPayInfoInputScreen extends StatelessWidget {
+  bool _initialized = false;
+
   Widget nidHeaderInfo() => Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -267,8 +269,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    return SafeArea(child: GetBuilder<TrnsController>(builder: (controller) {
-      // billPayController.setBillType(int.parse(Get.parameters['trnsType']));
+    return SafeArea(
+        child: GetBuilder<TrnsController>(initState: (_) {
+      Get.find<TrnsController>().resetValues();
+    }, builder: (controller) {
       return Scaffold(
         appBar: CustomAppBar(
           title: getTrnsAppBarTitle(int.parse(Get.parameters['trnsType'])),
