@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_native_image/flutter_native_image.dart';
-import 'package:gallery_saver/gallery_saver.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
@@ -17,6 +16,7 @@ import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
+import 'package:path_provider/path_provider.dart';
 
 class RegSelfieCameraScreen extends StatefulWidget {
   RegSelfieCameraScreen({Key key}) : super(key: key);
@@ -30,12 +30,15 @@ class RegSelfieCameraScreen extends StatefulWidget {
 class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
   CameraController _controller;
   Future<void> _initializeControllerFuture;
-  int selectedCamera = 0;
+  int selectedCamera = 1;
 
   initializeCamera(int cameraIndex) async {
     _controller = CameraController(
-        widget.cameras[cameraIndex], ResolutionPreset.veryHigh,
-        enableAudio: false);
+      widget.cameras[cameraIndex],
+      ResolutionPreset.veryHigh,
+      enableAudio: false,
+    );
+    _controller.setFlashMode(FlashMode.off);
 
     _initializeControllerFuture = _controller.initialize();
   }
@@ -195,32 +198,52 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
 
   captureImage(RegistrationController regController) {
     regController.isCameraInProcess.value = true;
-    _controller.takePicture().then((file) async {
-      final bytes = await File(file.path).readAsBytes();
-      final img.Image image = img.decodeImage(bytes);
+    _controller.takePicture().then(
+      (file) async {
+        final capturedBytes = await File(file.path).readAsBytes();
+        final img.Image capturedImage = img.decodeImage(capturedBytes);
 
-      int originX = getOriginX(image.height);
-      int originY = getOriginY(image.width);
-      int newWidth = getNewWidth(image.height);
-      int newHeight = getNewHeight(image.width);
+        int originX = getOriginX(capturedImage.height);
+        int originY = getOriginY(capturedImage.width);
+        int newWidth = getNewWidth(capturedImage.height);
+        int newHeight = getNewHeight(capturedImage.width);
 
-      final img.Image flippedImage = img.flip(image, img.Flip.horizontal);
+        File croppedFile = await FlutterNativeImage.cropImage(
+          file.path,
+          originX,
+          originY,
+          newWidth,
+          newHeight,
+        );
 
-      final File newFlippedFile = await File('TapSelfie.png').writeAsBytes(encodePng(flippedImage));
+        final croppedBytes = await File(croppedFile.path).readAsBytes();
+        final img.Image croppedImage = img.decodeImage(croppedBytes);
 
-      File croppedFile = await FlutterNativeImage.cropImage(
-        newFlippedFile.path,
-        originX,
-        originY,
-        newWidth,
-        newHeight,
-      );
+        final img.Image flippedImage =
+            img.flip(croppedImage, img.Flip.horizontal);
 
-      regController.selfieImageFile = croppedFile;
-      regController.isCameraInProcess.value = false;
-      Get.toNamed(RouteHelper.getRegImagePreviewRoute(
-          AppConstants.REG_IMAGE_TYPE_SELFIE));
-    });
+        Directory appDocDirectory = await getApplicationDocumentsDirectory();
+
+        new Directory(appDocDirectory.path + '/' + 'dir')
+            .create(recursive: true)
+            // The created directory is returned as a Future.
+            .then(
+          (Directory directory) async {
+            final File newFlippedFile =
+                await File(directory.path + "tapSelfie.png")
+                    .writeAsBytes(encodePng(flippedImage));
+
+            regController.selfieImageFile = newFlippedFile;
+            regController.isCameraInProcess.value = false;
+            Get.toNamed(
+              RouteHelper.getRegImagePreviewRoute(
+                AppConstants.REG_IMAGE_TYPE_SELFIE,
+              ),
+            );
+          },
+        );
+      },
+    );
   }
 }
 

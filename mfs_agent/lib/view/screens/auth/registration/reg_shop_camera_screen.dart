@@ -36,6 +36,7 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
       ResolutionPreset.veryHigh,
       enableAudio: false
     );
+    _controller.setFlashMode(FlashMode.off);
 
     _initializeControllerFuture = _controller.initialize();
   }

@@ -30,12 +30,15 @@ class _CustomerRegPhotoCameraScreenState
     extends State<CustomerRegPhotoCameraScreen> {
   CameraController _controller;
   Future<void> _initializeControllerFuture;
-  int selectedCamera = 0;
+  int selectedCamera = 1;
 
   initializeCamera(int cameraIndex) async {
     _controller = CameraController(
-        widget.cameras[cameraIndex], ResolutionPreset.veryHigh,
-        enableAudio: false);
+      widget.cameras[cameraIndex],
+      ResolutionPreset.veryHigh,
+      enableAudio: false,
+    );
+    _controller.setFlashMode(FlashMode.off);
 
     _initializeControllerFuture = _controller.initialize();
   }

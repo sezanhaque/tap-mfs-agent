@@ -39,6 +39,7 @@ class _CustomerRegNidCameraScreenState
       ResolutionPreset.veryHigh,
       enableAudio: false
     );
+    _controller.setFlashMode(FlashMode.off);
 
     _initializeControllerFuture = _controller.initialize();
   }

@@ -37,6 +37,7 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
       ResolutionPreset.veryHigh,
       enableAudio: false
     );
+    _controller.setFlashMode(FlashMode.off);
 
     _initializeControllerFuture = _controller.initialize();
   }
