@@ -3,11 +3,13 @@ import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_native_image/flutter_native_image.dart';
+import 'package:gallery_saver/gallery_saver.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:image/image.dart' as img;
+import 'package:image/image.dart';
 import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
@@ -202,8 +204,12 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
       int newWidth = getNewWidth(image.height);
       int newHeight = getNewHeight(image.width);
 
+      final img.Image flippedImage = img.flip(image, img.Flip.horizontal);
+
+      final File newFlippedFile = await File('TapSelfie.png').writeAsBytes(encodePng(flippedImage));
+
       File croppedFile = await FlutterNativeImage.cropImage(
-        file.path,
+        newFlippedFile.path,
         originX,
         originY,
         newWidth,
