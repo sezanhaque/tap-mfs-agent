@@ -276,6 +276,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
     return SafeArea(
         child: GetBuilder<TrnsController>(initState: (_) {
       Get.find<TrnsController>().resetValues();
+      Get.find<TrnsController>().isLoading = false;
+      if (int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index) {
+        Get.find<TrnsController>().isLoading = true;
+        Get.find<TrnsController>().fetchNidServices();
+      }
     }, builder: (controller) {
       return Scaffold(
         appBar: CustomAppBar(

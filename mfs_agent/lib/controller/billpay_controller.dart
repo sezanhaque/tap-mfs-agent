@@ -173,9 +173,11 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
-  void _fetchNidServices() async {
-    _isLoading = true;
-    update();
+  void fetchNidServices() async {
+    if (!_isLoading) {
+      _isLoading = true;
+      update();
+    }
     Response response = await billPayRepo.getNidServicesList();
     ResponseModel responseModel;
     if (response.statusCode == 200) {
@@ -187,11 +189,6 @@ class TrnsController extends GetxController implements GetxService {
 
     _isLoading = false;
     update();
-  }
-
-  setBillType(int type) {
-    _billType = type;
-    if (_billType == TrnsType.NIDFees.index) _fetchNidServices();
   }
 
   void updateSelectedBillUserType(value) {
@@ -301,7 +298,7 @@ class TrnsController extends GetxController implements GetxService {
       // await checkBalanceAndFetchCharges();
       that.getSuccessDialog(this, {});
     } else {
-      that.getErrorDialog(this, "response.body['message']");
+      that.getErrorDialog(this, response.body['message']);
       // ErrorMessage = 'something_went_wrong'.tr;
     }
 
