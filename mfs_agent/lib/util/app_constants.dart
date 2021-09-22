@@ -107,6 +107,9 @@ class AppConstants {
 
   static const String FIRST_REG_DONE = "first_reg_done";
 
+  //regex
+  static var BD_PHONE_REGEX = RegExp(r'(^(01){1}[3456789]{1}(\d){8})$');
+
   static List<LanguageModel> languages = [
     LanguageModel(
         imageUrl: ImageConstants.english,

@@ -95,7 +95,6 @@ class TrnsController extends GetxController implements GetxService {
     recipientPhoneNumberController.text = '';
     amountTextController.text = '';
     nidNumberTextController.text = '';
-    update();
   }
 
   fetchCharge() async {

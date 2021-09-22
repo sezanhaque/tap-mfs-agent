@@ -7,6 +7,7 @@ import 'package:mfs_agent/controller/billpay_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
@@ -75,7 +76,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
     }
   }
 
-  Widget nidFormFields(controller, context) => Column(
+  Widget nidFormFields(TrnsController controller, context) => Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -135,7 +136,6 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               // SizedBox.shrink()
               ShadowedTextField(
                   isError: controller.checkFieldHasError('notificationNumber'),
-                  focusNode: controller.f1,
                   formControlName: 'notificationNumber',
                   maxLength: 11,
                   inputFormatters: [
@@ -146,10 +146,12 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                       return "required".tr;
                     else if (value.length != 11)
                       return "invalid_phone_message".tr;
+                    else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                      return "invalid_phone_message".tr;
                     else
                       return null;
                   },
-                  ctrl: controller.notificationTextController,
+                  ctrl: controller.recipientPhoneNumberController,
                   hintText: "notification_number".tr,
                 )
               : SizedBox.shrink(),
@@ -200,13 +202,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               //     RegExp(r'(^(\+8801|8801|01|008801))[1|3-9]{1}(\d){8}')),
             ],
             validator: (value) {
-              var reg = RegExp(r'/^(?:\+88|01)?(?:\d{11}|\d{13})$/');
               if (value == null || value.trim() == "")
                 return "required".tr;
-              else if (value.length != 11)
+              else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
                 return "invalid_phone_message".tr;
-              else if (reg.hasMatch(value))
-                return "invalid_phone_message";
               else
                 return null;
             },
@@ -297,7 +296,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                           right: AppRightPadding,
                           top: 30),
                       child: FormBuilder(
-                        autovalidateMode: AutovalidateMode.onUserInteraction,
+                        autovalidateMode: AutovalidateMode.disabled,
                         key: controller.formKey,
                         child: Column(
                           children: [
