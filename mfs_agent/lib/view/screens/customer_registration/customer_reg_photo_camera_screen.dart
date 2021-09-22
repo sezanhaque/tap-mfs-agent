@@ -8,6 +8,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:image/image.dart' as img;
+import 'package:image/image.dart';
 import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
@@ -15,6 +16,7 @@ import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
+import 'package:path_provider/path_provider.dart';
 
 class CustomerRegPhotoCameraScreen extends StatefulWidget {
   CustomerRegPhotoCameraScreen({Key key}) : super(key: key);
@@ -216,12 +218,37 @@ class _CustomerRegPhotoCameraScreenState
           newHeight,
         );
 
-        onboardController.customerImageFile = croppedFile;
-        onboardController.isCameraInProcess.value = false;
-        Get.toNamed(
-          RouteHelper.getCustomerRegImagePreviewRoute(
-            AppConstants.REG_IMAGE_TYPE_CUSTOMER,
-          ),
+        final croppedBytes = await File(croppedFile.path).readAsBytes();
+        final img.Image croppedImage = img.decodeImage(croppedBytes);
+
+        final img.Image flippedImage = img.flip(
+          croppedImage,
+          img.Flip.horizontal,
+        );
+
+        Directory appDocDirectory = await getApplicationDocumentsDirectory();
+
+        new Directory(
+          appDocDirectory.path + '/' + 'dir',
+        ).create(recursive: true)
+            // The created directory is returned as a Future.
+            .then(
+          (Directory directory) async {
+            final File newFlippedFile =
+                await File(directory.path + "customerSelfie.png").writeAsBytes(
+              encodePng(
+                flippedImage,
+              ),
+            );
+
+            onboardController.customerImageFile = newFlippedFile;
+            onboardController.isCameraInProcess.value = false;
+            Get.toNamed(
+              RouteHelper.getCustomerRegImagePreviewRoute(
+                AppConstants.REG_IMAGE_TYPE_CUSTOMER,
+              ),
+            );
+          },
         );
       },
     );

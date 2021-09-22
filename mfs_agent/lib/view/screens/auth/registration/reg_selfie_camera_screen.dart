@@ -224,14 +224,17 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
 
         Directory appDocDirectory = await getApplicationDocumentsDirectory();
 
-        new Directory(appDocDirectory.path + '/' + 'dir')
+        new Directory(appDocDirectory.path + '/' + 'dir',)
             .create(recursive: true)
             // The created directory is returned as a Future.
             .then(
           (Directory directory) async {
             final File newFlippedFile =
-                await File(directory.path + "tapSelfie.png")
-                    .writeAsBytes(encodePng(flippedImage));
+                await File(directory.path + "tapSelfie.png").writeAsBytes(
+              encodePng(
+                flippedImage,
+              ),
+            );
 
             regController.selfieImageFile = newFlippedFile;
             regController.isCameraInProcess.value = false;
