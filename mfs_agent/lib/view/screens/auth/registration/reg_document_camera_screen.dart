@@ -39,7 +39,7 @@ class _RegDocumentCameraScreenState extends State<RegDocumentCameraScreen> {
     _controller = CameraController(
       widget.cameras[cameraIndex],
       ResolutionPreset.veryHigh,
-      enableAudio: false
+      enableAudio: false,
     );
     _controller.setFlashMode(FlashMode.off);
 

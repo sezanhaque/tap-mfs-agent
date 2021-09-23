@@ -34,7 +34,7 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
     _controller = CameraController(
       widget.cameras[cameraIndex],
       ResolutionPreset.veryHigh,
-      enableAudio: false
+      enableAudio: false,
     );
     _controller.setFlashMode(FlashMode.off);
 
