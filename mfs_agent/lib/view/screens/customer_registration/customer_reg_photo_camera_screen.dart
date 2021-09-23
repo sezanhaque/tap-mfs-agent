@@ -32,7 +32,12 @@ class _CustomerRegPhotoCameraScreenState
     extends State<CustomerRegPhotoCameraScreen> {
   CameraController _controller;
   Future<void> _initializeControllerFuture;
-  int selectedCamera = 1;
+  int selectedCamera = 0; //getting the back camera
+
+  final int _initialOriginX = 250;
+  final int _initialOriginY = 180;
+  final int _initialWidth = 700;
+  final int _initialHeight = 700;
 
   initializeCamera(int cameraIndex) async {
     _controller = CameraController(
@@ -205,10 +210,10 @@ class _CustomerRegPhotoCameraScreenState
         final bytes = await File(file.path).readAsBytes();
         final img.Image image = img.decodeImage(bytes);
 
-        int originX = getOriginX(image.height);
-        int originY = getOriginY(image.width);
-        int newWidth = getNewWidth(image.height);
-        int newHeight = getNewHeight(image.width);
+        int originX = getOriginX(_initialOriginX, image.height);
+        int originY = getOriginY(_initialOriginY, image.width);
+        int newWidth = getNewWidth(_initialWidth, image.height);
+        int newHeight = getNewHeight(_initialHeight, image.width);
 
         File croppedFile = await FlutterNativeImage.cropImage(
           file.path,
@@ -218,7 +223,19 @@ class _CustomerRegPhotoCameraScreenState
           newHeight,
         );
 
-        final croppedBytes = await File(croppedFile.path).readAsBytes();
+        onboardController.customerImageFile = croppedFile;
+        onboardController.isCameraInProcess.value = false;
+        Get.toNamed(
+          RouteHelper.getCustomerRegImagePreviewRoute(
+            AppConstants.REG_IMAGE_TYPE_CUSTOMER,
+          ),
+        );
+
+        /*
+        * This portion takes the cropped imageFile and converts it to an image,
+        * then flips the image. */
+
+        /*final croppedBytes = await File(croppedFile.path).readAsBytes();
         final img.Image croppedImage = img.decodeImage(croppedBytes);
 
         final img.Image flippedImage = img.flip(
@@ -249,7 +266,7 @@ class _CustomerRegPhotoCameraScreenState
               ),
             );
           },
-        );
+        );*/
       },
     );
   }
@@ -272,26 +289,26 @@ class InvertedCircleClipper extends CustomClipper<Path> {
   bool shouldReclip(CustomClipper<Path> oldClipper) => false;
 }
 
-int getOriginX(int width) {
-  int value = (900 * width) ~/ 1920;
+int getOriginX(int initialX, int width) {
+  int value = (initialX * width) ~/ 1920;
   print("Calculated OriginX => $value");
   return value;
 }
 
-int getOriginY(int height) {
-  int value = (180 * height) ~/ 1080;
+int getOriginY(int initialY, int height) {
+  int value = (initialY * height) ~/ 1080;
   print("Calculated OriginY => $value");
   return value;
 }
 
-int getNewWidth(int width) {
-  int value = (700 * width) ~/ 1920;
+int getNewWidth(int initialWidth, int width) {
+  int value = (initialWidth * width) ~/ 1920;
   print("Calculated New Width => $value");
   return value;
 }
 
-int getNewHeight(int height) {
-  int value = (700 * height) ~/ 1080;
+int getNewHeight(int initialHeight,int height) {
+  int value = (initialHeight * height) ~/ 1080;
   print("Calculated New height => $value");
   return value;
 }
