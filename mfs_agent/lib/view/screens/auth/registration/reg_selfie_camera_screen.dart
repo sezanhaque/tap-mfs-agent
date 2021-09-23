@@ -219,6 +219,12 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
         int newHeight =
             ImageUtil.getNewHeight(_initialHeight, capturedImage.width);
 
+        if(originX + newWidth > capturedImage.height)
+          newWidth = capturedImage.height - originX;
+
+        if(originY + newHeight > capturedImage.width)
+          newHeight = capturedImage.width - originY;
+
         File croppedFile = await FlutterNativeImage.cropImage(
           file.path,
           originX,
