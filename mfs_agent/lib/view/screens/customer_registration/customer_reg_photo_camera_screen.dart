@@ -8,15 +8,14 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:image/image.dart' as img;
-import 'package:image/image.dart';
 import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
+import 'package:mfs_agent/util/image_util.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
-import 'package:path_provider/path_provider.dart';
 
 class CustomerRegPhotoCameraScreen extends StatefulWidget {
   CustomerRegPhotoCameraScreen({Key key}) : super(key: key);
@@ -208,12 +207,16 @@ class _CustomerRegPhotoCameraScreenState
     _controller.takePicture().then(
       (file) async {
         final bytes = await File(file.path).readAsBytes();
-        final img.Image image = img.decodeImage(bytes);
+        final img.Image capturedImage = img.decodeImage(bytes);
 
-        int originX = getOriginX(_initialOriginX, image.height);
-        int originY = getOriginY(_initialOriginY, image.width);
-        int newWidth = getNewWidth(_initialWidth, image.height);
-        int newHeight = getNewHeight(_initialHeight, image.width);
+        int originX =
+            ImageUtil.getOriginX(_initialOriginX, capturedImage.height);
+        int originY =
+            ImageUtil.getOriginY(_initialOriginY, capturedImage.width);
+        int newWidth =
+            ImageUtil.getNewWidth(_initialWidth, capturedImage.height);
+        int newHeight =
+            ImageUtil.getNewHeight(_initialHeight, capturedImage.width);
 
         File croppedFile = await FlutterNativeImage.cropImage(
           file.path,
@@ -252,7 +255,7 @@ class _CustomerRegPhotoCameraScreenState
             .then(
           (Directory directory) async {
             final File newFlippedFile =
-                await File(directory.path + "customerSelfie.png").writeAsBytes(
+                await File(directory.path  + DateTime.now().millisecondsSinceEpoch.toString() + "customerSelfie.png").writeAsBytes(
               encodePng(
                 flippedImage,
               ),
@@ -287,28 +290,4 @@ class InvertedCircleClipper extends CustomClipper<Path> {
 
   @override
   bool shouldReclip(CustomClipper<Path> oldClipper) => false;
-}
-
-int getOriginX(int initialX, int width) {
-  int value = (initialX * width) ~/ 1920;
-  print("Calculated OriginX => $value");
-  return value;
-}
-
-int getOriginY(int initialY, int height) {
-  int value = (initialY * height) ~/ 1080;
-  print("Calculated OriginY => $value");
-  return value;
-}
-
-int getNewWidth(int initialWidth, int width) {
-  int value = (initialWidth * width) ~/ 1920;
-  print("Calculated New Width => $value");
-  return value;
-}
-
-int getNewHeight(int initialHeight,int height) {
-  int value = (initialHeight * height) ~/ 1080;
-  print("Calculated New height => $value");
-  return value;
 }

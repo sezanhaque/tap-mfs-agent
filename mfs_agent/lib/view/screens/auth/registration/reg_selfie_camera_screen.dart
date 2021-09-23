@@ -14,6 +14,7 @@ import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
+import 'package:mfs_agent/util/image_util.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 import 'package:path_provider/path_provider.dart';
@@ -31,6 +32,11 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
   CameraController _controller;
   Future<void> _initializeControllerFuture;
   int selectedCamera = 1;
+
+  final int _initialOriginX = 850;
+  final int _initialOriginY = 180;
+  final int _initialWidth = 700;
+  final int _initialHeight = 700;
 
   initializeCamera(int cameraIndex) async {
     _controller = CameraController(
@@ -201,12 +207,17 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
     _controller.takePicture().then(
       (file) async {
         final capturedBytes = await File(file.path).readAsBytes();
+
         final img.Image capturedImage = img.decodeImage(capturedBytes);
 
-        int originX = getOriginX(capturedImage.height);
-        int originY = getOriginY(capturedImage.width);
-        int newWidth = getNewWidth(capturedImage.height);
-        int newHeight = getNewHeight(capturedImage.width);
+        int originX =
+            ImageUtil.getOriginX(_initialOriginX, capturedImage.height);
+        int originY =
+            ImageUtil.getOriginY(_initialOriginY, capturedImage.width);
+        int newWidth =
+            ImageUtil.getNewWidth(_initialWidth, capturedImage.height);
+        int newHeight =
+            ImageUtil.getNewHeight(_initialHeight, capturedImage.width);
 
         File croppedFile = await FlutterNativeImage.cropImage(
           file.path,
@@ -224,13 +235,16 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
 
         Directory appDocDirectory = await getApplicationDocumentsDirectory();
 
-        new Directory(appDocDirectory.path + '/' + 'dir',)
-            .create(recursive: true)
+        new Directory(
+          appDocDirectory.path + '/' + 'dir',
+        ).create(recursive: true)
             // The created directory is returned as a Future.
             .then(
           (Directory directory) async {
-            final File newFlippedFile =
-                await File(directory.path + "tapSelfie.png").writeAsBytes(
+            final File newFlippedFile = await File(directory.path +
+                    DateTime.now().millisecondsSinceEpoch.toString() +
+                    "tapSelfie.png")
+                .writeAsBytes(
               encodePng(
                 flippedImage,
               ),
@@ -265,28 +279,4 @@ class InvertedCircleClipper extends CustomClipper<Path> {
 
   @override
   bool shouldReclip(CustomClipper<Path> oldClipper) => false;
-}
-
-int getOriginX(int width) {
-  int value = (900 * width) ~/ 1920;
-  print("Calculated OriginX => $value");
-  return value;
-}
-
-int getOriginY(int height) {
-  int value = (180 * height) ~/ 1080;
-  print("Calculated OriginY => $value");
-  return value;
-}
-
-int getNewWidth(int width) {
-  int value = (700 * width) ~/ 1920;
-  print("Calculated New Width => $value");
-  return value;
-}
-
-int getNewHeight(int height) {
-  int value = (700 * height) ~/ 1080;
-  print("Calculated New height => $value");
-  return value;
 }
