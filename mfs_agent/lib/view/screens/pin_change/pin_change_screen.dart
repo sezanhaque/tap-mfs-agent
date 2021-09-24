@@ -35,7 +35,7 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
                     bottom: SizeConfig.screenHeight * FooterTextPadding),
                 child: !pinController.isLoading
                     ? FooterButton(
-                        title: 'next_step'.tr,
+                        title: 'next'.tr,
                         onPress: validCurrentPin &&
                                 validNewpin &&
                                 validconfirmPin

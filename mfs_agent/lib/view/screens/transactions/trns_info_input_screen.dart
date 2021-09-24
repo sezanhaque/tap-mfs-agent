@@ -201,12 +201,31 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               // FilteringTextInputFormatter.allow(
               //     RegExp(r'(^(\+8801|8801|01|008801))[1|3-9]{1}(\d){8}')),
             ],
+            onChange: (val) {
+              // controller.submitPressed = false;
+              // if (!controller.submitPressed) {
+              if (controller
+                  .formKey.currentState.fields['notificationNumber'].hasError) {
+                controller.formKey.currentState.fields['notificationNumber']
+                    .reset();
+                controller.formKey.currentState.fields['notificationNumber']
+                    .didChange(val);
+                controller.update();
+              }
+              // .validate(clearCustomError: true);
+              // }
+              // controller.formErrorText = '';
+              // controller.update();
+              // final fields = controller.formKey.currentState.fields;
+              // controller.formKey.currentState
+              //     .patchValue({'notificationNumber': ''});
+            },
             validator: (value) {
-              if (value == null || value.trim() == "")
+              if (value == null || value.trim() == "") {
                 return "required".tr;
-              else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+              } else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value)) {
                 return "invalid_phone_message".tr;
-              else
+              } else
                 return null;
             },
             ctrl: controller.recipientPhoneNumberController,
@@ -322,7 +341,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     padding: EdgeInsets.only(
                         bottom: SizeConfig.screenHeight * FooterTextPadding),
                     child: FooterButton(
-                        title: 'next_step'.tr,
+                        title: 'next'.tr,
                         onPress: () => controller.gotoNextScreen()),
                   ),
                 ],

@@ -32,7 +32,7 @@ class RegOtherInfoScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       FooterButton(
-                        title: 'next_step'.tr,
+                        title: 'next'.tr,
                         onPress: () {
                           Get.toNamed(
                             RouteHelper.getRegDocumentPhotoSelectionRoute(

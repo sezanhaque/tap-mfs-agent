@@ -6,7 +6,6 @@ import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/models/static_data.dart';
-import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
@@ -38,7 +37,7 @@ class _OperatorSelectionScreenState extends State<OperatorSelectionScreen> {
                     bottom: SizeConfig.screenHeight * FooterTextPadding),
                 child: !Get.find<UserStatusController>().isLoading
                     ? FooterButton(
-                        title: 'next_step'.tr,
+                        title: 'next'.tr,
                         onPress: selectedMnoKey == '0'
                             ? null
                             : () {

@@ -27,7 +27,7 @@ class TinCertificate extends StatelessWidget {
               child: Column(
                 children: [
                   FooterButton(
-                    title: 'next_step'.tr,
+                    title: 'next'.tr,
                     onPress: () {
                       //Navigator.pushNamed(context, '/take-selfie');
                       Get.toNamed(RouteHelper.getSelfieInstructionRoute());

@@ -23,7 +23,6 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   TrnsController({@required this.billPayRepo});
-
   final formKey = GlobalKey<FormBuilderState>();
   List<NidServiceModel> _nidServices;
   InstitutionModel selectedInstitution;
@@ -265,7 +264,7 @@ class TrnsController extends GetxController implements GetxService {
     Get.back();
     if (response.statusCode == 200) {
       var trxId = response.body['message'].toString().split('TxID:')[1].trim();
-      chargeAmount = double.parse(response.body['message']
+      var chargeAmount = double.parse(response.body['message']
           .toString()
           .split('Received TK.')[1]
           .split('. Paid')[0]);

@@ -46,7 +46,7 @@ class _AboutScreenState extends State<AboutScreen> {
             padding: EdgeInsets.only(
                 bottom: SizeConfig.screenHeight * FooterTextPadding),
             child: FooterButton(
-              title: 'next_step'.tr,
+              title: 'next'.tr,
               onPress: () {},
             ),
           ),

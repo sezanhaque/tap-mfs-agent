@@ -72,8 +72,9 @@ class TrnsSubmitScreen extends StatelessWidget {
 
   List<Widget> getCashInTransactionAmountInfoCells(
       TrnsController controller, payload) {
-    double charge =
-        (payload != null ? payload['charge'] : controller.chargeAmount);
+    double charge = controller.chargeAmount;
+    // double charge =
+    //     (payload != null ? payload['charge'] : controller.chargeAmount);
     double balance = payload != null
         ? controller.walletBanance
         : (controller.walletBanance -
@@ -168,30 +169,32 @@ class TrnsSubmitScreen extends StatelessWidget {
       );
 
   void getProcessingDialog() {
-    Get.dialog(WillPopScope(
-      onWillPop: () {},
-      child: AppDialog(
-        child: Center(
-          child: (Column(
-            children: [
-              Container(
-                height: 83,
-                width: 83,
-                decoration: BoxDecoration(
-                    color: Colors.white,
-                    // shape: BoxShape.circle,
-                    borderRadius: BorderRadius.all(Radius.circular(100)),
-                    border: Border.all(width: 4, color: PrimaryColor)),
-                child: Center(child: CircularProgressIndicator()),
-              ),
-              SpaceVerticalMedium(),
-              Text("processing!"),
-              SpaceVerticalMedium(),
-            ],
-          )),
+    Get.dialog(
+        WillPopScope(
+          onWillPop: () {},
+          child: AppDialog(
+            child: Center(
+              child: (Column(
+                children: [
+                  Container(
+                    height: 83,
+                    width: 83,
+                    decoration: BoxDecoration(
+                        color: Colors.white,
+                        // shape: BoxShape.circle,
+                        borderRadius: BorderRadius.all(Radius.circular(100)),
+                        border: Border.all(width: 4, color: PrimaryColor)),
+                    child: Center(child: CircularProgressIndicator()),
+                  ),
+                  SpaceVerticalMedium(),
+                  Text("processing!"),
+                  SpaceVerticalMedium(),
+                ],
+              )),
+            ),
+          ),
         ),
-      ),
-    ),barrierDismissible: false);
+        barrierDismissible: false);
   }
 
   void getSuccessDialog(TrnsController controller, payload) {

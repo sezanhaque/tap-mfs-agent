@@ -25,7 +25,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
-                title: 'next_step'.tr,
+                title: 'next'.tr,
                 onPress: () {
                   Get.toNamed(RouteHelper.getTrnsSubmitScreen(
                       int.parse(Get.parameters['trnsType'])));

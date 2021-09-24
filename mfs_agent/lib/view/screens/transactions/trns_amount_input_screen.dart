@@ -82,7 +82,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
               padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
-                title: 'next_step'.tr,
+                title: 'next'.tr,
                 onPress: controller.amountTextController.text == ""
                     ? null
                     : () {

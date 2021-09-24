@@ -83,7 +83,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                     bottom: SizeConfig.screenHeight * FooterTextPadding),
                 child: !userStatusController.isLoading
                     ? FooterButton(
-                        title: 'next_step'.tr,
+                        title: 'next'.tr,
                         onPress: userStatusController.pin.value != null &&
                                 userStatusController.pin.value.length == 6
                             ? () {

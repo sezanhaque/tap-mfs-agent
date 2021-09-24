@@ -35,7 +35,7 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       FooterButton(
-                        title: 'next_step'.tr,
+                        title: 'next'.tr,
                         onPress: () {
                           if (regType == AppConstants.REG_E_KYC)
                             Get.toNamed(

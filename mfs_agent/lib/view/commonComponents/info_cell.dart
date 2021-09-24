@@ -2,8 +2,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
+import "package:get/get_utils/src/extensions/internacionalization.dart";
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/util/image_constants.dart';
+import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 
 Widget InfoCell({String title, String text, enableCopy = false}) {
   return Expanded(
@@ -24,6 +26,8 @@ Widget InfoCell({String title, String text, enableCopy = false}) {
             onTap: enableCopy
                 ? () {
                     Clipboard.setData(ClipboardData(text: text));
+                    showCustomSnackBar('transaction_id_copied'.tr,
+                        isError: false);
                   }
                 : null,
             child: Row(

@@ -36,7 +36,7 @@ class _CustomerRegTermsConditionsScreenState
               padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
               child: FooterButton(
-                title: 'next_step'.tr,
+                title: 'next'.tr,
                 onPress: () {
                   //_showConfirmApply(context);
                   //Navigator.pushNamed(context, '/sign-in');

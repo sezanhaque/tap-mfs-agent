@@ -34,7 +34,7 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                       bottom: SizeConfig.screenHeight * FooterTextPadding),
                   child: !onboardController.isLoading
                       ? FooterButton(
-                          title: 'next_step'.tr,
+                          title: 'next'.tr,
                           onPress: () {
                             if (onboardController.isMobileNumberValid()) {
                               onboardController
