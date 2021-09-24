@@ -51,13 +51,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           SpaceHorizontalMedium(),
           Expanded(
             child: Text(
-              controller.selectedInstitution.description,
+              controller.selectedCompany.description,
               style: TextStyle(color: SubTextColor),
             ),
           ),
           SpaceHorizontalMedium(),
           Container(
-            child: Image.network(controller.selectedInstitution.iconSource,
+            child: Image.network(controller.selectedCompany.iconSource,
                 height: 40, fit: BoxFit.fitHeight),
           ),
         ],

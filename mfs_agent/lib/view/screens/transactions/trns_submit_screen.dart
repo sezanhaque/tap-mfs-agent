@@ -252,6 +252,8 @@ class TrnsSubmitScreen extends StatelessWidget {
                       SpaceVerticalMedium(),
                       ...getTransactionAmountInfoCells(
                           controller: controller, payload: payload),
+                      ...getTransactionAmountInfoCells(
+                          controller: controller, payload: payload),
                       Expanded(
                         child: Container(
                           child: GestureDetector(

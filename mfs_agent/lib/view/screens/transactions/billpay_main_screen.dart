@@ -79,17 +79,22 @@ class BillScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        GridCardUnit(
-                          cardWidth: (SizeConfig.screenWidth - 60) / 3,
-                          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
-                          color: GridColor5,
-                          cardBodyImgPath: ImageConstants.fundtransfer,
-                          cardFooterText: 'top_up'.tr,
+                        GestureDetector(
+                          onTap: () {
+                            Get.toNamed(RouteHelper.getTrnsCompaniesScreen(
+                                TrnsType.Insurance.index));
+                          },
+                          child: GridCardUnit(
+                            cardWidth: (SizeConfig.screenWidth - 60) / 3,
+                            cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
+                            color: GridColor5,
+                            cardBodyImgPath: ImageConstants.INSURANCE,
+                            cardFooterText: 'insurance'.tr,
+                          ),
                         ),
                         GestureDetector(
                           onTap: () {
-                            controller
-                                .fetchCompanies(TrnsType.Institution.index);
+                            Get.find<TrnsController>().resetValues();
                             Get.toNamed(RouteHelper.getTrnsCompaniesScreen(
                                 TrnsType.Institution.index));
                           },
