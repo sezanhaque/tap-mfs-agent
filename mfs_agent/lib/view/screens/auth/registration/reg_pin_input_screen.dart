@@ -45,30 +45,30 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
       child: GetBuilder<RegistrationController>(
         builder: (controller) {
           return Scaffold(
-            resizeToAvoidBottomInset: false,
-            bottomNavigationBar: BottomWidget(
-              children: [
-                Padding(
-                  padding: EdgeInsets.only(
-                      bottom: SizeConfig.screenHeight * FooterTextPadding),
-                  child: !controller.isLoading
-                      ? FooterButton(
-                          title: 'next'.tr,
-                          onPress: controller.isPinValid()
-                              ? () {
-                                  Get.offAllNamed(RouteHelper
-                                      .getRegSecondStepStartScreen());
-                                }
-                              : null,
-                        )
-                      : Center(
-                          child: SizedBox(
-                          width: 10,
-                          height: 10,
-                        )),
-                ),
-              ],
-            ),
+            resizeToAvoidBottomInset: true,
+            // bottomNavigationBar: BottomWidget(
+            //   children: [
+            //     Padding(
+            //       padding: EdgeInsets.only(
+            //           bottom: SizeConfig.screenHeight * FooterTextPadding),
+            //       child: !controller.isLoading
+            //           ? FooterButton(
+            //               title: 'next'.tr,
+            //               onPress: controller.isPinValid()
+            //                   ? () {
+            //                       Get.offAllNamed(RouteHelper
+            //                           .getRegSecondStepStartScreen());
+            //                     }
+            //                   : null,
+            //             )
+            //           : Center(
+            //               child: SizedBox(
+            //               width: 10,
+            //               height: 10,
+            //             )),
+            //     ),
+            //   ],
+            // ),
             body: !controller.isLoading
                 ? Container(
                     child: Padding(
@@ -78,83 +78,105 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                         top: 20,
                       ),
                       child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          CustomIconButton(
-                            icon: Icons.arrow_back,
-                            onPressed: () {
-                              SystemChannels.platform
-                                  .invokeMethod('SystemNavigator.pop');
-                            },
-                          ),
-                          SizedBox(
-                            height: 40,
-                          ),
-                          Center(
-                            child: Text(
-                              'enter_your_desired_pin'.tr,
-                              style: TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.w300,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                          ),
-                          SizedBox(
-                            height: 60,
-                          ),
-                          Row(
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Expanded(
-                                child: PinCodeTextField(
-                                  obscureText: false,
-                                  appContext: context,
-                                  length: 4,
-                                  // obscureText: signinController.obscurePin.value,
-                                  animationType: AnimationType.fade,
-                                  pinTheme: PinTheme(
-                                    shape: PinCodeFieldShape.box,
-                                    borderRadius: BorderRadius.circular(5),
-                                    fieldHeight: SizeConfig.screenHeight * 0.07,
-                                    fieldWidth:
-                                        (SizeConfig.screenWidth - (40 + 120)) /
-                                            4,
-                                    activeColor: Colors.grey.withOpacity(.5),
-                                    selectedColor: PrimaryColor,
-                                    inactiveColor: Colors.grey.withOpacity(.5),
-                                    inactiveFillColor: Colors.white,
-                                    activeFillColor: Colors.white,
-                                    selectedFillColor: Colors.white,
+                              CustomIconButton(
+                                icon: Icons.arrow_back,
+                                onPressed: () {
+                                  SystemChannels.platform
+                                      .invokeMethod('SystemNavigator.pop');
+                                },
+                              ),
+                              SizedBox(
+                                height: 40,
+                              ),
+                              Center(
+                                child: Text(
+                                  'enter_your_desired_pin'.tr,
+                                  style: TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w300,
                                   ),
-                                  animationDuration:
-                                      Duration(milliseconds: 300),
-                                  backgroundColor: Colors.white,
-                                  enableActiveFill: true,
-
-                                  keyboardType: TextInputType.number,
-                                  boxShadows: [ShadowMedium],
-                                  //errorAnimationController: errorController,
-                                  controller: TextEditingController(), //ctrl1,
-                                  onCompleted: (v) {
-                                    print("Completed");
-                                  },
-                                  onChanged: (value) {
-                                    print(value);
-                                    setState(() {
-                                      controller.pin.value = value;
-                                    });
-                                  },
-                                  beforeTextPaste: (text) {
-                                    print("Allowing to paste $text");
-                                    //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
-                                    //but you can show anything you want here, like your pop up saying wrong paste format or etc
-                                    return false;
-                                  },
+                                  textAlign: TextAlign.center,
                                 ),
+                              ),
+                              SizedBox(
+                                height: 60,
+                              ),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: PinCodeTextField(
+                                      obscureText: false,
+                                      appContext: context,
+                                      length: 4,
+                                      // obscureText: signinController.obscurePin.value,
+                                      animationType: AnimationType.fade,
+                                      pinTheme: PinTheme(
+                                        shape: PinCodeFieldShape.box,
+                                        borderRadius: BorderRadius.circular(5),
+                                        fieldHeight:
+                                            SizeConfig.screenHeight * 0.07,
+                                        fieldWidth: (SizeConfig.screenWidth -
+                                                (40 + 120)) /
+                                            4,
+                                        activeColor:
+                                            Colors.grey.withOpacity(.5),
+                                        selectedColor: PrimaryColor,
+                                        inactiveColor:
+                                            Colors.grey.withOpacity(.5),
+                                        inactiveFillColor: Colors.white,
+                                        activeFillColor: Colors.white,
+                                        selectedFillColor: Colors.white,
+                                      ),
+                                      animationDuration:
+                                          Duration(milliseconds: 300),
+                                      backgroundColor: Colors.white,
+                                      enableActiveFill: true,
+
+                                      keyboardType: TextInputType.number,
+                                      boxShadows: [ShadowMedium],
+                                      //errorAnimationController: errorController,
+                                      controller:
+                                          TextEditingController(), //ctrl1,
+                                      onCompleted: (v) {
+                                        print("Completed");
+                                      },
+                                      onChanged: (value) {
+                                        print(value);
+                                        setState(() {
+                                          controller.pin.value = value;
+                                        });
+                                      },
+                                      beforeTextPaste: (text) {
+                                        print("Allowing to paste $text");
+                                        //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
+                                        //but you can show anything you want here, like your pop up saying wrong paste format or etc
+                                        return false;
+                                      },
+                                    ),
+                                  ),
+                                ],
                               ),
                             ],
                           ),
+                          Padding(
+                              padding: EdgeInsets.only(
+                                  bottom: SizeConfig.screenHeight *
+                                      FooterTextPadding),
+                              child: FooterButton(
+                                title: 'next'.tr,
+                                onPress: controller.isPinValid()
+                                    ? () {
+                                        Get.offAllNamed(RouteHelper
+                                            .getRegSecondStepStartScreen());
+                                      }
+                                    : null,
+                              )),
                         ],
                       ),
                     ),

@@ -80,34 +80,34 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
       child: GetBuilder<CustomerOnboardingController>(
         builder: (onboardController) {
           return Scaffold(
-            resizeToAvoidBottomInset: false,
-            bottomNavigationBar: BottomWidget(
-              children: [
-                Padding(
-                  padding: EdgeInsets.only(
-                      bottom: SizeConfig.screenHeight * FooterTextPadding),
-                  child: !onboardController.isLoading
-                      ? FooterButton(
-                          title: 'next'.tr,
-                          onPress: onboardController.pin.value != null &&
-                                  onboardController.pin.value.length == 6
-                              ? () {
-                                  onboardController
-                                      .validateOtp()
-                                      .then((status) async {
-                                    if (status.isSuccess) {
-                                      goToRoute(widget.regType);
-                                    } else {
-                                      showCustomSnackBar(status.message);
-                                    }
-                                  });
-                                }
-                              : null,
-                        )
-                      : Center(child: CircularProgressIndicator()),
-                ),
-              ],
-            ),
+            resizeToAvoidBottomInset: true,
+            // bottomNavigationBar: BottomWidget(
+            //   children: [
+            //     Padding(
+            //       padding: EdgeInsets.only(
+            //           bottom: SizeConfig.screenHeight * FooterTextPadding),
+            //       child: !onboardController.isLoading
+            //           ? FooterButton(
+            //               title: 'next'.tr,
+            //               onPress: onboardController.pin.value != null &&
+            //                       onboardController.pin.value.length == 6
+            //                   ? () {
+            //                       onboardController
+            //                           .validateOtp()
+            //                           .then((status) async {
+            //                         if (status.isSuccess) {
+            //                           goToRoute(widget.regType);
+            //                         } else {
+            //                           showCustomSnackBar(status.message);
+            //                         }
+            //                       });
+            //                     }
+            //                   : null,
+            //             )
+            //           : Center(child: CircularProgressIndicator()),
+            //     ),
+            //   ],
+            // ),
             body: Container(
               child: Padding(
                 padding: EdgeInsets.only(
@@ -116,135 +116,169 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
                   top: 20,
                 ),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CustomIconButton(
-                      icon: Icons.arrow_back,
-                      onPressed: () {
-                        Navigator.pop(context);
-                      },
-                    ),
-                    SizedBox(
-                      height: 20,
-                    ),
-                    Text(
-                      'input_otp_message'.tr,
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w300,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                    SizedBox(
-                      height: 20,
-                    ),
-                    PinCodeTextField(
-                      obscureText: false,
-                      appContext: context,
-                      length: 6,
-                      // obscureText: signinController.obscurePin.value,
-                      animationType: AnimationType.fade,
-                      pinTheme: PinTheme(
-                        shape: PinCodeFieldShape.box,
-                        borderRadius: BorderRadius.circular(5),
-                        fieldHeight: SizeConfig.screenHeight * 0.07,
-                        fieldWidth: (SizeConfig.screenWidth - (40 + 120)) / 4,
-                        activeColor: Colors.grey.withOpacity(.5),
-                        selectedColor: PrimaryColor,
-                        inactiveColor: Colors.grey.withOpacity(.5),
-                        inactiveFillColor: Colors.white,
-                        activeFillColor: Colors.white,
-                        selectedFillColor: Colors.white,
-                      ),
-                      animationDuration: Duration(milliseconds: 300),
-                      backgroundColor: Colors.white,
-                      enableActiveFill: true,
-
-                      keyboardType: TextInputType.number,
-                      boxShadows: [ShadowMedium],
-                      //errorAnimationController: errorController,
-                      controller: ctrl1,
-                      onCompleted: (v) {
-                        print(onboardController.pin.value);
-                      },
-                      onChanged: (value) {
-                        print(value);
-                        setState(() {
-                          onboardController.pin.value = value;
-                        });
-                      },
-                      beforeTextPaste: (text) {
-                        print("Allowing to paste $text");
-                        //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
-                        //but you can show anything you want here, like your pop up saying wrong paste format or etc
-                        return false;
-                      },
-                    ),
-                    SizedBox(
-                      height: 35,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          _start < 10 ? "00:0${_start}" : "00:${_start}",
-                          style: TextStyle(
-                            fontSize: 16,
-                          ),
-                        ),
-                        SizedBox(
-                          width: 10,
-                        ),
-                        _start > 0
-                            ? SizedBox(
-                                height: 14,
-                                width: 14,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  valueColor: AlwaysStoppedAnimation<Color>(
-                                      PrimaryColor),
-                                ),
-                              )
-                            : SizedBox(),
-                      ],
-                    ),
-                    SizedBox(
-                      height: 30,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Text(
-                          'didnt_receive_otp'.tr,
-                          style: TextStyle(
-                            fontSize: 18,
-                          ),
-                        ),
-                        TitleText(
-                          text: 'resend_otp'.tr,
-                          color: PrimaryColor,
-                          fontSize: 18,
-                          onPress: () {
-                            onboardController
-                                .generateOtp(AppConstants.getDeviceTypeString())
-                                .then((status) async {
-                              if (status.isSuccess) {
-                                setState(() {
-                                  isTimeOut = true;
-                                  _timer.cancel();
-                                  _start = 20;
-                                });
-                                startTimer();
-                              } else {
-                                showCustomSnackBar(status.message);
-                              }
-                            });
+                        CustomIconButton(
+                          icon: Icons.arrow_back,
+                          onPressed: () {
+                            Navigator.pop(context);
                           },
                         ),
+                        SizedBox(
+                          height: 20,
+                        ),
+                        Text(
+                          'input_otp_message'.tr,
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w300,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        SizedBox(
+                          height: 20,
+                        ),
+                        PinCodeTextField(
+                          obscureText: false,
+                          appContext: context,
+                          length: 6,
+                          // obscureText: signinController.obscurePin.value,
+                          animationType: AnimationType.fade,
+                          pinTheme: PinTheme(
+                            shape: PinCodeFieldShape.box,
+                            borderRadius: BorderRadius.circular(10),
+                            fieldHeight: SizeConfig.screenHeight * 0.07,
+                            fieldWidth:
+                                (SizeConfig.screenWidth - (40 + 150)) / 4,
+                            activeColor: Colors.grey.withOpacity(.5),
+                            selectedColor: PrimaryColor,
+                            inactiveColor: Colors.grey.withOpacity(.5),
+                            inactiveFillColor: Colors.white,
+                            activeFillColor: Colors.white,
+                            selectedFillColor: Colors.white,
+                          ),
+                          animationDuration: Duration(milliseconds: 300),
+                          backgroundColor: Colors.white,
+                          enableActiveFill: true,
+
+                          keyboardType: TextInputType.number,
+                          boxShadows: [ShadowMedium],
+                          //errorAnimationController: errorController,
+                          controller: ctrl1,
+                          onCompleted: (v) {
+                            print(onboardController.pin.value);
+                          },
+                          onChanged: (value) {
+                            print(value);
+                            setState(() {
+                              onboardController.pin.value = value;
+                            });
+                          },
+                          beforeTextPaste: (text) {
+                            print("Allowing to paste $text");
+                            //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
+                            //but you can show anything you want here, like your pop up saying wrong paste format or etc
+                            return false;
+                          },
+                        ),
+                        SizedBox(
+                          height: 35,
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Text(
+                              _start < 10 ? "00:0${_start}" : "00:${_start}",
+                              style: TextStyle(
+                                fontSize: 16,
+                              ),
+                            ),
+                            SizedBox(
+                              width: 10,
+                            ),
+                            _start > 0
+                                ? SizedBox(
+                                    height: 14,
+                                    width: 14,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      valueColor: AlwaysStoppedAnimation<Color>(
+                                          PrimaryColor),
+                                    ),
+                                  )
+                                : SizedBox(),
+                          ],
+                        ),
+                        SizedBox(
+                          height: 30,
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Text(
+                              'didnt_receive_otp'.tr,
+                              style: TextStyle(
+                                fontSize: 18,
+                              ),
+                            ),
+                            TitleText(
+                              text: 'resend_otp'.tr,
+                              color: _start > 0
+                                  ? PrimaryColor.withOpacity(.5)
+                                  : PrimaryColor,
+                              fontSize: 18,
+                              onPress: _start > 0
+                                  ? null
+                                  : () {
+                                      onboardController
+                                          .generateOtp(AppConstants
+                                              .getDeviceTypeString())
+                                          .then((status) async {
+                                        if (status.isSuccess) {
+                                          setState(() {
+                                            isTimeOut = true;
+                                            _timer.cancel();
+                                            _start = 20;
+                                          });
+                                          startTimer();
+                                        } else {
+                                          showCustomSnackBar(status.message);
+                                        }
+                                      });
+                                    },
+                            ),
+                          ],
+                        ),
                       ],
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(
+                          bottom: SizeConfig.screenHeight * FooterTextPadding),
+                      child: !onboardController.isLoading
+                          ? FooterButton(
+                              title: 'next'.tr,
+                              onPress: onboardController.pin.value != null &&
+                                      onboardController.pin.value.length == 6
+                                  ? () {
+                                      onboardController
+                                          .validateOtp()
+                                          .then((status) async {
+                                        if (status.isSuccess) {
+                                          goToRoute(widget.regType);
+                                        } else {
+                                          showCustomSnackBar(status.message);
+                                        }
+                                      });
+                                    }
+                                  : null,
+                            )
+                          : Center(child: CircularProgressIndicator()),
                     ),
                   ],
                 ),

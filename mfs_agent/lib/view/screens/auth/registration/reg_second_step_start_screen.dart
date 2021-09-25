@@ -33,20 +33,20 @@ class RegSecondStepStartScreen extends StatelessWidget {
                 },
               ),
             ),
-            Text(
-              'reg_second_step_footer_msg'.tr,
-              style: TextStyle(fontSize: 8, color: SubTextColor),
-            )
+            // Text(
+            //   'reg_second_step_footer_msg'.tr,
+            //   style: TextStyle(fontSize: 8, color: SubTextColor),
+            // )
           ],
         ),
         body: SingleChildScrollView(
           child: Container(
             child: Padding(
               padding: EdgeInsets.only(
-                left: AppLeftPadding,
-                right: AppRightPadding,
-                top: 20,
-              ),
+                  left: AppLeftPadding,
+                  right: AppRightPadding,
+                  top: 20,
+                  bottom: 20),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -104,7 +104,14 @@ class RegSecondStepStartScreen extends StatelessWidget {
                               fontSize: 14,
                             ),
                             SizedBox(
-                              height: 50,
+                              height: 30,
+                            ),
+                            Container(
+                              height: 1,
+                              color: Colors.white,
+                            ),
+                            SizedBox(
+                              height: 30,
                             ),
                             Padding(
                               padding: EdgeInsets.only(left: 40),
