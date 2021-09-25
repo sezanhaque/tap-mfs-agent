@@ -85,6 +85,10 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                           keyboardType: TextInputType.number,
                           onChange: (text) {
                             userStatusController.mobileNumber.value = text;
+
+                            if (text.length == 11)
+                              FocusScope.of(context)
+                                  .requestFocus(new FocusNode());
                           },
                           ctrl: userStatusController.mobileNumberController,
                         ),
@@ -113,10 +117,8 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                     child: !Get.find<UserStatusController>().isLoading
                         ? FooterButton(
                             title: 'next'.tr,
-                            onPress: Get.find<UserStatusController>()
-                                        .mobileNumber
-                                        .value
-                                        .length ==
+                            onPress: userStatusController
+                                        .mobileNumber.value.length ==
                                     11
                                 ? () {
                                     if (Get.find<UserStatusController>()
