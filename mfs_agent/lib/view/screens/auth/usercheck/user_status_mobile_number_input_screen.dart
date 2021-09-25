@@ -8,6 +8,7 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
+import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
 
@@ -19,107 +20,119 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
     SizeConfig().init(context);
     return SafeArea(
       child: Scaffold(
-        resizeToAvoidBottomInset: false,
-        bottomNavigationBar: BottomWidget(
-          children: [
-            Padding(
+        resizeToAvoidBottomInset: true,
+        body: Container(
+          child:
+              GetBuilder<UserStatusController>(builder: (userStatusController) {
+            return Padding(
               padding: EdgeInsets.only(
-                  bottom: SizeConfig.screenHeight * FooterTextPadding),
-              child: !Get.find<UserStatusController>().isLoading
-                  ? FooterButton(
-                      title: 'next'.tr,
-                      onPress: Get.find<UserStatusController>()
-                                  .mobileNumber
-                                  .value
-                                  .length ==
-                              11
-                          ? () {
-                              if (Get.find<UserStatusController>()
-                                  .isMobileNumberValid()) {
-                                Get.toNamed(
-                                    RouteHelper.getOperatorSelectionRoute());
-                              }
-                            }
-                          : null,
-                    )
-                  : Center(child: CircularProgressIndicator()),
-            ),
-          ],
-        ),
-        body: SingleChildScrollView(
-          child: Container(
-            child: GetBuilder<UserStatusController>(
-                builder: (userStatusController) {
-              return Padding(
-                padding: EdgeInsets.only(
-                  left: AppLeftPadding,
-                  right: AppRightPadding,
-                  top: 20,
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // CustomIconButton(
-                    //   icon: Icons.arrow_back,
-                    // ),
-                    SizedBox(
-                      height: 20,
-                    ),
-                    Text(
-                      'enter_your_mobile_number'.tr,
-                      style:
-                          TextStyle(fontSize: 20, fontWeight: FontWeight.w300),
-                    ),
-                    SizedBox(
-                      height: 20,
-                    ),
-                    FormBuilder(
-                      autovalidateMode: AutovalidateMode.onUserInteraction,
-                      child: ShadowedTextField(
-                        maxLength: 11,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
-                        ],
-                        validator: (value) {
-                          if (value == null || value.trim() == "")
-                            return "required".tr;
-                          else if (value.length != 11)
-                            return "invalid_phone_message".tr;
-                          else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
-                            return "invalid_phone_message".tr;
-                          else
-                            return null;
+                left: AppLeftPadding,
+                right: AppRightPadding,
+                top: 20,
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                //crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Column(
+                    //mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomIconButton(
+                        icon: Icons.arrow_back,
+                        onPressed: () {
+                          Navigator.pop(context);
                         },
-                        autofocus: false,
-                        hintText: '01XXXXXXXXX', //'mobile_number'.tr,
-                        keyboardType: TextInputType.number,
-                        onChange: (text) {
-                          userStatusController.mobileNumber.value = text;
-                        },
-                        ctrl: userStatusController.mobileNumberController,
                       ),
-                    ),
-                    SizedBox(
-                      height: 15,
-                    ),
-                    // Obx(
-                    //   () => userStatusController.shouldShowError.value
-                    //       ? Text(
-                    //           userStatusController
-                    //               .mobileNumberValidationError.value,
-                    //           style: TextStyle(
-                    //               color: ErrorColor,
-                    //               fontWeight: FontWeight.w300,
-                    //               fontSize: 16),
-                    //         )
-                    //       : SizedBox(height: 10),
-                    // ),
-                  ],
-                ),
-              );
-            }),
-          ),
+                      SizedBox(
+                        height: 20,
+                      ),
+                      Text(
+                        'enter_your_mobile_number'.tr,
+                        style: TextStyle(
+                            fontSize: 20, fontWeight: FontWeight.w300),
+                      ),
+                      SizedBox(
+                        height: 20,
+                      ),
+                      FormBuilder(
+                        autovalidateMode: AutovalidateMode.onUserInteraction,
+                        child: ShadowedTextField(
+                          maxLength: 11,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                          ],
+                          validator: (value) {
+                            // if (value == null || value.trim() == "")
+                            //   return "required".tr;
+                            // else if (value.length != 11)
+                            //   return "invalid_phone_message".tr;
+                            // else if (!AppConstants.BD_PHONE_REGEX
+                            //     .hasMatch(value))
+                            //   return "invalid_phone_message".tr;
+
+                            if (value.length >= 11 &&
+                                !AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                              return "mobile_number_error_msg".tr;
+                            // else if (!AppConstants.BD_PHONE_REGEX
+                            //     .hasMatch(value))
+                            //   return "invalid_phone_message".tr;
+                            else
+                              return null;
+                          },
+                          autofocus: false,
+                          hintText: '01XXXXXXXXX', //'mobile_number'.tr,
+                          keyboardType: TextInputType.number,
+                          onChange: (text) {
+                            userStatusController.mobileNumber.value = text;
+                          },
+                          ctrl: userStatusController.mobileNumberController,
+                        ),
+                      ),
+                      SizedBox(
+                        height: 15,
+                      ),
+                    ],
+                  ),
+
+                  // Obx(
+                  //   () => userStatusController.shouldShowError.value
+                  //       ? Text(
+                  //           userStatusController
+                  //               .mobileNumberValidationError.value,
+                  //           style: TextStyle(
+                  //               color: ErrorColor,
+                  //               fontWeight: FontWeight.w300,
+                  //               fontSize: 16),
+                  //         )
+                  //       : SizedBox(height: 10),
+                  // ),
+                  Padding(
+                    padding: EdgeInsets.only(
+                        bottom: SizeConfig.screenHeight * FooterTextPadding),
+                    child: !Get.find<UserStatusController>().isLoading
+                        ? FooterButton(
+                            title: 'next'.tr,
+                            onPress: Get.find<UserStatusController>()
+                                        .mobileNumber
+                                        .value
+                                        .length ==
+                                    11
+                                ? () {
+                                    if (Get.find<UserStatusController>()
+                                        .isMobileNumberValid()) {
+                                      Get.toNamed(RouteHelper
+                                          .getOperatorSelectionRoute());
+                                    }
+                                  }
+                                : null,
+                          )
+                        : Center(child: CircularProgressIndicator()),
+                  ),
+                ],
+              ),
+            );
+          }),
         ),
       ),
     );
