@@ -1,12 +1,9 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
-
-import 'package:get/get.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
@@ -30,7 +27,7 @@ class ShopImage extends StatelessWidget {
               child: Column(
                 children: [
                   FooterButton(
-                    title: 'next_step'.tr,
+                    title: 'next'.tr,
                     onPress: () {
                       //Navigator.pushNamed(context, '/take-selfie');
                       Get.toNamed(RouteHelper.getSelfieInstructionRoute());

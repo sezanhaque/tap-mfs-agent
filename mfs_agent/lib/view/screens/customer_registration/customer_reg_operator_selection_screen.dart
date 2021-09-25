@@ -42,7 +42,7 @@ class _CustomerRegOperatorSelectionScreenState
                     bottom: SizeConfig.screenHeight * FooterTextPadding),
                 child: !custOnboardController.isLoading
                     ? FooterButton(
-                        title: 'next_step'.tr,
+                        title: 'next'.tr,
                         onPress: selectedMnoKey == '0'
                             ? null
                             : () {

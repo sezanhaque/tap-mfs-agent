@@ -13,6 +13,7 @@ import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
+import 'package:mfs_agent/util/image_util.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
@@ -35,12 +36,18 @@ class _RegDocumentCameraScreenState extends State<RegDocumentCameraScreen> {
   Future<void> _initializeControllerFuture;
   int selectedCamera = 0;
 
+  final int _initialOriginX = 200;
+  final int _initialOriginY = 00;
+  final int _initialWidth = 1600;
+  final int _initialHeight = 1080;
+
   initializeCamera(int cameraIndex) async {
     _controller = CameraController(
       widget.cameras[cameraIndex],
       ResolutionPreset.veryHigh,
-      enableAudio: false
+      enableAudio: false,
     );
+    _controller.setFlashMode(FlashMode.off);
 
     _initializeControllerFuture = _controller.initialize();
   }
@@ -203,12 +210,19 @@ class _RegDocumentCameraScreenState extends State<RegDocumentCameraScreen> {
     regController.isCameraInProcess.value = true;
     _controller.takePicture().then((file) async {
       final bytes = await File(file.path).readAsBytes();
-      final img.Image image = img.decodeImage(bytes);
+      final img.Image capturedImage = img.decodeImage(bytes);
 
-      int originX = getOriginX(image.height);
-      int originY = getOriginY(image.width);
-      int newWidth = getNewWidth(image.height);
-      int newHeight = getNewHeight(image.width);
+      int originX = ImageUtil.getOriginX(_initialOriginX, capturedImage.height);
+      int originY = ImageUtil.getOriginY(_initialOriginY, capturedImage.width);
+      int newWidth = ImageUtil.getNewWidth(_initialWidth, capturedImage.height);
+      int newHeight =
+          ImageUtil.getNewHeight(_initialHeight, capturedImage.width);
+
+      if (originX + newWidth > capturedImage.height)
+        newWidth = capturedImage.height - originX;
+
+      if (originY + newHeight > capturedImage.width)
+        newHeight = capturedImage.width - originY;
 
       File croppedFile = await FlutterNativeImage.cropImage(
         file.path,
@@ -249,28 +263,4 @@ class InvertedCircleClipper extends CustomClipper<Path> {
 
   @override
   bool shouldReclip(CustomClipper<Path> oldClipper) => false;
-}
-
-int getOriginX(int width) {
-  int value = (250 * width) ~/ 1920;
-  print("Calculated OriginX => $value");
-  return value;
-}
-
-int getOriginY(int height) {
-  int value = (150 * height) ~/ 1080;
-  print("Calculated OriginY => $value");
-  return value;
-}
-
-int getNewWidth(int width) {
-  int value = (1300 * width) ~/ 1920;
-  print("Calculated New Width => $value");
-  return value;
-}
-
-int getNewHeight(int height) {
-  int value = (800 * height) ~/ 1080;
-  print("Calculated New height => $value");
-  return value;
 }

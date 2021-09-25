@@ -34,11 +34,12 @@ class HomeController extends GetxController implements GetxService {
 
   Future<void> viewBalance() async {
     if (!showBalance.value) await checkBalance();
-    showBalance.value = !showBalance.value;
-
-    Future.delayed(const Duration(milliseconds: 5000), () {
+    if (!showBalance.value) {
       showBalance.value = !showBalance.value;
-    });
+      Future.delayed(const Duration(milliseconds: 5000), () {
+        showBalance.value = !showBalance.value;
+      });
+    }
   }
 
   String getUserPhoneNumber() {

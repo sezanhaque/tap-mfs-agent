@@ -54,7 +54,6 @@ class BillScreen extends StatelessWidget {
                         ),
                         InkWell(
                           onTap: () {
-                            controller.setBillType(TrnsType.NIDFees.index);
                             Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
                                 TrnsType.NIDFees.index));
                           },

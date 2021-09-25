@@ -20,7 +20,6 @@ class AppDialog extends StatelessWidget {
             right: 8,
             top: 8,
             child: Container(
-                // alignment: Alignment.topRight,
                 child: Container(
               child: GestureDetector(
                   onTap: () {

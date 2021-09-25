@@ -53,7 +53,7 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                       bottom: SizeConfig.screenHeight * FooterTextPadding),
                   child: !controller.isLoading
                       ? FooterButton(
-                          title: 'next_step'.tr,
+                          title: 'next'.tr,
                           onPress: controller.isPinValid()
                               ? () {
                                   Get.offAllNamed(RouteHelper

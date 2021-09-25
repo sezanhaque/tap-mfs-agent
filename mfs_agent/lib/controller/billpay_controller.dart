@@ -18,12 +18,11 @@ class TrnsController extends GetxController implements GetxService {
   @override
   void onInit() {
     print('HomePageController initialized $_billType');
-    fetchBalance();
+    // fetchBalance();
     // checkBalanceAndFetchCharges();
   }
 
   TrnsController({@required this.billPayRepo});
-
   final formKey = GlobalKey<FormBuilderState>();
   List<NidServiceModel> _nidServices;
   InstitutionModel selectedInstitution;
@@ -155,8 +154,12 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   Future<ResponseModel> fetchBalance() async {
-    update();
-    _isLoading = true;
+    walletBanance = 0.00;
+    if (!_isLoading) {
+      _isLoading = true;
+      update();
+    }
+
     Response response = await billPayRepo.balanceCheck();
     if (response.statusCode != 200) {
       ErrorMessage = 'something_went_wrong'.tr;
@@ -169,9 +172,11 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
-  void _fetchNidServices() async {
-    _isLoading = true;
-    update();
+  void fetchNidServices() async {
+    if (!_isLoading) {
+      _isLoading = true;
+      update();
+    }
     Response response = await billPayRepo.getNidServicesList();
     ResponseModel responseModel;
     if (response.statusCode == 200) {
@@ -183,11 +188,6 @@ class TrnsController extends GetxController implements GetxService {
 
     _isLoading = false;
     update();
-  }
-
-  setBillType(int type) {
-    _billType = type;
-    if (_billType == TrnsType.NIDFees.index) _fetchNidServices();
   }
 
   void updateSelectedBillUserType(value) {
@@ -264,7 +264,7 @@ class TrnsController extends GetxController implements GetxService {
     Get.back();
     if (response.statusCode == 200) {
       var trxId = response.body['message'].toString().split('TxID:')[1].trim();
-      chargeAmount = double.parse(response.body['message']
+      var chargeAmount = double.parse(response.body['message']
           .toString()
           .split('Received TK.')[1]
           .split('. Paid')[0]);
@@ -297,7 +297,7 @@ class TrnsController extends GetxController implements GetxService {
       // await checkBalanceAndFetchCharges();
       that.getSuccessDialog(this, {});
     } else {
-      that.getErrorDialog(this, "response.body['message']");
+      that.getErrorDialog(this, response.body['message']);
       // ErrorMessage = 'something_went_wrong'.tr;
     }
 

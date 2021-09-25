@@ -6,6 +6,7 @@ import 'package:mfs_agent/controller/user_status_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
@@ -74,7 +75,7 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                       height: 20,
                     ),
                     FormBuilder(
-                      autovalidateMode: AutovalidateMode.always,
+                      autovalidateMode: AutovalidateMode.onUserInteraction,
                       child: ShadowedTextField(
                         maxLength: 11,
                         inputFormatters: [
@@ -85,10 +86,12 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                             return "required".tr;
                           else if (value.length != 11)
                             return "invalid_phone_message".tr;
+                          else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                            return "invalid_phone_message".tr;
                           else
                             return null;
                         },
-                        autofocus: true,
+                        autofocus: false,
                         hintText: '01XXXXXXXXX', //'mobile_number'.tr,
                         keyboardType: TextInputType.number,
                         onChange: (text) {

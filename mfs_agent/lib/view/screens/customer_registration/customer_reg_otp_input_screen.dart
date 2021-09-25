@@ -88,7 +88,7 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
                       bottom: SizeConfig.screenHeight * FooterTextPadding),
                   child: !onboardController.isLoading
                       ? FooterButton(
-                          title: 'next_step'.tr,
+                          title: 'next'.tr,
                           onPress: onboardController.pin.value != null &&
                                   onboardController.pin.value.length == 6
                               ? () {

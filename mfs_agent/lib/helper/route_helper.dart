@@ -1,6 +1,5 @@
 import 'package:get/get.dart';
 import 'package:mfs_agent/view/screens/about/about_screen.dart';
-import 'package:mfs_agent/view/screens/auth/registration/on_boarding_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_circular_success_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_document_camera_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_document_photo_selection_screen.dart';
@@ -9,6 +8,7 @@ import 'package:mfs_agent/view/screens/auth/registration/reg_image_preview_scree
 import 'package:mfs_agent/view/screens/auth/registration/reg_nid_camera_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_nid_info_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_nid_instructions.dart';
+import 'package:mfs_agent/view/screens/auth/registration/reg_on_boarding_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_other_info_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_pin_input_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_second_step_start_screen.dart';
@@ -399,7 +399,7 @@ class RouteHelper {
     ),
     GetPage(
       name: _onBoardingScreen,
-      page: () => OnBoardingPage(),
+      page: () => RegOnBoardingScreen(),
     ),
     GetPage(
       name: _showImage,

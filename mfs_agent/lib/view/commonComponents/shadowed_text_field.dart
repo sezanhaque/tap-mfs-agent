@@ -16,6 +16,8 @@ class ShadowedTextField extends StatefulWidget {
   Function validator;
   String formControlName;
   String suffixIconPath;
+  String labelText;
+  String errorText;
   int maxLength;
   List<TextInputFormatter> inputFormatters;
   ShadowedTextField({
@@ -32,6 +34,8 @@ class ShadowedTextField extends StatefulWidget {
     this.suffixIconPath,
     this.inputFormatters,
     this.maxLength,
+    this.labelText,
+    this.errorText,
     Key key,
   }) : super(key: key);
 
@@ -60,8 +64,8 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
           obscureText: false,
           enabled: widget.canEdit,
           readOnly: !widget.canEdit,
-
           decoration: InputDecoration(
+            errorText: widget.errorText,
             counterText: "",
             filled: true,
             fillColor: TextFieldFillColor,

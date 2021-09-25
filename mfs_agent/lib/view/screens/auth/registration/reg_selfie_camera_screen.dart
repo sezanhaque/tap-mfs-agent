@@ -8,13 +8,16 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:image/image.dart' as img;
+import 'package:image/image.dart';
 import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
+import 'package:mfs_agent/util/image_util.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
+import 'package:path_provider/path_provider.dart';
 
 class RegSelfieCameraScreen extends StatefulWidget {
   RegSelfieCameraScreen({Key key}) : super(key: key);
@@ -28,12 +31,20 @@ class RegSelfieCameraScreen extends StatefulWidget {
 class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
   CameraController _controller;
   Future<void> _initializeControllerFuture;
-  int selectedCamera = 0;
+  int selectedCamera = 1;
+
+  final int _initialOriginX = 850;
+  final int _initialOriginY = 180;
+  final int _initialWidth = 700;
+  final int _initialHeight = 700;
 
   initializeCamera(int cameraIndex) async {
     _controller = CameraController(
-        widget.cameras[cameraIndex], ResolutionPreset.veryHigh,
-        enableAudio: false);
+      widget.cameras[cameraIndex],
+      ResolutionPreset.veryHigh,
+      enableAudio: false,
+    );
+    _controller.setFlashMode(FlashMode.off);
 
     _initializeControllerFuture = _controller.initialize();
   }
@@ -193,28 +204,69 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
 
   captureImage(RegistrationController regController) {
     regController.isCameraInProcess.value = true;
-    _controller.takePicture().then((file) async {
-      final bytes = await File(file.path).readAsBytes();
-      final img.Image image = img.decodeImage(bytes);
+    _controller.takePicture().then(
+      (file) async {
+        final capturedBytes = await File(file.path).readAsBytes();
 
-      int originX = getOriginX(image.height);
-      int originY = getOriginY(image.width);
-      int newWidth = getNewWidth(image.height);
-      int newHeight = getNewHeight(image.width);
+        final img.Image capturedImage = img.decodeImage(capturedBytes);
 
-      File croppedFile = await FlutterNativeImage.cropImage(
-        file.path,
-        originX,
-        originY,
-        newWidth,
-        newHeight,
-      );
+        int originX =
+            ImageUtil.getOriginX(_initialOriginX, capturedImage.height);
+        int originY =
+            ImageUtil.getOriginY(_initialOriginY, capturedImage.width);
+        int newWidth =
+            ImageUtil.getNewWidth(_initialWidth, capturedImage.height);
+        int newHeight =
+            ImageUtil.getNewHeight(_initialHeight, capturedImage.width);
 
-      regController.selfieImageFile = croppedFile;
-      regController.isCameraInProcess.value = false;
-      Get.toNamed(RouteHelper.getRegImagePreviewRoute(
-          AppConstants.REG_IMAGE_TYPE_SELFIE));
-    });
+        if(originX + newWidth > capturedImage.height)
+          newWidth = capturedImage.height - originX;
+
+        if(originY + newHeight > capturedImage.width)
+          newHeight = capturedImage.width - originY;
+
+        File croppedFile = await FlutterNativeImage.cropImage(
+          file.path,
+          originX,
+          originY,
+          newWidth,
+          newHeight,
+        );
+
+        final croppedBytes = await File(croppedFile.path).readAsBytes();
+        final img.Image croppedImage = img.decodeImage(croppedBytes);
+
+        final img.Image flippedImage =
+            img.flip(croppedImage, img.Flip.horizontal);
+
+        Directory appDocDirectory = await getApplicationDocumentsDirectory();
+
+        new Directory(
+          appDocDirectory.path + '/' + 'dir',
+        ).create(recursive: true)
+            // The created directory is returned as a Future.
+            .then(
+          (Directory directory) async {
+            final File newFlippedFile = await File(directory.path +
+                    DateTime.now().millisecondsSinceEpoch.toString() +
+                    "tapSelfie.png")
+                .writeAsBytes(
+              encodePng(
+                flippedImage,
+              ),
+            );
+
+            regController.selfieImageFile = newFlippedFile;
+            regController.isCameraInProcess.value = false;
+            Get.toNamed(
+              RouteHelper.getRegImagePreviewRoute(
+                AppConstants.REG_IMAGE_TYPE_SELFIE,
+              ),
+            );
+          },
+        );
+      },
+    );
   }
 }
 
@@ -233,28 +285,4 @@ class InvertedCircleClipper extends CustomClipper<Path> {
 
   @override
   bool shouldReclip(CustomClipper<Path> oldClipper) => false;
-}
-
-int getOriginX(int width) {
-  int value = (900 * width) ~/ 1920;
-  print("Calculated OriginX => $value");
-  return value;
-}
-
-int getOriginY(int height) {
-  int value = (180 * height) ~/ 1080;
-  print("Calculated OriginY => $value");
-  return value;
-}
-
-int getNewWidth(int width) {
-  int value = (700 * width) ~/ 1920;
-  print("Calculated New Width => $value");
-  return value;
-}
-
-int getNewHeight(int height) {
-  int value = (700 * height) ~/ 1080;
-  print("Calculated New height => $value");
-  return value;
 }

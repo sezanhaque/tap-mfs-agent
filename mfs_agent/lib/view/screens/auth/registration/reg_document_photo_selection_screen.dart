@@ -51,7 +51,7 @@ class RegDocumentPhotoSelectionScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       FooterButton(
-                        title: 'next_step'.tr,
+                        title: 'next'.tr,
                         onPress: () async {
                           if (AppConstants.REG_IMAGE_TYPE_TRADE_LICENSE ==
                               imageType) {

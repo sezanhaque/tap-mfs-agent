@@ -53,7 +53,7 @@ class _CustomerRegPinInputScreenState extends State<CustomerRegPinInputScreen> {
                       bottom: SizeConfig.screenHeight * FooterTextPadding),
                   child: !onboardController.isLoading
                       ? FooterButton(
-                          title: 'next_step'.tr,
+                          title: 'next'.tr,
                           onPress: onboardController.isPinValid()
                               ? () {
                                   /*
@@ -69,7 +69,7 @@ class _CustomerRegPinInputScreenState extends State<CustomerRegPinInputScreen> {
                                         RouteHelper
                                             .getCustomerRegCircularSuccessRoute(
                                           'customer_creation_success_msg'.tr,
-                                          'next_step'.tr,
+                                          'next'.tr,
                                           AppConstants
                                               .FROM_CUSTOMER_REG_FIRST_STEP,
                                         ),

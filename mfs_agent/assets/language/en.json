@@ -6,7 +6,6 @@
   "please_try_again": "Please try again",
   "language_toggle": "বাংলা",
   "forgot_pin": "Forgot PIN?",
-  "next_step": "Next Step",
   "next": "Next",
   "mobile_number": "Mobile Number",
   "enter_your_mobile_number": "Enter your Mobile Number",
@@ -183,5 +182,9 @@
 
   "text_send_money_easily" : "টাকা পাঠান সহজেই",
   "text_pay_our_merchants" : "Pay at our participating merchants.",
-  "text_start" : "শুরু করুন"
+  "text_start" : "শুরু করুন",
+  "congratulations" : "Congratulations!",
+  "transaction_number" : "Transaction number",
+  "transaction_id_copied" : "Transaction ID copied."
+
 }

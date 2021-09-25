@@ -1,18 +1,19 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mfs_agent/controller/localization_controller.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/custom_raised_button.dart';
-import 'package:mfs_agent/controller/localization_controller.dart';
 
-class OnBoardingPage extends StatefulWidget {
-  const OnBoardingPage({Key key}) : super(key: key);
+class RegOnBoardingScreen extends StatefulWidget {
+  const RegOnBoardingScreen({Key key}) : super(key: key);
 
   @override
-  _OnBoardingPageState createState() => _OnBoardingPageState();
+  _RegOnBoardingScreenState createState() => _RegOnBoardingScreenState();
 }
 
-class _OnBoardingPageState extends State<OnBoardingPage> {
+class _RegOnBoardingScreenState extends State<RegOnBoardingScreen> {
   @override
   Widget build(BuildContext context) {
     Size windowSize = MediaQuery.of(context).size;
@@ -234,12 +235,19 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                   borderRadius: BorderRadius.circular(5),
                 ),
                 color: Colors.white,
-                child: Text(
-                  "text_start".tr,
-                  style: TextStyle(
-                    color: Color(0xff00b446),
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                child: InkWell(
+                  onTap: () {
+                    Get.toNamed(RouteHelper.getUserStatusRoute());
+                  },
+                  child: Ink(
+                    child: Text(
+                      "text_start".tr,
+                      style: TextStyle(
+                        color: Color(0xff00b446),
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
                 ),
               ),

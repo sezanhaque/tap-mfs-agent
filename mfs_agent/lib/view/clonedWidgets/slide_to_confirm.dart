@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/util/dimensions.dart';
 
 class ConfirmationSlider extends StatefulWidget {
   /// Height of the slider. Defaults to 70.
@@ -160,10 +161,8 @@ class ConfirmationSliderState extends State<ConfirmationSlider> {
 
     TextStyle style;
     if (widget.textStyle == null) {
-      style = TextStyle(
-        color: Colors.black26,
-        fontWeight: FontWeight.bold,
-      );
+      style =
+          TextStyle(color: PrimaryColor, fontSize: Dimensions.FONT_SIZE_LARGE);
     } else {
       style = widget.textStyle;
     }

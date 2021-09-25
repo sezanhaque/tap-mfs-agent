@@ -67,7 +67,7 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                                 Get.toNamed(
                                   RouteHelper.getRegSuccessScreenRoute(
                                     'reg_second_step_success_msg'.tr,
-                                    'next_step'.tr,
+                                    'next'.tr,
                                     AppConstants.FROM_REG_SECOND_STEP,
                                     "",
                                   ),
