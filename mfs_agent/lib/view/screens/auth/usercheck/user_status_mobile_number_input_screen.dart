@@ -15,6 +15,8 @@ import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
 class UserStatusMobileNumberInputScreen extends StatelessWidget {
   UserStatusMobileNumberInputScreen({Key key}) : super(key: key);
 
+  bool isError = false;
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -62,6 +64,7 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                           inputFormatters: [
                             FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
                           ],
+                          isError: isError,
                           validator: (value) {
                             // if (value == null || value.trim() == "")
                             //   return "required".tr;
@@ -72,13 +75,18 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                             //   return "invalid_phone_message".tr;
 
                             if (value.length >= 11 &&
-                                !AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                                !AppConstants.BD_PHONE_REGEX.hasMatch(value)) {
+                              isError = true;
                               return "mobile_number_error_msg".tr;
+                            }
+
                             // else if (!AppConstants.BD_PHONE_REGEX
                             //     .hasMatch(value))
                             //   return "invalid_phone_message".tr;
-                            else
+                            else {
+                              isError = false;
                               return null;
+                            }
                           },
                           autofocus: false,
                           hintText: '01XXXXXXXXX', //'mobile_number'.tr,
