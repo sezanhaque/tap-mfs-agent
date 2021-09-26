@@ -102,8 +102,12 @@ class AppConstants {
 
   //bill apis
   static const String GET_INSTITUTIONS = AGENT_MIDDLEWARE + "/getInstitution";
+  static const String GET_INSURANCE_COMPANIES =
+      AGENT_MIDDLEWARE + "/getInsurance";
   static const String CASH_IN = AGENT_MIDDLEWARE + "/cash-in";
   static const String TUITION_PAYMENT = AGENT_MIDDLEWARE + "/tuitionPayment";
+  static const String INSURANCE_PAYMENT =
+      AGENT_MIDDLEWARE + "/insurancePayment";
 
   static const String FIRST_REG_DONE = "first_reg_done";
 

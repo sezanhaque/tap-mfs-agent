@@ -51,6 +51,7 @@ import 'package:mfs_agent/view/screens/tap_limit/tap_limit_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/billpay_main_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_amount_input_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_companies.dart';
+import 'package:mfs_agent/view/screens/transactions/trns_company_terms.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_info_confirm_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_info_input_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_submit_screen.dart';
@@ -132,6 +133,7 @@ class RouteHelper {
   static const String _trnsAmountInputScreen = '/trns_amount_input_screen';
   static const String _trnsSubmitScreen = '/trns_submit_screen';
   static const String _trnsCompaniesScreen = '/trns_companies_screen';
+  static const String _trnsCompanyTermsScreen = '/trns_company_terms_screen';
 
   static String getInitialRoute() => '$_initial';
 
@@ -227,6 +229,9 @@ class RouteHelper {
 
   static String getTrnsCompaniesScreen(int trnsType) =>
       '$_trnsCompaniesScreen?trnsType=$trnsType';
+
+  static String getTrnsCompanyTermsScreen(int trnsType) =>
+      '$_trnsCompanyTermsScreen?trnsType=$trnsType';
 
   static String getTrnsSubmitScreen(int trnsType) =>
       '$_trnsSubmitScreen?trnsType=$trnsType';
@@ -451,6 +456,8 @@ class RouteHelper {
     GetPage(name: _trnsAmountInputScreen, page: () => TrnsAmountInputScreen()),
     GetPage(name: _trnsSubmitScreen, page: () => TrnsSubmitScreen()),
     GetPage(name: _trnsCompaniesScreen, page: () => TrnsCompaniesScreen()),
+    GetPage(
+        name: _trnsCompanyTermsScreen, page: () => TrnsCompanyTermsScreen()),
 
     GetPage(
       name: _customerRegMainScreen,

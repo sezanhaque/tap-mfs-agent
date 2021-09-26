@@ -1,15 +1,19 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/controller/billpay_controller.dart';
+import 'package:mfs_agent/controller/trns_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/models/institution_model.dart';
+import 'package:mfs_agent/models/companyModel.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/card.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
+import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/header_underlined.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
@@ -22,12 +26,120 @@ import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
 class TrnsCompaniesScreen extends StatelessWidget {
   //bool showBalance = false;
+  companyOnTap(CompanyModel company, TrnsController controller) {
+    controller.resetCompanyValues();
+    controller.selectedCompany = company;
+    if (int.parse(Get.parameters['trnsType']) == TrnsType.Institution.index) {
+      controller.nextPageFromCompanies();
+    } else if (int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Insurance.index) {
+      showTermsAndConditionDialog();
+    }
+  }
+
+  Widget ButtonSecondary() {
+    return Container(
+      height: 26,
+      width: 85,
+      decoration: BoxDecoration(
+          border: Border.all(width: 1, color: PrimaryColor),
+          borderRadius: BorderRadius.all(Radius.circular(8)),
+          color: Colors.white),
+      child: Center(
+        child: Text(
+          "Cancel",
+          style: TextStyle(color: PrimaryColor),
+        ),
+      ),
+    );
+  }
+
+  Widget ButtonPrimary() {
+    return Container(
+      height: 26,
+      width: 85,
+      decoration:
+          BoxDecoration(borderRadius: BorderRadiusSmall, color: PrimaryColor),
+      child: Center(
+        child: Text(
+          "OK",
+          style: TextStyle(color: Colors.white),
+        ),
+      ),
+    );
+  }
+
+  showTermsAndConditionDialog() {
+    Get.dialog(
+        WillPopScope(
+          onWillPop: () {},
+          child: AppDialog(
+            child: Center(
+              child: (Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text("terms_and_conditions".tr),
+                  SpaceVerticalMedium(),
+                  RichText(
+                    text: new TextSpan(
+                      // Note: Styles for TextSpans must be explicitly defined.
+                      // Child text spans will inherit styles from parent
+                      style: new TextStyle(
+                        fontSize: 14.0,
+                        color: Colors.black,
+                      ),
+                      children: <TextSpan>[
+                        TextSpan(text: 'By proceeding, you agree to the '),
+                        TextSpan(
+                          text: 'Terms & Conditions.',
+                          style: new TextStyle(color: PrimaryColor),
+                          recognizer: new TapGestureRecognizer()
+                            ..onTap = () {
+                              Get.back();
+                              Get.toNamed(RouteHelper.getTrnsCompanyTermsScreen(
+                                  int.parse(Get.parameters['trnsType'])));
+                            },
+                        ),
+                      ],
+                    ),
+                  ),
+                  // Text('By proceeding, you agree to the Terms & Conditions'),
+                  SpaceVerticalMedium(),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      GestureDetector(
+                          onTap: () => Get.back(), child: ButtonSecondary()),
+                      SpaceHorizontalSmall(),
+                      GestureDetector(
+                          onTap: () {
+                            Get.back();
+                            Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
+                                int.parse(Get.parameters['trnsType'])));
+                          },
+                          child: ButtonPrimary())
+                    ],
+                  ),
+                  SpaceVerticalMedium(),
+                ],
+              )),
+            ),
+          ),
+        ),
+        barrierDismissible: false);
+  }
 
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     return SafeArea(
       child: GetBuilder<TrnsController>(
+        initState: (_) {
+          Get.find<TrnsController>().isLoading = true;
+          Get.find<TrnsController>()
+              .fetchCompanies(int.parse(Get.parameters['trnsType']));
+        },
         builder: (controller) {
           return Scaffold(
             appBar: CustomAppBar(
@@ -51,60 +163,61 @@ class TrnsCompaniesScreen extends StatelessWidget {
                                 title: "institution_bill".tr,
                                 textColor: COLOR_INPUT_TEXT),
                             SpaceVerticalMedium(),
-                            ...controller
-                                .getInstitutionChunks()
-                                .map((institutions) {
-                              return Column(
-                                children: [
-                                  Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: List<Widget>.from(institutions
-                                          .map((InstitutionModel institution) {
-                                        return institution == null
-                                            ? Container(
-                                                width: (SizeConfig.screenWidth -
-                                                        60) /
-                                                    3,
-                                                height:
-                                                    (SizeConfig.screenWidth -
+                            ListView.builder(
+                                shrinkWrap: true,
+                                physics: NeverScrollableScrollPhysics(),
+                                itemCount: controller.getCompanyChunks().length,
+                                itemBuilder: (BuildContext context, int index) {
+                                  var companyChunks =
+                                      controller.getCompanyChunks();
+                                  return Column(
+                                    children: [
+                                      Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: List<Widget>.from(
+                                              companyChunks[index]
+                                                  .map((CompanyModel company) {
+                                            return company == null
+                                                ? Container(
+                                                    width: (SizeConfig
+                                                                .screenWidth -
+                                                            60) /
+                                                        3,
+                                                    height: (SizeConfig
+                                                                .screenWidth -
                                                             60) /
                                                         3.6,
-                                              )
-                                            : GestureDetector(
-                                                onTap: () {
-                                                  controller
-                                                      .resetCompanyValues();
-                                                  controller
-                                                          .selectedInstitution =
-                                                      institution;
-                                                  controller
-                                                      .nextPageFromCompanies();
-                                                },
-                                                child: GridCardUnit(
-                                                  cardWidth:
-                                                      (SizeConfig.screenWidth -
+                                                  )
+                                                : GestureDetector(
+                                                    onTap: () {
+                                                      companyOnTap(
+                                                          company, controller);
+                                                    },
+                                                    child: GridCardUnit(
+                                                      cardWidth: (SizeConfig
+                                                                  .screenWidth -
                                                               60) /
                                                           3,
-                                                  cardHeight:
-                                                      (SizeConfig.screenWidth -
+                                                      cardHeight: (SizeConfig
+                                                                  .screenWidth -
                                                               60) /
                                                           3.6,
-                                                  color: GridColor5,
-                                                  cardBodyImgPath:
-                                                      // ImageConstants.scan_qr,
-                                                      institution.iconSource,
-                                                  cardFooterText:
-                                                      institution.description,
-                                                ),
-                                              );
-                                      }).toList())),
-                                  SpaceVerticalMedium()
-                                ],
-                              );
-                            }),
+                                                      color: GridColor5,
+                                                      cardBodyImgPath:
+                                                          // ImageConstants.scan_qr,
+                                                          company.iconSource,
+                                                      cardFooterText:
+                                                          company.description,
+                                                    ),
+                                                  );
+                                          }).toList())),
+                                      SpaceVerticalMedium()
+                                    ],
+                                  );
+                                }),
                             SpaceVerticalMedium(),
                             HeaderUnderlined(
                                 title: "institution_bill".tr,

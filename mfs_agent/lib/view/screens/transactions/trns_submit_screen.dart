@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/controller/billpay_controller.dart';
+import 'package:mfs_agent/controller/trns_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
@@ -27,6 +27,9 @@ class TrnsSubmitScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.Institution.index)) {
       return getInstitutionTransactionSummary(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Insurance.index)) {
+      return getInsuranceTransactionSummary(controller);
     }
   }
 
@@ -37,8 +40,8 @@ class TrnsSubmitScreen extends StatelessWidget {
         TrnsType.CashIn.index)) {
       return getCashInTransactionAmountInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.Institution.index)) {
-      return [SizedBox.shrink()];
+        TrnsType.Insurance.index)) {
+      return getInsuranceTransactionAmountInfoCells(controller, payload);
     } else
       return [SizedBox.shrink()];
   }
@@ -121,6 +124,56 @@ class TrnsSubmitScreen extends StatelessWidget {
     ];
   }
 
+  List<Widget> getInsuranceTransactionAmountInfoCells(
+      TrnsController controller, payload) {
+    // double charge = controller.chargeAmount;
+    // double charge =
+    // double balance = payload != null
+    //     ? controller.walletBanance
+    //     : (controller.walletBanance -
+    //         double.parse(controller.amountTextController.text) +
+    //         charge);
+    return [
+      payload != null
+          ? Row(
+              children: [
+                InfoCell(
+                    title: "টtransaction_number".tr,
+                    text: "${payload['trxId']}",
+                    enableCopy: true),
+                SpaceHorizontalMedium(),
+                InfoCell(
+                    title: "সময়",
+                    text: DateTime.now().hour.toString() +
+                        ':' +
+                        DateTime.now().minute.toString()),
+              ],
+            )
+          : SizedBox.shrink(),
+      Row(
+        children: [
+          InfoCell(
+              title: "অ্যামাউণ্ট",
+              text: "৳ ${controller.amountTextController.text}"),
+          SpaceHorizontalMedium(),
+          // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
+          InfoCell(title: "কমিশন", text: "  -  "),
+        ],
+      ),
+      Row(
+        children: [
+          InfoCell(
+              title: "টোটাল অ্যামাউণ্ট",
+              text: "৳ ${double.parse(controller.amountTextController.text)}"),
+          SpaceHorizontalMedium(),
+          InfoCell(
+              title: "বর্তমান ব্যালেন্স",
+              text: "৳ " + (controller.walletBanance).toStringAsFixed(2)),
+        ],
+      ),
+    ];
+  }
+
   Widget getNidTransactionSummary(TrnsController controller) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -163,6 +216,24 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
           Text(
             "Short Name: " + controller.recipientShortName.text,
+            style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+          ),
+        ],
+      );
+  Widget getInsuranceTransactionSummary(TrnsController controller) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            getTrnsAppBarTitle(int.parse(Get.parameters['trnsType'])),
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
+          ),
+          Text(
+            "Company Name: " + controller.selectedCompany.description,
+            style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+          ),
+          Text(
+            "Policy Number: " + controller.policyNumberController.text,
             style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
           ),
         ],
@@ -252,6 +323,8 @@ class TrnsSubmitScreen extends StatelessWidget {
                         ),
                       ),
                       SpaceVerticalMedium(),
+                      ...getTransactionAmountInfoCells(
+                          controller: controller, payload: payload),
                       ...getTransactionAmountInfoCells(
                           controller: controller, payload: payload),
                       Expanded(

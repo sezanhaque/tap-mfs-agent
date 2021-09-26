@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/controller/billpay_controller.dart';
+import 'package:mfs_agent/controller/trns_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
@@ -79,17 +79,22 @@ class BillScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        GridCardUnit(
-                          cardWidth: (SizeConfig.screenWidth - 60) / 3,
-                          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
-                          color: GridColor5,
-                          cardBodyImgPath: ImageConstants.fundtransfer,
-                          cardFooterText: 'top_up'.tr,
+                        GestureDetector(
+                          onTap: () {
+                            Get.toNamed(RouteHelper.getTrnsCompaniesScreen(
+                                TrnsType.Insurance.index));
+                          },
+                          child: GridCardUnit(
+                            cardWidth: (SizeConfig.screenWidth - 60) / 3,
+                            cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
+                            color: GridColor5,
+                            cardBodyImgPath: ImageConstants.INSURANCE,
+                            cardFooterText: 'insurance'.tr,
+                          ),
                         ),
                         GestureDetector(
                           onTap: () {
-                            controller
-                                .fetchCompanies(TrnsType.Institution.index);
+                            Get.find<TrnsController>().resetValues();
                             Get.toNamed(RouteHelper.getTrnsCompaniesScreen(
                                 TrnsType.Institution.index));
                           },

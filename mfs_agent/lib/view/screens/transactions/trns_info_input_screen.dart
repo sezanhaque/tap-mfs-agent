@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/controller/billpay_controller.dart';
+import 'package:mfs_agent/controller/trns_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
@@ -21,59 +21,57 @@ import 'package:mfs_agent/view/screens/home/qr_reader_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
 class TrnsPayInfoInputScreen extends StatelessWidget {
-  bool _initialized = false;
+  List<Widget> nidHeaderInfo() => [
+        Text(
+          "nid_fees".tr,
+          style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+        ),
+        Container(
+          child: Image(
+              image: AssetImage(ImageConstants.nid),
+              height: 23,
+              fit: BoxFit.fitHeight),
+        ),
+      ];
 
-  Widget nidHeaderInfo() => Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            "nid_fees".tr,
-            style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+  List<Widget> companyHeaderInfo(TrnsController controller) => [
+        Text(
+          "to".tr + ': ',
+          style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+        ),
+        SpaceHorizontalMedium(),
+        Expanded(
+          child: Text(
+            controller.selectedCompany.description,
+            style: TextStyle(color: SubTextColor),
           ),
-          Container(
-            child: Image(
-                image: AssetImage(ImageConstants.nid),
-                height: 23,
-                fit: BoxFit.fitHeight),
-          ),
-        ],
-      );
-
-  Widget institutionHeaderInfo(TrnsController controller) => Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            "to".tr + ': ',
-            style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-          ),
-          SpaceHorizontalMedium(),
-          Expanded(
-            child: Text(
-              controller.selectedInstitution.description,
-              style: TextStyle(color: SubTextColor),
-            ),
-          ),
-          SpaceHorizontalMedium(),
-          Container(
-            child: Image.network(controller.selectedInstitution.iconSource,
-                height: 40, fit: BoxFit.fitHeight),
-          ),
-        ],
-      );
-  Widget cashInHeaderInfo() => SizedBox.shrink();
+        ),
+        SpaceHorizontalMedium(),
+        Container(
+          child: Image.network(controller.selectedCompany.iconSource,
+              height: 40, width: 40, fit: BoxFit.contain),
+        ),
+      ];
+  List<Widget> cashInHeaderInfo() => [SizedBox.shrink()];
 
   Widget getHeaderInfo(controller) {
+    List<Widget> contents = [];
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
-      return nidHeaderInfo();
+      contents = nidHeaderInfo();
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.CashIn.index)) {
-      return cashInHeaderInfo();
+      contents = cashInHeaderInfo();
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.Institution.index)) {
-      return institutionHeaderInfo(controller);
+      contents = companyHeaderInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Insurance.index)) {
+      contents = companyHeaderInfo(controller);
     }
+    return Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: contents);
   }
 
   Widget nidFormFields(TrnsController controller, context) => Column(
@@ -277,6 +275,72 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           )
         ],
       );
+  Widget insuranceFormFields(TrnsController controller, context) => Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SpaceVerticalMedium(),
+          ShadowedTextField(
+            keyboardType: TextInputType.number,
+            isError: controller.checkFieldHasError('policyNumber'),
+            formControlName: 'policyNumber',
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+            ],
+            validator: (value) {
+              if (value == null || value.trim() == "")
+                return "required".tr;
+              else
+                return null;
+            },
+            ctrl: controller.policyNumberController,
+            hintText: "policy_number".tr,
+          ),
+          SpaceVerticalMedium(),
+          LayoutBuilder(
+            builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
+                Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: BillUserType.values
+                        .map((e) => ShadowedRadioButton(
+                              width: ((lconstraints.maxWidth) / 2) - 12.5,
+                              leadingImagePath: ImageConstants.nid,
+                              text: e.toString().split('.')[1],
+                              value: e.index,
+                              groupValue: controller.selectedBillUserType,
+                              onChange: (value) {
+                                controller.updateSelectedBillUserType(value);
+                              },
+                            ))
+                        .toList()),
+          ),
+          SpaceVerticalMedium(),
+          controller.selectedBillUserType == BillUserType.Other.index
+              ?
+              // SizedBox.shrink()
+              ShadowedTextField(
+                  isError: controller.checkFieldHasError('notificationNumber'),
+                  formControlName: 'notificationNumber',
+                  maxLength: 11,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                  ],
+                  validator: (value) {
+                    if (value == null || value.trim() == "")
+                      return "required".tr;
+                    else if (value.length != 11)
+                      return "invalid_phone_message".tr;
+                    else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                      return "invalid_phone_message".tr;
+                    else
+                      return null;
+                  },
+                  ctrl: controller.recipientPhoneNumberController,
+                  hintText: "notification_number".tr,
+                )
+              : SizedBox.shrink(),
+        ],
+      );
   Widget getFormFields(controller, context) {
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
       return nidFormFields(controller, context);
@@ -286,7 +350,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.Institution.index)) {
       return institutionFormFields(controller, context);
-    }
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Insurance.index)) {
+      return insuranceFormFields(controller, context);
+    } else
+      SizedBox.shrink();
   }
 
   @override
@@ -325,7 +393,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                         child: Column(
                           children: [
                             getHeaderInfo(controller),
-                            SpaceVerticalMedium(),
+                            SpaceVerticalSmall(),
                             getFormFields(controller, context),
                           ],
                         ),
