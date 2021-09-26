@@ -106,6 +106,7 @@ class TrnsController extends GetxController implements GetxService {
     if (response.statusCode != 200) {
       ErrorMessage = 'something_went_wrong'.tr;
     } else {
+      ErrorMessage = '';
       chargeAmount = double.parse(response.body["chargeAmount"]);
       print(response.body);
     }
@@ -124,6 +125,7 @@ class TrnsController extends GetxController implements GetxService {
     if (responses.any((element) => element.statusCode != 200)) {
       ErrorMessage = 'something_went_wrong'.tr;
     } else {
+      ErrorMessage = '';
       walletBanance = double.parse(responses[0].body["currentBalance"]);
       chargeAmount = double.parse(responses[1].body["chargeAmount"]);
       print(responses[1].body);
@@ -143,6 +145,7 @@ class TrnsController extends GetxController implements GetxService {
     update();
     Response response = await billPayRepo.getBillInstitutions();
     if (response.statusCode == 200) {
+      ErrorMessage = '';
       institutions = List<InstitutionModel>.from(
           response.body.map((e) => InstitutionModel.fromJson(e)).toList());
     } else {
@@ -164,6 +167,7 @@ class TrnsController extends GetxController implements GetxService {
     if (response.statusCode != 200) {
       ErrorMessage = 'something_went_wrong'.tr;
     } else {
+      ErrorMessage = '';
       walletBanance = double.parse(
           double.parse(response.body["currentBalance"]).toStringAsFixed(2));
       print(response.body);
@@ -180,6 +184,7 @@ class TrnsController extends GetxController implements GetxService {
     Response response = await billPayRepo.getNidServicesList();
     ResponseModel responseModel;
     if (response.statusCode == 200) {
+      ErrorMessage = '';
       _nidServices = List<NidServiceModel>.from(
           response.body.map((e) => NidServiceModel.fromJson(e)).toList());
     } else {
@@ -242,9 +247,12 @@ class TrnsController extends GetxController implements GetxService {
       var payload = {'trxId': trxId, 'charge': chargeAmount};
       await fetchBalance();
       that.getSuccessDialog(this, payload);
-    } else {
+    } else if (response.statusCode == 400) {
       that.getErrorDialog(this, response.body['message']);
       // ErrorMessage = 'something_went_wrong'.tr;
+    } else {
+      that.getErrorDialog(
+          this, 'Something went wrong. Please try again later.');
     }
 
     _isLoading = false;
@@ -272,9 +280,12 @@ class TrnsController extends GetxController implements GetxService {
       var payload = {'trxId': trxId, 'charge': chargeAmount};
       await fetchBalance();
       that.getSuccessDialog(this, payload);
-    } else {
+    } else if (response.statusCode == 400) {
       that.getErrorDialog(this, response.body['message']);
       // ErrorMessage = 'something_went_wrong'.tr;
+    } else {
+      that.getErrorDialog(
+          this, 'Something went wrong. Please try again later.');
     }
 
     _isLoading = false;
@@ -296,11 +307,13 @@ class TrnsController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       // await checkBalanceAndFetchCharges();
       that.getSuccessDialog(this, {});
-    } else {
+    } else if (response.statusCode == 400) {
       that.getErrorDialog(this, response.body['message']);
       // ErrorMessage = 'something_went_wrong'.tr;
+    } else {
+      that.getErrorDialog(
+          this, 'Something went wrong. Please try again later.');
     }
-
     _isLoading = false;
 
     update();
@@ -362,5 +375,29 @@ class TrnsController extends GetxController implements GetxService {
     resetCompanyValues();
     Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
         int.parse(Get.parameters['trnsType'])));
+  }
+
+  void onTryAgainTap() {
+    resetValues();
+    Get.back();
+    var trnsType = int.parse(Get.parameters['trnsType']);
+    if (trnsType == TrnsType.NIDFees.index) {
+      Get.offAllNamed(RouteHelper.getTrnsInfoInputScreen(trnsType),
+          predicate: (route) {
+        return (route.settings.name ==
+            RouteHelper.getBillpayMainScreeenRoute());
+      });
+    } else if (trnsType == TrnsType.CashIn.index) {
+      Get.offAllNamed(RouteHelper.getTrnsInfoInputScreen(trnsType),
+          predicate: (route) {
+        return (route.settings.name == RouteHelper.getDashboardRoute());
+      });
+    } else if (trnsType == TrnsType.Institution.index) {
+      Get.offAllNamed(RouteHelper.getTrnsInfoInputScreen(trnsType),
+          predicate: (route) {
+        return (route.settings.name ==
+            RouteHelper.getBillpayMainScreeenRoute());
+      });
+    }
   }
 }

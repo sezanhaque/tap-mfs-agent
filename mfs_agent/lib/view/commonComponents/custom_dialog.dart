@@ -5,8 +5,12 @@ class AppDialog extends StatelessWidget {
   final Function onClose;
   final Widget child;
   final EdgeInsets padding;
+  final bool isDismissible;
   AppDialog(
-      {this.onClose, this.child, this.padding = const EdgeInsets.all(10)});
+      {this.onClose,
+      this.child,
+      this.padding = const EdgeInsets.all(10),
+      this.isDismissible = true});
   // LayoutBuilder(
   // builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
   @override
@@ -16,21 +20,23 @@ class AppDialog extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       child: Stack(
         children: [
-          Positioned(
-            right: 8,
-            top: 8,
-            child: Container(
-                child: Container(
-              child: GestureDetector(
-                  onTap: () {
-                    if (onClose != null) {
-                      onClose();
-                    } else
-                      Get.back();
-                  },
-                  child: Icon(Icons.close)),
-            )),
-          ),
+          this.isDismissible
+              ? Positioned(
+                  right: 8,
+                  top: 8,
+                  child: Container(
+                      child: Container(
+                    child: GestureDetector(
+                        onTap: () {
+                          if (onClose != null) {
+                            onClose();
+                          } else
+                            Get.back();
+                        },
+                        child: Icon(Icons.close)),
+                  )),
+                )
+              : SizedBox.shrink(),
           Padding(
             padding: const EdgeInsets.only(top: 28.0),
             child: SingleChildScrollView(

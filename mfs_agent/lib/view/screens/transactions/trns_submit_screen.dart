@@ -173,6 +173,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         WillPopScope(
           onWillPop: () {},
           child: AppDialog(
+            isDismissible: false,
             child: Center(
               child: (Column(
                 children: [
@@ -210,6 +211,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         WillPopScope(
           onWillPop: () => controller.backToHome(),
           child: AppDialog(
+            isDismissible: false,
             onClose: () => controller.backToHome(),
             child: Container(
               child: LayoutBuilder(
@@ -324,9 +326,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                     SpaceVerticalMedium(),
                     GestureDetector(
                       onTap: () {
-                        Get.back();
-                        controller.transactionSubmit(
-                            this, int.parse(Get.parameters['trnsType']));
+                        controller.onTryAgainTap();
                       },
                       child: CardWrap(
                         cardWidth: double.maxFinite,
