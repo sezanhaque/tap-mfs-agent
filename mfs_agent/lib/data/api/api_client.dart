@@ -22,10 +22,15 @@ class ApiClient extends GetConnect implements GetxService {
       'Authorization': 'Bearer $token'
     };
     httpClient.addRequestModifier<void>((request) {
-      if (request.url.toString().contains('nidfeesSubmit'))
+      if (request.url.toString().contains('nidfeesSubmit')) {
         return request.copyWith(
             url: Uri.parse(
                 'http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT/nid_payment'));
+      } else if (request.url.toString().contains('/tuitionPayment')) {
+        return request.copyWith(
+            url: Uri.parse(
+                'http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT/tuitionPayment'));
+      }
       return request;
     });
   }
