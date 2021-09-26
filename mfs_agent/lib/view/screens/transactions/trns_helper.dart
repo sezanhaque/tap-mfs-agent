@@ -9,6 +9,8 @@ String getTrnsAppBarTitle(int transactionType) {
     return "cash_in".tr;
   else if (transactionType == TrnsType.Institution.index)
     return "institution_bill".tr;
+  else if (transactionType == TrnsType.Insurance.index)
+    return "insurance_payment".tr;
   return "Transaction";
 }
 

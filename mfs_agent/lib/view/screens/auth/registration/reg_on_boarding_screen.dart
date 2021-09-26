@@ -222,6 +222,7 @@ class _RegOnBoardingScreenState extends State<RegOnBoardingScreen> {
                 // onPressed: () => print('Login button pressed'),
                 // onPressed: callback,
                 onPressed: () {
+                  Get.toNamed(RouteHelper.getUserStatusRoute());
                   // SessionManager.setFirstTime(SessionManagerKeys.IS_FIRST_TIME, false);
                   // Navigator.pushReplacement(
                   //   context,
@@ -235,18 +236,13 @@ class _RegOnBoardingScreenState extends State<RegOnBoardingScreen> {
                   borderRadius: BorderRadius.circular(5),
                 ),
                 color: Colors.white,
-                child: InkWell(
-                  onTap: () {
-                    Get.toNamed(RouteHelper.getUserStatusRoute());
-                  },
-                  child: Ink(
-                    child: Text(
-                      "text_start".tr,
-                      style: TextStyle(
-                        color: Color(0xff00b446),
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
+                child: Ink(
+                  child: Text(
+                    "text_start".tr,
+                    style: TextStyle(
+                      color: Color(0xff00b446),
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
