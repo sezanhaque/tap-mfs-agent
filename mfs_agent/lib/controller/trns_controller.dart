@@ -385,6 +385,7 @@ class TrnsController extends GetxController implements GetxService {
         pin: base64.encode(utf8.encode(userPinInput)));
     Get.back();
     if (response.statusCode == 200) {
+      ErrorMessage = '';
       // await checkBalanceAndFetchCharges();
       that.getSuccessDialog(this, {});
     } else if (response.statusCode == 400) {
