@@ -64,7 +64,7 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
                     userStatusController.checkUserStatus().then((status) async {
                       if (status.isSuccess) {
                         if (userStatusController.shouldGoToRegistration)
-                          Get.offAllNamed(RouteHelper.getPinInputForRegRoute());
+                          Get.toNamed(RouteHelper.getPinInputForRegRoute());
                         else
                           Get.offAllNamed(
                             RouteHelper.getSignInRoute(

@@ -106,7 +106,7 @@ class _CustomerRegPinInputScreenState extends State<CustomerRegPinInputScreen> {
                         top: 20,
                       ),
                       child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Column(

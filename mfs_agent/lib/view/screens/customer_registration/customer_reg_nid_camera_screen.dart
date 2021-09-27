@@ -139,7 +139,10 @@ class _CustomerRegNidCameraScreenState
                               ),
                               child: RichText(
                                 text: TextSpan(
-                                  text: 'Step 1: Take a photo of the\n',
+                                  text: widget.imageType ==
+                                          AppConstants.REG_IMAGE_TYPE_NID_FRONT
+                                      ? 'Step 1: Take a photo of the\n'
+                                      : 'Step 2: Take a photo of the\n',
                                   style: RichTextNormaStyle,
                                   children: [
                                     TextSpan(

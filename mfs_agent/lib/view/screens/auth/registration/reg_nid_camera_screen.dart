@@ -137,7 +137,10 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
                               ),
                               child: RichText(
                                 text: TextSpan(
-                                  text: 'Step 1: Take a photo of the\n',
+                                  text: widget.imageType ==
+                                          AppConstants.REG_IMAGE_TYPE_NID_FRONT
+                                      ? 'Step 1: Take a photo of the\n'
+                                      : 'Step 2: Take a photo of the\n',
                                   style: RichTextNormaStyle,
                                   children: [
                                     TextSpan(
@@ -244,10 +247,10 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
       int newHeight =
           ImageUtil.getNewHeight(_initialHeight, capturedImage.width);
 
-      if(originX + newWidth > capturedImage.height)
+      if (originX + newWidth > capturedImage.height)
         newWidth = capturedImage.height - originX;
 
-      if(originY + newHeight > capturedImage.width)
+      if (originY + newHeight > capturedImage.width)
         newHeight = capturedImage.width - originY;
 
       File croppedFile = await FlutterNativeImage.cropImage(

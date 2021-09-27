@@ -87,8 +87,9 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                               CustomIconButton(
                                 icon: Icons.arrow_back,
                                 onPressed: () {
-                                  SystemChannels.platform
-                                      .invokeMethod('SystemNavigator.pop');
+                                  // SystemChannels.platform
+                                  //     .invokeMethod('SystemNavigator.pop');
+                                  Navigator.pop(context);
                                 },
                               ),
                               SizedBox(
