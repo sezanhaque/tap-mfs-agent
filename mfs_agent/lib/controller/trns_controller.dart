@@ -401,6 +401,7 @@ class TrnsController extends GetxController implements GetxService {
 
   void gotoNextScreen() {
     if (formKey.currentState != null && formKey.currentState.validate()) {
+      amountTextController.text = '';
       if (Get.parameters['trnsType'] == TrnsType.NIDFees.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
