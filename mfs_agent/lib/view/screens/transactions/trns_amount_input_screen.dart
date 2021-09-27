@@ -74,7 +74,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
           SpaceHorizontalMedium(),
           Container(
             child: Image.network(controller.selectedCompany.iconSource,
-                height: 40, fit: BoxFit.fitHeight),
+                height: 40, width: 40, fit: BoxFit.contain),
           ),
         ],
       );

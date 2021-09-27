@@ -200,8 +200,6 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               //     RegExp(r'(^(\+8801|8801|01|008801))[1|3-9]{1}(\d){8}')),
             ],
             onChange: (val) {
-              // controller.submitPressed = false;
-              // if (!controller.submitPressed) {
               if (controller
                   .formKey.currentState.fields['notificationNumber'].hasError) {
                 controller.formKey.currentState.fields['notificationNumber']
@@ -210,13 +208,6 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     .didChange(val);
                 controller.update();
               }
-              // .validate(clearCustomError: true);
-              // }
-              // controller.formErrorText = '';
-              // controller.update();
-              // final fields = controller.formKey.currentState.fields;
-              // controller.formKey.currentState
-              //     .patchValue({'notificationNumber': ''});
             },
             validator: (value) {
               if (value == null || value.trim() == "") {
@@ -287,6 +278,15 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             inputFormatters: [
               FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
             ],
+            onChange: (val) {
+              if (controller
+                  .formKey.currentState.fields['policyNumber'].hasError) {
+                controller.formKey.currentState.fields['policyNumber'].reset();
+                controller.formKey.currentState.fields['policyNumber']
+                    .didChange(val);
+                controller.update();
+              }
+            },
             validator: (value) {
               if (value == null || value.trim() == "")
                 return "required".tr;
@@ -325,11 +325,21 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
                   ],
+                  onChange: (val) {
+                    if (controller.formKey.currentState
+                        .fields['notificationNumber'].hasError) {
+                      controller
+                          .formKey.currentState.fields['notificationNumber']
+                          .reset();
+                      controller
+                          .formKey.currentState.fields['notificationNumber']
+                          .didChange(val);
+                      controller.update();
+                    }
+                  },
                   validator: (value) {
                     if (value == null || value.trim() == "")
                       return "required".tr;
-                    else if (value.length != 11)
-                      return "invalid_phone_message".tr;
                     else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
                       return "invalid_phone_message".tr;
                     else
