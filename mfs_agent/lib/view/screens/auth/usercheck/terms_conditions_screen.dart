@@ -45,8 +45,10 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    return SafeArea(child:
-        GetBuilder<UserStatusController>(builder: (userStatusController) {
+    return SafeArea(
+        child: GetBuilder<UserStatusController>(initState: (_) {
+      Get.find<UserStatusController>().agreedToTerms = false;
+    }, builder: (userStatusController) {
       return Scaffold(
         resizeToAvoidBottomInset: false,
         bottomNavigationBar: BottomWidget(
