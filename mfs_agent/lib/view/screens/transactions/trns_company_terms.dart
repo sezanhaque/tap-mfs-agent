@@ -15,8 +15,6 @@ import 'package:mfs_agent/view/commonComponents/header_underlined.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
 class TrnsCompanyTermsScreen extends StatelessWidget {
-  bool _initialized = false;
-
   Widget conmapyHeaderInfo(TrnsController controller) => Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -77,7 +75,6 @@ class TrnsCompanyTermsScreen extends StatelessWidget {
                           top: 30),
                       child: FormBuilder(
                         autovalidateMode: AutovalidateMode.disabled,
-                        key: controller.formKey,
                         child: Column(
                           children: [
                             getHeaderInfo(controller),
@@ -134,9 +131,10 @@ class TrnsCompanyTermsScreen extends StatelessWidget {
                     child: FooterButton(
                         title: 'next'.tr,
                         onPress: isTermsChecked
-                            ? () => Get.toNamed(
-                                RouteHelper.getTrnsInfoInputScreen(
-                                    int.parse(Get.parameters['trnsType'])))
+                            ? () {
+                                Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
+                                    int.parse(Get.parameters['trnsType'])));
+                              }
                             : null),
                   ),
                 ],

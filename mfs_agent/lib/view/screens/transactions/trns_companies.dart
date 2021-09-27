@@ -33,7 +33,7 @@ class TrnsCompaniesScreen extends StatelessWidget {
       controller.nextPageFromCompanies();
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.Insurance.index) {
-      showTermsAndConditionDialog();
+      showTermsAndConditionDialog(controller);
     }
   }
 
@@ -69,62 +69,58 @@ class TrnsCompaniesScreen extends StatelessWidget {
     );
   }
 
-  showTermsAndConditionDialog() {
+  showTermsAndConditionDialog(TrnsController controller) {
     Get.dialog(
-        WillPopScope(
-          onWillPop: () {},
-          child: AppDialog(
-            child: Center(
-              child: (Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text("terms_and_conditions".tr),
-                  SpaceVerticalMedium(),
-                  RichText(
-                    text: new TextSpan(
-                      // Note: Styles for TextSpans must be explicitly defined.
-                      // Child text spans will inherit styles from parent
-                      style: new TextStyle(
-                        fontSize: 14.0,
-                        color: Colors.black,
-                      ),
-                      children: <TextSpan>[
-                        TextSpan(text: 'By proceeding, you agree to the '),
-                        TextSpan(
-                          text: 'Terms & Conditions.',
-                          style: new TextStyle(color: PrimaryColor),
-                          recognizer: new TapGestureRecognizer()
-                            ..onTap = () {
-                              Get.back();
-                              Get.toNamed(RouteHelper.getTrnsCompanyTermsScreen(
-                                  int.parse(Get.parameters['trnsType'])));
-                            },
-                        ),
-                      ],
+        AppDialog(
+          onClose: () => Get.back(),
+          child: Center(
+            child: (Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text("terms_and_conditions".tr),
+                SpaceVerticalMedium(),
+                RichText(
+                  text: new TextSpan(
+                    text: 'By proceeding, you agree to the ',
+                    style: new TextStyle(
+                      fontSize: 14.0,
+                      color: Colors.black,
                     ),
-                  ),
-                  // Text('By proceeding, you agree to the Terms & Conditions'),
-                  SpaceVerticalMedium(),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      GestureDetector(
-                          onTap: () => Get.back(), child: ButtonSecondary()),
-                      SpaceHorizontalSmall(),
-                      GestureDetector(
-                          onTap: () {
+                    children: <TextSpan>[
+                      TextSpan(
+                        text: 'Terms & Conditions.',
+                        style: new TextStyle(color: PrimaryColor),
+                        recognizer: new TapGestureRecognizer()
+                          ..onTap = () {
                             Get.back();
-                            Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
+
+                            Get.toNamed(RouteHelper.getTrnsCompanyTermsScreen(
                                 int.parse(Get.parameters['trnsType'])));
                           },
-                          child: ButtonPrimary())
+                      ),
                     ],
                   ),
-                  SpaceVerticalMedium(),
-                ],
-              )),
-            ),
+                ),
+                SpaceVerticalMedium(),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    GestureDetector(
+                        onTap: () => Get.back(), child: ButtonSecondary()),
+                    SpaceHorizontalSmall(),
+                    GestureDetector(
+                        onTap: () {
+                          Get.back();
+                          Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
+                              int.parse(Get.parameters['trnsType'])));
+                        },
+                        child: ButtonPrimary())
+                  ],
+                ),
+                SpaceVerticalMedium(),
+              ],
+            )),
           ),
         ),
         barrierDismissible: false);

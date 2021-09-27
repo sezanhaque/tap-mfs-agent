@@ -24,7 +24,7 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   TrnsController({@required this.trnsRepo});
-  final formKey = GlobalKey<FormBuilderState>();
+  GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
   List<NidServiceModel> _nidServices;
   CompanyModel selectedCompany;
   int noOfMonths;
@@ -440,6 +440,7 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   void resetCompanyValues() {
+    isLoading = false;
     ErrorMessage = '';
     recipientPhoneNumberController.text = '';
     recipientShortName.text = '';
