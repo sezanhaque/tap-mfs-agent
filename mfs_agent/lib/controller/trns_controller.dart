@@ -240,16 +240,10 @@ class TrnsController extends GetxController implements GetxService {
 
   void updateSelectedBillUserType(value) {
     selectedBillUserType = value;
-    if (selectedBillUserType == BillUserType.Self.index) {
-      recipientPhoneNumberController.text = "01727262490";
-    } else {
+    if (selectedBillUserType != BillUserType.Self.index) {
       recipientPhoneNumberController.text = "";
     }
     update();
-
-    print(formKey.currentState.fields);
-    // if (selectedBillUserType == BillUserType.Other.index)
-    //   formKey.currentState.fields['notificationNumber'].requestFocus();
   }
 
   void updateCorrectionType(int value) {
