@@ -4,7 +4,7 @@ import 'package:mfs_agent/data/api/api_client.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class BillPayRepo {
+class TrnsRepo {
   final ApiClient apiClient;
   final SharedPreferences sharedPreferences;
 
@@ -12,7 +12,7 @@ class BillPayRepo {
     return sharedPreferences.getString(AppConstants.TOKEN) ?? "";
   }
 
-  BillPayRepo({@required this.sharedPreferences, @required this.apiClient});
+  TrnsRepo({@required this.sharedPreferences, @required this.apiClient});
 
   Future<Response> getNidServicesList() async {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
@@ -94,6 +94,26 @@ class BillPayRepo {
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
+  Future<Response> insurancePaymentSubmit(
+      {int policyNo,
+      String code,
+      double amount,
+      String pin,
+      String notificationNumber}) async {
+    var body = {
+      "policyNo": policyNo,
+      "code": code,
+      "amount": amount,
+      "pin": pin,
+      "notificationNumber": notificationNumber
+    };
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.postData(AppConstants.INSURANCE_PAYMENT, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
   String getUserMobile() {
     return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER) ?? "";
   }
@@ -123,6 +143,16 @@ class BillPayRepo {
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
     return await apiClient.getData(
       AppConstants.GET_INSTITUTIONS,
+      headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'},
+    );
+  }
+
+  Future<Response> getInsuranceCompanies() async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phoneNumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.getData(
+      AppConstants.GET_INSURANCE_COMPANIES,
       headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'},
     );
   }

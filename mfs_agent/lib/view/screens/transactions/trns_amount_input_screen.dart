@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/controller/billpay_controller.dart';
+import 'package:mfs_agent/controller/trns_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
@@ -56,13 +56,38 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
           ),
         ],
       );
+  Widget insuranceHeaderInfo(TrnsController controller) => Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Text(
+            "to".tr + ': ',
+            style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+          ),
+          SpaceHorizontalMedium(),
+          Expanded(
+            child: Text(
+              controller.selectedCompany.description,
+              style: TextStyle(color: SubTextColor),
+            ),
+          ),
+          SpaceHorizontalMedium(),
+          Container(
+            child: Image.network(controller.selectedCompany.iconSource,
+                height: 40, width: 40, fit: BoxFit.contain),
+          ),
+        ],
+      );
 
-  Widget getHeaderInfo({payload}) {
+  Widget getHeaderInfo({payload, TrnsController controller}) {
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
       return nidHeaderInfo();
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.CashIn.index)) {
       return cashInHeaderInfo(payload['recipientNumber']);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Insurance.index)) {
+      return insuranceHeaderInfo(controller);
     }
   }
 
@@ -116,7 +141,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                       getHeaderInfo(payload: {
                         'recipientNumber':
                             controller.recipientPhoneNumberController.text
-                      }),
+                      }, controller: controller),
                       SpaceVerticalMedium(),
                       Container(
                         height: 176,
