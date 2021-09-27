@@ -62,18 +62,18 @@ class CustomerRegCircularSuccessScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          CustomIconButton(
-                            icon: Icons.arrow_back,
-                            onPressed: () {
-                              Navigator.pop(context);
-                            },
-                          ),
-                        ],
-                      ),
+                      // Row(
+                      //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      //   crossAxisAlignment: CrossAxisAlignment.center,
+                      //   children: [
+                      //     CustomIconButton(
+                      //       icon: Icons.arrow_back,
+                      //       onPressed: () {
+                      //         Navigator.pop(context);
+                      //       },
+                      //     ),
+                      //   ],
+                      // ),
                       SizedBox(
                         height: 60,
                       ),
