@@ -224,43 +224,57 @@ class HomeScreen extends StatelessWidget {
                     SizedBox(
                       height: 20,
                     ),
-                    Container(
-                      height: .2,
-                      color: SubTextColor,
+                    GridRow(
+                      text1: 'টপ আপ',
+                      text2: 'পেমেন্ট',
+                      color1: GridColor4,
+                      color2: GridColor2,
+                      path1: ImageConstants.topup,
+                      path2: ImageConstants.bill_pay,
+                      onTap1: () {
+                        //todo add click listener
+                      },
+                      onTap2: () {
+                        Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
+                      },
                     ),
-                    SizedBox(
-                      height: 20,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SmallerGridUnit(
-                          text: 'ফান্ড ট্রান্সফার',
-                          color: GridColor5,
-                          path: ImageConstants.fundtransfer,
-                          onTap: () {
-                            //todo add click listener
-                          },
-                        ),
-                        SmallerGridUnit(
-                          text: 'টপ আপ',
-                          color: GridColor6,
-                          path: ImageConstants.topup,
-                          onTap: () {
-                            //todo add click listener
-                          },
-                        ),
-                        SmallerGridUnit(
-                          text: 'অ্যাড মানি',
-                          color: GridColor7,
-                          path: ImageConstants.add_money,
-                          onTap: () {
-                            //todo add click listener
-                          },
-                        ),
-                      ],
-                    ),
+                    // Container(
+                    //   height: .2,
+                    //   color: SubTextColor,
+                    // ),
+                    // SizedBox(
+                    //   height: 20,
+                    // ),
+                    // Row(
+                    //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    //   crossAxisAlignment: CrossAxisAlignment.start,
+                    //   children: [
+                    //     SmallerGridUnit(
+                    //       text: 'ফান্ড ট্রান্সফার',
+                    //       color: GridColor5,
+                    //       path: ImageConstants.fundtransfer,
+                    //       onTap: () {
+                    //         //todo add click listener
+                    //       },
+                    //     ),
+                    //     SmallerGridUnit(
+                    //       text: 'টপ আপ',
+                    //       color: GridColor6,
+                    //       path: ImageConstants.topup,
+                    //       onTap: () {
+                    //         //todo add click listener
+                    //       },
+                    //     ),
+                    //     SmallerGridUnit(
+                    //       text: 'অ্যাড মানি',
+                    //       color: GridColor7,
+                    //       path: ImageConstants.add_money,
+                    //       onTap: () {
+                    //         //todo add click listener
+                    //       },
+                    //     ),
+                    //],
+                    //),
                   ],
                 ),
               ),
