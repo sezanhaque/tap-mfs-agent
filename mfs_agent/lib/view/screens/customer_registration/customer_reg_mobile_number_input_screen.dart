@@ -6,6 +6,7 @@ import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/confirm_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
@@ -16,8 +17,9 @@ import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
 class CustomerRegMobileNumberInputScreen extends StatelessWidget {
   final String regType;
 
-  const CustomerRegMobileNumberInputScreen(this.regType, {Key key})
-      : super(key: key);
+  CustomerRegMobileNumberInputScreen(this.regType, {Key key}) : super(key: key);
+
+  bool isError = false;
 
   @override
   Widget build(BuildContext context) {
@@ -26,46 +28,46 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
       child: GetBuilder<CustomerOnboardingController>(
         builder: (onboardController) {
           return Scaffold(
-            resizeToAvoidBottomInset: false,
-            bottomNavigationBar: BottomWidget(
-              children: [
-                Padding(
-                  padding: EdgeInsets.only(
-                      bottom: SizeConfig.screenHeight * FooterTextPadding),
-                  child: !onboardController.isLoading
-                      ? FooterButton(
-                          title: 'next'.tr,
-                          onPress: () {
-                            if (onboardController.isMobileNumberValid()) {
-                              onboardController
-                                  .checkUserStatus(
-                                      onboardController
-                                          .customerMobileNumber.value,
-                                      "")
-                                  .then((status) async {
-                                if (status.isSuccess) {
-                                  if (onboardController.isExistingUser)
-                                    Get.dialog(ConfirmDialog(
-                                      text: 'number_already_used_message'.tr,
-                                    ));
-                                  else
-                                    Get.toNamed(
-                                      RouteHelper
-                                          .getCustomerRegOperatorSelectionRoute(
-                                        regType,
-                                      ),
-                                    );
-                                } else {
-                                  showCustomSnackBar(status.message);
-                                }
-                              });
-                            }
-                          },
-                        )
-                      : Center(child: CircularProgressIndicator()),
-                ),
-              ],
-            ),
+            resizeToAvoidBottomInset: true,
+            // bottomNavigationBar: BottomWidget(
+            //   children: [
+            //     Padding(
+            //       padding: EdgeInsets.only(
+            //           bottom: SizeConfig.screenHeight * FooterTextPadding),
+            //       child: !onboardController.isLoading
+            //           ? FooterButton(
+            //               title: 'next'.tr,
+            //               onPress: () {
+            //                 if (onboardController.isMobileNumberValid()) {
+            //                   onboardController
+            //                       .checkUserStatus(
+            //                           onboardController
+            //                               .customerMobileNumber.value,
+            //                           "")
+            //                       .then((status) async {
+            //                     if (status.isSuccess) {
+            //                       if (onboardController.isExistingUser)
+            //                         Get.dialog(ConfirmDialog(
+            //                           text: 'number_already_used_message'.tr,
+            //                         ));
+            //                       else
+            //                         Get.toNamed(
+            //                           RouteHelper
+            //                               .getCustomerRegOperatorSelectionRoute(
+            //                             regType,
+            //                           ),
+            //                         );
+            //                     } else {
+            //                       showCustomSnackBar(status.message);
+            //                     }
+            //                   });
+            //                 }
+            //               },
+            //             )
+            //           : Center(child: CircularProgressIndicator()),
+            //     ),
+            //   ],
+            // ),
             body: Container(
                 child: Padding(
               padding: EdgeInsets.only(
@@ -74,49 +76,65 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                 top: 20,
               ),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CustomIconButton(
-                    icon: Icons.arrow_back,
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                  ),
-                  SizedBox(
-                    height: 20,
-                  ),
-                  Text(
-                    'enter_customer_wallet_number'.tr,
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w300),
-                  ),
-                  SizedBox(
-                    height: 20,
-                  ),
-                  FormBuilder(
-                    autovalidateMode: AutovalidateMode.always,
-                    child: ShadowedTextField(
-                      ctrl: onboardController.customerMobileNumberController,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
-                        LengthLimitingTextInputFormatter(11),
-                      ],
-                      validator: (value) {
-                        if (value == null || value.trim() == "")
-                          return "required".tr;
-                        else if (value.length != 11)
-                          return "invalid_phone_message".tr;
-                        else
-                          return null;
-                      },
-                      hintText: 'mobile_number'.tr,
-                      onChange: (text) {
-                        onboardController.customerMobileNumber.value = text;
-                      },
-                    ),
-                  ),
-                  SizedBox(
-                    height: 15,
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomIconButton(
+                        icon: Icons.arrow_back,
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
+                      ),
+                      SizedBox(
+                        height: 20,
+                      ),
+                      Text(
+                        'enter_customer_wallet_number'.tr,
+                        style: TextStyle(
+                            fontSize: 20, fontWeight: FontWeight.w300),
+                      ),
+                      SizedBox(
+                        height: 20,
+                      ),
+                      FormBuilder(
+                        autovalidateMode: AutovalidateMode.onUserInteraction,
+                        child: ShadowedTextField(
+                          maxLength: 11,
+                          ctrl:
+                              onboardController.customerMobileNumberController,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                          ],
+                          isError: isError,
+                          validator: (value) {
+                            if (value.length >= 11 &&
+                                !AppConstants.BD_PHONE_REGEX.hasMatch(value)) {
+                              isError = true;
+                              return "mobile_number_error_msg".tr;
+                            } else {
+                              isError = false;
+                              return null;
+                            }
+                          },
+                          autofocus: false,
+                          hintText: '01XXXXXXXXX', //'mobile_number'.tr,
+                          keyboardType: TextInputType.number,
+                          onChange: (text) {
+                            onboardController.customerMobileNumber.value = text;
+
+                            if (text.length == 11)
+                              FocusScope.of(context)
+                                  .requestFocus(new FocusNode());
+                          },
+                        ),
+                      ),
+                      SizedBox(
+                        height: 15,
+                      ),
+                    ],
                   ),
                   // Obx(
                   //   () => onboardController.shouldShowError.value
@@ -129,6 +147,48 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                   //         )
                   //       : SizedBox(height: 10),
                   // ),
+                  Padding(
+                    padding: EdgeInsets.only(
+                        bottom: SizeConfig.screenHeight * FooterTextPadding),
+                    child: !onboardController.isLoading
+                        ? FooterButton(
+                            title: 'next'.tr,
+                            onPress: onboardController
+                                        .customerMobileNumber.value.length ==
+                                    11
+                                ? () {
+                                    if (onboardController
+                                        .isMobileNumberValid()) {
+                                      onboardController
+                                          .checkUserStatus(
+                                              onboardController
+                                                  .customerMobileNumber.value,
+                                              "")
+                                          .then((status) async {
+                                        if (status.isSuccess) {
+                                          if (onboardController.isExistingUser)
+                                            Get.dialog(ConfirmDialog(
+                                              text:
+                                                  'number_already_used_message'
+                                                      .tr,
+                                            ));
+                                          else
+                                            Get.toNamed(
+                                              RouteHelper
+                                                  .getCustomerRegOperatorSelectionRoute(
+                                                regType,
+                                              ),
+                                            );
+                                        } else {
+                                          showCustomSnackBar(status.message);
+                                        }
+                                      });
+                                    }
+                                  }
+                                : null,
+                          )
+                        : Center(child: CircularProgressIndicator()),
+                  ),
                 ],
               ),
             )),
