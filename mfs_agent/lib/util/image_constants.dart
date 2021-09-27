@@ -60,4 +60,5 @@ class ImageConstants {
   static const TRNS_ALERT = "assets/icons/tap_trns_alert.svg";
   static const COPY = "assets/icons/ic_copy.svg";
   static const INSURANCE = "assets/icons/tap_insurance.svg";
+  static const ELECTRICITY = "assets/icons/tap_electricity.svg";
 }

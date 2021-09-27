@@ -186,6 +186,7 @@
   "transaction_id_copied" : "Transaction ID copied.",
   "insurance" : "ইনস্যুরেন্স",
   "insurance_payment" : "Insurance Payment",
-  "policy_number" : "Policy Number"
+  "policy_number" : "Policy Number",
+  "electric_bill" : "Electric Bill"
 
 }

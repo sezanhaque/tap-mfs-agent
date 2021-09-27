@@ -16,13 +16,6 @@ import 'package:mfs_agent/view/screens/transactions/trns_submit_screen.dart';
 class TrnsController extends GetxController implements GetxService {
   final TrnsRepo trnsRepo;
 
-  @override
-  void onInit() {
-    print('HomePageController initialized $_billType');
-    // fetchBalance();
-    // checkBalanceAndFetchCharges();
-  }
-
   TrnsController({@required this.trnsRepo});
   GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
   List<NidServiceModel> _nidServices;
@@ -36,7 +29,6 @@ class TrnsController extends GetxController implements GetxService {
   double walletBanance = 0;
 
   String userPinInput;
-  int _billType;
   NidServiceModel selectedCorrectionType;
   TextEditingController recipientPhoneNumberController =
       new TextEditingController(text: "");
@@ -151,7 +143,26 @@ class TrnsController extends GetxController implements GetxService {
       return fetchInstitutions();
     } else if (trnsType == TrnsType.Insurance.index) {
       return fetchInsuranceCompanies();
+    } else if (trnsType == TrnsType.DescoPrepaid.index) {
+      return fetchDescoPrepaidCompanues();
     }
+  }
+
+  Future<List<CompanyModel>> fetchDescoPrepaidCompanues() async {
+    if (!isLoading) {
+      isLoading = true;
+      update();
+    }
+    Response response = await trnsRepo.getBillInstitutions();
+    if (response.statusCode == 200) {
+      companies = List<CompanyModel>.from(
+          response.body.map((e) => CompanyModel.fromJson(e)).toList());
+    } else {
+      ErrorMessage = 'Something went wrong';
+    }
+    isLoading = false;
+    update();
+    return companies;
   }
 
   Future<List<CompanyModel>> fetchInstitutions() async {
