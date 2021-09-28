@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
@@ -37,7 +38,8 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
                 color: PrimaryColor,
               ),
               onPressed: () {
-                Navigator.pop(context);
+                //Navigator.pop(context);
+                Get.back();
               },
             )
           : null,
