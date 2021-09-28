@@ -126,12 +126,24 @@ class TrnsCompaniesScreen extends StatelessWidget {
         barrierDismissible: false);
   }
 
+  String getHeaderText() {
+    int trnsType = int.parse(Get.parameters['trnsType']);
+    if (trnsType == TrnsType.Institution.index) {
+      return "all_institutions".tr;
+    } else if (trnsType == TrnsType.Insurance.index) {
+      return "all_companies".tr;
+    } else if (trnsType == TrnsType.DescoPrepaid.index) {
+      return "all_organizations".tr;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     return SafeArea(
       child: GetBuilder<TrnsController>(
         initState: (_) {
+          Get.find<TrnsController>().resetValues();
           Get.find<TrnsController>().isLoading = true;
           Get.find<TrnsController>()
               .fetchCompanies(int.parse(Get.parameters['trnsType']));
@@ -156,7 +168,7 @@ class TrnsCompaniesScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             HeaderUnderlined(
-                                title: "institution_bill".tr,
+                                title: getHeaderText(),
                                 textColor: COLOR_INPUT_TEXT),
                             SpaceVerticalMedium(),
                             ListView.builder(

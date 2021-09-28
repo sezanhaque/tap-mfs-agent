@@ -18,6 +18,7 @@ import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class TrnsSubmitScreen extends StatelessWidget {
+  TextEditingController pinCodeController = new TextEditingController(text: "");
   Widget getTransactionSummary(controller) {
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
       return getNidTransactionSummary(controller);
@@ -280,10 +281,10 @@ class TrnsSubmitScreen extends StatelessWidget {
 
     Get.dialog(
         WillPopScope(
-          onWillPop: () => controller.backToHome(),
+          onWillPop: () => controller.backToHome(controller),
           child: AppDialog(
             isDismissible: false,
-            onClose: () => controller.backToHome(),
+            onClose: () => controller.backToHome(controller),
             child: Container(
               child: LayoutBuilder(
                 builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
@@ -330,7 +331,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                       Expanded(
                         child: Container(
                           child: GestureDetector(
-                            onTap: () => controller.backToHome(),
+                            onTap: () => controller.backToHome(controller),
                             child: Column(
                               children: [
                                 Expanded(
@@ -365,11 +366,27 @@ class TrnsSubmitScreen extends StatelessWidget {
         barrierDismissible: false);
   }
 
+  void resetThisPage(TrnsController controller) {
+    controller.isLoading = false;
+    controller.ErrorMessage = '';
+    controller.pinValid = false;
+    pinCodeController.clear();
+  }
+
   void getErrorDialog(TrnsController controller, String errorText) {
     Get.dialog(
         WillPopScope(
-          onWillPop: () => controller.backToHome(),
+          onWillPop: () {
+            Get.back();
+            resetThisPage(controller);
+            controller.update();
+          },
           child: AppDialog(
+            onClose: () {
+              Get.back();
+              resetThisPage(controller);
+              controller.update();
+            },
             padding: EdgeInsets.only(top: 10),
             child: Container(
               child: Container(
@@ -399,7 +416,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                     SpaceVerticalMedium(),
                     GestureDetector(
                       onTap: () {
-                        controller.onTryAgainTap();
+                        controller.onTryAgainTap(pinCodeController);
                       },
                       child: CardWrap(
                         cardWidth: double.maxFinite,
@@ -432,10 +449,7 @@ class TrnsSubmitScreen extends StatelessWidget {
     return SafeArea(
         child: GetBuilder<TrnsController>(initState: (_) {
       TrnsController controller = Get.find<TrnsController>();
-      controller.isLoading = false;
-      controller.ErrorMessage = '';
-      controller.pinValid = false;
-      controller.userPinInput = '';
+      resetThisPage(controller);
     }, builder: (controller) {
       return Scaffold(
         bottomNavigationBar: Padding(
@@ -533,6 +547,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                           ),
                           SpaceVerticalMedium(),
                           PinCodeTextField(
+                            controller: pinCodeController,
                             obscureText: true,
                             appContext: context,
                             length: 4,
@@ -561,14 +576,15 @@ class TrnsSubmitScreen extends StatelessWidget {
                             // controller: ctrl1,
                             onCompleted: (v) {
                               print("Completed");
-                              controller.userPinInput = v;
                               controller.pinValid = true;
                               controller.update();
                             },
                             onChanged: (value) {
+                              // if (value.length == 4) {
+                              //   controller.pinValid = true;
+                              // }
                               print(value);
                               controller.pinValid = false;
-                              controller.userPinInput = value;
                             },
                             beforeTextPaste: (text) {
                               print("Allowing to paste $text");

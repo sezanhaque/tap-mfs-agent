@@ -193,5 +193,9 @@
   "nid_empty_error": "Please enter NID number!",
   "occupation_empty_error": "Please enter occupation!",
   "mobile_number_hint": "01XXXXXXXXX",
-  "electric_bill" : "বৈদ্যুতিক বিল"
+  "electric_bill" : "বৈদ্যুতিক বিল",
+  "all_institutions" : "All Institutions",
+  "all_companies" : "All Companies",
+  "all_organizations" : "All Organizations"
+
 }
