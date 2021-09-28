@@ -83,7 +83,7 @@ class TechnicalErrorScreen extends StatelessWidget {
                       CustomIconButton(
                         icon: Icons.arrow_back,
                         onPressed: () {
-                          Navigator.pop(context);
+                          Get.back();
                         },
                       ),
                     ],

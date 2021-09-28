@@ -81,7 +81,7 @@ class _CustomerRegOperatorSelectionScreenState
                 CustomIconButton(
                   icon: Icons.arrow_back,
                   onPressed: () {
-                    Navigator.pop(context);
+                    Get.back();
                   },
                 ),
                 SizedBox(

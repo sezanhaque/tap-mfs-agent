@@ -7,7 +7,6 @@ import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
-import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
@@ -43,7 +42,7 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                       CustomIconButton(
                         icon: Icons.arrow_back,
                         onPressed: () {
-                          Navigator.pop(context);
+                          Get.back();
                         },
                       ),
                       SizedBox(
@@ -89,7 +88,7 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                             }
                           },
                           autofocus: false,
-                          hintText: '01XXXXXXXXX', //'mobile_number'.tr,
+                          hintText: 'mobile_number_hint'.tr,
                           keyboardType: TextInputType.number,
                           onChange: (text) {
                             userStatusController.mobileNumber.value = text;

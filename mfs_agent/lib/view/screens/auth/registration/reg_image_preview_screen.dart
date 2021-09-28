@@ -133,7 +133,7 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                                   icon: Icons.arrow_back,
                                   color: Colors.white,
                                   onPressed: () {
-                                    Navigator.pop(context);
+                                    Get.back();
                                   },
                                 ),
                               ],

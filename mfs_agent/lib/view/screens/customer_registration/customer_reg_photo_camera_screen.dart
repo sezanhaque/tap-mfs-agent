@@ -106,7 +106,7 @@ class _CustomerRegPhotoCameraScreenState
                       icon: Icons.arrow_back,
                       color: Colors.white,
                       onPressed: () {
-                        Navigator.pop(context);
+                        Get.back();
                       },
                     ),
                   ),
@@ -218,10 +218,10 @@ class _CustomerRegPhotoCameraScreenState
         int newHeight =
             ImageUtil.getNewHeight(_initialHeight, capturedImage.width);
 
-        if(originX + newWidth > capturedImage.height)
+        if (originX + newWidth > capturedImage.height)
           newWidth = capturedImage.height - originX;
 
-        if(originY + newHeight > capturedImage.width)
+        if (originY + newHeight > capturedImage.width)
           newHeight = capturedImage.width - originY;
 
         File croppedFile = await FlutterNativeImage.cropImage(
