@@ -192,5 +192,7 @@
   "gender_empty_error": "Please enter gender!",
   "nid_empty_error": "Please enter NID number!",
   "occupation_empty_error": "Please enter occupation!",
-  "mobile_number_hint": "01XXXXXXXXX"
+  "mobile_number_hint": "01XXXXXXXXX",
+  "electric_bill" : "Electric Bill"
+
 }

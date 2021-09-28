@@ -16,13 +16,6 @@ import 'package:mfs_agent/view/screens/transactions/trns_submit_screen.dart';
 class TrnsController extends GetxController implements GetxService {
   final TrnsRepo trnsRepo;
 
-  @override
-  void onInit() {
-    print('HomePageController initialized $_billType');
-    // fetchBalance();
-    // checkBalanceAndFetchCharges();
-  }
-
   TrnsController({@required this.trnsRepo});
   GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
   List<NidServiceModel> _nidServices;
@@ -36,7 +29,6 @@ class TrnsController extends GetxController implements GetxService {
   double walletBanance = 0;
 
   String userPinInput;
-  int _billType;
   NidServiceModel selectedCorrectionType;
   TextEditingController recipientPhoneNumberController =
       new TextEditingController(text: "");
@@ -151,7 +143,26 @@ class TrnsController extends GetxController implements GetxService {
       return fetchInstitutions();
     } else if (trnsType == TrnsType.Insurance.index) {
       return fetchInsuranceCompanies();
+    } else if (trnsType == TrnsType.DescoPrepaid.index) {
+      return fetchDescoPrepaidCompanues();
     }
+  }
+
+  Future<List<CompanyModel>> fetchDescoPrepaidCompanues() async {
+    if (!isLoading) {
+      isLoading = true;
+      update();
+    }
+    Response response = await trnsRepo.getBillInstitutions();
+    if (response.statusCode == 200) {
+      companies = List<CompanyModel>.from(
+          response.body.map((e) => CompanyModel.fromJson(e)).toList());
+    } else {
+      ErrorMessage = 'Something went wrong';
+    }
+    isLoading = false;
+    update();
+    return companies;
   }
 
   Future<List<CompanyModel>> fetchInstitutions() async {
@@ -229,16 +240,10 @@ class TrnsController extends GetxController implements GetxService {
 
   void updateSelectedBillUserType(value) {
     selectedBillUserType = value;
-    if (selectedBillUserType == BillUserType.Self.index) {
-      recipientPhoneNumberController.text = "01727262490";
-    } else {
+    if (selectedBillUserType != BillUserType.Self.index) {
       recipientPhoneNumberController.text = "";
     }
     update();
-
-    print(formKey.currentState.fields);
-    // if (selectedBillUserType == BillUserType.Other.index)
-    //   formKey.currentState.fields['notificationNumber'].requestFocus();
   }
 
   void updateCorrectionType(int value) {
@@ -374,6 +379,7 @@ class TrnsController extends GetxController implements GetxService {
         pin: base64.encode(utf8.encode(userPinInput)));
     Get.back();
     if (response.statusCode == 200) {
+      ErrorMessage = '';
       // await checkBalanceAndFetchCharges();
       that.getSuccessDialog(this, {});
     } else if (response.statusCode == 400) {
@@ -390,6 +396,7 @@ class TrnsController extends GetxController implements GetxService {
 
   void gotoNextScreen() {
     if (formKey.currentState != null && formKey.currentState.validate()) {
+      amountTextController.text = '';
       if (Get.parameters['trnsType'] == TrnsType.NIDFees.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();

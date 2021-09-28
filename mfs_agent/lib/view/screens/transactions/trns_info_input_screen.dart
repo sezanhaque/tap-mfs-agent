@@ -87,6 +87,15 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               else
                 return null;
             },
+            onChange: (val) {
+              if (controller
+                  .formKey.currentState.fields['nidNumber'].hasError) {
+                controller.formKey.currentState.fields['nidNumber'].reset();
+                controller.formKey.currentState.fields['nidNumber']
+                    .didChange(val);
+                controller.update();
+              }
+            },
             ctrl: controller.nidNumberTextController,
             hintText: "nid_number".tr,
           ),
@@ -94,6 +103,18 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           ShadowedDropDownField(
             validator: FormBuilderValidators.required(context,
                 errorText: "required".tr),
+            onChange: (val) {
+              controller.updateCorrectionType(int.parse(val));
+
+              if (controller.formKey.currentState.fields['serviceTypeSelector']
+                  .hasError) {
+                controller.formKey.currentState.fields['serviceTypeSelector']
+                    .reset();
+                controller.formKey.currentState.fields['serviceTypeSelector']
+                    .didChange(val);
+                controller.update();
+              }
+            },
             formControlName: 'serviceTypeSelector',
             // value: regController.regOtherInfo.shopType,
             list: List<DropdownMenuItem<String>>.from(controller.getNidServices
@@ -106,9 +127,6 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     ))),
             hintText: 'correction_type'.tr,
             keyboardType: TextInputType.name,
-            onChange: (value) {
-              controller.updateCorrectionType(int.parse(value));
-            },
           ),
           SpaceVerticalMedium(),
           LayoutBuilder(
@@ -139,11 +157,21 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
                   ],
+                  onChange: (val) {
+                    if (controller.formKey.currentState
+                        .fields['notificationNumber'].hasError) {
+                      controller
+                          .formKey.currentState.fields['notificationNumber']
+                          .reset();
+                      controller
+                          .formKey.currentState.fields['notificationNumber']
+                          .didChange(val);
+                      controller.update();
+                    }
+                  },
                   validator: (value) {
                     if (value == null || value.trim() == "")
                       return "required".tr;
-                    else if (value.length != 11)
-                      return "invalid_phone_message".tr;
                     else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
                       return "invalid_phone_message".tr;
                     else
@@ -272,12 +300,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         children: [
           SpaceVerticalMedium(),
           ShadowedTextField(
-            keyboardType: TextInputType.number,
+            keyboardType: TextInputType.text,
             isError: controller.checkFieldHasError('policyNumber'),
             formControlName: 'policyNumber',
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
-            ],
             onChange: (val) {
               if (controller
                   .formKey.currentState.fields['policyNumber'].hasError) {

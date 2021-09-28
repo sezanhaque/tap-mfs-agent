@@ -183,7 +183,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                 fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
           ),
           Text(
-            "NID Number: ${controller.recipientPhoneNumberController.text}",
+            "NID Number: ${controller.nidNumberTextController.text}",
             style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
           ),
           Text(
@@ -429,7 +429,14 @@ class TrnsSubmitScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    return SafeArea(child: GetBuilder<TrnsController>(builder: (controller) {
+    return SafeArea(
+        child: GetBuilder<TrnsController>(initState: (_) {
+      TrnsController controller = Get.find<TrnsController>();
+      controller.isLoading = false;
+      controller.ErrorMessage = '';
+      controller.pinValid = false;
+      controller.userPinInput = '';
+    }, builder: (controller) {
       return Scaffold(
         bottomNavigationBar: Padding(
           padding: const EdgeInsets.only(
