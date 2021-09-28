@@ -18,7 +18,7 @@ class ImageConstants {
   static const String offer = 'assets/image/offer.png';
 
   static const String qrcode = 'assets/image/qrcode.png';
-  static const String scan_qr = 'assets/image/scan_qr.png';
+  static const String scan_qr = 'assets/image/scan_qr.svg';
 
   static const String add_money = 'assets/image/addmoney.png';
   static const String bill_pay = 'assets/image/billpay.png';
@@ -61,4 +61,5 @@ class ImageConstants {
   static const COPY = "assets/icons/ic_copy.svg";
   static const INSURANCE = "assets/icons/tap_insurance.svg";
   static const ELECTRICITY = "assets/icons/tap_electricity.svg";
+  static const PERSON = "assets/icons/tap_person_logo.svg";
 }

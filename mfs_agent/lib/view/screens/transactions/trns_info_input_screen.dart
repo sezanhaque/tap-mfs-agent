@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/trns_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
@@ -197,37 +198,8 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SpaceVerticalMedium(),
-          Center(
-            child: Text(
-              "scan_qr_code".tr,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          SpaceVerticalExtraLarge(),
-          Container(
-            alignment: Alignment(0, 0),
-            height: 163,
-            child: GestureDetector(
-              onTap: () async {
-                controller.recipientPhoneNumberController.text =
-                    await Get.to(QrReaderScreen());
-                controller.update();
-              },
-              child: Image(
-                image: AssetImage(ImageConstants.scan_qr),
-              ),
-            ),
-          ),
-          SpaceVerticalExtraLarge(),
-          Center(
-            child: Text(
-              "or".tr,
-              style: TextStyle(color: SubTextColor),
-              textAlign: TextAlign.center,
-            ),
-          ),
-          SpaceVerticalMedium(),
           ShadowedTextField(
+            suffixIconPath: ImageConstants.PERSON,
             isError: controller.checkFieldHasError('notificationNumber'),
             formControlName: 'notificationNumber',
             maxLength: 11,
@@ -256,7 +228,37 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             },
             ctrl: controller.recipientPhoneNumberController,
             hintText: "customer_mobile_number".tr,
-          )
+          ),
+          SpaceVerticalExtraLarge(),
+          Center(
+            child: Text(
+              "or".tr,
+              style: TextStyle(color: SubTextColor),
+              textAlign: TextAlign.center,
+            ),
+          ),
+          SpaceVerticalExtraLarge(),
+          Container(
+            alignment: Alignment(0, 0),
+            height: 163,
+            child: GestureDetector(
+                onTap: () async {
+                  controller.recipientPhoneNumberController.text =
+                      await Get.to(QrReaderScreen());
+                  controller.update();
+                },
+                child: SvgPicture.asset(
+                  ImageConstants.scan_qr,
+                  fit: BoxFit.scaleDown,
+                )),
+          ),
+          SpaceVerticalMedium(),
+          Center(
+            child: Text(
+              "scan_qr_code".tr,
+              textAlign: TextAlign.center,
+            ),
+          ),
         ],
       );
   Widget institutionFormFields(TrnsController controller, context) => Column(

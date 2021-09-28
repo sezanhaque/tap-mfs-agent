@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 
@@ -98,9 +99,13 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
                     color: ErrorColor,
                   )
                 : widget.suffixIconPath != null
-                    ? Image(
-                        image: AssetImage(widget.suffixIconPath),
+                    ? SvgPicture.asset(
+                        widget.suffixIconPath,
+                        fit: BoxFit.scaleDown,
                       )
+                    // Image(
+                    //             image: AssetImage(widget.suffixIconPath),
+                    //           )
                     : SizedBox.shrink(),
           ),
           onChanged: widget.onChange ?? formFieldOnChange,
