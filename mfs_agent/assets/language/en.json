@@ -179,14 +179,17 @@
   "short_name": "Short Name",
   "number_of_months": "Number of Months",
   "slide_to_pay": "Slide to pay",
-
-  "text_send_money_easily" : "টাকা পাঠান সহজেই",
-  "text_pay_our_merchants" : "Pay at our participating merchants.",
-  "text_start" : "শুরু করুন",
-  "congratulations" : "Congratulations!",
-  "transaction_number" : "Transaction number",
-  "transaction_id_copied" : "Transaction ID copied.",
-  "insurance" : "Insurance",
-  "insurance_payment" : "Insurance Payment",
-  "policy_number" : "Policy Number"
+  "text_send_money_easily": "টাকা পাঠান সহজেই",
+  "text_pay_our_merchants": "Pay at our participating merchants.",
+  "text_start": "শুরু করুন",
+  "congratulations": "Congratulations!",
+  "transaction_number": "Transaction number",
+  "transaction_id_copied": "Transaction ID copied.",
+  "insurance": "Insurance",
+  "insurance_payment": "Insurance Payment",
+  "policy_number": "Policy Number",
+  "name_empty_error": "Please enter name!",
+  "gender_empty_error": "Please enter gender!",
+  "nid_empty_error": "Please enter NID number!",
+  "occupation_empty_error": "Please enter occupation!"
 }
