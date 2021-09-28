@@ -10,6 +10,7 @@ import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/customer_onboarding_repo.dart';
 import 'package:mfs_agent/models/nid_info_model.dart';
 import 'package:mfs_agent/models/reg_other_info_model.dart';
+import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/date_time_util.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 
@@ -289,5 +290,25 @@ class CustomerOnboardingController extends GetxController
 
   bool isPinValid() {
     return pin.value != null && pin.value.length == 4;
+  }
+
+  bool isOtherInputsValid(String regType) {
+    if (name.isBlank) {
+      showCustomSnackBar('name_empty_error'.tr);
+      return false;
+    }
+    if (gender.isBlank) {
+      showCustomSnackBar('gender_empty_error'.tr);
+      return false;
+    }
+    if (occupation.isBlank) {
+      showCustomSnackBar('occupation_empty_error'.tr);
+      return false;
+    }
+    if (regType == AppConstants.REG_PAPER_KYC && nid.isBlank) {
+      showCustomSnackBar('nid_empty_error'.tr);
+      return false;
+    }
+    return true;
   }
 }

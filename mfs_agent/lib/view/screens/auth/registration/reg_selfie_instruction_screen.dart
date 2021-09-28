@@ -51,7 +51,7 @@ class RegSelfieInstructionScreen extends StatelessWidget {
                       CustomIconButton(
                         icon: Icons.arrow_back,
                         onPressed: () {
-                          Navigator.pop(context);
+                          Get.back();
                         },
                       ),
                       TitleText(

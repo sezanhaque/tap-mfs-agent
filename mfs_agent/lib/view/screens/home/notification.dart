@@ -33,7 +33,7 @@ class Notifications extends StatelessWidget {
                         icon: Icons.arrow_back,
                         color: PrimaryColor,
                         onPressed: () {
-                          Navigator.pop(context);
+                          Get.back();
                         },
                       ),
                       TitleText(

@@ -37,31 +37,34 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                       FooterButton(
                         title: 'next'.tr,
                         onPress: () {
-                          if (regType == AppConstants.REG_E_KYC)
-                            Get.toNamed(
-                              RouteHelper.getCustomerRegPinInputRoute(),
-                            );
-                          else {
-                            onboardController
-                                .registerCustomer(regType)
-                                .then((status) async {
-                              if (status.isSuccess) {
-                                Get.toNamed(
-                                  RouteHelper
-                                      .getCustomerRegFirstStepCompleteRoute(
-                                    regType,
-                                  ),
-                                );
-                              } else {
-                                Get.toNamed(
-                                  RouteHelper.getTechnicalErrorRoute(
-                                    'customer_reg_first_step_failed_msg'.tr,
-                                    'please_try_again'.tr,
-                                    AppConstants.FROM_CUSTOMER_REG_PAPER_KYC,
-                                  ),
-                                );
-                              }
-                            });
+                          if (onboardController.isOtherInputsValid(regType)) {
+                            if (isPaperKyc(regType)) {
+                              //this is for paper kyc, not used for now
+                              onboardController
+                                  .registerCustomer(regType)
+                                  .then((status) async {
+                                if (status.isSuccess) {
+                                  Get.toNamed(
+                                    RouteHelper
+                                        .getCustomerRegFirstStepCompleteRoute(
+                                      regType,
+                                    ),
+                                  );
+                                } else {
+                                  Get.toNamed(
+                                    RouteHelper.getTechnicalErrorRoute(
+                                      'customer_reg_first_step_failed_msg'.tr,
+                                      'please_try_again'.tr,
+                                      AppConstants.FROM_CUSTOMER_REG_PAPER_KYC,
+                                    ),
+                                  );
+                                }
+                              });
+                            } else {
+                              Get.toNamed(
+                                RouteHelper.getCustomerRegPinInputRoute(),
+                              );
+                            }
                           }
                         },
                       ),

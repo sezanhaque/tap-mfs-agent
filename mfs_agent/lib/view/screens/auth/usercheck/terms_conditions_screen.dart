@@ -45,8 +45,10 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    return SafeArea(child:
-        GetBuilder<UserStatusController>(builder: (userStatusController) {
+    return SafeArea(
+        child: GetBuilder<UserStatusController>(initState: (_) {
+      Get.find<UserStatusController>().agreedToTerms = false;
+    }, builder: (userStatusController) {
       return Scaffold(
         resizeToAvoidBottomInset: false,
         bottomNavigationBar: BottomWidget(
@@ -64,7 +66,7 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
                     userStatusController.checkUserStatus().then((status) async {
                       if (status.isSuccess) {
                         if (userStatusController.shouldGoToRegistration)
-                          Get.offAllNamed(RouteHelper.getPinInputForRegRoute());
+                          Get.toNamed(RouteHelper.getPinInputForRegRoute());
                         else
                           Get.offAllNamed(
                             RouteHelper.getSignInRoute(
@@ -95,7 +97,7 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
                 CustomIconButton(
                   icon: Icons.arrow_back,
                   onPressed: () {
-                    Navigator.pop(context);
+                    Get.back();
                   },
                 ),
                 SizedBox(

@@ -26,8 +26,10 @@ class _CustomerRegTermsConditionsScreenState
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    return SafeArea(child:
-        GetBuilder<CustomerOnboardingController>(builder: (onboardController) {
+    return SafeArea(
+        child: GetBuilder<CustomerOnboardingController>(initState: (_) {
+      Get.find<CustomerOnboardingController>().agreedToTerms = false;
+    }, builder: (onboardController) {
       return Scaffold(
         resizeToAvoidBottomInset: false,
         bottomNavigationBar: BottomWidget(
@@ -67,7 +69,7 @@ class _CustomerRegTermsConditionsScreenState
                 CustomIconButton(
                   icon: Icons.arrow_back,
                   onPressed: () {
-                    Navigator.pop(context);
+                    Get.back();
                   },
                 ),
                 SizedBox(

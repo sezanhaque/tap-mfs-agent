@@ -6,7 +6,6 @@ import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
@@ -87,8 +86,9 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                               CustomIconButton(
                                 icon: Icons.arrow_back,
                                 onPressed: () {
-                                  SystemChannels.platform
-                                      .invokeMethod('SystemNavigator.pop');
+                                  // SystemChannels.platform
+                                  //     .invokeMethod('SystemNavigator.pop');
+                                  Get.back();
                                 },
                               ),
                               SizedBox(
@@ -141,8 +141,7 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                                       keyboardType: TextInputType.number,
                                       boxShadows: [ShadowMedium],
                                       //errorAnimationController: errorController,
-                                      controller:
-                                          TextEditingController(), //ctrl1,
+                                      controller: TextEditingController(),
                                       onCompleted: (v) {
                                         print("Completed");
                                       },

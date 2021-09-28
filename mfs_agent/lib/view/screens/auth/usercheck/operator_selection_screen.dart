@@ -71,7 +71,7 @@ class _OperatorSelectionScreenState extends State<OperatorSelectionScreen> {
                 CustomIconButton(
                   icon: Icons.arrow_back,
                   onPressed: () {
-                    Navigator.pop(context);
+                    Get.back();
                   },
                 ),
                 SizedBox(

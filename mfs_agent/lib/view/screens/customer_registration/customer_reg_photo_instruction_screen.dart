@@ -53,7 +53,7 @@ class CustomerRegPhotoInstructionScreen extends StatelessWidget {
                       CustomIconButton(
                         icon: Icons.arrow_back,
                         onPressed: () {
-                          Navigator.pop(context);
+                          Get.back();
                         },
                       ),
                       TitleText(
