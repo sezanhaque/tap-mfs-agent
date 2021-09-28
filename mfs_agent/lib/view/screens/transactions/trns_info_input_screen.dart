@@ -183,6 +183,15 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               : SizedBox.shrink(),
         ],
       );
+  formFieldOnChange(String value, String formControlName) {
+    TrnsController controller = Get.find<TrnsController>();
+    if (controller.formKey.currentState.fields[formControlName].hasError) {
+      controller.formKey.currentState.fields[formControlName].reset();
+      controller.formKey.currentState.fields[formControlName].didChange(value);
+      controller.update();
+    }
+  }
+
   Widget cashInFormFields(TrnsController controller, context) => Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -256,9 +265,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         children: [
           SpaceVerticalMedium(),
           ShadowedTextField(
+            formKey: controller.formKey,
             keyboardType: TextInputType.text,
-            isError: controller.checkFieldHasError('recipientSortName'),
-            formControlName: 'recipientSortName',
+            isError: controller.checkFieldHasError('recipientId'),
+            formControlName: 'recipientId',
             validator: (value) {
               if (value == null || value.trim() == "")
                 return "required".tr;
@@ -270,6 +280,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           ),
           SpaceVerticalMedium(),
           ShadowedTextField(
+            formKey: controller.formKey,
             inputFormatters: [BlacklistingTextInputFormatter(RegExp(r'\s'))],
             isError: controller.checkFieldHasError('recipientShortName'),
             formControlName: 'recipientShortName',

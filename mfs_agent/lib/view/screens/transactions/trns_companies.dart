@@ -10,7 +10,6 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/models/companyModel.dart';
 import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/card.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
@@ -227,41 +226,41 @@ class TrnsCompaniesScreen extends StatelessWidget {
                                   );
                                 }),
                             SpaceVerticalMedium(),
-                            HeaderUnderlined(
-                                title: "institution_bill".tr,
-                                textColor: COLOR_INPUT_TEXT),
-                            SpaceVerticalMedium(),
-                            SingleChildScrollView(
-                              scrollDirection: Axis.horizontal,
-                              child: Row(
-                                  children: List.generate(10, (index) {
-                                return Padding(
-                                  padding: const EdgeInsets.only(right: 10),
-                                  child: BillInfoCard(
-                                    width: (SizeConfig.screenWidth) / 3,
-                                    date: "24 feb 2021",
-                                    color: Colors.blue,
-                                    headerIconPath: ImageConstants.fundtransfer,
-                                    title: "Cool",
-                                    subTitle: "Very Nice",
-                                    amount: 9000.00,
-                                    description: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          "Power Lever: 9000",
-                                          style: TextStyle(
-                                              fontSize: Dimensions
-                                                  .FONT_SIZE_EXTRA_SMALL),
-                                        ),
-                                        Text("Race: Sayan")
-                                      ],
-                                    ),
-                                  ),
-                                );
-                              })),
-                            )
+                            // HeaderUnderlined(
+                            //     title: "institution_bill".tr,
+                            //     textColor: COLOR_INPUT_TEXT),
+                            // SpaceVerticalMedium(),
+                            // SingleChildScrollView(
+                            //   scrollDirection: Axis.horizontal,
+                            //   child: Row(
+                            //       children: List.generate(10, (index) {
+                            //     return Padding(
+                            //       padding: const EdgeInsets.only(right: 10),
+                            //       child: BillInfoCard(
+                            //         width: (SizeConfig.screenWidth) / 3,
+                            //         date: "24 feb 2021",
+                            //         color: Colors.blue,
+                            //         headerIconPath: ImageConstants.fundtransfer,
+                            //         title: "Cool",
+                            //         subTitle: "Very Nice",
+                            //         amount: 9000.00,
+                            //         description: Column(
+                            //           crossAxisAlignment:
+                            //               CrossAxisAlignment.start,
+                            //           children: [
+                            //             Text(
+                            //               "Power Lever: 9000",
+                            //               style: TextStyle(
+                            //                   fontSize: Dimensions
+                            //                       .FONT_SIZE_EXTRA_SMALL),
+                            //             ),
+                            //             Text("Race: Sayan")
+                            //           ],
+                            //         ),
+                            //       ),
+                            //     );
+                            //   })),
+                            // )
                           ],
                         ),
                       ),

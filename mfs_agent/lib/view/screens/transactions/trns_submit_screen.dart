@@ -139,7 +139,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           ? Row(
               children: [
                 InfoCell(
-                    title: "টtransaction_number".tr,
+                    title: "transaction_number".tr,
                     text: "${payload['trxId']}",
                     enableCopy: true),
                 SpaceHorizontalMedium(),
@@ -275,16 +275,19 @@ class TrnsSubmitScreen extends StatelessWidget {
     if (Get.parameters['trnsType'] == TrnsType.CashIn.index.toString())
       descText =
           '৳ ${controller.amountTextController.text} টাকা ট্রান্সফার সফলভাবে সম্পন্ন হয়েছে';
-    else
+    else if (Get.parameters['trnsType'] == TrnsType.Insurance.index.toString())
+      descText =
+          "৳ ${controller.amountTextController.text} টাকার Insurance পেমেন্ট সফলভাবে গৃহীত হয়েছে";
+    else if (Get.parameters['trnsType'] == TrnsType.NIDFees.index.toString())
       descText =
           "৳ ${controller.amountTextController.text} টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
 
     Get.dialog(
         WillPopScope(
-          onWillPop: () => controller.backToHome(controller),
+          onWillPop: () => controller.backToHome(),
           child: AppDialog(
             isDismissible: false,
-            onClose: () => controller.backToHome(controller),
+            onClose: () => controller.backToHome(),
             child: Container(
               child: LayoutBuilder(
                 builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
@@ -326,12 +329,12 @@ class TrnsSubmitScreen extends StatelessWidget {
                       SpaceVerticalMedium(),
                       ...getTransactionAmountInfoCells(
                           controller: controller, payload: payload),
-                      ...getTransactionAmountInfoCells(
-                          controller: controller, payload: payload),
+                      // ...getTransactionAmountInfoCells(
+                      //     controller: controller, payload: payload),
                       Expanded(
                         child: Container(
                           child: GestureDetector(
-                            onTap: () => controller.backToHome(controller),
+                            onTap: () => controller.backToHome(),
                             child: Column(
                               children: [
                                 Expanded(

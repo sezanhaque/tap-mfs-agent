@@ -31,6 +31,11 @@ class ApiClient extends GetConnect implements GetxService {
             url: Uri.parse(
                 'http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT/tuitionPayment'));
         return newRequest;
+      } else if (request.url.toString().contains('/insurancePayment')) {
+        var newRequest = request.copyWith(
+            url: Uri.parse(
+                'http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT/insurancePayment'));
+        return newRequest;
       }
       return request;
     });

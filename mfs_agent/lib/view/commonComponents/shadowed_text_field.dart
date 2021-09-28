@@ -18,9 +18,11 @@ class ShadowedTextField extends StatefulWidget {
   String suffixIconPath;
   String labelText;
   String errorText;
+  GlobalKey<FormBuilderState> formKey = null;
   int maxLength;
   List<TextInputFormatter> inputFormatters;
   ShadowedTextField({
+    this.formKey,
     this.hintText,
     this.onChange,
     this.ctrl,
@@ -44,6 +46,17 @@ class ShadowedTextField extends StatefulWidget {
 }
 
 class _ShadowedTextFieldState extends State<ShadowedTextField> {
+  formFieldOnChange(String value) {
+    if (widget.formKey != null &&
+        widget.formKey.currentState.fields[widget.formControlName].hasError) {
+      widget.formKey.currentState.fields[widget.formControlName].reset();
+      widget.formKey.currentState.fields[widget.formControlName]
+          .didChange(value);
+      widget.isError = false;
+      setState(() {});
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -90,7 +103,7 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
                       )
                     : SizedBox.shrink(),
           ),
-          onChanged: widget.onChange,
+          onChanged: widget.onChange ?? formFieldOnChange,
         ),
       ],
     );
