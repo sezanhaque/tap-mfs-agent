@@ -117,8 +117,8 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
                 horizontal: TextfieldHorizontalPadding),
             focusedBorder: TextFieldInputBorder(),
             enabledBorder: TextFieldInputBorder(),
-            focusedErrorBorder: TextFieldInputBorder(),
-            errorBorder: TextFieldInputBorder(),
+            focusedErrorBorder: TextFieldInputBorder(color: ErrorColor),
+            errorBorder: TextFieldInputBorder(color: ErrorColor),
             suffixIcon: getSuffixIcon()
                 ? Icon(
                     Icons.error,
@@ -127,8 +127,8 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
                 : widget.suffixIconPath != null
                     ? GestureDetector(
                         onTap: () {
-
-                          if(widget.suffixIconOnTap!=null)widget.suffixIconOnTap();
+                          if (widget.suffixIconOnTap != null)
+                            widget.suffixIconOnTap();
                         },
                         child: SvgPicture.asset(
                           widget.suffixIconPath,
