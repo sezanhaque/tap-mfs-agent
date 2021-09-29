@@ -385,11 +385,12 @@ class TrnsSubmitScreen extends StatelessWidget {
             controller.update();
           },
           child: AppDialog(
-            onClose: () {
-              Get.back();
-              resetThisPage(controller);
-              controller.update();
-            },
+            // onClose: () {
+            //   Get.back();
+            //   resetThisPage(controller);
+            //   controller.update();
+            // },
+            isDismissible: false,
             padding: EdgeInsets.only(top: 10),
             child: Container(
               child: Container(
@@ -419,7 +420,9 @@ class TrnsSubmitScreen extends StatelessWidget {
                     SpaceVerticalMedium(),
                     GestureDetector(
                       onTap: () {
-                        controller.onTryAgainTap(pinCodeController);
+                        Get.back();
+                        resetThisPage(controller);
+                        controller.update();
                       },
                       child: CardWrap(
                         cardWidth: double.maxFinite,

@@ -64,7 +64,9 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                 SpaceVerticalMedium(),
                 Text(
                   "billing_information".tr,
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                      fontWeight: FontWeight.bold),
                 ),
                 SpaceVerticalMedium(),
                 Container(
