@@ -19,8 +19,10 @@ class ShadowedTextField extends StatefulWidget {
   String suffixIconPath;
   String labelText;
   String errorText;
+  Function suffixIconOnTap;
   GlobalKey<FormBuilderState> formKey = null;
   int maxLength;
+  bool obscureText;
   List<TextInputFormatter> inputFormatters;
   ShadowedTextField({
     this.formKey,
@@ -29,7 +31,7 @@ class ShadowedTextField extends StatefulWidget {
     this.ctrl,
     this.focusNode,
     this.keyboardType = TextInputType.number,
-    this.isError = false,
+    this.isError = null,
     this.canEdit = true,
     this.autofocus = false,
     this.validator,
@@ -39,6 +41,8 @@ class ShadowedTextField extends StatefulWidget {
     this.maxLength,
     this.labelText,
     this.errorText,
+    this.obscureText = false,
+    this.suffixIconOnTap,
     Key key,
   }) : super(key: key);
 
@@ -55,6 +59,28 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
           .didChange(value);
       widget.isError = false;
       setState(() {});
+    }
+  }
+
+  bool checkFieldHasError() {
+    if (widget.formKey != null && widget.formControlName != null) {
+      if (widget.formKey.currentState != null &&
+          widget.formKey.currentState.fields != null &&
+          widget.formKey.currentState.fields
+              .containsKey(widget.formControlName)) {
+        return widget
+            .formKey?.currentState?.fields[widget.formControlName]?.hasError;
+      }
+    }
+
+    return false;
+  }
+
+  bool getSuffixIcon() {
+    if (widget.isError == null) {
+      return checkFieldHasError();
+    } else {
+      return widget.isError;
     }
   }
 
@@ -75,7 +101,7 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
           keyboardType: widget.keyboardType,
           cursorColor: Colors.black,
           style: TextFieldTextStyle,
-          obscureText: false,
+          obscureText: widget.obscureText,
           enabled: widget.canEdit,
           readOnly: !widget.canEdit,
           decoration: InputDecoration(
@@ -93,15 +119,21 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
             enabledBorder: TextFieldInputBorder(),
             focusedErrorBorder: TextFieldInputBorder(),
             errorBorder: TextFieldInputBorder(),
-            suffixIcon: widget.isError
+            suffixIcon: getSuffixIcon()
                 ? Icon(
                     Icons.error,
                     color: ErrorColor,
                   )
                 : widget.suffixIconPath != null
-                    ? SvgPicture.asset(
-                        widget.suffixIconPath,
-                        fit: BoxFit.scaleDown,
+                    ? GestureDetector(
+                        onTap: () {
+
+                          if(widget.suffixIconOnTap!=null)widget.suffixIconOnTap();
+                        },
+                        child: SvgPicture.asset(
+                          widget.suffixIconPath,
+                          fit: BoxFit.scaleDown,
+                        ),
                       )
                     // Image(
                     //             image: AssetImage(widget.suffixIconPath),
