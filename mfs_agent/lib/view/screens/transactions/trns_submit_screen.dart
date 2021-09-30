@@ -239,6 +239,12 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
         ],
       );
+  void resetThisPage(TrnsController controller) {
+    controller.isLoading = false;
+    controller.ErrorMessage = '';
+    controller.pinValid = false;
+    pinCodeController.clear();
+  }
 
   void getProcessingDialog() {
     Get.dialog(
@@ -367,13 +373,6 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
         ),
         barrierDismissible: false);
-  }
-
-  void resetThisPage(TrnsController controller) {
-    controller.isLoading = false;
-    controller.ErrorMessage = '';
-    controller.pinValid = false;
-    pinCodeController.clear();
   }
 
   void getErrorDialog(TrnsController controller, String errorText) {

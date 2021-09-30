@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/data/model/response/response_model.dart';
+import 'package:mfs_agent/controller/user_status_controller.dart';
 import 'package:mfs_agent/data/repository/menu_repo.dart';
+import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PinChangeController extends GetxController implements GetxService {
@@ -17,21 +18,33 @@ class PinChangeController extends GetxController implements GetxService {
 
   bool get isLoading => _isLoading;
 
-  Future<ResponseModel> pinUpdate(currentPin, newPin) async {
+  Future<void> pinUpdate(currentPin, newPin) async {
     _isLoading = true;
     update();
+
+    showProcessingDialog(bodyText: 'confirming_new_pin'.tr);
     Response response = await menuRepo.pinUpdate(currentPin, newPin);
-    ResponseModel responseModel;
     if (response.statusCode == 200) {
-      responseModel =
-          ResponseModel(true, response?.body["message"] ?? "Successful");
+      Get.back();
+      showMessageDialog(
+        isError: false,
+        message: 'pin_change_success_message'.tr,
+        footerText: 'sign_in'.tr,
+        // onClose: () => logout()
+      );
     } else if (response.statusCode == 400) {
-      responseModel = ResponseModel(false, response?.body["message"]);
+      Get.back();
+      showMessageDialog(isError: true, message: 'pin_change_error_message'.tr);
     } else {
-      responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
+      showMessageDialog(
+          isError: true, message: response?.statusText ?? "Failed!");
     }
     _isLoading = false;
     update();
-    return responseModel;
+  }
+
+  void logout() {
+    UserStatusController controller = Get.find<UserStatusController>();
+    controller.logout();
   }
 }

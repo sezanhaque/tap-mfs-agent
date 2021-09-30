@@ -208,5 +208,10 @@
   "invalid_email_error": "Invalid email address!",
   "trade_licence_number_error": "Enter trade licence number!",
   "nominee_name": "নমিনির নাম",
-  "relation_with_nominee": "নমিনির সাথে রিলেশন"
+  "relation_with_nominee": "নমিনির সাথে রিলেশন",
+  "pin_change_success_message": "আপনার পিন নাম্বার পরিবর্তনের অনুরোধ সফলভাবে গৃহীত হয়েছে।",
+  "confirming_new_pin": "Confirming New PIN",
+  "pin_change_error_message": "আপনার দেওয়া পিন নাম্বারটি সঠিক নয়। অনুগ্রহ করে সঠিক পিন নাম্বার দিন।",
+  "try_again": "Try again"
+
 }

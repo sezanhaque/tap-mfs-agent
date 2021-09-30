@@ -10,7 +10,6 @@ import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/common_appbar.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
 
@@ -82,19 +81,10 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
                           setState(() {});
                           if (formKey.currentState != null &&
                               formKey.currentState.validate()) {
-                            pinController
-                                .pinUpdate(currentPinController.text,
-                                    newPinController.text)
-                                .then((status) async {
-                              if (status.isSuccess) {
-                                showCustomSnackBar("Successfully updated.");
-                              } else {
-                                showCustomSnackBar(status.message);
-                              }
-                            });
+                            pinController.pinUpdate(currentPinController.text,
+                                newPinController.text);
                           }
-                        },
-                      )
+                        })
                     : Center(child: CircularProgressIndicator()),
               ),
             ],
