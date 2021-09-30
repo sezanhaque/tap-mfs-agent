@@ -87,8 +87,7 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                               );
                             } else if (AppConstants.REG_IMAGE_TYPE_SHOP ==
                                 imageType) {
-                              Get.back();
-                              Get.back();
+                              Get.close(2);
                             }
                           },
                         ),
@@ -103,7 +102,8 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                           borderColor: PrimaryColor,
                           title: 'take_a_new_one'.tr,
                           onPress: () {
-                            Get.back();
+                            Get.offNamed(
+                                RouteHelper.getRegNidCameraRoute(imageType));
                           },
                         ),
                       ),
@@ -112,124 +112,143 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                 : SizedBox(
                     height: 30,
                   ),
-            body: !regController.isLoading
-                ? SingleChildScrollView(
-                    child: Container(
-                      child: Padding(
-                        padding: EdgeInsets.only(
-                          left: AppLeftPadding,
-                          right: AppRightPadding,
-                          top: 20,
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                CustomIconButton(
-                                  icon: Icons.arrow_back,
-                                  color: Colors.white,
-                                  onPressed: () {
-                                    Get.back();
-                                  },
-                                ),
-                              ],
-                            ),
-                            SizedBox(
-                              height: 20,
-                            ),
-                            TitleText(
-                              text: pageTitle,
-                              fontSize: 22,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
-                            SizedBox(
-                              height: 20,
-                            ),
-                            Container(
-                              height: AppConstants.REG_IMAGE_TYPE_SELFIE ==
-                                      imageType
-                                  ? SizeConfig.screenWidth - 160
-                                  : AppConstants.REG_IMAGE_TYPE_SHOP ==
-                                          imageType
-                                      ? (SizeConfig.screenWidth - 100) * .75
-                                      : (SizeConfig.screenWidth - 100) * .70,
-                              width: AppConstants.REG_IMAGE_TYPE_SELFIE ==
-                                      imageType
-                                  ? SizeConfig.screenWidth - 160
-                                  : SizeConfig.screenWidth - 100,
-                              decoration: BoxDecoration(
-                                border: Border.all(color: Colors.white),
-                                //color: Colors.red,
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(10)),
-                                image: DecorationImage(
-                                  image: FileImage(File(imagePath)),
-                                  fit: BoxFit.fitHeight,
+            body: WillPopScope(
+              onWillPop: () async {
+                onBackPressed();
+                return false;
+              },
+              child: !regController.isLoading
+                  ? SingleChildScrollView(
+                      child: Container(
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                            left: AppLeftPadding,
+                            right: AppRightPadding,
+                            top: 20,
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  CustomIconButton(
+                                    icon: Icons.arrow_back,
+                                    color: Colors.white,
+                                    onPressed: () {
+                                      onBackPressed();
+                                    },
+                                  ),
+                                ],
+                              ),
+                              SizedBox(
+                                height: 20,
+                              ),
+                              TitleText(
+                                text: pageTitle,
+                                fontSize: 22,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                              SizedBox(
+                                height: 20,
+                              ),
+                              Container(
+                                height: AppConstants.REG_IMAGE_TYPE_SELFIE ==
+                                        imageType
+                                    ? SizeConfig.screenWidth - 160
+                                    : AppConstants.REG_IMAGE_TYPE_SHOP ==
+                                            imageType
+                                        ? (SizeConfig.screenWidth - 100) * .75
+                                        : (SizeConfig.screenWidth - 100) * .70,
+                                width: AppConstants.REG_IMAGE_TYPE_SELFIE ==
+                                        imageType
+                                    ? SizeConfig.screenWidth - 160
+                                    : SizeConfig.screenWidth - 100,
+                                decoration: BoxDecoration(
+                                  border: Border.all(color: Colors.white),
+                                  //color: Colors.red,
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(10)),
+                                  image: DecorationImage(
+                                    image: FileImage(File(imagePath)),
+                                    fit: BoxFit.fitHeight,
+                                  ),
                                 ),
                               ),
-                            ),
-                            SizedBox(
-                              height: 20,
-                            ),
-                            TitleText(
-                              text: 'is_this_perfect'.tr,
-                              fontSize: 22,
-                              textAlign: TextAlign.center,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
-                            SizedBox(height: 20),
-                            TitleText(
-                              text: 'is_this_perfect_msg'.tr,
-                              fontSize: 14,
-                              textAlign: TextAlign.center,
-                              fontWeight: FontWeight.normal,
-                              color: Colors.white,
-                            ),
-                          ],
+                              SizedBox(
+                                height: 20,
+                              ),
+                              TitleText(
+                                text: 'is_this_perfect'.tr,
+                                fontSize: 22,
+                                textAlign: TextAlign.center,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                              SizedBox(height: 20),
+                              TitleText(
+                                text: 'is_this_perfect_msg'.tr,
+                                fontSize: 14,
+                                textAlign: TextAlign.center,
+                                fontWeight: FontWeight.normal,
+                                color: Colors.white,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                  )
-                : Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        SizedBox(
-                          height: 100,
-                        ),
-                        SizedBox(
-                          child: CircularProgressIndicator(
-                            strokeWidth: 8,
-                            color: PrimaryColor,
-                            value: null,
+                    )
+                  : Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          SizedBox(
+                            height: 100,
                           ),
-                          width: 200,
-                          height: 200,
-                        ),
-                        SizedBox(
-                          height: 100,
-                        ),
-                        Text(
-                          "agent_nid_being_verified".tr,
-                          style: TextStyle(
-                            fontSize: 18.0,
-                            color: Colors.white,
+                          SizedBox(
+                            child: CircularProgressIndicator(
+                              strokeWidth: 8,
+                              color: PrimaryColor,
+                              value: null,
+                            ),
+                            width: 200,
+                            height: 200,
                           ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
+                          SizedBox(
+                            height: 100,
+                          ),
+                          Text(
+                            "agent_nid_being_verified".tr,
+                            style: TextStyle(
+                              fontSize: 18.0,
+                              color: Colors.white,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
+            ),
           );
         },
       ),
     );
+  }
+
+  void onBackPressed() {
+    if (AppConstants.REG_IMAGE_TYPE_NID_FRONT == imageType) {
+      Get.offNamed(RouteHelper.getRegNidCameraRoute(imageType));
+    } else if (AppConstants.REG_IMAGE_TYPE_NID_BACK == imageType) {
+      Get.offNamed(RouteHelper.getRegNidCameraRoute(imageType));
+    } else if (AppConstants.REG_IMAGE_TYPE_SELFIE == imageType) {
+      Get.back();
+    } else if (AppConstants.REG_IMAGE_TYPE_SHOP == imageType) {
+      Get.back();
+    }
   }
 }
