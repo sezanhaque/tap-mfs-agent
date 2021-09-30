@@ -225,7 +225,8 @@ class RegistrationController extends GetxController implements GetxService {
         isUpazilaValid() &&
         isUnionValid() &&
         isContactNumberValid() &&
-        isTradeLicenceValid();
+        isTradeLicenceValid() &&
+        isEmailValid();
   }
 
   bool isShopNameValid() {
@@ -285,7 +286,8 @@ class RegistrationController extends GetxController implements GetxService {
   }
 
   bool isContactNumberValid() {
-    if (regOtherInfo.contactNumber.isBlank) {
+    if (regOtherInfo.contactNumber.isBlank ||
+        regOtherInfo.contactNumber.length != 11) {
       showCustomSnackBar('contact_number_error'.tr, isError: true);
       return false;
     }
@@ -298,5 +300,18 @@ class RegistrationController extends GetxController implements GetxService {
       return false;
     }
     return true;
+  }
+
+  bool isEmailValid() {
+    if (regOtherInfo.contactNumber.isBlank)
+      return true;
+    else {
+      if (regOtherInfo.email.isEmail)
+        return true;
+      else {
+        showCustomSnackBar('invalid_email_error'.tr, isError: true);
+        return false;
+      }
+    }
   }
 }

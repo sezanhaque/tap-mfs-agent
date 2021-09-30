@@ -204,6 +204,7 @@
   "district_selection_error": "Select district!",
   "upazilla_selection_error": "Select upazilla!",
   "union_selection_error": "Select union!",
-  "contact_number_error": "Enter contact number!",
+  "contact_number_error": "Invalid contact number!",
+  "invalid_email_error": "Invalid email address!",
   "trade_licence_number_error": "Enter trade licence number!"
 }
