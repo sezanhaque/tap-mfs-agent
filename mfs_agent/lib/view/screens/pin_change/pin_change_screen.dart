@@ -9,7 +9,7 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
-import 'package:mfs_agent/view/commonComponents/common_appbar.dart';
+import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
 
@@ -68,7 +68,8 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
     return SafeArea(
       child: GetBuilder<PinChangeController>(builder: (pinController) {
         return Scaffold(
-          appBar: CommonAppBar(text: "text_change_pin".tr),
+          appBar: CustomAppBar(title: "text_change_pin".tr),
+          // appBar: CommonAppBar(text: "text_change_pin".tr),
           bottomNavigationBar: BottomWidget(
             children: [
               Padding(

@@ -49,17 +49,17 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
               actions: <Widget>[
-                IconButton(
-                  padding: EdgeInsets.zero,
-                  icon: Icon(
-                    Icons.notifications_none,
-                    color: PrimaryColor,
-                  ),
-                  onPressed: () {
-                    Get.toNamed(RouteHelper.getNotificationRoute());
-                    //Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
-                  },
-                ),
+                // IconButton(
+                //   padding: EdgeInsets.zero,
+                //   icon: Icon(
+                //     Icons.notifications_none,
+                //     color: PrimaryColor,
+                //   ),
+                //   onPressed: () {
+                //     Get.toNamed(RouteHelper.getNotificationRoute());
+                //     //Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
+                //   },
+                // ),
                 IconButton(
                   padding: EdgeInsets.zero,
                   icon: Icon(
