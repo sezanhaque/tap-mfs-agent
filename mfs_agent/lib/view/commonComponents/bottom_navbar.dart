@@ -28,7 +28,7 @@ class BottomNavBar extends StatelessWidget {
                   padding: EdgeInsets.zero,
                   constraints: BoxConstraints(),
                   icon: SvgIcon(
-                    iconpath: ImageConstants.home,
+                    iconpath: ImageConstants.home_outlined,
                     color: currentTab == 0 ? Colors.black : Colors.grey,
                     height: 25,
                   ),
@@ -39,7 +39,7 @@ class BottomNavBar extends StatelessWidget {
                   padding: EdgeInsets.zero,
                   constraints: BoxConstraints(),
                   icon: SvgIcon(
-                    iconpath: ImageConstants.home,
+                    iconpath: ImageConstants.home_outlined,
                     color: currentTab == 1 ? Colors.black : Colors.grey,
                     height: 25,
                   ),
@@ -50,7 +50,7 @@ class BottomNavBar extends StatelessWidget {
                   padding: EdgeInsets.zero,
                   constraints: BoxConstraints(),
                   icon: SvgIcon(
-                    iconpath: ImageConstants.home,
+                    iconpath: ImageConstants.home_outlined,
                     color: currentTab == 2 ? Colors.black : Colors.grey,
                     height: 25,
                   ),

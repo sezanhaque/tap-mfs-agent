@@ -1,5 +1,6 @@
 class ImageConstants {
-  static const String home = 'assets/icons/home.svg';
+  static const String home_outlined = 'assets/icons/tap_home_outlined.svg';
+  static const String home_solid = 'assets/icons/tap_home_solid.svg';
   static const String lock = 'assets/image/lock.png';
   static const String logo_tap = 'assets/image/tap_logo.png';
   static const String logo_tap_gif = 'assets/logo/tap_logo_gif.gif';

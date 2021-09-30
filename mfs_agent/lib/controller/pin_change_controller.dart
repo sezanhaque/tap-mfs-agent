@@ -17,19 +17,7 @@ class PinChangeController extends GetxController implements GetxService {
 
   bool get isLoading => _isLoading;
 
-  var currentPinValid = false.obs;
-  var newPinValid = false.obs;
-  var confirmPinValid = false.obs;
-
-  var currentPinErrMsg = "".obs;
-  var newPinErrMsg = "".obs;
-  var confirmPinErrMsg = "".obs;
-
-  String confirmNewPin;
-  String currentPin;
-  String newPin;
-
-  Future<ResponseModel> pinUpdate() async {
+  Future<ResponseModel> pinUpdate(currentPin, newPin) async {
     _isLoading = true;
     update();
     Response response = await menuRepo.pinUpdate(currentPin, newPin);
@@ -37,6 +25,8 @@ class PinChangeController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       responseModel =
           ResponseModel(true, response?.body["message"] ?? "Successful");
+    } else if (response.statusCode == 400) {
+      responseModel = ResponseModel(false, response?.body["message"]);
     } else {
       responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
     }
@@ -44,26 +34,4 @@ class PinChangeController extends GetxController implements GetxService {
     update();
     return responseModel;
   }
-
-  bool isInputsValid(String pin, RxString errorMsg) {
-    // String pattern = r'\+?(88)?0?1[56789][0-9]{8}\b';
-    // RegExp regExp = new RegExp(pattern);
-
-    if (pin == null || pin.trim() == '' || pin.length != 4) {
-      errorMsg.value = "enter_a_valid_pin".tr;
-
-      return false;
-    } else {
-      errorMsg.value = '';
-      return true;
-    }
-  }
-
-// bool isLoggedIn() {
-//   return signInRepo.isLoggedIn();
-// }
-
-// String getUserToken() {
-//   return signInRepo.getUserToken();
-// }
 }
