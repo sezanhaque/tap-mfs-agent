@@ -6,14 +6,14 @@ import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/custom_raised_button.dart';
 
-class RegOnBoardingScreen extends StatefulWidget {
-  const RegOnBoardingScreen({Key key}) : super(key: key);
+class UserOnBoardingScreen extends StatefulWidget {
+  const UserOnBoardingScreen({Key key}) : super(key: key);
 
   @override
-  _RegOnBoardingScreenState createState() => _RegOnBoardingScreenState();
+  _UserOnBoardingScreenState createState() => _UserOnBoardingScreenState();
 }
 
-class _RegOnBoardingScreenState extends State<RegOnBoardingScreen> {
+class _UserOnBoardingScreenState extends State<UserOnBoardingScreen> {
   @override
   Widget build(BuildContext context) {
     Size windowSize = MediaQuery.of(context).size;
@@ -222,7 +222,7 @@ class _RegOnBoardingScreenState extends State<RegOnBoardingScreen> {
                 // onPressed: () => print('Login button pressed'),
                 // onPressed: callback,
                 onPressed: () {
-                  Get.toNamed(RouteHelper.getUserStatusRoute());
+                  Get.toNamed(RouteHelper.getUserMobileNumberInputRoute());
                   // SessionManager.setFirstTime(SessionManagerKeys.IS_FIRST_TIME, false);
                   // Navigator.pushReplacement(
                   //   context,

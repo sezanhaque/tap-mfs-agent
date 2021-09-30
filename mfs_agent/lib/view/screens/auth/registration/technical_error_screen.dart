@@ -38,11 +38,8 @@ class TechnicalErrorScreen extends StatelessWidget {
                   if (fromPage == AppConstants.FROM_REG_FIRST_STEP)
                     Get.offNamed(RouteHelper.getPinInputForRegRoute());
                   else if (fromPage == AppConstants.FROM_REG_SECOND_STEP)
-                    Get.offNamed(
-                      RouteHelper.getRegNidCameraRoute(
-                        AppConstants.REG_IMAGE_TYPE_NID_FRONT,
-                      ),
-                    );
+                    //close 4 pages and go back to Nid front capture screen
+                    Get.close(4);
                   else if (fromPage ==
                       AppConstants.FROM_CUSTOMER_REG_FIRST_STEP)
                     Get.offNamed(
@@ -50,10 +47,8 @@ class TechnicalErrorScreen extends StatelessWidget {
                     );
                   else if (fromPage ==
                       AppConstants.FROM_CUSTOMER_REG_SECOND_STEP) {
-                    Get.offNamed(
-                      RouteHelper.getCustomerRegNidCameraRoute(
-                          AppConstants.REG_IMAGE_TYPE_NID_FRONT),
-                    );
+                    //close 4 pages and go back to Nid front capture screen
+                    Get.close(4);
                   } else if (fromPage ==
                       AppConstants.FROM_CUSTOMER_REG_PAPER_KYC) {
                     Get.back();

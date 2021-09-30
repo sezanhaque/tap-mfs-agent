@@ -44,8 +44,8 @@ class RegNidInfoScreen extends StatelessWidget {
                         textColor: PrimaryColor,
                         color: Colors.white,
                         onPress: () {
-                          Get.offNamed(RouteHelper.getRegNidCameraRoute(
-                              AppConstants.REG_IMAGE_TYPE_NID_FRONT));
+                          //close 4 pages and go back to Nid front capture screen
+                          Get.close(4);
                         },
                       ),
                     ],
