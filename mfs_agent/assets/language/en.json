@@ -206,5 +206,7 @@
   "union_selection_error": "Select union!",
   "contact_number_error": "Invalid contact number!",
   "invalid_email_error": "Invalid email address!",
-  "trade_licence_number_error": "Enter trade licence number!"
+  "trade_licence_number_error": "Enter trade licence number!",
+  "nominee_name": "নমিনির নাম",
+  "relation_with_nominee": "নমিনির সাথে রিলেশন"
 }

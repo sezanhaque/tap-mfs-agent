@@ -244,73 +244,34 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                           onboardController.nidInfoModel.address = value;
                         },
                       ),
-
-                      // ShadowedTextField(
-                      //   ctrl: TextEditingController(
-                      //       text: 'House 10, Road 9, Dhanmondi, Dhaka'),
-                      //   keyboardType: TextInputType.name,
-                      //   onChange: null,
-                      // ),
-                      // SizedBox(
-                      //   height: 15,
-                      // ),
-                      // TitleText(
-                      //   text: 'লিঙ্গ',
-                      //   fontSize: 18,
-                      //   color: SubTextColor,
-                      // ),
-                      // Obx(
-                      //   () => ShadowedDropDownField(
-                      //     hintText: 'Select your gender',
-                      //     keyboardType: TextInputType.name,
-                      //     onChange: null,
-                      //   ),
-                      // ),
-                      // ShadowedDropDownField(
-                      //   hintText: 'Select your gender',
-                      //   keyboardType: TextInputType.name,
-                      //   onChange: null,
-                      // ),
-                      // SizedBox(
-                      //   height: 15,
-                      // ),
-                      // TitleText(
-                      //   text: 'নমিনির নাম',
-                      //   fontSize: 18,
-                      //   color: SubTextColor,
-                      // ),
-                      // Obx(
-                      //   () => ShadowedTextField(
-                      //     ctrl: TextEditingController(text: ''),
-                      //     keyboardType: TextInputType.name,
-                      //     onChange: null,
-                      //   ),
-                      // ),
-                      // ShadowedTextField(
-                      //   ctrl: TextEditingController(text: ''),
-                      //   keyboardType: TextInputType.name,
-                      //   onChange: null,
-                      // ),
-                      // SizedBox(
-                      //   height: 15,
-                      // ),
-                      // TitleText(
-                      //   text: 'নমিনির সাথে রিলেশন',
-                      //   fontSize: 18,
-                      //   color: SubTextColor,
-                      // ),
-                      // Obx(
-                      //   () => ShadowedTextField(
-                      //     ctrl: TextEditingController(text: ''),
-                      //     keyboardType: TextInputType.name,
-                      //     onChange: null,
-                      //   ),
-                      // ),
-                      // ShadowedTextField(
-                      //   ctrl: TextEditingController(text: ''),
-                      //   keyboardType: TextInputType.name,
-                      //   onChange: null,
-                      // ),
+                      SizedBox(
+                        height: 15,
+                      ),
+                      TitleText(
+                        text: 'nominee_name'.tr,
+                        fontSize: 18,
+                        color: SubTextColor,
+                      ),
+                      ShadowedTextField(
+                        keyboardType: TextInputType.name,
+                        onChange: (value) {
+                          onboardController.nominee = value;
+                        },
+                      ),
+                      SizedBox(
+                        height: 15,
+                      ),
+                      TitleText(
+                        text: 'relation_with_nominee'.tr,
+                        fontSize: 18,
+                        color: SubTextColor,
+                      ),
+                      ShadowedTextField(
+                        keyboardType: TextInputType.name,
+                        onChange: (value) {
+                          onboardController.nomineeRelation = value;
+                        },
+                      ),
                       SizedBox(
                         height: 15,
                       ),

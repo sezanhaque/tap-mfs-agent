@@ -33,7 +33,6 @@ class RegistrationCompleteScreen extends StatelessWidget {
                   child: FooterButton(
                     title: 'sign_in'.tr,
                     onPress: () {
-                      //todo user offAllNamed, toNamed used to avoid error
                       Get.offAllNamed(
                         RouteHelper.getSignInRoute(
                             regController.getUserMobileNumber()),
