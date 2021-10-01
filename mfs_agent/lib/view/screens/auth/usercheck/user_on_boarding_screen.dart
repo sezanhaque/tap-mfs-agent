@@ -89,7 +89,7 @@ class _UserOnBoardingScreenState extends State<UserOnBoardingScreen> {
                 children: [
                   Expanded(
                     //child: upperPart(context),
-                    flex: 2,
+                    //flex: 2,
                     child: Padding(
                       padding: EdgeInsets.only(bottom: 40),
                       child: Column(
@@ -131,10 +131,11 @@ class _UserOnBoardingScreenState extends State<UserOnBoardingScreen> {
                       ),
                     ),
                   ),
-                  Expanded(
-                    child: bottomPart(context),
-                    flex: 1,
-                  ),
+                  bottomPart(context),
+                  // Expanded(
+                  //   child: bottomPart(context),
+                  //   flex: 1,
+                  // ),
                 ],
               ),
             ),
@@ -218,18 +219,9 @@ class _UserOnBoardingScreenState extends State<UserOnBoardingScreen> {
               padding: EdgeInsets.symmetric(vertical: 30),
               width: double.infinity,
               child: RaisedButton(
-                elevation: 5,
-                // onPressed: () => print('Login button pressed'),
-                // onPressed: callback,
+                elevation: 2,
                 onPressed: () {
                   Get.toNamed(RouteHelper.getUserMobileNumberInputRoute());
-                  // SessionManager.setFirstTime(SessionManagerKeys.IS_FIRST_TIME, false);
-                  // Navigator.pushReplacement(
-                  //   context,
-                  //   MaterialPageRoute(builder: (context) {
-                  //     return CheckUserPage();
-                  //   }),
-                  // );
                 },
                 padding: EdgeInsets.all(15),
                 shape: RoundedRectangleBorder(
