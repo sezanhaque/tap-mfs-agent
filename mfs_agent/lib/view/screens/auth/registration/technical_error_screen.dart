@@ -37,22 +37,25 @@ class TechnicalErrorScreen extends StatelessWidget {
                 onPress: () {
                   if (fromPage == AppConstants.FROM_REG_FIRST_STEP)
                     Get.offNamed(RouteHelper.getPinInputForRegRoute());
-                  else if (fromPage == AppConstants.FROM_REG_SECOND_STEP)
-                    Get.offNamed(
+                  else if (fromPage == AppConstants.FROM_REG_SECOND_STEP) {
+                    Get.offNamedUntil(
                       RouteHelper.getRegNidCameraRoute(
                         AppConstants.REG_IMAGE_TYPE_NID_FRONT,
                       ),
+                      (route) => false,
                     );
-                  else if (fromPage ==
+                  } else if (fromPage ==
                       AppConstants.FROM_CUSTOMER_REG_FIRST_STEP)
                     Get.offNamed(
                       RouteHelper.getCustomerRegPinInputRoute(),
                     );
                   else if (fromPage ==
                       AppConstants.FROM_CUSTOMER_REG_SECOND_STEP) {
-                    Get.offNamed(
+                    Get.offNamedUntil(
                       RouteHelper.getCustomerRegNidCameraRoute(
-                          AppConstants.REG_IMAGE_TYPE_NID_FRONT),
+                        AppConstants.REG_IMAGE_TYPE_NID_FRONT,
+                      ),
+                          (route) => false,
                     );
                   } else if (fromPage ==
                       AppConstants.FROM_CUSTOMER_REG_PAPER_KYC) {
@@ -83,7 +86,7 @@ class TechnicalErrorScreen extends StatelessWidget {
                       CustomIconButton(
                         icon: Icons.arrow_back,
                         onPressed: () {
-                          Navigator.pop(context);
+                          Get.back();
                         },
                       ),
                     ],

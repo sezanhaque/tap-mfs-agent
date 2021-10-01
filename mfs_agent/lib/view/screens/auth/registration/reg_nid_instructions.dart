@@ -1,3 +1,4 @@
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
@@ -8,7 +9,6 @@ import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
-import 'package:carousel_slider/carousel_slider.dart';
 
 class RegNidInstructionsScreen extends StatefulWidget {
   RegNidInstructionsScreen({Key key}) : super(key: key);
@@ -115,7 +115,7 @@ class _RegNidInstructionsScreenState extends State<RegNidInstructionsScreen> {
                       CustomIconButton(
                         icon: Icons.arrow_back,
                         onPressed: () {
-                          Navigator.pop(context);
+                          Get.back();
                         },
                       ),
                       TitleText(

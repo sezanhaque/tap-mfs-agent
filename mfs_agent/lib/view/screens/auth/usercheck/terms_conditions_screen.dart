@@ -97,7 +97,7 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
                 CustomIconButton(
                   icon: Icons.arrow_back,
                   onPressed: () {
-                    Navigator.pop(context);
+                    Get.back();
                   },
                 ),
                 SizedBox(

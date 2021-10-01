@@ -54,8 +54,7 @@ class CustomerRegFirstStepCompleteScreen extends StatelessWidget {
                           textColor: PrimaryColor,
                           color: Colors.white,
                           onPress: () {
-                            //todo use offAllNamed, toNamed used for the time being because of a crash
-                            Get.toNamed(RouteHelper.getDashboardRoute());
+                            Get.offAllNamed(RouteHelper.getDashboardRoute());
                           },
                         ),
                       )

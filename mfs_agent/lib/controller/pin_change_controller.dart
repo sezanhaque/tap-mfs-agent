@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/data/model/response/response_model.dart';
+import 'package:mfs_agent/controller/user_status_controller.dart';
 import 'package:mfs_agent/data/repository/menu_repo.dart';
+import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PinChangeController extends GetxController implements GetxService {
@@ -17,53 +18,33 @@ class PinChangeController extends GetxController implements GetxService {
 
   bool get isLoading => _isLoading;
 
-  var currentPinValid = false.obs;
-  var newPinValid = false.obs;
-  var confirmPinValid = false.obs;
-
-  var currentPinErrMsg = "".obs;
-  var newPinErrMsg = "".obs;
-  var confirmPinErrMsg = "".obs;
-
-  String confirmNewPin;
-  String currentPin;
-  String newPin;
-
-  Future<ResponseModel> pinUpdate() async {
+  Future<void> pinUpdate(currentPin, newPin) async {
     _isLoading = true;
     update();
+
+    showProcessingDialog(bodyText: 'confirming_new_pin'.tr);
     Response response = await menuRepo.pinUpdate(currentPin, newPin);
-    ResponseModel responseModel;
     if (response.statusCode == 200) {
-      responseModel =
-          ResponseModel(true, response?.body["message"] ?? "Successful");
+      Get.back();
+      showMessageDialog(
+        isError: false,
+        message: 'pin_change_success_message'.tr,
+        footerText: 'sign_in'.tr,
+        // onClose: () => logout()
+      );
+    } else if (response.statusCode == 400) {
+      Get.back();
+      showMessageDialog(isError: true, message: 'pin_change_error_message'.tr);
     } else {
-      responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
+      showMessageDialog(
+          isError: true, message: response?.statusText ?? "Failed!");
     }
     _isLoading = false;
     update();
-    return responseModel;
   }
 
-  bool isInputsValid(String pin, RxString errorMsg) {
-    // String pattern = r'\+?(88)?0?1[56789][0-9]{8}\b';
-    // RegExp regExp = new RegExp(pattern);
-
-    if (pin == null || pin.trim() == '' || pin.length != 4) {
-      errorMsg.value = "enter_a_valid_pin".tr;
-
-      return false;
-    } else {
-      errorMsg.value = '';
-      return true;
-    }
+  void logout() {
+    UserStatusController controller = Get.find<UserStatusController>();
+    controller.logout();
   }
-
-// bool isLoggedIn() {
-//   return signInRepo.isLoggedIn();
-// }
-
-// String getUserToken() {
-//   return signInRepo.getUserToken();
-// }
 }

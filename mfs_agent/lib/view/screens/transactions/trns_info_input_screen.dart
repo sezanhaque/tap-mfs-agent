@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/trns_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
@@ -87,6 +88,15 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               else
                 return null;
             },
+            onChange: (val) {
+              if (controller
+                  .formKey.currentState.fields['nidNumber'].hasError) {
+                controller.formKey.currentState.fields['nidNumber'].reset();
+                controller.formKey.currentState.fields['nidNumber']
+                    .didChange(val);
+                controller.update();
+              }
+            },
             ctrl: controller.nidNumberTextController,
             hintText: "nid_number".tr,
           ),
@@ -94,6 +104,18 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           ShadowedDropDownField(
             validator: FormBuilderValidators.required(context,
                 errorText: "required".tr),
+            onChange: (val) {
+              controller.updateCorrectionType(int.parse(val));
+
+              if (controller.formKey.currentState.fields['serviceTypeSelector']
+                  .hasError) {
+                controller.formKey.currentState.fields['serviceTypeSelector']
+                    .reset();
+                controller.formKey.currentState.fields['serviceTypeSelector']
+                    .didChange(val);
+                controller.update();
+              }
+            },
             formControlName: 'serviceTypeSelector',
             // value: regController.regOtherInfo.shopType,
             list: List<DropdownMenuItem<String>>.from(controller.getNidServices
@@ -106,9 +128,6 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     ))),
             hintText: 'correction_type'.tr,
             keyboardType: TextInputType.name,
-            onChange: (value) {
-              controller.updateCorrectionType(int.parse(value));
-            },
           ),
           SpaceVerticalMedium(),
           LayoutBuilder(
@@ -139,11 +158,21 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
                   ],
+                  onChange: (val) {
+                    if (controller.formKey.currentState
+                        .fields['notificationNumber'].hasError) {
+                      controller
+                          .formKey.currentState.fields['notificationNumber']
+                          .reset();
+                      controller
+                          .formKey.currentState.fields['notificationNumber']
+                          .didChange(val);
+                      controller.update();
+                    }
+                  },
                   validator: (value) {
                     if (value == null || value.trim() == "")
                       return "required".tr;
-                    else if (value.length != 11)
-                      return "invalid_phone_message".tr;
                     else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
                       return "invalid_phone_message".tr;
                     else
@@ -155,42 +184,22 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               : SizedBox.shrink(),
         ],
       );
+  formFieldOnChange(String value, String formControlName) {
+    TrnsController controller = Get.find<TrnsController>();
+    if (controller.formKey.currentState.fields[formControlName].hasError) {
+      controller.formKey.currentState.fields[formControlName].reset();
+      controller.formKey.currentState.fields[formControlName].didChange(value);
+      controller.update();
+    }
+  }
+
   Widget cashInFormFields(TrnsController controller, context) => Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SpaceVerticalMedium(),
-          Center(
-            child: Text(
-              "scan_qr_code".tr,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          SpaceVerticalExtraLarge(),
-          Container(
-            alignment: Alignment(0, 0),
-            height: 163,
-            child: GestureDetector(
-              onTap: () async {
-                controller.recipientPhoneNumberController.text =
-                    await Get.to(QrReaderScreen());
-                controller.update();
-              },
-              child: Image(
-                image: AssetImage(ImageConstants.scan_qr),
-              ),
-            ),
-          ),
-          SpaceVerticalExtraLarge(),
-          Center(
-            child: Text(
-              "or".tr,
-              style: TextStyle(color: SubTextColor),
-              textAlign: TextAlign.center,
-            ),
-          ),
-          SpaceVerticalMedium(),
           ShadowedTextField(
+            suffixIconPath: ImageConstants.PERSON,
             isError: controller.checkFieldHasError('notificationNumber'),
             formControlName: 'notificationNumber',
             maxLength: 11,
@@ -219,7 +228,37 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             },
             ctrl: controller.recipientPhoneNumberController,
             hintText: "customer_mobile_number".tr,
-          )
+          ),
+          SpaceVerticalExtraLarge(),
+          Center(
+            child: Text(
+              "or".tr,
+              style: TextStyle(color: SubTextColor),
+              textAlign: TextAlign.center,
+            ),
+          ),
+          SpaceVerticalExtraLarge(),
+          Container(
+            alignment: Alignment(0, 0),
+            height: 163,
+            child: GestureDetector(
+                onTap: () async {
+                  controller.recipientPhoneNumberController.text =
+                      await Get.to(QrReaderScreen());
+                  controller.update();
+                },
+                child: SvgPicture.asset(
+                  ImageConstants.scan_qr,
+                  fit: BoxFit.scaleDown,
+                )),
+          ),
+          SpaceVerticalMedium(),
+          Center(
+            child: Text(
+              "scan_qr_code".tr,
+              textAlign: TextAlign.center,
+            ),
+          ),
         ],
       );
   Widget institutionFormFields(TrnsController controller, context) => Column(
@@ -228,9 +267,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         children: [
           SpaceVerticalMedium(),
           ShadowedTextField(
+            formKey: controller.formKey,
             keyboardType: TextInputType.text,
-            isError: controller.checkFieldHasError('recipientSortName'),
-            formControlName: 'recipientSortName',
+            isError: controller.checkFieldHasError('recipientId'),
+            formControlName: 'recipientId',
             validator: (value) {
               if (value == null || value.trim() == "")
                 return "required".tr;
@@ -242,6 +282,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           ),
           SpaceVerticalMedium(),
           ShadowedTextField(
+            formKey: controller.formKey,
             inputFormatters: [BlacklistingTextInputFormatter(RegExp(r'\s'))],
             isError: controller.checkFieldHasError('recipientShortName'),
             formControlName: 'recipientShortName',
@@ -272,12 +313,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         children: [
           SpaceVerticalMedium(),
           ShadowedTextField(
-            keyboardType: TextInputType.number,
+            keyboardType: TextInputType.text,
             isError: controller.checkFieldHasError('policyNumber'),
             formControlName: 'policyNumber',
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
-            ],
             onChange: (val) {
               if (controller
                   .formKey.currentState.fields['policyNumber'].hasError) {

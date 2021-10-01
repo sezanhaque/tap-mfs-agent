@@ -7,7 +7,6 @@ import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
-import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/confirm_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
@@ -85,7 +84,7 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                       CustomIconButton(
                         icon: Icons.arrow_back,
                         onPressed: () {
-                          Navigator.pop(context);
+                          Get.back();
                         },
                       ),
                       SizedBox(
@@ -120,7 +119,7 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                             }
                           },
                           autofocus: false,
-                          hintText: '01XXXXXXXXX', //'mobile_number'.tr,
+                          hintText: 'mobile_number_hint'.tr,
                           keyboardType: TextInputType.number,
                           onChange: (text) {
                             onboardController.customerMobileNumber.value = text;

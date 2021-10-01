@@ -5,6 +5,7 @@ import 'package:mfs_agent/controller/localization_controller.dart';
 import 'package:mfs_agent/controller/user_status_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/view/screens/home/side_menu_list_item.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class SideMenu extends StatefulWidget {
   const SideMenu();
@@ -129,6 +130,7 @@ Widget SideMenuList(controller) {
         },
       ),
       SideMenuItem(
+          onTap: () => launch("tel://16733"),
           icon: "assets/icons/ic_customer_care.svg",
           text: "text_side_menu_customer_care".tr),
       SideMenuItem(

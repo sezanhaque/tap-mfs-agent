@@ -68,17 +68,24 @@ class MyApp extends StatelessWidget {
               //theme: themeController.darkTheme ? dark : light,
               locale: localizeController.locale,
               theme: ThemeData(
-                  primarySwatch: Colors.green,
-                  primaryColor: Color(0xffffffff),
-                  unselectedWidgetColor: Colors.green,
-                  scaffoldBackgroundColor: Colors.white),
-              translations: Messages(languages: languages),
-              fallbackLocale: Locale(AppConstants.languages[0].languageCode,
-                  AppConstants.languages[0].countryCode),
+                primarySwatch: Colors.green,
+                primaryColor: Color(0xffffffff),
+                unselectedWidgetColor: Colors.green,
+                scaffoldBackgroundColor: Colors.white,
+              ),
+              translations: Messages(
+                languages: languages,
+              ),
+              fallbackLocale: Locale(
+                AppConstants.languages[0].languageCode,
+                AppConstants.languages[0].countryCode,
+              ),
               initialRoute: RouteHelper.getSplashRoute(),
               getPages: RouteHelper.routes,
               defaultTransition: Transition.topLevel,
-              transitionDuration: Duration(milliseconds: 500),
+              transitionDuration: Duration(
+                milliseconds: 500,
+              ),
               //home: SignInScreen(userPhoneNumber: "01672843580"),
             );
           },

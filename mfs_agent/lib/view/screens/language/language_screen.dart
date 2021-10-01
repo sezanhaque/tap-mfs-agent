@@ -82,7 +82,7 @@ class LanguageScreen extends StatelessWidget {
                         .countryCode,
                   ));
                   if (fromSettings) {
-                    Navigator.pop(context);
+                    Get.back();
                   } else {
                     Get.find<SplashController>().setIntro(false);
                     Get.offNamed(RouteHelper.getSignInRoute(""));

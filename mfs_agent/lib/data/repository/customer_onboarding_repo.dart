@@ -187,6 +187,8 @@ class CustomerOnboardingRepo {
     String token,
     String agentPhoneNumber,
     String customerPhoneNumber,
+    String nominee,
+    String nomineeRelation,
   ) async {
     var selfieFileStream = new http.ByteStream(
       Stream.castFrom(selfieImage.openRead()),
@@ -237,8 +239,8 @@ class CustomerOnboardingRepo {
         'id_back_name': nidInfo.idBackName ?? "",
         'gender': "",
         'profession': "",
-        'nominee': "Bruce Wayne",
-        'nominee_relation': "D/K",
+        'nominee': nominee,
+        'nominee_relation': nomineeRelation,
         'mobile_number': customerPhoneNumber,
       });
 

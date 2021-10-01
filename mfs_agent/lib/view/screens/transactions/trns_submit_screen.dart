@@ -18,6 +18,7 @@ import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class TrnsSubmitScreen extends StatelessWidget {
+  TextEditingController pinCodeController = new TextEditingController(text: "");
   Widget getTransactionSummary(controller) {
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
       return getNidTransactionSummary(controller);
@@ -138,7 +139,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           ? Row(
               children: [
                 InfoCell(
-                    title: "টtransaction_number".tr,
+                    title: "transaction_number".tr,
                     text: "${payload['trxId']}",
                     enableCopy: true),
                 SpaceHorizontalMedium(),
@@ -183,7 +184,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                 fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
           ),
           Text(
-            "NID Number: ${controller.recipientPhoneNumberController.text}",
+            "NID Number: ${controller.nidNumberTextController.text}",
             style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
           ),
           Text(
@@ -238,6 +239,12 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
         ],
       );
+  void resetThisPage(TrnsController controller) {
+    controller.isLoading = false;
+    controller.ErrorMessage = '';
+    controller.pinValid = false;
+    pinCodeController.clear();
+  }
 
   void getProcessingDialog() {
     Get.dialog(
@@ -274,7 +281,10 @@ class TrnsSubmitScreen extends StatelessWidget {
     if (Get.parameters['trnsType'] == TrnsType.CashIn.index.toString())
       descText =
           '৳ ${controller.amountTextController.text} টাকা ট্রান্সফার সফলভাবে সম্পন্ন হয়েছে';
-    else
+    else if (Get.parameters['trnsType'] == TrnsType.Insurance.index.toString())
+      descText =
+          "৳ ${controller.amountTextController.text} টাকার Insurance পেমেন্ট সফলভাবে গৃহীত হয়েছে";
+    else if (Get.parameters['trnsType'] == TrnsType.NIDFees.index.toString())
       descText =
           "৳ ${controller.amountTextController.text} টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
 
@@ -325,8 +335,8 @@ class TrnsSubmitScreen extends StatelessWidget {
                       SpaceVerticalMedium(),
                       ...getTransactionAmountInfoCells(
                           controller: controller, payload: payload),
-                      ...getTransactionAmountInfoCells(
-                          controller: controller, payload: payload),
+                      // ...getTransactionAmountInfoCells(
+                      //     controller: controller, payload: payload),
                       Expanded(
                         child: Container(
                           child: GestureDetector(
@@ -368,8 +378,18 @@ class TrnsSubmitScreen extends StatelessWidget {
   void getErrorDialog(TrnsController controller, String errorText) {
     Get.dialog(
         WillPopScope(
-          onWillPop: () => controller.backToHome(),
+          onWillPop: () {
+            Get.back();
+            resetThisPage(controller);
+            controller.update();
+          },
           child: AppDialog(
+            // onClose: () {
+            //   Get.back();
+            //   resetThisPage(controller);
+            //   controller.update();
+            // },
+            isDismissible: false,
             padding: EdgeInsets.only(top: 10),
             child: Container(
               child: Container(
@@ -399,7 +419,9 @@ class TrnsSubmitScreen extends StatelessWidget {
                     SpaceVerticalMedium(),
                     GestureDetector(
                       onTap: () {
-                        controller.onTryAgainTap();
+                        Get.back();
+                        resetThisPage(controller);
+                        controller.update();
                       },
                       child: CardWrap(
                         cardWidth: double.maxFinite,
@@ -429,7 +451,11 @@ class TrnsSubmitScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    return SafeArea(child: GetBuilder<TrnsController>(builder: (controller) {
+    return SafeArea(
+        child: GetBuilder<TrnsController>(initState: (_) {
+      TrnsController controller = Get.find<TrnsController>();
+      resetThisPage(controller);
+    }, builder: (controller) {
       return Scaffold(
         bottomNavigationBar: Padding(
           padding: const EdgeInsets.only(
@@ -526,6 +552,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                           ),
                           SpaceVerticalMedium(),
                           PinCodeTextField(
+                            controller: pinCodeController,
                             obscureText: true,
                             appContext: context,
                             length: 4,
@@ -554,14 +581,15 @@ class TrnsSubmitScreen extends StatelessWidget {
                             // controller: ctrl1,
                             onCompleted: (v) {
                               print("Completed");
-                              controller.userPinInput = v;
                               controller.pinValid = true;
                               controller.update();
                             },
                             onChanged: (value) {
+                              // if (value.length == 4) {
+                              //   controller.pinValid = true;
+                              // }
                               print(value);
                               controller.pinValid = false;
-                              controller.userPinInput = value;
                             },
                             beforeTextPaste: (text) {
                               print("Allowing to paste $text");
