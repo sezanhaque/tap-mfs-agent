@@ -36,35 +36,38 @@ class ShadowedDropDownField extends StatefulWidget {
 class _ShadowedDropDownFieldState extends State<ShadowedDropDownField> {
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        inputShadowBox(),
-        FormBuilderDropdown(
-          name: widget.formControlName,
-          // itemHeight: 200,
-          initialValue: widget.value,
-          //keyboardAppearance: Brightness.dark,
-          focusNode: widget.focusNode,
-          style: TextFieldTextStyle,
-          decoration: InputDecoration(
-            filled: true,
-            fillColor: TextFieldFillColor,
-            hintText: widget.hintText,
-            hintStyle: TextFieldPlaceholderStyle,
-            border: TextFieldInputBorder(),
-            contentPadding: EdgeInsets.symmetric(
-                vertical: DropdownVerticalPadding,
-                horizontal: TextfieldHorizontalPadding),
-            focusedBorder: TextFieldInputBorder(),
-            enabledBorder: TextFieldInputBorder(),
-            focusedErrorBorder: TextFieldInputBorder(),
-            errorBorder: TextFieldInputBorder(),
+    return Container(
+      width: widget.width,
+      child: Stack(
+        children: [
+          inputShadowBox(),
+          FormBuilderDropdown(
+            name: widget.formControlName,
+            // itemHeight: 200,
+            initialValue: widget.value,
+            //keyboardAppearance: Brightness.dark,
+            focusNode: widget.focusNode,
+            style: TextFieldTextStyle,
+            decoration: InputDecoration(
+              filled: true,
+              fillColor: TextFieldFillColor,
+              hintText: widget.hintText,
+              hintStyle: TextFieldPlaceholderStyle,
+              border: TextFieldInputBorder(),
+              contentPadding: EdgeInsets.symmetric(
+                  vertical: DropdownVerticalPadding,
+                  horizontal: TextfieldHorizontalPadding),
+              focusedBorder: TextFieldInputBorder(),
+              enabledBorder: TextFieldInputBorder(),
+              focusedErrorBorder: TextFieldInputBorder(),
+              errorBorder: TextFieldInputBorder(),
+            ),
+            onChanged: widget.onChange,
+            items: widget.list,
+            validator: widget.validator,
           ),
-          onChanged: widget.onChange,
-          items: widget.list,
-          validator: widget.validator,
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
