@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 
 class ShadowedDropDownField extends StatefulWidget {
@@ -59,8 +60,8 @@ class _ShadowedDropDownFieldState extends State<ShadowedDropDownField> {
                   horizontal: TextfieldHorizontalPadding),
               focusedBorder: TextFieldInputBorder(),
               enabledBorder: TextFieldInputBorder(),
-              focusedErrorBorder: TextFieldInputBorder(),
-              errorBorder: TextFieldInputBorder(),
+              focusedErrorBorder: TextFieldInputBorder(color: ErrorColor),
+              errorBorder: TextFieldInputBorder(color: ErrorColor),
             ),
             onChanged: widget.onChange,
             items: widget.list,
