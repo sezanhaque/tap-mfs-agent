@@ -33,6 +33,9 @@ class TrnsCompaniesScreen extends StatelessWidget {
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.Insurance.index) {
       showTermsAndConditionDialog(controller);
+    } else if (int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Utilities.index) {
+      controller.nextPageFromCompanies();
     }
   }
 
@@ -131,7 +134,7 @@ class TrnsCompaniesScreen extends StatelessWidget {
       return "all_institutions".tr;
     } else if (trnsType == TrnsType.Insurance.index) {
       return "all_companies".tr;
-    } else if (trnsType == TrnsType.DescoPrepaid.index) {
+    } else if (trnsType == TrnsType.Utilities.index) {
       return "all_organizations".tr;
     }
   }

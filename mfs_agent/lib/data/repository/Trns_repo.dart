@@ -147,6 +147,16 @@ class TrnsRepo {
     );
   }
 
+  Future<Response> getUtilities() async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phoneNumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.getData(
+      AppConstants.GET_UTILITIES,
+      headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'},
+    );
+  }
+
   Future<Response> getInsuranceCompanies() async {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phoneNumber =

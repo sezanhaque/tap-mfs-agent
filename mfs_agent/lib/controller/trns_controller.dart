@@ -9,6 +9,7 @@ import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/Trns_repo.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/models/companyModel.dart';
+import 'package:mfs_agent/models/utilityModel.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_submit_screen.dart';
@@ -19,6 +20,8 @@ class TrnsController extends GetxController implements GetxService {
   TrnsController({@required this.trnsRepo});
   GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
   List<NidServiceModel> _nidServices;
+  List<UtilityModel> utilities = [];
+  UtilityModel selectedUtility;
   CompanyModel selectedCompany;
   int noOfMonths;
   bool _isLoading = false;
@@ -143,26 +146,24 @@ class TrnsController extends GetxController implements GetxService {
       return fetchInstitutions();
     } else if (trnsType == TrnsType.Insurance.index) {
       return fetchInsuranceCompanies();
-    } else if (trnsType == TrnsType.DescoPrepaid.index) {
-      return fetchDescoPrepaidCompanues();
+    } else if (trnsType == TrnsType.Utilities.index) {
+      return fetchUtilities();
     }
   }
 
-  Future<List<CompanyModel>> fetchDescoPrepaidCompanues() async {
+  Future<List<UtilityModel>> fetchUtilities() async {
     if (!isLoading) {
       isLoading = true;
       update();
     }
-    Response response = await trnsRepo.getBillInstitutions();
+    Response response = await trnsRepo.getUtilities();
     if (response.statusCode == 200) {
-      companies = List<CompanyModel>.from(
-          response.body.map((e) => CompanyModel.fromJson(e)).toList());
-    } else {
-      ErrorMessage = 'Something went wrong';
+      utilities = List<UtilityModel>.from(
+          response.body.map((e) => UtilityModel.fromJson(e)).toList());
     }
     isLoading = false;
     update();
-    return companies;
+    return utilities;
   }
 
   Future<List<CompanyModel>> fetchInstitutions() async {

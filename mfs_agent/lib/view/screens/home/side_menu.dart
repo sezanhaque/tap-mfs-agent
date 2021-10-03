@@ -107,7 +107,7 @@ class _SideMenuState extends State<SideMenu> {
   }
 }
 
-Widget SideMenuList(controller) {
+Widget SideMenuList(UserStatusController controller) {
   return Expanded(
       child: ListView(
     children: [

@@ -1,0 +1,21 @@
+import 'package:mfs_agent/models/companyModel.dart';
+
+class UtilityModel {
+  int categoryId;
+  String categoryTitle;
+  String categoryIconSource;
+  List<CompanyModel> itemList;
+  UtilityModel(
+      {this.categoryId,
+      this.categoryTitle,
+      this.categoryIconSource,
+      this.itemList});
+
+  UtilityModel.fromJson(Map<String, dynamic> json) {
+    categoryId = json['categoryId'];
+    categoryTitle = json['categoryTitle'];
+    categoryIconSource = json['categoryIconSource'];
+    itemList = List<CompanyModel>.from(
+        json['itemList'].map((item) => new CompanyModel.fromJson(item)));
+  }
+}
