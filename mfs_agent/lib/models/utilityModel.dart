@@ -15,7 +15,7 @@ class UtilityModel {
     categoryId = json['categoryId'];
     categoryTitle = json['categoryTitle'];
     categoryIconSource = json['categoryIconSource'];
-    itemList = List<CompanyModel>.from(
+    itemList = json['itemList']==null? []: List<CompanyModel>.from(
         json['itemList'].map((item) => new CompanyModel.fromJson(item)));
   }
 }

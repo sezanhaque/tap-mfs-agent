@@ -58,6 +58,8 @@ class ImageConstants {
   static const ICON_HIDE_PASSWORD = "assets/icons/ic_hide_password.svg";
 
   static const INSTITUTION = "assets/icons/tap_institution.svg";
+  static const PASSPORT = "assets/icons/tap_passport.svg";
+  static const DONATION = "assets/icons/tap_donation.svg";
   static const TRNS_ALERT = "assets/icons/tap_trns_alert.svg";
   static const COPY = "assets/icons/ic_copy.svg";
   static const INSURANCE = "assets/icons/tap_insurance.svg";

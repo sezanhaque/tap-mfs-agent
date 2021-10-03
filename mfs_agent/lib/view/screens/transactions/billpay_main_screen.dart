@@ -67,7 +67,7 @@ class BillScreen extends StatelessWidget {
 
   List<Widget> makeStaticGridItems() {
     List<Widget> staticGridItems = [
-      InkWell(
+      GestureDetector(
         onTap: () {
           if (ImplementedBills.contains('NID')) {
             Get.toNamed(
@@ -82,6 +82,23 @@ class BillScreen extends StatelessWidget {
           color: gridColors[getGridColorIndex()],
           cardBodyImgPath: ImageConstants.nid,
           cardFooterText: 'nid'.tr,
+        ),
+      ),
+      GestureDetector(
+        onTap: () {
+          if (ImplementedBills.contains('PASSPORT')) {
+            Get.toNamed(
+                RouteHelper.getTrnsInfoInputScreen(TrnsType.NIDFees.index));
+          } else {
+            showCustomSnackBar('Coming Soon');
+          }
+        },
+        child: GridCardUnit(
+          cardWidth: (SizeConfig.screenWidth - 60) / 3,
+          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
+          color: gridColors[getGridColorIndex()],
+          cardBodyImgPath: ImageConstants.PASSPORT,
+          cardFooterText: 'passport_fee'.tr,
         ),
       ),
       GestureDetector(
@@ -117,6 +134,24 @@ class BillScreen extends StatelessWidget {
           color: gridColors[getGridColorIndex()],
           cardBodyImgPath: ImageConstants.INSTITUTION,
           cardFooterText: 'institution_bill'.tr,
+        ),
+      ),
+      GestureDetector(
+        onTap: () {
+          if (ImplementedBills.contains('DONATION')) {
+            Get.find<TrnsController>().resetValues();
+            Get.toNamed(
+                RouteHelper.getTrnsCompaniesScreen(TrnsType.Institution.index));
+          } else {
+            showCustomSnackBar('Coming Soon');
+          }
+        },
+        child: GridCardUnit(
+          cardWidth: (SizeConfig.screenWidth - 60) / 3,
+          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
+          color: gridColors[getGridColorIndex()],
+          cardBodyImgPath: ImageConstants.DONATION,
+          cardFooterText: 'donation'.tr,
         ),
       )
     ];
@@ -159,10 +194,22 @@ class BillScreen extends StatelessWidget {
                                     children: [
                                       Row(
                                         mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
+                                            MainAxisAlignment.spaceEvenly,
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
-                                        children: items,
+                                        children: List<Widget>.from(
+                                            items.map((item) => item == null
+                                                ? Container(
+                                                    width: (SizeConfig
+                                                                .screenWidth -
+                                                            60) /
+                                                        3,
+                                                    height: (SizeConfig
+                                                                .screenWidth -
+                                                            60) /
+                                                        3.6,
+                                                  )
+                                                : item)),
                                       ),
                                       SpaceVerticalMedium(),
                                     ],
