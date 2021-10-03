@@ -48,8 +48,8 @@ class BillScreen extends StatelessWidget {
                         GestureDetector(
                           onTap: () {
                             Get.find<TrnsController>().resetValues();
-                            Get.toNamed(RouteHelper.getTrnsCompaniesScreen(
-                                TrnsType.DescoPrepaid.index));
+                            // Get.toNamed(RouteHelper.getTrnsCompaniesScreen(
+                            //     TrnsType.DescoPrepaid.index));
                           },
                           child: GridCardUnit(
                             cardWidth: (SizeConfig.screenWidth - 60) / 3,

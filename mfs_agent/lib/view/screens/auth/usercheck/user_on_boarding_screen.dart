@@ -6,14 +6,14 @@ import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/custom_raised_button.dart';
 
-class RegOnBoardingScreen extends StatefulWidget {
-  const RegOnBoardingScreen({Key key}) : super(key: key);
+class UserOnBoardingScreen extends StatefulWidget {
+  const UserOnBoardingScreen({Key key}) : super(key: key);
 
   @override
-  _RegOnBoardingScreenState createState() => _RegOnBoardingScreenState();
+  _UserOnBoardingScreenState createState() => _UserOnBoardingScreenState();
 }
 
-class _RegOnBoardingScreenState extends State<RegOnBoardingScreen> {
+class _UserOnBoardingScreenState extends State<UserOnBoardingScreen> {
   @override
   Widget build(BuildContext context) {
     Size windowSize = MediaQuery.of(context).size;
@@ -89,7 +89,7 @@ class _RegOnBoardingScreenState extends State<RegOnBoardingScreen> {
                 children: [
                   Expanded(
                     //child: upperPart(context),
-                    flex: 2,
+                    //flex: 2,
                     child: Padding(
                       padding: EdgeInsets.only(bottom: 40),
                       child: Column(
@@ -131,10 +131,11 @@ class _RegOnBoardingScreenState extends State<RegOnBoardingScreen> {
                       ),
                     ),
                   ),
-                  Expanded(
-                    child: bottomPart(context),
-                    flex: 1,
-                  ),
+                  bottomPart(context),
+                  // Expanded(
+                  //   child: bottomPart(context),
+                  //   flex: 1,
+                  // ),
                 ],
               ),
             ),
@@ -218,18 +219,9 @@ class _RegOnBoardingScreenState extends State<RegOnBoardingScreen> {
               padding: EdgeInsets.symmetric(vertical: 30),
               width: double.infinity,
               child: RaisedButton(
-                elevation: 5,
-                // onPressed: () => print('Login button pressed'),
-                // onPressed: callback,
+                elevation: 2,
                 onPressed: () {
-                  Get.toNamed(RouteHelper.getUserStatusRoute());
-                  // SessionManager.setFirstTime(SessionManagerKeys.IS_FIRST_TIME, false);
-                  // Navigator.pushReplacement(
-                  //   context,
-                  //   MaterialPageRoute(builder: (context) {
-                  //     return CheckUserPage();
-                  //   }),
-                  // );
+                  Get.toNamed(RouteHelper.getUserMobileNumberInputRoute());
                 },
                 padding: EdgeInsets.all(15),
                 shape: RoundedRectangleBorder(

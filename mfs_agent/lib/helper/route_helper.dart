@@ -8,7 +8,7 @@ import 'package:mfs_agent/view/screens/auth/registration/reg_image_preview_scree
 import 'package:mfs_agent/view/screens/auth/registration/reg_nid_camera_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_nid_info_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_nid_instructions.dart';
-import 'package:mfs_agent/view/screens/auth/registration/reg_on_boarding_screen.dart';
+import 'package:mfs_agent/view/screens/auth/usercheck/user_on_boarding_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_other_info_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_pin_input_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_second_step_start_screen.dart';
@@ -60,7 +60,7 @@ class RouteHelper {
   static const String _initial = '/';
   static const String _splash = '/splash';
 
-  static const String _userStatus = '/user-status';
+  static const String _userStatusMobileNumberInput = '/user-status-mobile-number-input';
   static const String _operatorSelection = '/operator-selection';
   static const String _otpInput = '/otp-input';
   static const String _termsConditions = '/terms-conditions';
@@ -144,7 +144,7 @@ class RouteHelper {
 
   static String getDashboardRoute() => '$_dashboard';
 
-  static String getUserStatusRoute() => '$_userStatus';
+  static String getUserMobileNumberInputRoute() => '$_userStatusMobileNumberInput';
 
   static String getOperatorSelectionRoute() => '$_operatorSelection';
 
@@ -292,7 +292,7 @@ class RouteHelper {
       page: () => SplashScreen(),
     ),
     GetPage(
-      name: _userStatus,
+      name: _userStatusMobileNumberInput,
       page: () => UserStatusMobileNumberInputScreen(),
     ),
     GetPage(
@@ -404,7 +404,7 @@ class RouteHelper {
     ),
     GetPage(
       name: _onBoardingScreen,
-      page: () => RegOnBoardingScreen(),
+      page: () => UserOnBoardingScreen(),
     ),
     GetPage(
       name: _showImage,

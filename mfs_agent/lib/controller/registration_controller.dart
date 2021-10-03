@@ -210,4 +210,108 @@ class RegistrationController extends GetxController implements GetxService {
   void setRegDone(bool isRegDone) {
     regRepo.setRegDone(isRegDone);
   }
+
+  bool isOtherInfoValid() {
+    if (regOtherInfo == null) {
+      showCustomSnackBar('something_went_wrong'.tr, isError: true);
+      return false;
+    }
+
+    return isShopNameValid() &&
+        isShopTypeValid() &&
+        isShopAddressValid() &&
+        isDivisionValid() &&
+        isDistrictValid() &&
+        isUpazilaValid() &&
+        isUnionValid() &&
+        isContactNumberValid() &&
+        isTradeLicenceValid() &&
+        isEmailValid();
+  }
+
+  bool isShopNameValid() {
+    if (regOtherInfo.shopName.isBlank) {
+      showCustomSnackBar('shop_name_error'.tr, isError: true);
+      return false;
+    }
+    return true;
+  }
+
+  bool isShopTypeValid() {
+    if (regOtherInfo.shopType.isBlank) {
+      showCustomSnackBar('shop_type_error'.tr, isError: true);
+      return false;
+    }
+    return true;
+  }
+
+  bool isShopAddressValid() {
+    if (regOtherInfo.shopAddress.isBlank) {
+      showCustomSnackBar('shop_address_error'.tr, isError: true);
+      return false;
+    }
+    return true;
+  }
+
+  bool isDivisionValid() {
+    if (regOtherInfo.division.isBlank) {
+      showCustomSnackBar('division_selection_error'.tr, isError: true);
+      return false;
+    }
+    return true;
+  }
+
+  bool isDistrictValid() {
+    if (regOtherInfo.district.isBlank) {
+      showCustomSnackBar('district_selection_error'.tr, isError: true);
+      return false;
+    }
+    return true;
+  }
+
+  bool isUpazilaValid() {
+    if (regOtherInfo.upazilla.isBlank) {
+      showCustomSnackBar('upazilla_selection_error'.tr, isError: true);
+      return false;
+    }
+    return true;
+  }
+
+  bool isUnionValid() {
+    if (regOtherInfo.unionName.isBlank) {
+      showCustomSnackBar('union_selection_error'.tr, isError: true);
+      return false;
+    }
+    return true;
+  }
+
+  bool isContactNumberValid() {
+    if (regOtherInfo.contactNumber.isBlank ||
+        regOtherInfo.contactNumber.length != 11) {
+      showCustomSnackBar('contact_number_error'.tr, isError: true);
+      return false;
+    }
+    return true;
+  }
+
+  bool isTradeLicenceValid() {
+    if (regOtherInfo.tradeLicenceNumber.isBlank) {
+      showCustomSnackBar('trade_licence_number_error'.tr, isError: true);
+      return false;
+    }
+    return true;
+  }
+
+  bool isEmailValid() {
+    if (regOtherInfo.contactNumber.isBlank)
+      return true;
+    else {
+      if (regOtherInfo.email.isEmail)
+        return true;
+      else {
+        showCustomSnackBar('invalid_email_error'.tr, isError: true);
+        return false;
+      }
+    }
+  }
 }

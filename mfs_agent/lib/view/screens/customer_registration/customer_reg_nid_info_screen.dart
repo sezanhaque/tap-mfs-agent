@@ -45,9 +45,11 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                         textColor: PrimaryColor,
                         color: Colors.white,
                         onPress: () {
-                          Get.offNamed(
+                          Get.offNamedUntil(
                             RouteHelper.getCustomerRegNidCameraRoute(
-                                AppConstants.REG_IMAGE_TYPE_NID_FRONT),
+                              AppConstants.REG_IMAGE_TYPE_NID_FRONT,
+                            ),
+                            (route) => false,
                           );
                         },
                       ),
@@ -56,265 +58,231 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                 ),
               ],
             ),
-            body: SingleChildScrollView(
-              child: Container(
-                child: Padding(
-                  padding: EdgeInsets.only(
-                    left: AppLeftPadding,
-                    right: AppRightPadding,
-                    top: 20,
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          TitleText(
-                            textAlign: TextAlign.right,
-                            text: 'Step 1/5',
-                          )
-                        ],
-                      ),
-                      SizedBox(
-                        height: 20,
-                      ),
-                      Text(
-                        'national_id_info'.tr,
-                        style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w300,
-                            color: SubTextColor),
-                      ),
-                      SizedBox(
-                        height: 15,
-                      ),
-                      TitleText(
-                        text: 'name'.tr,
-                        fontSize: 18,
-                        color: SubTextColor,
-                      ),
-                      ShadowedTextField(
-                        ctrl: TextEditingController(
-                            text: onboardController
-                                .nidInfoModel.applicantNameBen),
-                        keyboardType: TextInputType.name,
-                        canEdit: false,
-                        onChange: (value) {
-                          onboardController.nidInfoModel.applicantNameBen =
-                              value;
-                        },
-                      ),
+            body: WillPopScope(
+              onWillPop: () async {
+                return false;
+              },
+              child: SingleChildScrollView(
+                child: Container(
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      left: AppLeftPadding,
+                      right: AppRightPadding,
+                      top: 20,
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            TitleText(
+                              textAlign: TextAlign.right,
+                              text: 'Step 1/5',
+                            )
+                          ],
+                        ),
+                        SizedBox(
+                          height: 20,
+                        ),
+                        Text(
+                          'national_id_info'.tr,
+                          style: TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w300,
+                              color: SubTextColor),
+                        ),
+                        SizedBox(
+                          height: 15,
+                        ),
+                        TitleText(
+                          text: 'name'.tr,
+                          fontSize: 18,
+                          color: SubTextColor,
+                        ),
+                        ShadowedTextField(
+                          ctrl: TextEditingController(
+                              text: onboardController
+                                  .nidInfoModel.applicantNameBen),
+                          keyboardType: TextInputType.name,
+                          canEdit: false,
+                          onChange: (value) {
+                            onboardController.nidInfoModel.applicantNameBen =
+                                value;
+                          },
+                        ),
 
-                      // ShadowedTextField(
-                      //   ctrl: TextEditingController(text: 'MD. Zahid Hossain'),
-                      //   keyboardType: TextInputType.name,
-                      //   onChange: null,
-                      // ),
-                      SizedBox(
-                        height: 15,
-                      ),
-                      TitleText(
-                        text: 'nid_number'.tr,
-                        fontSize: 18,
-                        color: SubTextColor,
-                      ),
-                      ShadowedTextField(
-                        ctrl: TextEditingController(
-                            text: onboardController.nidInfoModel.nidNo),
-                        keyboardType: TextInputType.name,
-                        canEdit: false,
-                        onChange: (value) {
-                          onboardController.nidInfoModel.nidNo = value;
-                        },
-                      ),
-                      // ShadowedTextField(
-                      //   ctrl: TextEditingController(text: '1994269600000130'),
-                      //   keyboardType: TextInputType.name,
-                      //   onChange: null,
-                      // ),
-                      SizedBox(
-                        height: 15,
-                      ),
-                      TitleText(
-                        text: 'father_name'.tr,
-                        fontSize: 18,
-                        color: SubTextColor,
-                      ),
-                      ShadowedTextField(
-                        ctrl: TextEditingController(
-                            text: onboardController.nidInfoModel.fatherName),
-                        keyboardType: TextInputType.name,
-                        canEdit: false,
-                        onChange: (value) {
-                          onboardController.nidInfoModel.fatherName = value;
-                        },
-                      ),
+                        // ShadowedTextField(
+                        //   ctrl: TextEditingController(text: 'MD. Zahid Hossain'),
+                        //   keyboardType: TextInputType.name,
+                        //   onChange: null,
+                        // ),
+                        SizedBox(
+                          height: 15,
+                        ),
+                        TitleText(
+                          text: 'nid_number'.tr,
+                          fontSize: 18,
+                          color: SubTextColor,
+                        ),
+                        ShadowedTextField(
+                          ctrl: TextEditingController(
+                              text: onboardController.nidInfoModel.nidNo),
+                          keyboardType: TextInputType.name,
+                          canEdit: false,
+                          onChange: (value) {
+                            onboardController.nidInfoModel.nidNo = value;
+                          },
+                        ),
+                        // ShadowedTextField(
+                        //   ctrl: TextEditingController(text: '1994269600000130'),
+                        //   keyboardType: TextInputType.name,
+                        //   onChange: null,
+                        // ),
+                        SizedBox(
+                          height: 15,
+                        ),
+                        TitleText(
+                          text: 'father_name'.tr,
+                          fontSize: 18,
+                          color: SubTextColor,
+                        ),
+                        ShadowedTextField(
+                          ctrl: TextEditingController(
+                              text: onboardController.nidInfoModel.fatherName),
+                          keyboardType: TextInputType.name,
+                          canEdit: false,
+                          onChange: (value) {
+                            onboardController.nidInfoModel.fatherName = value;
+                          },
+                        ),
 
-                      // ShadowedTextField(
-                      //   ctrl: TextEditingController(text: 'MD. Zahid Hossain'),
-                      //   keyboardType: TextInputType.name,
-                      //   onChange: null,
-                      // ),
-                      SizedBox(
-                        height: 15,
-                      ),
-                      TitleText(
-                        text: 'mother_name'.tr,
-                        fontSize: 18,
-                        color: SubTextColor,
-                      ),
-                      ShadowedTextField(
-                        ctrl: TextEditingController(
-                            text: onboardController.nidInfoModel.motherName),
-                        keyboardType: TextInputType.name,
-                        canEdit: false,
-                        onChange: (value) {
-                          onboardController.nidInfoModel.motherName = value;
-                        },
-                      ),
+                        // ShadowedTextField(
+                        //   ctrl: TextEditingController(text: 'MD. Zahid Hossain'),
+                        //   keyboardType: TextInputType.name,
+                        //   onChange: null,
+                        // ),
+                        SizedBox(
+                          height: 15,
+                        ),
+                        TitleText(
+                          text: 'mother_name'.tr,
+                          fontSize: 18,
+                          color: SubTextColor,
+                        ),
+                        ShadowedTextField(
+                          ctrl: TextEditingController(
+                              text: onboardController.nidInfoModel.motherName),
+                          keyboardType: TextInputType.name,
+                          canEdit: false,
+                          onChange: (value) {
+                            onboardController.nidInfoModel.motherName = value;
+                          },
+                        ),
 
-                      // ShadowedTextField(
-                      //   ctrl: TextEditingController(text: '1994269600000130'),
-                      //   keyboardType: TextInputType.name,
-                      //   onChange: null,
-                      // ),
-                      SizedBox(
-                        height: 15,
-                      ),
-                      TitleText(
-                        text: 'spouse_name'.tr,
-                        fontSize: 18,
-                        color: SubTextColor,
-                      ),
-                      ShadowedTextField(
-                        ctrl: TextEditingController(
-                            text: onboardController.nidInfoModel.spouseName),
-                        keyboardType: TextInputType.name,
-                        canEdit: false,
-                        onChange: (value) {
-                          onboardController.nidInfoModel.spouseName = value;
-                        },
-                      ),
+                        // ShadowedTextField(
+                        //   ctrl: TextEditingController(text: '1994269600000130'),
+                        //   keyboardType: TextInputType.name,
+                        //   onChange: null,
+                        // ),
+                        SizedBox(
+                          height: 15,
+                        ),
+                        TitleText(
+                          text: 'spouse_name'.tr,
+                          fontSize: 18,
+                          color: SubTextColor,
+                        ),
+                        ShadowedTextField(
+                          ctrl: TextEditingController(
+                              text: onboardController.nidInfoModel.spouseName),
+                          keyboardType: TextInputType.name,
+                          canEdit: false,
+                          onChange: (value) {
+                            onboardController.nidInfoModel.spouseName = value;
+                          },
+                        ),
 
-                      // ShadowedTextField(
-                      //   ctrl: TextEditingController(text: 'Samia Haque'),
-                      //   keyboardType: TextInputType.name,
-                      //   onChange: null,
-                      // ),
-                      SizedBox(
-                        height: 15,
-                      ),
-                      TitleText(
-                        text: 'birth_date'.tr,
-                        fontSize: 18,
-                        color: SubTextColor,
-                      ),
-                      ShadowedTextField(
-                        ctrl: TextEditingController(
-                            text: onboardController.nidInfoModel.dob),
-                        keyboardType: TextInputType.name,
-                        canEdit: false,
-                        onChange: (value) {
-                          onboardController.nidInfoModel.dob = value;
-                        },
-                      ),
+                        // ShadowedTextField(
+                        //   ctrl: TextEditingController(text: 'Samia Haque'),
+                        //   keyboardType: TextInputType.name,
+                        //   onChange: null,
+                        // ),
+                        SizedBox(
+                          height: 15,
+                        ),
+                        TitleText(
+                          text: 'birth_date'.tr,
+                          fontSize: 18,
+                          color: SubTextColor,
+                        ),
+                        ShadowedTextField(
+                          ctrl: TextEditingController(
+                              text: onboardController.nidInfoModel.dob),
+                          keyboardType: TextInputType.name,
+                          canEdit: false,
+                          onChange: (value) {
+                            onboardController.nidInfoModel.dob = value;
+                          },
+                        ),
 
-                      // ShadowedTextField(
-                      //   ctrl: TextEditingController(text: '22/11/21'),
-                      //   keyboardType: TextInputType.name,
-                      //   onChange: null,
-                      // ),
-                      SizedBox(
-                        height: 15,
-                      ),
-                      TitleText(
-                        text: 'permanent_address'.tr,
-                        fontSize: 18,
-                        color: SubTextColor,
-                      ),
-                      ShadowedTextField(
-                        ctrl: TextEditingController(
-                            text: onboardController.nidInfoModel.address),
-                        keyboardType: TextInputType.name,
-                        canEdit: false,
-                        onChange: (value) {
-                          onboardController.nidInfoModel.address = value;
-                        },
-                      ),
-
-                      // ShadowedTextField(
-                      //   ctrl: TextEditingController(
-                      //       text: 'House 10, Road 9, Dhanmondi, Dhaka'),
-                      //   keyboardType: TextInputType.name,
-                      //   onChange: null,
-                      // ),
-                      // SizedBox(
-                      //   height: 15,
-                      // ),
-                      // TitleText(
-                      //   text: 'লিঙ্গ',
-                      //   fontSize: 18,
-                      //   color: SubTextColor,
-                      // ),
-                      // Obx(
-                      //   () => ShadowedDropDownField(
-                      //     hintText: 'Select your gender',
-                      //     keyboardType: TextInputType.name,
-                      //     onChange: null,
-                      //   ),
-                      // ),
-                      // ShadowedDropDownField(
-                      //   hintText: 'Select your gender',
-                      //   keyboardType: TextInputType.name,
-                      //   onChange: null,
-                      // ),
-                      // SizedBox(
-                      //   height: 15,
-                      // ),
-                      // TitleText(
-                      //   text: 'নমিনির নাম',
-                      //   fontSize: 18,
-                      //   color: SubTextColor,
-                      // ),
-                      // Obx(
-                      //   () => ShadowedTextField(
-                      //     ctrl: TextEditingController(text: ''),
-                      //     keyboardType: TextInputType.name,
-                      //     onChange: null,
-                      //   ),
-                      // ),
-                      // ShadowedTextField(
-                      //   ctrl: TextEditingController(text: ''),
-                      //   keyboardType: TextInputType.name,
-                      //   onChange: null,
-                      // ),
-                      // SizedBox(
-                      //   height: 15,
-                      // ),
-                      // TitleText(
-                      //   text: 'নমিনির সাথে রিলেশন',
-                      //   fontSize: 18,
-                      //   color: SubTextColor,
-                      // ),
-                      // Obx(
-                      //   () => ShadowedTextField(
-                      //     ctrl: TextEditingController(text: ''),
-                      //     keyboardType: TextInputType.name,
-                      //     onChange: null,
-                      //   ),
-                      // ),
-                      // ShadowedTextField(
-                      //   ctrl: TextEditingController(text: ''),
-                      //   keyboardType: TextInputType.name,
-                      //   onChange: null,
-                      // ),
-                      SizedBox(
-                        height: 15,
-                      ),
-                    ],
+                        // ShadowedTextField(
+                        //   ctrl: TextEditingController(text: '22/11/21'),
+                        //   keyboardType: TextInputType.name,
+                        //   onChange: null,
+                        // ),
+                        SizedBox(
+                          height: 15,
+                        ),
+                        TitleText(
+                          text: 'permanent_address'.tr,
+                          fontSize: 18,
+                          color: SubTextColor,
+                        ),
+                        ShadowedTextField(
+                          ctrl: TextEditingController(
+                              text: onboardController.nidInfoModel.address),
+                          keyboardType: TextInputType.name,
+                          canEdit: false,
+                          onChange: (value) {
+                            onboardController.nidInfoModel.address = value;
+                          },
+                        ),
+                        SizedBox(
+                          height: 15,
+                        ),
+                        TitleText(
+                          text: 'nominee_name'.tr,
+                          fontSize: 18,
+                          color: SubTextColor,
+                        ),
+                        ShadowedTextField(
+                          keyboardType: TextInputType.name,
+                          onChange: (value) {
+                            onboardController.nominee = value;
+                          },
+                        ),
+                        SizedBox(
+                          height: 15,
+                        ),
+                        TitleText(
+                          text: 'relation_with_nominee'.tr,
+                          fontSize: 18,
+                          color: SubTextColor,
+                        ),
+                        ShadowedTextField(
+                          keyboardType: TextInputType.name,
+                          onChange: (value) {
+                            onboardController.nomineeRelation = value;
+                          },
+                        ),
+                        SizedBox(
+                          height: 15,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

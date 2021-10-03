@@ -41,6 +41,8 @@ class CustomerOnboardingController extends GetxController
   var occupation = "";
   var dob = "";
   var nid = "";
+  var nominee = "";
+  var nomineeRelation = "";
 
   bool agreedToTerms = false;
   bool isExistingUser;
@@ -218,6 +220,8 @@ class CustomerOnboardingController extends GetxController
       getUserToken(),
       getAgentMobileNumber(),
       customerMobileNumber.value,
+      nominee,
+      nomineeRelation,
     );
 
     _isLoading = false;

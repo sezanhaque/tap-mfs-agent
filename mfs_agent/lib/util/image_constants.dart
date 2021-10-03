@@ -1,5 +1,6 @@
 class ImageConstants {
-  static const String home = 'assets/icons/home.svg';
+  static const String home_outlined = 'assets/icons/tap_home_outlined.svg';
+  static const String home_solid = 'assets/icons/tap_home_solid.svg';
   static const String lock = 'assets/image/lock.png';
   static const String logo_tap = 'assets/image/tap_logo.png';
   static const String logo_tap_gif = 'assets/logo/tap_logo_gif.gif';
@@ -18,7 +19,7 @@ class ImageConstants {
   static const String offer = 'assets/image/offer.png';
 
   static const String qrcode = 'assets/image/qrcode.png';
-  static const String scan_qr = 'assets/image/scan_qr.png';
+  static const String scan_qr = 'assets/image/scan_qr.svg';
 
   static const String add_money = 'assets/image/addmoney.png';
   static const String bill_pay = 'assets/image/billpay.png';
@@ -61,4 +62,6 @@ class ImageConstants {
   static const COPY = "assets/icons/ic_copy.svg";
   static const INSURANCE = "assets/icons/tap_insurance.svg";
   static const ELECTRICITY = "assets/icons/tap_electricity.svg";
+  static const PERSON = "assets/icons/tap_person_logo.svg";
+  static const SUCCESS = "assets/icons/ic_success.svg";
 }

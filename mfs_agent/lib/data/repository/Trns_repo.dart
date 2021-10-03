@@ -95,7 +95,7 @@ class TrnsRepo {
   }
 
   Future<Response> insurancePaymentSubmit(
-      {int policyNo,
+      {String policyNo,
       String code,
       double amount,
       String pin,

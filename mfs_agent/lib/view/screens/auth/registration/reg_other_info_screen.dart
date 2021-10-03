@@ -34,11 +34,13 @@ class RegOtherInfoScreen extends StatelessWidget {
                       FooterButton(
                         title: 'next'.tr,
                         onPress: () {
-                          Get.toNamed(
-                            RouteHelper.getRegDocumentPhotoSelectionRoute(
-                              AppConstants.REG_IMAGE_TYPE_TRADE_LICENSE,
-                            ),
-                          );
+                          if (regController.isOtherInfoValid()) {
+                            Get.toNamed(
+                              RouteHelper.getRegDocumentPhotoSelectionRoute(
+                                AppConstants.REG_IMAGE_TYPE_TRADE_LICENSE,
+                              ),
+                            );
+                          }
                         },
                       ),
                     ],

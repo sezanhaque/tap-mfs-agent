@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:get/get_utils/get_utils.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
+import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
@@ -48,14 +51,14 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           ? [
               ...actionButtons,
               Padding(
-                  padding: EdgeInsets.only(right: 20.0),
+                  padding: EdgeInsets.only(right: AppRightPadding),
                   child: SizedBox.shrink())
             ]
           : <Widget>[
               GestureDetector(
                 // padding: EdgeInsets.zero,
-                child: Icon(
-                  Icons.home,
+                child: SvgPicture.asset(
+                  ImageConstants.home_solid,
                   color: SubTextColor,
                 ),
                 onTap: () {
@@ -63,7 +66,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 },
               ),
               Padding(
-                  padding: EdgeInsets.only(right: 20.0),
+                  padding: EdgeInsets.only(right: AppRightPadding),
                   child: SizedBox.shrink()),
             ],
     );
