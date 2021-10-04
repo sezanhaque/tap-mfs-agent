@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
+import 'package:mfs_agent/data/model/body/dpdc_postpaid_body.dart';
 import 'package:mfs_agent/data/model/response/nid_service_model.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/Trns_repo.dart';
@@ -18,7 +19,6 @@ class TrnsController extends GetxController implements GetxService {
   final TrnsRepo trnsRepo;
 
   TrnsController({@required this.trnsRepo});
-  GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
   List<NidServiceModel> _nidServices;
   List<UtilityModel> utilities = [];
   UtilityModel selectedUtility;
@@ -32,6 +32,8 @@ class TrnsController extends GetxController implements GetxService {
   double walletBanance = 0;
 
   NidServiceModel selectedCorrectionType;
+  GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
+
   TextEditingController recipientPhoneNumberController =
       new TextEditingController(text: "");
   // TextEditingController pinCodeController = new TextEditingController(text: "");
@@ -43,9 +45,15 @@ class TrnsController extends GetxController implements GetxService {
       new TextEditingController(text: "");
   TextEditingController nidNumberTextController =
       new TextEditingController(text: "");
+
+  TextEditingController customerNumberController =
+      new TextEditingController(text: "");
+  TextEditingController locationCodeController =
+      new TextEditingController(text: "");
+
   List<CompanyModel> companies = [];
   // List<InsuranceCompanyModel> insuranceCompanies = [];
-
+  DPDCPostPaidBody dpdcPostPaidBody;
   bool get isLoading => _isLoading;
   set isLoading(bool val) {
     if (val != _isLoading) {

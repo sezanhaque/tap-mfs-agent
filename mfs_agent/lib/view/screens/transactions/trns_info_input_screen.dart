@@ -398,26 +398,31 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         children: [
           SpaceVerticalMedium(),
           ShadowedTextField(
+            formKey: controller.formKey,
             keyboardType: TextInputType.text,
-            isError: controller.checkFieldHasError('policyNumber'),
-            formControlName: 'policyNumber',
-            onChange: (val) {
-              if (controller
-                  .formKey.currentState.fields['policyNumber'].hasError) {
-                controller.formKey.currentState.fields['policyNumber'].reset();
-                controller.formKey.currentState.fields['policyNumber']
-                    .didChange(val);
-                controller.update();
-              }
-            },
+            formControlName: 'customerNumber',
             validator: (value) {
               if (value == null || value.trim() == "")
                 return "required".tr;
               else
                 return null;
             },
-            ctrl: controller.policyNumberController,
-            hintText: "policy_number".tr,
+            ctrl: controller.customerNumberController,
+            hintText: "customer_number".tr,
+          ),
+          SpaceVerticalMedium(),
+          ShadowedTextField(
+            formKey: controller.formKey,
+            keyboardType: TextInputType.text,
+            formControlName: 'locationCode',
+            validator: (value) {
+              if (value == null || value.trim() == "")
+                return "required".tr;
+              else
+                return null;
+            },
+            ctrl: controller.locationCodeController,
+            hintText: "location_code".tr,
           ),
           SpaceVerticalMedium(),
           LayoutBuilder(
@@ -489,26 +494,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       return insuranceFormFields(controller, context);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DPDCPostPaid.index)) {
-      return getUtilitiesFromFields(controller, context);
-    } else
-      SizedBox.shrink();
-  }
-
-  Widget getUtilitiesFromFields(TrnsController controller, context) {
-    if (controller.selectedCompany.description == "DPDC Postpaid") {
       return DPDCPostPaidFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.CashIn.index)) {
-      return cashInFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.Institution.index)) {
-      return institutionFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.Insurance.index)) {
-      return insuranceFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.Utilities.index)) {
-      return insuranceFormFields(controller, context);
     } else
       SizedBox.shrink();
   }
