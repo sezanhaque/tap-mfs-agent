@@ -219,6 +219,7 @@
   "location_code": "Location Code",
   "bill_month": "Bill Month",
   "postpaid_billing_information": "Postpaid Billing Information",
-  "pay_bill": "পে বিল"
+  "pay_bill": "পে বিল",
+  "bill": "বিল"
 
 }
