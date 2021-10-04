@@ -545,23 +545,23 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   ),
                 ),
               ),
-        bottomNavigationBar: controller.isLoading
-            ? Container(
-                child: Center(
-                  child: CircularProgressIndicator(),
-                ),
-              )
-            : BottomWidget(
-                children: [
-                  Padding(
-                    padding: EdgeInsets.only(
-                        bottom: SizeConfig.screenHeight * FooterTextPadding),
-                    child: FooterButton(
-                        title: 'next'.tr,
-                        onPress: () => controller.gotoNextScreen()),
-                  ),
-                ],
-              ),
+        bottomNavigationBar: BottomWidget(
+          children: [
+            Padding(
+              padding: EdgeInsets.only(
+                  bottom: SizeConfig.screenHeight * FooterTextPadding),
+              child: controller.isNextLoading
+                  ? Container(
+                      child: Center(
+                        child: CircularProgressIndicator(),
+                      ),
+                    )
+                  : FooterButton(
+                      title: 'next'.tr,
+                      onPress: () => controller.gotoNextScreen()),
+            ),
+          ],
+        ),
       );
     }));
   }

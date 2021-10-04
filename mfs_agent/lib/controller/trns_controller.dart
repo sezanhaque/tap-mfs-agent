@@ -30,6 +30,7 @@ class TrnsController extends GetxController implements GetxService {
   CompanyModel selectedCompany;
   int noOfMonths;
   bool _isLoading = false;
+  bool _isNextLoading = false;
   bool pinValid = false;
   String ErrorMessage = "";
   int selectedBillUserType = BillUserType.Self.index;
@@ -61,9 +62,16 @@ class TrnsController extends GetxController implements GetxService {
   // List<InsuranceCompanyModel> insuranceCompanies = [];
   DPDCPostPaidBody dpdcPostPaidBody;
   bool get isLoading => _isLoading;
+  bool get isNextLoading => _isNextLoading;
   set isLoading(bool val) {
     if (val != _isLoading) {
       _isLoading = val;
+    }
+  }
+
+  set isNextLoading(bool val) {
+    if (val != _isNextLoading) {
+      _isNextLoading = val;
     }
   }
 
@@ -439,14 +447,13 @@ class TrnsController extends GetxController implements GetxService {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
-
         DPDCBillCheck();
       }
     }
   }
 
   Future<ResponseModel> DPDCBillCheck() async {
-    _isLoading = true;
+    isNextLoading = true;
     update();
     final DateTime now = DateTime.now();
     String month = now.year.toString();
@@ -494,7 +501,7 @@ class TrnsController extends GetxController implements GetxService {
     } else {
       showCustomSnackBar("Something went wrong");
     }
-    _isLoading = false;
+    isNextLoading = false;
     update();
     return responseModel;
   }

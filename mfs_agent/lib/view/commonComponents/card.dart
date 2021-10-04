@@ -126,16 +126,16 @@ class CardBody extends StatelessWidget {
     if (this.imageType == ImgType.SVG.index) {
       return SvgPicture.asset(
         imgPath,
-        fit: BoxFit.scaleDown,
-        height: 18,
-        width: 18,
+        fit: BoxFit.contain,
+        // height: 30,
+        // width: 30,
       );
     } else if (this.imageType == ImgType.Network.index) {
       return Image.network(
         imgPath,
-        fit: BoxFit.scaleDown,
-        height: 18,
-        width: 18,
+        fit: BoxFit.contain,
+        // height: 30,
+        // width: 30,
       );
     } else
       return SizedBox.shrink();
@@ -154,16 +154,23 @@ class CardBody extends StatelessWidget {
           Container(
             height: 50,
             width: 50,
-            child: Container(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  shape: BoxShape.circle,
-                  image: this.imageType != ImgType.Default.index
-                      ? null
-                      : DecorationImage(
-                          image: AssetImage(imgPath), fit: BoxFit.scaleDown),
-                ),
-                child: nonDefaultImageWidget()),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              shape: BoxShape.circle,
+            ),
+            child: Center(
+              child: Container(
+                  height: 30,
+                  width: 30,
+                  decoration: BoxDecoration(
+                    // shape: BoxShape.circle,
+                    image: this.imageType != ImgType.Default.index
+                        ? null
+                        : DecorationImage(
+                            image: AssetImage(imgPath), fit: BoxFit.contain),
+                  ),
+                  child: Center(child: nonDefaultImageWidget())),
+            ),
           ),
           text != null
               ? Column(
