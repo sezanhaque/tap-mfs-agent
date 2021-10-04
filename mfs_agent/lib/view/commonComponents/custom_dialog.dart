@@ -173,9 +173,16 @@ void showSuccessDialog(Widget content) {
 
 void showMessageDialog(
     {bool isError = false,
-    String message,
+    Widget bodyContent,
     String footerText,
+    String bodyIcon,
     Function onClose = null}) {
+  if (bodyIcon == null) {
+    if (isError)
+      bodyIcon = ImageConstants.TRNS_ALERT;
+    else
+      bodyIcon = ImageConstants.SUCCESS;
+  }
   Get.dialog(
       WillPopScope(
         onWillPop: () => onClose != null ? onClose() : {Get.back()},
@@ -195,19 +202,14 @@ void showMessageDialog(
                   Container(
                       // color: Colors.pink,
                       child: SvgPicture.asset(
-                    isError
-                        ? ImageConstants.TRNS_ALERT
-                        : ImageConstants.SUCCESS,
+                    bodyIcon,
                     height: 125,
                     fit: BoxFit.fitHeight,
                   )),
                   SpaceVerticalMedium(),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Text(
-                      message,
-                      textAlign: TextAlign.center,
-                    ),
+                    child: bodyContent,
                   ),
                   SpaceVerticalMedium(),
                   GestureDetector(

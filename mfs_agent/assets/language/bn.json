@@ -216,6 +216,9 @@
   "passport_fee": "পাসপোর্ট ফি",
   "donation": "ডোনেশন",
   "customer_number": "Customer Number",
-  "location_code": "Location Code"
+  "location_code": "Location Code",
+  "bill_month": "Bill Month",
+  "postpaid_billing_information": "Postpaid Billing Information",
+  "pay_bill": "পে বিল"
 
 }

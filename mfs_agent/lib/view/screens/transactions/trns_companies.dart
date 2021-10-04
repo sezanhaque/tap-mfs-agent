@@ -153,7 +153,8 @@ class TrnsCompaniesScreen extends StatelessWidget {
         builder: (controller) {
           return Scaffold(
             appBar: CustomAppBar(
-              title: getTrnsAppBarTitle(int.parse(Get.parameters['trnsType'])),
+              title: getTrnsAppBarTitle(
+                  transactionType: int.parse(Get.parameters['trnsType'])),
             ),
             //bottomNavigationBar: BottomNavBar(),
             body: controller.isLoading

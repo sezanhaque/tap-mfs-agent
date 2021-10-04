@@ -140,7 +140,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     children: BillUserType.values
                         .map((e) => ShadowedRadioButton(
                               width: ((lconstraints.maxWidth) / 2) - 12.5,
-                              leadingImagePath: ImageConstants.nid,
+                              leadingImagePath: e.index == 0
+                                  ? ImageConstants.USER
+                                  : ImageConstants.USERS,
                               text: e.toString().split('.')[1],
                               value: e.index,
                               groupValue: controller.selectedBillUserType,
@@ -432,7 +434,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     children: BillUserType.values
                         .map((e) => ShadowedRadioButton(
                               width: ((lconstraints.maxWidth) / 2) - 12.5,
-                              leadingImagePath: ImageConstants.nid,
+                              leadingImagePath: e.index == 0
+                                  ? ImageConstants.USER
+                                  : ImageConstants.USERS,
                               text: e.toString().split('.')[1],
                               value: e.index,
                               groupValue: controller.selectedBillUserType,
@@ -514,7 +518,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
     }, builder: (controller) {
       return Scaffold(
         appBar: CustomAppBar(
-          title: getTrnsAppBarTitle(int.parse(Get.parameters['trnsType'])),
+          title: getTrnsAppBarTitle(
+              transactionType: int.parse(Get.parameters['trnsType']),
+              overWriteTitle: controller.selectedCompany.description),
         ),
         body: controller.isLoading
             ? Container(
@@ -522,30 +528,29 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   child: CircularProgressIndicator(),
                 ),
               )
-            : controller.ErrorMessage != ""
-                ? Text(controller.ErrorMessage)
-                : SingleChildScrollView(
-                    child: Padding(
-                      padding: EdgeInsets.only(
-                          left: AppLeftPadding,
-                          right: AppRightPadding,
-                          top: 30),
-                      child: FormBuilder(
-                        autovalidateMode: AutovalidateMode.disabled,
-                        key: controller.formKey,
-                        child: Column(
-                          children: [
-                            getHeaderInfo(controller),
-                            SpaceVerticalSmall(),
-                            getFormFields(controller, context),
-                          ],
-                        ),
-                      ),
+            : SingleChildScrollView(
+                child: Padding(
+                  padding: EdgeInsets.only(
+                      left: AppLeftPadding, right: AppRightPadding, top: 30),
+                  child: FormBuilder(
+                    autovalidateMode: AutovalidateMode.disabled,
+                    key: controller.formKey,
+                    child: Column(
+                      children: [
+                        getHeaderInfo(controller),
+                        SpaceVerticalSmall(),
+                        getFormFields(controller, context),
+                      ],
                     ),
                   ),
-        bottomNavigationBar: controller.isLoading ||
-                controller.ErrorMessage != ""
-            ? SizedBox.shrink()
+                ),
+              ),
+        bottomNavigationBar: controller.isLoading
+            ? Container(
+                child: Center(
+                  child: CircularProgressIndicator(),
+                ),
+              )
             : BottomWidget(
                 children: [
                   Padding(

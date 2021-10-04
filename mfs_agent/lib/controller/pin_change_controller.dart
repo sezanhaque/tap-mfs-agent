@@ -28,15 +28,25 @@ class PinChangeController extends GetxController implements GetxService {
       Get.back();
       showMessageDialog(
           isError: false,
-          message: 'pin_change_success_message'.tr,
+          bodyContent: Text(
+            'pin_change_success_message'.tr,
+            textAlign: TextAlign.center,
+          ),
           footerText: 'sign_in'.tr,
           onClose: () => logout());
     } else if (response.statusCode == 400) {
       Get.back();
-      showMessageDialog(isError: true, message: 'pin_change_error_message'.tr);
+      showMessageDialog(
+          isError: true,
+          bodyContent:
+              Text('pin_change_error_message'.tr, textAlign: TextAlign.center));
     } else {
       showMessageDialog(
-          isError: true, message: response?.statusText ?? "Failed!");
+          isError: true,
+          bodyContent: Text(
+            response?.statusText ?? "Failed!",
+            textAlign: TextAlign.center,
+          ));
     }
     _isLoading = false;
     update();

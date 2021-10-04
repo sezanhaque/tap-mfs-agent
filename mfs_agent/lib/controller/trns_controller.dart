@@ -8,9 +8,14 @@ import 'package:mfs_agent/data/model/body/dpdc_postpaid_body.dart';
 import 'package:mfs_agent/data/model/response/nid_service_model.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/Trns_repo.dart';
+import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/models/companyModel.dart';
 import 'package:mfs_agent/models/utilityModel.dart';
+import 'package:mfs_agent/util/app_constants.dart';
+import 'package:mfs_agent/util/dimensions.dart';
+import 'package:mfs_agent/util/image_constants.dart';
+import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_submit_screen.dart';
@@ -36,6 +41,8 @@ class TrnsController extends GetxController implements GetxService {
 
   TextEditingController recipientPhoneNumberController =
       new TextEditingController(text: "");
+  TextEditingController billingMonthController =
+      new TextEditingController(text: "");
   // TextEditingController pinCodeController = new TextEditingController(text: "");
   TextEditingController policyNumberController =
       new TextEditingController(text: "");
@@ -50,7 +57,6 @@ class TrnsController extends GetxController implements GetxService {
       new TextEditingController(text: "");
   TextEditingController locationCodeController =
       new TextEditingController(text: "");
-
   List<CompanyModel> companies = [];
   // List<InsuranceCompanyModel> insuranceCompanies = [];
   DPDCPostPaidBody dpdcPostPaidBody;
@@ -108,8 +114,11 @@ class TrnsController extends GetxController implements GetxService {
     walletBanance = 0;
     if (pinCodeController != null) pinCodeController.text = '';
     recipientPhoneNumberController.text = '';
+    billingMonthController.text = '';
     amountTextController.text = '';
     nidNumberTextController.text = '';
+    customerNumberController.text = '';
+    locationCodeController.text = '';
   }
 
   fetchCharge() async {
@@ -425,8 +434,69 @@ class TrnsController extends GetxController implements GetxService {
         }
         Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
             int.parse(Get.parameters['trnsType'])));
+      } else if (Get.parameters['trnsType'] ==
+          TrnsType.DPDCPostPaid.index.toString()) {
+        if (selectedBillUserType == BillUserType.Self.index) {
+          recipientPhoneNumberController.text = trnsRepo.getUserMobile();
+        }
+
+        DPDCBillCheck();
       }
     }
+  }
+
+  Future<ResponseModel> DPDCBillCheck() async {
+    _isLoading = true;
+    update();
+    final DateTime now = DateTime.now();
+    String month = now.year.toString();
+    month += (now.month - 1).toString().length == 1
+        ? '0' + (now.month - 1).toString()
+        : now.month.toString();
+    billingMonthController.text = month;
+    Response response = await trnsRepo.DPDCDueFetch(locationCodeController.text,
+        billingMonthController.text, customerNumberController.text);
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      if (double.parse(response.body["billAmount"]) != 0) {
+        amountTextController.text = (response.body["billAmount"]);
+        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else {
+        showMessageDialog(
+            isError: false,
+            bodyContent: Column(
+              children: [
+                Text(
+                  'Bill Already Paid!',
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                      color: PrimaryColor),
+                ),
+                Text(
+                  'Customer Number: ${customerNumberController.text}',
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                ),
+                Text(
+                  'Location Code: ${locationCodeController.text}',
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                ),
+                Text(
+                  'Bill Month: ${AppConstants.Months[now.month - 1]} ${now.year}',
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                ),
+              ],
+            ),
+            bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+            footerText: 'home'.tr,
+            onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()));
+      }
+    } else {
+      showCustomSnackBar("Something went wrong");
+    }
+    _isLoading = false;
+    update();
+    return responseModel;
   }
 
   Future<ResponseModel> checkUserStatus() async {

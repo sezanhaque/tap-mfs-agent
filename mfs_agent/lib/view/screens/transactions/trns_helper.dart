@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import "package:get/get_utils/src/extensions/internacionalization.dart";
 
 enum TrnsType {
@@ -11,7 +12,9 @@ enum TrnsType {
 }
 
 enum BillUserType { Self, Other }
-String getTrnsAppBarTitle(int transactionType) {
+String getTrnsAppBarTitle(
+    {@required int transactionType, String overWriteTitle = ''}) {
+  if (overWriteTitle != '') return overWriteTitle;
   if (transactionType == TrnsType.NIDFees.index)
     return "nid_fees".tr;
   else if (transactionType == TrnsType.CashIn.index)

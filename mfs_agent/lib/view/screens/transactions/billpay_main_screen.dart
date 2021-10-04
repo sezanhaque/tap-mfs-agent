@@ -50,6 +50,7 @@ class BillScreen extends StatelessWidget {
           onTap: () {
             if (ImplementedBills.contains(item.categoryTitle.toUpperCase())) {
               TrnsController trnsController = Get.find<TrnsController>();
+              // trnsController.selectedUtility = item;
               Get.toNamed(RouteHelper.getSubUtilitiesScreen(item.categoryId));
             } else {
               showCustomSnackBar('Coming Soon');

@@ -29,17 +29,17 @@ class SubUtilitiesScreen extends StatelessWidget {
     SizeConfig().init(context);
     return SafeArea(
       child: GetBuilder<TrnsController>(
-        initState: (_) {},
+        initState: (_) {
+          TrnsController controller = Get.find<TrnsController>();
+          controller.selectedUtility = controller.utilities.firstWhere(
+              (element) =>
+                  element.categoryId ==
+                  int.parse(Get.parameters['categoryID']));
+        },
         builder: (controller) {
-          var selectedCategory = controller.utilities.firstWhere((element) =>
-              element.categoryId == int.parse(Get.parameters['categoryID']));
           return Scaffold(
-            appBar: CustomAppBar(
-                title: controller.utilities
-                    .firstWhere((element) =>
-                        element.categoryId ==
-                        int.parse(Get.parameters['categoryID']))
-                    .categoryTitle),
+            appBar:
+                CustomAppBar(title: controller.selectedUtility.categoryTitle),
             //bottomNavigationBar: BottomNavBar(),
             body:
                 // controller.isLoading
@@ -62,7 +62,7 @@ class SubUtilitiesScreen extends StatelessWidget {
                           shrinkWrap: true,
                           physics: NeverScrollableScrollPhysics(),
                           itemCount: controller
-                              .getChunks(selectedCategory.itemList)
+                              .getChunks(controller.selectedUtility.itemList)
                               .length,
                           itemBuilder: (BuildContext context, int index) {
                             return Column(
@@ -73,8 +73,8 @@ class SubUtilitiesScreen extends StatelessWidget {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: List<Widget>.from(controller
-                                        .getChunks(
-                                            selectedCategory.itemList)[index]
+                                        .getChunks(controller
+                                            .selectedUtility.itemList)[index]
                                         .map((CompanyModel company) {
                                       return company == null
                                           ? Container(
