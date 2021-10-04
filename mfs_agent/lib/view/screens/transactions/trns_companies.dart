@@ -176,10 +176,12 @@ class TrnsCompaniesScreen extends StatelessWidget {
                             ListView.builder(
                                 shrinkWrap: true,
                                 physics: NeverScrollableScrollPhysics(),
-                                itemCount: controller.getCompanyChunks().length,
+                                itemCount: controller
+                                    .getChunks(controller.companies)
+                                    .length,
                                 itemBuilder: (BuildContext context, int index) {
-                                  var companyChunks =
-                                      controller.getCompanyChunks();
+                                  var companyChunks = controller
+                                      .getChunks(controller.companies);
                                   return Column(
                                     children: [
                                       Row(

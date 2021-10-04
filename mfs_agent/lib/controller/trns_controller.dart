@@ -61,18 +61,17 @@ class TrnsController extends GetxController implements GetxService {
   //   }
   // }
 
-  getCompanyChunks() {
-    var companyChunks = [];
-    for (var i = 0; i < companies.length; i += 3) {
-      companyChunks.add(companies.sublist(
-          i, i + 3 > companies.length ? companies.length : i + 3));
+  getChunks(data) {
+    var chunks = [];
+    for (var i = 0; i < data.length; i += 3) {
+      chunks.add(data.sublist(i, i + 3 > data.length ? data.length : i + 3));
     }
-    if (companyChunks[companyChunks.length - 1].length < 3) {
-      var nulls = List.generate(
-          3 - companyChunks[companyChunks.length - 1].length, (index) => null);
-      companyChunks[companyChunks.length - 1].addAll(nulls);
+    if (chunks[chunks.length - 1].length < 3) {
+      var nulls =
+          List.generate(3 - chunks[chunks.length - 1].length, (index) => null);
+      chunks[chunks.length - 1].addAll(nulls);
     }
-    return companyChunks;
+    return chunks;
   }
 
   List<NidServiceModel> get getNidServices => _nidServices;

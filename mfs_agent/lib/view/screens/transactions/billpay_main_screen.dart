@@ -48,9 +48,9 @@ class BillScreen extends StatelessWidget {
     List<Widget> grids = [];
     return grids = List<Widget>.from(fetchedData.map((item) => GestureDetector(
           onTap: () {
-            if (ImplementedBills.contains(item.categoryTitle)) {
-              Get.toNamed(
-                  RouteHelper.getTrnsCompaniesScreen(TrnsType.Insurance.index));
+            if (ImplementedBills.contains(item.categoryTitle.toUpperCase())) {
+              TrnsController trnsController = Get.find<TrnsController>();
+              Get.toNamed(RouteHelper.getSubUtilitiesScreen(item.categoryId));
             } else {
               showCustomSnackBar('Coming Soon');
             }

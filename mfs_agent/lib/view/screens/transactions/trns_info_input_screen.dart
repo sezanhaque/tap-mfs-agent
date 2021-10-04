@@ -69,7 +69,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         TrnsType.Insurance.index)) {
       contents = companyHeaderInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.Utilities.index)) {
+        TrnsType.DPDCPostPaid.index)) {
       contents = companyHeaderInfo(controller);
     }
     return Row(
@@ -488,7 +488,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         TrnsType.Insurance.index)) {
       return insuranceFormFields(controller, context);
     } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.Utilities.index)) {
+        TrnsType.DPDCPostPaid.index)) {
       return getUtilitiesFromFields(controller, context);
     } else
       SizedBox.shrink();

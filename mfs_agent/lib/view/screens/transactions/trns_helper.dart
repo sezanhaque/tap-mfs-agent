@@ -6,16 +6,10 @@ enum TrnsType {
   Institution,
   Insurance,
   Utilities,
-  DescoPrepaid
+  DescoPrepaid,
+  DPDCPostPaid
 }
-enum UtilityType {
-  DPDC,
-  CashIn,
-  Institution,
-  Insurance,
-  Utilities,
-  DescoPrepaid
-}
+
 enum BillUserType { Self, Other }
 String getTrnsAppBarTitle(int transactionType) {
   if (transactionType == TrnsType.NIDFees.index)
