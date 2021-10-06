@@ -85,6 +85,12 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
                             pinController.pinUpdate(currentPinController.text,
                                 newPinController.text);
                           }
+                          // showMessageDialog(
+                          //     isError: true,
+                          //     bodyContent: Text(
+                          //       "Failed!",
+                          //       textAlign: TextAlign.center,
+                          //     ));
                         })
                     : Center(child: CircularProgressIndicator()),
               ),

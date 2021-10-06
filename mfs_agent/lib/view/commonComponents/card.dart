@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
 class GridCardUnit extends StatelessWidget {
@@ -134,6 +135,13 @@ class CardBody extends StatelessWidget {
       return Image.network(
         imgPath,
         fit: BoxFit.contain,
+        errorBuilder:
+            (BuildContext context, Object exception, StackTrace stackTrace) {
+          return Text(
+            'Logo',
+            style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+          );
+        },
         // height: 30,
         // width: 30,
       );

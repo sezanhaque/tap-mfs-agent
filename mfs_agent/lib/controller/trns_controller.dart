@@ -147,7 +147,7 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   Future<ResponseModel> checkBalanceAndFetchCharges() async {
-    isLoading = true;
+    // isLoading = true;
     List<Response> responses = await Future.wait([
       trnsRepo.balanceCheck(),
       trnsRepo.getPaymentChange(
@@ -495,8 +495,10 @@ class TrnsController extends GetxController implements GetxService {
               ],
             ),
             bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
-            footerText: 'home'.tr,
-            onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()));
+            footerBgColor: PrimaryColor,
+            onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+            footerWidgetOnTap: () =>
+                Get.offAllNamed(RouteHelper.getDashboardRoute()));
       }
     } else {
       showCustomSnackBar("Something went wrong");
@@ -507,7 +509,8 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   Future<ResponseModel> checkUserStatus() async {
-    _isLoading = true;
+    isNextLoading = true;
+
     update();
     Response response =
         await trnsRepo.checkUserStatus(recipientPhoneNumberController.text, '');
@@ -524,7 +527,7 @@ class TrnsController extends GetxController implements GetxService {
     } else {
       showCustomSnackBar("user_not_found".tr);
     }
-    _isLoading = false;
+    isNextLoading = false;
     update();
     return responseModel;
   }

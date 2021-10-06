@@ -520,7 +520,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         appBar: CustomAppBar(
           title: getTrnsAppBarTitle(
               transactionType: int.parse(Get.parameters['trnsType']),
-              overWriteTitle: controller.selectedCompany.description),
+              overWriteTitle: controller.selectedCompany != null
+                  ? controller.selectedCompany.description
+                  : ''),
         ),
         body: controller.isLoading
             ? Container(
