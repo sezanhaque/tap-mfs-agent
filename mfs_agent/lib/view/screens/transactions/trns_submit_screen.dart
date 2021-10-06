@@ -543,43 +543,30 @@ class TrnsSubmitScreen extends StatelessWidget {
               bottom: FooterButtonPadding),
           child: LayoutBuilder(
             builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
-                Stack(
-              children: [
                 Container(
-                  width: lconstraints.maxWidth,
-                  decoration: BoxDecoration(
-                    // shape: BoxShape.circle,
-                    borderRadius: BorderRadius.all(Radius.circular(100)),
-                  ),
-                  child: ConfirmationSlider(
-                    text: 'slide_to_pay'.tr,
-                    backgroundColorEnd: Colors.green,
-                    onConfirmation: () {
-                      controller.transactionSubmit(
-                          this, int.parse(Get.parameters['trnsType']));
-                    },
-                  ),
-                ),
-                controller.pinValid
-                    ? SizedBox.shrink()
-                    : Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.6),
-
-                          // shape: BoxShape.circle,
-                          borderRadius: BorderRadius.all(Radius.circular(100)),
-                        ),
-                        width: lconstraints.maxWidth,
-                        height: 72,
-                      ),
-              ],
+              width: lconstraints.maxWidth,
+              decoration: BoxDecoration(
+                // shape: BoxShape.circle,
+                borderRadius: BorderRadius.all(Radius.circular(100)),
+              ),
+              child: ConfirmationSlider(
+                disabled: !controller.pinValid,
+                text: 'slide_to_pay'.tr,
+                backgroundColorEnd: Colors.green,
+                onConfirmation: () {
+                  controller.transactionSubmit(
+                      this, int.parse(Get.parameters['trnsType']));
+                },
+              ),
             ),
           ),
         ),
         appBar: CustomAppBar(
             title: getTrnsAppBarTitle(
                 transactionType: int.parse(Get.parameters['trnsType']),
-                overWriteTitle: controller.selectedCompany.description)),
+                overWriteTitle: controller.selectedCompany != null
+                    ? controller.selectedCompany.description
+                    : '')),
         body: controller.isLoading
             ? Container(
                 child: Center(
