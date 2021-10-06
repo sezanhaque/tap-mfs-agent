@@ -14,7 +14,7 @@ enum TrnsType {
 enum BillUserType { Self, Other }
 String getTrnsAppBarTitle(
     {@required int transactionType, String overWriteTitle = ''}) {
-  if (overWriteTitle != '') return overWriteTitle;
+  // if (overWriteTitle != '') return overWriteTitle;
   if (transactionType == TrnsType.NIDFees.index)
     return "nid_fees".tr;
   else if (transactionType == TrnsType.CashIn.index)
@@ -23,7 +23,7 @@ String getTrnsAppBarTitle(
     return "institution_bill".tr;
   else if (transactionType == TrnsType.Insurance.index)
     return "insurance_payment".tr;
-  return "Transaction";
+  return overWriteTitle;
 }
 
 String getTrnsFeeType(int transactionType) {
