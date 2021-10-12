@@ -55,6 +55,9 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DPDCPostPaid.index)) {
       contents = companyHeaderInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DESCOPrePaid.index)) {
+      contents = companyHeaderInfo(controller);
     }
     return Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -131,6 +134,41 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     );
   }
 
+  Widget DESCOPreSummaryInfo(TrnsController controller) {
+    return Column(
+      children: [
+        CardWrap(
+          cardWidth: double.maxFinite,
+          color: COLOR_INPUT_TEXT_BACKGROUND,
+          child: Padding(
+            padding: const EdgeInsets.all(15.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Breakup for Tk ${controller.amountTextController.text ?? ""}",
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                      color: PrimaryColor),
+                ),
+                // Text(
+                //   "location_code".tr +
+                //       ": ${controller.locationCodeController.text}",
+                //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                // ),
+                // Text(
+                //   "bill_month".tr + ": ${billingDate}",
+                //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                // ),
+              ],
+            ),
+          ),
+        ),
+        SpaceVerticalMedium(),
+      ],
+    );
+  }
+
   Widget nidSummaryInfo(TrnsController controller) {
     return CardWrap(
       cardWidth: double.maxFinite,
@@ -168,6 +206,9 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DPDCPostPaid.index)) {
       contents = DPDCPostPaidSummaryInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DESCOPrePaid.index)) {
+      contents = DESCOPreSummaryInfo(controller);
     }
     return contents;
   }
@@ -178,6 +219,8 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
       return "billing_information".tr;
     } else if (type == TrnsType.DPDCPostPaid.index) {
       return "postpaid_billing_information".tr;
+    } else if (type == TrnsType.DESCOPrePaid.index) {
+      return "prepaid_billing_breakdown".tr;
     }
     return "billing_information".tr;
   }

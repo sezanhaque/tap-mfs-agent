@@ -220,6 +220,7 @@
   "bill_month": "Bill Month",
   "postpaid_billing_information": "Postpaid Billing Information",
   "pay_bill": "Pay Bill",
-  "bill": "Fee"
-
+  "bill": "Fee",
+  "meter_number": "Meter Number",
+  "prepaid_billing_breakdown": "Prepaid Bill Breakdown"
 }

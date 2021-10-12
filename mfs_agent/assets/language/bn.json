@@ -219,7 +219,9 @@
   "location_code": "Location Code",
   "bill_month": "Bill Month",
   "postpaid_billing_information": "Postpaid Billing Information",
+  "prepaid_billing_breakdown": "Prepaid Bill Breakdown",
   "pay_bill": "পে বিল",
-  "bill": "বিল"
+  "bill": "বিল",
+  "meter_number": "Meter Number"
 
 }

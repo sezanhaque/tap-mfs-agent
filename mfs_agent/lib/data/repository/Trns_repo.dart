@@ -145,6 +145,21 @@ class TrnsRepo {
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
+  Future<Response> DESCOPostPaidDueCheck(String meterNumber) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+
+    var querybody = {
+      "billNo": '092017024405'
+      // "accountNumber": accountNumber
+    };
+
+    return await apiClient.postData(AppConstants.DESCOPostPaidBILL_CHECK, {},
+        query: querybody,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
   Future<Response> balanceCheck() async {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
