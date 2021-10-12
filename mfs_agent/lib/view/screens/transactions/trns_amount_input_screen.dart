@@ -122,7 +122,8 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
           ],
         ),
         appBar: CustomAppBar(
-          title: getTrnsAppBarTitle(int.parse(Get.parameters['trnsType'])),
+          title: getTrnsAppBarTitle(
+              transactionType: int.parse(Get.parameters['trnsType'])),
         ),
         body: controller.isLoading
             ? Container(

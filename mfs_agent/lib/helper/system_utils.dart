@@ -1,1 +1,7 @@
-List<String> ImplementedBills = ['NID', 'INSURANCE', 'INSTITUTIONS'];
+List<String> ImplementedBills = [
+  'NID',
+  'INSURANCE',
+  'INSTITUTIONS',
+  'ELECTRICITY',
+  'DPDC POSTPAID'
+];

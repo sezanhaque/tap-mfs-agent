@@ -126,6 +126,25 @@ class TrnsRepo {
     );
   }
 
+  Future<Response> DPDCDueFetch(
+      String locationCode, String billMonth, String accountNumber) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+
+    var body = {
+      // "locationCode": locationCode,
+      "locationCode": 'F2',
+      // "billMonth": billMonth,
+      "billMonth": '202007',
+      "accountNumber": '35159718'
+      // "accountNumber": accountNumber
+    };
+
+    return await apiClient.postData(AppConstants.DPDCBILL_CHECK, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
   Future<Response> balanceCheck() async {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =

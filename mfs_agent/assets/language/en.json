@@ -214,6 +214,12 @@
   "pin_change_error_message": "আপনার দেওয়া পিন নাম্বারটি সঠিক নয়। অনুগ্রহ করে সঠিক পিন নাম্বার দিন।",
   "try_again": "Try again",
   "passport_fee": "Passport Fee",
-  "donation": "Donation"
+  "donation": "Donation",
+  "customer_number": "Customer Number",
+  "location_code": "Location Code",
+  "bill_month": "Bill Month",
+  "postpaid_billing_information": "Postpaid Billing Information",
+  "pay_bill": "Pay Bill",
+  "bill": "Fee"
 
 }

@@ -13,7 +13,7 @@ import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
 
-enum TrnsType { CurrentPin, NewPin, ConfirmNewPin }
+enum PinType { CurrentPin, NewPin, ConfirmNewPin }
 
 class PinChangeScreen extends StatefulWidget {
   @override
@@ -33,11 +33,11 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
   bool hideConfirmNewPinInput = true;
 
   pinVisibilityToggle(int passwordType) {
-    if (passwordType == TrnsType.CurrentPin.index) {
+    if (passwordType == PinType.CurrentPin.index) {
       hideCurrentPinInput = !hideCurrentPinInput;
-    } else if (passwordType == TrnsType.NewPin.index) {
+    } else if (passwordType == PinType.NewPin.index) {
       hideNewPinInput = !hideNewPinInput;
-    } else if (passwordType == TrnsType.ConfirmNewPin.index) {
+    } else if (passwordType == PinType.ConfirmNewPin.index) {
       hideConfirmNewPinInput = !hideConfirmNewPinInput;
     }
     setState(() {});
@@ -85,6 +85,12 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
                             pinController.pinUpdate(currentPinController.text,
                                 newPinController.text);
                           }
+                          // showMessageDialog(
+                          //     isError: true,
+                          //     bodyContent: Text(
+                          //       "Failed!",
+                          //       textAlign: TextAlign.center,
+                          //     ));
                         })
                     : Center(child: CircularProgressIndicator()),
               ),
@@ -104,7 +110,7 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
                           ? ImageConstants.ICON_HIDE_PASSWORD
                           : ImageConstants.ICON_SHOW_PASSWORD,
                       suffixIconOnTap: () =>
-                          pinVisibilityToggle(TrnsType.CurrentPin.index),
+                          pinVisibilityToggle(PinType.CurrentPin.index),
                       formKey: formKey,
                       keyboardType: TextInputType.number,
                       inputFormatters: [
@@ -132,7 +138,7 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
                           ? ImageConstants.ICON_HIDE_PASSWORD
                           : ImageConstants.ICON_SHOW_PASSWORD,
                       suffixIconOnTap: () =>
-                          pinVisibilityToggle(TrnsType.NewPin.index),
+                          pinVisibilityToggle(PinType.NewPin.index),
                       obscureText: hideNewPinInput,
                       validator: (val) => pinValidator(val),
                     ),
@@ -151,7 +157,7 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
                           ? ImageConstants.ICON_HIDE_PASSWORD
                           : ImageConstants.ICON_SHOW_PASSWORD,
                       suffixIconOnTap: () =>
-                          pinVisibilityToggle(TrnsType.ConfirmNewPin.index),
+                          pinVisibilityToggle(PinType.ConfirmNewPin.index),
                       obscureText: hideConfirmNewPinInput,
                       validator: (val) {
                         if (confirmNewPinController.text.trim() == '') {

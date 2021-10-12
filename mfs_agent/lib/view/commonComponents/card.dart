@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
 class GridCardUnit extends StatelessWidget {
@@ -126,16 +127,23 @@ class CardBody extends StatelessWidget {
     if (this.imageType == ImgType.SVG.index) {
       return SvgPicture.asset(
         imgPath,
-        fit: BoxFit.scaleDown,
-        height: 18,
-        width: 18,
+        fit: BoxFit.contain,
+        // height: 30,
+        // width: 30,
       );
     } else if (this.imageType == ImgType.Network.index) {
       return Image.network(
         imgPath,
-        fit: BoxFit.scaleDown,
-        height: 18,
-        width: 18,
+        fit: BoxFit.contain,
+        errorBuilder:
+            (BuildContext context, Object exception, StackTrace stackTrace) {
+          return Text(
+            'Logo',
+            style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+          );
+        },
+        // height: 30,
+        // width: 30,
       );
     } else
       return SizedBox.shrink();
@@ -154,16 +162,23 @@ class CardBody extends StatelessWidget {
           Container(
             height: 50,
             width: 50,
-            child: Container(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  shape: BoxShape.circle,
-                  image: this.imageType != ImgType.Default.index
-                      ? null
-                      : DecorationImage(
-                          image: AssetImage(imgPath), fit: BoxFit.scaleDown),
-                ),
-                child: nonDefaultImageWidget()),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              shape: BoxShape.circle,
+            ),
+            child: Center(
+              child: Container(
+                  height: 30,
+                  width: 30,
+                  decoration: BoxDecoration(
+                    // shape: BoxShape.circle,
+                    image: this.imageType != ImgType.Default.index
+                        ? null
+                        : DecorationImage(
+                            image: AssetImage(imgPath), fit: BoxFit.contain),
+                  ),
+                  child: Center(child: nonDefaultImageWidget())),
+            ),
           ),
           text != null
               ? Column(

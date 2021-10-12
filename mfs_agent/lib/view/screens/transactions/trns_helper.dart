@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import "package:get/get_utils/src/extensions/internacionalization.dart";
 
 enum TrnsType {
@@ -6,18 +7,14 @@ enum TrnsType {
   Institution,
   Insurance,
   Utilities,
-  DescoPrepaid
+  DescoPrepaid,
+  DPDCPostPaid
 }
-enum UtilityType {
-  DPDC,
-  CashIn,
-  Institution,
-  Insurance,
-  Utilities,
-  DescoPrepaid
-}
+
 enum BillUserType { Self, Other }
-String getTrnsAppBarTitle(int transactionType) {
+String getTrnsAppBarTitle(
+    {@required int transactionType, String overWriteTitle = ''}) {
+  // if (overWriteTitle != '') return overWriteTitle;
   if (transactionType == TrnsType.NIDFees.index)
     return "nid_fees".tr;
   else if (transactionType == TrnsType.CashIn.index)
@@ -26,7 +23,7 @@ String getTrnsAppBarTitle(int transactionType) {
     return "institution_bill".tr;
   else if (transactionType == TrnsType.Insurance.index)
     return "insurance_payment".tr;
-  return "Transaction";
+  return overWriteTitle;
 }
 
 String getTrnsFeeType(int transactionType) {

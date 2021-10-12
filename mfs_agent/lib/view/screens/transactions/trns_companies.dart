@@ -153,7 +153,8 @@ class TrnsCompaniesScreen extends StatelessWidget {
         builder: (controller) {
           return Scaffold(
             appBar: CustomAppBar(
-              title: getTrnsAppBarTitle(int.parse(Get.parameters['trnsType'])),
+              title: getTrnsAppBarTitle(
+                  transactionType: int.parse(Get.parameters['trnsType'])),
             ),
             //bottomNavigationBar: BottomNavBar(),
             body: controller.isLoading
@@ -176,10 +177,12 @@ class TrnsCompaniesScreen extends StatelessWidget {
                             ListView.builder(
                                 shrinkWrap: true,
                                 physics: NeverScrollableScrollPhysics(),
-                                itemCount: controller.getCompanyChunks().length,
+                                itemCount: controller
+                                    .getChunks(controller.companies)
+                                    .length,
                                 itemBuilder: (BuildContext context, int index) {
-                                  var companyChunks =
-                                      controller.getCompanyChunks();
+                                  var companyChunks = controller
+                                      .getChunks(controller.companies);
                                   return Column(
                                     children: [
                                       Row(

@@ -8,7 +8,6 @@ import 'package:mfs_agent/view/screens/auth/registration/reg_image_preview_scree
 import 'package:mfs_agent/view/screens/auth/registration/reg_nid_camera_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_nid_info_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_nid_instructions.dart';
-import 'package:mfs_agent/view/screens/auth/usercheck/user_on_boarding_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_other_info_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_pin_input_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/reg_second_step_start_screen.dart';
@@ -21,6 +20,7 @@ import 'package:mfs_agent/view/screens/auth/sign-in/sign_in_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/operator_selection_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/otp_input_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/terms_conditions_screen.dart';
+import 'package:mfs_agent/view/screens/auth/usercheck/user_on_boarding_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/user_status_mobile_number_input_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_circular_success_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_first_step_complete_screen.dart';
@@ -49,6 +49,7 @@ import 'package:mfs_agent/view/screens/registration/shop_image.dart';
 import 'package:mfs_agent/view/screens/splash/splash_screen.dart';
 import 'package:mfs_agent/view/screens/tap_limit/tap_limit_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/billpay_main_screen.dart';
+import 'package:mfs_agent/view/screens/transactions/sub_utilities_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_amount_input_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_companies.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_company_terms.dart';
@@ -60,7 +61,8 @@ class RouteHelper {
   static const String _initial = '/';
   static const String _splash = '/splash';
 
-  static const String _userStatusMobileNumberInput = '/user-status-mobile-number-input';
+  static const String _userStatusMobileNumberInput =
+      '/user-status-mobile-number-input';
   static const String _operatorSelection = '/operator-selection';
   static const String _otpInput = '/otp-input';
   static const String _termsConditions = '/terms-conditions';
@@ -134,6 +136,7 @@ class RouteHelper {
   static const String _trnsSubmitScreen = '/trns_submit_screen';
   static const String _trnsCompaniesScreen = '/trns_companies_screen';
   static const String _trnsCompanyTermsScreen = '/trns_company_terms_screen';
+  static const String _subUtilitiesScreen = '/sub_utilities_screen';
 
   static String getInitialRoute() => '$_initial';
 
@@ -144,7 +147,8 @@ class RouteHelper {
 
   static String getDashboardRoute() => '$_dashboard';
 
-  static String getUserMobileNumberInputRoute() => '$_userStatusMobileNumberInput';
+  static String getUserMobileNumberInputRoute() =>
+      '$_userStatusMobileNumberInput';
 
   static String getOperatorSelectionRoute() => '$_operatorSelection';
 
@@ -232,6 +236,9 @@ class RouteHelper {
 
   static String getTrnsCompanyTermsScreen(int trnsType) =>
       '$_trnsCompanyTermsScreen?trnsType=$trnsType';
+
+  static String getSubUtilitiesScreen(int categoryID) =>
+      '$_subUtilitiesScreen?categoryID=$categoryID';
 
   static String getTrnsSubmitScreen(int trnsType) =>
       '$_trnsSubmitScreen?trnsType=$trnsType';
@@ -458,6 +465,7 @@ class RouteHelper {
     GetPage(name: _trnsCompaniesScreen, page: () => TrnsCompaniesScreen()),
     GetPage(
         name: _trnsCompanyTermsScreen, page: () => TrnsCompanyTermsScreen()),
+    GetPage(name: _subUtilitiesScreen, page: () => SubUtilitiesScreen()),
 
     GetPage(
       name: _customerRegMainScreen,

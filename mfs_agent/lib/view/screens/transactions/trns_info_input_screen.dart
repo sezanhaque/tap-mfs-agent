@@ -69,7 +69,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         TrnsType.Insurance.index)) {
       contents = companyHeaderInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.Utilities.index)) {
+        TrnsType.DPDCPostPaid.index)) {
       contents = companyHeaderInfo(controller);
     }
     return Row(
@@ -140,7 +140,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     children: BillUserType.values
                         .map((e) => ShadowedRadioButton(
                               width: ((lconstraints.maxWidth) / 2) - 12.5,
-                              leadingImagePath: ImageConstants.nid,
+                              leadingImagePath: e.index == 0
+                                  ? ImageConstants.USER
+                                  : ImageConstants.USERS,
                               text: e.toString().split('.')[1],
                               value: e.index,
                               groupValue: controller.selectedBillUserType,
@@ -398,26 +400,31 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         children: [
           SpaceVerticalMedium(),
           ShadowedTextField(
+            formKey: controller.formKey,
             keyboardType: TextInputType.text,
-            isError: controller.checkFieldHasError('policyNumber'),
-            formControlName: 'policyNumber',
-            onChange: (val) {
-              if (controller
-                  .formKey.currentState.fields['policyNumber'].hasError) {
-                controller.formKey.currentState.fields['policyNumber'].reset();
-                controller.formKey.currentState.fields['policyNumber']
-                    .didChange(val);
-                controller.update();
-              }
-            },
+            formControlName: 'customerNumber',
             validator: (value) {
               if (value == null || value.trim() == "")
                 return "required".tr;
               else
                 return null;
             },
-            ctrl: controller.policyNumberController,
-            hintText: "policy_number".tr,
+            ctrl: controller.customerNumberController,
+            hintText: "customer_number".tr,
+          ),
+          SpaceVerticalMedium(),
+          ShadowedTextField(
+            formKey: controller.formKey,
+            keyboardType: TextInputType.text,
+            formControlName: 'locationCode',
+            validator: (value) {
+              if (value == null || value.trim() == "")
+                return "required".tr;
+              else
+                return null;
+            },
+            ctrl: controller.locationCodeController,
+            hintText: "location_code".tr,
           ),
           SpaceVerticalMedium(),
           LayoutBuilder(
@@ -427,7 +434,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     children: BillUserType.values
                         .map((e) => ShadowedRadioButton(
                               width: ((lconstraints.maxWidth) / 2) - 12.5,
-                              leadingImagePath: ImageConstants.nid,
+                              leadingImagePath: e.index == 0
+                                  ? ImageConstants.USER
+                                  : ImageConstants.USERS,
                               text: e.toString().split('.')[1],
                               value: e.index,
                               groupValue: controller.selectedBillUserType,
@@ -488,27 +497,8 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         TrnsType.Insurance.index)) {
       return insuranceFormFields(controller, context);
     } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.Utilities.index)) {
-      return getUtilitiesFromFields(controller, context);
-    } else
-      SizedBox.shrink();
-  }
-
-  Widget getUtilitiesFromFields(TrnsController controller, context) {
-    if (controller.selectedCompany.description == "DPDC Postpaid") {
+        TrnsType.DPDCPostPaid.index)) {
       return DPDCPostPaidFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.CashIn.index)) {
-      return cashInFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.Institution.index)) {
-      return institutionFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.Insurance.index)) {
-      return insuranceFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.Utilities.index)) {
-      return insuranceFormFields(controller, context);
     } else
       SizedBox.shrink();
   }
@@ -528,7 +518,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
     }, builder: (controller) {
       return Scaffold(
         appBar: CustomAppBar(
-          title: getTrnsAppBarTitle(int.parse(Get.parameters['trnsType'])),
+          title: getTrnsAppBarTitle(
+              transactionType: int.parse(Get.parameters['trnsType']),
+              overWriteTitle: controller.selectedCompany != null
+                  ? controller.selectedCompany.description
+                  : ''),
         ),
         body: controller.isLoading
             ? Container(
@@ -536,41 +530,40 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   child: CircularProgressIndicator(),
                 ),
               )
-            : controller.ErrorMessage != ""
-                ? Text(controller.ErrorMessage)
-                : SingleChildScrollView(
-                    child: Padding(
-                      padding: EdgeInsets.only(
-                          left: AppLeftPadding,
-                          right: AppRightPadding,
-                          top: 30),
-                      child: FormBuilder(
-                        autovalidateMode: AutovalidateMode.disabled,
-                        key: controller.formKey,
-                        child: Column(
-                          children: [
-                            getHeaderInfo(controller),
-                            SpaceVerticalSmall(),
-                            getFormFields(controller, context),
-                          ],
-                        ),
-                      ),
+            : SingleChildScrollView(
+                child: Padding(
+                  padding: EdgeInsets.only(
+                      left: AppLeftPadding, right: AppRightPadding, top: 30),
+                  child: FormBuilder(
+                    autovalidateMode: AutovalidateMode.disabled,
+                    key: controller.formKey,
+                    child: Column(
+                      children: [
+                        getHeaderInfo(controller),
+                        SpaceVerticalSmall(),
+                        getFormFields(controller, context),
+                      ],
                     ),
                   ),
-        bottomNavigationBar: controller.isLoading ||
-                controller.ErrorMessage != ""
-            ? SizedBox.shrink()
-            : BottomWidget(
-                children: [
-                  Padding(
-                    padding: EdgeInsets.only(
-                        bottom: SizeConfig.screenHeight * FooterTextPadding),
-                    child: FooterButton(
-                        title: 'next'.tr,
-                        onPress: () => controller.gotoNextScreen()),
-                  ),
-                ],
+                ),
               ),
+        bottomNavigationBar: BottomWidget(
+          children: [
+            Padding(
+              padding: EdgeInsets.only(
+                  bottom: SizeConfig.screenHeight * FooterTextPadding),
+              child: controller.isNextLoading
+                  ? Container(
+                      child: Center(
+                        child: CircularProgressIndicator(),
+                      ),
+                    )
+                  : FooterButton(
+                      title: 'next'.tr,
+                      onPress: () => controller.gotoNextScreen()),
+            ),
+          ],
+        ),
       );
     }));
   }

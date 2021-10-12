@@ -109,12 +109,26 @@ class AppConstants {
   static const String TUITION_PAYMENT = AGENT_MIDDLEWARE + "/tuitionPayment";
   static const String INSURANCE_PAYMENT =
       AGENT_MIDDLEWARE + "/insurancePayment";
+  static const String DPDCBILL_CHECK = API_MIDDLEWARE + "/dpdc_bill";
 
   static const String FIRST_REG_DONE = "first_reg_done";
 
   //regex
   static var BD_PHONE_REGEX = RegExp(r'(^(01){1}[3456789]{1}(\d){8})$');
-
+  static List<String> Months = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December'
+  ];
   static List<LanguageModel> languages = [
     LanguageModel(
         imageUrl: ImageConstants.english,
