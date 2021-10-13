@@ -151,8 +151,8 @@ class TrnsRepo {
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
 
     var querybody = {
-      "billNo": '092017024405'
-      // "accountNumber": accountNumber
+      // "billNo": '092017024405'
+      "billNo": meterNumber
     };
 
     return await apiClient.postData(AppConstants.DESCOPostPaidBILL_CHECK, {},

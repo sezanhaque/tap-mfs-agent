@@ -222,5 +222,15 @@
   "pay_bill": "Pay Bill",
   "bill": "Fee",
   "meter_number": "Meter Number",
-  "prepaid_billing_breakdown": "Prepaid Bill Breakdown"
+  "prepaid_billing_breakdown": "Prepaid Bill Breakdown",
+  "bill_number": "Bill Number",
+  "meter_no": "Meter No",
+  "bill_due": "Bill Due",
+  "last_date_of_payment": "Last Date of Payment",
+  "energy_cost": "Energy Cost",
+  "charges": "charges",
+  "demand_charge": "Demand Charge",
+  "meter_rent": "Meter Rent",
+  "vat": "Vat"
+
 }

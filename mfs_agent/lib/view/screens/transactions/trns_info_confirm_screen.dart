@@ -58,6 +58,9 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       contents = companyHeaderInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DESCOPostPaid.index)) {
+      contents = companyHeaderInfo(controller);
     }
     return Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -151,20 +154,105 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                       fontSize: Dimensions.FONT_SIZE_SMALL,
                       color: PrimaryColor),
                 ),
-                // Text(
-                //   "location_code".tr +
-                //       ": ${controller.locationCodeController.text}",
-                //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                // ),
-                // Text(
-                //   "bill_month".tr + ": ${billingDate}",
-                //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                // ),
+                Text(
+                  "energy_cost".tr +
+                      ": ${controller.locationCodeController.text}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
+                  "charges".tr + ": ${controller.locationCodeController.text}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
+                  "demand_charge".tr +
+                      ": ${controller.locationCodeController.text}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
+                  "meter_rent".tr +
+                      ": ${controller.locationCodeController.text}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
+                  "vat".tr + ": ${controller.locationCodeController.text}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
               ],
             ),
           ),
         ),
         SpaceVerticalMedium(),
+      ],
+    );
+  }
+
+  Widget DESCOPostPaidSummaryInfo(TrnsController controller) {
+    return Column(
+      children: [
+        CardWrap(
+          cardWidth: double.maxFinite,
+          color: COLOR_INPUT_TEXT_BACKGROUND,
+          child: Padding(
+            padding: const EdgeInsets.all(15.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "bill_number".tr +
+                      ": ${controller.customerNumberController.text}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
+                  "meter_no".tr +
+                      " ${controller.customerNumberController.text}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
+                  "bill_due".tr + ": ৳${controller.amountTextController.text}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
+                  "last_date_of_payment".tr + ": 11/12/2021",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+              ],
+            ),
+          ),
+        ),
+        SpaceVerticalMedium(),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            RichText(
+              text: TextSpan(
+                children: <TextSpan>[
+                  TextSpan(
+                      text: 'Bill Status: ',
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: Colors.black)),
+                  TextSpan(
+                      text: 'Unpaid',
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: ErrorColor)),
+                ],
+              ),
+            ),
+            RichText(
+              text: TextSpan(
+                children: <TextSpan>[
+                  TextSpan(
+                      text: 'Due Amount: ',
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: Colors.black)),
+                  TextSpan(
+                      text: "৳ ${controller.amountTextController.text}",
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: ErrorColor)),
+                ],
+              ),
+            ),
+          ],
+        ),
       ],
     );
   }
@@ -209,6 +297,9 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       contents = DESCOPreSummaryInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DESCOPostPaid.index)) {
+      contents = DESCOPostPaidSummaryInfo(controller);
     }
     return contents;
   }
@@ -221,6 +312,8 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
       return "postpaid_billing_information".tr;
     } else if (type == TrnsType.DESCOPrePaid.index) {
       return "prepaid_billing_breakdown".tr;
+    } else if (type == TrnsType.DESCOPostPaid.index) {
+      return "postpaid_billing_information".tr;
     }
     return "billing_information".tr;
   }
