@@ -448,6 +448,19 @@ class TrnsController extends GetxController implements GetxService {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
         DPDCBillCheck();
+      } else if (Get.parameters['trnsType'] ==
+          TrnsType.DESCOPrePaid.index.toString()) {
+        if (selectedBillUserType == BillUserType.Self.index) {
+          recipientPhoneNumberController.text = trnsRepo.getUserMobile();
+        }
+        Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else if (Get.parameters['trnsType'] ==
+          TrnsType.DESCOPostPaid.index.toString()) {
+        if (selectedBillUserType == BillUserType.Self.index) {
+          recipientPhoneNumberController.text = trnsRepo.getUserMobile();
+        }
+        DESCOPostPaidBillCheck();
       }
     }
   }
@@ -493,6 +506,59 @@ class TrnsController extends GetxController implements GetxService {
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
                 ),
               ],
+            ),
+            bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+            footerBgColor: PrimaryColor,
+            onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+            footerWidgetOnTap: () =>
+                Get.offAllNamed(RouteHelper.getDashboardRoute()));
+      }
+    } else {
+      showCustomSnackBar("Something went wrong");
+    }
+    isNextLoading = false;
+    update();
+    return responseModel;
+  }
+
+  Future<ResponseModel> DESCOPostPaidBillCheck() async {
+    isNextLoading = true;
+    update();
+    final DateTime now = DateTime.now();
+    String month = now.year.toString();
+    month += (now.month - 1).toString().length == 1
+        ? '0' + (now.month - 1).toString()
+        : now.month.toString();
+    billingMonthController.text = month;
+    Response response =
+        await trnsRepo.DESCOPostPaidDueCheck(customerNumberController.text);
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      if (double.parse(response.body["billAmount"]) > 0) {
+        amountTextController.text = (response.body["billAmount"]);
+        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else {
+        showMessageDialog(
+            isError: false,
+            bodyContent: Column(
+              children: [
+                Text(
+                  'Bill Already Paid!',
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                      color: PrimaryColor),
+                ),
+                Text(
+                  'Customer Number: ${customerNumberController.text}',
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                ),
+              ],
+            ),
+            footerContent: Text(
+              'home'.tr,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
             ),
             bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
             footerBgColor: PrimaryColor,

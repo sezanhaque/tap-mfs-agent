@@ -8,7 +8,9 @@ enum TrnsType {
   Insurance,
   Utilities,
   DescoPrepaid,
-  DPDCPostPaid
+  DPDCPostPaid,
+  DESCOPrePaid,
+  DESCOPostPaid
 }
 
 enum BillUserType { Self, Other }

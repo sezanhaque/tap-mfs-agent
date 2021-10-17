@@ -24,6 +24,24 @@ import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 // }
 
 class SubUtilitiesScreen extends StatelessWidget {
+  void cardOnTap(CompanyModel company, TrnsController controller) {
+    if (ImplementedBills.contains(company.description.toUpperCase())) {
+      controller.selectedCompany = company;
+      if (controller.selectedCompany.code == 'DPDC') {
+        Get.toNamed(
+            RouteHelper.getTrnsInfoInputScreen(TrnsType.DPDCPostPaid.index));
+      } else if (controller.selectedCompany.code == 'DESPR') {
+        Get.toNamed(
+            RouteHelper.getTrnsInfoInputScreen(TrnsType.DESCOPrePaid.index));
+      } else if (controller.selectedCompany.code == 'DESCO') {
+        Get.toNamed(
+            RouteHelper.getTrnsInfoInputScreen(TrnsType.DESCOPostPaid.index));
+      }
+    } else {
+      showCustomSnackBar('Coming Soon');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -87,19 +105,7 @@ class SubUtilitiesScreen extends StatelessWidget {
                                             )
                                           : GestureDetector(
                                               onTap: () {
-                                                if (ImplementedBills.contains(
-                                                    company.description
-                                                        .toUpperCase())) {
-                                                  controller.selectedCompany =
-                                                      company;
-                                                  Get.toNamed(RouteHelper
-                                                      .getTrnsInfoInputScreen(
-                                                          TrnsType.DPDCPostPaid
-                                                              .index));
-                                                } else {
-                                                  showCustomSnackBar(
-                                                      'Coming Soon');
-                                                }
+                                                cardOnTap(company, controller);
                                               },
                                               child: GridCardUnit(
                                                 cardWidth:
