@@ -21,14 +21,17 @@ class RegNidInstructionsScreen extends StatefulWidget {
 class _RegNidInstructionsScreenState extends State<RegNidInstructionsScreen> {
   List<List<String>> list = [
     [
+      'assets/image/nid_card.png',
       'For best result, have your ID\n on Flat Surface',
       'Fit your ID within the margins, and make sure\n you’re not covering any information',
     ],
     [
+      'assets/image/nid_card2.png',
       'Make sure there is no glare or\n holograms',
       'Both can be caused by strong frontal and\n overhead light'
     ],
     [
+      'assets/image/nid_card3.png',
       'Have your ID steady\n and in focus',
       'Make sure that when capturing your ID, it’s\n not out of focus'
     ]
@@ -50,25 +53,36 @@ class _RegNidInstructionsScreenState extends State<RegNidInstructionsScreen> {
   List<Widget> sliders(List<List<String>> list) {
     return list
         .map((item) => Container(
-              child: Container(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(5),
-                  child: Column(
-                    children: [
-                      TitleText(
-                        text: item[0],
-                        textAlign: TextAlign.center,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(5),
+                child: Column(
+                  children: [
+                    Container(
+                      height: getProportionateScreenHeight(250),
+                      //width: getProportionateScreenHeight(350),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.all(Radius.circular(10)),
+                        image: DecorationImage(
+                            image: AssetImage(item[0]), fit: BoxFit.scaleDown),
                       ),
-                      TitleText(
-                        text: item[1],
-                        //'Fit your ID within the margins, and make sure\n you’re nor covering any information',
-                        textAlign: TextAlign.center,
-                        fontSize: 16,
-                      )
-                    ],
-                  ),
+                    ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    TitleText(
+                      text: item[1],
+                      textAlign: TextAlign.center,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    TitleText(
+                      text: item[2],
+                      //'Fit your ID within the margins, and make sure\n you’re nor covering any information',
+                      textAlign: TextAlign.center,
+                      fontSize: 16,
+                    )
+                  ],
                 ),
               ),
             ))
@@ -134,20 +148,20 @@ class _RegNidInstructionsScreenState extends State<RegNidInstructionsScreen> {
                   SizedBox(
                     height: 20,
                   ),
-                  Container(
-                    height: getProportionateScreenHeight(250),
-                    //width: getProportionateScreenHeight(350),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.all(Radius.circular(10)),
-                      image: DecorationImage(
-                          image: AssetImage('assets/image/nid_card.png'),
-                          fit: BoxFit.scaleDown),
-                    ),
-                  ),
-                  SizedBox(
-                    height: 20,
-                  ),
+                  // Container(
+                  //   height: getProportionateScreenHeight(250),
+                  //   //width: getProportionateScreenHeight(350),
+                  //   decoration: BoxDecoration(
+                  //     color: Colors.white,
+                  //     borderRadius: BorderRadius.all(Radius.circular(10)),
+                  //     image: DecorationImage(
+                  //         image: AssetImage('assets/image/nid_card.png'),
+                  //         fit: BoxFit.scaleDown),
+                  //   ),
+                  // ),
+                  // SizedBox(
+                  //   height: 20,
+                  // ),
                   Column(
                     children: [
                       ClipRRect(
@@ -158,7 +172,7 @@ class _RegNidInstructionsScreenState extends State<RegNidInstructionsScreen> {
                               viewportFraction: 1.0,
                               autoPlay: true,
                               enlargeCenterPage: true,
-                              aspectRatio: 2.5,
+                              aspectRatio: .8, //2.5,
                               onPageChanged: (index, reason) {
                                 setState(() {
                                   _current = index;
