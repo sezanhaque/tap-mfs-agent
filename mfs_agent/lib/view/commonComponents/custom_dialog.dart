@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 
 import 'card.dart';
@@ -13,11 +12,14 @@ import 'card.dart';
 class AppDialog extends StatelessWidget {
   final Function onClose;
   final Widget child;
+  final Widget bottomWidget;
   final EdgeInsets padding;
   final bool isDismissible;
+
   AppDialog(
       {this.onClose,
       this.child,
+      this.bottomWidget,
       this.padding = const EdgeInsets.all(10),
       this.isDismissible = true});
   // LayoutBuilder(
@@ -48,7 +50,9 @@ class AppDialog extends StatelessWidget {
                   )
                 : SizedBox.shrink(),
             Padding(
-              padding: const EdgeInsets.only(top: 28.0),
+              padding: bottomWidget != null
+                  ? const EdgeInsets.only(top: 28.0, bottom: 51)
+                  : const EdgeInsets.only(top: 28.0, bottom: 0),
               child: Container(
                 child: SingleChildScrollView(
                     physics: ScrollPhysics(),
@@ -59,6 +63,26 @@ class AppDialog extends StatelessWidget {
                     ))),
               ),
             ),
+            bottomWidget != null
+                ? Positioned(
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    child: Container(
+                      decoration: BoxDecoration(
+                          color: Colors.white,
+                          // shape: BoxShape.circle,
+                          borderRadius: BorderRadius.only(
+                              bottomLeft: Radius.circular(100),
+                              bottomRight: Radius.circular(100))),
+                      height: 51,
+                      width: double.maxFinite,
+                      child: bottomWidget,
+                    )
+                    // Text("tototototto"),
+                    ,
+                  )
+                : SizedBox.shrink(),
           ],
         ));
   }
@@ -173,15 +197,40 @@ void showSuccessDialog(Widget content) {
 
 void showMessageDialog(
     {bool isError = false,
-    String message,
-    String footerText,
+    Color footerBgColor,
+    Widget bodyContent,
+    bool isDismissible = false,
+    Widget footerContent,
+    Function footerWidgetOnTap,
+    String bodyIcon,
     Function onClose = null}) {
+  if (bodyIcon == null) {
+    if (isError)
+      bodyIcon = ImageConstants.TRNS_ALERT;
+    else
+      bodyIcon = ImageConstants.SUCCESS;
+  }
   Get.dialog(
       WillPopScope(
         onWillPop: () => onClose != null ? onClose() : {Get.back()},
         child: AppDialog(
-          isDismissible: false,
+          isDismissible: isDismissible,
           padding: EdgeInsets.only(top: 10),
+          bottomWidget: footerContent != null
+              ? GestureDetector(
+                  onTap: () => footerWidgetOnTap != null
+                      ? footerWidgetOnTap()
+                      : Get.back(),
+                  child: CardWrap(
+                      cardWidth: double.maxFinite,
+                      cardHeight: 51,
+                      color: footerBgColor,
+                      child: Container(
+                        child: Center(
+                          child: footerContent,
+                        ),
+                      )))
+              : SizedBox.shrink(),
           child: Container(
             child: Container(
               constraints: BoxConstraints(
@@ -195,39 +244,35 @@ void showMessageDialog(
                   Container(
                       // color: Colors.pink,
                       child: SvgPicture.asset(
-                    isError
-                        ? ImageConstants.TRNS_ALERT
-                        : ImageConstants.SUCCESS,
+                    bodyIcon,
                     height: 125,
                     fit: BoxFit.fitHeight,
                   )),
                   SpaceVerticalMedium(),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Text(
-                      message,
-                      textAlign: TextAlign.center,
-                    ),
+                    child: bodyContent,
+                    // bodyContent,
                   ),
                   SpaceVerticalMedium(),
-                  GestureDetector(
-                    onTap: () => onClose != null ? onClose() : {Get.back()},
-                    child: CardWrap(
-                      cardWidth: double.maxFinite,
-                      cardHeight: 51,
-                      color: isError ? ErrorColor : PrimaryColor,
-                      child: Container(
-                        child: Center(
-                            child: Text(
-                          footerText != null ? footerText : 'try_again'.tr,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                              fontSize: Dimensions.FONT_SIZE_LARGE,
-                              color: BtnTextColor),
-                        )),
-                      ),
-                    ),
-                  )
+                  // GestureDetector(
+                  //   onTap: () => onClose != null ? onClose() : {Get.back()},
+                  //   child: CardWrap(
+                  //     cardWidth: double.maxFinite,
+                  //     cardHeight: 51,
+                  //     color: isError ? ErrorColor : PrimaryColor,
+                  //     child: Container(
+                  //       child: Center(
+                  //           child: Text(
+                  //         footerText != null ? footerText : 'try_again'.tr,
+                  //         textAlign: TextAlign.center,
+                  //         style: TextStyle(
+                  //             fontSize: Dimensions.FONT_SIZE_LARGE,
+                  //             color: BtnTextColor),
+                  //       )),
+                  //     ),
+                  //   ),
+                  // )
                 ],
               )),
             ),

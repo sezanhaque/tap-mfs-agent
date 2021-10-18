@@ -88,7 +88,22 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.Insurance.index)) {
       return insuranceHeaderInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DESCOPrePaid.index)) {
+      return insuranceHeaderInfo(controller);
     }
+  }
+
+  void gotoNextScreen(TrnsController controller) {
+    controller.checkBalanceAndFetchCharges();
+    controller.ErrorMessage = '';
+    controller.pinValid = false;
+    if (int.parse(Get.parameters['trnsType']) == TrnsType.DESCOPrePaid.index) {
+      Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+          int.parse(Get.parameters['trnsType'])));
+    } else
+      Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+          int.parse(Get.parameters['trnsType'])));
   }
 
   List<double> amounts = [100, 200, 1000, 5000];
@@ -111,18 +126,18 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                 onPress: controller.amountTextController.text == ""
                     ? null
                     : () {
-                        controller.checkBalanceAndFetchCharges();
-                        controller.ErrorMessage = '';
-                        controller.pinValid = false;
-                        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-                            int.parse(Get.parameters['trnsType'])));
+                        gotoNextScreen(controller);
                       },
               ),
             ),
           ],
         ),
         appBar: CustomAppBar(
-          title: getTrnsAppBarTitle(int.parse(Get.parameters['trnsType'])),
+          title: getTrnsAppBarTitle(
+              transactionType: int.parse(Get.parameters['trnsType']),
+              overWriteTitle: controller.selectedCompany != null
+                  ? controller.selectedCompany.description
+                  : ''),
         ),
         body: controller.isLoading
             ? Container(

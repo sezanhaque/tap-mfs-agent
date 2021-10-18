@@ -39,6 +39,12 @@ class ApiClient extends GetConnect implements GetxService {
       }
       return request;
     });
+    httpClient.addResponseModifier((request, response) {
+      if (response.statusCode == 401) {
+        //todo: write logout code here
+      }
+      return response;
+    });
   }
 
   Future<Response> getData(

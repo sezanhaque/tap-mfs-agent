@@ -33,6 +33,9 @@ class TrnsCompaniesScreen extends StatelessWidget {
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.Insurance.index) {
       showTermsAndConditionDialog(controller);
+    } else if (int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Utilities.index) {
+      controller.nextPageFromCompanies();
     }
   }
 
@@ -131,7 +134,7 @@ class TrnsCompaniesScreen extends StatelessWidget {
       return "all_institutions".tr;
     } else if (trnsType == TrnsType.Insurance.index) {
       return "all_companies".tr;
-    } else if (trnsType == TrnsType.DescoPrepaid.index) {
+    } else if (trnsType == TrnsType.Utilities.index) {
       return "all_organizations".tr;
     }
   }
@@ -150,7 +153,8 @@ class TrnsCompaniesScreen extends StatelessWidget {
         builder: (controller) {
           return Scaffold(
             appBar: CustomAppBar(
-              title: getTrnsAppBarTitle(int.parse(Get.parameters['trnsType'])),
+              title: getTrnsAppBarTitle(
+                  transactionType: int.parse(Get.parameters['trnsType'])),
             ),
             //bottomNavigationBar: BottomNavBar(),
             body: controller.isLoading
@@ -173,10 +177,12 @@ class TrnsCompaniesScreen extends StatelessWidget {
                             ListView.builder(
                                 shrinkWrap: true,
                                 physics: NeverScrollableScrollPhysics(),
-                                itemCount: controller.getCompanyChunks().length,
+                                itemCount: controller
+                                    .getChunks(controller.companies)
+                                    .length,
                                 itemBuilder: (BuildContext context, int index) {
-                                  var companyChunks =
-                                      controller.getCompanyChunks();
+                                  var companyChunks = controller
+                                      .getChunks(controller.companies);
                                   return Column(
                                     children: [
                                       Row(

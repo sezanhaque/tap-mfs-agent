@@ -212,6 +212,25 @@
   "pin_change_success_message": "আপনার পিন নাম্বার পরিবর্তনের অনুরোধ সফলভাবে গৃহীত হয়েছে।",
   "confirming_new_pin": "Confirming New PIN",
   "pin_change_error_message": "আপনার দেওয়া পিন নাম্বারটি সঠিক নয়। অনুগ্রহ করে সঠিক পিন নাম্বার দিন।",
-  "try_again": "আবার চেষ্টা করুন"
-
+  "try_again": "আবার চেষ্টা করুন",
+  "passport_fee": "পাসপোর্ট ফি",
+  "donation": "ডোনেশন",
+  "customer_number": "Customer Number",
+  "location_code": "Location Code",
+  "bill_month": "Bill Month",
+  "postpaid_billing_information": "Postpaid Billing Information",
+  "prepaid_billing_breakdown": "Prepaid Bill Breakdown",
+  "pay_bill": "পে বিল",
+  "bill": "বিল",
+  "fee": "ফিস",
+  "meter_number": "Meter Number",
+  "meter_no": "Meter No",
+  "bill_number": "Bill Number",
+  "bill_due": "Bill Due",
+  "last_date_of_payment": "Last Date of Payment",
+  "energy_cost": "Energy Cost",
+  "charges": "charges",
+  "demand_charge": "Demand Charge",
+  "meter_rent": "Meter Rent",
+  "vat": "Vat"
 }

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/user_status_controller.dart';
 import 'package:mfs_agent/data/repository/menu_repo.dart';
+import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -28,15 +30,45 @@ class PinChangeController extends GetxController implements GetxService {
       Get.back();
       showMessageDialog(
           isError: false,
-          message: 'pin_change_success_message'.tr,
-          footerText: 'sign_in'.tr,
-          onClose: () => logout());
+          bodyContent: Text(
+            'pin_change_success_message'.tr,
+            textAlign: TextAlign.center,
+          ),
+          footerContent: Text(
+            'sign_in'.tr,
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+          ),
+          footerBgColor: PrimaryColor,
+          footerWidgetOnTap: () => logout());
     } else if (response.statusCode == 400) {
       Get.back();
-      showMessageDialog(isError: true, message: 'pin_change_error_message'.tr);
-    } else {
       showMessageDialog(
-          isError: true, message: response?.statusText ?? "Failed!");
+          isError: true,
+          bodyContent:
+              Text('pin_change_error_message'.tr, textAlign: TextAlign.center),
+          footerContent: Text(
+            'try_again'.tr,
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+          ),
+          footerBgColor: ErrorColor,
+          footerWidgetOnTap: () => Get.back());
+    } else {
+      Get.back();
+      showMessageDialog(
+          isError: true,
+          bodyContent: Text(
+            response?.statusText ?? "Failed!",
+            textAlign: TextAlign.center,
+          ),
+          footerContent: Text(
+            'try_again'.tr,
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+          ),
+          footerBgColor: ErrorColor,
+          footerWidgetOnTap: () => Get.back());
     }
     _isLoading = false;
     update();
