@@ -196,20 +196,20 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                                                     .FONT_SIZE_EXTRA_OVER_LARGE),
                                             keyboardType: TextInputType.number,
                                             decoration: new InputDecoration(
-                                                counterText: "",
-                                                prefixIconConstraints:
-                                                    BoxConstraints(
-                                                  minWidth: 5,
-                                                  minHeight: 5,
-                                                ),
-                                                border: InputBorder.none,
-                                                focusedBorder: InputBorder.none,
-                                                enabledBorder: InputBorder.none,
-                                                errorBorder: InputBorder.none,
-                                                disabledBorder:
-                                                    InputBorder.none,
-                                                contentPadding: EdgeInsets.zero,
-                                                hintText: "Amount"),
+                                              counterText: "",
+                                              prefixIconConstraints:
+                                                  BoxConstraints(
+                                                minWidth: 5,
+                                                minHeight: 5,
+                                              ),
+                                              border: InputBorder.none,
+                                              focusedBorder: InputBorder.none,
+                                              enabledBorder: InputBorder.none,
+                                              errorBorder: InputBorder.none,
+                                              disabledBorder: InputBorder.none,
+                                              contentPadding: EdgeInsets.zero,
+                                              //hintText: "Amount",
+                                            ),
                                           ),
                                         ),
                                       ),
