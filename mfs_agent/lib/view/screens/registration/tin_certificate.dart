@@ -62,7 +62,7 @@ class TinCertificate extends StatelessWidget {
                       ),
                       TitleText(
                         textAlign: TextAlign.right,
-                        text: 'Step 3/5',
+                        text: 'Step 4/5',
                       )
                     ],
                   ),
