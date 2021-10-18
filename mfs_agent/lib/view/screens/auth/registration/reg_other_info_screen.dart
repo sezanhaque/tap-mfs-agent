@@ -73,7 +73,7 @@ class RegOtherInfoScreen extends StatelessWidget {
                           ),
                           TitleText(
                             textAlign: TextAlign.right,
-                            text: 'Step 1/5',
+                            text: 'Step 2/5',
                           )
                         ],
                       ),

@@ -148,20 +148,6 @@ class _RegNidInstructionsScreenState extends State<RegNidInstructionsScreen> {
                   SizedBox(
                     height: 20,
                   ),
-                  // Container(
-                  //   height: getProportionateScreenHeight(250),
-                  //   //width: getProportionateScreenHeight(350),
-                  //   decoration: BoxDecoration(
-                  //     color: Colors.white,
-                  //     borderRadius: BorderRadius.all(Radius.circular(10)),
-                  //     image: DecorationImage(
-                  //         image: AssetImage('assets/image/nid_card.png'),
-                  //         fit: BoxFit.scaleDown),
-                  //   ),
-                  // ),
-                  // SizedBox(
-                  //   height: 20,
-                  // ),
                   Column(
                     children: [
                       ClipRRect(
