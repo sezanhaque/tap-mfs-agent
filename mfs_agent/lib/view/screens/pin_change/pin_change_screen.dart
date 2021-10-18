@@ -107,8 +107,8 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
                     SpaceVerticalMedium(),
                     ShadowedTextField(
                       suffixIconPath: hideCurrentPinInput
-                          ? ImageConstants.ICON_HIDE_PASSWORD
-                          : ImageConstants.ICON_SHOW_PASSWORD,
+                          ? ImageConstants.ICON_SHOW_PASSWORD
+                          : ImageConstants.ICON_HIDE_PASSWORD,
                       suffixIconOnTap: () =>
                           pinVisibilityToggle(PinType.CurrentPin.index),
                       formKey: formKey,
@@ -135,8 +135,8 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
                       formControlName: 'newPin',
                       hintText: "new_pin".tr,
                       suffixIconPath: hideNewPinInput
-                          ? ImageConstants.ICON_HIDE_PASSWORD
-                          : ImageConstants.ICON_SHOW_PASSWORD,
+                          ? ImageConstants.ICON_SHOW_PASSWORD
+                          : ImageConstants.ICON_HIDE_PASSWORD,
                       suffixIconOnTap: () =>
                           pinVisibilityToggle(PinType.NewPin.index),
                       obscureText: hideNewPinInput,
@@ -154,8 +154,8 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
                       formControlName: 'confirm_new_pin',
                       hintText: "confirm_new_pin".tr,
                       suffixIconPath: hideConfirmNewPinInput
-                          ? ImageConstants.ICON_HIDE_PASSWORD
-                          : ImageConstants.ICON_SHOW_PASSWORD,
+                          ? ImageConstants.ICON_SHOW_PASSWORD
+                          : ImageConstants.ICON_HIDE_PASSWORD,
                       suffixIconOnTap: () =>
                           pinVisibilityToggle(PinType.ConfirmNewPin.index),
                       obscureText: hideConfirmNewPinInput,

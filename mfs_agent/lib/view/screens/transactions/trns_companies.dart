@@ -80,7 +80,10 @@ class TrnsCompaniesScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text("terms_and_conditions".tr),
+                Text(
+                  "terms_and_conditions".tr,
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
                 SpaceVerticalMedium(),
                 RichText(
                   text: new TextSpan(
