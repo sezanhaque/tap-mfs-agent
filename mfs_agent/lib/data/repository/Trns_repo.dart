@@ -160,6 +160,26 @@ class TrnsRepo {
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
+  Future<Response> paymentSubmit(
+      {String recipientNumber,
+      double amount,
+      String notificationNumber,
+      String purpose,
+      String pin}) async {
+    var body = {
+      "recipientNumber": recipientNumber,
+      "amount": amount,
+      "notificationNumber": notificationNumber,
+      "purpose": purpose,
+      "pin": pin
+    };
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.postData(AppConstants.PAYMENT, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
   Future<Response> balanceCheck() async {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =

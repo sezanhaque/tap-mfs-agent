@@ -111,6 +111,7 @@ class AppConstants {
       AGENT_MIDDLEWARE + "/insurancePayment";
   static const String DPDCBILL_CHECK = API_MIDDLEWARE + "/dpdc_bill";
   static const String DESCOPostPaidBILL_CHECK = API_MIDDLEWARE + "/desco_bill";
+  static const String PAYMENT = API_MIDDLEWARE + "/merchant_payment";
 
   static const String FIRST_REG_DONE = "first_reg_done";
 

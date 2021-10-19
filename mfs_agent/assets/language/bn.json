@@ -232,5 +232,7 @@
   "charges": "charges",
   "demand_charge": "Demand Charge",
   "meter_rent": "Meter Rent",
-  "vat": "Vat"
+  "vat": "Vat",
+  "payment": "পেমেন্ট",
+  "making_payment": "পেমেন্ট হচ্ছে..."
 }

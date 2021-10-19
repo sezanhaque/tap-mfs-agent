@@ -232,6 +232,7 @@
   "charges": "charges",
   "demand_charge": "Demand Charge",
   "meter_rent": "Meter Rent",
-  "vat": "Vat"
-
+  "vat": "Vat",
+  "payment": "Payment",
+  "making_payment": "Making Payment..."
 }

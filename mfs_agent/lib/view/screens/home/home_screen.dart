@@ -235,7 +235,9 @@ class HomeScreen extends StatelessWidget {
                         //todo add click listener
                       },
                       onTap2: () {
-                        Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
+                        // Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
+                        Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
+                            TrnsType.Payment.index));
                       },
                     ),
                     // Container(

@@ -79,6 +79,24 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
         ],
       );
 
+  Widget paymentHeaderInfo(String recipientNumber) => Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Text(
+            "To:",
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
+          ),
+          SpaceHorizontalSmall(),
+          Text(
+            recipientNumber,
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
+          ),
+        ],
+      );
+
   Widget getHeaderInfo({payload, TrnsController controller}) {
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
       return nidHeaderInfo();
@@ -91,6 +109,9 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       return insuranceHeaderInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Payment.index)) {
+      return paymentHeaderInfo(payload['recipientNumber']);
     }
   }
 
@@ -135,7 +156,9 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
         appBar: CustomAppBar(
           title: getTrnsAppBarTitle(
               transactionType: int.parse(Get.parameters['trnsType']),
-              overWriteTitle: controller.selectedCompany.description),
+              overWriteTitle: controller.selectedCompany != null
+                  ? controller.selectedCompany.description
+                  : ''),
         ),
         body: controller.isLoading
             ? Container(

@@ -38,6 +38,9 @@ class TrnsSubmitScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       return getDESCOPrePaidSummary(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Payment.index)) {
+      return getPaymentTransactionSummary(controller);
     }
   }
 
@@ -56,6 +59,9 @@ class TrnsSubmitScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       return getDESCOPostPaidTransactionAmountInfoCells(controller, payload);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Payment.index)) {
+      return getPaymentTransactionAmountInfoCells(controller, payload);
     } else
       return [SizedBox.shrink()];
   }
@@ -317,6 +323,58 @@ class TrnsSubmitScreen extends StatelessWidget {
     ];
   }
 
+  List<Widget> getPaymentTransactionAmountInfoCells(
+      TrnsController controller, payload) {
+    double charge = controller.chargeAmount;
+    // double charge =
+    //     (payload != null ? payload['charge'] : controller.chargeAmount);
+    double balance = payload != null
+        ? controller.walletBanance
+        : (controller.walletBanance -
+            double.parse(controller.amountTextController.text) +
+            charge);
+    return [
+      payload != null
+          ? Row(
+              children: [
+                InfoCell(
+                    title: "transaction_number".tr,
+                    text: "${payload['trxId']}",
+                    enableCopy: true),
+                SpaceHorizontalMedium(),
+                InfoCell(
+                    title: "সময়",
+                    text: DateTime.now().hour.toString() +
+                        ':' +
+                        DateTime.now().minute.toString()),
+              ],
+            )
+          : SizedBox.shrink(),
+      Row(
+        children: [
+          InfoCell(
+              title: "অ্যামাউণ্ট",
+              text: "৳ ${controller.amountTextController.text}"),
+          SpaceHorizontalMedium(),
+          // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
+          InfoCell(title: "কমিশন", text: "-"),
+        ],
+      ),
+      Row(
+        children: [
+          InfoCell(
+              title: "টোটাল অ্যামাউণ্ট",
+              text:
+                  "৳ ${double.parse(controller.amountTextController.text) + charge}"),
+          SpaceHorizontalMedium(),
+          InfoCell(
+              title: "নতুন ব্যালেন্স",
+              text: "৳ " + (balance).toStringAsFixed(2)),
+        ],
+      ),
+    ];
+  }
+
   Widget getNidTransactionSummary(TrnsController controller) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -336,6 +394,16 @@ class TrnsSubmitScreen extends StatelessWidget {
         ],
       );
   Widget getCashInTransactionSummary(TrnsController controller) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "To: " + controller.recipientPhoneNumberController.text,
+            style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+          ),
+        ],
+      );
+
+  Widget getPaymentTransactionSummary(TrnsController controller) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
@@ -459,7 +527,7 @@ class TrnsSubmitScreen extends StatelessWidget {
     pinCodeController.clear();
   }
 
-  void getProcessingDialog() {
+  void getProcessingDialog({String processingText = "Processing!"}) {
     Get.dialog(
         WillPopScope(
           onWillPop: () {},
@@ -479,7 +547,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                     child: Center(child: CircularProgressIndicator()),
                   ),
                   SpaceVerticalMedium(),
-                  Text("processing!"),
+                  Text(processingText),
                   SpaceVerticalMedium(),
                 ],
               )),
@@ -500,6 +568,9 @@ class TrnsSubmitScreen extends StatelessWidget {
     else if (Get.parameters['trnsType'] == TrnsType.NIDFees.index.toString())
       descText =
           "৳ ${controller.amountTextController.text} টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
+    else if (Get.parameters['trnsType'] == TrnsType.Payment.index.toString())
+      descText =
+          '৳ ${controller.amountTextController.text} টাকা পেমেন্ট সফলভাবে সম্পন্ন হয়েছে';
 
     Get.dialog(
         WillPopScope(

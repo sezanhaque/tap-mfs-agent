@@ -281,6 +281,8 @@ class TrnsController extends GetxController implements GetxService {
       institutionFeeSubmit(that);
     } else if (trnsType == TrnsType.Insurance.index) {
       insuranceFeeSubmit(that);
+    } else if (trnsType == TrnsType.Payment.index) {
+      paymentSubmit(that);
     }
   }
 
@@ -417,6 +419,44 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
+  void paymentSubmit(TrnsSubmitScreen that) async {
+    // _isLoading = true;
+    that.getProcessingDialog(processingText: 'making_payment'.tr);
+    update();
+    await checkBalanceAndFetchCharges();
+    Response response = await trnsRepo.paymentSubmit(
+        // recipientNumber: recipientPhoneNumberController.text,
+        recipientNumber: "01729069555",
+        amount: double.parse(amountTextController.text),
+        notificationNumber: "01704320043",
+        purpose: "Loan",
+        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+    Get.back();
+    if (response.statusCode == 200) {
+      var trxId = response.body['message'].toString().split('TxID:')[1].trim();
+      // var chargeAmount = double.parse(response.body['message']
+      //     .toString()
+      //     .split('Received TK.')[1]
+      //     .split('. Paid')[0]);
+
+      var chargeAmount = 0;
+
+      var payload = {'trxId': trxId, 'charge': chargeAmount};
+      await fetchBalance();
+      that.getSuccessDialog(this, payload);
+    } else if (response.statusCode == 400) {
+      that.getErrorDialog(this, response.body['message']);
+      // ErrorMessage = 'something_went_wrong'.tr;
+    } else {
+      that.getErrorDialog(
+          this, 'Something went wrong. Please try again later.');
+    }
+
+    _isLoading = false;
+
+    update();
+  }
+
   void gotoNextScreen() {
     if (formKey.currentState != null && formKey.currentState.validate()) {
       amountTextController.text = '';
@@ -461,6 +501,9 @@ class TrnsController extends GetxController implements GetxService {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
         DESCOPostPaidBillCheck();
+      } else if (Get.parameters['trnsType'] ==
+          TrnsType.Payment.index.toString()) {
+        checkUserStatus();
       }
     }
   }

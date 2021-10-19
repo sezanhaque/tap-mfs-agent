@@ -10,7 +10,8 @@ enum TrnsType {
   DescoPrepaid,
   DPDCPostPaid,
   DESCOPrePaid,
-  DESCOPostPaid
+  DESCOPostPaid,
+  Payment
 }
 
 enum BillUserType { Self, Other }
@@ -25,6 +26,8 @@ String getTrnsAppBarTitle(
     return "institution_bill".tr;
   else if (transactionType == TrnsType.Insurance.index)
     return "insurance_payment".tr;
+  else if (transactionType == TrnsType.Payment.index)
+    return "payment".tr;
   return overWriteTitle;
 }
 
