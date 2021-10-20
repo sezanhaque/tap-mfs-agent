@@ -18,6 +18,7 @@ const MaterialColor kPrimaryColor = const MaterialColor(
 );
 
 const Color Green100 = Color(0xFFCEE3D6);
+const Color Green500 = Color(0xFF006E2D);
 const Color BtnTextColor = Colors.white;
 const Color BtnDisableColor = Color(0xFFB2E8C7);
 const Color BtnSplashColor = Color(0xFFFBCEC9);

@@ -215,7 +215,7 @@ class HomeScreen extends StatelessWidget {
                       path1: ImageConstants.b2b,
                       path2: ImageConstants.bill_pay,
                       onTap1: () {
-                        //todo add click listener
+                        Get.toNamed(RouteHelper.getB2bTypesScreen());
                       },
                       onTap2: () {
                         Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());

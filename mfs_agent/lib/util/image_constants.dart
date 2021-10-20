@@ -69,4 +69,7 @@ class ImageConstants {
   static const USER = "assets/icons/tap_user.svg";
   static const USERS = "assets/icons/tap_users.svg";
   static const BILL_PAY_SUCCESS = "assets/icons/tap_billpaid.svg";
+  static const WALLET = "assets/icons/tap_wallet.svg";
+  static const REFUND = "assets/icons/tap_refund.svg";
+  static const REQUEST_MONEY = "assets/icons/tap_request.svg";
 }

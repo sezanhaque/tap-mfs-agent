@@ -51,6 +51,7 @@ import 'package:mfs_agent/view/screens/tap_limit/tap_limit_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/billpay_main_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/sub_utilities_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_amount_input_screen.dart';
+import 'package:mfs_agent/view/screens/transactions/trns_b2b_types_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_companies.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_company_terms.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_info_confirm_screen.dart';
@@ -137,6 +138,7 @@ class RouteHelper {
   static const String _trnsCompaniesScreen = '/trns_companies_screen';
   static const String _trnsCompanyTermsScreen = '/trns_company_terms_screen';
   static const String _subUtilitiesScreen = '/sub_utilities_screen';
+  static const String _b2bTypesScreen = '/b2bTypes_screen';
 
   static String getInitialRoute() => '$_initial';
 
@@ -239,6 +241,7 @@ class RouteHelper {
 
   static String getSubUtilitiesScreen(int categoryID) =>
       '$_subUtilitiesScreen?categoryID=$categoryID';
+  static String getB2bTypesScreen() => '$_b2bTypesScreen';
 
   static String getTrnsSubmitScreen(int trnsType) =>
       '$_trnsSubmitScreen?trnsType=$trnsType';
@@ -466,6 +469,7 @@ class RouteHelper {
     GetPage(
         name: _trnsCompanyTermsScreen, page: () => TrnsCompanyTermsScreen()),
     GetPage(name: _subUtilitiesScreen, page: () => SubUtilitiesScreen()),
+    GetPage(name: _b2bTypesScreen, page: () => TrnsB2bTypesScreen()),
 
     GetPage(
       name: _customerRegMainScreen,

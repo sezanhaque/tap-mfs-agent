@@ -6,4 +6,5 @@ List<String> ImplementedBills = [
   // 'DPDC POSTPAID',
   // 'DESCO PREPAID',
   // 'DESCO POSTPAID'
+  // 'B2BREFUND'
 ];

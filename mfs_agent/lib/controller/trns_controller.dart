@@ -281,6 +281,8 @@ class TrnsController extends GetxController implements GetxService {
       institutionFeeSubmit(that);
     } else if (trnsType == TrnsType.Insurance.index) {
       insuranceFeeSubmit(that);
+    } else if (trnsType == TrnsType.B2BREFUND.index) {
+      insuranceFeeSubmit(that);
     }
   }
 
@@ -328,6 +330,42 @@ class TrnsController extends GetxController implements GetxService {
         policyNo: policyNumberController.text,
         amount: double.parse(amountTextController.text),
         code: selectedCompany.code,
+        notificationNumber: recipientPhoneNumberController.text,
+        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+
+    if (response.statusCode == 200) {
+      var trxId = response.body['message'].toString().split('TxID:')[2].trim();
+      // chargeAmount = double.parse(response.body['message']
+      //     .toString()
+      //     .split('Received TK.')[1]
+      //     .split('. Paid')[0]);
+
+      var payload = {'trxId': trxId, 'charge': 0};
+      await fetchBalance();
+      Get.back();
+      that.getSuccessDialog(this, payload);
+    } else if (response.statusCode == 400) {
+      Get.back();
+      that.getErrorDialog(this, response.body['message']);
+      // ErrorMessage = 'something_went_wrong'.tr;
+    } else {
+      Get.back();
+      that.getErrorDialog(
+          this, 'Something went wrong. Please try again later.');
+    }
+
+    _isLoading = false;
+
+    update();
+  }
+
+  void b2bRefundSubmit(TrnsSubmitScreen that) async {
+    // _isLoading = true;
+    that.getProcessingDialog();
+    update();
+    // await checkBalanceAndFetchCharges();
+    Response response = await trnsRepo.b2bRefundSubmit(
+        amount: double.parse(amountTextController.text),
         notificationNumber: recipientPhoneNumberController.text,
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 

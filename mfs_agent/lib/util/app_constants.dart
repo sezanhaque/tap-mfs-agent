@@ -109,6 +109,7 @@ class AppConstants {
   static const String TUITION_PAYMENT = AGENT_MIDDLEWARE + "/tuitionPayment";
   static const String INSURANCE_PAYMENT =
       AGENT_MIDDLEWARE + "/insurancePayment";
+  static const String B2b_REFUND = AGENT_MIDDLEWARE + "/p2p";
   static const String DPDCBILL_CHECK = API_MIDDLEWARE + "/dpdc_bill";
   static const String DESCOPostPaidBILL_CHECK = API_MIDDLEWARE + "/desco_bill";
 

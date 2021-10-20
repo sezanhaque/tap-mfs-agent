@@ -233,5 +233,9 @@
   "charges": "charges",
   "demand_charge": "Demand Charge",
   "meter_rent": "Meter Rent",
-  "vat": "Vat"
+  "vat": "Vat",
+  "request_cash": "রিকুয়েস্ট ক্যাশ",
+  "refund": "রিফান্ড",
+  "request_emoney": "রিকুয়েস্ট ই-মানি"
+
 }
