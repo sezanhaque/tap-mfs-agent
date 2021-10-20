@@ -754,6 +754,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                 text: 'slide_to_pay'.tr,
                 backgroundColorEnd: Colors.green,
                 onConfirmation: () {
+                  pinCodeController.clear();
                   controller.transactionSubmit(
                       this, int.parse(Get.parameters['trnsType']));
                 },

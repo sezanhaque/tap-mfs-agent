@@ -282,7 +282,9 @@ class TrnsController extends GetxController implements GetxService {
     } else if (trnsType == TrnsType.Insurance.index) {
       insuranceFeeSubmit(that);
     } else if (trnsType == TrnsType.B2BREFUND.index) {
-      insuranceFeeSubmit(that);
+      Get.toNamed(
+          RouteHelper.getTrnsOtpConfirmScreen(TrnsType.B2BREFUND.index));
+      // insuranceFeeSubmit(that);
     }
   }
 
