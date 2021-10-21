@@ -112,7 +112,7 @@ class SignInController extends GetxController implements GetxService {
   }
 
   bool shouldAllowLogin(String userStatus, String verificationStatus) {
-    return userStatus == AppConstants.USER_STATUS_PRESENT &&
-        (verificationStatus == null || verificationStatus == "null");
+    return userStatus == AppConstants.USER_STATUS_PRESENT/* &&
+        (verificationStatus == null || verificationStatus == "null")*/;
   }
 }

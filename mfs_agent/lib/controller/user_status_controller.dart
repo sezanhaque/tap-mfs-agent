@@ -166,8 +166,7 @@ class UserStatusController extends GetxController implements GetxService {
   }
 
   bool shouldRegisterUser(String userStatus, String verificationStatus) {
-    return userStatus == AppConstants.USER_STATUS_NOT_FOUND &&
-        verificationStatus == AppConstants.VERIFICATION_STATUS_NOT_FOUND;
+    return userStatus == AppConstants.USER_STATUS_NOT_FOUND;
   }
 
   void logout() async {
