@@ -224,19 +224,66 @@ class HomeScreen extends StatelessWidget {
                     SizedBox(
                       height: 20,
                     ),
-                    GridRow(
-                      text1: 'টপ আপ',
-                      text2: 'পেমেন্ট',
-                      color1: GridColor4,
-                      color2: GridColor2,
-                      path1: ImageConstants.topup,
-                      path2: ImageConstants.bill_pay,
-                      onTap1: () {
-                        //todo add click listener
-                      },
-                      onTap2: () {
-                        Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
-                      },
+                    // GridRow(
+                    //   text1: 'টপ আপ',
+                    //   text2: 'পেমেন্ট',
+                    //   color1: GridColor4,
+                    //   color2: GridColor2,
+                    //   path1: ImageConstants.topup,
+                    //   path2: ImageConstants.bill_pay,
+                    //   onTap1: () {
+                    //     //todo add click listener
+                    //   },
+                    //   onTap2: () {
+                    //     Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
+                    //   },
+                    // ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        GestureDetector(
+                          child: Container(
+                            height: (SizeConfig.screenWidth - 90) / 2 - 20,
+                            width: (SizeConfig.screenWidth - 90) / 2,
+                            decoration: BoxDecoration(
+                              color: GridColor2,
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(10)),
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Container(
+                                  height: 50,
+                                  width: 50,
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    shape: BoxShape.circle,
+                                    image: DecorationImage(
+                                        image:
+                                            AssetImage(ImageConstants.bill_pay),
+                                        fit: BoxFit.scaleDown),
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: 15,
+                                ),
+                                TitleText(
+                                  text: 'পেমেন্ট',
+                                  fontHeight: 1,
+                                  fontSize: 14,
+                                ),
+                              ],
+                            ),
+                          ),
+                          onTap: () {
+                            Get.toNamed(
+                                RouteHelper.getBillpayMainScreeenRoute());
+                          },
+                        ),
+                      ],
                     ),
                     // Container(
                     //   height: .2,
