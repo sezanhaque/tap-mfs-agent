@@ -66,7 +66,9 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
                     userStatusController.checkUserStatus().then((status) async {
                       if (status.isSuccess) {
                         if (userStatusController.shouldGoToRegistration)
-                          Get.toNamed(RouteHelper.getPinInputForRegRoute());
+                          showCustomSnackBar('Agent not registered!');
+                        //todo remove the line below in the future builds
+                        //Get.toNamed(RouteHelper.getPinInputForRegRoute());
                         else
                           Get.offAllNamed(
                             RouteHelper.getSignInRoute(
