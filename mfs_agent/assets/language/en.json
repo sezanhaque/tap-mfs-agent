@@ -234,5 +234,6 @@
   "meter_rent": "Meter Rent",
   "vat": "Vat",
   "payment": "Payment",
-  "making_payment": "Making Payment..."
+  "making_payment": "Making Payment...",
+  "merchant_mobile_number": "Merchant Mobile Number"
 }

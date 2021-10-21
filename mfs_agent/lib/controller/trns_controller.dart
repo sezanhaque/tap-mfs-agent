@@ -425,8 +425,8 @@ class TrnsController extends GetxController implements GetxService {
     update();
     await checkBalanceAndFetchCharges();
     Response response = await trnsRepo.paymentSubmit(
-        // recipientNumber: recipientPhoneNumberController.text,
-        recipientNumber: "01729069555",
+        recipientNumber: recipientPhoneNumberController.text,
+        // recipientNumber: "01729069555",
         amount: double.parse(amountTextController.text),
         notificationNumber: "01704320043",
         purpose: "Loan",

@@ -581,7 +581,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                 return null;
             },
             ctrl: controller.recipientPhoneNumberController,
-            hintText: "customer_mobile_number".tr,
+            hintText: "merchant_mobile_number".tr,
           ),
           SpaceVerticalExtraLarge(),
           Center(
