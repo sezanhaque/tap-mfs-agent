@@ -137,7 +137,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   void _setPage(int pageIndex) {
-    if (pageIndex == 1) return;
+    // print(pageIndex);
+    // if (pageIndex == 1) return;
     setState(() {
       _pageController.jumpToPage(pageIndex);
       _pageIndex = pageIndex;
