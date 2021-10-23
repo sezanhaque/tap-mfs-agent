@@ -6,6 +6,7 @@ import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
+import 'package:mfs_agent/view/commonComponents/confirm_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
@@ -66,7 +67,9 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
                     userStatusController.checkUserStatus().then((status) async {
                       if (status.isSuccess) {
                         if (userStatusController.shouldGoToRegistration)
-                          showCustomSnackBar('Agent not registered!');
+                          Get.dialog(
+                            ConfirmDialog(text: 'Agent not registered!'),
+                          );
                         //todo remove the line below in the future builds
                         //Get.toNamed(RouteHelper.getPinInputForRegRoute());
                         else
