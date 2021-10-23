@@ -85,46 +85,46 @@ class _OperatorSelectionScreenState extends State<OperatorSelectionScreen> {
                   height: 20,
                 ),
                 Wrap(
-                    spacing: 30.0,
-                    runSpacing: 20.0,
-                    alignment: WrapAlignment.start,
-                    direction: Axis.horizontal,
-                    children: [
-                      for (var item in operators)
-                        InkWell(
-                          child: Container(
-                            height: (SizeConfig.screenWidth -
-                                    (AppLeftPadding + AppRightPadding + 60)) /
-                                3,
-                            width: (SizeConfig.screenWidth -
-                                    (AppLeftPadding + AppRightPadding + 60)) /
-                                3,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: selectedMnoKey == item.key
-                                      ? PrimaryColor
-                                      : borderColor, //Colors.black,
-                                  blurRadius: 5,
-                                  spreadRadius: .2,
-                                ),
-                              ],
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(10)),
-                              image: DecorationImage(
-                                  image: AssetImage(item.imagePath),
-                                  fit: BoxFit.scaleDown),
-                            ),
+                  spacing: 30.0,
+                  runSpacing: 20.0,
+                  alignment: WrapAlignment.start,
+                  direction: Axis.horizontal,
+                  children: [
+                    for (var item in operators)
+                      InkWell(
+                        child: Container(
+                          height: (SizeConfig.screenWidth -
+                                  (AppLeftPadding + AppRightPadding + 60)) /
+                              3,
+                          width: (SizeConfig.screenWidth -
+                                  (AppLeftPadding + AppRightPadding + 60)) /
+                              3,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            boxShadow: [
+                              BoxShadow(
+                                color: selectedMnoKey == item.key
+                                    ? PrimaryColor
+                                    : borderColor, //Colors.black,
+                                blurRadius: 5,
+                                spreadRadius: .2,
+                              ),
+                            ],
+                            borderRadius: BorderRadius.all(Radius.circular(10)),
+                            image: DecorationImage(
+                                image: AssetImage(item.imagePath),
+                                fit: BoxFit.scaleDown),
                           ),
-                          onTap: () {
-                            Get.find<UserStatusController>().mno = item.name;
-                            setState(() {
-                              selectedMnoKey = item.key;
-                            });
-                          },
                         ),
-                    ]),
+                        onTap: () {
+                          Get.find<UserStatusController>().mno = item.name;
+                          setState(() {
+                            selectedMnoKey = item.key;
+                          });
+                        },
+                      ),
+                  ],
+                ),
               ],
             ),
           ),

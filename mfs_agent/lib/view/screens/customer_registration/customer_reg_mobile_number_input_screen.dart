@@ -13,6 +13,7 @@ import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_operator_bottomsheet.dart';
 
 class CustomerRegMobileNumberInputScreen extends StatelessWidget {
   final String regType;
@@ -176,20 +177,25 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                                                 break;
                                               case CustomerStatus
                                                   .ExistingWithoutKyc:
-                                                Get.toNamed(
+                                                //todo show the bottomsheet
+                                              showOperatorSelectorForCustomerOnboarding();
+
+                                                /*Get.toNamed(
                                                   RouteHelper
                                                       .getCustomerRegOperatorSelectionRoute(
                                                     regType,
                                                   ),
-                                                );
+                                                );*/
                                                 break;
                                               case CustomerStatus.NewUser:
-                                                Get.toNamed(
+                                              //todo show the bottomsheet
+                                                showOperatorSelectorForCustomerOnboarding();
+                                                /*Get.toNamed(
                                                   RouteHelper
                                                       .getCustomerRegOperatorSelectionRoute(
                                                     regType,
                                                   ),
-                                                );
+                                                );*/
                                                 break;
                                               case CustomerStatus.Default:
                                                 showCustomSnackBar(

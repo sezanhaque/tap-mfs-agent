@@ -76,9 +76,9 @@ class CustomerOnboardingController extends GetxController
     if (response.statusCode == 200) {
       customerFlag = getCustomerFlag(response);
       responseModel =
-          ResponseModel(true, response.body["message"] ?? 'Successful');
+          ResponseModel(true, response.toString() ?? 'Successful');
     } else {
-      responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
+      responseModel = ResponseModel(false, response.body["message"] ?? "Failed!");
     }
     _isLoading = false;
     update();
@@ -319,8 +319,8 @@ class CustomerOnboardingController extends GetxController
   }
 
   CustomerStatus getCustomerFlag(Response<dynamic> response) {
-    String status = response.toString();
-    print(status);
+    String status = response.body.toString();
+    print("Status of customer ---> $status");
 
     if (status == "EKYCCOMPLETED")
       return CustomerStatus.ExistingWithKyc;

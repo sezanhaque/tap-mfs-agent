@@ -23,9 +23,8 @@ class CustomerOnboardingRepo {
   });
 
   Future<Response> checkUserStatus(String phoneNumber) async {
-    return await apiClient.postData(
+    return await apiClient.getData(
       "${AppConstants.CUSTOMER_REG_CHECK_URI}$phoneNumber",
-      {},
       headers: {},
     );
   }
