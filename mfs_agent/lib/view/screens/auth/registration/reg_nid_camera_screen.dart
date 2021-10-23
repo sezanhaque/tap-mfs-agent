@@ -32,10 +32,10 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
   Future<void> _initializeControllerFuture;
   int selectedCamera = 0;
 
-  final int _initialOriginX = 530;
-  final int _initialOriginY = 150;
-  final int _initialWidth = 570;
-  final int _initialHeight = 800;
+  final int _initialOriginX = 500;
+  final int _initialOriginY = 100;
+  final int _initialWidth = 650;
+  final int _initialHeight = 950;
 
   initializeCamera(int cameraIndex) async {
     _controller = CameraController(
@@ -248,9 +248,15 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
   captureImage(RegistrationController regController) {
     regController.isCameraInProcess.value = true;
     _controller.takePicture().then((file) async {
+
+      //we need height and width of the image, that is why we convert it to a
+      // image object from file
       final bytes = await File(file.path).readAsBytes();
       final img.Image capturedImage = img.decodeImage(bytes);
 
+      // then we calculate new origin points from where we'll start cropping and
+      // the width and height of the portion to crop. we have to do this
+      // calculation because all cameras don't produce 1080p photos,
       int originX = ImageUtil.getOriginX(_initialOriginX, capturedImage.height);
       int originY = ImageUtil.getOriginY(_initialOriginY, capturedImage.width);
       int newWidth = ImageUtil.getNewWidth(_initialWidth, capturedImage.height);
@@ -263,6 +269,7 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
       if (originY + newHeight > capturedImage.width)
         newHeight = capturedImage.width - originY;
 
+      // here we crop the image using the cropper library
       File croppedFile = await FlutterNativeImage.cropImage(
         file.path,
         originX,
