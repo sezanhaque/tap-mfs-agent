@@ -137,8 +137,8 @@ class HomeScreen extends StatelessWidget {
                                     )),
                               Obx(() => TitleText(
                                     text: homeController.showBalance.value
-                                        ? 'আজকের উত্তোলনযোগ্য ব্যালেন্স'
-                                        : 'ব্যালেন্স চেক করতে এখানে ট্যাপ করুন',
+                                        ? 'available_balance_today'.tr
+                                        : 'tap_here_balance'.tr,
                                     fontSize: 14,
                                     fontHeight: 1,
                                     color: SubTextColor,
@@ -184,8 +184,8 @@ class HomeScreen extends StatelessWidget {
                       height: 25,
                     ),
                     GridRow(
-                      text1: 'কাস্টমার রেজিস্ট্রেশন',
-                      text2: 'ক্যাশ ইন',
+                      text1: 'customer_registration'.tr,
+                      text2: 'cash_in'.tr,
                       color1: GridColor1,
                       color2: GridColor2,
                       path1: ImageConstants.customer_reg,
@@ -208,8 +208,8 @@ class HomeScreen extends StatelessWidget {
                       height: 20,
                     ),
                     GridRow(
-                      text1: 'বি২বি',
-                      text2: 'বিল পে',
+                      text1: 'b2b'.tr,
+                      text2: 'bill_pay'.tr,
                       color1: GridColor3,
                       color2: GridColor4,
                       path1: ImageConstants.b2b,
@@ -225,8 +225,8 @@ class HomeScreen extends StatelessWidget {
                       height: 20,
                     ),
                     GridRow(
-                      text1: 'টপ আপ',
-                      text2: 'পেমেন্ট',
+                      text1: 'top_up'.tr,
+                      text2: 'payment'.tr,
                       color1: GridColor4,
                       color2: GridColor2,
                       path1: ImageConstants.topup,

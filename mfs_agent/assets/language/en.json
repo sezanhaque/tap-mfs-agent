@@ -21,7 +21,8 @@
   "show_pin_number": "Show PIN Number",
   "hide_pin_number": "Hide PIN Number",
   "tap_agent": "tap Agent",
-  "welcome_to": "Welcome to",
+  "sign_in_header_1st_line": "Welcome to",
+  "sign_in_header_2nd_line": "tap Agent",
   "enter_your_desired_pin": "Enter your Desired PIN",
   "agent_account_being_created": "Please wait.\nYour agent account is being created.",
   "agent_creation_success_msg": "Your Agent Account was Created Successfully.",
@@ -130,7 +131,6 @@
   "correction_type": "Correction Type",
   "notification_number": "Notification Number",
   "bill_payment": "বিল পেমেন্ট",
-  "top_up": "টপ আপ",
   "recent_bill": "Recent Bill",
   "complete_reg": "কাস্টমার রেজিস্ট্রেশন শেষ করুন",
   "home": "হোম",
@@ -174,7 +174,6 @@
   "something_went_wrong": "Something Went Wrong",
   "user_not_found": "User not found",
   "institution_bill": "প্রাতিষ্ঠানিক বিল",
-  "cash_in": "Cash In",
   "to": "To",
   "student_id": "Student ID",
   "short_name": "Short Name",
@@ -233,6 +232,13 @@
   "charges": "charges",
   "demand_charge": "Demand Charge",
   "meter_rent": "Meter Rent",
-  "vat": "Vat"
-
+  "vat": "Vat",
+  "customer_registration": "Customer Registration",
+  "cash_in": "Cash In",
+  "available_balance_today": "Available balance today",
+  "tap_here_balance": "Tap here to check balance",
+  "b2b": "B2B",
+  "bill_pay": "Bill Pay",
+  "top_up": "Top Up",
+  "payment": "Payment"
 }

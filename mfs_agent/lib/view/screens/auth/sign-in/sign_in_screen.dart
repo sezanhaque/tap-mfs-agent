@@ -135,12 +135,12 @@ class _SignInScreenState extends State<SignInScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   TitleText(
-                                    text: 'tap_agent'.tr,
+                                    text: 'sign_in_header_1st_line'.tr,
                                     fontSize: 35,
                                     fontHeight: 1,
                                   ),
                                   TitleText(
-                                    text: 'welcome_to'.tr,
+                                    text: 'sign_in_header_2nd_line'.tr,
                                     fontSize: 35,
                                     fontHeight: 1,
                                   ),

@@ -8,6 +8,7 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/app_enums.dart';
+import 'package:mfs_agent/view/commonComponents/common_appbar.dart';
 import 'package:mfs_agent/view/commonComponents/confirm_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
@@ -30,6 +31,9 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
         builder: (onboardController) {
           return Scaffold(
             resizeToAvoidBottomInset: true,
+            appBar: CommonAppBar(
+              text: 'customer_reg'.tr,
+            ),
             // bottomNavigationBar: BottomWidget(
             //   children: [
             //     Padding(
@@ -83,15 +87,20 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      CustomIconButton(
-                        icon: Icons.arrow_back,
-                        onPressed: () {
-                          Get.back();
-                        },
+                     /* Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          CustomIconButton(
+                            icon: Icons.arrow_back,
+                            onPressed: () {
+                              Get.back();
+                            },
+                          ),
+                        ],
                       ),
                       SizedBox(
                         height: 20,
-                      ),
+                      ),*/
                       Text(
                         'enter_customer_wallet_number'.tr,
                         style: TextStyle(
