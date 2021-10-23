@@ -45,7 +45,6 @@ class CustomerOnboardingController extends GetxController
   var nominee = "";
   var nomineeRelation = "";
 
-  bool agreedToTerms = false;
   CustomerStatus customerFlag;
 
   var isCameraInProcess = false.obs;
@@ -75,10 +74,10 @@ class CustomerOnboardingController extends GetxController
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       customerFlag = getCustomerFlag(response);
-      responseModel =
-          ResponseModel(true, response.toString() ?? 'Successful');
+      responseModel = ResponseModel(true, response.toString() ?? 'Successful');
     } else {
-      responseModel = ResponseModel(false, response.body["message"] ?? "Failed!");
+      responseModel =
+          ResponseModel(false, response.body["message"] ?? "Failed!");
     }
     _isLoading = false;
     update();
@@ -268,16 +267,6 @@ class CustomerOnboardingController extends GetxController
     mobileNumberValidationError.value = "";
     shouldShowError.value = false;
     return true;
-  }
-
-  void toggleAgreeToTerms() {
-    agreedToTerms = agreedToTerms ? false : true;
-    update();
-  }
-
-  void agreeToTerms(bool value) {
-    agreedToTerms = value;
-    update();
   }
 
   String getGenderValue() {

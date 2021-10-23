@@ -257,9 +257,10 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
   }
 
   void goToRoute(String regType) {
-    if (widget.regType == AppConstants.REG_E_KYC)
-      Get.toNamed(RouteHelper.getCustomerRegTermsRoute());
-    else
-      Get.toNamed(RouteHelper.getCustomerRegOtherInfoRoute(regType));
+    Get.toNamed(
+      RouteHelper.getCustomerRegOtherInfoRoute(
+        widget.regType,
+      ),
+    );
   }
 }

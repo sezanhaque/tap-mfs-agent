@@ -37,7 +37,6 @@ import 'package:mfs_agent/view/screens/customer_registration/customer_reg_photo_
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_photo_instruction_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_pin_input_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_second_step_complete_screen.dart';
-import 'package:mfs_agent/view/screens/customer_registration/customer_reg_terms_conditions_screen.dart';
 import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
 import 'package:mfs_agent/view/screens/home/notification.dart';
 import 'package:mfs_agent/view/screens/home/qrcode_screen.dart';
@@ -108,8 +107,6 @@ class RouteHelper {
   static const String _customerRegOperatorSelection =
       '/customer-reg-operator-selection';
   static const String _customerRegOtpInput = '/customer-reg-otp-input';
-  static const String _customerRegTermsAndCondition =
-      '/customer-reg-terms-conditions';
   static const String _customerRegOtherInfo = '/customer-reg-other-info';
   static const String _customerRegPinInput = '/customer-reg-pin-input';
   static const String _customerRegCircularSuccess =
@@ -253,8 +250,6 @@ class RouteHelper {
 
   static String getCustomerRegOtpInputRoute(String regType) =>
       '$_customerRegOtpInput?regType=$regType';
-
-  static String getCustomerRegTermsRoute() => '$_customerRegTermsAndCondition';
 
   static String getCustomerRegOtherInfoRoute(String regType) =>
       '$_customerRegOtherInfo?regType=$regType';
@@ -482,10 +477,6 @@ class RouteHelper {
     GetPage(
       name: _customerRegOtpInput,
       page: () => CustomerRegOtpInputScreen(Get.parameters['regType']),
-    ),
-    GetPage(
-      name: _customerRegTermsAndCondition,
-      page: () => CustomerRegTermsConditionsScreen(),
     ),
     GetPage(
       name: _customerRegOtherInfo,
