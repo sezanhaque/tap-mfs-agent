@@ -8,7 +8,7 @@ import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
-import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
+import 'package:mfs_agent/view/commonComponents/common_appbar.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
@@ -80,33 +80,9 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
         builder: (onboardController) {
           return Scaffold(
             resizeToAvoidBottomInset: true,
-            // bottomNavigationBar: BottomWidget(
-            //   children: [
-            //     Padding(
-            //       padding: EdgeInsets.only(
-            //           bottom: SizeConfig.screenHeight * FooterTextPadding),
-            //       child: !onboardController.isLoading
-            //           ? FooterButton(
-            //               title: 'next'.tr,
-            //               onPress: onboardController.pin.value != null &&
-            //                       onboardController.pin.value.length == 6
-            //                   ? () {
-            //                       onboardController
-            //                           .validateOtp()
-            //                           .then((status) async {
-            //                         if (status.isSuccess) {
-            //                           goToRoute(widget.regType);
-            //                         } else {
-            //                           showCustomSnackBar(status.message);
-            //                         }
-            //                       });
-            //                     }
-            //                   : null,
-            //             )
-            //           : Center(child: CircularProgressIndicator()),
-            //     ),
-            //   ],
-            // ),
+            appBar: CommonAppBar(
+              text: 'customer_registration'.tr,
+            ),
             body: Container(
               child: Padding(
                 padding: EdgeInsets.only(
@@ -121,15 +97,6 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        CustomIconButton(
-                          icon: Icons.arrow_back,
-                          onPressed: () {
-                            Get.back();
-                          },
-                        ),
-                        SizedBox(
-                          height: 20,
-                        ),
                         Text(
                           'input_otp_message'.tr,
                           style: TextStyle(

@@ -2,11 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
+import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
+import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 
-void showOperatorSelectorForCustomerOnboarding() {
+void showOperatorSelectorForCustomerOnboarding(
+  CustomerOnboardingController controller,
+  String regType,
+) {
   Get.bottomSheet(
     Container(
       margin: const EdgeInsets.symmetric(vertical: 20.0),
@@ -57,9 +63,7 @@ void showOperatorSelectorForCustomerOnboarding() {
                   ),
                 ),
                 onTap: () {
-                  Get.find<CustomerOnboardingController>().mno = "GrameenPhone";
-                  //todo goto next step
-                  Get.back();
+                  setMnoAndCallOtpApi(controller, "GrameenPhone", regType);
                 },
               ),
               InkWell(
@@ -83,9 +87,7 @@ void showOperatorSelectorForCustomerOnboarding() {
                   ),
                 ),
                 onTap: () {
-                  Get.find<CustomerOnboardingController>().mno = "Robi";
-                  //todo goto next step
-                  Get.back();
+                  setMnoAndCallOtpApi(controller, "Robi", regType);
                 },
               ),
               InkWell(
@@ -109,9 +111,7 @@ void showOperatorSelectorForCustomerOnboarding() {
                   ),
                 ),
                 onTap: () {
-                  Get.find<CustomerOnboardingController>().mno = "BanglaLink";
-                  //todo goto next step
-                  Get.back();
+                  setMnoAndCallOtpApi(controller, "BanglaLink", regType);
                 },
               ),
               InkWell(
@@ -135,14 +135,11 @@ void showOperatorSelectorForCustomerOnboarding() {
                   ),
                 ),
                 onTap: () {
-                  Get.find<CustomerOnboardingController>().mno = "Teletalk";
-
-                  //todo goto next step
-                  Get.back();
+                  setMnoAndCallOtpApi(controller, "Teletalk", regType);
                 },
               ),
             ],
-          ),
+          )
         ],
       ),
     ),
@@ -158,5 +155,25 @@ void showOperatorSelectorForCustomerOnboarding() {
       ),
     ),
     enableDrag: false,
+  );
+}
+
+void setMnoAndCallOtpApi(
+  CustomerOnboardingController controller,
+  String mno,
+  String regType,
+) {
+  controller.mno = mno;
+  controller.generateOtp(AppConstants.getDeviceTypeString()).then(
+    (status) async {
+      if (status.isSuccess) {
+        Get.back();
+        Get.toNamed(
+          RouteHelper.getCustomerRegOtpInputRoute(regType),
+        );
+      } else {
+        showCustomSnackBar(status.message);
+      }
+    },
   );
 }
