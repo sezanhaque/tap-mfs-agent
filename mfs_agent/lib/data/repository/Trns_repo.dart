@@ -115,9 +115,9 @@ class TrnsRepo {
   }
 
   Future<Response> b2bRefundSubmit(
-      {double amount, String pin, String notificationNumber}) async {
+      {double amount, String pin, String recipientNumber}) async {
     var body = {
-      "recipientNumber": notificationNumber,
+      "recipientNumber": recipientNumber,
       "amount": amount,
       "pin": pin
     };

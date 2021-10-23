@@ -543,7 +543,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                     child: Center(child: CircularProgressIndicator()),
                   ),
                   SpaceVerticalMedium(),
-                  Text("processing!"),
+                  Text("Processing.."),
                   SpaceVerticalMedium(),
                 ],
               )),
@@ -551,6 +551,23 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
         ),
         barrierDismissible: false);
+  }
+
+  void showSuccessDialogWithoutInfo(
+      String descText, TrnsController controller) {
+    showMessageDialog(
+        isError: false,
+        bodyContent: Text(
+          descText,
+          textAlign: TextAlign.center,
+        ),
+        footerContent: Text(
+          'home'.tr,
+          style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+        ),
+        footerBgColor: PrimaryColor,
+        footerWidgetOnTap: () => controller.backToHome());
   }
 
   void getSuccessDialog(TrnsController controller, payload) {
@@ -754,7 +771,6 @@ class TrnsSubmitScreen extends StatelessWidget {
                 text: 'slide_to_pay'.tr,
                 backgroundColorEnd: Colors.green,
                 onConfirmation: () {
-                  pinCodeController.clear();
                   controller.transactionSubmit(
                       this, int.parse(Get.parameters['trnsType']));
                 },

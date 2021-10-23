@@ -282,9 +282,7 @@ class TrnsController extends GetxController implements GetxService {
     } else if (trnsType == TrnsType.Insurance.index) {
       insuranceFeeSubmit(that);
     } else if (trnsType == TrnsType.B2BREFUND.index) {
-      Get.toNamed(
-          RouteHelper.getTrnsOtpConfirmScreen(TrnsType.B2BREFUND.index));
-      // insuranceFeeSubmit(that);
+      b2bRefundSubmit(that);
     }
   }
 
@@ -368,20 +366,13 @@ class TrnsController extends GetxController implements GetxService {
     // await checkBalanceAndFetchCharges();
     Response response = await trnsRepo.b2bRefundSubmit(
         amount: double.parse(amountTextController.text),
-        notificationNumber: recipientPhoneNumberController.text,
+        recipientNumber: recipientPhoneNumberController.text,
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
     if (response.statusCode == 200) {
-      var trxId = response.body['message'].toString().split('TxID:')[2].trim();
-      // chargeAmount = double.parse(response.body['message']
-      //     .toString()
-      //     .split('Received TK.')[1]
-      //     .split('. Paid')[0]);
-
-      var payload = {'trxId': trxId, 'charge': 0};
-      await fetchBalance();
-      Get.back();
-      that.getSuccessDialog(this, payload);
+      String desc =
+          'আপনার ৳ ${amountTextController.text} টাকার ই-মানি রিকুয়েস্ট সফলভাবে গৃহীত হয়েছে।';
+      that.showSuccessDialogWithoutInfo(desc, this);
     } else if (response.statusCode == 400) {
       Get.back();
       that.getErrorDialog(this, response.body['message']);
