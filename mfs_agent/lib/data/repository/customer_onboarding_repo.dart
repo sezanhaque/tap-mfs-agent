@@ -22,9 +22,9 @@ class CustomerOnboardingRepo {
     @required this.sharedPreferences,
   });
 
-  Future<Response> checkUserStatus(String phoneNumber, String operator) async {
+  Future<Response> checkUserStatus(String phoneNumber) async {
     return await apiClient.postData(
-      "${AppConstants.CUSTOMER_CHECK_URI}$phoneNumber",
+      "${AppConstants.CUSTOMER_REG_CHECK_URI}$phoneNumber",
       {},
       headers: {},
     );

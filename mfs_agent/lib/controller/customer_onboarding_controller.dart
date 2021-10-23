@@ -11,6 +11,7 @@ import 'package:mfs_agent/data/repository/customer_onboarding_repo.dart';
 import 'package:mfs_agent/models/nid_info_model.dart';
 import 'package:mfs_agent/models/reg_other_info_model.dart';
 import 'package:mfs_agent/util/app_constants.dart';
+import 'package:mfs_agent/util/app_enums.dart';
 import 'package:mfs_agent/util/date_time_util.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 
@@ -45,7 +46,7 @@ class CustomerOnboardingController extends GetxController
   var nomineeRelation = "";
 
   bool agreedToTerms = false;
-  bool isExistingUser;
+  CustomerStatus customerFlag;
 
   var isCameraInProcess = false.obs;
   File nidFrontImageFile;
@@ -65,16 +66,17 @@ class CustomerOnboardingController extends GetxController
   NidInfoModel nidInfoModel;
   RegOtherInfo regOtherInfo = new RegOtherInfo();
 
-  Future<ResponseModel> checkUserStatus(
-      String phoneNUmber, String operator) async {
+  Future<ResponseModel> checkUserStatus() async {
     _isLoading = true;
     update();
-    Response response = await repository.checkUserStatus(phoneNUmber, operator);
+    Response response = await repository.checkUserStatus(
+      customerMobileNumber.value,
+    );
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      isExistingUser = response.body["userStatus"];
+      customerFlag = getCustomerFlag(response);
       responseModel =
-          ResponseModel(true, response.body["message"] ?? 'successful');
+          ResponseModel(true, response.body["message"] ?? 'Successful');
     } else {
       responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
     }
@@ -314,5 +316,19 @@ class CustomerOnboardingController extends GetxController
       return false;
     }
     return true;
+  }
+
+  CustomerStatus getCustomerFlag(Response<dynamic> response) {
+    String status = response.toString();
+    print(status);
+
+    if (status == "EKYCCOMPLETED")
+      return CustomerStatus.ExistingWithKyc;
+    else if (status == "EKYCNOTCOMPLETED")
+      return CustomerStatus.ExistingWithoutKyc;
+    else if (status == "NOTFOUND")
+      return CustomerStatus.NewUser;
+    else
+      return CustomerStatus.Default;
   }
 }

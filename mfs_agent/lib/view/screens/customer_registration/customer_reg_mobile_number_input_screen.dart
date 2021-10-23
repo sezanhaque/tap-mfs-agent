@@ -7,6 +7,7 @@ import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
+import 'package:mfs_agent/util/app_enums.dart';
 import 'package:mfs_agent/view/commonComponents/confirm_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
@@ -158,30 +159,53 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                                 ? () {
                                     if (onboardController
                                         .isMobileNumberValid()) {
-                                      onboardController
-                                          .checkUserStatus(
-                                              onboardController
-                                                  .customerMobileNumber.value,
-                                              "")
-                                          .then((status) async {
-                                        if (status.isSuccess) {
-                                          if (onboardController.isExistingUser)
-                                            Get.dialog(ConfirmDialog(
-                                              text:
-                                                  'number_already_used_message'
-                                                      .tr,
-                                            ));
-                                          else
-                                            Get.toNamed(
-                                              RouteHelper
-                                                  .getCustomerRegOperatorSelectionRoute(
-                                                regType,
-                                              ),
+                                      onboardController.checkUserStatus().then(
+                                        (status) async {
+                                          if (status.isSuccess) {
+                                            switch (onboardController
+                                                .customerFlag) {
+                                              case CustomerStatus
+                                                  .ExistingWithKyc:
+                                                Get.dialog(
+                                                  ConfirmDialog(
+                                                    text:
+                                                        'number_already_used_message'
+                                                            .tr,
+                                                  ),
+                                                );
+                                                break;
+                                              case CustomerStatus
+                                                  .ExistingWithoutKyc:
+                                                Get.toNamed(
+                                                  RouteHelper
+                                                      .getCustomerRegOperatorSelectionRoute(
+                                                    regType,
+                                                  ),
+                                                );
+                                                break;
+                                              case CustomerStatus.NewUser:
+                                                Get.toNamed(
+                                                  RouteHelper
+                                                      .getCustomerRegOperatorSelectionRoute(
+                                                    regType,
+                                                  ),
+                                                );
+                                                break;
+                                              case CustomerStatus.Default:
+                                                showCustomSnackBar(
+                                                  'something_went_wrong'.tr,
+                                                  isError: true,
+                                                );
+                                                break;
+                                            }
+                                          } else {
+                                            showCustomSnackBar(
+                                              status.message,
+                                              isError: true,
                                             );
-                                        } else {
-                                          showCustomSnackBar(status.message);
-                                        }
-                                      });
+                                          }
+                                        },
+                                      );
                                     }
                                   }
                                 : null,

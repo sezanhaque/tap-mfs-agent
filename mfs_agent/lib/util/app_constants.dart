@@ -26,6 +26,8 @@ class AppConstants {
 
   static const String CUSTOMER_CHECK_URI =
       API_MIDDLEWARE + "/checkUser?msisdn=";
+  static const String CUSTOMER_REG_CHECK_URI =
+      AGENT_MIDDLEWARE + "/GetUserRegistrationStatus?userNumber=";
   static const String CUSTOMER_NID_UPLOAD_URI = AGENT_MIDDLEWARE + '/nidUpload';
   static const String CUSTOMER_PHOTO_UPLOAD_URI =
       AGENT_MIDDLEWARE + '/ekyc_verify';
