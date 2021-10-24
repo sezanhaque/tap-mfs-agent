@@ -4,7 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/view/screens/home/Offer.dart';
 import 'package:mfs_agent/view/screens/home/home_screen.dart';
-import 'package:mfs_agent/view/screens/home/statement.dart';
+import 'package:mfs_agent/view/screens/home/statement_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   final int pageIndex;
@@ -137,7 +137,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   void _setPage(int pageIndex) {
-    if (pageIndex == 1) return;
+    // if (pageIndex == 1) return;
     setState(() {
       _pageController.jumpToPage(pageIndex);
       _pageIndex = pageIndex;
