@@ -47,19 +47,19 @@ void showSnackBar(
     borderRadius: 0,
     isDismissible: true,
     dismissDirection: SnackDismissDirection.HORIZONTAL,
-    mainButton: (onPressed != null)
-        ? ElevatedButton(
-            onPressed: onPressed,
-            child: Icon(
-              icon,
-              color: backgroundColor,
-              size: Dimensions.PADDING_SIZE_EXTRA_LARGE,
-            ),
-            style: ElevatedButton.styleFrom(
-              shape: CircleBorder(),
-              primary: Colors.white,
-              maximumSize: Size(64, 36),
-            ))
-        : null,
+    // mainButton: (onPressed != null)
+    //     ? ElevatedButton(
+    //         onPressed: onPressed,
+    //         child: Icon(
+    //           icon,
+    //           color: backgroundColor,
+    //           size: Dimensions.PADDING_SIZE_EXTRA_LARGE,
+    //         ),
+    //         style: ElevatedButton.styleFrom(
+    //           shape: CircleBorder(),
+    //           primary: Colors.white,
+    //           maximumSize: Size(64, 36),
+    //         ))
+    //     : null,
   ));
 }
