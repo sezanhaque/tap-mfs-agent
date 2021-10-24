@@ -72,4 +72,6 @@ class ImageConstants {
   static const WALLET = "assets/icons/tap_wallet.svg";
   static const REFUND = "assets/icons/tap_refund.svg";
   static const REQUEST_MONEY = "assets/icons/tap_request.svg";
+  static const ARROW_LEFT_RED = "assets/icons/tap_arrow_left_red.svg";
+  static const ARROW_RIGHT_GREEN = "assets/icons/tap_arrow_right_green.svg";
 }
