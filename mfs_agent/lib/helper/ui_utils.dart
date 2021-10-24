@@ -104,3 +104,6 @@ Widget inputShadowBox({color, child}) => Container(
         ],
       ),
     );
+
+/// * Use this enum on Snackbar / Toasts / Notification /Message Box
+enum ResponseMessageType { Success, Information, Warning, Failed }

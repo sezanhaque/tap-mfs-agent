@@ -38,3 +38,6 @@ const GridColor7 = BtnDisableColor;
 
 const COLOR_INPUT_TEXT_BACKGROUND = Color(0xffF4F4F4);
 const COLOR_INPUT_TEXT = Color(0xff3C3C3C);
+
+const Color Blue500 = Color(0xff03B0EA);
+const Color Yellow400 = Color(0xffFCA23C);
