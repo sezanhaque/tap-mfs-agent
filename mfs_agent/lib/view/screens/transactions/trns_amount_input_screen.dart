@@ -91,6 +91,10 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       return insuranceHeaderInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.B2BREFUND.index)) {
+      controller.recipientPhoneNumberController.text = '017111111111';
+      return cashInHeaderInfo(controller.recipientPhoneNumberController.text);
     }
   }
 
@@ -113,6 +117,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     return SafeArea(
         child: GetBuilder<TrnsController>(initState: (_) {
       Get.find<TrnsController>().isLoading = true;
+      Get.find<TrnsController>().amountTextController.text = '';
       Get.find<TrnsController>().fetchBalance();
     }, builder: (controller) {
       return Scaffold(
@@ -242,16 +247,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                                                     amount: amounts[index]),
                                               )
                                             ],
-                                          ))
-                                  // [
-                                  //   SpaceHorizontalMedium(),
-                                  //   AmountTag(amount: 100),
-                                  //   SpaceHorizontalMedium(),
-                                  //   AmountTag(amount: 200),
-                                  //   SpaceHorizontalMedium(),
-                                  //   AmountTag(amount: 300)
-                                  // ],
-                                  ),
+                                          ))),
                             ),
                           ],
                         ),

@@ -281,6 +281,8 @@ class TrnsController extends GetxController implements GetxService {
       institutionFeeSubmit(that);
     } else if (trnsType == TrnsType.Insurance.index) {
       insuranceFeeSubmit(that);
+    } else if (trnsType == TrnsType.B2BREFUND.index) {
+      b2bRefundSubmit(that);
     }
   }
 
@@ -342,6 +344,35 @@ class TrnsController extends GetxController implements GetxService {
       await fetchBalance();
       Get.back();
       that.getSuccessDialog(this, payload);
+    } else if (response.statusCode == 400) {
+      Get.back();
+      that.getErrorDialog(this, response.body['message']);
+      // ErrorMessage = 'something_went_wrong'.tr;
+    } else {
+      Get.back();
+      that.getErrorDialog(
+          this, 'Something went wrong. Please try again later.');
+    }
+
+    _isLoading = false;
+
+    update();
+  }
+
+  void b2bRefundSubmit(TrnsSubmitScreen that) async {
+    // _isLoading = true;
+    that.getProcessingDialog();
+    update();
+    // await checkBalanceAndFetchCharges();
+    Response response = await trnsRepo.b2bRefundSubmit(
+        amount: double.parse(amountTextController.text),
+        recipientNumber: recipientPhoneNumberController.text,
+        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+
+    if (response.statusCode == 200) {
+      String desc =
+          'আপনার ৳ ${amountTextController.text} টাকার ই-মানি রিকুয়েস্ট সফলভাবে গৃহীত হয়েছে।';
+      that.showSuccessDialogWithoutInfo(desc, this);
     } else if (response.statusCode == 400) {
       Get.back();
       that.getErrorDialog(this, response.body['message']);

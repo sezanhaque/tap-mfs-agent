@@ -50,10 +50,12 @@ import 'package:mfs_agent/view/screens/tap_limit/tap_limit_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/billpay_main_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/sub_utilities_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_amount_input_screen.dart';
+import 'package:mfs_agent/view/screens/transactions/trns_b2b_types_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_companies.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_company_terms.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_info_confirm_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_info_input_screen.dart';
+import 'package:mfs_agent/view/screens/transactions/trns_otp_confirmation_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_submit_screen.dart';
 
 class RouteHelper {
@@ -129,11 +131,14 @@ class RouteHelper {
   static const String _trnsInfoInputScreen = '/trns-info-input-screen';
   static const String _trnsInfoConfirmationScreen =
       '/trns-info-confirmation-screen';
+  static const String _trnsOtpConfirmationScreen =
+      '/trns-otp-confirmation-screen';
   static const String _trnsAmountInputScreen = '/trns_amount_input_screen';
   static const String _trnsSubmitScreen = '/trns_submit_screen';
   static const String _trnsCompaniesScreen = '/trns_companies_screen';
   static const String _trnsCompanyTermsScreen = '/trns_company_terms_screen';
   static const String _subUtilitiesScreen = '/sub_utilities_screen';
+  static const String _b2bTypesScreen = '/b2bTypes_screen';
 
   static String getInitialRoute() => '$_initial';
 
@@ -224,6 +229,8 @@ class RouteHelper {
 
   static String getTrnsInfoConfirmationScreen(int trnsType) =>
       '$_trnsInfoConfirmationScreen?trnsType=$trnsType';
+  static String getTrnsOtpConfirmScreen(int trnsType) =>
+      '$_trnsOtpConfirmationScreen?trnsType=$trnsType';
 
   static String getTrnsAmountInputScreen(int trnsType) =>
       '$_trnsAmountInputScreen?trnsType=$trnsType';
@@ -236,6 +243,7 @@ class RouteHelper {
 
   static String getSubUtilitiesScreen(int categoryID) =>
       '$_subUtilitiesScreen?categoryID=$categoryID';
+  static String getB2bTypesScreen() => '$_b2bTypesScreen';
 
   static String getTrnsSubmitScreen(int trnsType) =>
       '$_trnsSubmitScreen?trnsType=$trnsType';
@@ -455,12 +463,16 @@ class RouteHelper {
     ),
     GetPage(
         name: _trnsInfoConfirmationScreen, page: () => TrnsInfoConfirmScreen()),
+    GetPage(
+        name: _trnsOtpConfirmationScreen,
+        page: () => TrnsOtpConfirmationScreen()),
     GetPage(name: _trnsAmountInputScreen, page: () => TrnsAmountInputScreen()),
     GetPage(name: _trnsSubmitScreen, page: () => TrnsSubmitScreen()),
     GetPage(name: _trnsCompaniesScreen, page: () => TrnsCompaniesScreen()),
     GetPage(
         name: _trnsCompanyTermsScreen, page: () => TrnsCompanyTermsScreen()),
     GetPage(name: _subUtilitiesScreen, page: () => SubUtilitiesScreen()),
+    GetPage(name: _b2bTypesScreen, page: () => TrnsB2bTypesScreen()),
 
     GetPage(
       name: _customerRegMainScreen,

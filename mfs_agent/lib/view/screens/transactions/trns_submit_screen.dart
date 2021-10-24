@@ -38,6 +38,9 @@ class TrnsSubmitScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       return getDESCOPrePaidSummary(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.B2BREFUND.index)) {
+      return getB2bRefundSummary(controller);
     }
   }
 
@@ -56,6 +59,9 @@ class TrnsSubmitScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       return getDESCOPostPaidTransactionAmountInfoCells(controller, payload);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.B2BREFUND.index)) {
+      return getB2bRefundInfoCells(controller, payload);
     } else
       return [SizedBox.shrink()];
   }
@@ -233,6 +239,48 @@ class TrnsSubmitScreen extends StatelessWidget {
 
   List<Widget> getDESCOPostPaidTransactionAmountInfoCells(
       TrnsController controller, payload) {
+    return [
+      payload != null
+          ? Row(
+              children: [
+                InfoCell(
+                    title: "transaction_number".tr,
+                    text: "${payload['trxId']}",
+                    enableCopy: true),
+                SpaceHorizontalMedium(),
+                InfoCell(
+                    title: "সময়",
+                    text: DateTime.now().hour.toString() +
+                        ':' +
+                        DateTime.now().minute.toString()),
+              ],
+            )
+          : SizedBox.shrink(),
+      Row(
+        children: [
+          InfoCell(
+              title: "অ্যামাউণ্ট",
+              text: "৳ ${controller.amountTextController.text}"),
+          SpaceHorizontalMedium(),
+          // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
+          InfoCell(title: "কমিশন", text: "  -  "),
+        ],
+      ),
+      Row(
+        children: [
+          InfoCell(
+              title: "টোটাল অ্যামাউণ্ট",
+              text: "৳ ${double.parse(controller.amountTextController.text)}"),
+          SpaceHorizontalMedium(),
+          InfoCell(
+              title: "বর্তমান ব্যালেন্স",
+              text: "৳ " + (controller.walletBanance).toStringAsFixed(2)),
+        ],
+      ),
+    ];
+  }
+
+  List<Widget> getB2bRefundInfoCells(TrnsController controller, payload) {
     return [
       payload != null
           ? Row(
@@ -452,6 +500,22 @@ class TrnsSubmitScreen extends StatelessWidget {
     );
   }
 
+  Widget getB2bRefundSummary(TrnsController controller) {
+    // String billingDate =
+    //     "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "To: ${controller.recipientPhoneNumberController.text}",
+          style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
+        ),
+      ],
+    );
+  }
+
   void resetThisPage(TrnsController controller) {
     controller.isLoading = false;
     controller.ErrorMessage = '';
@@ -479,7 +543,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                     child: Center(child: CircularProgressIndicator()),
                   ),
                   SpaceVerticalMedium(),
-                  Text("processing!"),
+                  Text("Processing.."),
                   SpaceVerticalMedium(),
                 ],
               )),
@@ -487,6 +551,23 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
         ),
         barrierDismissible: false);
+  }
+
+  void showSuccessDialogWithoutInfo(
+      String descText, TrnsController controller) {
+    showMessageDialog(
+        isError: false,
+        bodyContent: Text(
+          descText,
+          textAlign: TextAlign.center,
+        ),
+        footerContent: Text(
+          'home'.tr,
+          style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+        ),
+        footerBgColor: PrimaryColor,
+        footerWidgetOnTap: () => controller.backToHome());
   }
 
   void getSuccessDialog(TrnsController controller, payload) {
