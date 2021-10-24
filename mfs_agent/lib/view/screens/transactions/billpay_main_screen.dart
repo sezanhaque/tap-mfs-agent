@@ -58,7 +58,10 @@ class BillScreen extends StatelessWidget {
             if (ImplementedBills.contains(item.categoryTitle.toUpperCase())) {
               Get.toNamed(RouteHelper.getSubUtilitiesScreen(item.categoryId));
             } else {
-              showCustomSnackBar('Coming Soon');
+              // showCustomSnackBar('Coming Soon');
+              showSnackBar(
+                  message: 'Comming Soon',
+                  type: ResponseMessageType.Information.index.toString());
             }
           },
           child: GridCardUnit(
@@ -80,7 +83,10 @@ class BillScreen extends StatelessWidget {
             Get.toNamed(
                 RouteHelper.getTrnsInfoInputScreen(TrnsType.NIDFees.index));
           } else {
-            showCustomSnackBar('Coming Soon');
+            // showCustomSnackBar('Coming Soon');
+            showSnackBar(
+                message: 'Comming Soon',
+                type: ResponseMessageType.Information.index.toString());
           }
         },
         child: GridCardUnit(
@@ -97,7 +103,10 @@ class BillScreen extends StatelessWidget {
             Get.toNamed(
                 RouteHelper.getTrnsInfoInputScreen(TrnsType.NIDFees.index));
           } else {
-            showCustomSnackBar('Coming Soon');
+            // showCustomSnackBar('Coming Soon');
+            showSnackBar(
+                message: 'Comming Soon',
+                type: ResponseMessageType.Information.index.toString());
           }
         },
         child: GridCardUnit(
@@ -114,7 +123,10 @@ class BillScreen extends StatelessWidget {
             Get.toNamed(
                 RouteHelper.getTrnsCompaniesScreen(TrnsType.Insurance.index));
           } else {
-            showCustomSnackBar('Coming Soon');
+            // showCustomSnackBar('Coming Soon');
+            showSnackBar(
+                message: 'Comming Soon',
+                type: ResponseMessageType.Information.index.toString());
           }
         },
         child: GridCardUnit(
@@ -132,7 +144,10 @@ class BillScreen extends StatelessWidget {
             Get.toNamed(
                 RouteHelper.getTrnsCompaniesScreen(TrnsType.Institution.index));
           } else {
-            showCustomSnackBar('Coming Soon');
+            // showCustomSnackBar('Coming Soon');
+            showSnackBar(
+                message: 'Comming Soon',
+                type: ResponseMessageType.Information.index.toString());
           }
         },
         child: GridCardUnit(
@@ -150,7 +165,10 @@ class BillScreen extends StatelessWidget {
             Get.toNamed(
                 RouteHelper.getTrnsCompaniesScreen(TrnsType.Institution.index));
           } else {
-            showCustomSnackBar('Coming Soon');
+            // showCustomSnackBar('Coming Soon');
+            showSnackBar(
+                message: 'Comming Soon',
+                type: ResponseMessageType.Information.index.toString());
           }
         },
         child: GridCardUnit(
