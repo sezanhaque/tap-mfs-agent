@@ -15,6 +15,9 @@ import 'package:mfs_agent/helper/notification_helper.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/messages.dart';
+import 'package:mfs_agent/view/screens/auth/sign-in/sign_in_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_nid_camera_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_photo_camera_screen.dart';
 import 'package:url_strategy/url_strategy.dart';
 
 import 'helper/get_di.dart' as di;
@@ -86,7 +89,8 @@ class MyApp extends StatelessWidget {
               transitionDuration: Duration(
                 milliseconds: 500,
               ),
-              //home: SignInScreen(userPhoneNumber: "01672843580"),
+              //home: SignInScreen(userPhoneNumber: "01812345251"),
+              //home:CustomerRegPhotoCameraScreen(),
             );
           },
         );
