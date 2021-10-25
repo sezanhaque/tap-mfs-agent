@@ -15,9 +15,7 @@ import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_operator_bottomsheet.dart';
 
 class CustomerRegMobileNumberInputScreen extends StatelessWidget {
-  final String regType;
-
-  CustomerRegMobileNumberInputScreen(this.regType, {Key key}) : super(key: key);
+  CustomerRegMobileNumberInputScreen({Key key}) : super(key: key);
 
   bool isError = false;
 
@@ -31,6 +29,7 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
             resizeToAvoidBottomInset: true,
             appBar: CommonAppBar(
               text: 'customer_registration'.tr,
+              showAction: false,
             ),
             body: Container(
                 child: Padding(
@@ -122,13 +121,11 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                                                   .ExistingWithoutKyc:
                                                 showOperatorSelectorForCustomerOnboarding(
                                                   onboardController,
-                                                  regType,
                                                 );
                                                 break;
                                               case CustomerStatus.NewUser:
                                                 showOperatorSelectorForCustomerOnboarding(
                                                   onboardController,
-                                                  regType,
                                                 );
                                                 break;
                                               case CustomerStatus.Default:

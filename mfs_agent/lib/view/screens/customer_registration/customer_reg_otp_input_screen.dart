@@ -16,9 +16,7 @@ import 'package:mfs_agent/view/commonComponents/title_text.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class CustomerRegOtpInputScreen extends StatefulWidget {
-  final String regType;
-
-  CustomerRegOtpInputScreen(this.regType, {Key key}) : super(key: key);
+  CustomerRegOtpInputScreen({Key key}) : super(key: key);
 
   @override
   _CustomerRegOtpInputScreenState createState() =>
@@ -83,6 +81,7 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
             resizeToAvoidBottomInset: true,
             appBar: CommonAppBar(
               text: 'customer_registration'.tr,
+              showAction: false,
             ),
             body: Container(
               child: Padding(
@@ -237,10 +236,7 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
                                           .then((status) async {
                                         if (status.isSuccess) {
                                           onboardController.pin.value = "";
-                                          goToRoute(
-                                            onboardController,
-                                            widget.regType,
-                                          );
+                                          goToRoute(onboardController);
                                         } else {
                                           showCustomSnackBar(status.message);
                                         }
@@ -260,7 +256,7 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
     );
   }
 
-  void goToRoute(CustomerOnboardingController controller, String regType) {
+  void goToRoute(CustomerOnboardingController controller) {
     switch (controller.customerFlag) {
       case CustomerStatus.ExistingWithoutKyc:
         Get.toNamed(
@@ -270,9 +266,7 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
         break;
       case CustomerStatus.NewUser:
         Get.toNamed(
-          RouteHelper.getCustomerRegOtherInfoRoute(
-            widget.regType,
-          ),
+          RouteHelper.getCustomerRegOtherInfoRoute(),
         );
         break;
       case CustomerStatus.ExistingWithKyc:

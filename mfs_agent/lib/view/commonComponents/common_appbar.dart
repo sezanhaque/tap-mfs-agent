@@ -18,7 +18,7 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.showTitle = true,
     this.showAction = true,
     this.showLeading = true,
-    this.backTimes,
+    this.backTimes = 0,
   })  : preferredSize = Size.fromHeight(55.0),
         super(key: key);
 

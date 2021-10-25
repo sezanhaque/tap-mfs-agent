@@ -45,10 +45,9 @@ class TechnicalErrorScreen extends StatelessWidget {
                       (route) => false,
                     );
                   } else if (fromPage ==
-                      AppConstants.FROM_CUSTOMER_REG_FIRST_STEP)
-                    Get.offNamed(
-                      RouteHelper.getCustomerRegPinInputRoute(),
-                    );
+                      AppConstants.FROM_CUSTOMER_REG_FIRST_STEP){
+                    Get.back();
+                  }
                   else if (fromPage ==
                       AppConstants.FROM_CUSTOMER_REG_SECOND_STEP) {
                     Get.offNamedUntil(
@@ -57,9 +56,6 @@ class TechnicalErrorScreen extends StatelessWidget {
                       ),
                           (route) => false,
                     );
-                  } else if (fromPage ==
-                      AppConstants.FROM_CUSTOMER_REG_PAPER_KYC) {
-                    Get.back();
                   } else
                     Get.back();
                 },
@@ -83,12 +79,12 @@ class TechnicalErrorScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      CustomIconButton(
+                      /*CustomIconButton(
                         icon: Icons.arrow_back,
                         onPressed: () {
                           Get.back();
                         },
-                      ),
+                      ),*/
                     ],
                   ),
                   SizedBox(

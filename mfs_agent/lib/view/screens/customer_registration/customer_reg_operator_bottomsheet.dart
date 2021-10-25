@@ -11,7 +11,6 @@ import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 
 void showOperatorSelectorForCustomerOnboarding(
   CustomerOnboardingController controller,
-  String regType,
 ) {
   Get.bottomSheet(
     Container(
@@ -63,7 +62,7 @@ void showOperatorSelectorForCustomerOnboarding(
                   ),
                 ),
                 onTap: () {
-                  setMnoAndCallOtpApi(controller, "GrameenPhone", regType);
+                  setMnoAndCallOtpApi(controller, "GrameenPhone");
                 },
               ),
               InkWell(
@@ -87,7 +86,7 @@ void showOperatorSelectorForCustomerOnboarding(
                   ),
                 ),
                 onTap: () {
-                  setMnoAndCallOtpApi(controller, "Robi", regType);
+                  setMnoAndCallOtpApi(controller, "Robi");
                 },
               ),
               InkWell(
@@ -111,7 +110,7 @@ void showOperatorSelectorForCustomerOnboarding(
                   ),
                 ),
                 onTap: () {
-                  setMnoAndCallOtpApi(controller, "BanglaLink", regType);
+                  setMnoAndCallOtpApi(controller, "BanglaLink");
                 },
               ),
               InkWell(
@@ -135,7 +134,7 @@ void showOperatorSelectorForCustomerOnboarding(
                   ),
                 ),
                 onTap: () {
-                  setMnoAndCallOtpApi(controller, "Teletalk", regType);
+                  setMnoAndCallOtpApi(controller, "Teletalk");
                 },
               ),
             ],
@@ -161,7 +160,6 @@ void showOperatorSelectorForCustomerOnboarding(
 void setMnoAndCallOtpApi(
   CustomerOnboardingController controller,
   String mno,
-  String regType,
 ) {
   controller.mno = mno;
   controller.generateOtp(AppConstants.getDeviceTypeString()).then(
@@ -169,7 +167,7 @@ void setMnoAndCallOtpApi(
       if (status.isSuccess) {
         Get.back();
         Get.toNamed(
-          RouteHelper.getCustomerRegOtpInputRoute(regType),
+          RouteHelper.getCustomerRegOtpInputRoute(),
         );
       } else {
         showCustomSnackBar(status.message);

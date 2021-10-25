@@ -12,9 +12,7 @@ import 'package:mfs_agent/view/commonComponents/shadowed_dropdown_field.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
 
 class CustomerRegOtherInfoScreen extends StatelessWidget {
-  final String regType;
-
-  const CustomerRegOtherInfoScreen(this.regType, {Key key}) : super(key: key);
+  const CustomerRegOtherInfoScreen({Key key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +24,7 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
             appBar: CommonAppBar(
               text: 'customer_reg'.tr,
               backTimes: 2, //close 2 screens
+              showAction: false,
             ),
             resizeToAvoidBottomInset: false,
             bottomNavigationBar: BottomWidget(
@@ -38,35 +37,7 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                       FooterButton(
                         title: 'next'.tr,
                         onPress: () {
-                          if (onboardController.isOtherInputsValid(regType)) {
-                            if (isPaperKyc(regType)) {
-                              //this is for paper kyc, not used for now
-                              onboardController
-                                  .registerCustomer(regType)
-                                  .then((status) async {
-                                if (status.isSuccess) {
-                                  Get.toNamed(
-                                    RouteHelper
-                                        .getCustomerRegFirstStepCompleteRoute(
-                                      regType,
-                                    ),
-                                  );
-                                } else {
-                                  Get.toNamed(
-                                    RouteHelper.getTechnicalErrorRoute(
-                                      'customer_reg_first_step_failed_msg'.tr,
-                                      'please_try_again'.tr,
-                                      AppConstants.FROM_CUSTOMER_REG_PAPER_KYC,
-                                    ),
-                                  );
-                                }
-                              });
-                            } else {
-                              Get.toNamed(
-                                RouteHelper.getCustomerRegPinInputRoute(),
-                              );
-                            }
-                          }
+                          registerCustomer(onboardController);
                         },
                       ),
                     ],
@@ -76,7 +47,7 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
             ),
             body: WillPopScope(
               onWillPop: () async {
-                onBackPress();
+                Get.close(2);
                 return false;
               },
               child: SingleChildScrollView(
@@ -126,20 +97,6 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                                 onboardController.gender = value;
                               },
                             ),
-                            isPaperKyc(regType)
-                                ? SizedBox(
-                                    height: 15,
-                                  )
-                                : SizedBox.shrink(),
-                            isPaperKyc(regType)
-                                ? ShadowedTextField(
-                                    hintText: 'nid_number'.tr,
-                                    keyboardType: TextInputType.name,
-                                    onChange: (value) {
-                                      onboardController.nid = value;
-                                    },
-                                  )
-                                : SizedBox.shrink(),
                             SizedBox(
                               height: 15,
                             ),
@@ -167,14 +124,32 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
     );
   }
 
-  bool isPaperKyc(String regType) {
-    if (regType == AppConstants.REG_PAPER_KYC)
-      return true;
-    else
-      return false;
-  }
-
-  onBackPress() {
-    Get.close(2);
+  void registerCustomer(CustomerOnboardingController controller) {
+    if (controller.isOtherInputsValid()) {
+      /*
+        * call the registration API,
+        * if susccess, go to next step,
+        * if failed, get the pin again.try
+       * */
+      controller.registerCustomer().then(
+        (status) async {
+          if (status.isSuccess) {
+            Get.toNamed(
+              RouteHelper.getCustomerRegNidCameraRoute(
+                AppConstants.REG_IMAGE_TYPE_NID_FRONT,
+              ),
+            );
+          } else {
+            Get.toNamed(
+              RouteHelper.getTechnicalErrorRoute(
+                status.message,
+                'try_again'.tr,
+                AppConstants.FROM_CUSTOMER_REG_FIRST_STEP,
+              ),
+            );
+          }
+        },
+      );
+    }
   }
 }

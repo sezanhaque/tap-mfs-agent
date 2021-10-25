@@ -121,7 +121,7 @@ class CustomerOnboardingController extends GetxController
     return responseModel;
   }
 
-  Future<ResponseModel> registerCustomer(String regType) async {
+  Future<ResponseModel> registerCustomer() async {
     _isLoading = true;
     update();
     String firstName;
@@ -145,16 +145,18 @@ class CustomerOnboardingController extends GetxController
       getGenderValue(),
       "GENERAL",
       DateTimeUtil.formatDateToString(
-          DateTime.now(), DateTimeUtil.DATE_FORMAT_1),
+        DateTime.now(),
+        DateTimeUtil.DATE_FORMAT_1,
+      ),
       occupation,
       mno,
-      regType,
     );
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      responseModel = ResponseModel(true, 'successful');
+      responseModel = ResponseModel(true, 'Successful');
     } else {
-      responseModel = ResponseModel(false, response.statusText);
+      responseModel =
+          ResponseModel(false, response.body["message"] ?? "Failed!");
     }
     _isLoading = false;
     update();
@@ -291,7 +293,7 @@ class CustomerOnboardingController extends GetxController
     return pin.value != null && pin.value.length == 6;
   }
 
-  bool isOtherInputsValid(String regType) {
+  bool isOtherInputsValid() {
     if (name.isBlank) {
       showCustomSnackBar('name_empty_error'.tr);
       return false;
@@ -302,10 +304,6 @@ class CustomerOnboardingController extends GetxController
     }
     if (occupation.isBlank) {
       showCustomSnackBar('occupation_empty_error'.tr);
-      return false;
-    }
-    if (regType == AppConstants.REG_PAPER_KYC && nid.isBlank) {
-      showCustomSnackBar('nid_empty_error'.tr);
       return false;
     }
     return true;
