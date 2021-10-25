@@ -58,7 +58,6 @@ void showSnackBar(
             style: ElevatedButton.styleFrom(
               shape: CircleBorder(),
               primary: Colors.white,
-              maximumSize: Size(64, 36),
             ))
         : null,
   ));
