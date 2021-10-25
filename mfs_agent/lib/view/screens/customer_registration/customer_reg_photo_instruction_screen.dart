@@ -18,7 +18,9 @@ class CustomerRegPhotoInstructionScreen extends StatelessWidget {
     return SafeArea(
       child: Scaffold(
         appBar: CustomAppBar(
-          title: 'customer_registration',
+          title: 'customer_registration'.tr,
+          showLeadingIcon: false,
+          actionButtons: [],
         ),
         resizeToAvoidBottomInset: false,
         bottomNavigationBar: BottomWidget(
@@ -29,7 +31,7 @@ class CustomerRegPhotoInstructionScreen extends StatelessWidget {
               child: FooterButton(
                 title: 'capture_photo'.tr,
                 onPress: () {
-                  Get.toNamed(
+                  Get.offNamed(
                     RouteHelper.getCustomerRegPhotoCameraRoute(),
                   );
                 },
@@ -37,59 +39,64 @@ class CustomerRegPhotoInstructionScreen extends StatelessWidget {
             ),
           ],
         ),
-        body: SingleChildScrollView(
-          child: Container(
-            child: Padding(
-              padding: EdgeInsets.only(
-                left: AppLeftPadding,
-                right: AppRightPadding,
-                top: 20,
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  SizedBox(
-                    height: 20,
-                  ),
-                  TitleText(
-                    text: 'capture_photo'.tr,
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  SizedBox(
-                    height: 40,
-                  ),
-                  Container(
-                    height: getProportionateScreenHeight(240),
-                    //width: getProportionateScreenHeight(200),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.all(Radius.circular(10)),
-                      image: DecorationImage(
-                          image: AssetImage('assets/image/selfie.png'),
-                          fit: BoxFit.scaleDown),
+        body: WillPopScope(
+          onWillPop: () async {
+            return false;
+          },
+          child: SingleChildScrollView(
+            child: Container(
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: AppLeftPadding,
+                  right: AppRightPadding,
+                  top: 20,
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      height: 20,
                     ),
-                  ),
-                  SizedBox(
-                    height: 40,
-                  ),
-                  TitleText(
-                    text: 'put_face_inside_frame'.tr,
-                    fontSize: 22,
-                    textAlign: TextAlign.center,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  SizedBox(
-                    height: 20,
-                  ),
-                  TitleText(
-                    text: 'good_lighting'.tr,
-                    fontSize: 18,
-                    textAlign: TextAlign.center,
-                    color: SubTextColor,
-                  ),
-                ],
+                    TitleText(
+                      text: 'capture_photo'.tr,
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    SizedBox(
+                      height: 40,
+                    ),
+                    Container(
+                      height: getProportionateScreenHeight(240),
+                      //width: getProportionateScreenHeight(200),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.all(Radius.circular(10)),
+                        image: DecorationImage(
+                            image: AssetImage('assets/image/selfie.png'),
+                            fit: BoxFit.scaleDown),
+                      ),
+                    ),
+                    SizedBox(
+                      height: 40,
+                    ),
+                    TitleText(
+                      text: 'put_face_inside_frame'.tr,
+                      fontSize: 22,
+                      textAlign: TextAlign.center,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    TitleText(
+                      text: 'good_lighting'.tr,
+                      fontSize: 18,
+                      textAlign: TextAlign.center,
+                      color: SubTextColor,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

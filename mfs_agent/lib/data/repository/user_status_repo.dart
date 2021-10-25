@@ -103,4 +103,8 @@ class UserStatusRepo {
       "reset_token": getUserToken()
     });
   }
+
+  String getUserName() {
+    return sharedPreferences.getString(AppConstants.AGENT_USER_NAME) ?? "";
+  }
 }

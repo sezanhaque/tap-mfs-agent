@@ -176,4 +176,8 @@ class UserStatusController extends GetxController implements GetxService {
     _isLoading = false;
     Get.offAllNamed(RouteHelper.getSignInRoute(userStatusRepo.getUserMobile()));
   }
+
+  String getUserName() {
+    return userStatusRepo.getUserName();
+  }
 }

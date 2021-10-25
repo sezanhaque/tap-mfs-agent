@@ -34,7 +34,7 @@ class _SideMenuState extends State<SideMenu> {
                     SvgPicture.asset("assets/icons/tap_drawer_icon.svg"),
                     SizedBox(height: 30),
                     Text(
-                      "মায়ের দোয়া টেলিকম",
+                      userStatusController.getUserName(),
                       style:
                           TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
                     ),

@@ -294,10 +294,7 @@ class _CustomerRegNidCameraScreenState
 
   void onBackPressed() {
     if (AppConstants.REG_IMAGE_TYPE_NID_FRONT == widget.imageType) {
-      Get.offNamedUntil(
-        RouteHelper.getCustomerRegMobileNumberRoute(),
-        (route) => false,
-      );
+      Get.close(2);
     } else if (AppConstants.REG_IMAGE_TYPE_NID_BACK == widget.imageType) {
       /*Get.offNamed(
         RouteHelper.getCustomerRegNidCameraRoute(

@@ -45,4 +45,8 @@ class HomeController extends GetxController implements GetxService {
   String getUserPhoneNumber() {
     return homeRepo.getUserMobile();
   }
+
+  String getUserName() {
+    return homeRepo.getUserName();
+  }
 }

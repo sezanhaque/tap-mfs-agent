@@ -55,8 +55,8 @@ class CustomerRegSecondStepCompleteScreen extends StatelessWidget {
                     top: 20,
                   ),
                   child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       CustomRaisedButton(
                         text: 'language_toggle'.tr,
@@ -65,7 +65,7 @@ class CustomerRegSecondStepCompleteScreen extends StatelessWidget {
                         },
                       ),
                       SizedBox(
-                        height: 40,
+                        height: 100,
                       ),
                       Container(
                         //color: BtnDisableColor,
@@ -78,7 +78,7 @@ class CustomerRegSecondStepCompleteScreen extends StatelessWidget {
                           padding: EdgeInsets.symmetric(
                               vertical: 30, horizontal: 20),
                           child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               Container(

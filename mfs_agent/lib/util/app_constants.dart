@@ -60,6 +60,7 @@ class AppConstants {
   // Shared Key
   static const String USER_MOBILE_NUMBER = "user_mobile_number";
   static const String USER_MNO = "user_mno";
+  static const String AGENT_USER_NAME = "agent_user_name";
 
   static const String THEME = 'theme';
   static const String INTRO = 'intro';

@@ -86,7 +86,7 @@ class HomeScreen extends StatelessWidget {
                         InkWell(
                           onTap: () {
                             Get.toNamed(RouteHelper.getQrCodeRoute(
-                                'মায়ের দোয়া টেলিকম',
+                                homeController.getUserName(),
                                 homeController.getUserPhoneNumber()));
                             /*
                             todo get the data from qr reader like this
@@ -130,7 +130,7 @@ class HomeScreen extends StatelessWidget {
                                         fontHeight: 1,
                                       ))
                                   : TitleText(
-                                      text: 'মায়ের দোয়া টেলিকম',
+                                      text: homeController.getUserName(),
                                       fontSize: 22,
                                       fontHeight: 1,
                                     )),
