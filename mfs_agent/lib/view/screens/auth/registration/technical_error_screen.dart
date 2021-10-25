@@ -62,63 +62,56 @@ class TechnicalErrorScreen extends StatelessWidget {
             ),
           ],
         ),
-        body: SingleChildScrollView(
-          child: Container(
-            child: Padding(
-              padding: EdgeInsets.only(
-                left: AppLeftPadding,
-                right: AppRightPadding,
-                top: 20,
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      /*CustomIconButton(
-                        icon: Icons.arrow_back,
-                        onPressed: () {
-                          Get.back();
-                        },
-                      ),*/
-                    ],
-                  ),
-                  SizedBox(
-                    height: 60,
-                  ),
-                  IconButton(
-                    //splashRadius: 50,
-                    iconSize: 350,
-                    padding: EdgeInsets.zero,
-                    alignment: Alignment.bottomCenter,
-                    icon: Icon(
-                      ///Icons.check_circle_outline,
-                      Icons.error_outline_rounded,
-                      size: 350,
+        body: WillPopScope(
+          onWillPop: () async {
+            return false;
+          },
+          child: SingleChildScrollView(
+            child: Container(
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: AppLeftPadding,
+                  right: AppRightPadding,
+                  top: 20,
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      height: 60,
                     ),
-                    color: ErrorColor,
-                    disabledColor: ErrorColor,
-                    onPressed: () {},
-                  ),
-                  // CustomIconButton(
-                  //   icon: Icons.error_outline_outlined,
-                  //   alignment: Alignment.bottomCenter,
-                  //   color: ErrorColor,
-                  //   size: 400,
-                  // ),
-                  SizedBox(
-                    height: 40,
-                  ),
-                  TitleText(
-                    text: message,
-                    fontSize: 18,
-                    textAlign: TextAlign.center,
-                    //fontWeight: FontWeight.bold,
-                  )
-                ],
+                    IconButton(
+                      //splashRadius: 50,
+                      iconSize: 350,
+                      padding: EdgeInsets.zero,
+                      alignment: Alignment.bottomCenter,
+                      icon: Icon(
+                        ///Icons.check_circle_outline,
+                        Icons.error_outline_rounded,
+                        size: 350,
+                      ),
+                      color: ErrorColor,
+                      disabledColor: ErrorColor,
+                      onPressed: () {},
+                    ),
+                    // CustomIconButton(
+                    //   icon: Icons.error_outline_outlined,
+                    //   alignment: Alignment.bottomCenter,
+                    //   color: ErrorColor,
+                    //   size: 400,
+                    // ),
+                    SizedBox(
+                      height: 40,
+                    ),
+                    TitleText(
+                      text: message,
+                      fontSize: 18,
+                      textAlign: TextAlign.center,
+                      //fontWeight: FontWeight.bold,
+                    )
+                  ],
+                ),
               ),
             ),
           ),

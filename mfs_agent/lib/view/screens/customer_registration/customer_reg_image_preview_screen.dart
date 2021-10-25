@@ -205,7 +205,11 @@ class CustomerRegImagePreviewScreen extends StatelessWidget {
     if (AppConstants.REG_IMAGE_TYPE_CUSTOMER == imageType) {
       Get.offNamed(RouteHelper.getCustomerRegPhotoCameraRoute());
     } else {
-      Get.offNamed(RouteHelper.getCustomerRegNidCameraRoute(imageType));
+      Get.offNamed(
+        RouteHelper.getCustomerRegNidCameraRoute(
+          AppConstants.REG_IMAGE_TYPE_NID_FRONT,
+        ),
+      );
     }
   }
 

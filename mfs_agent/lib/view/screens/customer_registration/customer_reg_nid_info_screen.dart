@@ -7,6 +7,7 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
+import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
@@ -21,6 +22,11 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
       child: GetBuilder<CustomerOnboardingController>(
         builder: (onboardController) {
           return Scaffold(
+            appBar: CustomAppBar(
+              title: 'customer_registration'.tr,
+              showLeadingIcon: false,
+              actionButtons: [],
+            ),
             resizeToAvoidBottomInset: false,
             bottomNavigationBar: BottomWidget(
               children: [
@@ -74,19 +80,6 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            TitleText(
-                              textAlign: TextAlign.right,
-                              text: 'Step 1/5',
-                            )
-                          ],
-                        ),
-                        SizedBox(
-                          height: 20,
-                        ),
                         Text(
                           'national_id_info'.tr,
                           style: TextStyle(

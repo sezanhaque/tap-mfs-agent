@@ -102,7 +102,7 @@ class _CustomerRegNidCameraScreenState
                           ),
                     ),
                   ),
-                  Align(
+                  /*Align(
                     alignment: Alignment.topLeft,
                     child: Padding(
                       padding: EdgeInsets.only(
@@ -118,7 +118,7 @@ class _CustomerRegNidCameraScreenState
                         },
                       ),
                     ),
-                  ),
+                  ),*/
                   Align(
                     alignment: Alignment.topCenter,
                     child: Container(
@@ -299,9 +299,11 @@ class _CustomerRegNidCameraScreenState
         (route) => false,
       );
     } else if (AppConstants.REG_IMAGE_TYPE_NID_BACK == widget.imageType) {
-      Get.offNamed(
-        RouteHelper.getCustomerRegNidCameraRoute(widget.imageType),
-      );
+      /*Get.offNamed(
+        RouteHelper.getCustomerRegNidCameraRoute(
+          AppConstants.REG_IMAGE_TYPE_NID_FRONT,
+        ),
+      );*/
     }
   }
 }
