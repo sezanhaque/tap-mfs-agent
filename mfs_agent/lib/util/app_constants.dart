@@ -94,9 +94,9 @@ class AppConstants {
   static const String VERIFICATION_STATUS_NOT_FOUND = "NOTFOUND";
   static const String VERIFICATION_STATUS_PENDING = "PENDING";
 
-  static const String FROM_CUSTOMER_REG_FIRST_STEP = "cust_reg_first_step";
-  static const String FROM_CUSTOMER_REG_SECOND_STEP = "cust_reg_second_step";
-  static const String FROM_CUSTOMER_REG_PAPER_KYC = "cust_reg_paper_kyc";
+  static const String CUST_REG_BASIC_STEP = "cust_reg_basic";
+  static const String CUST_REG_NID_STEP = "cust_reg_nid";
+  static const String CUST_REG_PHOTO_STEP = "cust_reg_photo";
 
   static const String SIGN_OUT = "signOut";
 

@@ -24,10 +24,12 @@ class CustomerRegNidCameraScreen extends StatefulWidget {
   List<CameraDescription> cameras;
 
   @override
-  _CustomerRegNidCameraScreenState createState() => _CustomerRegNidCameraScreenState();
+  _CustomerRegNidCameraScreenState createState() =>
+      _CustomerRegNidCameraScreenState();
 }
 
-class _CustomerRegNidCameraScreenState extends State<CustomerRegNidCameraScreen> {
+class _CustomerRegNidCameraScreenState
+    extends State<CustomerRegNidCameraScreen> {
   CameraController _controller;
   Future<void> _initializeControllerFuture;
   int selectedCamera = 0;
@@ -95,9 +97,9 @@ class _CustomerRegNidCameraScreenState extends State<CustomerRegNidCameraScreen>
                     child: new ClipPath(
                       clipper: new InvertedCircleClipper(),
                       child: new Container(
-                        color:
-                            Colors.black, // new Color.fromRGBO(0, 0, 0, 0.5),
-                      ),
+                          color:
+                              Colors.black // new Color.fromRGBO(0, 0, 0, 0.5),
+                          ),
                     ),
                   ),
                   Align(
@@ -152,15 +154,17 @@ class _CustomerRegNidCameraScreenState extends State<CustomerRegNidCameraScreen>
                                     style: RichTextNormaStyle,
                                     children: [
                                       TextSpan(
-                                          text: widget.imageType ==
-                                                  AppConstants
-                                                      .REG_IMAGE_TYPE_NID_FRONT
-                                              ? 'front portion '
-                                              : 'back portion ',
-                                          style: RichTextBoldStyle),
+                                        text: widget.imageType ==
+                                                AppConstants
+                                                    .REG_IMAGE_TYPE_NID_FRONT
+                                            ? 'front portion '
+                                            : 'back portion ',
+                                        style: RichTextBoldStyle,
+                                      ),
                                       TextSpan(
-                                          text: 'of your NID card ',
-                                          style: RichTextNormaStyle),
+                                        text: 'of your NID card ',
+                                        style: RichTextNormaStyle,
+                                      ),
                                     ],
                                   ),
                                 ),
@@ -283,13 +287,22 @@ class _CustomerRegNidCameraScreenState extends State<CustomerRegNidCameraScreen>
         onboardController.nidBackImageFile = croppedFile;
 
       onboardController.isCameraInProcess.value = false;
-      Get.toNamed(
+      Get.offNamed(
           RouteHelper.getCustomerRegImagePreviewRoute(widget.imageType));
     });
   }
 
   void onBackPressed() {
-    Get.back();
+    if (AppConstants.REG_IMAGE_TYPE_NID_FRONT == widget.imageType) {
+      Get.offNamedUntil(
+        RouteHelper.getCustomerRegMobileNumberRoute(),
+        (route) => false,
+      );
+    } else if (AppConstants.REG_IMAGE_TYPE_NID_BACK == widget.imageType) {
+      Get.offNamed(
+        RouteHelper.getCustomerRegNidCameraRoute(widget.imageType),
+      );
+    }
   }
 }
 

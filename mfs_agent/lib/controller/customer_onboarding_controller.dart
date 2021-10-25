@@ -10,7 +10,6 @@ import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/customer_onboarding_repo.dart';
 import 'package:mfs_agent/models/nid_info_model.dart';
 import 'package:mfs_agent/models/reg_other_info_model.dart';
-import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/app_enums.dart';
 import 'package:mfs_agent/util/date_time_util.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
@@ -29,6 +28,7 @@ class CustomerOnboardingController extends GetxController
   var customerMobileNumber = "".obs;
   var mobileNumberValidationError = "".obs;
   var shouldShowError = false.obs;
+  var apiResponseMessage = ""; //to show api error while uploading photo
   TextEditingController customerMobileNumberController;
   var pin = "".obs;
   var obscurePin = true.obs;
@@ -139,7 +139,8 @@ class CustomerOnboardingController extends GetxController
       getAgentMobileNumber(),
       customerMobileNumber.value,
       nid,
-      pin.value,
+      "1234",
+      //the default pin is 1234, will be reset from server
       firstName,
       lastName,
       getGenderValue(),
@@ -193,14 +194,18 @@ class CustomerOnboardingController extends GetxController
     Map map = jsonDecode(await response.stream.bytesToString());
     print("Customer NID response after decode => " + map.toString());
 
+    try {
+      apiResponseMessage = map["message"];
+    } catch (e) {
+      print(e);
+    }
+
     if (response.statusCode == 200) {
       try {
         nidInfoModel = NidInfoModel.fromJson(map["data"]);
       } catch (e) {
         print(e);
       }
-      String message = map["message"];
-      showCustomSnackBar(message, isError: false);
       _isSuccess = true;
     } else {
       ApiChecker.checkApi(Response(
@@ -233,14 +238,13 @@ class CustomerOnboardingController extends GetxController
     Map map = jsonDecode(await response.stream.bytesToString());
     print("document response after decode => " + map.toString());
 
-    if (response.statusCode == 200) {
-      try {
-        String message = map["message"];
-        showCustomSnackBar(message, isError: false);
-      } catch (e) {
-        print(e);
-      }
+    try {
+      apiResponseMessage = map["message"];
+    } catch (e) {
+      print(e);
+    }
 
+    if (response.statusCode == 200) {
       _isSuccess = true;
     } else {
       ApiChecker.checkApi(Response(

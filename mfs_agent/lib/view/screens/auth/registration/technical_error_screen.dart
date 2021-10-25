@@ -6,7 +6,6 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
-import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
@@ -44,17 +43,17 @@ class TechnicalErrorScreen extends StatelessWidget {
                       ),
                       (route) => false,
                     );
-                  } else if (fromPage ==
-                      AppConstants.FROM_CUSTOMER_REG_FIRST_STEP){
+                  } else if (fromPage == AppConstants.CUST_REG_BASIC_STEP) {
                     Get.back();
-                  }
-                  else if (fromPage ==
-                      AppConstants.FROM_CUSTOMER_REG_SECOND_STEP) {
-                    Get.offNamedUntil(
+                  } else if (fromPage == AppConstants.CUST_REG_NID_STEP) {
+                    Get.offNamed(
                       RouteHelper.getCustomerRegNidCameraRoute(
                         AppConstants.REG_IMAGE_TYPE_NID_FRONT,
                       ),
-                          (route) => false,
+                    );
+                  } else if (fromPage == AppConstants.CUST_REG_PHOTO_STEP) {
+                    Get.offNamed(
+                      RouteHelper.getCustomerRegPhotoCameraRoute(),
                     );
                   } else
                     Get.back();

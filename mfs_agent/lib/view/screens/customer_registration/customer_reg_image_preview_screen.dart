@@ -52,42 +52,7 @@ class CustomerRegImagePreviewScreen extends StatelessWidget {
                         child: FooterButton(
                           title: 'use_this_photo'.tr,
                           onPress: () async {
-                            if (AppConstants.REG_IMAGE_TYPE_NID_FRONT ==
-                                imageType) {
-                              Get.toNamed(
-                                  RouteHelper.getCustomerRegNidCameraRoute(
-                                      AppConstants.REG_IMAGE_TYPE_NID_BACK));
-                            } else if (AppConstants.REG_IMAGE_TYPE_NID_BACK ==
-                                imageType) {
-                              bool _isSuccess =
-                                  await onboardController.uploadNidPhotos();
-                              if (_isSuccess) {
-                                Get.toNamed(
-                                    RouteHelper.getCustomerRegNidInfoRoute());
-                              } else
-                                Get.toNamed(
-                                  RouteHelper.getTechnicalErrorRoute(
-                                    'reg_second_step_failed_msg'.tr,
-                                    'capture_nid_again'.tr,
-                                    AppConstants.FROM_CUSTOMER_REG_SECOND_STEP,
-                                  ),
-                                );
-                            } else if (AppConstants.REG_IMAGE_TYPE_CUSTOMER ==
-                                imageType) {
-                              bool _isSuccess = await onboardController
-                                  .uploadCustomerPhotoWithData();
-                              if (_isSuccess) {
-                                Get.toNamed(RouteHelper
-                                    .getCustomerRegSecondStepCompleteRoute());
-                              } else
-                                Get.toNamed(
-                                  RouteHelper.getTechnicalErrorRoute(
-                                    'customer_reg_second_step_failed_msg'.tr,
-                                    'please_try_again'.tr,
-                                    AppConstants.FROM_CUSTOMER_REG_SECOND_STEP,
-                                  ),
-                                );
-                            }
+                            onNextEvent(onboardController);
                           },
                         ),
                       ),
@@ -101,7 +66,7 @@ class CustomerRegImagePreviewScreen extends StatelessWidget {
                           borderColor: PrimaryColor,
                           title: 'take_a_new_one'.tr,
                           onPress: () {
-                            Get.back();
+                            onBackEvent();
                           },
                         ),
                       ),
@@ -110,122 +75,175 @@ class CustomerRegImagePreviewScreen extends StatelessWidget {
                 : SizedBox(
                     height: 30,
                   ),
-            body: !onboardController.isLoading
-                ? SingleChildScrollView(
-                    child: Container(
-                      child: Padding(
-                        padding: EdgeInsets.only(
-                          left: AppLeftPadding,
-                          right: AppRightPadding,
-                          top: 20,
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                CustomIconButton(
-                                  icon: Icons.arrow_back,
-                                  color: Colors.white,
-                                  onPressed: () {
-                                    Get.back();
-                                  },
-                                ),
-                              ],
-                            ),
-                            SizedBox(
-                              height: 20,
-                            ),
-                            TitleText(
-                              text: pageTitle,
-                              fontSize: 22,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
-                            SizedBox(
-                              height: 20,
-                            ),
-                            Container(
-                              height: AppConstants.REG_IMAGE_TYPE_CUSTOMER ==
-                                      imageType
-                                  ? SizeConfig.screenWidth - 160
-                                  : AppConstants.REG_IMAGE_TYPE_SHOP ==
-                                          imageType
-                                      ? (SizeConfig.screenWidth - 100) * .75
-                                      : (SizeConfig.screenWidth - 100) * .70,
-                              width: AppConstants.REG_IMAGE_TYPE_CUSTOMER ==
-                                      imageType
-                                  ? SizeConfig.screenWidth - 160
-                                  : SizeConfig.screenWidth - 100,
-                              decoration: BoxDecoration(
-                                border: Border.all(color: Colors.white),
-                                //color: Colors.red,
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(10)),
-                                image: DecorationImage(
-                                  image: FileImage(File(imagePath)),
-                                  fit: BoxFit.fitHeight,
+            body: WillPopScope(
+              onWillPop: () async {
+                onBackEvent();
+                return false;
+              },
+              child: !onboardController.isLoading
+                  ? SingleChildScrollView(
+                      child: Container(
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                            left: AppLeftPadding,
+                            right: AppRightPadding,
+                            top: 20,
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  CustomIconButton(
+                                    icon: Icons.arrow_back,
+                                    color: Colors.white,
+                                    onPressed: () {
+                                      onBackEvent();
+                                    },
+                                  ),
+                                ],
+                              ),
+                              SizedBox(
+                                height: 20,
+                              ),
+                              TitleText(
+                                text: pageTitle,
+                                fontSize: 22,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                              SizedBox(
+                                height: 20,
+                              ),
+                              Container(
+                                height: AppConstants.REG_IMAGE_TYPE_CUSTOMER ==
+                                        imageType
+                                    ? SizeConfig.screenWidth - 160
+                                    : AppConstants.REG_IMAGE_TYPE_SHOP ==
+                                            imageType
+                                        ? (SizeConfig.screenWidth - 100) * .75
+                                        : (SizeConfig.screenWidth - 100) * .70,
+                                width: AppConstants.REG_IMAGE_TYPE_CUSTOMER ==
+                                        imageType
+                                    ? SizeConfig.screenWidth - 160
+                                    : SizeConfig.screenWidth - 100,
+                                decoration: BoxDecoration(
+                                  border: Border.all(color: Colors.white),
+                                  //color: Colors.red,
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(10)),
+                                  image: DecorationImage(
+                                    image: FileImage(File(imagePath)),
+                                    fit: BoxFit.fitHeight,
+                                  ),
                                 ),
                               ),
-                            ),
-                            SizedBox(
-                              height: 20,
-                            ),
-                            TitleText(
-                              text: 'is_this_perfect'.tr,
-                              fontSize: 22,
-                              textAlign: TextAlign.center,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
-                            SizedBox(height: 20),
-                            TitleText(
-                              text: 'is_this_perfect_msg'.tr,
-                              fontSize: 14,
-                              textAlign: TextAlign.center,
-                              fontWeight: FontWeight.normal,
-                              color: Colors.white,
-                            ),
-                          ],
+                              SizedBox(
+                                height: 20,
+                              ),
+                              TitleText(
+                                text: 'is_this_perfect'.tr,
+                                fontSize: 22,
+                                textAlign: TextAlign.center,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                              SizedBox(height: 20),
+                              TitleText(
+                                text: 'is_this_perfect_msg'.tr,
+                                fontSize: 14,
+                                textAlign: TextAlign.center,
+                                fontWeight: FontWeight.normal,
+                                color: Colors.white,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                  )
-                : Center(
-                    child: Column(
-                      children: [
-                        SizedBox(
-                          height: 100,
-                        ),
-                        SizedBox(
-                          child: CircularProgressIndicator(
-                            strokeWidth: 8,
-                            color: PrimaryColor,
-                            value: null,
+                    )
+                  : Center(
+                      child: Column(
+                        children: [
+                          SizedBox(
+                            height: 100,
                           ),
-                          width: 200,
-                          height: 200,
-                        ),
-                        SizedBox(
-                          height: 40,
-                        ),
-                        Text(
-                          "agent_nid_being_verified".tr,
-                          style: TextStyle(
-                            fontSize: 18.0,
-                            color: Colors.white,
+                          SizedBox(
+                            child: CircularProgressIndicator(
+                              strokeWidth: 8,
+                              color: PrimaryColor,
+                              value: null,
+                            ),
+                            width: 200,
+                            height: 200,
                           ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
+                          SizedBox(
+                            height: 40,
+                          ),
+                          Text(
+                            "agent_nid_being_verified".tr,
+                            style: TextStyle(
+                              fontSize: 18.0,
+                              color: Colors.white,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
+            ),
           );
         },
       ),
     );
+  }
+
+  void onBackEvent() {
+    if (AppConstants.REG_IMAGE_TYPE_CUSTOMER == imageType) {
+      Get.offNamed(RouteHelper.getCustomerRegPhotoCameraRoute());
+    } else {
+      Get.offNamed(RouteHelper.getCustomerRegNidCameraRoute(imageType));
+    }
+  }
+
+  Future<void> onNextEvent(CustomerOnboardingController controller) async {
+    if (AppConstants.REG_IMAGE_TYPE_NID_FRONT == imageType) {
+      Get.offNamed(
+        RouteHelper.getCustomerRegNidCameraRoute(
+          AppConstants.REG_IMAGE_TYPE_NID_BACK,
+        ),
+      );
+    } else if (AppConstants.REG_IMAGE_TYPE_NID_BACK == imageType) {
+      bool _isSuccess = await controller.uploadNidPhotos();
+      if (_isSuccess) {
+        Get.offNamed(RouteHelper.getCustomerRegNidInfoRoute());
+      } else {
+        Get.offNamed(
+          RouteHelper.getTechnicalErrorRoute(
+            controller.apiResponseMessage,
+            'capture_nid_again'.tr,
+            AppConstants.CUST_REG_NID_STEP,
+          ),
+        );
+        controller.apiResponseMessage = "";
+      }
+    } else if (AppConstants.REG_IMAGE_TYPE_CUSTOMER == imageType) {
+      bool _isSuccess = await controller.uploadCustomerPhotoWithData();
+      if (_isSuccess) {
+        Get.offNamed(RouteHelper.getCustomerRegSecondStepCompleteRoute());
+      } else {
+        Get.offNamed(
+          RouteHelper.getTechnicalErrorRoute(
+            controller.apiResponseMessage,
+            'please_try_again'.tr,
+            AppConstants.CUST_REG_PHOTO_STEP,
+          ),
+        );
+        controller.apiResponseMessage = "";
+      }
+    }
   }
 }

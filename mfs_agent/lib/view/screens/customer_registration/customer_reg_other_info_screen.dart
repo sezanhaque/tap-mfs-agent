@@ -134,7 +134,7 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
       controller.registerCustomer().then(
         (status) async {
           if (status.isSuccess) {
-            Get.toNamed(
+            Get.offNamed(
               RouteHelper.getCustomerRegNidCameraRoute(
                 AppConstants.REG_IMAGE_TYPE_NID_FRONT,
               ),
@@ -144,7 +144,7 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
               RouteHelper.getTechnicalErrorRoute(
                 status.message,
                 'try_again'.tr,
-                AppConstants.FROM_CUSTOMER_REG_FIRST_STEP,
+                AppConstants.CUST_REG_BASIC_STEP,
               ),
             );
           }

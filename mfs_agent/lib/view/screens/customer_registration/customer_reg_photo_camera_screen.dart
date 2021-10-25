@@ -234,7 +234,7 @@ class _CustomerRegPhotoCameraScreenState
 
         onboardController.customerImageFile = croppedFile;
         onboardController.isCameraInProcess.value = false;
-        Get.toNamed(
+        Get.offNamed(
           RouteHelper.getCustomerRegImagePreviewRoute(
             AppConstants.REG_IMAGE_TYPE_CUSTOMER,
           ),
