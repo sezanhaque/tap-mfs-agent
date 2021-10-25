@@ -9,7 +9,7 @@ import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/models/statement_model.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/view/commonComponents/common_appbar.dart';
+import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 
 class StatementPage extends StatelessWidget {
   StatementPage({Key key}) : super(key: key);
@@ -128,12 +128,11 @@ class StatementPage extends StatelessWidget {
       controller.update();
     }, builder: (controller) {
       return Scaffold(
-        appBar: CommonAppBar(
-          text: 'statement'.tr,
-          showAction: false,
-          showLeading: false,
+        appBar: CustomAppBar(
+          title: 'statement'.tr,
+          showLeadingIcon: false,
+          actionButtons: [],
         ),
-        // body: StatementTabBarFeatures(),
         body: isLoading
             ? Container(
                 child: Center(

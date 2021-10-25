@@ -140,7 +140,6 @@
   "provide_below_info_paper_kyc": "আমাদের রিপ্রেসেন্টিটিভ গ্রাহকের রেজিস্ট্রেশন এর জন্য প্রয়োজনীয় কাগজপত্র আপনার সাথে যোগাযোগ করে কালেক্ট করে নিবে। দয়া করে নিচের কাগজপত্র আপনার এজেন্ট পয়েন্টে রেডি করে রাখবেন।",
   "digital_nid_copy": "NID কার্ড এর ডিজিটাল কপি",
   "customer_digital_image": "গ্রাহকের ডিজিটাল ছবি",
-  "customer_reg": "কাস্টমার রেজিস্ট্রেশন",
   "select_any_option_below": "গ্রাহকের প্রয়োজন অনুযায়ী নিচের অপশন থেকে যে কোন একটি অপশন সিলেক্ট করুন।",
   "E_KYC": "ই-KYC",
   "paper_KYC": "পেপার KYC",
@@ -244,5 +243,7 @@
   "refund": "রিফান্ড",
   "request_emoney": "রিকুয়েস্ট ই-মানি",
   "trns_confirm_otp_text": "আপনার নাম্বারে 6 ডিজিটের যে ওটিপি পাঠানো হয়েছে সেটি এখানে লিখুন",
-  "today": "আজ"
+  "today": "আজ",
+  "nominee_empty_error": "Please enter nominee name!",
+  "nominee_relation_empty_error": "Please enter relation with nominee!"
 }

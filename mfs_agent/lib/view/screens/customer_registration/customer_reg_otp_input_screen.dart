@@ -9,7 +9,7 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/app_enums.dart';
-import 'package:mfs_agent/view/commonComponents/common_appbar.dart';
+import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
@@ -79,9 +79,9 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
         builder: (onboardController) {
           return Scaffold(
             resizeToAvoidBottomInset: true,
-            appBar: CommonAppBar(
-              text: 'customer_registration'.tr,
-              showAction: false,
+            appBar: CustomAppBar(
+              title: 'customer_registration'.tr,
+              actionButtons: [],
             ),
             body: Container(
               child: Padding(

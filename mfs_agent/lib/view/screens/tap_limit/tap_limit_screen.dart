@@ -6,7 +6,7 @@ import 'package:mfs_agent/controller/tap_limit_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/view/commonComponents/common_appbar.dart';
+import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
 class TapLimitScreen extends StatefulWidget {
@@ -27,7 +27,10 @@ class _TapLimitScreenState extends State<TapLimitScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppBar(text: "text_side_menu_tap_limit".tr),
+      appBar: CustomAppBar(
+        title: 'text_side_menu_tap_limit'.tr,
+        actionButtons: [],
+      ),
       body: SafeArea(
         child: GetBuilder<TapLimitController>(builder: (tapController) {
           return SingleChildScrollView(

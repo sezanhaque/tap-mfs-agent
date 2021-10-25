@@ -5,7 +5,7 @@ import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
-import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
+import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
@@ -17,6 +17,9 @@ class CustomerRegPhotoInstructionScreen extends StatelessWidget {
     SizeConfig().init(context);
     return SafeArea(
       child: Scaffold(
+        appBar: CustomAppBar(
+          title: 'customer_registration',
+        ),
         resizeToAvoidBottomInset: false,
         bottomNavigationBar: BottomWidget(
           children: [
@@ -46,21 +49,6 @@ class CustomerRegPhotoInstructionScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      CustomIconButton(
-                        icon: Icons.arrow_back,
-                        onPressed: () {
-                          Get.back();
-                        },
-                      ),
-                      TitleText(
-                        text: 'Step 1/5',
-                      )
-                    ],
-                  ),
                   SizedBox(
                     height: 20,
                   ),

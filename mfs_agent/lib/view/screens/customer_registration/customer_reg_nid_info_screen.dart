@@ -32,9 +32,10 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                       FooterButton(
                         title: 'continue_with_this'.tr,
                         onPress: () {
-                          Get.toNamed(
-                            RouteHelper.getCustomerRegPhotoInstructionRoute(),
-                          );
+                          if (onboardController.isNomineeInputsValid())
+                            Get.offNamed(
+                              RouteHelper.getCustomerRegPhotoInstructionRoute(),
+                            );
                         },
                       ),
                       SizedBox(
@@ -45,11 +46,10 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                         textColor: PrimaryColor,
                         color: Colors.white,
                         onPress: () {
-                          Get.offNamedUntil(
+                          Get.offNamed(
                             RouteHelper.getCustomerRegNidCameraRoute(
                               AppConstants.REG_IMAGE_TYPE_NID_FRONT,
                             ),
-                            (route) => false,
                           );
                         },
                       ),

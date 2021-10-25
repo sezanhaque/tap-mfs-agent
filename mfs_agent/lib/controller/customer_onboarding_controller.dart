@@ -40,8 +40,6 @@ class CustomerOnboardingController extends GetxController
   var name = "";
   var gender = "Male";
   var occupation = "";
-  var dob = "";
-  var nid = "";
   var nominee = "";
   var nomineeRelation = "";
 
@@ -138,7 +136,7 @@ class CustomerOnboardingController extends GetxController
       getUserToken(),
       getAgentMobileNumber(),
       customerMobileNumber.value,
-      nid,
+      "",
       "1234",
       //the default pin is 1234, will be reset from server
       firstName,
@@ -308,6 +306,18 @@ class CustomerOnboardingController extends GetxController
     }
     if (occupation.isBlank) {
       showCustomSnackBar('occupation_empty_error'.tr);
+      return false;
+    }
+    return true;
+  }
+
+  bool isNomineeInputsValid() {
+    if (nominee.isBlank) {
+      showCustomSnackBar('nominee_empty_error'.tr);
+      return false;
+    }
+    if (nomineeRelation.isBlank) {
+      showCustomSnackBar('nominee_relation_empty_error'.tr);
       return false;
     }
     return true;

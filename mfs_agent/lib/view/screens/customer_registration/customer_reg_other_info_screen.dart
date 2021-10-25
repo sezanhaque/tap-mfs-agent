@@ -6,7 +6,7 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
-import 'package:mfs_agent/view/commonComponents/common_appbar.dart';
+import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_dropdown_field.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
@@ -21,10 +21,10 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
       child: GetBuilder<CustomerOnboardingController>(
         builder: (onboardController) {
           return Scaffold(
-            appBar: CommonAppBar(
-              text: 'customer_reg'.tr,
-              backTimes: 2, //close 2 screens
-              showAction: false,
+            appBar: CustomAppBar(
+              title: 'customer_registration'.tr,
+              timesToBack: 2,
+              actionButtons: [],
             ),
             resizeToAvoidBottomInset: false,
             bottomNavigationBar: BottomWidget(

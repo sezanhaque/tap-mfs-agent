@@ -12,13 +12,17 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool showLeadingIcon;
   final String leadingIconPath;
   final VoidCallback onLeadingIconPressed;
+  final int timesToBack;
   final List<Widget> actionButtons;
-  CustomAppBar(
-      {@required this.title,
-      this.showLeadingIcon = true,
-      this.leadingIconPath,
-      this.onLeadingIconPressed = null,
-      this.actionButtons});
+
+  CustomAppBar({
+    @required this.title,
+    this.showLeadingIcon = true,
+    this.leadingIconPath,
+    this.onLeadingIconPressed,
+    this.timesToBack = 0,
+    this.actionButtons,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -31,10 +35,16 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         style: TextStyle(color: SubTextColor),
       ),
       leading: showLeadingIcon
-          ? GestureDetector(
-              onTap: () => onLeadingIconPressed != null
+          ? InkWell(
+              onTap: () {
+                /*=> onLeadingIconPressed != null
                   ? onLeadingIconPressed
-                  : Get.back(),
+                  : Get.back(),*/
+                if (timesToBack == 0)
+                  Get.back();
+                else
+                  Get.close(timesToBack);
+              },
               child: Padding(
                 padding: EdgeInsets.only(left: 20, right: 12),
                 child: leadingIconPath != null
