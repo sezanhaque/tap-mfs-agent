@@ -287,6 +287,10 @@ class CustomerOnboardingController extends GetxController
     return pin.value != null && pin.value.length == 4;
   }
 
+  bool isOtpValid() {
+    return pin.value != null && pin.value.length == 6;
+  }
+
   bool isOtherInputsValid(String regType) {
     if (name.isBlank) {
       showCustomSnackBar('name_empty_error'.tr);

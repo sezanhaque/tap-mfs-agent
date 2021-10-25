@@ -8,6 +8,7 @@ import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
+import 'package:mfs_agent/util/app_enums.dart';
 import 'package:mfs_agent/view/commonComponents/common_appbar.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
@@ -229,14 +230,17 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
                       child: !onboardController.isLoading
                           ? FooterButton(
                               title: 'next'.tr,
-                              onPress: onboardController.pin.value != null &&
-                                      onboardController.pin.value.length == 6
+                              onPress: onboardController.isOtpValid()
                                   ? () {
                                       onboardController
                                           .validateOtp()
                                           .then((status) async {
                                         if (status.isSuccess) {
-                                          goToRoute(widget.regType);
+                                          onboardController.pin.value = "";
+                                          goToRoute(
+                                            onboardController,
+                                            widget.regType,
+                                          );
                                         } else {
                                           showCustomSnackBar(status.message);
                                         }
@@ -256,11 +260,25 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
     );
   }
 
-  void goToRoute(String regType) {
-    Get.toNamed(
-      RouteHelper.getCustomerRegOtherInfoRoute(
-        widget.regType,
-      ),
-    );
+  void goToRoute(CustomerOnboardingController controller, String regType) {
+    switch (controller.customerFlag) {
+      case CustomerStatus.ExistingWithoutKyc:
+        Get.toNamed(
+          RouteHelper.getCustomerRegNidCameraRoute(
+              AppConstants.REG_IMAGE_TYPE_NID_FRONT),
+        );
+        break;
+      case CustomerStatus.NewUser:
+        Get.toNamed(
+          RouteHelper.getCustomerRegOtherInfoRoute(
+            widget.regType,
+          ),
+        );
+        break;
+      case CustomerStatus.ExistingWithKyc:
+      case CustomerStatus.Default:
+      default:
+        break;
+    }
   }
 }

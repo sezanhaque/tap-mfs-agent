@@ -25,6 +25,7 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
           return Scaffold(
             appBar: CommonAppBar(
               text: 'customer_reg'.tr,
+              backTimes: 2, //close 2 screens
             ),
             resizeToAvoidBottomInset: false,
             bottomNavigationBar: BottomWidget(
@@ -73,84 +74,90 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                 ),
               ],
             ),
-            body: SingleChildScrollView(
-              child: Container(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(
-                      height: 20,
-                    ),
-                    Padding(
-                      padding: EdgeInsets.only(
-                        left: AppLeftPadding,
-                        right: AppRightPadding,
+            body: WillPopScope(
+              onWillPop: () async {
+                onBackPress();
+                return false;
+              },
+              child: SingleChildScrollView(
+                child: Container(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: 20,
                       ),
-                      child: Column(
-                        children: [
-                          Text(
-                            'other_info'.tr,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w300,
-                              //color: SubTextColor,
+                      Padding(
+                        padding: EdgeInsets.only(
+                          left: AppLeftPadding,
+                          right: AppRightPadding,
+                        ),
+                        child: Column(
+                          children: [
+                            Text(
+                              'other_info'.tr,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w300,
+                                //color: SubTextColor,
+                              ),
                             ),
-                          ),
-                          SizedBox(
-                            height: 15,
-                          ),
-                          ShadowedTextField(
-                            hintText: 'name'.tr,
-                            keyboardType: TextInputType.name,
-                            onChange: (value) {
-                              onboardController.name = value;
-                            },
-                          ),
-                          SizedBox(
-                            height: 15,
-                          ),
-                          ShadowedDropDownField(
-                            value: onboardController.gender,
-                            list: onboardController.getGenderList(),
-                            hintText: 'gender'.tr,
-                            keyboardType: TextInputType.name,
-                            onChange: (value) {
-                              onboardController.gender = value;
-                            },
-                          ),
-                          isPaperKyc(regType)
-                              ? SizedBox(
-                                  height: 15,
-                                )
-                              : SizedBox.shrink(),
-                          isPaperKyc(regType)
-                              ? ShadowedTextField(
-                                  hintText: 'nid_number'.tr,
-                                  keyboardType: TextInputType.name,
-                                  onChange: (value) {
-                                    onboardController.nid = value;
-                                  },
-                                )
-                              : SizedBox.shrink(),
-                          SizedBox(
-                            height: 15,
-                          ),
-                          ShadowedTextField(
-                            hintText: 'occupation'.tr,
-                            keyboardType: TextInputType.name,
-                            onChange: (value) {
-                              onboardController.occupation = value;
-                            },
-                          ),
-                          SizedBox(
-                            height: 15,
-                          ),
-                        ],
+                            SizedBox(
+                              height: 15,
+                            ),
+                            ShadowedTextField(
+                              hintText: 'name'.tr,
+                              keyboardType: TextInputType.name,
+                              onChange: (value) {
+                                onboardController.name = value;
+                              },
+                            ),
+                            SizedBox(
+                              height: 15,
+                            ),
+                            ShadowedDropDownField(
+                              value: onboardController.gender,
+                              list: onboardController.getGenderList(),
+                              hintText: 'gender'.tr,
+                              keyboardType: TextInputType.name,
+                              onChange: (value) {
+                                onboardController.gender = value;
+                              },
+                            ),
+                            isPaperKyc(regType)
+                                ? SizedBox(
+                                    height: 15,
+                                  )
+                                : SizedBox.shrink(),
+                            isPaperKyc(regType)
+                                ? ShadowedTextField(
+                                    hintText: 'nid_number'.tr,
+                                    keyboardType: TextInputType.name,
+                                    onChange: (value) {
+                                      onboardController.nid = value;
+                                    },
+                                  )
+                                : SizedBox.shrink(),
+                            SizedBox(
+                              height: 15,
+                            ),
+                            ShadowedTextField(
+                              hintText: 'occupation'.tr,
+                              keyboardType: TextInputType.name,
+                              onChange: (value) {
+                                onboardController.occupation = value;
+                              },
+                            ),
+                            SizedBox(
+                              height: 15,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -165,5 +172,9 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
       return true;
     else
       return false;
+  }
+
+  onBackPress() {
+    Get.close(2);
   }
 }

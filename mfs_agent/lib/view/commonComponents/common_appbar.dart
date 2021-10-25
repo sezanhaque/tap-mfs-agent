@@ -9,6 +9,7 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
   bool showTitle;
   bool showAction;
   bool showLeading;
+  int backTimes;
 
   CommonAppBar({
     Key key,
@@ -17,6 +18,7 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.showTitle = true,
     this.showAction = true,
     this.showLeading = true,
+    this.backTimes,
   })  : preferredSize = Size.fromHeight(55.0),
         super(key: key);
 
@@ -38,7 +40,10 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
                 color: PrimaryColor,
               ),
               onPressed: () {
-                Get.back();
+                if (backTimes == 0)
+                  Get.back();
+                else
+                  Get.close(backTimes);
               },
             )
           : null,
