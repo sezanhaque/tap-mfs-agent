@@ -8,6 +8,7 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/image_constants.dart';
+import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 import 'package:mfs_agent/view/screens/home/side_menu.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
@@ -233,6 +234,11 @@ class HomeScreen extends StatelessWidget {
                       path2: ImageConstants.bill_pay,
                       onTap1: () {
                         //todo add click listener
+                        // showSnackBar(
+                        //     title: 'Success Title',
+                        //     message: 'Success Message',
+                        //     type: ResponseMessageType.Success.index.toString(),
+                        //     onPressed: () => {print("ON PRESSED")});
                       },
                       onTap2: () {
                         Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
