@@ -246,5 +246,7 @@
   "trns_confirm_otp_text": "আপনার নাম্বারে 6 ডিজিটের যে ওটিপি পাঠানো হয়েছে সেটি এখানে লিখুন",
   "today": "Today",
   "nominee_empty_error": "Please enter nominee name!",
-  "nominee_relation_empty_error": "Please enter relation with nominee!"
+  "nominee_relation_empty_error": "Please enter relation with nominee!",
+  "dso_error_text" : "Your agent number is not connected with any DSO number. Please communicate with your distributor."
+
 }

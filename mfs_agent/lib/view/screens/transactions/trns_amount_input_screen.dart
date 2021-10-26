@@ -93,7 +93,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
       return insuranceHeaderInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.B2BREFUND.index)) {
-      controller.recipientPhoneNumberController.text = '017111111111';
+      // controller.recipientPhoneNumberController.text = '017111111111';
       return cashInHeaderInfo(controller.recipientPhoneNumberController.text);
     }
   }
@@ -116,9 +116,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     SizeConfig().init(context);
     return SafeArea(
         child: GetBuilder<TrnsController>(initState: (_) {
-      Get.find<TrnsController>().isLoading = true;
-      Get.find<TrnsController>().amountTextController.text = '';
-      Get.find<TrnsController>().fetchBalance();
+      Get.find<TrnsController>().initializeAmountInputScreen();
     }, builder: (controller) {
       return Scaffold(
         bottomNavigationBar: BottomWidget(

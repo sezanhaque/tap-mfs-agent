@@ -21,6 +21,8 @@ class AppConstants {
       AGENT_MIDDLEWARE + '/agent_registration_kyc';
 
   static const String BALANCE_CHECK = AGENT_MIDDLEWARE + '/check_balance';
+  static const String DSO_NUMBER =
+      AGENT_MIDDLEWARE + '/GetAgentDistributorData';
 
   static const String PIN_UPDATE = AGENT_MIDDLEWARE + '/update_pin';
 
