@@ -33,17 +33,17 @@ class StatementPage extends StatelessWidget {
     }
     String userName = '';
     if (item.actionType == 'DEBIT')
-      userName = item.senderName +
-          (item.senderNumber != null ? '(${item.senderNumber})' : '');
-    else
       userName = item.receiverName +
           (item.receiverNumber != null ? '(${item.receiverNumber})' : '');
+    else
+      userName = item.senderName +
+          (item.senderNumber != null ? '(${item.senderNumber})' : '');
     return Container(
       // padding: EdgeInsets.symmetric(vertical: 13),
       padding: EdgeInsets.only(
           left: AppLeftPadding, right: AppRightPadding, top: 13, bottom: 13),
       decoration:
-          BoxDecoration(border: Border(top: BorderSide(color: RadiusColor))),
+          BoxDecoration(border: Border(bottom: BorderSide(color: RadiusColor))),
 
       child: Row(
         children: [
@@ -51,11 +51,11 @@ class StatementPage extends StatelessWidget {
             height: 40,
             width: 40,
             decoration: BoxDecoration(
-                color: item.actionType == 'DEBIT' ? Green100 : GridColor4,
+                color: item.actionType == 'CREDIT' ? Green100 : GridColor4,
                 borderRadius: BorderRadius.circular(100)),
             child: Center(
               child: SvgPicture.asset(
-                item.actionType == 'DEBIT'
+                item.actionType == 'CREDIT'
                     ? ImageConstants.ARROW_RIGHT_GREEN
                     : ImageConstants.ARROW_LEFT_RED,
                 fit: BoxFit.contain,
@@ -95,7 +95,7 @@ class StatementPage extends StatelessWidget {
                   '৳${item.amount.toStringAsFixed(2)}',
                   style: TextStyle(
                     color:
-                        item.actionType == 'DEBIT' ? PrimaryColor : ErrorColor,
+                        item.actionType == 'CREDIT' ? PrimaryColor : ErrorColor,
                   ),
                 ),
                 Text(
@@ -140,14 +140,10 @@ class StatementPage extends StatelessWidget {
                 ),
               )
             : SingleChildScrollView(
-                child: Padding(
-                    padding: EdgeInsets.only(top: 30),
-                    child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          ...statements.map((item) => ListTile(item))
-                        ]))),
+                child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [...statements.map((item) => ListTile(item))])),
       );
     }));
   }
