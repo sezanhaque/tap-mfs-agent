@@ -56,6 +56,23 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
           ),
         ],
       );
+  Widget b2bRefundHeaderInfo(String recipientNumber) => Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Text(
+            "To:",
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
+          ),
+          SpaceHorizontalSmall(),
+          Text(
+            'DSO (${recipientNumber})',
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
+          ),
+        ],
+      );
   Widget insuranceHeaderInfo(TrnsController controller) => Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -94,7 +111,8 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.B2BREFUND.index)) {
       // controller.recipientPhoneNumberController.text = '017111111111';
-      return cashInHeaderInfo(controller.recipientPhoneNumberController.text);
+      return b2bRefundHeaderInfo(
+          controller.recipientPhoneNumberController.text);
     }
   }
 

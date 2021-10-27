@@ -184,6 +184,7 @@
   "congratulations": "Congratulations!",
   "transaction_number": "Transaction number",
   "transaction_id_copied": "Transaction ID copied.",
+  "transaction_number_copied": "Transaction number copied.",
   "insurance": "Insurance",
   "insurance_payment": "Insurance Payment",
   "policy_number": "Policy Number",

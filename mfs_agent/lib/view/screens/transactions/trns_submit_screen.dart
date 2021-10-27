@@ -108,7 +108,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           ? Row(
               children: [
                 InfoCell(
-                    title: "টtransaction_number".tr,
+                    title: "transaction_number".tr,
                     text: "${payload['trxId']}",
                     enableCopy: true),
                 SpaceHorizontalMedium(),
@@ -508,7 +508,7 @@ class TrnsSubmitScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "To: ${controller.recipientPhoneNumberController.text}",
+          "To: DSO (${controller.recipientPhoneNumberController.text})",
           style: TextStyle(
               fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
         ),
