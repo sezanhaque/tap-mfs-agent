@@ -220,46 +220,6 @@ class HomeScreen extends StatelessWidget {
                       onTap2: () {
                         Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
                       },
-                    ),
-                    SizedBox(
-                      height: 20,
-                    ),
-                    GridRow(
-                      text1: 'top_up'.tr,
-                      text2: 'payment'.tr,
-                      color1: GridColor4,
-                      color2: GridColor2,
-                      path1: ImageConstants.topup,
-                      path2: ImageConstants.payment,
-                      onTap1: () {
-                        //todo add click listener
-                        // showSnackBar(
-                        //     title: 'Success Title',
-                        //     message: 'Success Message',
-                        //     type: ResponseMessageType.Success.index.toString(),
-                        //     onPressed: () => {print("ON PRESSED")});
-                        showMessageDialog(
-                            isError: false,
-                            bodyContent: Column(
-                              children: [
-                                Text(
-                                  'not_available'.tr,
-                                ),
-                                Text('coming_soon'.tr, style: robotoMedium)
-                              ],
-                            ),
-                            footerContent: Text(
-                              'back'.tr,
-                              style: TextStyle(
-                                  fontSize: Dimensions.FONT_SIZE_LARGE,
-                                  color: BtnTextColor),
-                            ),
-                            footerBgColor: PrimaryColor,
-                            bodyIcon: "assets/icons/ic_coming_soon.svg",
-                            footerWidgetOnTap: () {
-                              Get.back();
-                            });
-                      },
                       onTap2: () {
                         showMessageDialog(
                             isError: false,
