@@ -216,28 +216,7 @@ class HomeScreen extends StatelessWidget {
                         Get.toNamed(RouteHelper.getB2bTypesScreen());
                       },
                       onTap2: () {
-                        // Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
-                        showMessageDialog(
-                            isError: false,
-                            bodyContent: Column(
-                              children: [
-                                Text(
-                                  'not_available'.tr,
-                                ),
-                                Text('coming_soon'.tr, style: robotoMedium)
-                              ],
-                            ),
-                            footerContent: Text(
-                              'back'.tr,
-                              style: TextStyle(
-                                  fontSize: Dimensions.FONT_SIZE_LARGE,
-                                  color: BtnTextColor),
-                            ),
-                            footerBgColor: PrimaryColor,
-                            bodyIcon: "assets/icons/ic_coming_soon.svg",
-                            footerWidgetOnTap: () {
-                              Get.back();
-                            });
+                        Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
                       },
                     ),
                     SizedBox(
