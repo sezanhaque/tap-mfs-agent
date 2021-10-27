@@ -5,10 +5,12 @@ import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
+import 'package:mfs_agent/helper/system_utils.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/util/styles.dart';
+import 'package:mfs_agent/view/commonComponents/card.dart';
 import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 import 'package:mfs_agent/view/screens/home/side_menu.dart';
@@ -216,7 +218,49 @@ class HomeScreen extends StatelessWidget {
                         Get.toNamed(RouteHelper.getB2bTypesScreen());
                       },
                       onTap2: () {
-                        // Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
+                        Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
+                      },
+                    ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    GridRow(
+                      text1: 'top_up'.tr,
+                      text2: 'payment'.tr,
+                      color1: GridColor4,
+                      color2: GridColor2,
+                      path1: ImageConstants.topup,
+                      path2: ImageConstants.payment,
+                      onTap1: () {
+                        //todo add click listener
+                        // showSnackBar(
+                        //     title: 'Success Title',
+                        //     message: 'Success Message',
+                        //     type: ResponseMessageType.Success.index.toString(),
+                        //     onPressed: () => {print("ON PRESSED")});
+                        showMessageDialog(
+                            isError: false,
+                            bodyContent: Column(
+                              children: [
+                                Text(
+                                  'not_available'.tr,
+                                ),
+                                Text('coming_soon'.tr, style: robotoMedium)
+                              ],
+                            ),
+                            footerContent: Text(
+                              'back'.tr,
+                              style: TextStyle(
+                                  fontSize: Dimensions.FONT_SIZE_LARGE,
+                                  color: BtnTextColor),
+                            ),
+                            footerBgColor: PrimaryColor,
+                            bodyIcon: "assets/icons/ic_coming_soon.svg",
+                            footerWidgetOnTap: () {
+                              Get.back();
+                            });
+                      },
+                      onTap2: () {
                         showMessageDialog(
                             isError: false,
                             bodyContent: Column(
@@ -243,45 +287,43 @@ class HomeScreen extends StatelessWidget {
                     SizedBox(
                       height: 20,
                     ),
-                    GridRow(
-                      text1: 'top_up'.tr,
-                      text2: 'payment'.tr,
-                      color1: GridColor4,
-                      color2: GridColor2,
-                      path1: ImageConstants.topup,
-                      path2: ImageConstants.bill_pay,
-                      onTap1: () {
-                        //todo add click listener
-                        // showSnackBar(
-                        //     title: 'Success Title',
-                        //     message: 'Success Message',
-                        //     type: ResponseMessageType.Success.index.toString(),
-                        //     onPressed: () => {print("ON PRESSED")});
-                      },
-                      onTap2: () {
-                        showMessageDialog(
-                            isError: false,
-                            bodyContent: Column(
-                              children: [
-                                Text(
-                                  'not_available'.tr,
-                                ),
-                                Text('coming_soon'.tr, style: robotoMedium)
-                              ],
-                            ),
-                            footerContent: Text(
-                              'back'.tr,
-                              style: TextStyle(
-                                  fontSize: Dimensions.FONT_SIZE_LARGE,
-                                  color: BtnTextColor),
-                            ),
-                            footerBgColor: PrimaryColor,
-                            bodyIcon: "assets/icons/ic_coming_soon.svg",
-                            footerWidgetOnTap: () {
-                              Get.back();
-                            });
-                      },
-                    ),
+                    // GestureDetector(
+                    //   onTap: () {
+                    //     // Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
+                    //   },
+                    //   child: GridCardUnit(
+                    //     cardWidth: (SizeConfig.screenWidth - 60) / 3,
+                    //     cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
+                    //     color: GridColor2,
+                    //     cardBodyImgPath: ImageConstants.nid,
+                    //     cardBodyText: 'payment'.tr,
+                    //   ),
+                    // ),
+
+                    // Padding(
+                    //   padding: EdgeInsets.only(
+                    //       left: AppLeftPadding,
+                    //       right: AppRightPadding,
+                    //       top: 30),
+                    //   child: Column(
+                    //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    //     crossAxisAlignment: CrossAxisAlignment.start,
+                    //     children: [
+                    //       GestureDetector(
+                    //         onTap: () {
+                    //           // Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
+                    //         },
+                    //         child: GridCardUnit(
+                    //           cardWidth: (SizeConfig.screenWidth - 60) / 2.2,
+                    //           cardHeight: (SizeConfig.screenWidth - 60) / 2.6,
+                    //           color: GridColor2,
+                    //           cardBodyImgPath: ImageConstants.nid,
+                    //           cardBodyText: 'payment'.tr,
+                    //         ),
+                    //       ),
+                    //     ],
+                    //   ),
+                    // )
                     // Container(
                     //   height: .2,
                     //   color: SubTextColor,

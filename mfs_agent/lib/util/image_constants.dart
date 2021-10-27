@@ -28,6 +28,7 @@ class ImageConstants {
   static const String cashin = 'assets/image/cashin.png';
   static const String fundtransfer = 'assets/image/fundtransfer.png';
   static const String topup = 'assets/image/topup.png';
+  static const String payment = 'assets/image/payment.png';
 
   static const String done = 'assets/icons/done.png';
   static const String nid = 'assets/image/nid.png';
