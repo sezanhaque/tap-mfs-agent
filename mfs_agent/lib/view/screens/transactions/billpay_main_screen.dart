@@ -10,8 +10,10 @@ import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/models/utilityModel.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
+import 'package:mfs_agent/util/styles.dart';
 import 'package:mfs_agent/view/commonComponents/card.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
+import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/header_underlined.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
@@ -59,9 +61,27 @@ class BillScreen extends StatelessWidget {
               Get.toNamed(RouteHelper.getSubUtilitiesScreen(item.categoryId));
             } else {
               // showCustomSnackBar('Coming Soon');
-              showSnackBar(
-                  message: 'Comming Soon',
-                  type: ResponseMessageType.Information.index.toString());
+              showMessageDialog(
+                  isError: false,
+                  bodyContent: Column(
+                    children: [
+                      Text(
+                        'not_available'.tr,
+                      ),
+                      Text('coming_soon'.tr, style: robotoMedium)
+                    ],
+                  ),
+                  footerContent: Text(
+                    'back'.tr,
+                    style: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_LARGE,
+                        color: BtnTextColor),
+                  ),
+                  footerBgColor: PrimaryColor,
+                  bodyIcon: "assets/icons/ic_coming_soon.svg",
+                  footerWidgetOnTap: () {
+                    Get.back();
+                  });
             }
           },
           child: GridCardUnit(
@@ -84,9 +104,27 @@ class BillScreen extends StatelessWidget {
                 RouteHelper.getTrnsInfoInputScreen(TrnsType.NIDFees.index));
           } else {
             // showCustomSnackBar('Coming Soon');
-            showSnackBar(
-                message: 'Comming Soon',
-                type: ResponseMessageType.Information.index.toString());
+            showMessageDialog(
+                isError: false,
+                bodyContent: Column(
+                  children: [
+                    Text(
+                      'not_available'.tr,
+                    ),
+                    Text('coming_soon'.tr, style: robotoMedium)
+                  ],
+                ),
+                footerContent: Text(
+                  'back'.tr,
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_LARGE,
+                      color: BtnTextColor),
+                ),
+                footerBgColor: PrimaryColor,
+                bodyIcon: "assets/icons/ic_coming_soon.svg",
+                footerWidgetOnTap: () {
+                  Get.back();
+                });
           }
         },
         child: GridCardUnit(
@@ -104,9 +142,27 @@ class BillScreen extends StatelessWidget {
                 RouteHelper.getTrnsInfoInputScreen(TrnsType.NIDFees.index));
           } else {
             // showCustomSnackBar('Coming Soon');
-            showSnackBar(
-                message: 'Comming Soon',
-                type: ResponseMessageType.Information.index.toString());
+            showMessageDialog(
+                isError: false,
+                bodyContent: Column(
+                  children: [
+                    Text(
+                      'not_available'.tr,
+                    ),
+                    Text('coming_soon'.tr, style: robotoMedium)
+                  ],
+                ),
+                footerContent: Text(
+                  'back'.tr,
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_LARGE,
+                      color: BtnTextColor),
+                ),
+                footerBgColor: PrimaryColor,
+                bodyIcon: "assets/icons/ic_coming_soon.svg",
+                footerWidgetOnTap: () {
+                  Get.back();
+                });
           }
         },
         child: GridCardUnit(
@@ -124,9 +180,27 @@ class BillScreen extends StatelessWidget {
                 RouteHelper.getTrnsCompaniesScreen(TrnsType.Insurance.index));
           } else {
             // showCustomSnackBar('Coming Soon');
-            showSnackBar(
-                message: 'Comming Soon',
-                type: ResponseMessageType.Information.index.toString());
+            showMessageDialog(
+                isError: false,
+                bodyContent: Column(
+                  children: [
+                    Text(
+                      'not_available'.tr,
+                    ),
+                    Text('coming_soon'.tr, style: robotoMedium)
+                  ],
+                ),
+                footerContent: Text(
+                  'back'.tr,
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_LARGE,
+                      color: BtnTextColor),
+                ),
+                footerBgColor: PrimaryColor,
+                bodyIcon: "assets/icons/ic_coming_soon.svg",
+                footerWidgetOnTap: () {
+                  Get.back();
+                });
           }
         },
         child: GridCardUnit(
@@ -145,9 +219,27 @@ class BillScreen extends StatelessWidget {
                 RouteHelper.getTrnsCompaniesScreen(TrnsType.Institution.index));
           } else {
             // showCustomSnackBar('Coming Soon');
-            showSnackBar(
-                message: 'Comming Soon',
-                type: ResponseMessageType.Information.index.toString());
+            showMessageDialog(
+                isError: false,
+                bodyContent: Column(
+                  children: [
+                    Text(
+                      'not_available'.tr,
+                    ),
+                    Text('coming_soon'.tr, style: robotoMedium)
+                  ],
+                ),
+                footerContent: Text(
+                  'back'.tr,
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_LARGE,
+                      color: BtnTextColor),
+                ),
+                footerBgColor: PrimaryColor,
+                bodyIcon: "assets/icons/ic_coming_soon.svg",
+                footerWidgetOnTap: () {
+                  Get.back();
+                });
           }
         },
         child: GridCardUnit(
@@ -166,9 +258,27 @@ class BillScreen extends StatelessWidget {
                 RouteHelper.getTrnsCompaniesScreen(TrnsType.Institution.index));
           } else {
             // showCustomSnackBar('Coming Soon');
-            showSnackBar(
-                message: 'Comming Soon',
-                type: ResponseMessageType.Information.index.toString());
+            showMessageDialog(
+                isError: false,
+                bodyContent: Column(
+                  children: [
+                    Text(
+                      'not_available'.tr,
+                    ),
+                    Text('coming_soon'.tr, style: robotoMedium)
+                  ],
+                ),
+                footerContent: Text(
+                  'back'.tr,
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_LARGE,
+                      color: BtnTextColor),
+                ),
+                footerBgColor: PrimaryColor,
+                bodyIcon: "assets/icons/ic_coming_soon.svg",
+                footerWidgetOnTap: () {
+                  Get.back();
+                });
           }
         },
         child: GridCardUnit(
