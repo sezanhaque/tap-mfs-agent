@@ -155,46 +155,48 @@ class CardBody extends StatelessWidget {
       cardHeight: cardHeight,
       cardWidth: cardWidth,
       color: color,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Container(
-            height: 50,
-            width: 50,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              shape: BoxShape.circle,
-            ),
-            child: Center(
-              child: Container(
-                  height: 30,
-                  width: 30,
-                  decoration: BoxDecoration(
-                    // shape: BoxShape.circle,
-                    image: this.imageType != ImgType.Default.index
-                        ? null
-                        : DecorationImage(
-                            image: AssetImage(imgPath), fit: BoxFit.contain),
-                  ),
-                  child: Center(child: nonDefaultImageWidget())),
-            ),
-          ),
-          text != null
-              ? Column(
-                  children: [
-                    SizedBox(
-                      height: 15,
+      child: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Container(
+              height: 50,
+              width: 50,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                shape: BoxShape.circle,
+              ),
+              child: Center(
+                child: Container(
+                    height: 30,
+                    width: 30,
+                    decoration: BoxDecoration(
+                      // shape: BoxShape.circle,
+                      image: this.imageType != ImgType.Default.index
+                          ? null
+                          : DecorationImage(
+                              image: AssetImage(imgPath), fit: BoxFit.contain),
                     ),
-                    TitleText(
-                      text: text,
-                      fontHeight: 1,
-                      fontSize: 14,
-                    ),
-                  ],
-                )
-              : Container()
-        ],
+                    child: Center(child: nonDefaultImageWidget())),
+              ),
+            ),
+            text != null
+                ? Column(
+                    children: [
+                      SizedBox(
+                        height: 15,
+                      ),
+                      Text(
+                        text,
+                        style:
+                            TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                      ),
+                    ],
+                  )
+                : Container()
+          ],
+        ),
       ),
     );
   }
