@@ -5,11 +5,9 @@ import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
-import 'package:mfs_agent/helper/system_utils.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/util/styles.dart';
 import 'package:mfs_agent/view/commonComponents/card.dart';
 import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
@@ -187,103 +185,182 @@ class HomeScreen extends StatelessWidget {
                     SizedBox(
                       height: 25,
                     ),
-                    GridRow(
-                      text1: 'customer_registration'.tr,
-                      text2: 'cash_in'.tr,
-                      color1: GridColor1,
-                      color2: GridColor2,
-                      path1: ImageConstants.customer_reg,
-                      path2: ImageConstants.cashin,
-                      onTap1: () {
-                        Get.toNamed(
-                          RouteHelper.getCustomerRegMobileNumberRoute(),
-                        );
-                      },
-                      onTap2: () {
-                        Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
-                            TrnsType.CashIn.index));
-                      },
-                    ),
-                    SizedBox(
-                      height: 20,
-                    ),
-                    GridRow(
-                      text1: 'b2b'.tr,
-                      text2: 'bill_pay'.tr,
-                      color1: GridColor3,
-                      color2: GridColor4,
-                      path1: ImageConstants.b2b,
-                      path2: ImageConstants.bill_pay,
-                      onTap1: () {
-                        Get.toNamed(RouteHelper.getB2bTypesScreen());
-                      },
-                      onTap2: () {
-                        Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
-                      },
-                      onTap2: () {
-                        showMessageDialog(
-                            isError: false,
-                            bodyContent: Column(
-                              children: [
-                                Text(
-                                  'not_available'.tr,
-                                ),
-                                Text('coming_soon'.tr, style: robotoMedium)
-                              ],
-                            ),
-                            footerContent: Text(
-                              'back'.tr,
-                              style: TextStyle(
-                                  fontSize: Dimensions.FONT_SIZE_LARGE,
-                                  color: BtnTextColor),
-                            ),
-                            footerBgColor: PrimaryColor,
-                            bodyIcon: "assets/icons/ic_coming_soon.svg",
-                            footerWidgetOnTap: () {
-                              Get.back();
-                            });
-                      },
-                    ),
-                    SizedBox(
-                      height: 20,
-                    ),
-                    // GestureDetector(
-                    //   onTap: () {
-                    //     // Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
+                    // GridRow(
+                    //   text1: 'customer_registration'.tr,
+                    //   text2: 'cash_in'.tr,
+                    //   color1: GridColor1,
+                    //   color2: GridColor2,
+                    //   path1: ImageConstants.customer_reg,
+                    //   path2: ImageConstants.cashin,
+                    //   onTap1: () {
+                    //     Get.toNamed(
+                    //       RouteHelper.getCustomerRegMobileNumberRoute(),
+                    //     );
                     //   },
-                    //   child: GridCardUnit(
-                    //     cardWidth: (SizeConfig.screenWidth - 60) / 3,
-                    //     cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
-                    //     color: GridColor2,
-                    //     cardBodyImgPath: ImageConstants.nid,
-                    //     cardBodyText: 'payment'.tr,
-                    //   ),
+                    //   onTap2: () {
+                    //     Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
+                    //         TrnsType.CashIn.index));
+                    //   },
+                    // ),
+                    // SizedBox(
+                    //   height: 20,
+                    // ),
+                    // GridRow(
+                    //   text1: 'b2b'.tr,
+                    //   text2: 'bill_pay'.tr,
+                    //   color1: GridColor3,
+                    //   color2: GridColor4,
+                    //   path1: ImageConstants.b2b,
+                    //   path2: ImageConstants.bill_pay,
+                    //   onTap1: () {
+                    //     Get.toNamed(RouteHelper.getB2bTypesScreen());
+                    //   },
+                    //   onTap2: () {
+                    //     Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
+                    //   },
+                    //   // onTap2: () {
+                    //   //   showMessageDialog(
+                    //   //       isError: false,
+                    //   //       bodyContent: Column(
+                    //   //         children: [
+                    //   //           Text(
+                    //   //             'not_available'.tr,
+                    //   //           ),
+                    //   //           Text('coming_soon'.tr, style: robotoMedium)
+                    //   //         ],
+                    //   //       ),
+                    //   //       footerContent: Text(
+                    //   //         'back'.tr,
+                    //   //         style: TextStyle(
+                    //   //             fontSize: Dimensions.FONT_SIZE_LARGE,
+                    //   //             color: BtnTextColor),
+                    //   //       ),
+                    //   //       footerBgColor: PrimaryColor,
+                    //   //       bodyIcon: "assets/icons/ic_coming_soon.svg",
+                    //   //       footerWidgetOnTap: () {
+                    //   //         Get.back();
+                    //   //       });
+                    //   // },
+                    // ),
+                    // SizedBox(
+                    //   height: 20,
                     // ),
 
-                    // Padding(
-                    //   padding: EdgeInsets.only(
-                    //       left: AppLeftPadding,
-                    //       right: AppRightPadding,
-                    //       top: 30),
-                    //   child: Column(
-                    //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    //     crossAxisAlignment: CrossAxisAlignment.start,
-                    //     children: [
-                    //       GestureDetector(
-                    //         onTap: () {
-                    //           // Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
-                    //         },
-                    //         child: GridCardUnit(
-                    //           cardWidth: (SizeConfig.screenWidth - 60) / 2.2,
-                    //           cardHeight: (SizeConfig.screenWidth - 60) / 2.6,
-                    //           color: GridColor2,
-                    //           cardBodyImgPath: ImageConstants.nid,
-                    //           cardBodyText: 'payment'.tr,
-                    //         ),
-                    //       ),
-                    //     ],
-                    //   ),
-                    // )
+                    Padding(
+                      padding:
+                          EdgeInsets.only(left: 18, right: AppRightPadding),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                              Get.toNamed(
+                                RouteHelper.getCustomerRegMobileNumberRoute(),
+                              );
+                            },
+                            child: GridCardUnit(
+                              cardWidth: (SizeConfig.screenWidth - 60) / 2.2,
+                              cardHeight: (SizeConfig.screenWidth - 60) / 2.6,
+                              color: GridColor1,
+                              cardBodyImgPath: ImageConstants.customer_reg,
+                              cardBodyText: 'customer_registration'.tr,
+                            ),
+                          ),
+                          GestureDetector(
+                            onTap: () {
+                              Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
+                                  TrnsType.CashIn.index));
+                            },
+                            child: GridCardUnit(
+                              cardWidth: (SizeConfig.screenWidth - 60) / 2.2,
+                              cardHeight: (SizeConfig.screenWidth - 60) / 2.6,
+                              color: GridColor2,
+                              cardBodyImgPath: ImageConstants.cashin,
+                              cardBodyText: 'cash_in'.tr,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(
+                          left: 18, right: AppRightPadding, top: 20),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                              Get.toNamed(RouteHelper.getB2bTypesScreen());
+                            },
+                            child: GridCardUnit(
+                              cardWidth: (SizeConfig.screenWidth - 60) / 2.2,
+                              cardHeight: (SizeConfig.screenWidth - 60) / 2.6,
+                              color: GridColor3,
+                              cardBodyImgPath: ImageConstants.b2b,
+                              cardBodyText: 'b2b'.tr,
+                            ),
+                          ),
+                          GestureDetector(
+                            onTap: () {
+                              Get.toNamed(
+                                  RouteHelper.getBillpayMainScreeenRoute());
+                            },
+                            child: GridCardUnit(
+                              cardWidth: (SizeConfig.screenWidth - 60) / 2.2,
+                              cardHeight: (SizeConfig.screenWidth - 60) / 2.6,
+                              color: GridColor4,
+                              cardBodyImgPath: ImageConstants.bill_pay,
+                              cardBodyText: 'bill_pay'.tr,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(
+                          left: 18, right: AppRightPadding, top: 20),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                              showMessageDialog(
+                                  isError: false,
+                                  bodyContent: Column(
+                                    children: [
+                                      Text('not_available'.tr,
+                                          style: RichTextNormaStyle),
+                                      Text('coming_soon'.tr,
+                                          style: RichTextBoldStyle)
+                                    ],
+                                  ),
+                                  footerContent: Text(
+                                    'back'.tr,
+                                    style: TextStyle(
+                                        fontSize: Dimensions.FONT_SIZE_LARGE,
+                                        color: BtnTextColor),
+                                  ),
+                                  footerBgColor: PrimaryColor,
+                                  bodyIcon: "assets/icons/ic_coming_soon.svg",
+                                  footerWidgetOnTap: () {
+                                    Get.back();
+                                  });
+                            },
+                            child: GridCardUnit(
+                              cardWidth: (SizeConfig.screenWidth - 60) / 2.2,
+                              cardHeight: (SizeConfig.screenWidth - 60) / 2.6,
+                              color: GridColor2,
+                              cardBodyImgPath: ImageConstants.payment,
+                              cardBodyText: 'payment'.tr,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
                     // Container(
                     //   height: .2,
                     //   color: SubTextColor,
