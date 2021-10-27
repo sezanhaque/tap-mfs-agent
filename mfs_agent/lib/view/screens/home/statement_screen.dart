@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -10,6 +11,7 @@ import 'package:mfs_agent/models/statement_model.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
+import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 
 class StatementPage extends StatelessWidget {
   StatementPage({Key key}) : super(key: key);
@@ -34,61 +36,69 @@ class StatementPage extends StatelessWidget {
     String userName = '';
     if (item.actionType == 'DEBIT')
       userName = item.receiverName +
-          (item.receiverNumber != null ? '(${item.receiverNumber})' : '');
+          (item.receiverNumber != null ? ' (${item.receiverNumber})' : '');
     else
       userName = item.senderName +
-          (item.senderNumber != null ? '(${item.senderNumber})' : '');
-    return Container(
-      // padding: EdgeInsets.symmetric(vertical: 13),
-      padding: EdgeInsets.only(
-          left: AppLeftPadding, right: AppRightPadding, top: 13, bottom: 13),
-      decoration:
-          BoxDecoration(border: Border(bottom: BorderSide(color: RadiusColor))),
+          (item.senderNumber != null ? ' (${item.senderNumber})' : '');
+    return GestureDetector(
+      onTap: () {
+        Clipboard.setData(ClipboardData(text: item.txCode));
+        showSnackBar(
+            message: 'transaction_number_copied'.tr,
+            type: ResponseMessageType.Information.index.toString());
+      },
+      child: Container(
+        // padding: EdgeInsets.symmetric(vertical: 13),
+        padding: EdgeInsets.only(
+            left: AppLeftPadding, right: AppRightPadding, top: 13, bottom: 13),
+        decoration: BoxDecoration(
+            border: Border(bottom: BorderSide(color: RadiusColor))),
 
-      child: Row(
-        children: [
-          Container(
-            height: 40,
-            width: 40,
-            decoration: BoxDecoration(
-                color: item.actionType == 'CREDIT' ? Green100 : GridColor4,
-                borderRadius: BorderRadius.circular(100)),
-            child: Center(
-              child: SvgPicture.asset(
-                item.actionType == 'CREDIT'
-                    ? ImageConstants.ARROW_RIGHT_GREEN
-                    : ImageConstants.ARROW_LEFT_RED,
-                fit: BoxFit.contain,
-                // height: 30,
-                // width: 30,
+        child: Row(
+          children: [
+            Container(
+              height: 40,
+              width: 40,
+              decoration: BoxDecoration(
+                  color: item.actionType == 'CREDIT' ? Green100 : GridColor4,
+                  borderRadius: BorderRadius.circular(100)),
+              child: Center(
+                child: SvgPicture.asset(
+                  item.actionType == 'CREDIT'
+                      ? ImageConstants.ARROW_RIGHT_GREEN
+                      : ImageConstants.ARROW_LEFT_RED,
+                  fit: BoxFit.contain,
+                  // height: 30,
+                  // width: 30,
+                ),
               ),
             ),
-          ),
-          SpaceHorizontalSmall(),
-          SpaceHorizontalSmall(),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                item.transactionType,
-                style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+            SpaceHorizontalSmall(),
+            SpaceHorizontalSmall(),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    item.transactionType,
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
+                  Text(
+                    userName,
+                    style: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                        color: SubTextColor),
+                  ),
+                  Text(
+                    'Txn No: ' + item.txCode,
+                    style: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                        color: SubTextColor),
+                  ),
+                ],
               ),
-              Text(
-                userName,
-                style: TextStyle(
-                    fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                    color: SubTextColor),
-              ),
-              Text(
-                'Txn No: ' + item.txCode,
-                style: TextStyle(
-                    fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                    color: SubTextColor),
-              ),
-            ],
-          ),
-          Expanded(
-            child: Column(
+            ),
+            Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
@@ -107,8 +117,8 @@ class StatementPage extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

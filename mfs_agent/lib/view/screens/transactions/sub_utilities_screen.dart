@@ -27,7 +27,7 @@ import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
 class SubUtilitiesScreen extends StatelessWidget {
   void cardOnTap(CompanyModel company, TrnsController controller) {
-    if (ImplementedBills.contains(company.description.toUpperCase())) {
+    if (ImplementedBills.contains(company.code.toUpperCase())) {
       controller.selectedCompany = company;
       if (controller.selectedCompany.code == 'DPDC') {
         Get.toNamed(

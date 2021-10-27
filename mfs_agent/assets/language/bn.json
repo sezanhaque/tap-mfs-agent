@@ -184,6 +184,7 @@
   "congratulations": "অভিনন্দন!",
   "transaction_number": "ট্রানজেকশন নাম্বার",
   "transaction_id_copied": "Transaction ID copied.",
+  "transaction_number_copied": "Transaction number copied.",
   "insurance": "ইনস্যুরেন্স",
   "insurance_payment": "Insurance Payment",
   "policy_number": "Policy Number",

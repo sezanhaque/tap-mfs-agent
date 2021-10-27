@@ -484,10 +484,13 @@ class GridRow extends StatelessWidget {
                 SizedBox(
                   height: 15,
                 ),
-                TitleText(
-                  text: text1,
-                  fontHeight: 1,
-                  fontSize: 14,
+                Center(
+                  child: TitleText(
+                    text: text1,
+                    textAlign: TextAlign.center,
+                    fontHeight: 1,
+                    fontSize: 14,
+                  ),
                 ),
               ],
             ),
@@ -521,6 +524,7 @@ class GridRow extends StatelessWidget {
                 ),
                 TitleText(
                   text: text2,
+                  textAlign: TextAlign.center,
                   fontHeight: 1,
                   fontSize: 14,
                 ),
