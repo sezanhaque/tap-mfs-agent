@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart' as Foundation;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mfs_agent/controller/user_status_controller.dart';
 import 'package:mfs_agent/data/model/response/error_response.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -41,7 +42,8 @@ class ApiClient extends GetConnect implements GetxService {
     });
     httpClient.addResponseModifier((request, response) {
       if (response.statusCode == 401) {
-        //todo: write logout code here
+        UserStatusController controller = Get.find<UserStatusController>();
+        controller.logout();
       }
       return response;
     });
