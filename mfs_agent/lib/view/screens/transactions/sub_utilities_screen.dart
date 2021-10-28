@@ -10,8 +10,10 @@ import 'package:mfs_agent/helper/system_utils.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/models/companyModel.dart';
 import 'package:mfs_agent/util/dimensions.dart';
+import 'package:mfs_agent/util/styles.dart';
 import 'package:mfs_agent/view/commonComponents/card.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
+import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/header_underlined.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
@@ -38,7 +40,27 @@ class SubUtilitiesScreen extends StatelessWidget {
             RouteHelper.getTrnsInfoInputScreen(TrnsType.DESCOPostPaid.index));
       }
     } else {
-      showCustomSnackBar('Coming Soon');
+      // showCustomSnackBar('Coming Soon');
+      showMessageDialog(
+          isError: false,
+          bodyContent: Column(
+            children: [
+              Text(
+                'not_available'.tr,
+              ),
+              Text('coming_soon'.tr, style: robotoMedium)
+            ],
+          ),
+          footerContent: Text(
+            'back'.tr,
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+          ),
+          footerBgColor: PrimaryColor,
+          bodyIcon: "assets/icons/ic_coming_soon.svg",
+          footerWidgetOnTap: () {
+            Get.back();
+          });
     }
   }
 
