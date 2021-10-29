@@ -388,7 +388,8 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           Text(
             "To: " + controller.recipientPhoneNumberController.text,
-            style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
           ),
         ],
       );
@@ -569,6 +570,105 @@ class TrnsSubmitScreen extends StatelessWidget {
         footerBgColor: PrimaryColor,
         footerWidgetOnTap: () => controller.backToHome());
   }
+  //
+  // void getSuccessDialog(TrnsController controller, payload) {
+  //   String descText = '';
+  //   if (Get.parameters['trnsType'] == TrnsType.CashIn.index.toString())
+  //     descText =
+  //         '৳ ${controller.amountTextController.text} টাকা ট্রান্সফার সফলভাবে সম্পন্ন হয়েছে';
+  //   else if (Get.parameters['trnsType'] == TrnsType.Insurance.index.toString())
+  //     descText =
+  //         "৳ ${controller.amountTextController.text} টাকার Insurance পেমেন্ট সফলভাবে গৃহীত হয়েছে";
+  //   else if (Get.parameters['trnsType'] == TrnsType.NIDFees.index.toString())
+  //     descText =
+  //         "৳ ${controller.amountTextController.text} টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
+  //
+  //   Get.dialog(
+  //       WillPopScope(
+  //         onWillPop: () => controller.backToHome(),
+  //         child: AppDialog(
+  //           isDismissible: false,
+  //           onClose: () => controller.backToHome(),
+  //           child: Container(
+  //             child: LayoutBuilder(
+  //               builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
+  //                   Container(
+  //                 height: lcontext.height - 117,
+  //                 child: (Column(
+  //                   children: [
+  //                     Container(
+  //                       height: 83,
+  //                       width: 83,
+  //                       decoration: BoxDecoration(
+  //                           color: Colors.white,
+  //                           // shape: BoxShape.circle,
+  //                           borderRadius:
+  //                               BorderRadius.all(Radius.circular(100)),
+  //                           border: Border.all(width: 4, color: PrimaryColor)),
+  //                       child: Icon(
+  //                         Icons.done,
+  //                         color: PrimaryColor,
+  //                         size: 48,
+  //                       ),
+  //                     ),
+  //                     SpaceVerticalMedium(),
+  //                     Text("congratulations".tr),
+  //                     SpaceVerticalMedium(),
+  //                     Text(
+  //                       descText,
+  //                       textAlign: TextAlign.center,
+  //                     ),
+  //                     SpaceVerticalMedium(),
+  //                     CardWrap(
+  //                       cardWidth: double.maxFinite,
+  //                       color: COLOR_INPUT_TEXT_BACKGROUND,
+  //                       child: Padding(
+  //                         padding: const EdgeInsets.all(15.0),
+  //                         child: getTransactionSummary(controller),
+  //                       ),
+  //                     ),
+  //                     SpaceVerticalMedium(),
+  //                     ...getTransactionAmountInfoCells(
+  //                         controller: controller, payload: payload),
+  //                     // ...getTransactionAmountInfoCells(
+  //                     //     controller: controller, payload: payload),
+  //                     Expanded(
+  //                       child: Container(
+  //                         child: GestureDetector(
+  //                           onTap: () => controller.backToHome(),
+  //                           child: Column(
+  //                             children: [
+  //                               Expanded(
+  //                                 child: Container(
+  //                                   alignment: Alignment.bottomCenter,
+  //                                   child: Icon(
+  //                                     Icons.home,
+  //                                     color: PrimaryColor,
+  //                                     size: 36,
+  //                                   ),
+  //                                 ),
+  //                               ),
+  //                               Text(
+  //                                 "home".tr,
+  //                                 style: TextStyle(
+  //                                   fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+  //                                   color: PrimaryColor,
+  //                                 ),
+  //                               )
+  //                             ],
+  //                           ),
+  //                         ),
+  //                       ),
+  //                     ),
+  //                   ],
+  //                 )),
+  //               ),
+  //             ),
+  //           ),
+  //         ),
+  //       ),
+  //       barrierDismissible: false);
+  // }
 
   void getSuccessDialog(TrnsController controller, payload) {
     String descText = '';
@@ -581,92 +681,144 @@ class TrnsSubmitScreen extends StatelessWidget {
     else if (Get.parameters['trnsType'] == TrnsType.NIDFees.index.toString())
       descText =
           "৳ ${controller.amountTextController.text} টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
+    else if (Get.parameters['trnsType'] == TrnsType.B2BREFUND.index.toString())
+      descText =
+          'আপনার ৳ ${controller.amountTextController.text} টাকার ই-মানি রিকুয়েস্ট সফলভাবে গৃহীত হয়েছে।';
 
-    Get.dialog(
-        WillPopScope(
-          onWillPop: () => controller.backToHome(),
-          child: AppDialog(
-            isDismissible: false,
-            onClose: () => controller.backToHome(),
-            child: Container(
-              child: LayoutBuilder(
-                builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
-                    Container(
-                  height: lcontext.height - 117,
-                  child: (Column(
-                    children: [
-                      Container(
-                        height: 83,
-                        width: 83,
-                        decoration: BoxDecoration(
-                            color: Colors.white,
-                            // shape: BoxShape.circle,
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(100)),
-                            border: Border.all(width: 4, color: PrimaryColor)),
-                        child: Icon(
-                          Icons.done,
-                          color: PrimaryColor,
-                          size: 48,
-                        ),
-                      ),
-                      SpaceVerticalMedium(),
-                      Text("congratulations".tr),
-                      SpaceVerticalMedium(),
-                      Text(
-                        descText,
-                        textAlign: TextAlign.center,
-                      ),
-                      SpaceVerticalMedium(),
-                      CardWrap(
-                        cardWidth: double.maxFinite,
-                        color: COLOR_INPUT_TEXT_BACKGROUND,
-                        child: Padding(
-                          padding: const EdgeInsets.all(15.0),
-                          child: getTransactionSummary(controller),
-                        ),
-                      ),
-                      SpaceVerticalMedium(),
-                      ...getTransactionAmountInfoCells(
-                          controller: controller, payload: payload),
-                      // ...getTransactionAmountInfoCells(
-                      //     controller: controller, payload: payload),
-                      Expanded(
-                        child: Container(
-                          child: GestureDetector(
-                            onTap: () => controller.backToHome(),
-                            child: Column(
-                              children: [
-                                Expanded(
-                                  child: Container(
-                                    alignment: Alignment.bottomCenter,
-                                    child: Icon(
-                                      Icons.home,
-                                      color: PrimaryColor,
-                                      size: 36,
-                                    ),
-                                  ),
-                                ),
-                                Text(
-                                  "home".tr,
-                                  style: TextStyle(
-                                    fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-                                    color: PrimaryColor,
-                                  ),
-                                )
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  )),
-                ),
+    showMessageDialog(
+        onClose: () => controller.backToHome(),
+        isDismissible: false,
+        isError: false,
+        bodyContent: Column(
+          children: [
+            Text(
+              "congratulations".tr,
+              style: TextStyle(
+                  color: PrimaryColor,
+                  fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE + 2),
+            ),
+            SpaceVerticalMedium(),
+            Text(
+              descText,
+              textAlign: TextAlign.center,
+            ),
+            SpaceVerticalMedium(),
+            CardWrap(
+              cardWidth: double.maxFinite,
+              color: COLOR_INPUT_TEXT_BACKGROUND,
+              child: Padding(
+                padding: const EdgeInsets.all(15.0),
+                child: getTransactionSummary(controller),
               ),
             ),
-          ),
+            SpaceVerticalMedium(),
+            ...getTransactionAmountInfoCells(
+                controller: controller, payload: payload),
+          ],
         ),
-        barrierDismissible: false);
+        footerContent: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgPicture.asset(
+              ImageConstants.home_solid,
+              width: 30,
+              color: PrimaryColor,
+            ),
+            Text(
+              'home'.tr,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE, color: PrimaryColor),
+            ),
+          ],
+        ),
+        // footerBgColor: PrimaryColor,
+        footerWidgetOnTap: () => controller.backToHome());
+
+    // Get.dialog(
+    //     WillPopScope(
+    //       onWillPop: () => controller.backToHome(),
+    //       child: AppDialog(
+    //         isDismissible: false,
+    //         onClose: () => controller.backToHome(),
+    //         child: Container(
+    //           child: LayoutBuilder(
+    //             builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
+    //                 Container(
+    //               height: lcontext.height - 117,
+    //               child: (Column(
+    //                 children: [
+    //                   Container(
+    //                     height: 83,
+    //                     width: 83,
+    //                     decoration: BoxDecoration(
+    //                         color: Colors.white,
+    //                         // shape: BoxShape.circle,
+    //                         borderRadius:
+    //                             BorderRadius.all(Radius.circular(100)),
+    //                         border: Border.all(width: 4, color: PrimaryColor)),
+    //                     child: Icon(
+    //                       Icons.done,
+    //                       color: PrimaryColor,
+    //                       size: 48,
+    //                     ),
+    //                   ),
+    //                   SpaceVerticalMedium(),
+    //                   Text("congratulations".tr),
+    //                   SpaceVerticalMedium(),
+    //                   Text(
+    //                     descText,
+    //                     textAlign: TextAlign.center,
+    //                   ),
+    //                   SpaceVerticalMedium(),
+    //                   CardWrap(
+    //                     cardWidth: double.maxFinite,
+    //                     color: COLOR_INPUT_TEXT_BACKGROUND,
+    //                     child: Padding(
+    //                       padding: const EdgeInsets.all(15.0),
+    //                       child: getTransactionSummary(controller),
+    //                     ),
+    //                   ),
+    //                   SpaceVerticalMedium(),
+    //                   ...getTransactionAmountInfoCells(
+    //                       controller: controller, payload: payload),
+    //                   // ...getTransactionAmountInfoCells(
+    //                   //     controller: controller, payload: payload),
+    //                   Expanded(
+    //                     child: Container(
+    //                       child: GestureDetector(
+    //                         onTap: () => controller.backToHome(),
+    //                         child: Column(
+    //                           children: [
+    //                             Expanded(
+    //                               child: Container(
+    //                                 alignment: Alignment.bottomCenter,
+    //                                 child: Icon(
+    //                                   Icons.home,
+    //                                   color: PrimaryColor,
+    //                                   size: 36,
+    //                                 ),
+    //                               ),
+    //                             ),
+    //                             Text(
+    //                               "home".tr,
+    //                               style: TextStyle(
+    //                                 fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+    //                                 color: PrimaryColor,
+    //                               ),
+    //                             )
+    //                           ],
+    //                         ),
+    //                       ),
+    //                     ),
+    //                   ),
+    //                 ],
+    //               )),
+    //             ),
+    //           ),
+    //         ),
+    //       ),
+    //     ),
+    //     barrierDismissible: false);
   }
 
   void getErrorDialog(TrnsController controller, String errorText) {

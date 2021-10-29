@@ -191,6 +191,7 @@ class CardBody extends StatelessWidget {
                         text,
                         style:
                             TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                        textAlign: TextAlign.center,
                       ),
                     ],
                   )

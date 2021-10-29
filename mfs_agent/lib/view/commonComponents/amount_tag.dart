@@ -13,6 +13,7 @@ class AmountTag extends StatelessWidget {
     // TODO: implement build
     return Container(
       height: 30,
+      width: 64,
       padding: EdgeInsets.symmetric(vertical: 7, horizontal: 13),
       decoration: BoxDecoration(
         color: Colors.white,

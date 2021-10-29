@@ -117,9 +117,7 @@ class HomeScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        SizedBox(
-                          width: 10,
-                        ),
+                        SpaceHorizontalSmall(),
                         Expanded(
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -175,16 +173,12 @@ class HomeScreen extends StatelessWidget {
                             )),
                       ],
                     ),
-                    SizedBox(
-                      height: 20,
-                    ),
+                    SpaceCustoom(20.0, 0.0),
                     Container(
                       height: .2,
                       color: SubTextColor,
                     ),
-                    SizedBox(
-                      height: 25,
-                    ),
+                    SpaceCustoom(20.0, 0.0),
                     // GridRow(
                     //   text1: 'customer_registration'.tr,
                     //   text2: 'cash_in'.tr,
@@ -247,8 +241,8 @@ class HomeScreen extends StatelessWidget {
                     // ),
 
                     Padding(
-                      padding:
-                          EdgeInsets.only(left: 18, right: AppRightPadding),
+                      padding: EdgeInsets.only(
+                          left: AppLeftPadding, right: AppRightPadding),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -267,6 +261,7 @@ class HomeScreen extends StatelessWidget {
                               cardBodyText: 'customer_registration'.tr,
                             ),
                           ),
+                          SpaceHorizontalSmall(),
                           GestureDetector(
                             onTap: () {
                               Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
@@ -283,9 +278,10 @@ class HomeScreen extends StatelessWidget {
                         ],
                       ),
                     ),
+                    SpaceVerticalMedium(),
                     Padding(
                       padding: EdgeInsets.only(
-                          left: 18, right: AppRightPadding, top: 20),
+                          left: AppLeftPadding, right: AppRightPadding),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -302,6 +298,7 @@ class HomeScreen extends StatelessWidget {
                               cardBodyText: 'b2b'.tr,
                             ),
                           ),
+                          SpaceHorizontalSmall(),
                           GestureDetector(
                             onTap: () {
                               Get.toNamed(
@@ -318,9 +315,10 @@ class HomeScreen extends StatelessWidget {
                         ],
                       ),
                     ),
+                    SpaceVerticalMedium(),
                     Padding(
                       padding: EdgeInsets.only(
-                          left: 18, right: AppRightPadding, top: 20),
+                          left: AppLeftPadding, right: AppRightPadding),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.start,

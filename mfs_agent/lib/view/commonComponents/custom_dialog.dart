@@ -255,24 +255,6 @@ void showMessageDialog(
                     // bodyContent,
                   ),
                   SpaceVerticalMedium(),
-                  // GestureDetector(
-                  //   onTap: () => onClose != null ? onClose() : {Get.back()},
-                  //   child: CardWrap(
-                  //     cardWidth: double.maxFinite,
-                  //     cardHeight: 51,
-                  //     color: isError ? ErrorColor : PrimaryColor,
-                  //     child: Container(
-                  //       child: Center(
-                  //           child: Text(
-                  //         footerText != null ? footerText : 'try_again'.tr,
-                  //         textAlign: TextAlign.center,
-                  //         style: TextStyle(
-                  //             fontSize: Dimensions.FONT_SIZE_LARGE,
-                  //             color: BtnTextColor),
-                  //       )),
-                  //     ),
-                  //   ),
-                  // )
                 ],
               )),
             ),
