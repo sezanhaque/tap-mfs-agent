@@ -21,6 +21,8 @@ class TrnsAmountInputScreen extends StatefulWidget {
 }
 
 class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
+  var amountFocusNode = new FocusNode();
+
   Widget nidHeaderInfo() => Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -179,93 +181,105 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                             controller.recipientPhoneNumberController.text
                       }, controller: controller),
                       SpaceVerticalMedium(),
-                      Container(
-                        height: 176,
-                        decoration: BoxDecoration(
-                            border: Border.all(color: RadiusColor, width: 1),
-                            borderRadius: BorderRadiusMedium),
-                        child: Column(
-                          children: [
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        "৳ ",
-                                        style: TextStyle(
-                                            fontSize: Dimensions
-                                                .FONT_SIZE_EXTRA_OVER_LARGE),
-                                      ),
-                                      ConstrainedBox(
-                                        constraints:
-                                            BoxConstraints(minWidth: 4),
-                                        child: IntrinsicWidth(
-                                          child: TextField(
-                                            maxLength: 7,
-                                            inputFormatters: [
-                                              FilteringTextInputFormatter.allow(
-                                                  RegExp(r'[0-9]')),
-                                            ],
-                                            controller:
-                                                controller.amountTextController,
-                                            style: TextStyle(
-                                                fontSize: Dimensions
-                                                    .FONT_SIZE_EXTRA_OVER_LARGE),
-                                            keyboardType: TextInputType.number,
-                                            decoration: new InputDecoration(
-                                              counterText: "",
-                                              prefixIconConstraints:
-                                                  BoxConstraints(
-                                                minWidth: 5,
-                                                minHeight: 5,
+                      GestureDetector(
+                        onTap: () {
+                          FocusScope.of(context).requestFocus(amountFocusNode);
+                          // amountFocusNode.requestFocus();
+                        },
+                        child: Container(
+                          height: 176,
+                          decoration: BoxDecoration(
+                              border: Border.all(color: RadiusColor, width: 1),
+                              borderRadius: BorderRadiusMedium),
+                          child: Column(
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          "৳ ",
+                                          style: TextStyle(
+                                              fontSize: Dimensions
+                                                  .FONT_SIZE_EXTRA_OVER_LARGE),
+                                        ),
+                                        ConstrainedBox(
+                                          constraints:
+                                              BoxConstraints(minWidth: 10),
+                                          child: IntrinsicWidth(
+                                            child: TextField(
+                                              autofocus: true,
+                                              focusNode: amountFocusNode,
+                                              maxLength: 7,
+                                              inputFormatters: [
+                                                FilteringTextInputFormatter
+                                                    .allow(RegExp(r'[0-9]')),
+                                              ],
+                                              controller: controller
+                                                  .amountTextController,
+                                              style: TextStyle(
+                                                  fontSize: Dimensions
+                                                      .FONT_SIZE_EXTRA_OVER_LARGE),
+                                              keyboardType:
+                                                  TextInputType.number,
+                                              decoration: new InputDecoration(
+                                                counterText: "",
+                                                prefixIconConstraints:
+                                                    BoxConstraints(
+                                                  minWidth: 5,
+                                                  minHeight: 5,
+                                                ),
+                                                border: InputBorder.none,
+                                                focusedBorder: InputBorder.none,
+                                                enabledBorder: InputBorder.none,
+                                                errorBorder: InputBorder.none,
+                                                disabledBorder:
+                                                    InputBorder.none,
+                                                contentPadding: EdgeInsets.zero,
+                                                //hintText: "Amount",
                                               ),
-                                              border: InputBorder.none,
-                                              focusedBorder: InputBorder.none,
-                                              enabledBorder: InputBorder.none,
-                                              errorBorder: InputBorder.none,
-                                              disabledBorder: InputBorder.none,
-                                              contentPadding: EdgeInsets.zero,
-                                              //hintText: "Amount",
                                             ),
                                           ),
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                  Text("current_balance".tr +
-                                      ": ৳${controller.walletBanance}")
-                                ],
+                                      ],
+                                    ),
+                                    Text("current_balance".tr +
+                                        ": ৳${controller.walletBanance}")
+                                  ],
+                                ),
                               ),
-                            ),
-                            Container(
-                              height: 43,
-                              color: Green100,
-                              child: ListView(
-                                  scrollDirection: Axis.horizontal,
-                                  children: List.generate(
-                                      4,
-                                      (index) => Row(
-                                            children: [
-                                              SpaceHorizontalMedium(),
-                                              GestureDetector(
-                                                onTap: () {
-                                                  controller
-                                                          .amountTextController
-                                                          .text =
-                                                      amounts[index].toString();
-                                                  controller.update();
-                                                },
-                                                child: AmountTag(
-                                                    amount: amounts[index]),
-                                              )
-                                            ],
-                                          ))),
-                            ),
-                          ],
+                              Container(
+                                height: 43,
+                                color: Green100,
+                                child: ListView(
+                                    scrollDirection: Axis.horizontal,
+                                    children: List.generate(
+                                        4,
+                                        (index) => Row(
+                                              children: [
+                                                SpaceHorizontalMedium(),
+                                                GestureDetector(
+                                                  onTap: () {
+                                                    controller
+                                                        .amountTextController
+                                                        .text = amounts[
+                                                            index]
+                                                        .toString();
+                                                    controller.update();
+                                                  },
+                                                  child: AmountTag(
+                                                      amount: amounts[index]),
+                                                )
+                                              ],
+                                            ))),
+                              ),
+                            ],
+                          ),
                         ),
                       )
                     ],
