@@ -29,7 +29,7 @@ Widget InfoCell({String title, String text, enableCopy = false}) {
                     Clipboard.setData(ClipboardData(text: text));
                     showSnackBar(
                         message: 'transaction_id_copied'.tr,
-                        type: ResponseMessageType.Success.index.toString());
+                        type: SnackbarType.Success.index);
                   }
                 : null,
             child: Row(
