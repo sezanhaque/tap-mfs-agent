@@ -388,7 +388,8 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           Text(
             "To: " + controller.recipientPhoneNumberController.text,
-            style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
           ),
         ],
       );
