@@ -7,7 +7,7 @@ import 'package:get/get.dart';
 import 'package:mfs_agent/data/model/body/dpdc_postpaid_body.dart';
 import 'package:mfs_agent/data/model/response/nid_service_model.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
-import 'package:mfs_agent/data/repository/Trns_repo.dart';
+import 'package:mfs_agent/data/repository/trns_repo.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/models/companyModel.dart';
@@ -412,9 +412,11 @@ class TrnsController extends GetxController implements GetxService {
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
     if (response.statusCode == 200) {
-      String desc =
-          'আপনার ৳ ${amountTextController.text} টাকার ই-মানি রিকুয়েস্ট সফলভাবে গৃহীত হয়েছে।';
-      that.showSuccessDialogWithoutInfo(desc, this);
+      var trxId = response.body['message'].toString().split('TxID#')[1].trim();
+
+      var payload = {'trxId': trxId, 'charge': 0};
+      that.getSuccessDialog(this, payload);
+      // showSuccessDialogWithoutInfo(desc, this);
     } else if (response.statusCode == 400) {
       Get.back();
       that.getErrorDialog(this, response.body['message']);
