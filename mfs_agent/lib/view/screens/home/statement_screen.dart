@@ -45,7 +45,7 @@ class StatementPage extends StatelessWidget {
         Clipboard.setData(ClipboardData(text: item.txCode));
         showSnackBar(
             message: 'transaction_number_copied'.tr,
-            type: ResponseMessageType.Information.index.toString());
+            type: SnackbarType.Information.index);
       },
       child: Container(
         // padding: EdgeInsets.symmetric(vertical: 13),
