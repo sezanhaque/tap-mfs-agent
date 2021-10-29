@@ -265,24 +265,28 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                               ),
                               child: ListView(
                                   scrollDirection: Axis.horizontal,
-                                  children: List.generate(
-                                      4,
-                                      (index) => Row(
-                                            children: [
-                                              SpaceHorizontalMedium(),
-                                              GestureDetector(
-                                                onTap: () {
-                                                  controller
-                                                          .amountTextController
-                                                          .text =
-                                                      amounts[index].toString();
-                                                  controller.update();
-                                                },
-                                                child: AmountTag(
-                                                    amount: amounts[index]),
-                                              )
-                                            ],
-                                          ))),
+                                  children: [
+                                    ...List.generate(
+                                        4,
+                                        (index) => Row(
+                                              children: [
+                                                SpaceHorizontalMedium(),
+                                                GestureDetector(
+                                                  onTap: () {
+                                                    controller
+                                                        .amountTextController
+                                                        .text = amounts[
+                                                            index]
+                                                        .toString();
+                                                    controller.update();
+                                                  },
+                                                  child: AmountTag(
+                                                      amount: amounts[index]),
+                                                )
+                                              ],
+                                            )),
+                                    SpaceHorizontalMedium(),
+                                  ]),
                             ),
                           ],
                         ),
