@@ -690,7 +690,12 @@ class TrnsSubmitScreen extends StatelessWidget {
         isError: false,
         bodyContent: Column(
           children: [
-            Text("congratulations".tr),
+            Text(
+              "congratulations".tr,
+              style: TextStyle(
+                  color: PrimaryColor,
+                  fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE + 2),
+            ),
             SpaceVerticalMedium(),
             Text(
               descText,
