@@ -181,19 +181,19 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                             controller.recipientPhoneNumberController.text
                       }, controller: controller),
                       SpaceVerticalMedium(),
-                      GestureDetector(
-                        onTap: () {
-                          FocusScope.of(context).requestFocus(amountFocusNode);
-                          // amountFocusNode.requestFocus();
-                        },
-                        child: Container(
-                          height: 176,
-                          decoration: BoxDecoration(
-                              border: Border.all(color: RadiusColor, width: 1),
-                              borderRadius: BorderRadiusMedium),
-                          child: Column(
-                            children: [
-                              Expanded(
+                      Container(
+                        height: 176,
+                        decoration: BoxDecoration(
+                            border: Border.all(color: RadiusColor, width: 1),
+                            borderRadius: BorderRadiusSmall),
+                        child: Column(
+                          children: [
+                            Expanded(
+                              child: GestureDetector(
+                                onTap: () {
+                                  FocusScope.of(context)
+                                      .requestFocus(amountFocusNode);
+                                },
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   mainAxisAlignment: MainAxisAlignment.center,
@@ -253,33 +253,38 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                                   ],
                                 ),
                               ),
-                              Container(
-                                height: 43,
+                            ),
+                            Container(
+                              height: 43,
+                              decoration: BoxDecoration(
                                 color: Green100,
-                                child: ListView(
-                                    scrollDirection: Axis.horizontal,
-                                    children: List.generate(
-                                        4,
-                                        (index) => Row(
-                                              children: [
-                                                SpaceHorizontalMedium(),
-                                                GestureDetector(
-                                                  onTap: () {
-                                                    controller
-                                                        .amountTextController
-                                                        .text = amounts[
-                                                            index]
-                                                        .toString();
-                                                    controller.update();
-                                                  },
-                                                  child: AmountTag(
-                                                      amount: amounts[index]),
-                                                )
-                                              ],
-                                            ))),
+                                // border: Border.all(color: RadiusColor, width: 1),
+                                borderRadius: BorderRadius.only(
+                                    bottomLeft: Radius.circular(8),
+                                    bottomRight: Radius.circular(8)),
                               ),
-                            ],
-                          ),
+                              child: ListView(
+                                  scrollDirection: Axis.horizontal,
+                                  children: List.generate(
+                                      4,
+                                      (index) => Row(
+                                            children: [
+                                              SpaceHorizontalMedium(),
+                                              GestureDetector(
+                                                onTap: () {
+                                                  controller
+                                                          .amountTextController
+                                                          .text =
+                                                      amounts[index].toString();
+                                                  controller.update();
+                                                },
+                                                child: AmountTag(
+                                                    amount: amounts[index]),
+                                              )
+                                            ],
+                                          ))),
+                            ),
+                          ],
                         ),
                       )
                     ],
