@@ -32,6 +32,7 @@ class ImageConstants {
 
   static const String done = 'assets/icons/done.png';
   static const String nid = 'assets/image/nid.png';
+  static const String nidSvg = 'assets/icons/tap_nid.svg';
   static const String selfie = 'assets/image/selfie.png';
   static const String trade = 'assets/image/trade.png';
   static const String tin = 'assets/image/tin.png';

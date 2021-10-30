@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/trns_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
@@ -32,12 +33,12 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
             style: TextStyle(
                 fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
           ),
-          Container(
-            child: Image(
-                image: AssetImage(ImageConstants.nid),
-                height: 23,
-                fit: BoxFit.fitHeight),
-          ),
+          SvgPicture.asset(
+            ImageConstants.nidSvg,
+            height: 23,
+            fit: BoxFit.fitHeight,
+            color: PrimaryColor,
+          )
         ],
       );
 
