@@ -3,12 +3,15 @@ import 'package:mfs_agent/data/model/response/language_model.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 
 class AppConstants {
+  static const bool isProduction = false;
   static const String APP_NAME = 'tap Agent';
 
-  static const String BASE_URL = "https://mwstaging.tadlbd.com";
+  static const String BASE_URL = isProduction
+      ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
+      : 'https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING';
 
-  static const String AGENT_MIDDLEWARE = "/agent_middleware-0.0.1-TESTING";
-  static const String API_MIDDLEWARE = "/api_middleware-0.0.1-TESTING";
+  static const String AGENT_MIDDLEWARE = "";
+  static const String API_MIDDLEWARE = "";
 
   static const String REG_USER_PRESENCE_CHECK_URI =
       AGENT_MIDDLEWARE + "/user_presence?userNumber=";
