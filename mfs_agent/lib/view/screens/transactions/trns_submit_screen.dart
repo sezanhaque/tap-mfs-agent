@@ -39,6 +39,9 @@ class TrnsSubmitScreen extends StatelessWidget {
         TrnsType.DESCOPrePaid.index)) {
       return getDESCOPrePaidSummary(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DESCOPostPaid.index)) {
+      return getDESCOPostPaidSummary(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.B2BREFUND.index)) {
       return getB2bRefundSummary(controller);
     }
@@ -58,6 +61,9 @@ class TrnsSubmitScreen extends StatelessWidget {
       return getDPDCPostPaidTransactionAmountInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
+      return getDESCOPostPaidTransactionAmountInfoCells(controller, payload);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DESCOPostPaid.index)) {
       return getDESCOPostPaidTransactionAmountInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.B2BREFUND.index)) {
@@ -263,14 +269,16 @@ class TrnsSubmitScreen extends StatelessWidget {
               text: "৳ ${controller.amountTextController.text}"),
           SpaceHorizontalMedium(),
           // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
-          InfoCell(title: "কমিশন", text: "  -  "),
+          InfoCell(
+              title: "কমিশন", text: controller.chargeAmount.toStringAsFixed(2)),
         ],
       ),
       Row(
         children: [
           InfoCell(
               title: "টোটাল অ্যামাউণ্ট",
-              text: "৳ ${double.parse(controller.amountTextController.text)}"),
+              text:
+                  "৳ ${double.parse(controller.amountTextController.text) - controller.chargeAmount}"),
           SpaceHorizontalMedium(),
           InfoCell(
               title: "বর্তমান ব্যালেন্স",
@@ -469,10 +477,10 @@ class TrnsSubmitScreen extends StatelessWidget {
           style: TextStyle(
               fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
         ),
-        Text(
-          "meter_no".tr + ": ${controller.customerNumberController.text ?? ""}",
-          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-        ),
+        // Text(
+        //   "meter_no".tr + ": ${controller.customerNumberController.text ?? ""}",
+        //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+        // ),
         Text(
           "bill_number".tr + ": ${controller.customerNumberController.text}",
           style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
@@ -684,6 +692,10 @@ class TrnsSubmitScreen extends StatelessWidget {
     else if (Get.parameters['trnsType'] == TrnsType.B2BREFUND.index.toString())
       descText =
           'আপনার ৳ ${controller.amountTextController.text} টাকার ই-মানি রিকুয়েস্ট সফলভাবে গৃহীত হয়েছে।';
+    else if (Get.parameters['trnsType'] ==
+        TrnsType.DescoPrepaid.index.toString())
+      descText =
+          '৳ ${controller.amountTextController.text} টাকার বিল পেমেন্ট সফলভাবে সম্পন্ন হয়েছে।';
 
     showMessageDialog(
         onClose: () => controller.backToHome(),
@@ -902,7 +914,7 @@ class TrnsSubmitScreen extends StatelessWidget {
       TrnsController controller = Get.find<TrnsController>();
       resetThisPage(controller);
       controller.isLoading = true;
-      controller.fetchBalance();
+      controller.checkBalanceAndFetchCharges();
     }, builder: (controller) {
       return Scaffold(
         bottomNavigationBar: Padding(

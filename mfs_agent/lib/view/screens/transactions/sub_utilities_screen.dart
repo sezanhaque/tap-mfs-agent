@@ -14,16 +14,8 @@ import 'package:mfs_agent/util/styles.dart';
 import 'package:mfs_agent/view/commonComponents/card.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/header_underlined.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
-
-// class HomeScreen extends StatefulWidget {
-//   const HomeScreen({Key key}) : super(key: key);
-
-//   @override
-//   _HomeScreenState createState() => _HomeScreenState();
-// }
 
 class SubUtilitiesScreen extends StatelessWidget {
   void cardOnTap(CompanyModel company, TrnsController controller) {
@@ -80,12 +72,7 @@ class SubUtilitiesScreen extends StatelessWidget {
           return Scaffold(
             appBar:
                 CustomAppBar(title: controller.selectedUtility.categoryTitle),
-            //bottomNavigationBar: BottomNavBar(),
-            body:
-                // controller.isLoading
-                //     ? Container(child: Center(child: CircularProgressIndicator()))
-                //     :
-                Container(
+            body: Container(
               child: SingleChildScrollView(
                 child: Padding(
                   padding: EdgeInsets.only(
@@ -153,41 +140,6 @@ class SubUtilitiesScreen extends StatelessWidget {
                             );
                           }),
                       SpaceVerticalMedium(),
-                      // HeaderUnderlined(
-                      //     title: "institution_bill".tr,
-                      //     textColor: COLOR_INPUT_TEXT),
-                      // SpaceVerticalMedium(),
-                      // SingleChildScrollView(
-                      //   scrollDirection: Axis.horizontal,
-                      //   child: Row(
-                      //       children: List.generate(10, (index) {
-                      //     return Padding(
-                      //       padding: const EdgeInsets.only(right: 10),
-                      //       child: BillInfoCard(
-                      //         width: (SizeConfig.screenWidth) / 3,
-                      //         date: "24 feb 2021",
-                      //         color: Colors.blue,
-                      //         headerIconPath: ImageConstants.fundtransfer,
-                      //         title: "Cool",
-                      //         subTitle: "Very Nice",
-                      //         amount: 9000.00,
-                      //         description: Column(
-                      //           crossAxisAlignment:
-                      //               CrossAxisAlignment.start,
-                      //           children: [
-                      //             Text(
-                      //               "Power Lever: 9000",
-                      //               style: TextStyle(
-                      //                   fontSize: Dimensions
-                      //                       .FONT_SIZE_EXTRA_SMALL),
-                      //             ),
-                      //             Text("Race: Sayan")
-                      //           ],
-                      //         ),
-                      //       ),
-                      //     );
-                      //   })),
-                      // )
                     ],
                   ),
                 ),
