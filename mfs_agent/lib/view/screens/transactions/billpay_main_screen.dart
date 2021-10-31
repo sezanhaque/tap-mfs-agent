@@ -125,7 +125,7 @@ class BillScreen extends StatelessWidget {
           cardWidth: (SizeConfig.screenWidth - 60) / 3,
           cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
           color: gridColors[getGridColorIndex()],
-          cardBodyImgPath: ImageConstants.nid,
+          cardBodyImgPath: ImageConstants.nidSvg,
           cardFooterText: 'nid'.tr,
         ),
       ),
