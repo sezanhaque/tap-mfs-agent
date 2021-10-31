@@ -123,6 +123,7 @@ class SignInController extends GetxController implements GetxService {
   }
 
   Future<bool> clearSharedData() async {
+    pin = "".obs;
     return await signInRepo.clearSharedData();
   }
 }

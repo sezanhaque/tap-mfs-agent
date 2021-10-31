@@ -42,7 +42,10 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                       CustomIconButton(
                         icon: Icons.arrow_back,
                         onPressed: () {
-                          Get.back();
+                          /// If we use Get.back() then user number input screen won't goto 5 sec later from splash screen
+                          // Get.back();
+                          /// But if we use Get.toNamed then it will work
+                          Get.toNamed(RouteHelper.getSplashRoute());
                         },
                       ),
                       SizedBox(
