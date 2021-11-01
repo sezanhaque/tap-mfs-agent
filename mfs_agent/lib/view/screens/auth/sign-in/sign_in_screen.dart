@@ -41,6 +41,9 @@ class _SignInScreenState extends State<SignInScreen> {
     SizeConfig().init(context);
     return SafeArea(
       child: GetBuilder<SignInController>(
+        initState: (_) {
+          Get.find<SignInController>().pin = "".obs;
+        },
         builder: (signinController) {
           if (widget.userPhoneNumber.isBlank) {
             signinController.mobileNumber =
