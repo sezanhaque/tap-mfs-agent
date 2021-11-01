@@ -945,9 +945,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         appBar: CustomAppBar(
             title: getTrnsAppBarTitle(
                 transactionType: int.parse(Get.parameters['trnsType']),
-                overWriteTitle: controller.selectedCompany != null
-                    ? controller.selectedCompany.description
-                    : '')),
+                overWriteTitle: controller.companyAppBarTitle())),
         body: controller.isLoading
             ? Container(
                 child: Center(

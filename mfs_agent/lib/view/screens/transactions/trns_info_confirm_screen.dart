@@ -340,7 +340,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         TrnsType.DESCOPostPaid.index)) {
       controller.isNextLoading = true;
       controller.update();
-      await controller.checkBalanceAndFetchCharges();
+      await controller.checkBalanceAndFetchCharges(setLoading: false);
       controller.isNextLoading = false;
       controller.update();
       if (controller.walletBanance >=
@@ -412,9 +412,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         appBar: CustomAppBar(
             title: getTrnsAppBarTitle(
                 transactionType: int.parse(Get.parameters['trnsType']),
-                overWriteTitle: controller.selectedCompany != null
-                    ? controller.selectedCompany.description
-                    : '')),
+                overWriteTitle: controller.companyAppBarTitle())),
         body: controller.isLoading
             ? Container(
                 child: Center(

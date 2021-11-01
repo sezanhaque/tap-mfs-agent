@@ -146,8 +146,8 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
-  Future<ResponseModel> checkBalanceAndFetchCharges() async {
-    if (!isLoading) isLoading = true;
+  Future<ResponseModel> checkBalanceAndFetchCharges({setLoading = true}) async {
+    if (!isLoading && setLoading) isLoading = true;
     String transactionType = '';
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
       transactionType = 'NID';
@@ -185,7 +185,7 @@ class TrnsController extends GetxController implements GetxService {
       walletBanance = double.parse(responses[0].body["currentBalance"]);
       chargeAmount = double.parse(responses[1].body["chargeAmount"]);
     }
-    _isLoading = false;
+    if (setLoading) _isLoading = false;
     update();
   }
 
@@ -835,5 +835,17 @@ class TrnsController extends GetxController implements GetxService {
             RouteHelper.getBillpayMainScreeenRoute());
       });
     }
+  }
+
+  String companyAppBarTitle() {
+    if (selectedCompany != null) {
+      if (selectedCompany.code == 'DESCO') {
+        return 'DESCO (Postpaid)';
+      } else if (selectedCompany.code == 'DESPR') {
+        return 'DESCO (Prepaid)';
+      }
+      return selectedCompany.description;
+    }
+    return '';
   }
 }
