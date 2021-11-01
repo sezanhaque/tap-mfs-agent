@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mfs_agent/controller/auth_controller.dart';
+import 'package:mfs_agent/controller/sign_in_controller.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/user_status_repo.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
@@ -171,8 +173,10 @@ class UserStatusController extends GetxController implements GetxService {
 
   void logout() async {
     _isLoading = true;
-    if (getUserToken() != '' || getUserToken() != null)
+    if (getUserToken() != '' || getUserToken() != null) {
       await userStatusRepo.logoutUser();
+      await Get.find<SignInController>().clearSharedData();
+    }
     _isLoading = false;
     Get.offAllNamed(RouteHelper.getSignInRoute(userStatusRepo.getUserMobile()));
   }
