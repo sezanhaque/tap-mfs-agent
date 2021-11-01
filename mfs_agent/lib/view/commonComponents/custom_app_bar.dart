@@ -32,7 +32,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       toolbarHeight: 52,
       title: Text(
         title,
-        style: TextStyle(color: SubTextColor),
+        style: TextStyle(color: SubTextColor, fontWeight: FontWeight.w400),
       ),
       leading: showLeadingIcon
           ? InkWell(
