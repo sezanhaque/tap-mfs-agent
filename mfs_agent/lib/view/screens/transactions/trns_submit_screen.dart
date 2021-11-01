@@ -473,7 +473,7 @@ class TrnsSubmitScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "To: ${controller.selectedCompany.description}",
+          "To: DESCO (Postpaid)",
           style: TextStyle(
               fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
         ),
@@ -497,7 +497,7 @@ class TrnsSubmitScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "To: ${controller.selectedCompany.description}",
+          "To: DESCO (Prepaid)",
           style: TextStyle(
               fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
         ),
