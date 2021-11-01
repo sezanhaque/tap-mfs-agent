@@ -170,6 +170,12 @@ class TrnsController extends GetxController implements GetxService {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.B2BREFUND.index)) {
       transactionType = 'PAY';
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Insurance.index)) {
+      transactionType = selectedCompany.code;
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Insurance.index)) {
+      transactionType = selectedCompany.code;
     }
     List<Response> responses = await Future.wait([
       trnsRepo.balanceCheck(),

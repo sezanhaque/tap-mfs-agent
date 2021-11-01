@@ -47,7 +47,8 @@ class TrnsSubmitScreen extends StatelessWidget {
     }
   }
 
-  List<Widget> getTransactionAmountInfoCells({controller, payload = null}) {
+  List<Widget> getTransactionAmountInfoCells(
+      {TrnsController controller, payload = null}) {
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
       return getNidTransactionAmountInfoCells(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
@@ -183,14 +184,16 @@ class TrnsSubmitScreen extends StatelessWidget {
               text: "৳ ${controller.amountTextController.text}"),
           SpaceHorizontalMedium(),
           // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
-          InfoCell(title: "কমিশন", text: "  -  "),
+          InfoCell(
+              title: "কমিশন", text: controller.chargeAmount.toStringAsFixed(2)),
         ],
       ),
       Row(
         children: [
           InfoCell(
               title: "টোটাল অ্যামাউণ্ট",
-              text: "৳ ${double.parse(controller.amountTextController.text)}"),
+              text:
+                  "৳ ${double.parse(controller.amountTextController.text) - controller.chargeAmount}"),
           SpaceHorizontalMedium(),
           InfoCell(
               title: "বর্তমান ব্যালেন্স",
@@ -729,7 +732,7 @@ class TrnsSubmitScreen extends StatelessWidget {
       TrnsController controller = Get.find<TrnsController>();
       resetThisPage(controller);
       controller.isLoading = true;
-      controller.checkBalanceAndFetchCharges();
+      controller.checkBalanceAndFetchCharges(setLoading: false);
     }, builder: (controller) {
       return Scaffold(
         bottomNavigationBar: Padding(
