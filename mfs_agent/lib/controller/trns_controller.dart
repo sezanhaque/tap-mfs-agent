@@ -114,6 +114,7 @@ class TrnsController extends GetxController implements GetxService {
 
   resetValues({TextEditingController pinCodeController = null}) {
     _isLoading = false;
+    _isNextLoading = false;
     policyNumberController.text = '';
     pinValid = false;
     ErrorMessage = '';
@@ -175,8 +176,10 @@ class TrnsController extends GetxController implements GetxService {
       trnsRepo.getPaymentChange(
           transactionType: transactionType,
           toUserNumber: recipientPhoneNumberController.text,
-          // amount: double.parse(amountTextController.text))
-          amount: 333)
+          amount: amountTextController.text != ''
+              ? double.parse(amountTextController.text)
+              : null)
+      // amount: 333)
     ]);
     if (responses.any((element) => element.statusCode != 200)) {
       ErrorMessage = 'something_went_wrong'.tr;

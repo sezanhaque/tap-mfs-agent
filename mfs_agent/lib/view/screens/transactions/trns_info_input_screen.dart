@@ -165,7 +165,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               ShadowedTextField(
                   isError: controller.checkFieldHasError('notificationNumber'),
                   formControlName: 'notificationNumber',
-                  maxLength: 11,
+                  maxLength: 13,
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
                   ],
@@ -647,7 +647,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     )
                   : FooterButton(
                       title: 'next'.tr,
-                      onPress: () => controller.gotoNextScreen()),
+                      onPress: controller.isLoading
+                          ? null
+                          : () => controller.gotoNextScreen()),
             ),
           ],
         ),
