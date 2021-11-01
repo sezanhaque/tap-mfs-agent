@@ -39,15 +39,15 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                     //mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      CustomIconButton(
-                        icon: Icons.arrow_back,
-                        onPressed: () {
-                          /// If we use Get.back() then user number input screen won't goto 5 sec later from splash screen
-                          // Get.back();
-                          /// But if we use Get.toNamed then it will work
-                          Get.toNamed(RouteHelper.getSplashRoute());
-                        },
-                      ),
+                      // CustomIconButton(
+                      //   icon: Icons.arrow_back,
+                      //   onPressed: () {
+                      //     /// If we use Get.back() then user number input screen won't goto 5 sec later from splash screen
+                      //     // Get.back();
+                      //     /// But if we use Get.toNamed then it will work
+                      //     Get.toNamed(RouteHelper.getSplashRoute());
+                      //   },
+                      // ),
                       SizedBox(
                         height: 20,
                       ),
