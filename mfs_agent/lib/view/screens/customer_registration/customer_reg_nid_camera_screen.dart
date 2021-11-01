@@ -14,7 +14,6 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/image_util.dart';
-import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
 class CustomerRegNidCameraScreen extends StatefulWidget {
@@ -34,10 +33,10 @@ class _CustomerRegNidCameraScreenState
   Future<void> _initializeControllerFuture;
   int selectedCamera = 0;
 
-  final int _initialOriginX = 500;
-  final int _initialOriginY = 100;
-  final int _initialWidth = 650;
-  final int _initialHeight = 950;
+  int _initialOriginX = 600;
+  int _initialOriginY = 100;
+  int _initialWidth = 650;
+  int _initialHeight = 950;
 
   initializeCamera(int cameraIndex) async {
     _controller = CameraController(
@@ -254,32 +253,83 @@ class _CustomerRegNidCameraScreenState
     _controller.takePicture().then((file) async {
       //we need height and width of the image, that is why we convert it to a
       // image object from file
+
       final bytes = await File(file.path).readAsBytes();
       final img.Image capturedImage = img.decodeImage(bytes);
+
+      ImageProperties properties =
+          await FlutterNativeImage.getImageProperties(file.path);
+      print(
+          "Image height: ${properties.height} -- Image width: ${properties.width} -- Orientation: ${properties.orientation}");
+
+      bool isInverted = false;
+      File croppedFile;
+
+      if (properties.orientation == ImageOrientation.rotate90 ||
+          properties.orientation == ImageOrientation.rotate180 ||
+          properties.orientation == ImageOrientation.rotate270)
+        isInverted = true;
 
       // then we calculate new origin points from where we'll start cropping and
       // the width and height of the portion to crop. we have to do this
       // calculation because all cameras don't produce 1080p photos,
-      int originX = ImageUtil.getOriginX(_initialOriginX, capturedImage.height);
-      int originY = ImageUtil.getOriginY(_initialOriginY, capturedImage.width);
-      int newWidth = ImageUtil.getNewWidth(_initialWidth, capturedImage.height);
-      int newHeight =
-          ImageUtil.getNewHeight(_initialHeight, capturedImage.width);
 
-      if (originX + newWidth > capturedImage.height)
-        newWidth = capturedImage.height - originX;
+      if (isInverted) {
+        int originX =
+            ImageUtil.getOriginX(_initialOriginX, capturedImage.height);
+        int originY =
+            ImageUtil.getOriginY(_initialOriginY, capturedImage.width);
+        int newWidth =
+            ImageUtil.getNewWidth(_initialWidth, capturedImage.height);
+        int newHeight =
+            ImageUtil.getNewHeight(_initialHeight, capturedImage.width);
 
-      if (originY + newHeight > capturedImage.width)
-        newHeight = capturedImage.width - originY;
+        if (originX + newWidth > capturedImage.height)
+          newWidth = capturedImage.height - originX;
 
-      // here we crop the image using the cropper library
-      File croppedFile = await FlutterNativeImage.cropImage(
-        file.path,
-        originX,
-        originY,
-        newWidth,
-        newHeight,
-      );
+        if (originY + newHeight > capturedImage.width)
+          newHeight = capturedImage.width - originY;
+
+        // here we crop the image using the cropper library
+        croppedFile = await FlutterNativeImage.cropImage(
+          file.path,
+          originX,
+          originY,
+          newWidth,
+          newHeight,
+        );
+      } else {
+        _initialOriginX = 100;
+        _initialOriginY = 600;
+        _initialWidth = 950;
+        _initialHeight = 650;
+
+        int originX = ImageUtil.getOriginX(_initialOriginX, capturedImage.width,
+            inverted: false);
+        int originY = ImageUtil.getOriginY(
+            _initialOriginY, capturedImage.height,
+            inverted: false);
+        int newWidth = ImageUtil.getNewWidth(_initialWidth, capturedImage.width,
+            inverted: false);
+        int newHeight = ImageUtil.getNewHeight(
+            _initialHeight, capturedImage.height,
+            inverted: false);
+
+        if (originX + newWidth > capturedImage.width)
+          newWidth = capturedImage.width - originX;
+
+        if (originY + newHeight > capturedImage.height)
+          newHeight = capturedImage.height - originY;
+
+        // here we crop the image using the cropper library
+        croppedFile = await FlutterNativeImage.cropImage(
+          file.path,
+          originX,
+          originY,
+          newWidth,
+          newHeight,
+        );
+      }
 
       if (widget.imageType == AppConstants.REG_IMAGE_TYPE_NID_FRONT)
         onboardController.nidFrontImageFile = croppedFile;
