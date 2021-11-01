@@ -39,7 +39,7 @@ class TrnsController extends GetxController implements GetxService {
 
   NidServiceModel selectedCorrectionType;
   GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
-
+  String descoBreakdown = '';
   TextEditingController recipientPhoneNumberController =
       new TextEditingController(text: "");
   TextEditingController billingMonthController =
@@ -146,12 +146,37 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
-  Future<ResponseModel> checkBalanceAndFetchCharges() async {
-    // isLoading = true;
+  Future<ResponseModel> checkBalanceAndFetchCharges({setLoading = true}) async {
+    if (!isLoading && setLoading) isLoading = true;
+    String transactionType = '';
+    if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
+      transactionType = 'NID';
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.CashIn.index)) {
+      transactionType = 'DP';
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Insurance.index)) {
+      transactionType = 'NID';
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DPDCPostPaid.index)) {
+      transactionType = 'DPDC';
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DESCOPrePaid.index)) {
+      transactionType = 'DESPR';
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DESCOPostPaid.index)) {
+      transactionType = 'DESCO';
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.B2BREFUND.index)) {
+      transactionType = 'PAY';
+    }
     List<Response> responses = await Future.wait([
       trnsRepo.balanceCheck(),
       trnsRepo.getPaymentChange(
-          transactionType: "DP", toUserNumber: '01727262490', amount: 200.00)
+          transactionType: transactionType,
+          toUserNumber: recipientPhoneNumberController.text,
+          // amount: double.parse(amountTextController.text))
+          amount: 333)
     ]);
     if (responses.any((element) => element.statusCode != 200)) {
       ErrorMessage = 'something_went_wrong'.tr;
@@ -159,9 +184,8 @@ class TrnsController extends GetxController implements GetxService {
       ErrorMessage = '';
       walletBanance = double.parse(responses[0].body["currentBalance"]);
       chargeAmount = double.parse(responses[1].body["chargeAmount"]);
-      print(responses[1].body);
     }
-    _isLoading = false;
+    if (setLoading) _isLoading = false;
     update();
   }
 
@@ -281,6 +305,39 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
+  void fetchDescoPrepaidConfirmationBreakdown() async {
+    if (!_isLoading) {
+      _isLoading = true;
+      update();
+    }
+    Response response = await trnsRepo.descoPrepaidConfirmBreakdown(
+        customerNumberController.text, amountTextController.text);
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      descoBreakdown = response.body['message'];
+      // ErrorMessage = '';
+      // _nidServices = List<NidServiceModel>.from(
+      //     response.body.map((e) => NidServiceModel.fromJson(e)).toList());
+    } else {
+      showMessageDialog(
+          isError: true,
+          bodyContent:
+              Text(response.body['message'], textAlign: TextAlign.center),
+          footerContent: Text(
+            'home'.tr,
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+          ),
+          footerBgColor: ErrorColor,
+          footerWidgetOnTap: () =>
+              Get.offAllNamed(RouteHelper.getDashboardRoute()));
+      // ErrorMessage = 'something_went_wrong'.tr;
+    }
+
+    _isLoading = false;
+    update();
+  }
+
   void fetchNidServices() async {
     if (!_isLoading) {
       _isLoading = true;
@@ -325,6 +382,10 @@ class TrnsController extends GetxController implements GetxService {
       insuranceFeeSubmit(that);
     } else if (trnsType == TrnsType.B2BREFUND.index) {
       b2bRefundSubmit(that);
+    } else if (trnsType == TrnsType.DESCOPostPaid.index) {
+      descoPostPaidSubmit(that);
+    } else if (trnsType == TrnsType.DESCOPrePaid.index) {
+      descoPrePaidSubmit(that);
     }
   }
 
@@ -386,6 +447,69 @@ class TrnsController extends GetxController implements GetxService {
       await fetchBalance();
       Get.back();
       that.getSuccessDialog(this, payload);
+    } else if (response.statusCode == 400) {
+      Get.back();
+      that.getErrorDialog(this, response.body['message']);
+      // ErrorMessage = 'something_went_wrong'.tr;
+    } else {
+      Get.back();
+      that.getErrorDialog(
+          this, 'Something went wrong. Please try again later.');
+    }
+
+    _isLoading = false;
+
+    update();
+  }
+
+  void descoPostPaidSubmit(TrnsSubmitScreen that) async {
+    // _isLoading = true;
+    that.getProcessingDialog();
+    update();
+    // await checkBalanceAndFetchCharges();
+    Response response = await trnsRepo.descoPostpaidSubmit(
+        notificationNumber: recipientPhoneNumberController.text,
+        billNumber: customerNumberController.text,
+        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+
+    if (response.statusCode == 200) {
+      var trxId = response.body['message'].toString().split('TxID#')[1].trim();
+
+      var payload = {'trxId': trxId, 'charge': 0};
+      that.getSuccessDialog(this, payload);
+      // showSuccessDialogWithoutInfo(desc, this);
+    } else if (response.statusCode == 400) {
+      Get.back();
+      that.getErrorDialog(this, response.body['message']);
+      // ErrorMessage = 'something_went_wrong'.tr;
+    } else {
+      Get.back();
+      that.getErrorDialog(
+          this, 'Something went wrong. Please try again later.');
+    }
+
+    _isLoading = false;
+
+    update();
+  }
+
+  void descoPrePaidSubmit(TrnsSubmitScreen that) async {
+    // _isLoading = true;
+    that.getProcessingDialog();
+    update();
+    // await checkBalanceAndFetchCharges();
+    Response response = await trnsRepo.descoPrepaidSubmit(
+        notificationNumber: recipientPhoneNumberController.text,
+        billNumber: customerNumberController.text,
+        amount: amountTextController.text,
+        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+
+    if (response.statusCode == 200) {
+      var trxId = response.body['message'].toString().split('TxID')[1].trim();
+
+      var payload = {'trxId': trxId, 'charge': 0};
+      that.getSuccessDialog(this, payload);
+      // showSuccessDialogWithoutInfo(desc, this);
     } else if (response.statusCode == 400) {
       Get.back();
       that.getErrorDialog(this, response.body['message']);
@@ -711,5 +835,17 @@ class TrnsController extends GetxController implements GetxService {
             RouteHelper.getBillpayMainScreeenRoute());
       });
     }
+  }
+
+  String companyAppBarTitle() {
+    if (selectedCompany != null) {
+      if (selectedCompany.code == 'DESCO') {
+        return 'DESCO (Postpaid)';
+      } else if (selectedCompany.code == 'DESPR') {
+        return 'DESCO (Prepaid)';
+      }
+      return selectedCompany.description;
+    }
+    return '';
   }
 }

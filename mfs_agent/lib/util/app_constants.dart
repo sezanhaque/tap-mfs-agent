@@ -3,12 +3,15 @@ import 'package:mfs_agent/data/model/response/language_model.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 
 class AppConstants {
+  static const bool isProduction = false;
   static const String APP_NAME = 'tap Agent';
 
-  static const String BASE_URL = "https://mwstaging.tadlbd.com";
+  static const String BASE_URL = isProduction
+      ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
+      : 'https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING';
 
-  static const String AGENT_MIDDLEWARE = "/agent_middleware-0.0.1-TESTING";
-  static const String API_MIDDLEWARE = "/api_middleware-0.0.1-TESTING";
+  static const String AGENT_MIDDLEWARE = "";
+  static const String API_MIDDLEWARE = "";
 
   static const String REG_USER_PRESENCE_CHECK_URI =
       AGENT_MIDDLEWARE + "/user_presence?userNumber=";
@@ -39,6 +42,8 @@ class AppConstants {
   static const String NID_SERVICES_LIST = AGENT_MIDDLEWARE + '/nid_services';
   static const String NID_FEE_PAYMENT = AGENT_MIDDLEWARE + '/nid_payment';
   static const String BILL_CHARGE = AGENT_MIDDLEWARE + '/fee_charge';
+  static const String DESCO_PREPAID_CONFIRMATION_BREAKDOWN =
+      AGENT_MIDDLEWARE + '/desco_prepaid_bill';
 
   //old Project API URLS
   static const String CONFIG_URI = '/api/v1/config';
@@ -115,6 +120,8 @@ class AppConstants {
   static const String B2b_REFUND = AGENT_MIDDLEWARE + "/p2p";
   static const String DPDCBILL_CHECK = API_MIDDLEWARE + "/dpdc_bill";
   static const String DESCOPostPaidBILL_CHECK = API_MIDDLEWARE + "/desco_bill";
+  static const String DESCOPostPaidSumbit = API_MIDDLEWARE + "/desco_postpaid";
+  static const String DESCOPrePaidSumbit = API_MIDDLEWARE + "/desco_prepaid";
 
   static const String MINI_STATEMENT = AGENT_MIDDLEWARE + "/mini_statement";
 
