@@ -732,7 +732,7 @@ class TrnsSubmitScreen extends StatelessWidget {
       TrnsController controller = Get.find<TrnsController>();
       resetThisPage(controller);
       controller.isLoading = true;
-      controller.checkBalanceAndFetchCharges(setLoading: false);
+      controller.checkBalanceAndFetchCharges(setLoading: true);
     }, builder: (controller) {
       return Scaffold(
         bottomNavigationBar: Padding(

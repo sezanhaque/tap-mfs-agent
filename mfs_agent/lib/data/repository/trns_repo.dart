@@ -34,14 +34,14 @@ class TrnsRepo {
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
-  Future<Response> getPaymentChange(
+  Future<Response> getPaymentCharge(
       {transactionType, amount, toUserNumber}) async {
     var body = {
       "fromUserNumber":
           sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER),
       "toUserNumber": toUserNumber,
       "transactionType": transactionType,
-      "amount": amount
+      "amount": 40
     };
     print(body);
     String token = sharedPreferences.getString(AppConstants.TOKEN);

@@ -129,23 +129,23 @@ class TrnsController extends GetxController implements GetxService {
     customerNumberController.text = '';
     locationCodeController.text = '';
   }
-
-  fetchCharge() async {
-    isLoading = true;
-    Response response = await trnsRepo.getPaymentChange(
-        transactionType: getTrnsFeeType(int.parse(Get.parameters['trnsType'])),
-        toUserNumber: recipientPhoneNumberController.text,
-        amount: double.parse(amountTextController.text));
-    if (response.statusCode != 200) {
-      ErrorMessage = 'something_went_wrong'.tr;
-    } else {
-      ErrorMessage = '';
-      chargeAmount = double.parse(response.body["chargeAmount"]);
-      print(response.body);
-    }
-    _isLoading = false;
-    update();
-  }
+  //
+  // fetchCharge() async {
+  //   isLoading = true;
+  //   Response response = await trnsRepo.getPaymentCharge(
+  //       transactionType: getTrnsFeeType(int.parse(Get.parameters['trnsType'])),
+  //       toUserNumber: recipientPhoneNumberController.text,
+  //       amount: double.parse(amountTextController.text));
+  //   if (response.statusCode != 200) {
+  //     ErrorMessage = 'something_went_wrong'.tr;
+  //   } else {
+  //     ErrorMessage = '';
+  //     chargeAmount = double.parse(response.body["chargeAmount"]);
+  //     print(response.body);
+  //   }
+  //   _isLoading = false;
+  //   update();
+  // }
 
   Future<ResponseModel> checkBalanceAndFetchCharges({setLoading = true}) async {
     if (!isLoading && setLoading) isLoading = true;
@@ -179,12 +179,12 @@ class TrnsController extends GetxController implements GetxService {
     }
     List<Response> responses = await Future.wait([
       trnsRepo.balanceCheck(),
-      trnsRepo.getPaymentChange(
-          transactionType: transactionType,
-          toUserNumber: recipientPhoneNumberController.text,
-          amount: amountTextController.text != ''
-              ? double.parse(amountTextController.text)
-              : null)
+      // trnsRepo.getPaymentCharge(
+      //     transactionType: transactionType,
+      //     toUserNumber: recipientPhoneNumberController.text,
+      //     amount: amountTextController.text != ''
+      //         ? double.parse(amountTextController.text)
+      //         : null)
       // amount: 333)
     ]);
     if (responses.any((element) => element.statusCode != 200)) {
@@ -192,7 +192,8 @@ class TrnsController extends GetxController implements GetxService {
     } else {
       ErrorMessage = '';
       walletBanance = double.parse(responses[0].body["currentBalance"]);
-      chargeAmount = double.parse(responses[1].body["chargeAmount"]);
+      // chargeAmount = double.parse(responses[1].body["chargeAmount"]);
+      chargeAmount = 2.0;
     }
     if (setLoading) _isLoading = false;
     update();
