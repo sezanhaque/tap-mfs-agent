@@ -32,7 +32,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       //HomeScreen(navigateTo: (int pageIndex) => _setPage(pageIndex)),
       HomeScreen(),
       StatementPage(),
-      Offer(),
+      // Offer(),
       // OrderRequestScreen(),
       // OrderScreen(),
       // ProfileScreen(),
@@ -88,12 +88,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       backgroundColor: Colors.green.shade500,
                       activeIcon: SvgPicture.asset(
                           "assets/icons/ic_statement_selected.svg")),
-                  BottomNavigationBarItem(
-                      icon: SvgPicture.asset("assets/icons/ic_offer.svg"),
-                      label: "offer".tr,
-                      backgroundColor: Colors.green.shade500,
-                      activeIcon: SvgPicture.asset(
-                          "assets/icons/ic_offer_selected.svg"))
+                  // BottomNavigationBarItem(
+                  //     icon: SvgPicture.asset("assets/icons/ic_offer.svg"),
+                  //     label: "offer".tr,
+                  //     backgroundColor: Colors.green.shade500,
+                  //     activeIcon: SvgPicture.asset(
+                  //         "assets/icons/ic_offer_selected.svg"))
                 ],
               ),
         // BottomAppBar(
