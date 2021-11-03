@@ -6,8 +6,10 @@ import 'package:mfs_agent/controller/trns_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
+import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
@@ -59,13 +61,53 @@ class TrnsB2bTypesScreen extends StatelessWidget {
                       InkWell(
                         child:
                             TypeCell(ImageConstants.WALLET, 'request_cash'.tr),
-                        onTap: () => showCustomSnackBar('Coming Soon'),
+                        onTap: () => showMessageDialog(
+                            isError: false,
+                            bodyContent: Column(
+                              children: [
+                                Text('not_available'.tr,
+                                    style: RichTextNormaStyle),
+                                Text('coming_soon'.tr, style: RichTextBoldStyle)
+                              ],
+                            ),
+                            footerContent: Text(
+                              'back'.tr,
+                              style: TextStyle(
+                                  fontSize: Dimensions.FONT_SIZE_LARGE,
+                                  color: BtnTextColor),
+                            ),
+                            footerBgColor: PrimaryColor,
+                            bodyIcon: "assets/icons/ic_coming_soon.svg",
+                            footerWidgetOnTap: () {
+                              Get.back();
+                            }),
+                        // onTap: () => showCustomSnackBar('Coming Soon'),
                       ),
                       SpaceVerticalMedium(),
                       InkWell(
                         child: TypeCell(
                             ImageConstants.WALLET, 'request_emoney'.tr),
-                        onTap: () => showCustomSnackBar('Coming Soon'),
+                        onTap: () => showMessageDialog(
+                            isError: false,
+                            bodyContent: Column(
+                              children: [
+                                Text('not_available'.tr,
+                                    style: RichTextNormaStyle),
+                                Text('coming_soon'.tr, style: RichTextBoldStyle)
+                              ],
+                            ),
+                            footerContent: Text(
+                              'back'.tr,
+                              style: TextStyle(
+                                  fontSize: Dimensions.FONT_SIZE_LARGE,
+                                  color: BtnTextColor),
+                            ),
+                            footerBgColor: PrimaryColor,
+                            bodyIcon: "assets/icons/ic_coming_soon.svg",
+                            footerWidgetOnTap: () {
+                              Get.back();
+                            }),
+                        // onTap: () => showCustomSnackBar('Coming Soon'),
                       ),
                       SpaceVerticalMedium(),
                       InkWell(
