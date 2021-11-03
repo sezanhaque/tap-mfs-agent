@@ -184,4 +184,8 @@ class UserStatusController extends GetxController implements GetxService {
   String getUserName() {
     return userStatusRepo.getUserName();
   }
+
+  String getUserMobile() {
+    return userStatusRepo.getUserMobile();
+  }
 }

@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/user_status_controller.dart';
 import 'package:mfs_agent/data/model/response/error_response.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
+import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
+import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ApiClient extends GetConnect implements GetxService {
@@ -44,6 +47,10 @@ class ApiClient extends GetConnect implements GetxService {
       if (response.statusCode == 401) {
         UserStatusController controller = Get.find<UserStatusController>();
         controller.logout();
+        showSnackBar(
+            title: 'session_expired'.tr,
+            message: 'session_expired_due_to_inactivity'.tr,
+            type: SnackbarType.Warning.index);
       }
       return response;
     });

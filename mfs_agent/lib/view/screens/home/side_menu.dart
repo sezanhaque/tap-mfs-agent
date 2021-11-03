@@ -40,7 +40,7 @@ class _SideMenuState extends State<SideMenu> {
                     ),
                     SizedBox(height: 5),
                     Text(
-                      "01738036557",
+                      userStatusController.getUserMobile(),
                       style: TextStyle(color: Colors.grey.shade500),
                     ),
                     SizedBox(height: 10),
