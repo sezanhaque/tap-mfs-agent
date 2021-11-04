@@ -111,16 +111,16 @@ Widget SideMenuList(UserStatusController controller) {
   return Expanded(
       child: ListView(
     children: [
-      SideMenuItem(
-        icon: "assets/icons/ic_tap_limit.svg",
-        text: "text_side_menu_tap_limit".tr,
-        onTap: () {
-          Get.toNamed(RouteHelper.getTapLimit());
-        },
-      ),
-      SideMenuItem(
-          icon: "assets/icons/ic_tap_report_transaction.svg",
-          text: "text_side_menu_report_transaction".tr),
+      // SideMenuItem(
+      //   icon: "assets/icons/ic_tap_limit.svg",
+      //   text: "text_side_menu_tap_limit".tr,
+      //   onTap: () {
+      //     Get.toNamed(RouteHelper.getTapLimit());
+      //   },
+      // ),
+      // SideMenuItem(
+      //     icon: "assets/icons/ic_tap_report_transaction.svg",
+      //     text: "text_side_menu_report_transaction".tr),
       SideMenuItem(
         icon: "assets/icons/ic_change_pin.svg",
         text: "text_change_pin".tr,
@@ -133,9 +133,9 @@ Widget SideMenuList(UserStatusController controller) {
           onTap: () => launch("tel://16733"),
           icon: "assets/icons/ic_customer_care.svg",
           text: "text_side_menu_customer_care".tr),
-      SideMenuItem(
-          icon: "assets/icons/ic_helpdesk.svg",
-          text: "text_side_menu_help_desk_support".tr),
+      // SideMenuItem(
+      //     icon: "assets/icons/ic_helpdesk.svg",
+      //     text: "text_side_menu_help_desk_support".tr),
       SideMenuItem(
         icon: "assets/icons/ic_about.svg",
         text: "text_side_menu_about".tr,
