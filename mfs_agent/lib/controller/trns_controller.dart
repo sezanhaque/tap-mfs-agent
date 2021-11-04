@@ -412,11 +412,12 @@ class TrnsController extends GetxController implements GetxService {
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
     Get.back();
     if (response.statusCode == 200) {
-      var trxId = response.body['message'].toString().split('TxID:')[1].trim();
-      chargeAmount = double.parse(response.body['message']
-          .toString()
-          .split('Received TK.')[1]
-          .split('. Paid')[0]);
+      var trxId = response.body['message'].toString().split('TxID#')[1].trim();
+      // chargeAmount = double.parse(response.body['message']
+      //     .toString()
+      //     .split('Received TK.')[1]
+      //     .split('. Paid')[0]);
+      chargeAmount = 2.0;
 
       var payload = {'trxId': trxId, 'charge': chargeAmount};
       await fetchBalance();
@@ -447,7 +448,7 @@ class TrnsController extends GetxController implements GetxService {
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
     if (response.statusCode == 200) {
-      var trxId = response.body['message'].toString().split('TxID:')[2].trim();
+      var trxId = response.body['message'].toString().split('TxID#')[1].trim();
       // chargeAmount = double.parse(response.body['message']
       //     .toString()
       //     .split('Received TK.')[1]
@@ -606,7 +607,7 @@ class TrnsController extends GetxController implements GetxService {
     // await checkBalanceAndFetchCharges();
     Response response = await trnsRepo.nidFeePayment(
         nidNo: nidNumberTextController.text,
-        correctionType: selectedCorrectionType.description,
+        correctionType: selectedCorrectionType.id,
         notificationNumber: recipientPhoneNumberController.text,
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
     Get.back();

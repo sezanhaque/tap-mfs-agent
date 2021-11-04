@@ -372,7 +372,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               ShadowedTextField(
                   isError: controller.checkFieldHasError('notificationNumber'),
                   formControlName: 'notificationNumber',
-                  maxLength: 11,
+                  maxLength: 13,
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
                   ],

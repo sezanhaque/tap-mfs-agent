@@ -53,7 +53,7 @@ class TrnsRepo {
 
   Future<Response> nidFeePayment({
     String nidNo,
-    String correctionType,
+    int correctionType,
     String notificationNumber,
     String pin,
     int serviceType = 1,
