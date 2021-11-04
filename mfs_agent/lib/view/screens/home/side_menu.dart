@@ -136,14 +136,14 @@ Widget SideMenuList(UserStatusController controller) {
       // SideMenuItem(
       //     icon: "assets/icons/ic_helpdesk.svg",
       //     text: "text_side_menu_help_desk_support".tr),
-      SideMenuItem(
-        icon: "assets/icons/ic_about.svg",
-        text: "text_side_menu_about".tr,
-        onTap: () {
-          //Navigator.pushNamed(context, '/pin-change');
-          Get.toNamed(RouteHelper.getAbout());
-        },
-      ),
+      // SideMenuItem(
+      //   icon: "assets/icons/ic_about.svg",
+      //   text: "text_side_menu_about".tr,
+      //   onTap: () {
+      //     //Navigator.pushNamed(context, '/pin-change');
+      //     Get.toNamed(RouteHelper.getAbout());
+      //   },
+      // ),
       GestureDetector(
         onTap: () => controller.logout(),
         child: SideMenuItem(
