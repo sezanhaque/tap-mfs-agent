@@ -170,29 +170,6 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                     style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                   ),
                 )
-                // Text(
-                //   "energy_cost".tr +
-                //       ": ${controller.locationCodeController.text}",
-                //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                // ),
-                // Text(
-                //   "charges".tr + ": ${controller.locationCodeController.text}",
-                //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                // ),
-                // Text(
-                //   "demand_charge".tr +
-                //       ": ${controller.locationCodeController.text}",
-                //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                // ),
-                // Text(
-                //   "meter_rent".tr +
-                //       ": ${controller.locationCodeController.text}",
-                //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                // ),
-                // Text(
-                //   "vat".tr + ": ${controller.locationCodeController.text}",
-                //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                // ),
               ],
             ),
           ),
@@ -356,7 +333,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         TrnsType.DESCOPrePaid.index)) {
       controller.isNextLoading = true;
       controller.update();
-      await controller.checkBalanceAndFetchCharges();
+      await controller.checkBalanceAndFetchCharges(setLoading: false);
       controller.isNextLoading = false;
       controller.update();
       if (controller.walletBanance >=

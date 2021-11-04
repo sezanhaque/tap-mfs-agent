@@ -325,6 +325,7 @@ class TrnsController extends GetxController implements GetxService {
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       descoBreakdown = response.body['message'];
+      update();
       // ErrorMessage = '';
       // _nidServices = List<NidServiceModel>.from(
       //     response.body.map((e) => NidServiceModel.fromJson(e)).toList());
@@ -410,7 +411,7 @@ class TrnsController extends GetxController implements GetxService {
         shortName: recipientShortName.text,
         institutionCode: selectedCompany.code,
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
-    Get.back();
+
     if (response.statusCode == 200) {
       var trxId = response.body['message'].toString().split('TxID#')[1].trim();
       // chargeAmount = double.parse(response.body['message']
@@ -420,12 +421,15 @@ class TrnsController extends GetxController implements GetxService {
       chargeAmount = 2.0;
 
       var payload = {'trxId': trxId, 'charge': chargeAmount};
+
       await fetchBalance();
+      Get.back();
       that.getSuccessDialog(this, payload);
     } else if (response.statusCode == 400) {
       that.getErrorDialog(this, response.body['message']);
       // ErrorMessage = 'something_went_wrong'.tr;
     } else {
+      Get.back();
       that.getErrorDialog(
           this, 'Something went wrong. Please try again later.');
     }
