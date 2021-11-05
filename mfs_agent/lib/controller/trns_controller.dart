@@ -269,6 +269,7 @@ class TrnsController extends GetxController implements GetxService {
     var trnsType = int.parse(Get.parameters['trnsType']);
     var actions = [trnsRepo.balanceCheck()];
     if (trnsType == TrnsType.B2BREFUND.index) {
+      recipientPhoneNumberController.text = '';
       actions.add(trnsRepo.fetchDSONumber());
     }
     Future.wait(actions).then((responses) {
@@ -294,7 +295,23 @@ class TrnsController extends GetxController implements GetxService {
               footerWidgetOnTap: () => backToHome());
         }
       }
-    }).whenComplete(() {
+      isLoading = false;
+      update();
+    }).catchError((err) {
+      showMessageDialog(
+          onClose: () => backToHome(),
+          isError: true,
+          bodyContent: Text(
+            'something_went_wrong'.tr,
+            textAlign: TextAlign.center,
+          ),
+          footerContent: Text(
+            'home'.tr,
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+          ),
+          footerBgColor: ErrorColor,
+          footerWidgetOnTap: () => backToHome());
       isLoading = false;
       update();
     });

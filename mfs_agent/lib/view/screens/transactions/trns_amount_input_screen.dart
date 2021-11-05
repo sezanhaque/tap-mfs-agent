@@ -70,7 +70,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
           ),
           SpaceHorizontalSmall(),
           Text(
-            'DSO (${recipientNumber})',
+            'DSO (${recipientNumber != '' ? recipientNumber : 'Not found'})',
             style: TextStyle(
                 fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
           ),
@@ -212,7 +212,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                                               BoxConstraints(minWidth: 10),
                                           child: IntrinsicWidth(
                                             child: TextField(
-                                              autofocus: true,
+                                              // autofocus: true,
                                               focusNode: amountFocusNode,
                                               maxLength: 7,
                                               inputFormatters: [
