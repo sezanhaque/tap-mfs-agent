@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
 import 'package:mfs_agent/controller/localization_controller.dart';
-import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
@@ -18,14 +18,15 @@ class CustomerRegSecondStepCompleteScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     return SafeArea(
-      child: GetBuilder<RegistrationController>(
-        builder: (regController) {
+      child: GetBuilder<CustomerOnboardingController>(
+        builder: (onBoardingController) {
           return Scaffold(
             resizeToAvoidBottomInset: false,
             bottomNavigationBar: BottomWidget(
               children: [
                 InkWell(
                   onTap: () {
+                    onBoardingController.resetData();
                     Get.offAllNamed(RouteHelper.getDashboardRoute());
                   },
                   child: Ink(
