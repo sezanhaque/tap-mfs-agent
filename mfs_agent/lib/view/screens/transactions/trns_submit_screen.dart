@@ -596,8 +596,9 @@ class TrnsSubmitScreen extends StatelessWidget {
     else if (Get.parameters['trnsType'] == TrnsType.B2BREFUND.index.toString())
       descText =
           'আপনার ৳ ${controller.amountTextController.text} টাকার ই-মানি রিকুয়েস্ট সফলভাবে গৃহীত হয়েছে।';
-    else if (Get.parameters['trnsType'] ==
-        TrnsType.DescoPrepaid.index.toString())
+    else if ((Get.parameters['trnsType'] ==
+            TrnsType.DESCOPrePaid.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.DESCOPostPaid.index.toString()))
       descText =
           '৳ ${controller.amountTextController.text} টাকার বিল পেমেন্ট সফলভাবে সম্পন্ন হয়েছে।';
 
