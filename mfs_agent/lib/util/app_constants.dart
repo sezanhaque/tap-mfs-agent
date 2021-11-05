@@ -10,40 +10,33 @@ class AppConstants {
       ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
       : 'https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING';
 
-  static const String AGENT_MIDDLEWARE = "";
-  static const String API_MIDDLEWARE = "";
-
   static const String REG_USER_PRESENCE_CHECK_URI =
-      AGENT_MIDDLEWARE + "/user_presence?userNumber=";
-  static const String GENERATE_OTP_URI = AGENT_MIDDLEWARE + "/generate-otp";
-  static const String VALIDATE_OTP_URI = AGENT_MIDDLEWARE + "/validate-otp";
-  static const String LOGIN_URI = AGENT_MIDDLEWARE + '/login';
+      "/user_presence?userNumber=";
+  static const String GENERATE_OTP_URI = "/generate-otp";
+  static const String VALIDATE_OTP_URI = "/validate-otp";
+  static const String LOGIN_URI = '/login';
 
-  static const String AGENT_NID_UPLOAD_URI = AGENT_MIDDLEWARE + '/nidUpload';
-  static const String REG_AGENT_URI =
-      AGENT_MIDDLEWARE + '/agent_registration_kyc';
+  static const String AGENT_NID_UPLOAD_URI = '/nidUpload';
+  static const String REG_AGENT_URI = '/agent_registration_kyc';
 
-  static const String BALANCE_CHECK = AGENT_MIDDLEWARE + '/check_balance';
-  static const String DSO_NUMBER =
-      AGENT_MIDDLEWARE + '/GetAgentDistributorData';
+  static const String BALANCE_CHECK = '/check_balance';
+  static const String DSO_NUMBER = '/GetAgentDistributorData';
+  static const String CONFIG_DATA = '/config-data';
 
-  static const String PIN_UPDATE = AGENT_MIDDLEWARE + '/update_pin';
+  static const String PIN_UPDATE = '/update_pin';
 
-  static const String CUSTOMER_CHECK_URI =
-      API_MIDDLEWARE + "/checkUser?msisdn=";
+  static const String CUSTOMER_CHECK_URI = "/checkUser?msisdn=";
   static const String CUSTOMER_REG_CHECK_URI =
-      AGENT_MIDDLEWARE + "/GetUserRegistrationStatus?userNumber=";
-  static const String CUSTOMER_NID_UPLOAD_URI = AGENT_MIDDLEWARE + '/nidUpload';
-  static const String CUSTOMER_PHOTO_UPLOAD_URI =
-      AGENT_MIDDLEWARE + '/ekyc_verify';
-  static const String CUSTOMER_REGISTRATION_URI =
-      AGENT_MIDDLEWARE + '/user_basic_registration';
+      "/GetUserRegistrationStatus?userNumber=";
+  static const String CUSTOMER_NID_UPLOAD_URI = '/nidUpload';
+  static const String CUSTOMER_PHOTO_UPLOAD_URI = '/ekyc_verify';
+  static const String CUSTOMER_REGISTRATION_URI = '/user_basic_registration';
 
-  static const String NID_SERVICES_LIST = AGENT_MIDDLEWARE + '/nid_services';
-  static const String NID_FEE_PAYMENT = AGENT_MIDDLEWARE + '/nid_payment';
-  static const String BILL_CHARGE = AGENT_MIDDLEWARE + '/fee_charge';
+  static const String NID_SERVICES_LIST = '/nid_services';
+  static const String NID_FEE_PAYMENT = '/nid_payment';
+  static const String BILL_CHARGE = '/fee_charge';
   static const String DESCO_PREPAID_CONFIRMATION_BREAKDOWN =
-      AGENT_MIDDLEWARE + '/desco_prepaid_bill';
+      '/desco_prepaid_bill';
 
   //old Project API URLS
   static const String CONFIG_URI = '/api/v1/config';
@@ -109,21 +102,19 @@ class AppConstants {
   static const String SIGN_OUT = "signOut";
 
   //bill apis
-  static const String GET_INSTITUTIONS = AGENT_MIDDLEWARE + "/getInstitution";
-  static const String GET_UTILITIES = API_MIDDLEWARE + "/getUtility";
-  static const String GET_INSURANCE_COMPANIES =
-      AGENT_MIDDLEWARE + "/getInsurance";
-  static const String CASH_IN = AGENT_MIDDLEWARE + "/cash-in";
-  static const String TUITION_PAYMENT = AGENT_MIDDLEWARE + "/tuitionPayment";
-  static const String INSURANCE_PAYMENT =
-      AGENT_MIDDLEWARE + "/insurancePayment";
-  static const String B2b_REFUND = AGENT_MIDDLEWARE + "/p2p";
-  static const String DPDCBILL_CHECK = API_MIDDLEWARE + "/dpdc_bill";
-  static const String DESCOPostPaidBILL_CHECK = API_MIDDLEWARE + "/desco_bill";
-  static const String DESCOPostPaidSumbit = API_MIDDLEWARE + "/desco_postpaid";
-  static const String DESCOPrePaidSumbit = API_MIDDLEWARE + "/desco_prepaid";
+  static const String GET_INSTITUTIONS = "/getInstitution";
+  static const String GET_UTILITIES = "/getUtility";
+  static const String GET_INSURANCE_COMPANIES = "/getInsurance";
+  static const String CASH_IN = "/cash-in";
+  static const String TUITION_PAYMENT = "/tuitionPayment";
+  static const String INSURANCE_PAYMENT = "/insurancePayment";
+  static const String B2b_REFUND = "/p2p";
+  static const String DPDCBILL_CHECK = "/dpdc_bill";
+  static const String DESCOPostPaidBILL_CHECK = "/desco_bill";
+  static const String DESCOPostPaidSumbit = "/desco_postpaid";
+  static const String DESCOPrePaidSumbit = "/desco_prepaid";
 
-  static const String MINI_STATEMENT = AGENT_MIDDLEWARE + "/mini_statement";
+  static const String MINI_STATEMENT = "/mini_statement";
 
   static const String FIRST_REG_DONE = "first_reg_done";
 
