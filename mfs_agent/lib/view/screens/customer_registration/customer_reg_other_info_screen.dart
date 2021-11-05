@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
+import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_dropdown_field.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
+import 'package:mfs_agent/view/commonComponents/svg_icon.dart';
 
 class CustomerRegOtherInfoScreen extends StatelessWidget {
   const CustomerRegOtherInfoScreen({Key key}) : super(key: key);
@@ -89,6 +92,11 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                               height: 15,
                             ),
                             ShadowedDropDownField(
+                              icon: SvgIcon(
+                                iconpath: ImageConstants.ARROW_DOWN_GREEN,
+                                color: PrimaryColor,
+                                height: 16,
+                              ),
                               //value: onboardController.gender,
                               list: onboardController.getGenderList(),
                               hintText: 'gender'.tr,
