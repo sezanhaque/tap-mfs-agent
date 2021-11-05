@@ -337,20 +337,35 @@ class TrnsController extends GetxController implements GetxService {
       _isLoading = true;
       update();
     }
-    Response response = await trnsRepo.descoPrepaidConfirmBreakdown(
-        customerNumberController.text, amountTextController.text);
-    ResponseModel responseModel;
-    if (response.statusCode == 200) {
-      descoBreakdown = response.body['message'];
+    trnsRepo
+        .descoPrepaidConfirmBreakdown(
+            customerNumberController.text, amountTextController.text)
+        .then((response) {
+      if (response.statusCode == 200) {
+        descoBreakdown = response.body['message'];
+      } else {
+        showMessageDialog(
+            isError: true,
+            isDismissible: false,
+            onClose: () {},
+            bodyContent:
+                Text(response.body['message'], textAlign: TextAlign.center),
+            footerContent: Text(
+              'home'.tr,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+            ),
+            footerBgColor: ErrorColor,
+            footerWidgetOnTap: () =>
+                Get.offAllNamed(RouteHelper.getDashboardRoute()));
+      }
+      _isLoading = false;
       update();
-      // ErrorMessage = '';
-      // _nidServices = List<NidServiceModel>.from(
-      //     response.body.map((e) => NidServiceModel.fromJson(e)).toList());
-    } else {
+    }).catchError((err) {
       showMessageDialog(
           isError: true,
           bodyContent:
-              Text(response.body['message'], textAlign: TextAlign.center),
+              Text('something_went_wrong'.tr, textAlign: TextAlign.center),
           footerContent: Text(
             'home'.tr,
             style: TextStyle(
@@ -359,11 +374,9 @@ class TrnsController extends GetxController implements GetxService {
           footerBgColor: ErrorColor,
           footerWidgetOnTap: () =>
               Get.offAllNamed(RouteHelper.getDashboardRoute()));
-      // ErrorMessage = 'something_went_wrong'.tr;
-    }
-
-    _isLoading = false;
-    update();
+      _isLoading = false;
+      update();
+    });
   }
 
   void fetchNidServices() async {
