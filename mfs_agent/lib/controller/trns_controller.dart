@@ -726,7 +726,8 @@ class TrnsController extends GetxController implements GetxService {
         billingMonthController.text, customerNumberController.text);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      if (double.parse(response.body["billAmount"]) != 0) {
+      var processedRes = jsonDecode(response.body["billAmount"]);
+      if (processedRes != '' && double.parse(processedRes) != 0) {
         amountTextController.text = (response.body["billAmount"]);
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
             int.parse(Get.parameters['trnsType'])));
@@ -757,6 +758,11 @@ class TrnsController extends GetxController implements GetxService {
             ),
             bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
             footerBgColor: PrimaryColor,
+            footerContent: Text(
+              'home'.tr,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+            ),
             onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
             footerWidgetOnTap: () =>
                 Get.offAllNamed(RouteHelper.getDashboardRoute()));
