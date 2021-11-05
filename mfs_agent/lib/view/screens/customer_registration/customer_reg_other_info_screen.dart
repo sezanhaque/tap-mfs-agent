@@ -89,7 +89,7 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                               height: 15,
                             ),
                             ShadowedDropDownField(
-                              value: onboardController.gender,
+                              //value: onboardController.gender,
                               list: onboardController.getGenderList(),
                               hintText: 'gender'.tr,
                               keyboardType: TextInputType.name,
