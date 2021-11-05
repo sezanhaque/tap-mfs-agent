@@ -71,7 +71,7 @@ class _CustomerRegNidCameraScreenState
           return Scaffold(
             body: WillPopScope(
               onWillPop: () async {
-                onBackPressed();
+                //onBackPressed(onboardController);
                 return false;
               },
               child: Stack(
@@ -342,8 +342,9 @@ class _CustomerRegNidCameraScreenState
     });
   }
 
-  void onBackPressed() {
+  void onBackPressed(CustomerOnboardingController controller) {
     if (AppConstants.REG_IMAGE_TYPE_NID_FRONT == widget.imageType) {
+      controller.resetData();
       Get.close(2);
     } else if (AppConstants.REG_IMAGE_TYPE_NID_BACK == widget.imageType) {
       /*Get.offNamed(
