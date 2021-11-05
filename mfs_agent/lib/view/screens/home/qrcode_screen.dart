@@ -47,7 +47,7 @@ class QrCodeScreen extends StatelessWidget {
                     width: getProportionateScreenHeight(40),
                     decoration: BoxDecoration(
                       image: DecorationImage(
-                        image: AssetImage(ImageConstants.qrcode),
+                        image: AssetImage(ImageConstants.shop),
                         fit: BoxFit.contain,
                       ),
                     ),
