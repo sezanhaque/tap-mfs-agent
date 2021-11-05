@@ -606,6 +606,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         onClose: () => controller.backToHome(),
         isDismissible: false,
         isError: false,
+        isTrnsactionSuccess: true,
         bodyContent: Column(
           children: [
             Text(
@@ -646,6 +647,7 @@ class TrnsSubmitScreen extends StatelessWidget {
               style: TextStyle(
                   fontSize: Dimensions.FONT_SIZE_LARGE, color: PrimaryColor),
             ),
+            SpaceVerticalSmall()
           ],
         ),
         // footerBgColor: PrimaryColor,
