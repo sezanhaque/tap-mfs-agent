@@ -263,6 +263,10 @@ class TrnsController extends GetxController implements GetxService {
         double.parse(response.body["currentBalance"]).toStringAsFixed(2));
   }
 
+  Future<Response> fetchConfigData() {
+    return trnsRepo.fetchConfigData();
+  }
+
   Future<ResponseModel> initializeAmountInputScreen() async {
     isLoading = true;
     amountTextController.text = '';

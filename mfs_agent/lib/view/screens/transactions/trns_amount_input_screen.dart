@@ -8,11 +8,13 @@ import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/models/configDataModel.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/amount_tag.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
+import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
@@ -23,7 +25,7 @@ class TrnsAmountInputScreen extends StatefulWidget {
 
 class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
   var amountFocusNode = new FocusNode();
-
+  ConfigDataModel configData = new ConfigDataModel();
   Widget nidHeaderInfo() => Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -119,6 +121,55 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     }
   }
 
+  void checkInputRange(String code) {
+    TrnsController controller = Get.find<TrnsController>();
+    List<ConfigDataModel> configDataList = [];
+
+    controller.fetchConfigData().then((response) {
+      if (response.statusCode == 200) {
+        List<ConfigDataModel>.from(response.body['featuresConfigList'].map((e) {
+          configDataList.add(new ConfigDataModel.fromJson(e));
+        }));
+
+        var itemIndex = configDataList.indexWhere((item) => item.code == code);
+        bool exceedMaxAmount = false;
+        bool exceedMinAmount = false;
+        if (configDataList[itemIndex].maxAmount != -1 &&
+            double.parse(controller.amountTextController.text) >
+                configDataList[itemIndex].maxAmount) {
+          exceedMaxAmount = true;
+        }
+        if (configDataList[itemIndex].minAmount != -1 &&
+            double.parse(controller.amountTextController.text) <
+                configDataList[itemIndex].minAmount) {
+          exceedMinAmount = true;
+        }
+
+        if (exceedMinAmount || exceedMaxAmount) {
+          String errorText =
+              'Amount can not be less than ৳${configDataList[itemIndex].minAmount}';
+          if (exceedMaxAmount) {
+            errorText =
+                'Amount can not be more than ৳${configDataList[itemIndex].maxAmount}';
+          }
+          showMessageDialog(
+              isError: true,
+              bodyContent: Text(errorText, textAlign: TextAlign.center),
+              footerContent: Text(
+                'try_again'.tr,
+                style: TextStyle(
+                    fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+              ),
+              footerBgColor: ErrorColor,
+              footerWidgetOnTap: () => Get.back());
+        } else {
+          Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+              int.parse(Get.parameters['trnsType'])));
+        }
+      }
+    });
+  }
+
   void gotoNextScreen(TrnsController controller) {
     controller.checkBalanceAndFetchCharges();
     controller.ErrorMessage = '';
@@ -126,6 +177,14 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     if (int.parse(Get.parameters['trnsType']) == TrnsType.DESCOPrePaid.index) {
       Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
           int.parse(Get.parameters['trnsType'])));
+    } else if (int.parse(Get.parameters['trnsType']) ==
+        TrnsType.B2BREFUND.index) {
+      checkInputRange('PAY');
+    } else if (int.parse(Get.parameters['trnsType']) == TrnsType.CashIn.index) {
+      checkInputRange('DP');
+    } else if (int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Insurance.index) {
+      checkInputRange('INS');
     } else
       Get.toNamed(RouteHelper.getTrnsSubmitScreen(
           int.parse(Get.parameters['trnsType'])));
