@@ -100,7 +100,7 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                               text: onboardController
                                   .nidInfoModel.applicantNameBen),
                           keyboardType: TextInputType.name,
-                          canEdit: false,
+                          canEdit: true,
                           onChange: (value) {
                             onboardController.nidInfoModel.applicantNameBen =
                                 value;
@@ -146,7 +146,7 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                           ctrl: TextEditingController(
                               text: onboardController.nidInfoModel.fatherName),
                           keyboardType: TextInputType.name,
-                          canEdit: false,
+                          canEdit: true,
                           onChange: (value) {
                             onboardController.nidInfoModel.fatherName = value;
                           },
@@ -169,7 +169,7 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                           ctrl: TextEditingController(
                               text: onboardController.nidInfoModel.motherName),
                           keyboardType: TextInputType.name,
-                          canEdit: false,
+                          canEdit: true,
                           onChange: (value) {
                             onboardController.nidInfoModel.motherName = value;
                           },
@@ -192,7 +192,7 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                           ctrl: TextEditingController(
                               text: onboardController.nidInfoModel.spouseName),
                           keyboardType: TextInputType.name,
-                          canEdit: false,
+                          canEdit: true,
                           onChange: (value) {
                             onboardController.nidInfoModel.spouseName = value;
                           },
@@ -215,7 +215,7 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                           ctrl: TextEditingController(
                               text: onboardController.nidInfoModel.dob),
                           keyboardType: TextInputType.name,
-                          canEdit: false,
+                          canEdit: true,
                           onChange: (value) {
                             onboardController.nidInfoModel.dob = value;
                           },
@@ -238,7 +238,7 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                           ctrl: TextEditingController(
                               text: onboardController.nidInfoModel.address),
                           keyboardType: TextInputType.name,
-                          canEdit: false,
+                          canEdit: true,
                           onChange: (value) {
                             onboardController.nidInfoModel.address = value;
                           },
