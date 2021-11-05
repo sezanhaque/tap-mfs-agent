@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
@@ -83,6 +84,9 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                             ),
                             ShadowedTextField(
                               hintText: 'name'.tr,
+                              inputFormatters: <TextInputFormatter>[
+                                FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z.]')),
+                              ],
                               keyboardType: TextInputType.name,
                               onChange: (value) {
                                 onboardController.name = value;
