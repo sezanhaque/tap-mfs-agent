@@ -46,79 +46,84 @@ class CustomerRegSecondStepCompleteScreen extends StatelessWidget {
                 ),
               ],
             ),
-            body: SingleChildScrollView(
-              child: Container(
-                child: Padding(
-                  padding: EdgeInsets.only(
-                    left: AppLeftPadding,
-                    right: AppRightPadding,
-                    top: 20,
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      CustomRaisedButton(
-                        text: 'language_toggle'.tr,
-                        onTap: () {
-                          Get.find<LocalizationController>().toggleLanguage();
-                        },
-                      ),
-                      SizedBox(
-                        height: 100,
-                      ),
-                      Container(
-                        //color: BtnDisableColor,
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.all(Radius.circular(20)),
-                          color: BtnDisableColor,
+            body: WillPopScope(
+              onWillPop: () async {
+                return false;
+              },
+              child: SingleChildScrollView(
+                child: Container(
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      left: AppLeftPadding,
+                      right: AppRightPadding,
+                      top: 20,
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        CustomRaisedButton(
+                          text: 'language_toggle'.tr,
+                          onTap: () {
+                            Get.find<LocalizationController>().toggleLanguage();
+                          },
                         ),
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(
-                              vertical: 30, horizontal: 20),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Container(
-                                height: getProportionateScreenHeight(70),
-                                width: getProportionateScreenHeight(60),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(10)),
-                                  image: DecorationImage(
-                                      image:
-                                          AssetImage(ImageConstants.logo_tap),
-                                      fit: BoxFit.scaleDown),
+                        SizedBox(
+                          height: 100,
+                        ),
+                        Container(
+                          //color: BtnDisableColor,
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.all(Radius.circular(20)),
+                            color: BtnDisableColor,
+                          ),
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                                vertical: 30, horizontal: 20),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Container(
+                                  height: getProportionateScreenHeight(70),
+                                  width: getProportionateScreenHeight(60),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius:
+                                        BorderRadius.all(Radius.circular(10)),
+                                    image: DecorationImage(
+                                        image:
+                                            AssetImage(ImageConstants.logo_tap),
+                                        fit: BoxFit.scaleDown),
+                                  ),
                                 ),
-                              ),
-                              SizedBox(
-                                height: 10,
-                              ),
-                              TitleText(
-                                text: 'customer_reg_successfully_complete'.tr,
-                                textAlign: TextAlign.center,
-                                fontSize: 18,
-                                color: kPrimaryColor,
-                              ),
-                              SizedBox(
-                                height: 10,
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.all(20.0),
-                                child: TitleText(
-                                  text: 'customer_scrutiny_nid_msg'.tr,
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                TitleText(
+                                  text: 'customer_reg_successfully_complete'.tr,
                                   textAlign: TextAlign.center,
-                                  fontSize: 14,
+                                  fontSize: 18,
+                                  color: kPrimaryColor,
                                 ),
-                              ),
-                            ],
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.all(20.0),
+                                  child: TitleText(
+                                    text: 'customer_scrutiny_nid_msg'.tr,
+                                    textAlign: TextAlign.center,
+                                    fontSize: 14,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
