@@ -173,6 +173,27 @@ class TrnsRepo {
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
+  Future<Response> dpdcPostpaidSubmit(
+      {String notificationNumber,
+      String accountNumber,
+      String locationCode,
+      String billMonth,
+      String pin}) async {
+    var body = {
+      "locationCode": locationCode,
+      "billMonth": billMonth,
+      "accountNumber": accountNumber,
+      "notificationNumber": notificationNumber,
+      "pin": pin
+    };
+
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.postData(AppConstants.DPDCPostPaidSumbit, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
   String getUserMobile() {
     return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER) ?? "";
   }
@@ -185,19 +206,20 @@ class TrnsRepo {
     );
   }
 
-  Future<Response> DPDCDueFetch(
-      String locationCode, String billMonth, String accountNumber) async {
+  Future<Response> DPDCDueFetch(String locationCode, String billMonth,
+      String accountNumber, String notificationNumber) async {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
 
     var body = {
-      // "locationCode": locationCode,
-      "locationCode": 'F2',
-      // "billMonth": billMonth,
-      "billMonth": '202007',
-      "accountNumber": '35159718'
-      // "accountNumber": accountNumber
+      "locationCode": locationCode,
+      // "locationCode": 'F2',
+      "billMonth": billMonth,
+      // "billMonth": '202007',
+      // "accountNumber": '35159718'
+      "accountNumber": accountNumber,
+      "notificationNumber": notificationNumber,
     };
 
     return await apiClient.postData(AppConstants.DPDCBILL_CHECK, body,

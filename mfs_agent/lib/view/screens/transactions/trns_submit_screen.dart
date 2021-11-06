@@ -606,6 +606,11 @@ class TrnsSubmitScreen extends StatelessWidget {
       descText =
           // "৳ ${controller.amountTextController.text} টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
           "NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
+    else if (Get.parameters['trnsType'] ==
+        TrnsType.DPDCPostPaid.index.toString())
+      descText =
+          // "৳ ${controller.amountTextController.text} টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
+          "বিল পেমেন্ট সফলভাবে সম্পন্ন হয়েছে";
     else if (Get.parameters['trnsType'] == TrnsType.B2BREFUND.index.toString())
       descText =
           'আপনার ৳ ${controller.amountTextController.text} টাকার ই-মানি রিকুয়েস্ট সফলভাবে গৃহীত হয়েছে।';

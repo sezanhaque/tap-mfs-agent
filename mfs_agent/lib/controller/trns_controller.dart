@@ -10,7 +10,6 @@ import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/trns_repo.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/models/companyModel.dart';
 import 'package:mfs_agent/models/utilityModel.dart';
 import 'package:mfs_agent/util/app_constants.dart';
@@ -432,6 +431,8 @@ class TrnsController extends GetxController implements GetxService {
       descoPostPaidSubmit(that);
     } else if (trnsType == TrnsType.DESCOPrePaid.index) {
       descoPrePaidSubmit(that);
+    } else if (trnsType == TrnsType.DPDCPostPaid.index) {
+      dpdcPostpaidSubmit(that);
     }
   }
 
@@ -556,6 +557,39 @@ class TrnsController extends GetxController implements GetxService {
         notificationNumber: recipientPhoneNumberController.text,
         billNumber: customerNumberController.text,
         amount: amountTextController.text,
+        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+
+    if (response.statusCode == 200) {
+      var trxId = response.body['message'].toString().split('TxID')[1].trim();
+
+      var payload = {'trxId': trxId, 'charge': 0};
+      that.getSuccessDialog(this, payload);
+      // showSuccessDialogWithoutInfo(desc, this);
+    } else if (response.statusCode == 400) {
+      Get.back();
+      that.getErrorDialog(this, response.body['message']);
+      // ErrorMessage = 'something_went_wrong'.tr;
+    } else {
+      Get.back();
+      that.getErrorDialog(
+          this, 'Something went wrong. Please try again later.');
+    }
+
+    _isLoading = false;
+
+    update();
+  }
+
+  void dpdcPostpaidSubmit(TrnsSubmitScreen that) async {
+    // _isLoading = true;
+    that.getProcessingDialog();
+    update();
+
+    Response response = await trnsRepo.dpdcPostpaidSubmit(
+        notificationNumber: recipientPhoneNumberController.text,
+        accountNumber: customerNumberController.text,
+        locationCode: locationCodeController.text,
+        billMonth: billingMonthController.text,
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
     if (response.statusCode == 200) {
@@ -722,22 +756,31 @@ class TrnsController extends GetxController implements GetxService {
     isNextLoading = true;
     update();
     final DateTime now = DateTime.now();
-    String month = now.year.toString();
-    month += (now.month - 1).toString().length == 1
-        ? '0' + (now.month - 1).toString()
-        : now.month.toString();
+    // String month = now.year.toString();
+    // month += (now.month - 1).toString().length == 1
+    //     ? '0' + (now.month - 1).toString()
+    //     : now.month.toString();
+    var newDate = new DateTime(now.year, now.month - 1, now.day);
+    String month = newDate.year.toString();
+    month += newDate.month.toString().length == 1
+        ? '0' + newDate.month.toString()
+        : newDate.month.toString();
     billingMonthController.text = month;
-    Response response = await trnsRepo.DPDCDueFetch(locationCodeController.text,
-        billingMonthController.text, customerNumberController.text);
+    Response response = await trnsRepo.DPDCDueFetch(
+        locationCodeController.text,
+        billingMonthController.text,
+        customerNumberController.text,
+        recipientPhoneNumberController.text);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       var processedRes = jsonDecode(response.body["billAmount"]);
-      if (processedRes != '' && double.parse(processedRes) != 0) {
+      if (processedRes != '' && processedRes > 0) {
         amountTextController.text = (response.body["billAmount"]);
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
             int.parse(Get.parameters['trnsType'])));
       } else {
         showMessageDialog(
+            isDismissible: true,
             isError: false,
             bodyContent: Column(
               children: [

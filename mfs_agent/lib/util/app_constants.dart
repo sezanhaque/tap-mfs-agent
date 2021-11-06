@@ -113,6 +113,7 @@ class AppConstants {
   static const String DESCOPostPaidBILL_CHECK = "/desco_bill";
   static const String DESCOPostPaidSumbit = "/desco_postpaid";
   static const String DESCOPrePaidSumbit = "/desco_prepaid";
+  static const String DPDCPostPaidSumbit = "/dpdc_pay";
 
   static const String MINI_STATEMENT = "/mini_statement";
 
