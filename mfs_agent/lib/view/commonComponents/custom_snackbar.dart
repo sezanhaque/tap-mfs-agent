@@ -26,6 +26,7 @@ void showSnackBar(
     @required String message,
     @required int type,
     IconData icon = Icons.chevron_right,
+    SnackPosition position = SnackPosition.BOTTOM,
     Function onPressed}) {
   var backgroundColor;
 
@@ -50,6 +51,7 @@ void showSnackBar(
     borderRadius: 0,
     isDismissible: true,
     dismissDirection: SnackDismissDirection.HORIZONTAL,
+    snackPosition: position,
     mainButton: (onPressed != null)
         ? ElevatedButton(
             onPressed: onPressed,

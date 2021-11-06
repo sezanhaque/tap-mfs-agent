@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:mfs_agent/controller/localization_controller.dart';
 import 'package:mfs_agent/controller/user_status_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/screens/home/side_menu_list_item.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -31,8 +32,12 @@ class _SideMenuState extends State<SideMenu> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SizedBox(height: 50),
-                    SvgPicture.asset("assets/icons/tap_drawer_icon.svg"),
-                    SizedBox(height: 30),
+                    // SvgPicture.asset("assets/icons/tap_drawer_icon.svg"),
+                    SvgPicture.asset(
+                      ImageConstants.logo,
+                      height: 54.00,
+                    ),
+                    SizedBox(height: 10),
                     Text(
                       userStatusController.getUserName(),
                       style:
