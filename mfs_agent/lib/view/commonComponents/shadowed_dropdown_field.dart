@@ -15,6 +15,8 @@ class ShadowedDropDownField extends StatefulWidget {
   String value;
   Function validator;
   String formControlName;
+  Widget icon;
+
   ShadowedDropDownField({
     this.value,
     this.list,
@@ -27,6 +29,7 @@ class ShadowedDropDownField extends StatefulWidget {
     this.isError = false,
     this.formControlName,
     this.validator,
+    this.icon,
     Key key,
   }) : super(key: key);
 
@@ -49,6 +52,7 @@ class _ShadowedDropDownFieldState extends State<ShadowedDropDownField> {
             //keyboardAppearance: Brightness.dark,
             focusNode: widget.focusNode,
             style: TextFieldTextStyle,
+            icon: widget.icon,
             decoration: InputDecoration(
               filled: true,
               fillColor: TextFieldFillColor,
