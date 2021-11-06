@@ -6,9 +6,7 @@ import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
-import 'package:mfs_agent/view/commonComponents/confirm_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
@@ -60,28 +58,13 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
               child: FooterButton(
                 title: 'next'.tr,
                 onPress: () {
-                  //_showConfirmApply(context);
-                  //Navigator.pushNamed(context, '/sign-in');
-                  //Get.toNamed(RouteHelper.getSignInRoute());
                   if (userStatusController.agreedToTerms) {
-                    userStatusController.checkUserStatus().then((status) async {
-                      if (status.isSuccess) {
-                        if (userStatusController.shouldGoToRegistration)
-                          Get.dialog(
-                            ConfirmDialog(text: 'Agent not registered!'),
-                          );
-                        //todo remove the line below in the future builds
-                        //Get.toNamed(RouteHelper.getPinInputForRegRoute());
-                        else
-                          Get.offAllNamed(
-                            RouteHelper.getSignInRoute(
-                              userStatusController.mobileNumber.value,
-                            ),
-                          );
-                      } else {
-                        showCustomSnackBar(status.message);
-                      }
-                    });
+                    userStatusController.saveUserMno();
+                    Get.offAllNamed(
+                      RouteHelper.getSignInRoute(
+                        userStatusController.mobileNumber.value,
+                      ),
+                    );
                   }
                 },
               ),

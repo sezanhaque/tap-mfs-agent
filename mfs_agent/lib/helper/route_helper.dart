@@ -17,7 +17,6 @@ import 'package:mfs_agent/view/screens/auth/registration/reg_shop_camera_screen.
 import 'package:mfs_agent/view/screens/auth/registration/registration_complete_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/technical_error_screen.dart';
 import 'package:mfs_agent/view/screens/auth/sign-in/sign_in_screen.dart';
-import 'package:mfs_agent/view/screens/auth/usercheck/operator_selection_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/otp_input_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/terms_conditions_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/user_on_boarding_screen.dart';
@@ -58,7 +57,6 @@ class RouteHelper {
 
   static const String _userStatusMobileNumberInput =
       '/user-status-mobile-number-input';
-  static const String _operatorSelection = '/operator-selection';
   static const String _otpInput = '/otp-input';
   static const String _termsConditions = '/terms-conditions';
   static const String _signIn = '/sign-in';
@@ -136,8 +134,6 @@ class RouteHelper {
 
   static String getUserMobileNumberInputRoute() =>
       '$_userStatusMobileNumberInput';
-
-  static String getOperatorSelectionRoute() => '$_operatorSelection';
 
   static String getOtpInputRoute() => '$_otpInput';
 
@@ -273,10 +269,7 @@ class RouteHelper {
       name: _userStatusMobileNumberInput,
       page: () => UserStatusMobileNumberInputScreen(),
     ),
-    GetPage(
-      name: _operatorSelection,
-      page: () => OperatorSelectionScreen(),
-    ),
+
     GetPage(
       name: _otpInput,
       page: () => OtpInputScreen(),
