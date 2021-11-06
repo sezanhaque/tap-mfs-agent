@@ -20,6 +20,7 @@ import 'package:pin_code_fields/pin_code_fields.dart';
 
 class TrnsSubmitScreen extends StatelessWidget {
   TextEditingController pinCodeController = new TextEditingController(text: "");
+  String successMessage = '';
   Widget getTransactionSummary(controller) {
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
       return getNidTransactionSummary(controller);
@@ -69,12 +70,16 @@ class TrnsSubmitScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.B2BREFUND.index)) {
       return getB2bRefundInfoCells(controller, payload);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Institution.index)) {
+      return [Text(successMessage)];
     } else
       return [SizedBox.shrink()];
   }
 
   List<Widget> getNidTransactionAmountInfoCells(TrnsController controller) {
-    return [SizedBox.shrink()];
+    // return [SizedBox.shrink()];
+    return [Text(successMessage)];
     // return [
     //   Row(
     //     children: [
@@ -584,6 +589,9 @@ class TrnsSubmitScreen extends StatelessWidget {
 
   void getSuccessDialog(TrnsController controller, payload) {
     String descText = '';
+    successMessage = '';
+    if (payload.containsKey('message')) successMessage = payload['message'];
+
     if (Get.parameters['trnsType'] == TrnsType.CashIn.index.toString())
       descText =
           '৳ ${controller.amountTextController.text} টাকা ট্রান্সফার সফলভাবে সম্পন্ন হয়েছে';
@@ -592,10 +600,14 @@ class TrnsSubmitScreen extends StatelessWidget {
           "৳ ${controller.amountTextController.text} টাকার Insurance পেমেন্ট সফলভাবে গৃহীত হয়েছে";
     else if (Get.parameters['trnsType'] == TrnsType.NIDFees.index.toString())
       descText =
-          "৳ ${controller.amountTextController.text} টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
+          // "৳ ${controller.amountTextController.text} টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
+          "NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
     else if (Get.parameters['trnsType'] == TrnsType.B2BREFUND.index.toString())
       descText =
           'আপনার ৳ ${controller.amountTextController.text} টাকার ই-মানি রিকুয়েস্ট সফলভাবে গৃহীত হয়েছে।';
+    else if (Get.parameters['trnsType'] ==
+        TrnsType.Institution.index.toString())
+      descText = 'Tuition Fees সফলভাবে গৃহীত হয়েছে।';
     else if ((Get.parameters['trnsType'] ==
             TrnsType.DESCOPrePaid.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.DESCOPostPaid.index.toString()))
@@ -603,8 +615,8 @@ class TrnsSubmitScreen extends StatelessWidget {
           '৳ ${controller.amountTextController.text} টাকার বিল পেমেন্ট সফলভাবে সম্পন্ন হয়েছে।';
 
     showMessageDialog(
-        onClose: () => controller.backToHome(),
-        isDismissible: false,
+        // onClose: () => controller.backToHome(),
+        isDismissible: true,
         isError: false,
         isTrnsactionSuccess: true,
         bodyContent: Column(

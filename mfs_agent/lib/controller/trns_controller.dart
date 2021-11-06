@@ -455,7 +455,11 @@ class TrnsController extends GetxController implements GetxService {
       //     .split('. Paid')[0]);
       chargeAmount = 2.0;
 
-      var payload = {'trxId': trxId, 'charge': chargeAmount};
+      var payload = {
+        'trxId': trxId,
+        'charge': chargeAmount,
+        'message': response.body['message']
+      };
 
       await fetchBalance();
       Get.back();
@@ -653,7 +657,7 @@ class TrnsController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       ErrorMessage = '';
       // await checkBalanceAndFetchCharges();
-      that.getSuccessDialog(this, {});
+      that.getSuccessDialog(this, {'message': response.body['message']});
     } else if (response.statusCode == 400) {
       that.getErrorDialog(this, response.body['message']);
       // ErrorMessage = 'something_went_wrong'.tr;
