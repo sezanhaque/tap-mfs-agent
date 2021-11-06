@@ -151,7 +151,7 @@ class _SignInScreenState extends State<SignInScreen> {
                               ),
                               Container(
                                 height: getProportionateScreenHeight(70),
-                                width: getProportionateScreenHeight(60),
+                                width: getProportionateScreenHeight(70),
                                 decoration: BoxDecoration(
                                   color: Colors.white,
                                   borderRadius:
