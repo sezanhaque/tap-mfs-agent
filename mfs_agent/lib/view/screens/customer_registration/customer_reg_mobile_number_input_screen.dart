@@ -12,7 +12,7 @@ import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
-import 'package:mfs_agent/view/screens/customer_registration/customer_reg_operator_bottomsheet.dart';
+import 'package:mfs_agent/view/screens/customer_registration/operator_selector_bottomsheet.dart';
 
 class CustomerRegMobileNumberInputScreen extends StatelessWidget {
   CustomerRegMobileNumberInputScreen({Key key}) : super(key: key);
@@ -96,54 +96,50 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                     child: !onboardController.isLoading
                         ? FooterButton(
                             title: 'next'.tr,
-                            onPress: onboardController
-                                        .customerMobileNumber.value.length ==
-                                    11
+                            onPress: onboardController.isMobileNumberValid()
                                 ? () {
-                                    if (onboardController
-                                        .isMobileNumberValid()) {
-                                      onboardController.checkUserStatus().then(
-                                        (status) async {
-                                          if (status.isSuccess) {
-                                            switch (onboardController
-                                                .customerFlag) {
-                                              case CustomerStatus
-                                                  .ExistingWithKyc:
-                                                Get.dialog(
-                                                  ConfirmDialog(
-                                                    text:
-                                                        'number_already_used_message'
-                                                            .tr,
-                                                  ),
-                                                );
-                                                break;
-                                              case CustomerStatus
-                                                  .ExistingWithoutKyc:
-                                                showOperatorSelectorForCustomerOnboarding(
-                                                  onboardController,
-                                                );
-                                                break;
-                                              case CustomerStatus.NewUser:
-                                                showOperatorSelectorForCustomerOnboarding(
-                                                  onboardController,
-                                                );
-                                                break;
-                                              case CustomerStatus.Default:
-                                                showCustomSnackBar(
-                                                  'something_went_wrong'.tr,
-                                                  isError: true,
-                                                );
-                                                break;
-                                            }
-                                          } else {
-                                            showCustomSnackBar(
-                                              status.message,
-                                              isError: true,
-                                            );
+                                    onboardController.checkUserStatus().then(
+                                      (status) async {
+                                        if (status.isSuccess) {
+                                          switch (
+                                              onboardController.customerFlag) {
+                                            case CustomerStatus.ExistingWithKyc:
+                                              Get.dialog(
+                                                ConfirmDialog(
+                                                  text:
+                                                      'number_already_used_message'
+                                                          .tr,
+                                                ),
+                                              );
+                                              break;
+                                            case CustomerStatus
+                                                .ExistingWithoutKyc:
+                                              showOperatorSelectorBottomSheet(
+                                                null,
+                                                onboardController,
+                                              );
+                                              break;
+                                            case CustomerStatus.NewUser:
+                                              showOperatorSelectorBottomSheet(
+                                                null,
+                                                onboardController,
+                                              );
+                                              break;
+                                            case CustomerStatus.Default:
+                                              showCustomSnackBar(
+                                                'something_went_wrong'.tr,
+                                                isError: true,
+                                              );
+                                              break;
                                           }
-                                        },
-                                      );
-                                    }
+                                        } else {
+                                          showCustomSnackBar(
+                                            status.message,
+                                            isError: true,
+                                          );
+                                        }
+                                      },
+                                    );
                                   }
                                 : null,
                           )

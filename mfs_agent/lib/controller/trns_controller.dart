@@ -10,6 +10,7 @@ import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/trns_repo.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
+import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/models/companyModel.dart';
 import 'package:mfs_agent/models/utilityModel.dart';
 import 'package:mfs_agent/util/app_constants.dart';
@@ -848,9 +849,10 @@ class TrnsController extends GetxController implements GetxService {
         Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
             int.parse(Get.parameters['trnsType'])));
       }
-    } else {
-      showCustomSnackBar("user_not_found".tr);
     }
+    // else {
+    //   showCustomSnackBar("user_not_found".tr);
+    // }
     isNextLoading = false;
     update();
     return responseModel;

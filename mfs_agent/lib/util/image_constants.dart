@@ -2,6 +2,7 @@ class ImageConstants {
   static const String home_outlined = 'assets/icons/tap_home_outlined.svg';
   static const String home_solid = 'assets/icons/tap_home_solid.svg';
   static const String lock = 'assets/image/lock.png';
+  static const String logo = 'assets/icons/ic_logo.svg';
   static const String logo_tap = 'assets/image/tap_logo.png';
   static const String logo_tap_gif = 'assets/logo/tap_logo_gif.gif';
 
@@ -76,4 +77,5 @@ class ImageConstants {
   static const REQUEST_MONEY = "assets/icons/tap_request.svg";
   static const ARROW_LEFT_RED = "assets/icons/tap_arrow_left_red.svg";
   static const ARROW_RIGHT_GREEN = "assets/icons/tap_arrow_right_green.svg";
+  static const ARROW_DOWN_GREEN = "assets/icons/tap_arrow_down_green.svg";
 }

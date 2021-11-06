@@ -204,6 +204,11 @@ class ApiClient extends GetConnect implements GetxService {
           statusCode: 0,
           statusText:
               'Connection to API server failed due to internet connection');
+      showSnackBar(
+          title: 'no_internet'.tr,
+          message: 'no_internet_message'.tr,
+          type: SnackbarType.Warning.index,
+          position: SnackPosition.TOP);
     }
     return _response;
   }

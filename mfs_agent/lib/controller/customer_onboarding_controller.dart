@@ -43,7 +43,7 @@ class CustomerOnboardingController extends GetxController
   var nominee = "";
   var nomineeRelation = "";
 
-  CustomerStatus customerFlag;
+  CustomerStatus customerFlag = CustomerStatus.Default;
 
   var isCameraInProcess = false.obs;
   File nidFrontImageFile;
@@ -335,5 +335,44 @@ class CustomerOnboardingController extends GetxController
       return CustomerStatus.NewUser;
     else
       return CustomerStatus.Default;
+  }
+
+  void resetData() {
+    _isLoading = false;
+
+    customerMobileNumber = "".obs;
+    mobileNumberValidationError = "".obs;
+    shouldShowError = false.obs;
+    apiResponseMessage = ""; //to show api error while uploading photo
+    pin = "".obs;
+    obscurePin = true.obs;
+
+    mno = "";
+    customerFlag = CustomerStatus.Default;
+    otpReferenceId = "";
+
+    name = "";
+    gender = "Male";
+    occupation = "";
+    nominee = "";
+    nomineeRelation = "";
+
+    isCameraInProcess = false.obs;
+    nidFrontImageFile = null;
+    nidBackImageFile = null;
+    customerImageFile = null;
+    tradeLicenseImageFile = null;
+    tinImageFile = null;
+    shopImageFile = null;
+
+    isTlSelectedFromGallery = false.obs;
+    isTlSelectedFromCamera = false.obs;
+    isTinSelectedFromGallery = false.obs;
+    isTinSelectedFromCamera = false.obs;
+    isShopSelectedFromGallery = false.obs;
+    isShopSelectedFromCamera = false.obs;
+
+    nidInfoModel = null;
+    regOtherInfo = new RegOtherInfo();
   }
 }

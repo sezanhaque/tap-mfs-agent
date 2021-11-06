@@ -3,13 +3,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/user_status_controller.dart';
-import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
-import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
+import 'package:mfs_agent/view/commonComponents/confirm_dialog.dart';
+import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
+import 'package:mfs_agent/view/screens/customer_registration/operator_selector_bottomsheet.dart';
 
 class UserStatusMobileNumberInputScreen extends StatelessWidget {
   UserStatusMobileNumberInputScreen({Key key}) : super(key: key);
@@ -124,18 +125,34 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.only(
                         bottom: SizeConfig.screenHeight * FooterTextPadding),
-                    child: !Get.find<UserStatusController>().isLoading
+                    child: !userStatusController.isLoading
                         ? FooterButton(
                             title: 'next'.tr,
-                            onPress: userStatusController
-                                        .mobileNumber.value.length ==
-                                    11
+                            onPress: userStatusController.isMobileNumberValid()
                                 ? () {
-                                    if (Get.find<UserStatusController>()
-                                        .isMobileNumberValid()) {
-                                      Get.toNamed(RouteHelper
-                                          .getOperatorSelectionRoute());
-                                    }
+                                    userStatusController.checkUserStatus().then(
+                                      (status) async {
+                                        if (status.isSuccess) {
+                                          if (userStatusController
+                                              .shouldGoToRegistration)
+                                            Get.dialog(
+                                              ConfirmDialog(
+                                                  text:
+                                                      'Agent not registered!'),
+                                            );
+                                          //todo remove the line below in the future builds
+                                          //Get.toNamed(RouteHelper.getPinInputForRegRoute());
+                                          else {
+                                            showOperatorSelectorBottomSheet(
+                                              userStatusController,
+                                              null,
+                                            );
+                                          }
+                                        } else {
+                                          showCustomSnackBar(status.message);
+                                        }
+                                      },
+                                    );
                                   }
                                 : null,
                           )
