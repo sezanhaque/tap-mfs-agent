@@ -619,8 +619,8 @@ class TrnsSubmitScreen extends StatelessWidget {
           '৳ ${controller.amountTextController.text} টাকার বিল পেমেন্ট সফলভাবে সম্পন্ন হয়েছে।';
 
     showMessageDialog(
-        // onClose: () => controller.backToHome(),
-        isDismissible: true,
+        onClose: () => controller.backToHome(),
+        isDismissible: false,
         isError: false,
         isTrnsactionSuccess: true,
         bodyContent: Column(
