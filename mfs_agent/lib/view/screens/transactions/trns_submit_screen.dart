@@ -125,7 +125,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                     enableCopy: true),
                 SpaceHorizontalMedium(),
                 InfoCell(
-                    title: "সময়",
+                    title: "time".tr,
                     text: DateTime.now().hour.toString() +
                         ':' +
                         DateTime.now().minute.toString()),
@@ -135,21 +135,21 @@ class TrnsSubmitScreen extends StatelessWidget {
       Row(
         children: [
           InfoCell(
-              title: "অ্যামাউণ্ট",
+              title: "amount".tr,
               text: "৳ ${controller.amountTextController.text}"),
           SpaceHorizontalMedium(),
-          InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
+          InfoCell(title: "commission".tr, text: "৳ " + (charge).toString()),
         ],
       ),
       Row(
         children: [
           InfoCell(
-              title: "টোটাল অ্যামাউণ্ট",
+              title: "charge".tr,
               text:
                   "৳ ${double.parse(controller.amountTextController.text) - charge}"),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: "নতুন ব্যালেন্স",
+              title: "new_balance".tr,
               text: "৳ " + (balance).toStringAsFixed(2)),
         ],
       ),
@@ -175,7 +175,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                     enableCopy: true),
                 SpaceHorizontalMedium(),
                 InfoCell(
-                    title: "সময়",
+                    title: "time".tr,
                     text: DateTime.now().hour.toString() +
                         ':' +
                         DateTime.now().minute.toString()),
@@ -185,23 +185,26 @@ class TrnsSubmitScreen extends StatelessWidget {
       Row(
         children: [
           InfoCell(
-              title: "অ্যামাউণ্ট",
+              title: "amount".tr,
               text: "৳ ${controller.amountTextController.text}"),
           SpaceHorizontalMedium(),
           // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
           InfoCell(
-              title: "কমিশন", text: controller.chargeAmount.toStringAsFixed(2)),
+              title: "commission".tr,
+              text: controller.chargeAmount.toStringAsFixed(2)),
         ],
       ),
       Row(
         children: [
           InfoCell(
-              title: "টোটাল অ্যামাউণ্ট",
+              // title: "টোটাল অ্যামাউণ্ট",
+              title: "charge".tr,
               text:
                   "৳ ${double.parse(controller.amountTextController.text) - controller.chargeAmount}"),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: "বর্তমান ব্যালেন্স",
+              title: payload != null ? "current_balance".tr : "new_balance".tr,
+              // title: "বর্তমান ব্যালেন্স",
               text: "৳ " + (controller.walletBanance).toStringAsFixed(2)),
         ],
       ),
@@ -220,7 +223,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                     enableCopy: true),
                 SpaceHorizontalMedium(),
                 InfoCell(
-                    title: "সময়",
+                    title: "time".tr,
                     text: DateTime.now().hour.toString() +
                         ':' +
                         DateTime.now().minute.toString()),
@@ -230,21 +233,21 @@ class TrnsSubmitScreen extends StatelessWidget {
       Row(
         children: [
           InfoCell(
-              title: "অ্যামাউণ্ট",
+              title: "amount".tr,
               text: "৳ ${controller.amountTextController.text}"),
           SpaceHorizontalMedium(),
           // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
-          InfoCell(title: "কমিশন", text: "  -  "),
+          InfoCell(title: "commission".tr, text: "  -  "),
         ],
       ),
       Row(
         children: [
           InfoCell(
-              title: "টোটাল অ্যামাউণ্ট",
+              title: "charge".tr,
               text: "৳ ${double.parse(controller.amountTextController.text)}"),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: "বর্তমান ব্যালেন্স",
+              title: payload != null ? "current_balance".tr : "new_balance".tr,
               text: "৳ " + (controller.walletBanance).toStringAsFixed(2)),
         ],
       ),
@@ -263,7 +266,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                     enableCopy: true),
                 SpaceHorizontalMedium(),
                 InfoCell(
-                    title: "সময়",
+                    title: "time".tr,
                     text: DateTime.now().hour.toString() +
                         ':' +
                         DateTime.now().minute.toString()),
@@ -273,23 +276,24 @@ class TrnsSubmitScreen extends StatelessWidget {
       Row(
         children: [
           InfoCell(
-              title: "অ্যামাউণ্ট",
+              title: "amount".tr,
               text: "৳ ${controller.amountTextController.text}"),
           SpaceHorizontalMedium(),
           // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
           InfoCell(
-              title: "কমিশন", text: controller.chargeAmount.toStringAsFixed(2)),
+              title: "commission".tr,
+              text: controller.chargeAmount.toStringAsFixed(2)),
         ],
       ),
       Row(
         children: [
           InfoCell(
-              title: "টোটাল অ্যামাউণ্ট",
+              title: "charge".tr,
               text:
                   "৳ ${double.parse(controller.amountTextController.text) - controller.chargeAmount}"),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: "বর্তমান ব্যালেন্স",
+              title: payload != null ? "current_balance".tr : "new_balance".tr,
               text: "৳ " + (controller.walletBanance).toStringAsFixed(2)),
         ],
       ),
@@ -307,7 +311,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                     enableCopy: true),
                 SpaceHorizontalMedium(),
                 InfoCell(
-                    title: "সময়",
+                    title: "time".tr,
                     text: DateTime.now().hour.toString() +
                         ':' +
                         DateTime.now().minute.toString()),
@@ -317,21 +321,21 @@ class TrnsSubmitScreen extends StatelessWidget {
       Row(
         children: [
           InfoCell(
-              title: "অ্যামাউণ্ট",
+              title: "amount".tr,
               text: "৳ ${controller.amountTextController.text}"),
           SpaceHorizontalMedium(),
           // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
-          InfoCell(title: "কমিশন", text: "  -  "),
+          InfoCell(title: "commission".tr, text: "  -  "),
         ],
       ),
       Row(
         children: [
           InfoCell(
-              title: "টোটাল অ্যামাউণ্ট",
+              title: "charge".tr,
               text: "৳ ${double.parse(controller.amountTextController.text)}"),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: "বর্তমান ব্যালেন্স",
+              title: payload != null ? "current_balance".tr : "new_balance".tr,
               text: "৳ " + (controller.walletBanance).toStringAsFixed(2)),
         ],
       ),
@@ -350,7 +354,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                     enableCopy: true),
                 SpaceHorizontalMedium(),
                 InfoCell(
-                    title: "সময়",
+                    title: "time".tr,
                     text: DateTime.now().hour.toString() +
                         ':' +
                         DateTime.now().minute.toString()),
@@ -360,21 +364,21 @@ class TrnsSubmitScreen extends StatelessWidget {
       Row(
         children: [
           InfoCell(
-              title: "অ্যামাউণ্ট",
+              title: "amount".tr,
               text: "৳ ${controller.amountTextController.text}"),
           SpaceHorizontalMedium(),
           // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
-          InfoCell(title: "কমিশন", text: "  -  "),
+          InfoCell(title: "commission".tr, text: "  -  "),
         ],
       ),
       Row(
         children: [
           InfoCell(
-              title: "টোটাল অ্যামাউণ্ট",
+              title: "charge".tr,
               text: "৳ ${double.parse(controller.amountTextController.text)}"),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: "বর্তমান ব্যালেন্স",
+              title: payload != null ? "current_balance".tr : "new_balance".tr,
               text: "৳ " + (controller.walletBanance).toStringAsFixed(2)),
         ],
       ),

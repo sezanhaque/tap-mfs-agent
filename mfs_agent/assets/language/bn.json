@@ -127,6 +127,8 @@
   "trade_license_photocopy": "ট্রেড লাইসেন্স এর ফটোকপি",
   "nid_fees": "NID Fees",
   "current_balance": "বর্তমান ব্যালেন্স",
+  "new_balance": "নতুন ব্যালেন্স",
+
   "billing_information": "Billing Information",
   "correction_type": "Correction Type",
   "notification_number": "Notification Number",
@@ -230,6 +232,7 @@
   "last_date_of_payment": "Last Date of Payment",
   "energy_cost": "Energy Cost",
   "charges": "charges",
+  "charge":"চার্জ",
   "demand_charge": "Demand Charge",
   "meter_rent": "Meter Rent",
   "vat": "Vat",
@@ -247,6 +250,9 @@
   "today": "আজ",
   "nominee_empty_error": "Please enter nominee name!",
   "nominee_relation_empty_error": "Please enter relation with nominee!",
-  "dso_error_text" : "আপনার এজেন্ট নাম্বারটি কোন ডিএসও নাম্বারের সাথে সংযুক্ত নয়। অনুগ্রহ করে ডিস্ট্রিবিউটরের সাথে যোগাযোগ করুন।"
-
+  "dso_error_text" : "আপনার এজেন্ট নাম্বারটি কোন ডিএসও নাম্বারের সাথে সংযুক্ত নয়। অনুগ্রহ করে ডিস্ট্রিবিউটরের সাথে যোগাযোগ করুন।",
+  "amount": "অ্যামাউণ্ট",
+  "back": "Back",
+  "commission" :"কমিশন",
+  "time": "সময়"
 }

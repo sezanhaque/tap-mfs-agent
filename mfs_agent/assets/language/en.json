@@ -128,7 +128,8 @@
   "passport_photo": "এক কপি পাসপোর্ট সাইজ ছবি",
   "trade_license_photocopy": "ট্রেড লাইসেন্স এর ফটোকপি",
   "nid_fees": "NID Fees",
-  "current_balance": "বর্তমান ব্যালেন্স",
+  "current_balance": "Current balance",
+  "new_balance": "New balance",
   "billing_information": "Billing Information",
   "correction_type": "Correction Type",
   "notification_number": "Notification Number",
@@ -232,6 +233,8 @@
   "last_date_of_payment": "Last Date of Payment",
   "energy_cost": "Energy Cost",
   "charges": "charges",
+  "charge":"Charge",
+
   "demand_charge": "Demand Charge",
   "meter_rent": "Meter Rent",
   "vat": "Vat",
@@ -253,6 +256,8 @@
   "dso_error_text": "Your agent number is not connected with any DSO number. Please communicate with your distributor.",
   "not_available": "This feature is currently not available.",
   "coming_soon": "Stay tuned for updates.",
-  "back": "Back"
-
+  "back": "Back",
+  "amount": "Amount",
+  "commission" :"commission",
+  "time": "Time"
 }
