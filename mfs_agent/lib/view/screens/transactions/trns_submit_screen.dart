@@ -5,8 +5,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/trns_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/models/fees_and_charges_model.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
@@ -14,12 +16,15 @@ import 'package:mfs_agent/view/clonedWidgets/slide_to_confirm.dart';
 import 'package:mfs_agent/view/commonComponents/card.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
+import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/info_cell.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class TrnsSubmitScreen extends StatelessWidget {
   TextEditingController pinCodeController = new TextEditingController(text: "");
+  FeesAndChargesModel feesAndCharges = new FeesAndChargesModel();
+
   String successMessage = '';
   Widget getTransactionSummary(controller) {
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
@@ -107,14 +112,14 @@ class TrnsSubmitScreen extends StatelessWidget {
 
   List<Widget> getCashInTransactionAmountInfoCells(
       TrnsController controller, payload) {
-    double charge = controller.chargeAmount;
+    // double charge = controller.chargeAmount;
     // double charge =
     //     (payload != null ? payload['charge'] : controller.chargeAmount);
-    double balance = payload != null
-        ? controller.walletBanance
-        : (controller.walletBanance -
-            double.parse(controller.amountTextController.text) +
-            charge);
+    // double balance = payload != null
+    //     ? controller.walletBanance
+    //     : (controller.walletBanance -
+    //         double.parse(controller.amountTextController.text) +
+    //         charge);
     return [
       payload != null
           ? Row(
@@ -136,9 +141,11 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           InfoCell(
               title: "amount".tr,
-              text: "৳ ${controller.amountTextController.text}"),
+              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
-          InfoCell(title: "commission".tr, text: "৳ " + (charge).toString()),
+          InfoCell(
+              title: "commission".tr,
+              text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
         ],
       ),
       Row(
@@ -146,11 +153,11 @@ class TrnsSubmitScreen extends StatelessWidget {
           InfoCell(
               title: "charge".tr,
               text:
-                  "৳ ${double.parse(controller.amountTextController.text) - charge}"),
+                  "৳ ${feesAndCharges.ChargeAmount != null ? feesAndCharges.ChargeAmount.toStringAsFixed(2) : 0}"),
           SpaceHorizontalMedium(),
           InfoCell(
               title: "new_balance".tr,
-              text: "৳ " + (balance).toStringAsFixed(2)),
+              text: "৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}"),
         ],
       ),
     ];
@@ -277,12 +284,12 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           InfoCell(
               title: "amount".tr,
-              text: "৳ ${controller.amountTextController.text}"),
+              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
           // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
           InfoCell(
               title: "commission".tr,
-              text: controller.chargeAmount.toStringAsFixed(2)),
+              text: feesAndCharges.CommissionAmount.toStringAsFixed(2)),
         ],
       ),
       Row(
@@ -290,7 +297,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           InfoCell(
               title: "charge".tr,
               text:
-                  "৳ ${double.parse(controller.amountTextController.text) - controller.chargeAmount}"),
+                  "৳ ${feesAndCharges.ChargeAmount == null ? 0 : feesAndCharges.ChargeAmount.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
           InfoCell(
               title: payload != null ? "current_balance".tr : "new_balance".tr,
@@ -680,7 +687,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         WillPopScope(
           onWillPop: () {
             Get.back();
-            resetThisPage(controller);
+            // resetThisPage(controller);
             controller.update();
           },
           child: AppDialog(
@@ -720,7 +727,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                     GestureDetector(
                       onTap: () {
                         Get.back();
-                        resetThisPage(controller);
+                        // resetThisPage(controller);
                         controller.update();
                       },
                       child: CardWrap(
@@ -748,6 +755,24 @@ class TrnsSubmitScreen extends StatelessWidget {
         barrierDismissible: false);
   }
 
+  void sufficientBalanceCheck() {
+    String code = '';
+
+    TrnsController controller = Get.find<TrnsController>();
+    controller.fetchFeesAndCharges(code).then((response) {
+      feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
+      if (feesAndCharges.HasSufficientBalance) {
+        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else {
+        showSnackBar(
+            message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+      }
+    }).catchError((error) {
+      print(error);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -756,7 +781,7 @@ class TrnsSubmitScreen extends StatelessWidget {
       TrnsController controller = Get.find<TrnsController>();
       resetThisPage(controller);
       controller.isLoading = true;
-      controller.checkBalanceAndFetchCharges(setLoading: true);
+      controller.checkBalanceAndFetchCharges(setLoading: true, screen: this);
     }, builder: (controller) {
       return Scaffold(
         bottomNavigationBar: Padding(

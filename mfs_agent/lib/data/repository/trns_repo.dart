@@ -304,4 +304,26 @@ class TrnsRepo {
       headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'},
     );
   }
+
+  Future<Response> fetchFeesAndCharges(
+      {int ChannelId = 4,
+      String FromUserNumber = null,
+      String ToUserNumber,
+      String TransactionType,
+      double Amount}) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+
+    var body = {
+      "ChannelId": ChannelId,
+      "FromUserNumber": FromUserNumber == null ? phonenumber : FromUserNumber,
+      "ToUserNumber": ToUserNumber,
+      "TransactionType": TransactionType,
+      "Amount": Amount
+    };
+
+    return await apiClient.postData(AppConstants.GETFEESANDCHARGES, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
 }
