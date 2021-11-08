@@ -206,7 +206,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
   }
 
   void gotoNextScreen(TrnsController controller) {
-    controller.checkBalanceAndFetchCharges();
+    // controller.checkBalanceAndFetchCharges(setLoading: false);
     controller.ErrorMessage = '';
     controller.pinValid = false;
     if (int.parse(Get.parameters['trnsType']) == TrnsType.DESCOPrePaid.index) {
