@@ -11,6 +11,7 @@ import 'package:mfs_agent/data/repository/trns_repo.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/models/companyModel.dart';
+import 'package:mfs_agent/models/fees_and_charges_model.dart';
 import 'package:mfs_agent/models/utilityModel.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/dimensions.dart';
@@ -147,51 +148,52 @@ class TrnsController extends GetxController implements GetxService {
   //   update();
   // }
 
-  Future<ResponseModel> checkBalanceAndFetchCharges({setLoading = true}) async {
+  Future<ResponseModel> checkBalanceAndFetchCharges(
+      {setLoading = true, TrnsSubmitScreen screen}) async {
     if (!isLoading && setLoading) isLoading = true;
     String transactionType = '';
-    if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
-      transactionType = 'NID';
-    } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.CashIn.index)) {
+    // if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
+    //   transactionType = 'NID';
+    // } else
+    if ((int.parse(Get.parameters['trnsType']) == TrnsType.CashIn.index)) {
       transactionType = 'DP';
-    } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.Insurance.index)) {
-      transactionType = 'NID';
-    } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.DPDCPostPaid.index)) {
-      transactionType = 'DPDC';
-    } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.DESCOPrePaid.index)) {
-      transactionType = 'DESPR';
-    } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.DESCOPostPaid.index)) {
-      transactionType = 'DESCO';
-    } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.B2BREFUND.index)) {
-      transactionType = 'PAY';
-    } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.Insurance.index)) {
-      transactionType = selectedCompany.code;
-    } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.Insurance.index)) {
-      transactionType = selectedCompany.code;
     }
-    List<Response> responses = await Future.wait([
-      trnsRepo.balanceCheck(),
-      // trnsRepo.getPaymentCharge(
-      //     transactionType: transactionType,
-      //     toUserNumber: recipientPhoneNumberController.text,
-      //     amount: amountTextController.text != ''
-      //         ? double.parse(amountTextController.text)
-      //         : null)
-      // amount: 333)
-    ]);
+    // else if ((int.parse(Get.parameters['trnsType']) ==
+    //     TrnsType.Insurance.index)) {
+    //   transactionType = 'NID';
+    // } else if ((int.parse(Get.parameters['trnsType']) ==
+    //     TrnsType.DPDCPostPaid.index)) {
+    //   transactionType = 'DPDC';
+    // } else if ((int.parse(Get.parameters['trnsType']) ==
+    //     TrnsType.DESCOPrePaid.index)) {
+    //   transactionType = 'DESPR';
+    // } else if ((int.parse(Get.parameters['trnsType']) ==
+    //     TrnsType.DESCOPostPaid.index)) {
+    //   transactionType = 'DESCO';
+    // } else if ((int.parse(Get.parameters['trnsType']) ==
+    //     TrnsType.B2BREFUND.index)) {
+    //   transactionType = 'PAY';
+    // } else if ((int.parse(Get.parameters['trnsType']) ==
+    //     TrnsType.Insurance.index)) {
+    //   transactionType = selectedCompany.code;
+    // } else if ((int.parse(Get.parameters['trnsType']) ==
+    //     TrnsType.Insurance.index)) {
+    //   transactionType = selectedCompany.code;
+    // }
+    var actions = [trnsRepo.balanceCheck()];
+    if (transactionType != '') {
+      actions.add(fetchFeesAndCharges(transactionType));
+    }
+    List<Response> responses = await Future.wait(actions);
     if (responses.any((element) => element.statusCode != 200)) {
       ErrorMessage = 'something_went_wrong'.tr;
     } else {
       ErrorMessage = '';
       walletBanance = double.parse(responses[0].body["currentBalance"]);
+      if (responses.length > 1 && screen != null)
+        screen.feesAndCharges =
+            new FeesAndChargesModel.fromJson(responses[1].body);
+
       // chargeAmount = double.parse(responses[1].body["chargeAmount"]);
       chargeAmount = 2.0;
     }
@@ -265,6 +267,15 @@ class TrnsController extends GetxController implements GetxService {
 
   Future<Response> fetchConfigData() {
     return trnsRepo.fetchConfigData();
+  }
+
+  Future<Response> fetchFeesAndCharges(code) {
+    return trnsRepo.fetchFeesAndCharges(
+        ToUserNumber: recipientPhoneNumberController.text,
+        TransactionType: code,
+        Amount: amountTextController.text == ''
+            ? null
+            : double.parse(amountTextController.text));
   }
 
   Future<ResponseModel> initializeAmountInputScreen() async {
@@ -648,12 +659,12 @@ class TrnsController extends GetxController implements GetxService {
     // _isLoading = true;
     that.getProcessingDialog();
     update();
-    await checkBalanceAndFetchCharges();
+    await checkBalanceAndFetchCharges(screen: that);
     Response response = await trnsRepo.cashinSubmit(
         amount: double.parse(amountTextController.text),
         recipientNumber: recipientPhoneNumberController.text,
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
-    Get.back();
+
     if (response.statusCode == 200) {
       var trxId = response.body['message'].toString().split('TxID:')[1].trim();
       var chargeAmount = double.parse(response.body['message']
@@ -663,11 +674,14 @@ class TrnsController extends GetxController implements GetxService {
 
       var payload = {'trxId': trxId, 'charge': chargeAmount};
       await fetchBalance();
+      Get.back();
       that.getSuccessDialog(this, payload);
     } else if (response.statusCode == 400) {
+      Get.back();
       that.getErrorDialog(this, response.body['message']);
       // ErrorMessage = 'something_went_wrong'.tr;
     } else {
+      Get.back();
       that.getErrorDialog(
           this, 'Something went wrong. Please try again later.');
     }
@@ -715,9 +729,9 @@ class TrnsController extends GetxController implements GetxService {
             int.parse(Get.parameters['trnsType'])));
       } else if (Get.parameters['trnsType'] ==
           TrnsType.CashIn.index.toString()) {
-        checkUserStatus();
-        // Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-        //     int.parse(Get.parameters['trnsType'])));
+        // checkUserStatus();
+        Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+            int.parse(Get.parameters['trnsType'])));
       } else if (Get.parameters['trnsType'] ==
           TrnsType.Institution.index.toString()) {
         Get.toNamed(RouteHelper.getTrnsSubmitScreen(

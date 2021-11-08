@@ -9,12 +9,14 @@ import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/models/configDataModel.dart';
+import 'package:mfs_agent/models/fees_and_charges_model.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/amount_tag.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
+import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
@@ -25,6 +27,7 @@ class TrnsAmountInputScreen extends StatefulWidget {
 
 class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
   var amountFocusNode = new FocusNode();
+  FeesAndChargesModel feesAndCharges = new FeesAndChargesModel();
   ConfigDataModel configData = new ConfigDataModel();
   Widget nidHeaderInfo() => Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -163,10 +166,30 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
               footerBgColor: ErrorColor,
               footerWidgetOnTap: () => Get.back());
         } else {
-          Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-              int.parse(Get.parameters['trnsType'])));
+          if (int.parse(Get.parameters['trnsType']) == TrnsType.CashIn.index) {
+            sufficientBalanceCheck(code);
+          } else {
+            Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+                int.parse(Get.parameters['trnsType'])));
+          }
         }
       }
+    });
+  }
+
+  void sufficientBalanceCheck(String code) {
+    TrnsController controller = Get.find<TrnsController>();
+    controller.fetchFeesAndCharges(code).then((response) {
+      feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
+      if (feesAndCharges.HasSufficientBalance) {
+        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else {
+        showSnackBar(
+            message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+      }
+    }).catchError((error) {
+      print(error);
     });
   }
 
