@@ -241,17 +241,20 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           InfoCell(
               title: "amount".tr,
-              text: "৳ ${controller.amountTextController.text}"),
+              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
           // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
-          InfoCell(title: "commission".tr, text: "  -  "),
+          InfoCell(
+              title: "commission".tr,
+              text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
         ],
       ),
       Row(
         children: [
           InfoCell(
               title: "charge".tr,
-              text: "৳ ${double.parse(controller.amountTextController.text)}"),
+              text:
+                  "৳ ${feesAndCharges.ChargeAmount == null ? 0 : feesAndCharges.ChargeAmount.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
           InfoCell(
               title: payload != null ? "current_balance".tr : "new_balance".tr,

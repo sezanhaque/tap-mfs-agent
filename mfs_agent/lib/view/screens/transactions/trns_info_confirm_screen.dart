@@ -344,21 +344,9 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       sufficientBalanceCheck('DESPR');
-      // controller.isNextLoading = true;
-      // controller.update();
-      // await controller.checkBalanceAndFetchCharges(
-      //     setLoading: false, screen: this);
-      // controller.isNextLoading = false;
-      // controller.update();
-      // if (controller.walletBanance >=
-      //     (double.parse(controller.amountTextController.text) -
-      //         controller.chargeAmount)) {
-      //   Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-      //       int.parse(Get.parameters['trnsType'])));
-      // } else {
-      //   showSnackBar(
-      //       message: 'Insufficient Balance', type: SnackbarType.Failed.index);
-      // }
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DPDCPostPaid.index)) {
+      sufficientBalanceCheck('DPDC');
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.NIDFees.index)) {
       controller.isNextLoading = true;

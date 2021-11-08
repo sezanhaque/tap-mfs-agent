@@ -161,11 +161,11 @@ class TrnsController extends GetxController implements GetxService {
     // else if ((int.parse(Get.parameters['trnsType']) ==
     //     TrnsType.Insurance.index)) {
     //   transactionType = 'NID';
-    // } else if ((int.parse(Get.parameters['trnsType']) ==
-    //     TrnsType.DPDCPostPaid.index)) {
-    //   transactionType = 'DPDC';
     // }
     else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DPDCPostPaid.index)) {
+      transactionType = 'DPDC';
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       transactionType = 'DESPR';
     } else if ((int.parse(Get.parameters['trnsType']) ==
@@ -606,7 +606,7 @@ class TrnsController extends GetxController implements GetxService {
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
     if (response.statusCode == 200) {
-      var trxId = response.body['message'].toString().split('TxID')[1].trim();
+      var trxId = response.body['message'].toString().split('TxID:')[1].trim();
 
       var payload = {'trxId': trxId, 'charge': 0};
       Get.back();
