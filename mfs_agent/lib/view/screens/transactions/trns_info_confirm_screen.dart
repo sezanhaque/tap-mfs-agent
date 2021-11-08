@@ -340,20 +340,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     TrnsController controller = Get.find<TrnsController>();
     if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPostPaid.index)) {
-      controller.isNextLoading = true;
-      controller.update();
-      await controller.checkBalanceAndFetchCharges(setLoading: false);
-      controller.isNextLoading = false;
-      controller.update();
-      if (controller.walletBanance >=
-          (double.parse(controller.amountTextController.text) -
-              controller.chargeAmount)) {
-        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-            int.parse(Get.parameters['trnsType'])));
-      } else {
-        showSnackBar(
-            message: 'Insufficient Balance', type: SnackbarType.Failed.index);
-      }
+      sufficientBalanceCheck('DESCO');
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       sufficientBalanceCheck('DESPR');
