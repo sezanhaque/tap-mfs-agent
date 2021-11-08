@@ -112,7 +112,7 @@ class TrnsSubmitScreen extends StatelessWidget {
 
   List<Widget> getCashInTransactionAmountInfoCells(
       TrnsController controller, payload) {
-    double charge = controller.chargeAmount;
+    // double charge = controller.chargeAmount;
     // double charge =
     //     (payload != null ? payload['charge'] : controller.chargeAmount);
     // double balance = payload != null
@@ -284,12 +284,12 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           InfoCell(
               title: "amount".tr,
-              text: "৳ ${controller.amountTextController.text}"),
+              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
           // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
           InfoCell(
               title: "commission".tr,
-              text: controller.chargeAmount.toStringAsFixed(2)),
+              text: feesAndCharges.CommissionAmount.toStringAsFixed(2)),
         ],
       ),
       Row(
@@ -297,7 +297,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           InfoCell(
               title: "charge".tr,
               text:
-                  "৳ ${double.parse(controller.amountTextController.text) - controller.chargeAmount}"),
+                  "৳ ${feesAndCharges.ChargeAmount == null ? 0 : feesAndCharges.ChargeAmount.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
           InfoCell(
               title: payload != null ? "current_balance".tr : "new_balance".tr,

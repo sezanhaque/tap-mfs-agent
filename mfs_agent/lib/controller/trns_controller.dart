@@ -149,7 +149,7 @@ class TrnsController extends GetxController implements GetxService {
   // }
 
   Future<ResponseModel> checkBalanceAndFetchCharges(
-      {setLoading = true, TrnsSubmitScreen screen}) async {
+      {setLoading = true, screen}) async {
     if (!isLoading && setLoading) isLoading = true;
     String transactionType = '';
     // if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
@@ -164,10 +164,12 @@ class TrnsController extends GetxController implements GetxService {
     // } else if ((int.parse(Get.parameters['trnsType']) ==
     //     TrnsType.DPDCPostPaid.index)) {
     //   transactionType = 'DPDC';
-    // } else if ((int.parse(Get.parameters['trnsType']) ==
-    //     TrnsType.DESCOPrePaid.index)) {
-    //   transactionType = 'DESPR';
-    // } else if ((int.parse(Get.parameters['trnsType']) ==
+    // }
+    else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DESCOPrePaid.index)) {
+      transactionType = 'DESPR';
+    }
+    // else if ((int.parse(Get.parameters['trnsType']) ==
     //     TrnsType.DESCOPostPaid.index)) {
     //   transactionType = 'DESCO';
     // } else if ((int.parse(Get.parameters['trnsType']) ==
@@ -570,7 +572,8 @@ class TrnsController extends GetxController implements GetxService {
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
     if (response.statusCode == 200) {
-      var trxId = response.body['message'].toString().split('TxID')[1].trim();
+     
+      var trxId = response.body['message'].toString().split('TxID#')[1].trim();
 
       var payload = {'trxId': trxId, 'charge': 0};
       Get.back();
