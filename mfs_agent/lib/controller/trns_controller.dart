@@ -477,6 +477,7 @@ class TrnsController extends GetxController implements GetxService {
       Get.back();
       that.getSuccessDialog(this, payload);
     } else if (response.statusCode == 400) {
+      Get.back();
       that.getErrorDialog(this, response.body['message']);
       // ErrorMessage = 'something_went_wrong'.tr;
     } else {
@@ -540,7 +541,7 @@ class TrnsController extends GetxController implements GetxService {
 
     if (response.statusCode == 200) {
       var trxId = response.body['message'].toString().split('TxID#')[1].trim();
-
+      Get.back();
       var payload = {'trxId': trxId, 'charge': 0};
       that.getSuccessDialog(this, payload);
       // showSuccessDialogWithoutInfo(desc, this);
@@ -574,6 +575,7 @@ class TrnsController extends GetxController implements GetxService {
       var trxId = response.body['message'].toString().split('TxID')[1].trim();
 
       var payload = {'trxId': trxId, 'charge': 0};
+      Get.back();
       that.getSuccessDialog(this, payload);
       // showSuccessDialogWithoutInfo(desc, this);
     } else if (response.statusCode == 400) {
@@ -607,6 +609,7 @@ class TrnsController extends GetxController implements GetxService {
       var trxId = response.body['message'].toString().split('TxID')[1].trim();
 
       var payload = {'trxId': trxId, 'charge': 0};
+      Get.back();
       that.getSuccessDialog(this, payload);
       // showSuccessDialogWithoutInfo(desc, this);
     } else if (response.statusCode == 400) {
@@ -638,6 +641,7 @@ class TrnsController extends GetxController implements GetxService {
       var trxId = response.body['message'].toString().split('TxID#')[1].trim();
 
       var payload = {'trxId': trxId, 'charge': 0};
+      Get.back();
       that.getSuccessDialog(this, payload);
       // showSuccessDialogWithoutInfo(desc, this);
     } else if (response.statusCode == 400) {
@@ -701,15 +705,18 @@ class TrnsController extends GetxController implements GetxService {
         correctionType: selectedCorrectionType.id,
         notificationNumber: recipientPhoneNumberController.text,
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
-    Get.back();
+
     if (response.statusCode == 200) {
+      Get.back();
       ErrorMessage = '';
       // await checkBalanceAndFetchCharges();
       that.getSuccessDialog(this, {'message': response.body['message']});
     } else if (response.statusCode == 400) {
+      Get.back();
       that.getErrorDialog(this, response.body['message']);
       // ErrorMessage = 'something_went_wrong'.tr;
     } else {
+      Get.back();
       that.getErrorDialog(
           this, 'Something went wrong. Please try again later.');
     }

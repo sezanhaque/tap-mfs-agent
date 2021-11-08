@@ -272,7 +272,7 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                           },
                         ),
                         SizedBox(
-                          height: 15,
+                          height: 25,
                         ),
                       ],
                     ),

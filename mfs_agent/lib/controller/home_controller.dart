@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/home_repo.dart';
+import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 
 class HomeController extends GetxController implements GetxService {
   final HomeRepo homeRepo;
@@ -33,12 +35,22 @@ class HomeController extends GetxController implements GetxService {
   }
 
   Future<void> viewBalance() async {
-    if (!showBalance.value) await checkBalance();
     if (!showBalance.value) {
-      showBalance.value = !showBalance.value;
-      Future.delayed(const Duration(milliseconds: 5000), () {
+      Response response = await homeRepo.balanceCheck();
+      if (response.statusCode == 200) {
+        availableBalance.value = response.body["currentBalance"];
         showBalance.value = !showBalance.value;
-      });
+        Future.delayed(const Duration(milliseconds: 5000), () {
+          showBalance.value = !showBalance.value;
+        });
+      } else {
+        showBalance.value = false;
+        showSnackBar(
+            title: "no_internet".tr,
+            message: "no_internet_message".tr,
+            type: SnackbarType.Warning.index,
+            position: SnackPosition.TOP);
+      }
     }
   }
 
