@@ -186,9 +186,7 @@ class TrnsController extends GetxController implements GetxService {
     }
     List<Response> responses = await Future.wait(actions);
     if (responses.any((element) => element.statusCode != 200)) {
-      ErrorMessage = 'something_went_wrong'.tr;
     } else {
-      ErrorMessage = '';
       walletBanance = double.parse(responses[0].body["currentBalance"]);
       if (responses.length > 1 && screen != null)
         screen.feesAndCharges =
@@ -663,20 +661,16 @@ class TrnsController extends GetxController implements GetxService {
     // _isLoading = true;
     that.getProcessingDialog();
     update();
-    await checkBalanceAndFetchCharges(screen: that);
+    // await checkBalanceAndFetchCharges(screen: that);
     Response response = await trnsRepo.cashinSubmit(
         amount: double.parse(amountTextController.text),
         recipientNumber: recipientPhoneNumberController.text,
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
-
+    // {message: An amount of Tk. 1000.0 deposited from 8801812345238.Your current balance is Tk. 78197.0. Fees: Received TK. 0.41 Paid TK. 1000.0. TxID: 4602ff2b-d3b1-46af-85da-89ebcea00fd7}
     if (response.statusCode == 200) {
       var trxId = response.body['message'].toString().split('TxID:')[1].trim();
-      var chargeAmount = double.parse(response.body['message']
-          .toString()
-          .split('Received TK.')[1]
-          .split('. Paid')[0]);
 
-      var payload = {'trxId': trxId, 'charge': chargeAmount};
+      var payload = {'trxId': trxId, 'charge': 0};
       await fetchBalance();
       Get.back();
       that.getSuccessDialog(this, payload);
@@ -736,9 +730,9 @@ class TrnsController extends GetxController implements GetxService {
             int.parse(Get.parameters['trnsType'])));
       } else if (Get.parameters['trnsType'] ==
           TrnsType.CashIn.index.toString()) {
-        // checkUserStatus();
-        Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-            int.parse(Get.parameters['trnsType'])));
+        checkUserStatus();
+        // Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+        //     int.parse(Get.parameters['trnsType'])));
       } else if (Get.parameters['trnsType'] ==
           TrnsType.Institution.index.toString()) {
         Get.toNamed(RouteHelper.getTrnsSubmitScreen(

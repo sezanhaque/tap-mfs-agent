@@ -127,8 +127,11 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
   void checkInputRange(String code) {
     TrnsController controller = Get.find<TrnsController>();
     List<ConfigDataModel> configDataList = [];
-
+    controller.isNextLoading = true;
+    controller.update();
     controller.fetchConfigData().then((response) {
+      controller.isNextLoading = false;
+      controller.update();
       if (response.statusCode == 200) {
         List<ConfigDataModel>.from(response.body['featuresConfigList'].map((e) {
           configDataList.add(new ConfigDataModel.fromJson(e));
@@ -174,12 +177,19 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
           }
         }
       }
+    }).catchError((value) {
+      controller.isNextLoading = false;
+      controller.update();
     });
   }
 
   void sufficientBalanceCheck(String code) {
     TrnsController controller = Get.find<TrnsController>();
+    controller.isNextLoading = true;
+    controller.update();
     controller.fetchFeesAndCharges(code).then((response) {
+      controller.isNextLoading = false;
+      controller.update();
       feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
       if (feesAndCharges.HasSufficientBalance) {
         Get.toNamed(RouteHelper.getTrnsSubmitScreen(
@@ -189,6 +199,8 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
             message: 'Insufficient Funds', type: SnackbarType.Failed.index);
       }
     }).catchError((error) {
+      controller.isNextLoading = false;
+      controller.update();
       print(error);
     });
   }
@@ -208,9 +220,10 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.Insurance.index) {
       checkInputRange('INS');
-    } else
+    } else {
       Get.toNamed(RouteHelper.getTrnsSubmitScreen(
           int.parse(Get.parameters['trnsType'])));
+    }
   }
 
   List<double> amounts = [100, 200, 1000, 5000];
@@ -227,14 +240,17 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
             Padding(
               padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
-              child: FooterButton(
-                title: 'next'.tr,
-                onPress: controller.amountTextController.text == ""
-                    ? null
-                    : () {
-                        gotoNextScreen(controller);
-                      },
-              ),
+              child: controller.isNextLoading
+                  ? Container(
+                      child: Center(
+                        child: CircularProgressIndicator(),
+                      ),
+                    )
+                  : FooterButton(
+                      title: 'next'.tr,
+                      onPress: controller.amountTextController.text == ""
+                          ? null
+                          : () => gotoNextScreen(controller)),
             ),
           ],
         ),

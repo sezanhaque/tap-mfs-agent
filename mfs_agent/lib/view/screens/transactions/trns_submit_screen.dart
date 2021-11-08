@@ -115,11 +115,11 @@ class TrnsSubmitScreen extends StatelessWidget {
     double charge = controller.chargeAmount;
     // double charge =
     //     (payload != null ? payload['charge'] : controller.chargeAmount);
-    double balance = payload != null
-        ? controller.walletBanance
-        : (controller.walletBanance -
-            double.parse(controller.amountTextController.text) +
-            charge);
+    // double balance = payload != null
+    //     ? controller.walletBanance
+    //     : (controller.walletBanance -
+    //         double.parse(controller.amountTextController.text) +
+    //         charge);
     return [
       payload != null
           ? Row(
@@ -143,7 +143,9 @@ class TrnsSubmitScreen extends StatelessWidget {
               title: "amount".tr,
               text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
-          InfoCell(title: "commission".tr, text: "৳ " + (charge).toString()),
+          InfoCell(
+              title: "commission".tr,
+              text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
         ],
       ),
       Row(
