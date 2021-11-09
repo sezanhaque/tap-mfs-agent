@@ -25,108 +25,91 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
       child: GetBuilder<CustomerOnboardingController>(
         builder: (onboardController) {
           return Scaffold(
+            resizeToAvoidBottomInset: true,
             appBar: CustomAppBar(
               title: 'customer_registration'.tr,
               timesToBack: 2,
               actionButtons: [],
             ),
-            resizeToAvoidBottomInset: false,
-            bottomNavigationBar: BottomWidget(
-              children: [
-                Padding(
-                  padding: EdgeInsets.only(
-                      bottom: SizeConfig.screenHeight * FooterTextPadding),
-                  child: Column(
-                    children: [
-                      FooterButton(
+            body: Container(
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: AppLeftPadding,
+                  right: AppRightPadding,
+                  top: 20,
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Column(
+                      children: [
+                        Text(
+                          'other_info'.tr,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w300,
+                            //color: SubTextColor,
+                          ),
+                        ),
+                        SizedBox(
+                          height: 15,
+                        ),
+                        ShadowedTextField(
+                          hintText: 'name'.tr,
+                          inputFormatters: <TextInputFormatter>[
+                            FilteringTextInputFormatter.allow(
+                                RegExp(r'[a-zA-Z.]')),
+                          ],
+                          keyboardType: TextInputType.name,
+                          onChange: (value) {
+                            onboardController.name = value;
+                          },
+                        ),
+                        SizedBox(
+                          height: 15,
+                        ),
+                        ShadowedDropDownField(
+                          icon: SvgIcon(
+                            iconpath: ImageConstants.ARROW_DOWN_GREEN,
+                            color: PrimaryColor,
+                            height: 16,
+                          ),
+                          //value: onboardController.gender,
+                          list: onboardController.getGenderList(),
+                          hintText: 'gender'.tr,
+                          keyboardType: TextInputType.name,
+                          onChange: (value) {
+                            onboardController.gender = value;
+                          },
+                        ),
+                        SizedBox(
+                          height: 15,
+                        ),
+                        ShadowedTextField(
+                          hintText: 'occupation'.tr,
+                          keyboardType: TextInputType.name,
+                          onChange: (value) {
+                            onboardController.occupation = value;
+                          },
+                        ),
+                        SizedBox(
+                          height: 15,
+                        ),
+                      ],
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(
+                          bottom: SizeConfig.screenHeight * FooterTextPadding),
+                      child: FooterButton(
                         title: 'next'.tr,
                         onPress: () {
                           registerCustomer(onboardController);
                         },
                       ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            body: WillPopScope(
-              onWillPop: () async {
-                Get.close(2);
-                return false;
-              },
-              child: SingleChildScrollView(
-                child: Container(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SizedBox(
-                        height: 20,
-                      ),
-                      Padding(
-                        padding: EdgeInsets.only(
-                          left: AppLeftPadding,
-                          right: AppRightPadding,
-                        ),
-                        child: Column(
-                          children: [
-                            Text(
-                              'other_info'.tr,
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w300,
-                                //color: SubTextColor,
-                              ),
-                            ),
-                            SizedBox(
-                              height: 15,
-                            ),
-                            ShadowedTextField(
-                              hintText: 'name'.tr,
-                              inputFormatters: <TextInputFormatter>[
-                                FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z.]')),
-                              ],
-                              keyboardType: TextInputType.name,
-                              onChange: (value) {
-                                onboardController.name = value;
-                              },
-                            ),
-                            SizedBox(
-                              height: 15,
-                            ),
-                            ShadowedDropDownField(
-                              icon: SvgIcon(
-                                iconpath: ImageConstants.ARROW_DOWN_GREEN,
-                                color: PrimaryColor,
-                                height: 16,
-                              ),
-                              //value: onboardController.gender,
-                              list: onboardController.getGenderList(),
-                              hintText: 'gender'.tr,
-                              keyboardType: TextInputType.name,
-                              onChange: (value) {
-                                onboardController.gender = value;
-                              },
-                            ),
-                            SizedBox(
-                              height: 15,
-                            ),
-                            ShadowedTextField(
-                              hintText: 'occupation'.tr,
-                              keyboardType: TextInputType.name,
-                              onChange: (value) {
-                                onboardController.occupation = value;
-                              },
-                            ),
-                            SizedBox(
-                              height: 15,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),

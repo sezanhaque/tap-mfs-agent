@@ -7,6 +7,7 @@ import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/models/fees_and_charges_model.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
@@ -18,6 +19,8 @@ import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
 class TrnsInfoConfirmScreen extends StatelessWidget {
+  FeesAndChargesModel feesAndCharges = new FeesAndChargesModel();
+
   List<Widget> companyHeaderInfo(TrnsController controller) => [
         Text(
           "to".tr + ': ',
@@ -311,40 +314,39 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     return "billing_information".tr;
   }
 
+  void sufficientBalanceCheck(String code) {
+    TrnsController controller = Get.find<TrnsController>();
+    controller.isNextLoading = true;
+    controller.update();
+    controller.fetchFeesAndCharges(code).then((response) {
+      controller.isNextLoading = false;
+      controller.update();
+      feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
+      if (feesAndCharges.HasSufficientBalance) {
+        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else {
+        showSnackBar(
+            message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+      }
+    }).catchError((error) {
+      controller.isNextLoading = false;
+      controller.update();
+      print(error);
+    });
+  }
+
   Future<void> onNext() async {
     TrnsController controller = Get.find<TrnsController>();
     if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPostPaid.index)) {
-      controller.isNextLoading = true;
-      controller.update();
-      await controller.checkBalanceAndFetchCharges(setLoading: false);
-      controller.isNextLoading = false;
-      controller.update();
-      if (controller.walletBanance >=
-          (double.parse(controller.amountTextController.text) -
-              controller.chargeAmount)) {
-        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-            int.parse(Get.parameters['trnsType'])));
-      } else {
-        showSnackBar(
-            message: 'Insufficient Balance', type: SnackbarType.Failed.index);
-      }
+      sufficientBalanceCheck('DESCO');
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
-      controller.isNextLoading = true;
-      controller.update();
-      await controller.checkBalanceAndFetchCharges(setLoading: false);
-      controller.isNextLoading = false;
-      controller.update();
-      if (controller.walletBanance >=
-          (double.parse(controller.amountTextController.text) -
-              controller.chargeAmount)) {
-        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-            int.parse(Get.parameters['trnsType'])));
-      } else {
-        showSnackBar(
-            message: 'Insufficient Balance', type: SnackbarType.Failed.index);
-      }
+      sufficientBalanceCheck('DESPR');
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DPDCPostPaid.index)) {
+      sufficientBalanceCheck('DPDC');
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.NIDFees.index)) {
       controller.isNextLoading = true;

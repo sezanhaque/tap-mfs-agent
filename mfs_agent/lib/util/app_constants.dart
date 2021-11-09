@@ -3,7 +3,7 @@ import 'package:mfs_agent/data/model/response/language_model.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 
 class AppConstants {
-  static const bool isProduction = false;
+  static const bool isProduction = true;
   static const String APP_NAME = 'tap Agent';
 
   static const String BASE_URL = isProduction
@@ -114,6 +114,8 @@ class AppConstants {
   static const String DESCOPostPaidSumbit = "/desco_postpaid";
   static const String DESCOPrePaidSumbit = "/desco_prepaid";
   static const String DPDCPostPaidSumbit = "/dpdc_pay";
+  static const String GETFEESANDCHARGES =
+      "/GetFeesAndChargesWithCommissionDetail";
 
   static const String MINI_STATEMENT = "/mini_statement";
 

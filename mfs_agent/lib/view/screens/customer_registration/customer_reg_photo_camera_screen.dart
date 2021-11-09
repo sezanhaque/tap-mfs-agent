@@ -31,7 +31,7 @@ class _CustomerRegPhotoCameraScreenState
   Future<void> _initializeControllerFuture;
   int selectedCamera = 0; //getting the back camera
 
-  int _initialOriginX = 250;
+  int _initialOriginX = 280;
   int _initialOriginY = 180;
   int _initialWidth = 700;
   int _initialHeight = 700;
@@ -261,7 +261,7 @@ class _CustomerRegPhotoCameraScreenState
           );
         } else {
           _initialOriginX = 180;
-          _initialOriginY = 250;
+          _initialOriginY = 270;
           _initialWidth = 700;
           _initialHeight = 700;
 

@@ -9,12 +9,14 @@ import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/models/configDataModel.dart';
+import 'package:mfs_agent/models/fees_and_charges_model.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/amount_tag.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
+import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
@@ -25,6 +27,7 @@ class TrnsAmountInputScreen extends StatefulWidget {
 
 class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
   var amountFocusNode = new FocusNode();
+  FeesAndChargesModel feesAndCharges = new FeesAndChargesModel();
   ConfigDataModel configData = new ConfigDataModel();
   Widget nidHeaderInfo() => Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -124,8 +127,11 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
   void checkInputRange(String code) {
     TrnsController controller = Get.find<TrnsController>();
     List<ConfigDataModel> configDataList = [];
-
+    controller.isNextLoading = true;
+    controller.update();
     controller.fetchConfigData().then((response) {
+      controller.isNextLoading = false;
+      controller.update();
       if (response.statusCode == 200) {
         List<ConfigDataModel>.from(response.body['featuresConfigList'].map((e) {
           configDataList.add(new ConfigDataModel.fromJson(e));
@@ -163,15 +169,48 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
               footerBgColor: ErrorColor,
               footerWidgetOnTap: () => Get.back());
         } else {
-          Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-              int.parse(Get.parameters['trnsType'])));
+          if (int.parse(Get.parameters['trnsType']) == TrnsType.CashIn.index) {
+            sufficientBalanceCheck(code);
+          }
+          if (int.parse(Get.parameters['trnsType']) ==
+              TrnsType.Insurance.index) {
+            sufficientBalanceCheck(code);
+          } else {
+            Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+                int.parse(Get.parameters['trnsType'])));
+          }
         }
       }
+    }).catchError((value) {
+      controller.isNextLoading = false;
+      controller.update();
+    });
+  }
+
+  void sufficientBalanceCheck(String code) {
+    TrnsController controller = Get.find<TrnsController>();
+    controller.isNextLoading = true;
+    controller.update();
+    controller.fetchFeesAndCharges(code).then((response) {
+      controller.isNextLoading = false;
+      controller.update();
+      feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
+      if (feesAndCharges.HasSufficientBalance) {
+        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else {
+        showSnackBar(
+            message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+      }
+    }).catchError((error) {
+      controller.isNextLoading = false;
+      controller.update();
+      print(error);
     });
   }
 
   void gotoNextScreen(TrnsController controller) {
-    controller.checkBalanceAndFetchCharges();
+    // controller.checkBalanceAndFetchCharges(setLoading: false);
     controller.ErrorMessage = '';
     controller.pinValid = false;
     if (int.parse(Get.parameters['trnsType']) == TrnsType.DESCOPrePaid.index) {
@@ -185,9 +224,10 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.Insurance.index) {
       checkInputRange('INS');
-    } else
+    } else {
       Get.toNamed(RouteHelper.getTrnsSubmitScreen(
           int.parse(Get.parameters['trnsType'])));
+    }
   }
 
   List<double> amounts = [100, 200, 1000, 5000];
@@ -204,14 +244,17 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
             Padding(
               padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
-              child: FooterButton(
-                title: 'next'.tr,
-                onPress: controller.amountTextController.text == ""
-                    ? null
-                    : () {
-                        gotoNextScreen(controller);
-                      },
-              ),
+              child: controller.isNextLoading
+                  ? Container(
+                      child: Center(
+                        child: CircularProgressIndicator(),
+                      ),
+                    )
+                  : FooterButton(
+                      title: 'next'.tr,
+                      onPress: controller.amountTextController.text == ""
+                          ? null
+                          : () => gotoNextScreen(controller)),
             ),
           ],
         ),
