@@ -60,7 +60,7 @@ class CustomerOnboardingController extends GetxController
   var isShopSelectedFromGallery = false.obs;
   var isShopSelectedFromCamera = false.obs;
 
-  NidInfoModel nidInfoModel;
+  NidInfoModel nidInfoModel = new NidInfoModel();
   RegOtherInfo regOtherInfo = new RegOtherInfo();
 
   Future<ResponseModel> checkUserStatus() async {
