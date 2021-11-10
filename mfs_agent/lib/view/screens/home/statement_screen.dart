@@ -45,7 +45,7 @@ class StatementPage extends StatelessWidget {
         Clipboard.setData(ClipboardData(text: item.txCode));
         showSnackBar(
             message: 'transaction_number_copied'.tr,
-            type: ResponseMessageType.Information.index.toString());
+            type: SnackbarType.Information.index);
       },
       child: Container(
         // padding: EdgeInsets.symmetric(vertical: 13),
@@ -86,13 +86,13 @@ class StatementPage extends StatelessWidget {
                   Text(
                     userName,
                     style: TextStyle(
-                        fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                        fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL + 1,
                         color: SubTextColor),
                   ),
                   Text(
                     'Txn No: ' + item.txCode,
                     style: TextStyle(
-                        fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                        fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL + 1,
                         color: SubTextColor),
                   ),
                 ],
@@ -104,6 +104,7 @@ class StatementPage extends StatelessWidget {
                 Text(
                   '৳${item.amount.toStringAsFixed(2)}',
                   style: TextStyle(
+                    fontSize: Dimensions.FONT_SIZE_DEFAULT,
                     color:
                         item.actionType == 'CREDIT' ? PrimaryColor : ErrorColor,
                   ),

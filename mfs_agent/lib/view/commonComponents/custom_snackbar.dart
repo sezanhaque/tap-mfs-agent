@@ -5,8 +5,7 @@ import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 
 void showCustomSnackBar(String message, {bool isError = true}) {
-  if (message == null || message.isBlank)
-    message = " ";
+  if (message == null || message.isBlank) message = " ";
 
   Get.showSnackbar(
     GetBar(
@@ -25,20 +24,21 @@ void showCustomSnackBar(String message, {bool isError = true}) {
 void showSnackBar(
     {String title,
     @required String message,
-    @required String type,
+    @required int type,
     IconData icon = Icons.chevron_right,
+    SnackPosition position = SnackPosition.BOTTOM,
     Function onPressed}) {
   var backgroundColor;
 
   if (message == null || message.isBlank) message = " ";
 
-  if (type == ResponseMessageType.Success.index.toString()) {
+  if (type == SnackbarType.Success.index) {
     backgroundColor = PrimaryColor;
-  } else if (type == ResponseMessageType.Information.index.toString()) {
+  } else if (type == SnackbarType.Information.index) {
     backgroundColor = Blue500;
-  } else if (type == ResponseMessageType.Warning.index.toString()) {
+  } else if (type == SnackbarType.Warning.index) {
     backgroundColor = Yellow400;
-  } else if (type == ResponseMessageType.Failed.index.toString()) {
+  } else if (type == SnackbarType.Failed.index) {
     backgroundColor = ErrorColor;
   }
 
@@ -51,6 +51,7 @@ void showSnackBar(
     borderRadius: 0,
     isDismissible: true,
     dismissDirection: SnackDismissDirection.HORIZONTAL,
+    snackPosition: position,
     mainButton: (onPressed != null)
         ? ElevatedButton(
             onPressed: onPressed,

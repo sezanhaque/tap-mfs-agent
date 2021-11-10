@@ -184,13 +184,12 @@ class CardBody extends StatelessWidget {
             text != null
                 ? Column(
                     children: [
-                      SizedBox(
-                        height: 15,
-                      ),
+                      SpaceVerticalSmall(),
                       Text(
                         text,
-                        style:
-                            TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                        maxLines: 1,
+                        softWrap: false,
+                        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                         textAlign: TextAlign.center,
                       ),
                     ],

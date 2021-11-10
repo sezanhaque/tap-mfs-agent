@@ -58,6 +58,11 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+      statusBarColor: Colors.green,
+      statusBarBrightness: Brightness.light,
+      statusBarIconBrightness: Brightness.light
+    ));
     Get.find<RegistrationController>().cameras = cameras;
     Get.find<CustomerOnboardingController>().cameras = cameras;
     return GetBuilder<ThemeController>(

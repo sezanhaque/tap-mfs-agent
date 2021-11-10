@@ -15,15 +15,22 @@ class AppDialog extends StatelessWidget {
   final Widget bottomWidget;
   final EdgeInsets padding;
   final bool isDismissible;
+  final bool isTrnsactionSuccess;
 
   AppDialog(
       {this.onClose,
       this.child,
       this.bottomWidget,
+      this.isTrnsactionSuccess = false,
       this.padding = const EdgeInsets.all(10),
       this.isDismissible = true});
   // LayoutBuilder(
   // builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
+  EdgeInsetsGeometry getPadding() {
+    return this.isTrnsactionSuccess
+        ? const EdgeInsets.only(top: 28.0, bottom: 70)
+        : const EdgeInsets.only(top: 28.0, bottom: 51);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +58,7 @@ class AppDialog extends StatelessWidget {
                 : SizedBox.shrink(),
             Padding(
               padding: bottomWidget != null
-                  ? const EdgeInsets.only(top: 28.0, bottom: 51)
+                  ? getPadding()
                   : const EdgeInsets.only(top: 28.0, bottom: 0),
               child: Container(
                 child: SingleChildScrollView(
@@ -75,7 +82,7 @@ class AppDialog extends StatelessWidget {
                           borderRadius: BorderRadius.only(
                               bottomLeft: Radius.circular(100),
                               bottomRight: Radius.circular(100))),
-                      height: 51,
+                      height: this.isTrnsactionSuccess ? 70 : 51,
                       width: double.maxFinite,
                       child: bottomWidget,
                     )
@@ -201,6 +208,7 @@ void showMessageDialog(
     Widget bodyContent,
     bool isDismissible = false,
     Widget footerContent,
+    bool isTrnsactionSuccess = false,
     Function footerWidgetOnTap,
     String bodyIcon,
     Function onClose = null}) {
@@ -214,6 +222,7 @@ void showMessageDialog(
       WillPopScope(
         onWillPop: () => onClose != null ? onClose() : {Get.back()},
         child: AppDialog(
+          isTrnsactionSuccess: isTrnsactionSuccess,
           isDismissible: isDismissible,
           padding: EdgeInsets.only(top: 10),
           bottomWidget: footerContent != null
@@ -223,7 +232,6 @@ void showMessageDialog(
                       : Get.back(),
                   child: CardWrap(
                       cardWidth: double.maxFinite,
-                      cardHeight: 51,
                       color: footerBgColor,
                       child: Container(
                         child: Center(

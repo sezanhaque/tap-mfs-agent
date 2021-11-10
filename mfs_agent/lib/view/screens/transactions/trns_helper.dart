@@ -7,7 +7,6 @@ enum TrnsType {
   Institution,
   Insurance,
   Utilities,
-  DescoPrepaid,
   DPDCPostPaid,
   DESCOPrePaid,
   DESCOPostPaid,

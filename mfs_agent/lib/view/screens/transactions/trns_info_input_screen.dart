@@ -27,11 +27,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           "nid_fees".tr,
           style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
         ),
-        Container(
-          child: Image(
-              image: AssetImage(ImageConstants.nid),
-              height: 23,
-              fit: BoxFit.fitHeight),
+        SvgPicture.asset(
+          ImageConstants.nidSvg,
+          height: 23,
+          fit: BoxFit.fitHeight,
+          color: PrimaryColor,
         ),
       ];
 
@@ -353,7 +353,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     children: BillUserType.values
                         .map((e) => ShadowedRadioButton(
                               width: ((lconstraints.maxWidth) / 2) - 12.5,
-                              leadingImagePath: ImageConstants.nid,
+                              leadingImagePath: e.index == 0
+                                  ? ImageConstants.USER
+                                  : ImageConstants.USERS,
                               text: e.toString().split('.')[1],
                               value: e.index,
                               groupValue: controller.selectedBillUserType,
@@ -607,9 +609,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         appBar: CustomAppBar(
           title: getTrnsAppBarTitle(
               transactionType: int.parse(Get.parameters['trnsType']),
-              overWriteTitle: controller.selectedCompany != null
-                  ? controller.selectedCompany.description
-                  : ''),
+              overWriteTitle: controller.companyAppBarTitle()),
         ),
         body: controller.isLoading
             ? Container(
@@ -647,7 +647,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     )
                   : FooterButton(
                       title: 'next'.tr,
-                      onPress: () => controller.gotoNextScreen()),
+                      onPress: controller.isLoading
+                          ? null
+                          : () => controller.gotoNextScreen()),
             ),
           ],
         ),

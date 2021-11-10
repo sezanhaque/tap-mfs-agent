@@ -1,21 +1,26 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/trns_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/models/fees_and_charges_model.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/card.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
+import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
 class TrnsInfoConfirmScreen extends StatelessWidget {
+  FeesAndChargesModel feesAndCharges = new FeesAndChargesModel();
+
   List<Widget> companyHeaderInfo(TrnsController controller) => [
         Text(
           "to".tr + ': ',
@@ -41,11 +46,12 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
         ),
         Container(
-          child: Image(
-              image: AssetImage(ImageConstants.nid),
-              height: 23,
-              fit: BoxFit.fitHeight),
-        ),
+            child: SvgPicture.asset(
+          ImageConstants.nidSvg,
+          height: 23,
+          fit: BoxFit.fitHeight,
+          color: PrimaryColor,
+        )),
       ];
 
   Widget getHeaderInfo(controller) {
@@ -138,6 +144,13 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
   }
 
   Widget DESCOPreSummaryInfo(TrnsController controller) {
+    if (controller.descoBreakdown == '') return SizedBox.shrink();
+    int idx = controller.descoBreakdown.indexOf(":");
+    List parts = [
+      controller.descoBreakdown.substring(0, idx).trim(),
+      controller.descoBreakdown.substring(idx + 1).trim()
+    ][1]
+        .split(';');
     return Column(
       children: [
         CardWrap(
@@ -154,29 +167,12 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                       fontSize: Dimensions.FONT_SIZE_SMALL,
                       color: PrimaryColor),
                 ),
-                Text(
-                  "energy_cost".tr +
-                      ": ${controller.locationCodeController.text}",
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                ),
-                Text(
-                  "charges".tr + ": ${controller.locationCodeController.text}",
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                ),
-                Text(
-                  "demand_charge".tr +
-                      ": ${controller.locationCodeController.text}",
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                ),
-                Text(
-                  "meter_rent".tr +
-                      ": ${controller.locationCodeController.text}",
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                ),
-                Text(
-                  "vat".tr + ": ${controller.locationCodeController.text}",
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                ),
+                ...parts.map(
+                  (e) => Text(
+                    e.trim(),
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
+                )
               ],
             ),
           ),
@@ -202,19 +198,19 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                       ": ${controller.customerNumberController.text}",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
-                Text(
-                  "meter_no".tr +
-                      " ${controller.customerNumberController.text}",
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                ),
+                // Text(
+                //   "meter_no".tr +
+                //       " ${controller.customerNumberController.text}",
+                //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                // ),
                 Text(
                   "bill_due".tr + ": ৳${controller.amountTextController.text}",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
-                Text(
-                  "last_date_of_payment".tr + ": 11/12/2021",
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                ),
+                // Text(
+                //   "last_date_of_payment".tr + ": 11/12/2021",
+                //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                // ),
               ],
             ),
           ),
@@ -318,59 +314,135 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     return "billing_information".tr;
   }
 
+  void sufficientBalanceCheck(String code) {
+    TrnsController controller = Get.find<TrnsController>();
+    controller.isNextLoading = true;
+    controller.update();
+    controller.fetchFeesAndCharges(code).then((response) {
+      controller.isNextLoading = false;
+      controller.update();
+      feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
+      if (feesAndCharges.HasSufficientBalance) {
+        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else {
+        showSnackBar(
+            message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+      }
+    }).catchError((error) {
+      controller.isNextLoading = false;
+      controller.update();
+      print(error);
+    });
+  }
+
+  Future<void> onNext() async {
+    TrnsController controller = Get.find<TrnsController>();
+    if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DESCOPostPaid.index)) {
+      sufficientBalanceCheck('DESCO');
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DESCOPrePaid.index)) {
+      sufficientBalanceCheck('DESPR');
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DPDCPostPaid.index)) {
+      sufficientBalanceCheck('DPDC');
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.NIDFees.index)) {
+      controller.isNextLoading = true;
+      controller.update();
+      await controller.checkBalanceAndFetchCharges(setLoading: false);
+      controller.isNextLoading = false;
+      controller.update();
+      if (controller.walletBanance >=
+          (double.parse(controller.amountTextController.text != ''
+                  ? controller.amountTextController.text
+                  : '0.0') -
+              controller.chargeAmount)) {
+        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else {
+        showSnackBar(
+            message: 'Insufficient Balance', type: SnackbarType.Failed.index);
+      }
+    } else {
+      Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+          int.parse(Get.parameters['trnsType'])));
+    }
+  }
+
+  bool isUiReady = true;
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    return SafeArea(child: GetBuilder<TrnsController>(builder: (controller) {
+    return SafeArea(
+        child: GetBuilder<TrnsController>(initState: (_) async {
+      TrnsController controller = Get.find<TrnsController>();
+      controller.descoBreakdown = '';
+      if (int.parse(Get.parameters['trnsType']) ==
+          TrnsType.DESCOPrePaid.index) {
+        controller.isLoading = true;
+
+        controller.fetchDescoPrepaidConfirmationBreakdown();
+      } else {
+        controller.isLoading = false;
+      }
+    }, builder: (controller) {
       return Scaffold(
         bottomNavigationBar: BottomWidget(
           children: [
             Padding(
               padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
-              child: FooterButton(
-                title: 'pay_bill'.tr,
-                onPress: () {
-                  Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-                      int.parse(Get.parameters['trnsType'])));
-                },
-              ),
+              child: controller.isNextLoading
+                  ? Container(
+                      child: Center(
+                        child: CircularProgressIndicator(),
+                      ),
+                    )
+                  : FooterButton(
+                      title: 'pay_bill'.tr,
+                      onPress: controller.isLoading ? null : () => onNext()),
             ),
           ],
         ),
         appBar: CustomAppBar(
             title: getTrnsAppBarTitle(
                 transactionType: int.parse(Get.parameters['trnsType']),
-                overWriteTitle: controller.selectedCompany != null
-                    ? controller.selectedCompany.description
-                    : '')),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.only(
-                left: AppLeftPadding, right: AppRightPadding, top: 30),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                getHeaderInfo(controller),
-                SpaceVerticalMedium(),
-                Text(
-                  getSummaryHeadText(),
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                      fontWeight: FontWeight.bold),
+                overWriteTitle: controller.companyAppBarTitle())),
+        body: controller.isLoading
+            ? Container(
+                child: Center(
+                  child: CircularProgressIndicator(),
                 ),
-                SpaceVerticalMedium(),
-                Container(
-                  height: .2,
-                  color: SubTextColor,
+              )
+            : SingleChildScrollView(
+                child: Padding(
+                  padding: EdgeInsets.only(
+                      left: AppLeftPadding, right: AppRightPadding, top: 30),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      getHeaderInfo(controller),
+                      SpaceVerticalMedium(),
+                      Text(
+                        getSummaryHeadText(),
+                        style: TextStyle(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            fontWeight: FontWeight.bold),
+                      ),
+                      SpaceVerticalMedium(),
+                      Container(
+                        height: .2,
+                        color: SubTextColor,
+                      ),
+                      SpaceVerticalMedium(),
+                      getSummaryInfo(controller)
+                    ],
+                  ),
                 ),
-                SpaceVerticalMedium(),
-                getSummaryInfo(controller)
-              ],
-            ),
-          ),
-        ),
+              ),
       );
     }));
   }

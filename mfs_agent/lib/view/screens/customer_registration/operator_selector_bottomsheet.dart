@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
+import 'package:mfs_agent/controller/user_status_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/util/app_constants.dart';
@@ -9,8 +10,9 @@ import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 
-void showOperatorSelectorForCustomerOnboarding(
-  CustomerOnboardingController controller,
+void showOperatorSelectorBottomSheet(
+  UserStatusController userStatusController,
+  CustomerOnboardingController customerOnboardingController,
 ) {
   Get.bottomSheet(
     Container(
@@ -62,7 +64,11 @@ void showOperatorSelectorForCustomerOnboarding(
                   ),
                 ),
                 onTap: () {
-                  setMnoAndCallOtpApi(controller, "GrameenPhone");
+                  setMnoAndCallOtpApi(
+                    userStatusController,
+                    customerOnboardingController,
+                    "GrameenPhone",
+                  );
                 },
               ),
               InkWell(
@@ -86,7 +92,11 @@ void showOperatorSelectorForCustomerOnboarding(
                   ),
                 ),
                 onTap: () {
-                  setMnoAndCallOtpApi(controller, "Robi");
+                  setMnoAndCallOtpApi(
+                    userStatusController,
+                    customerOnboardingController,
+                    "Robi",
+                  );
                 },
               ),
               InkWell(
@@ -110,7 +120,11 @@ void showOperatorSelectorForCustomerOnboarding(
                   ),
                 ),
                 onTap: () {
-                  setMnoAndCallOtpApi(controller, "BanglaLink");
+                  setMnoAndCallOtpApi(
+                    userStatusController,
+                    customerOnboardingController,
+                    "BanglaLink",
+                  );
                 },
               ),
               InkWell(
@@ -134,7 +148,11 @@ void showOperatorSelectorForCustomerOnboarding(
                   ),
                 ),
                 onTap: () {
-                  setMnoAndCallOtpApi(controller, "Teletalk");
+                  setMnoAndCallOtpApi(
+                    userStatusController,
+                    customerOnboardingController,
+                    "Teletalk",
+                  );
                 },
               ),
             ],
@@ -158,20 +176,38 @@ void showOperatorSelectorForCustomerOnboarding(
 }
 
 void setMnoAndCallOtpApi(
-  CustomerOnboardingController controller,
+  UserStatusController userStatusController,
+  CustomerOnboardingController custOnboardingController,
   String mno,
 ) {
-  controller.mno = mno;
-  controller.generateOtp(AppConstants.getDeviceTypeString()).then(
-    (status) async {
-      if (status.isSuccess) {
-        Get.back();
-        Get.toNamed(
-          RouteHelper.getCustomerRegOtpInputRoute(),
-        );
-      } else {
-        showCustomSnackBar(status.message);
-      }
-    },
-  );
+  if (userStatusController != null) {
+    userStatusController.mno = mno;
+
+    userStatusController.generateOtp().then(
+      (status) async {
+        if (status.isSuccess) {
+          Get.back();
+          Get.toNamed(RouteHelper.getOtpInputRoute());
+        } else {
+          showCustomSnackBar(status.message);
+        }
+      },
+    );
+  }
+
+  if (custOnboardingController != null) {
+    custOnboardingController.mno = mno;
+    custOnboardingController
+        .generateOtp(AppConstants.getDeviceTypeString())
+        .then(
+      (status) async {
+        if (status.isSuccess) {
+          Get.back();
+          Get.toNamed(RouteHelper.getCustomerRegOtpInputRoute());
+        } else {
+          showCustomSnackBar(status.message);
+        }
+      },
+    );
+  }
 }

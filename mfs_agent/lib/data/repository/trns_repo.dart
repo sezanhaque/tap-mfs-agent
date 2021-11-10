@@ -22,14 +22,26 @@ class TrnsRepo {
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
-  Future<Response> getPaymentChange(
+  Future<Response> descoPrepaidConfirmBreakdown(meterNo, amount) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.postData(
+        AppConstants.DESCO_PREPAID_CONFIRMATION_BREAKDOWN +
+            // '?meterNo=661120014510&amount=500',
+            '?meterNo=${meterNo}&amount=${amount}',
+        {},
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  Future<Response> getPaymentCharge(
       {transactionType, amount, toUserNumber}) async {
     var body = {
       "fromUserNumber":
           sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER),
       "toUserNumber": toUserNumber,
       "transactionType": transactionType,
-      "amount": amount
+      "amount": 40
     };
     print(body);
     String token = sharedPreferences.getString(AppConstants.TOKEN);
@@ -41,7 +53,7 @@ class TrnsRepo {
 
   Future<Response> nidFeePayment({
     String nidNo,
-    String correctionType,
+    int correctionType,
     String notificationNumber,
     String pin,
     int serviceType = 1,
@@ -56,7 +68,7 @@ class TrnsRepo {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
-    return await apiClient.postData('nidfeesSubmit', body,
+    return await apiClient.postData(AppConstants.NID_FEE_PAYMENT, body,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
@@ -128,6 +140,60 @@ class TrnsRepo {
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
+  Future<Response> descoPostpaidSubmit(
+      {String notificationNumber, String billNumber, String pin}) async {
+    var body = {
+      "billNumber": billNumber,
+      "notificationNumber": notificationNumber,
+      "pin": pin
+    };
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.postData(AppConstants.DESCOPostPaidSumbit, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  Future<Response> descoPrepaidSubmit(
+      {String notificationNumber,
+      String billNumber,
+      String amount,
+      String pin}) async {
+    var body = {
+      "meterNumber": billNumber,
+      "notificationNumber": notificationNumber,
+      "billAmount": amount,
+      "pin": pin
+    };
+
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.postData(AppConstants.DESCOPrePaidSumbit, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  Future<Response> dpdcPostpaidSubmit(
+      {String notificationNumber,
+      String accountNumber,
+      String locationCode,
+      String billMonth,
+      String pin}) async {
+    var body = {
+      "locationCode": locationCode,
+      "billMonth": billMonth,
+      "accountNumber": accountNumber,
+      "notificationNumber": notificationNumber,
+      "pin": pin
+    };
+
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.postData(AppConstants.DPDCPostPaidSumbit, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
   String getUserMobile() {
     return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER) ?? "";
   }
@@ -140,19 +206,20 @@ class TrnsRepo {
     );
   }
 
-  Future<Response> DPDCDueFetch(
-      String locationCode, String billMonth, String accountNumber) async {
+  Future<Response> DPDCDueFetch(String locationCode, String billMonth,
+      String accountNumber, String notificationNumber) async {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
 
     var body = {
-      // "locationCode": locationCode,
-      "locationCode": 'F2',
-      // "billMonth": billMonth,
-      "billMonth": '202007',
-      "accountNumber": '35159718'
-      // "accountNumber": accountNumber
+      "locationCode": locationCode,
+      // "locationCode": 'F2',
+      "billMonth": billMonth,
+      // "billMonth": '202007',
+      // "accountNumber": '35159718'
+      "accountNumber": accountNumber,
+      "notificationNumber": notificationNumber,
     };
 
     return await apiClient.postData(AppConstants.DPDCBILL_CHECK, body,
@@ -164,13 +231,14 @@ class TrnsRepo {
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
 
-    var querybody = {
-      // "billNo": '092017024405'
-      "billNo": meterNumber
-    };
+    // var querybody = {
+    //   "billNo": '092017024405'
+    //   // "billNo": meterNumber
+    // };
 
-    return await apiClient.postData(AppConstants.DESCOPostPaidBILL_CHECK, {},
-        query: querybody,
+    return await apiClient.postData(
+        AppConstants.DESCOPostPaidBILL_CHECK + '?billNo=${meterNumber}', {},
+        // query: querybody,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
@@ -192,6 +260,17 @@ class TrnsRepo {
     return await apiClient.getData(
       // AppConstants.DSO_NUMBER + '?UserNumber=880166912860',
       AppConstants.DSO_NUMBER + '?UserNumber=88${phonenumber}',
+      headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'},
+    );
+  }
+
+  Future<Response> fetchConfigData() async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.getData(
+      // AppConstants.DSO_NUMBER + '?UserNumber=880166912860',
+      AppConstants.CONFIG_DATA,
       headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'},
     );
   }
@@ -224,5 +303,27 @@ class TrnsRepo {
       AppConstants.GET_INSURANCE_COMPANIES,
       headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'},
     );
+  }
+
+  Future<Response> fetchFeesAndCharges(
+      {int ChannelId = 4,
+      String FromUserNumber = null,
+      String ToUserNumber,
+      String TransactionType,
+      double Amount}) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+
+    var body = {
+      "ChannelId": ChannelId,
+      "FromUserNumber": FromUserNumber == null ? phonenumber : FromUserNumber,
+      "ToUserNumber": ToUserNumber,
+      "TransactionType": TransactionType,
+      "Amount": Amount
+    };
+
+    return await apiClient.postData(AppConstants.GETFEESANDCHARGES, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 }

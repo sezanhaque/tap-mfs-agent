@@ -43,7 +43,7 @@ class CustomerOnboardingController extends GetxController
   var nominee = "";
   var nomineeRelation = "";
 
-  CustomerStatus customerFlag;
+  CustomerStatus customerFlag = CustomerStatus.Default;
 
   var isCameraInProcess = false.obs;
   File nidFrontImageFile;
@@ -60,7 +60,7 @@ class CustomerOnboardingController extends GetxController
   var isShopSelectedFromGallery = false.obs;
   var isShopSelectedFromCamera = false.obs;
 
-  NidInfoModel nidInfoModel;
+  NidInfoModel nidInfoModel = new NidInfoModel();
   RegOtherInfo regOtherInfo = new RegOtherInfo();
 
   Future<ResponseModel> checkUserStatus() async {
@@ -259,7 +259,7 @@ class CustomerOnboardingController extends GetxController
   }
 
   bool isMobileNumberValid() {
-    String pattern = r'\+?(88)?0?1[56789][0-9]{8}\b';
+    String pattern = r'\+?(88)?0?1[3456789][0-9]{8}\b';
     RegExp regExp = new RegExp(pattern);
 
     if (customerMobileNumber.value.length != 11 ||
@@ -335,5 +335,44 @@ class CustomerOnboardingController extends GetxController
       return CustomerStatus.NewUser;
     else
       return CustomerStatus.Default;
+  }
+
+  void resetData() {
+    _isLoading = false;
+
+    customerMobileNumber = "".obs;
+    mobileNumberValidationError = "".obs;
+    shouldShowError = false.obs;
+    apiResponseMessage = ""; //to show api error while uploading photo
+    pin = "".obs;
+    obscurePin = true.obs;
+
+    mno = "";
+    customerFlag = CustomerStatus.Default;
+    otpReferenceId = "";
+
+    name = "";
+    gender = "Male";
+    occupation = "";
+    nominee = "";
+    nomineeRelation = "";
+
+    isCameraInProcess = false.obs;
+    nidFrontImageFile = null;
+    nidBackImageFile = null;
+    customerImageFile = null;
+    tradeLicenseImageFile = null;
+    tinImageFile = null;
+    shopImageFile = null;
+
+    isTlSelectedFromGallery = false.obs;
+    isTlSelectedFromCamera = false.obs;
+    isTinSelectedFromGallery = false.obs;
+    isTinSelectedFromCamera = false.obs;
+    isShopSelectedFromGallery = false.obs;
+    isShopSelectedFromCamera = false.obs;
+
+    nidInfoModel = null;
+    regOtherInfo = new RegOtherInfo();
   }
 }

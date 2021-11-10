@@ -242,7 +242,7 @@ class HomeScreen extends StatelessWidget {
 
                     Padding(
                       padding: EdgeInsets.only(
-                          left: AppLeftPadding, right: AppRightPadding),
+                          left: HomeLeftPadding, right: HomeRightPadding),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -254,22 +254,23 @@ class HomeScreen extends StatelessWidget {
                               );
                             },
                             child: GridCardUnit(
-                              cardWidth: (SizeConfig.screenWidth - 60) / 2.2,
-                              cardHeight: (SizeConfig.screenWidth - 60) / 2.6,
+                              cardWidth: (SizeConfig.screenWidth - 97) / 2,
+                              cardHeight:
+                                  ((SizeConfig.screenWidth - 97) / 2) / 1.2,
                               color: GridColor1,
                               cardBodyImgPath: ImageConstants.customer_reg,
                               cardBodyText: 'customer_registration'.tr,
                             ),
                           ),
-                          SpaceHorizontalSmall(),
                           GestureDetector(
                             onTap: () {
                               Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
                                   TrnsType.CashIn.index));
                             },
                             child: GridCardUnit(
-                              cardWidth: (SizeConfig.screenWidth - 60) / 2.2,
-                              cardHeight: (SizeConfig.screenWidth - 60) / 2.6,
+                              cardWidth: (SizeConfig.screenWidth - 97) / 2,
+                              cardHeight:
+                                  ((SizeConfig.screenWidth - 97) / 2) / 1.2,
                               color: GridColor2,
                               cardBodyImgPath: ImageConstants.cashin,
                               cardBodyText: 'cash_in'.tr,
@@ -281,32 +282,35 @@ class HomeScreen extends StatelessWidget {
                     SpaceVerticalMedium(),
                     Padding(
                       padding: EdgeInsets.only(
-                          left: AppLeftPadding, right: AppRightPadding),
+                          left: HomeLeftPadding, right: HomeRightPadding),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           GestureDetector(
                             onTap: () {
-                              Get.toNamed(RouteHelper.getB2bTypesScreen());
+                              Get.toNamed(
+                                RouteHelper.getB2bTypesScreen(),
+                              );
                             },
                             child: GridCardUnit(
-                              cardWidth: (SizeConfig.screenWidth - 60) / 2.2,
-                              cardHeight: (SizeConfig.screenWidth - 60) / 2.6,
+                              cardWidth: (SizeConfig.screenWidth - 97) / 2,
+                              cardHeight:
+                                  ((SizeConfig.screenWidth - 97) / 2) / 1.2,
                               color: GridColor3,
                               cardBodyImgPath: ImageConstants.b2b,
                               cardBodyText: 'b2b'.tr,
                             ),
                           ),
-                          SpaceHorizontalSmall(),
                           GestureDetector(
                             onTap: () {
                               Get.toNamed(
                                   RouteHelper.getBillpayMainScreeenRoute());
                             },
                             child: GridCardUnit(
-                              cardWidth: (SizeConfig.screenWidth - 60) / 2.2,
-                              cardHeight: (SizeConfig.screenWidth - 60) / 2.6,
+                              cardWidth: (SizeConfig.screenWidth - 97) / 2,
+                              cardHeight:
+                                  ((SizeConfig.screenWidth - 97) / 2) / 1.2,
                               color: GridColor4,
                               cardBodyImgPath: ImageConstants.bill_pay,
                               cardBodyText: 'bill_pay'.tr,
@@ -315,10 +319,11 @@ class HomeScreen extends StatelessWidget {
                         ],
                       ),
                     ),
+
                     SpaceVerticalMedium(),
                     Padding(
                       padding: EdgeInsets.only(
-                          left: AppLeftPadding, right: AppRightPadding),
+                          left: HomeLeftPadding, right: HomeRightPadding),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -348,8 +353,9 @@ class HomeScreen extends StatelessWidget {
                                   });
                             },
                             child: GridCardUnit(
-                              cardWidth: (SizeConfig.screenWidth - 60) / 2.2,
-                              cardHeight: (SizeConfig.screenWidth - 60) / 2.6,
+                              cardWidth: (SizeConfig.screenWidth - 97) / 2,
+                              cardHeight:
+                                  ((SizeConfig.screenWidth - 97) / 2) / 1.2,
                               color: GridColor2,
                               cardBodyImgPath: ImageConstants.payment,
                               cardBodyText: 'payment'.tr,

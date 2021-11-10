@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mfs_agent/controller/sign_in_controller.dart';
 import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/user_status_repo.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
@@ -27,11 +28,12 @@ class UserStatusController extends GetxController implements GetxService {
   bool agreedToTerms = false;
   bool shouldGoToRegistration;
   TextEditingController mobileNumberController;
+
   Future<ResponseModel> checkUserStatus() async {
     _isLoading = true;
     update();
     Response response =
-        await userStatusRepo.checkUserStatus(mobileNumber.value, mno);
+        await userStatusRepo.checkUserStatus(mobileNumber.value);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       String userStatus = response.body["userStatus"];
@@ -39,7 +41,7 @@ class UserStatusController extends GetxController implements GetxService {
       shouldGoToRegistration =
           shouldRegisterUser(userStatus, verificationStatus);
       saveUserMobileNumber();
-      saveUserMno();
+      //saveUserMno();
       /*userStatusRepo.saveUserToken(response.body["token"]);
       await userStatusRepo.updateToken();*/
       responseModel =
@@ -136,7 +138,7 @@ class UserStatusController extends GetxController implements GetxService {
     RegExp regExp =
         RegExp(r'(^(01){1}[3456789]{1}(\d){8})$'); //new RegExp(pattern);
 
-    if ( //mobileNumber.value.length != 11 ||
+    if (mobileNumber.value.length != 11 ||
         !regExp.hasMatch(mobileNumber.value)) {
       mobileNumberValidationError.value = 'mobile_number_error_msg'.tr;
       shouldShowError.value = true;
@@ -171,13 +173,19 @@ class UserStatusController extends GetxController implements GetxService {
 
   void logout() async {
     _isLoading = true;
-    if (getUserToken() != '' || getUserToken() != null)
+    if (getUserToken() != '' || getUserToken() != null) {
       await userStatusRepo.logoutUser();
+      await Get.find<SignInController>().clearSharedData();
+    }
     _isLoading = false;
     Get.offAllNamed(RouteHelper.getSignInRoute(userStatusRepo.getUserMobile()));
   }
 
   String getUserName() {
     return userStatusRepo.getUserName();
+  }
+
+  String getUserMobile() {
+    return userStatusRepo.getUserMobile();
   }
 }

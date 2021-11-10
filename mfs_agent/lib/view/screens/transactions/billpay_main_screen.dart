@@ -42,7 +42,7 @@ class BillScreen extends StatelessWidget {
     for (var i = 0; i < data.length; i += 3) {
       chunks.add(data.sublist(i, i + 3 > data.length ? data.length : i + 3));
     }
-    if (chunks[chunks.length - 1].length < 3) {
+    if (chunks.length > 0 && chunks[chunks.length - 1].length < 3) {
       var nulls =
           List.generate(3 - chunks[chunks.length - 1].length, (index) => null);
       chunks[chunks.length - 1].addAll(nulls);
@@ -125,7 +125,7 @@ class BillScreen extends StatelessWidget {
           cardWidth: (SizeConfig.screenWidth - 60) / 3,
           cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
           color: gridColors[getGridColorIndex()],
-          cardBodyImgPath: ImageConstants.nid,
+          cardBodyImgPath: ImageConstants.nidSvg,
           cardFooterText: 'nid'.tr,
         ),
       ),
@@ -307,34 +307,43 @@ class BillScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          HeaderUnderlined(
-                              title: "bill".tr, textColor: COLOR_INPUT_TEXT),
-                          SpaceVerticalMedium(),
-                          ...getChunks(makeGridItems(controller.utilities))
-                              .map((items) => Column(
-                                    children: [
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: List<Widget>.from(
-                                            items.map((item) => item == null
-                                                ? Container(
-                                                    width: (SizeConfig
-                                                                .screenWidth -
-                                                            60) /
-                                                        3,
-                                                    height: (SizeConfig
-                                                                .screenWidth -
-                                                            60) /
-                                                        3.6,
-                                                  )
-                                                : item)),
-                                      ),
-                                      SpaceVerticalMedium(),
-                                    ],
-                                  )),
+                          controller.utilities.length > 0
+                              ? Column(
+                                  children: [
+                                    HeaderUnderlined(
+                                        title: "bill".tr,
+                                        textColor: COLOR_INPUT_TEXT),
+                                    SpaceVerticalMedium(),
+                                    ...getChunks(
+                                            makeGridItems(controller.utilities))
+                                        .map((items) => Column(
+                                              children: [
+                                                Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children:
+                                                      List<Widget>.from(
+                                                          items.map((item) =>
+                                                              item == null
+                                                                  ? Container(
+                                                                      width:
+                                                                          (SizeConfig.screenWidth - 60) /
+                                                                              3,
+                                                                      height: (SizeConfig.screenWidth -
+                                                                              60) /
+                                                                          3.6,
+                                                                    )
+                                                                  : item)),
+                                                ),
+                                                SpaceVerticalMedium(),
+                                              ],
+                                            )),
+                                  ],
+                                )
+                              : SizedBox.shrink(),
                           HeaderUnderlined(
                               title: "fee".tr, textColor: COLOR_INPUT_TEXT),
                           SpaceVerticalMedium(),

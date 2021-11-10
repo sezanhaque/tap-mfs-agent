@@ -5,8 +5,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/trns_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/models/fees_and_charges_model.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
@@ -14,12 +16,16 @@ import 'package:mfs_agent/view/clonedWidgets/slide_to_confirm.dart';
 import 'package:mfs_agent/view/commonComponents/card.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
+import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/info_cell.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class TrnsSubmitScreen extends StatelessWidget {
   TextEditingController pinCodeController = new TextEditingController(text: "");
+  FeesAndChargesModel feesAndCharges = new FeesAndChargesModel();
+
+  String successMessage = '';
   Widget getTransactionSummary(controller) {
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
       return getNidTransactionSummary(controller);
@@ -39,12 +45,16 @@ class TrnsSubmitScreen extends StatelessWidget {
         TrnsType.DESCOPrePaid.index)) {
       return getDESCOPrePaidSummary(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DESCOPostPaid.index)) {
+      return getDESCOPostPaidSummary(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.B2BREFUND.index)) {
       return getB2bRefundSummary(controller);
     }
   }
 
-  List<Widget> getTransactionAmountInfoCells({controller, payload = null}) {
+  List<Widget> getTransactionAmountInfoCells(
+      {TrnsController controller, payload = null}) {
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
       return getNidTransactionAmountInfoCells(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
@@ -60,14 +70,21 @@ class TrnsSubmitScreen extends StatelessWidget {
         TrnsType.DESCOPrePaid.index)) {
       return getDESCOPostPaidTransactionAmountInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DESCOPostPaid.index)) {
+      return getDESCOPostPaidTransactionAmountInfoCells(controller, payload);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.B2BREFUND.index)) {
       return getB2bRefundInfoCells(controller, payload);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Institution.index)) {
+      return [Text(successMessage)];
     } else
       return [SizedBox.shrink()];
   }
 
   List<Widget> getNidTransactionAmountInfoCells(TrnsController controller) {
-    return [SizedBox.shrink()];
+    // return [SizedBox.shrink()];
+    return [Text(successMessage)];
     // return [
     //   Row(
     //     children: [
@@ -95,14 +112,14 @@ class TrnsSubmitScreen extends StatelessWidget {
 
   List<Widget> getCashInTransactionAmountInfoCells(
       TrnsController controller, payload) {
-    double charge = controller.chargeAmount;
+    // double charge = controller.chargeAmount;
     // double charge =
     //     (payload != null ? payload['charge'] : controller.chargeAmount);
-    double balance = payload != null
-        ? controller.walletBanance
-        : (controller.walletBanance -
-            double.parse(controller.amountTextController.text) +
-            charge);
+    // double balance = payload != null
+    //     ? controller.walletBanance
+    //     : (controller.walletBanance -
+    //         double.parse(controller.amountTextController.text) +
+    //         charge);
     return [
       payload != null
           ? Row(
@@ -113,7 +130,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                     enableCopy: true),
                 SpaceHorizontalMedium(),
                 InfoCell(
-                    title: "সময়",
+                    title: "time".tr,
                     text: DateTime.now().hour.toString() +
                         ':' +
                         DateTime.now().minute.toString()),
@@ -123,22 +140,24 @@ class TrnsSubmitScreen extends StatelessWidget {
       Row(
         children: [
           InfoCell(
-              title: "অ্যামাউণ্ট",
-              text: "৳ ${controller.amountTextController.text}"),
+              title: "amount".tr,
+              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
-          InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
+          InfoCell(
+              title: "commission".tr,
+              text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
         ],
       ),
       Row(
         children: [
           InfoCell(
-              title: "টোটাল অ্যামাউণ্ট",
+              title: "charge".tr,
               text:
-                  "৳ ${double.parse(controller.amountTextController.text) - charge}"),
+                  "৳ ${feesAndCharges.ChargeAmount != null ? feesAndCharges.ChargeAmount.toStringAsFixed(2) : 0}"),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: "নতুন ব্যালেন্স",
-              text: "৳ " + (balance).toStringAsFixed(2)),
+              title: "new_balance".tr,
+              text: "৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}"),
         ],
       ),
     ];
@@ -163,7 +182,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                     enableCopy: true),
                 SpaceHorizontalMedium(),
                 InfoCell(
-                    title: "সময়",
+                    title: "time".tr,
                     text: DateTime.now().hour.toString() +
                         ':' +
                         DateTime.now().minute.toString()),
@@ -173,21 +192,26 @@ class TrnsSubmitScreen extends StatelessWidget {
       Row(
         children: [
           InfoCell(
-              title: "অ্যামাউণ্ট",
-              text: "৳ ${controller.amountTextController.text}"),
+              title: "amount".tr,
+              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
           // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
-          InfoCell(title: "কমিশন", text: "  -  "),
+          InfoCell(
+              title: "commission".tr,
+              text: feesAndCharges.CommissionAmount.toStringAsFixed(2)),
         ],
       ),
       Row(
         children: [
           InfoCell(
-              title: "টোটাল অ্যামাউণ্ট",
-              text: "৳ ${double.parse(controller.amountTextController.text)}"),
+              // title: "টোটাল অ্যামাউণ্ট",
+              title: "charge".tr,
+              text:
+                  "৳ ${feesAndCharges.ChargeAmount != null ? feesAndCharges.ChargeAmount.toStringAsFixed(2) : 0}"),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: "বর্তমান ব্যালেন্স",
+              title: payload != null ? "current_balance".tr : "new_balance".tr,
+              // title: "বর্তমান ব্যালেন্স",
               text: "৳ " + (controller.walletBanance).toStringAsFixed(2)),
         ],
       ),
@@ -206,7 +230,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                     enableCopy: true),
                 SpaceHorizontalMedium(),
                 InfoCell(
-                    title: "সময়",
+                    title: "time".tr,
                     text: DateTime.now().hour.toString() +
                         ':' +
                         DateTime.now().minute.toString()),
@@ -216,21 +240,24 @@ class TrnsSubmitScreen extends StatelessWidget {
       Row(
         children: [
           InfoCell(
-              title: "অ্যামাউণ্ট",
-              text: "৳ ${controller.amountTextController.text}"),
+              title: "amount".tr,
+              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
           // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
-          InfoCell(title: "কমিশন", text: "  -  "),
+          InfoCell(
+              title: "commission".tr,
+              text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
         ],
       ),
       Row(
         children: [
           InfoCell(
-              title: "টোটাল অ্যামাউণ্ট",
-              text: "৳ ${double.parse(controller.amountTextController.text)}"),
+              title: "charge".tr,
+              text:
+                  "৳ ${feesAndCharges.ChargeAmount == null ? 0 : feesAndCharges.ChargeAmount.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: "বর্তমান ব্যালেন্স",
+              title: payload != null ? "current_balance".tr : "new_balance".tr,
               text: "৳ " + (controller.walletBanance).toStringAsFixed(2)),
         ],
       ),
@@ -249,7 +276,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                     enableCopy: true),
                 SpaceHorizontalMedium(),
                 InfoCell(
-                    title: "সময়",
+                    title: "time".tr,
                     text: DateTime.now().hour.toString() +
                         ':' +
                         DateTime.now().minute.toString()),
@@ -259,21 +286,24 @@ class TrnsSubmitScreen extends StatelessWidget {
       Row(
         children: [
           InfoCell(
-              title: "অ্যামাউণ্ট",
-              text: "৳ ${controller.amountTextController.text}"),
+              title: "amount".tr,
+              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
           // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
-          InfoCell(title: "কমিশন", text: "  -  "),
+          InfoCell(
+              title: "commission".tr,
+              text: feesAndCharges.CommissionAmount.toStringAsFixed(2)),
         ],
       ),
       Row(
         children: [
           InfoCell(
-              title: "টোটাল অ্যামাউণ্ট",
-              text: "৳ ${double.parse(controller.amountTextController.text)}"),
+              title: "charge".tr,
+              text:
+                  "৳ ${feesAndCharges.ChargeAmount == null ? 0 : feesAndCharges.ChargeAmount.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: "বর্তমান ব্যালেন্স",
+              title: payload != null ? "current_balance".tr : "new_balance".tr,
               text: "৳ " + (controller.walletBanance).toStringAsFixed(2)),
         ],
       ),
@@ -291,7 +321,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                     enableCopy: true),
                 SpaceHorizontalMedium(),
                 InfoCell(
-                    title: "সময়",
+                    title: "time".tr,
                     text: DateTime.now().hour.toString() +
                         ':' +
                         DateTime.now().minute.toString()),
@@ -301,21 +331,21 @@ class TrnsSubmitScreen extends StatelessWidget {
       Row(
         children: [
           InfoCell(
-              title: "অ্যামাউণ্ট",
+              title: "amount".tr,
               text: "৳ ${controller.amountTextController.text}"),
           SpaceHorizontalMedium(),
           // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
-          InfoCell(title: "কমিশন", text: "  -  "),
+          InfoCell(title: "commission".tr, text: "  -  "),
         ],
       ),
       Row(
         children: [
           InfoCell(
-              title: "টোটাল অ্যামাউণ্ট",
+              title: "charge".tr,
               text: "৳ ${double.parse(controller.amountTextController.text)}"),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: "বর্তমান ব্যালেন্স",
+              title: payload != null ? "current_balance".tr : "new_balance".tr,
               text: "৳ " + (controller.walletBanance).toStringAsFixed(2)),
         ],
       ),
@@ -334,7 +364,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                     enableCopy: true),
                 SpaceHorizontalMedium(),
                 InfoCell(
-                    title: "সময়",
+                    title: "time".tr,
                     text: DateTime.now().hour.toString() +
                         ':' +
                         DateTime.now().minute.toString()),
@@ -344,21 +374,21 @@ class TrnsSubmitScreen extends StatelessWidget {
       Row(
         children: [
           InfoCell(
-              title: "অ্যামাউণ্ট",
+              title: "amount".tr,
               text: "৳ ${controller.amountTextController.text}"),
           SpaceHorizontalMedium(),
           // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
-          InfoCell(title: "কমিশন", text: "  -  "),
+          InfoCell(title: "commission".tr, text: "  -  "),
         ],
       ),
       Row(
         children: [
           InfoCell(
-              title: "টোটাল অ্যামাউণ্ট",
+              title: "charge".tr,
               text: "৳ ${double.parse(controller.amountTextController.text)}"),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: "বর্তমান ব্যালেন্স",
+              title: payload != null ? "current_balance".tr : "new_balance".tr,
               text: "৳ " + (controller.walletBanance).toStringAsFixed(2)),
         ],
       ),
@@ -369,7 +399,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "To:",
+            "NID Fees:",
             style: TextStyle(
                 fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
           ),
@@ -465,14 +495,14 @@ class TrnsSubmitScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "To: ${controller.selectedCompany.description}",
+          "To: DESCO (Postpaid)",
           style: TextStyle(
               fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
         ),
-        Text(
-          "meter_no".tr + ": ${controller.customerNumberController.text ?? ""}",
-          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-        ),
+        // Text(
+        //   "meter_no".tr + ": ${controller.customerNumberController.text ?? ""}",
+        //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+        // ),
         Text(
           "bill_number".tr + ": ${controller.customerNumberController.text}",
           style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
@@ -489,7 +519,7 @@ class TrnsSubmitScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "To: ${controller.selectedCompany.description}",
+          "To: DESCO (Prepaid)",
           style: TextStyle(
               fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
         ),
@@ -570,108 +600,12 @@ class TrnsSubmitScreen extends StatelessWidget {
         footerBgColor: PrimaryColor,
         footerWidgetOnTap: () => controller.backToHome());
   }
-  //
-  // void getSuccessDialog(TrnsController controller, payload) {
-  //   String descText = '';
-  //   if (Get.parameters['trnsType'] == TrnsType.CashIn.index.toString())
-  //     descText =
-  //         '৳ ${controller.amountTextController.text} টাকা ট্রান্সফার সফলভাবে সম্পন্ন হয়েছে';
-  //   else if (Get.parameters['trnsType'] == TrnsType.Insurance.index.toString())
-  //     descText =
-  //         "৳ ${controller.amountTextController.text} টাকার Insurance পেমেন্ট সফলভাবে গৃহীত হয়েছে";
-  //   else if (Get.parameters['trnsType'] == TrnsType.NIDFees.index.toString())
-  //     descText =
-  //         "৳ ${controller.amountTextController.text} টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
-  //
-  //   Get.dialog(
-  //       WillPopScope(
-  //         onWillPop: () => controller.backToHome(),
-  //         child: AppDialog(
-  //           isDismissible: false,
-  //           onClose: () => controller.backToHome(),
-  //           child: Container(
-  //             child: LayoutBuilder(
-  //               builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
-  //                   Container(
-  //                 height: lcontext.height - 117,
-  //                 child: (Column(
-  //                   children: [
-  //                     Container(
-  //                       height: 83,
-  //                       width: 83,
-  //                       decoration: BoxDecoration(
-  //                           color: Colors.white,
-  //                           // shape: BoxShape.circle,
-  //                           borderRadius:
-  //                               BorderRadius.all(Radius.circular(100)),
-  //                           border: Border.all(width: 4, color: PrimaryColor)),
-  //                       child: Icon(
-  //                         Icons.done,
-  //                         color: PrimaryColor,
-  //                         size: 48,
-  //                       ),
-  //                     ),
-  //                     SpaceVerticalMedium(),
-  //                     Text("congratulations".tr),
-  //                     SpaceVerticalMedium(),
-  //                     Text(
-  //                       descText,
-  //                       textAlign: TextAlign.center,
-  //                     ),
-  //                     SpaceVerticalMedium(),
-  //                     CardWrap(
-  //                       cardWidth: double.maxFinite,
-  //                       color: COLOR_INPUT_TEXT_BACKGROUND,
-  //                       child: Padding(
-  //                         padding: const EdgeInsets.all(15.0),
-  //                         child: getTransactionSummary(controller),
-  //                       ),
-  //                     ),
-  //                     SpaceVerticalMedium(),
-  //                     ...getTransactionAmountInfoCells(
-  //                         controller: controller, payload: payload),
-  //                     // ...getTransactionAmountInfoCells(
-  //                     //     controller: controller, payload: payload),
-  //                     Expanded(
-  //                       child: Container(
-  //                         child: GestureDetector(
-  //                           onTap: () => controller.backToHome(),
-  //                           child: Column(
-  //                             children: [
-  //                               Expanded(
-  //                                 child: Container(
-  //                                   alignment: Alignment.bottomCenter,
-  //                                   child: Icon(
-  //                                     Icons.home,
-  //                                     color: PrimaryColor,
-  //                                     size: 36,
-  //                                   ),
-  //                                 ),
-  //                               ),
-  //                               Text(
-  //                                 "home".tr,
-  //                                 style: TextStyle(
-  //                                   fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-  //                                   color: PrimaryColor,
-  //                                 ),
-  //                               )
-  //                             ],
-  //                           ),
-  //                         ),
-  //                       ),
-  //                     ),
-  //                   ],
-  //                 )),
-  //               ),
-  //             ),
-  //           ),
-  //         ),
-  //       ),
-  //       barrierDismissible: false);
-  // }
 
   void getSuccessDialog(TrnsController controller, payload) {
     String descText = '';
+    successMessage = '';
+    if (payload.containsKey('message')) successMessage = payload['message'];
+
     if (Get.parameters['trnsType'] == TrnsType.CashIn.index.toString())
       descText =
           '৳ ${controller.amountTextController.text} টাকা ট্রান্সফার সফলভাবে সম্পন্ন হয়েছে';
@@ -680,15 +614,30 @@ class TrnsSubmitScreen extends StatelessWidget {
           "৳ ${controller.amountTextController.text} টাকার Insurance পেমেন্ট সফলভাবে গৃহীত হয়েছে";
     else if (Get.parameters['trnsType'] == TrnsType.NIDFees.index.toString())
       descText =
-          "৳ ${controller.amountTextController.text} টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
+          // "৳ ${controller.amountTextController.text} টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
+          "NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
+    else if (Get.parameters['trnsType'] ==
+        TrnsType.DPDCPostPaid.index.toString())
+      descText =
+          // "৳ ${controller.amountTextController.text} টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
+          "বিল পেমেন্ট সফলভাবে সম্পন্ন হয়েছে";
     else if (Get.parameters['trnsType'] == TrnsType.B2BREFUND.index.toString())
       descText =
           'আপনার ৳ ${controller.amountTextController.text} টাকার ই-মানি রিকুয়েস্ট সফলভাবে গৃহীত হয়েছে।';
+    else if (Get.parameters['trnsType'] ==
+        TrnsType.Institution.index.toString())
+      descText = 'Tuition Fees সফলভাবে গৃহীত হয়েছে।';
+    else if ((Get.parameters['trnsType'] ==
+            TrnsType.DESCOPrePaid.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.DESCOPostPaid.index.toString()))
+      descText =
+          '৳ ${controller.amountTextController.text} টাকার বিল পেমেন্ট সফলভাবে সম্পন্ন হয়েছে।';
 
     showMessageDialog(
         onClose: () => controller.backToHome(),
         isDismissible: false,
         isError: false,
+        isTrnsactionSuccess: true,
         bodyContent: Column(
           children: [
             Text(
@@ -729,96 +678,11 @@ class TrnsSubmitScreen extends StatelessWidget {
               style: TextStyle(
                   fontSize: Dimensions.FONT_SIZE_LARGE, color: PrimaryColor),
             ),
+            SpaceVerticalSmall()
           ],
         ),
         // footerBgColor: PrimaryColor,
         footerWidgetOnTap: () => controller.backToHome());
-
-    // Get.dialog(
-    //     WillPopScope(
-    //       onWillPop: () => controller.backToHome(),
-    //       child: AppDialog(
-    //         isDismissible: false,
-    //         onClose: () => controller.backToHome(),
-    //         child: Container(
-    //           child: LayoutBuilder(
-    //             builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
-    //                 Container(
-    //               height: lcontext.height - 117,
-    //               child: (Column(
-    //                 children: [
-    //                   Container(
-    //                     height: 83,
-    //                     width: 83,
-    //                     decoration: BoxDecoration(
-    //                         color: Colors.white,
-    //                         // shape: BoxShape.circle,
-    //                         borderRadius:
-    //                             BorderRadius.all(Radius.circular(100)),
-    //                         border: Border.all(width: 4, color: PrimaryColor)),
-    //                     child: Icon(
-    //                       Icons.done,
-    //                       color: PrimaryColor,
-    //                       size: 48,
-    //                     ),
-    //                   ),
-    //                   SpaceVerticalMedium(),
-    //                   Text("congratulations".tr),
-    //                   SpaceVerticalMedium(),
-    //                   Text(
-    //                     descText,
-    //                     textAlign: TextAlign.center,
-    //                   ),
-    //                   SpaceVerticalMedium(),
-    //                   CardWrap(
-    //                     cardWidth: double.maxFinite,
-    //                     color: COLOR_INPUT_TEXT_BACKGROUND,
-    //                     child: Padding(
-    //                       padding: const EdgeInsets.all(15.0),
-    //                       child: getTransactionSummary(controller),
-    //                     ),
-    //                   ),
-    //                   SpaceVerticalMedium(),
-    //                   ...getTransactionAmountInfoCells(
-    //                       controller: controller, payload: payload),
-    //                   // ...getTransactionAmountInfoCells(
-    //                   //     controller: controller, payload: payload),
-    //                   Expanded(
-    //                     child: Container(
-    //                       child: GestureDetector(
-    //                         onTap: () => controller.backToHome(),
-    //                         child: Column(
-    //                           children: [
-    //                             Expanded(
-    //                               child: Container(
-    //                                 alignment: Alignment.bottomCenter,
-    //                                 child: Icon(
-    //                                   Icons.home,
-    //                                   color: PrimaryColor,
-    //                                   size: 36,
-    //                                 ),
-    //                               ),
-    //                             ),
-    //                             Text(
-    //                               "home".tr,
-    //                               style: TextStyle(
-    //                                 fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-    //                                 color: PrimaryColor,
-    //                               ),
-    //                             )
-    //                           ],
-    //                         ),
-    //                       ),
-    //                     ),
-    //                   ),
-    //                 ],
-    //               )),
-    //             ),
-    //           ),
-    //         ),
-    //       ),
-    //     ),
-    //     barrierDismissible: false);
   }
 
   void getErrorDialog(TrnsController controller, String errorText) {
@@ -826,7 +690,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         WillPopScope(
           onWillPop: () {
             Get.back();
-            resetThisPage(controller);
+            // resetThisPage(controller);
             controller.update();
           },
           child: AppDialog(
@@ -866,7 +730,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                     GestureDetector(
                       onTap: () {
                         Get.back();
-                        resetThisPage(controller);
+                        // resetThisPage(controller);
                         controller.update();
                       },
                       child: CardWrap(
@@ -894,6 +758,24 @@ class TrnsSubmitScreen extends StatelessWidget {
         barrierDismissible: false);
   }
 
+  void sufficientBalanceCheck() {
+    String code = '';
+
+    TrnsController controller = Get.find<TrnsController>();
+    controller.fetchFeesAndCharges(code).then((response) {
+      feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
+      if (feesAndCharges.HasSufficientBalance) {
+        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else {
+        showSnackBar(
+            message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+      }
+    }).catchError((error) {
+      print(error);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -902,7 +784,7 @@ class TrnsSubmitScreen extends StatelessWidget {
       TrnsController controller = Get.find<TrnsController>();
       resetThisPage(controller);
       controller.isLoading = true;
-      controller.fetchBalance();
+      controller.checkBalanceAndFetchCharges(setLoading: true, screen: this);
     }, builder: (controller) {
       return Scaffold(
         bottomNavigationBar: Padding(
@@ -933,112 +815,99 @@ class TrnsSubmitScreen extends StatelessWidget {
         appBar: CustomAppBar(
             title: getTrnsAppBarTitle(
                 transactionType: int.parse(Get.parameters['trnsType']),
-                overWriteTitle: controller.selectedCompany != null
-                    ? controller.selectedCompany.description
-                    : '')),
+                overWriteTitle: controller.companyAppBarTitle())),
         body: controller.isLoading
             ? Container(
                 child: Center(
                   child: CircularProgressIndicator(),
                 ),
               )
-            : controller.ErrorMessage != ""
-                ? Container(
-                    child: Center(
+            : SingleChildScrollView(
+                child: Padding(
+                  padding: EdgeInsets.only(
+                      left: AppLeftPadding, right: AppRightPadding, top: 30),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Center(
                         child: Text(
-                    controller.ErrorMessage,
-                    style: TextStyle(color: ErrorColor),
-                  )))
-                : SingleChildScrollView(
-                    child: Padding(
-                      padding: EdgeInsets.only(
-                          left: AppLeftPadding,
-                          right: AppRightPadding,
-                          top: 30),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Center(
-                            child: Text(
-                              "লেনদেনের বিবরণী",
-                              style: TextStyle(
-                                  fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
-                            ),
-                          ),
-                          SpaceVerticalMedium(),
-                          CardWrap(
-                            boxConstraints: new BoxConstraints(
-                              minHeight: 63.0,
-                            ),
-                            cardWidth: double.maxFinite,
-                            color: COLOR_INPUT_TEXT_BACKGROUND,
-                            child: Padding(
-                              padding: const EdgeInsets.all(15.0),
-                              child: getTransactionSummary(controller),
-                            ),
-                          ),
-                          SpaceVerticalMedium(),
-                          ...getTransactionAmountInfoCells(
-                              controller: controller),
-                          SpaceVerticalMedium(),
-                          Center(
-                            child: Text(
-                              "সঠিকভাবে আপনার পিন নাম্বার লিখুন",
-                            ),
-                          ),
-                          SpaceVerticalMedium(),
-                          PinCodeTextField(
-                            controller: pinCodeController,
-                            obscureText: true,
-                            appContext: context,
-                            length: 4,
-                            // obscureText: signinController.obscurePin.value,
-                            animationType: AnimationType.fade,
-                            pinTheme: PinTheme(
-                              shape: PinCodeFieldShape.box,
-                              borderRadius: BorderRadius.circular(5),
-                              fieldHeight: SizeConfig.screenHeight * 0.07,
-                              fieldWidth:
-                                  (SizeConfig.screenWidth - (40 + 120)) / 4,
-                              activeColor: Colors.grey.withOpacity(.5),
-                              selectedColor: PrimaryColor,
-                              inactiveColor: Colors.grey.withOpacity(.5),
-                              inactiveFillColor: Colors.white,
-                              activeFillColor: Colors.white,
-                              selectedFillColor: Colors.white,
-                            ),
-                            animationDuration: Duration(milliseconds: 300),
-                            backgroundColor: Colors.white,
-                            enableActiveFill: true,
-
-                            keyboardType: TextInputType.number,
-                            boxShadows: [ShadowMedium],
-                            //errorAnimationController: errorController,
-                            // controller: ctrl1,
-                            onCompleted: (v) {
-                              print("Completed");
-                              controller.pinValid = true;
-                              controller.update();
-                            },
-                            onChanged: (value) {
-                              // if (value.length == 4) {
-                              //   controller.pinValid = true;
-                              // }
-                              print(value);
-                              controller.pinValid = false;
-                            },
-                            beforeTextPaste: (text) {
-                              print("Allowing to paste $text");
-                              //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
-                              //but you can show anything you want here, like your pop up saying wrong paste format or etc
-                              return false;
-                            },
-                          ),
-                        ],
+                          "লেনদেনের বিবরণী",
+                          style: TextStyle(
+                              fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
+                        ),
                       ),
-                    ),
+                      SpaceVerticalMedium(),
+                      CardWrap(
+                        boxConstraints: new BoxConstraints(
+                          minHeight: 63.0,
+                        ),
+                        cardWidth: double.maxFinite,
+                        color: COLOR_INPUT_TEXT_BACKGROUND,
+                        child: Padding(
+                          padding: const EdgeInsets.all(15.0),
+                          child: getTransactionSummary(controller),
+                        ),
+                      ),
+                      SpaceVerticalMedium(),
+                      ...getTransactionAmountInfoCells(controller: controller),
+                      SpaceVerticalMedium(),
+                      Center(
+                        child: Text(
+                          "সঠিকভাবে আপনার পিন নাম্বার লিখুন",
+                        ),
+                      ),
+                      SpaceVerticalMedium(),
+                      PinCodeTextField(
+                        controller: pinCodeController,
+                        obscureText: true,
+                        appContext: context,
+                        length: 4,
+                        // obscureText: signinController.obscurePin.value,
+                        animationType: AnimationType.fade,
+                        pinTheme: PinTheme(
+                          shape: PinCodeFieldShape.box,
+                          borderRadius: BorderRadius.circular(5),
+                          fieldHeight: SizeConfig.screenHeight * 0.07,
+                          fieldWidth: (SizeConfig.screenWidth - (40 + 120)) / 4,
+                          activeColor: Colors.grey.withOpacity(.5),
+                          selectedColor: PrimaryColor,
+                          inactiveColor: Colors.grey.withOpacity(.5),
+                          inactiveFillColor: Colors.white,
+                          activeFillColor: Colors.white,
+                          selectedFillColor: Colors.white,
+                        ),
+                        animationDuration: Duration(milliseconds: 300),
+                        backgroundColor: Colors.white,
+                        enableActiveFill: true,
+
+                        keyboardType: TextInputType.number,
+                        boxShadows: [ShadowMedium],
+                        //errorAnimationController: errorController,
+                        // controller: ctrl1,
+                        onCompleted: (v) {
+                          print("Completed");
+                          controller.pinValid = true;
+                          controller.update();
+                        },
+                        onChanged: (value) {
+                          // if (value.length == 4) {
+                          //   controller.pinValid = true;
+                          // }
+                          print(value);
+                          controller.pinValid = false;
+                        },
+                        beforeTextPaste: (text) {
+                          print("Allowing to paste $text");
+                          //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
+                          //but you can show anything you want here, like your pop up saying wrong paste format or etc
+                          return false;
+                        },
+                      ),
+                    ],
                   ),
+                ),
+              ),
       );
     }));
   }
