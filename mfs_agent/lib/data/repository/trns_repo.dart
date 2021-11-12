@@ -316,11 +316,10 @@ class TrnsRepo {
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
 
     var body = {
-      "ChannelId": ChannelId,
-      "FromUserNumber": FromUserNumber == null ? phonenumber : FromUserNumber,
-      "ToUserNumber": ToUserNumber,
-      "TransactionType": TransactionType,
-      "Amount": Amount
+      "fromUserNumber": FromUserNumber == null ? phonenumber : FromUserNumber,
+      "toUserNumber": ToUserNumber,
+      "transactionType": TransactionType,
+      "amount": Amount
     };
 
     return await apiClient.postData(AppConstants.GETFEESANDCHARGES, body,
