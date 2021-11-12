@@ -89,7 +89,7 @@ class TrnsController extends GetxController implements GetxService {
     for (var i = 0; i < data.length; i += 3) {
       chunks.add(data.sublist(i, i + 3 > data.length ? data.length : i + 3));
     }
-    if (chunks[chunks.length - 1].length < 3) {
+    if (chunks.length > 0 && chunks[chunks.length - 1].length < 3) {
       var nulls =
           List.generate(3 - chunks[chunks.length - 1].length, (index) => null);
       chunks[chunks.length - 1].addAll(nulls);
@@ -238,7 +238,22 @@ class TrnsController extends GetxController implements GetxService {
       companies = List<CompanyModel>.from(
           response.body.map((e) => CompanyModel.fromJson(e)).toList());
     } else {
-      ErrorMessage = 'Something went wrong';
+      showMessageDialog(
+          isError: true,
+          isDismissible: true,
+          onClose: () {},
+          bodyContent:
+              Text(response.body['message'], textAlign: TextAlign.center),
+          footerContent: Text(
+            'back'.tr,
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+          ),
+          footerBgColor: ErrorColor,
+          footerWidgetOnTap: () {
+            Get.back();
+            Get.back();
+          });
     }
     isLoading = false;
     update();
