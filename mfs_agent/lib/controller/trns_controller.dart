@@ -349,6 +349,11 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
+  Future<Response> fetchDescoPrepaidBreakdown() async {
+    return trnsRepo.descoPrepaidConfirmBreakdown(
+        customerNumberController.text, amountTextController.text);
+  }
+
   void fetchDescoPrepaidConfirmationBreakdown() async {
     if (!_isLoading) {
       _isLoading = true;
@@ -363,34 +368,33 @@ class TrnsController extends GetxController implements GetxService {
       } else {
         showMessageDialog(
             isError: true,
-            isDismissible: false,
+            isDismissible: true,
             onClose: () {},
             bodyContent:
                 Text(response.body['message'], textAlign: TextAlign.center),
             footerContent: Text(
-              'home'.tr,
+              'back'.tr,
               style: TextStyle(
                   fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
             ),
             footerBgColor: ErrorColor,
-            footerWidgetOnTap: () =>
-                Get.offAllNamed(RouteHelper.getDashboardRoute()));
+            footerWidgetOnTap: () => Get.back());
       }
       _isLoading = false;
       update();
     }).catchError((err) {
       showMessageDialog(
           isError: true,
+          isDismissible: true,
           bodyContent:
               Text('something_went_wrong'.tr, textAlign: TextAlign.center),
           footerContent: Text(
-            'home'.tr,
+            'back'.tr,
             style: TextStyle(
                 fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
           ),
           footerBgColor: ErrorColor,
-          footerWidgetOnTap: () =>
-              Get.offAllNamed(RouteHelper.getDashboardRoute()));
+          footerWidgetOnTap: () => Get.back());
       _isLoading = false;
       update();
     });
