@@ -209,13 +209,54 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     });
   }
 
+  void checkAmountThreshold(TrnsController controller) {
+    controller.isNextLoading = true;
+    controller.update();
+    controller.fetchDescoPrepaidBreakdown().then((response) {
+      controller.isNextLoading = false;
+      controller.update();
+      if (response.statusCode == 200) {
+        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else {
+        showMessageDialog(
+            isError: true,
+            isDismissible: true,
+            onClose: () {},
+            bodyContent:
+                Text(response.body['message'], textAlign: TextAlign.center),
+            footerContent: Text(
+              'back'.tr,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+            ),
+            footerBgColor: ErrorColor,
+            footerWidgetOnTap: () => Get.back());
+      }
+    }).catchError((err) {
+      controller.isNextLoading = false;
+      controller.update();
+      showMessageDialog(
+          isError: true,
+          isDismissible: true,
+          bodyContent:
+              Text('something_went_wrong'.tr, textAlign: TextAlign.center),
+          footerContent: Text(
+            'back'.tr,
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+          ),
+          footerBgColor: ErrorColor,
+          footerWidgetOnTap: () => Get.back());
+    });
+  }
+
   void gotoNextScreen(TrnsController controller) {
     // controller.checkBalanceAndFetchCharges(setLoading: false);
     controller.ErrorMessage = '';
     controller.pinValid = false;
     if (int.parse(Get.parameters['trnsType']) == TrnsType.DESCOPrePaid.index) {
-      Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-          int.parse(Get.parameters['trnsType'])));
+      checkAmountThreshold(controller);
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.B2BREFUND.index) {
       checkInputRange('PAY');
