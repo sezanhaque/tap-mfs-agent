@@ -270,7 +270,22 @@ class TrnsController extends GetxController implements GetxService {
       companies = List<CompanyModel>.from(
           response.body.map((e) => CompanyModel.fromJson(e)).toList());
     } else {
-      ErrorMessage = 'Something went wrong';
+      showMessageDialog(
+          isError: true,
+          isDismissible: true,
+          onClose: () {},
+          bodyContent:
+              Text(response.body['message'], textAlign: TextAlign.center),
+          footerContent: Text(
+            'back'.tr,
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+          ),
+          footerBgColor: ErrorColor,
+          footerWidgetOnTap: () {
+            Get.back();
+            Get.back();
+          });
     }
     isLoading = false;
     update();

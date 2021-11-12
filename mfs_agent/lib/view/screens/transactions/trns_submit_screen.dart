@@ -5,7 +5,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/trns_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/models/fees_and_charges_model.dart';
@@ -16,7 +15,6 @@ import 'package:mfs_agent/view/clonedWidgets/slide_to_confirm.dart';
 import 'package:mfs_agent/view/commonComponents/card.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/info_cell.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
@@ -756,24 +754,6 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
         ),
         barrierDismissible: false);
-  }
-
-  void sufficientBalanceCheck() {
-    String code = '';
-
-    TrnsController controller = Get.find<TrnsController>();
-    controller.fetchFeesAndCharges(code).then((response) {
-      feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
-      if (feesAndCharges.HasSufficientBalance) {
-        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-            int.parse(Get.parameters['trnsType'])));
-      } else {
-        showSnackBar(
-            message: 'Insufficient Funds', type: SnackbarType.Failed.index);
-      }
-    }).catchError((error) {
-      print(error);
-    });
   }
 
   @override
