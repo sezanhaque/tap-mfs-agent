@@ -172,10 +172,10 @@ class TrnsController extends GetxController implements GetxService {
         TrnsType.DESCOPostPaid.index)) {
       transactionType = 'DESCO';
     }
-    // else if ((int.parse(Get.parameters['trnsType']) ==
-    //     TrnsType.B2BREFUND.index)) {
-    //   transactionType = 'PAY';
-    // }
+    else if ((int.parse(Get.parameters['trnsType']) ==
+       TrnsType.B2BREFUND.index)) {
+      transactionType = 'PAY';
+    }
     else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.Insurance.index)) {
       transactionType = selectedCompany.code;

@@ -172,7 +172,10 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
           if (int.parse(Get.parameters['trnsType']) == TrnsType.CashIn.index) {
             sufficientBalanceCheck(code);
           }
-          if (int.parse(Get.parameters['trnsType']) ==
+          else if (int.parse(Get.parameters['trnsType']) == TrnsType.B2BREFUND.index) {
+            sufficientBalanceCheck(code);
+          }
+          else if (int.parse(Get.parameters['trnsType']) ==
               TrnsType.Insurance.index) {
             sufficientBalanceCheck(code);
           } else {
