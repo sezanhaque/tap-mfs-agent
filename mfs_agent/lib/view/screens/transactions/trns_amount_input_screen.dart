@@ -171,13 +171,12 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
         } else {
           if (int.parse(Get.parameters['trnsType']) == TrnsType.CashIn.index) {
             sufficientBalanceCheck(code);
-          }
-          else if (int.parse(Get.parameters['trnsType']) == TrnsType.B2BREFUND.index) {
+          } else if (int.parse(Get.parameters['trnsType']) ==
+              TrnsType.B2BREFUND.index) {
             sufficientBalanceCheck(code);
-          }
-          else if (int.parse(Get.parameters['trnsType']) ==
+          } else if (int.parse(Get.parameters['trnsType']) ==
               TrnsType.Insurance.index) {
-            sufficientBalanceCheck(code);
+            sufficientBalanceCheck(controller.selectedCompany.code);
           } else {
             Get.toNamed(RouteHelper.getTrnsSubmitScreen(
                 int.parse(Get.parameters['trnsType'])));
@@ -417,7 +416,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                                                 ],
                                               ),
                                               Text("current_balance".tr +
-                                                  ": ৳${controller.walletBanance}")
+                                                  ": ৳${controller.walletBalance}")
                                             ],
                                           ),
                                         ),

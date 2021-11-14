@@ -36,7 +36,7 @@ class TrnsController extends GetxController implements GetxService {
   String ErrorMessage = "";
   int selectedBillUserType = BillUserType.Self.index;
   double chargeAmount = 0;
-  double walletBanance = 0;
+  double walletBalance = 0;
 
   NidServiceModel selectedCorrectionType;
   GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
@@ -121,7 +121,7 @@ class TrnsController extends GetxController implements GetxService {
     ErrorMessage = '';
     selectedBillUserType = BillUserType.Self.index;
     chargeAmount = 0;
-    walletBanance = 0;
+    walletBalance = 0;
     if (pinCodeController != null) pinCodeController.text = '';
     recipientPhoneNumberController.text = '';
     billingMonthController.text = '';
@@ -171,12 +171,10 @@ class TrnsController extends GetxController implements GetxService {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPostPaid.index)) {
       transactionType = 'DESCO';
-    }
-    else if ((int.parse(Get.parameters['trnsType']) ==
-       TrnsType.B2BREFUND.index)) {
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.B2BREFUND.index)) {
       transactionType = 'PAY';
-    }
-    else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.Insurance.index)) {
       transactionType = selectedCompany.code;
     }
@@ -191,7 +189,7 @@ class TrnsController extends GetxController implements GetxService {
     List<Response> responses = await Future.wait(actions);
     if (responses.any((element) => element.statusCode != 200)) {
     } else {
-      walletBanance = double.parse(responses[0].body["currentBalance"]);
+      walletBalance = double.parse(responses[0].body["currentBalance"]);
       if (responses.length > 1 && screen != null)
         screen.feesAndCharges =
             new FeesAndChargesModel.fromJson(responses[1].body);
@@ -293,7 +291,7 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   void setBalanceFromResponse(response) {
-    walletBanance = double.parse(
+    walletBalance = double.parse(
         double.parse(response.body["currentBalance"]).toStringAsFixed(2));
   }
 
@@ -365,13 +363,13 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   Future<ResponseModel> fetchBalance() async {
-    walletBanance = 0.00;
+    walletBalance = 0.00;
     Response response = await trnsRepo.balanceCheck();
     if (response.statusCode != 200) {
       ErrorMessage = 'something_went_wrong'.tr;
     } else {
       ErrorMessage = '';
-      walletBanance = double.parse(
+      walletBalance = double.parse(
           double.parse(response.body["currentBalance"]).toStringAsFixed(2));
       print(response.body);
     }
@@ -540,7 +538,7 @@ class TrnsController extends GetxController implements GetxService {
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
     if (response.statusCode == 200) {
-      var trxId = response.body['message'].toString().split('TxID#')[1].trim();
+      var trxId = response.body['message'].toString().split('TxID:')[1].trim();
       // chargeAmount = double.parse(response.body['message']
       //     .toString()
       //     .split('Received TK.')[1]

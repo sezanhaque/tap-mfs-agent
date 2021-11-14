@@ -196,7 +196,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
           InfoCell(
               title: "commission".tr,
-              text: feesAndCharges.CommissionAmount.toStringAsFixed(2)),
+              text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
         ],
       ),
       Row(
@@ -210,7 +210,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           InfoCell(
               title: payload != null ? "current_balance".tr : "new_balance".tr,
               // title: "বর্তমান ব্যালেন্স",
-              text: "৳ " + (controller.walletBanance).toStringAsFixed(2)),
+              text: "৳ " + (feesAndCharges.NewBalance).toStringAsFixed(2)),
         ],
       ),
     ];
@@ -256,7 +256,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           SpaceHorizontalMedium(),
           InfoCell(
               title: payload != null ? "current_balance".tr : "new_balance".tr,
-              text: "৳ " + (controller.walletBanance).toStringAsFixed(2)),
+              text: "৳ " + (feesAndCharges.NewBalance).toStringAsFixed(2)),
         ],
       ),
     ];
@@ -290,7 +290,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
           InfoCell(
               title: "commission".tr,
-              text: feesAndCharges.CommissionAmount.toStringAsFixed(2)),
+              text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
         ],
       ),
       Row(
@@ -302,7 +302,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           SpaceHorizontalMedium(),
           InfoCell(
               title: payload != null ? "current_balance".tr : "new_balance".tr,
-              text: "৳ " + (controller.walletBanance).toStringAsFixed(2)),
+              text: "৳ " + (feesAndCharges.NewBalance).toStringAsFixed(2)),
         ],
       ),
     ];
@@ -342,7 +342,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           InfoCell(
               title: "charge".tr,
               text:
-              "৳ ${feesAndCharges.ChargeAmount != null ? feesAndCharges.ChargeAmount.toStringAsFixed(2) : 0}"),
+                  "৳ ${feesAndCharges.ChargeAmount != null ? feesAndCharges.ChargeAmount.toStringAsFixed(2) : 0}"),
           SpaceHorizontalMedium(),
           InfoCell(
               title: "new_balance".tr,
@@ -389,7 +389,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           SpaceHorizontalMedium(),
           InfoCell(
               title: payload != null ? "current_balance".tr : "new_balance".tr,
-              text: "৳ " + (controller.walletBanance).toStringAsFixed(2)),
+              text: "৳ " + (feesAndCharges.NewBalance).toStringAsFixed(2)),
         ],
       ),
     ];
