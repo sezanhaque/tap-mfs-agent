@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -6,6 +8,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/trns_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
@@ -13,6 +16,8 @@ import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
+import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
+import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_counter.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_dropdown_field.dart';
@@ -22,6 +27,18 @@ import 'package:mfs_agent/view/screens/home/qr_reader_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
 class TrnsPayInfoInputScreen extends StatelessWidget {
+  bool isLoading = false;
+  bool isNextLoading = false;
+  GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
+  TextEditingController recipientPhoneNumberController =
+      new TextEditingController(text: "");
+  int selectedBillUserType = BillUserType.Self.index;
+  TrnsController controller = Get.find<TrnsController>();
+  TextEditingController locationCodeController =
+      new TextEditingController(text: "");
+  TextEditingController customerNumberController =
+      new TextEditingController(text: "");
+
   List<Widget> nidHeaderInfo() => [
         Text(
           "nid_fees".tr,
@@ -196,7 +213,6 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         ],
       );
   formFieldOnChange(String value, String formControlName) {
-    TrnsController controller = Get.find<TrnsController>();
     if (controller.formKey.currentState.fields[formControlName].hasError) {
       controller.formKey.currentState.fields[formControlName].reset();
       controller.formKey.currentState.fields[formControlName].didChange(value);
@@ -325,17 +341,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           SpaceVerticalMedium(),
           ShadowedTextField(
             keyboardType: TextInputType.text,
-            isError: controller.checkFieldHasError('policyNumber'),
             formControlName: 'policyNumber',
-            onChange: (val) {
-              if (controller
-                  .formKey.currentState.fields['policyNumber'].hasError) {
-                controller.formKey.currentState.fields['policyNumber'].reset();
-                controller.formKey.currentState.fields['policyNumber']
-                    .didChange(val);
-                controller.update();
-              }
-            },
             validator: (value) {
               if (value == null || value.trim() == "")
                 return "required".tr;
@@ -358,9 +364,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                                   : ImageConstants.USERS,
                               text: e.toString().split('.')[1],
                               value: e.index,
-                              groupValue: controller.selectedBillUserType,
+                              groupValue: selectedBillUserType,
                               onChange: (value) {
-                                controller.updateSelectedBillUserType(value);
+                                updateSelectedBillUserType(value);
                               },
                             ))
                         .toList()),
@@ -491,13 +497,21 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               : SizedBox.shrink(),
         ],
       );
+  void updateSelectedBillUserType(value) {
+    selectedBillUserType = value;
+    if (selectedBillUserType != BillUserType.Self.index) {
+      recipientPhoneNumberController.text = "";
+    }
+    controller.update();
+  }
+
   Widget DESCOPrePaidFormFields(TrnsController controller, context) => Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SpaceVerticalMedium(),
           ShadowedTextField(
-            formKey: controller.formKey,
+            formKey: formKey,
             keyboardType: TextInputType.text,
             formControlName: 'meterNumber',
             validator: (value) {
@@ -506,7 +520,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               else
                 return null;
             },
-            ctrl: controller.customerNumberController,
+            ctrl: customerNumberController,
             hintText: "meter_number".tr,
           ),
           SpaceVerticalMedium(),
@@ -522,36 +536,23 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                                   : ImageConstants.USERS,
                               text: e.toString().split('.')[1],
                               value: e.index,
-                              groupValue: controller.selectedBillUserType,
+                              groupValue: selectedBillUserType,
                               onChange: (value) {
-                                controller.updateSelectedBillUserType(value);
+                                updateSelectedBillUserType(value);
                               },
                             ))
                         .toList()),
           ),
           SpaceVerticalMedium(),
-          controller.selectedBillUserType == BillUserType.Other.index
+          selectedBillUserType == BillUserType.Other.index
               ?
               // SizedBox.shrink()
               ShadowedTextField(
-                  isError: controller.checkFieldHasError('notificationNumber'),
                   formControlName: 'notificationNumber',
                   maxLength: 11,
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
                   ],
-                  onChange: (val) {
-                    if (controller.formKey.currentState
-                        .fields['notificationNumber'].hasError) {
-                      controller
-                          .formKey.currentState.fields['notificationNumber']
-                          .reset();
-                      controller
-                          .formKey.currentState.fields['notificationNumber']
-                          .didChange(val);
-                      controller.update();
-                    }
-                  },
                   validator: (value) {
                     if (value == null || value.trim() == "")
                       return "required".tr;
@@ -560,7 +561,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     else
                       return null;
                   },
-                  ctrl: controller.recipientPhoneNumberController,
+                  ctrl: recipientPhoneNumberController,
                   hintText: "notification_number".tr,
                 )
               : SizedBox.shrink(),
@@ -592,68 +593,222 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       SizedBox.shrink();
   }
 
+  void checkUserStatus() async {
+    Response response =
+        await controller.checkUserStatus(recipientPhoneNumberController.text);
+    if (response.statusCode == 200) {
+      if (response.body["userStatus"] == false)
+        showCustomSnackBar("user_not_found".tr);
+      else {
+        Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+            int.parse(Get.parameters['trnsType'])));
+      }
+    }
+  }
+
+  Future<Response> DPDCBillCheck() async {
+    Response response = await controller.DPDCDueFetch(
+        locationCodeController.text,
+        customerNumberController.text,
+        recipientPhoneNumberController.text);
+    if (response.statusCode == 200) {
+      var processedRes = jsonDecode(response.body["billAmount"]);
+      if (processedRes != '' && processedRes > 0) {
+        controller.trnsAmount = response.body["billAmount"];
+        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else {
+        showMessageDialog(
+            isDismissible: true,
+            isError: false,
+            bodyContent: Column(
+              children: [
+                Text(
+                  'Bill Already Paid!',
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                      color: PrimaryColor),
+                ),
+                Text(
+                  'Customer Number: ${customerNumberController.text}',
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                ),
+                Text(
+                  'Location Code: ${locationCodeController.text}',
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                ),
+                Text(
+                  'Bill Month: ${AppConstants.Months[DateTime.now().month - 1]} ${DateTime.now().year}',
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                ),
+              ],
+            ),
+            bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+            footerBgColor: PrimaryColor,
+            footerContent: Text(
+              'home'.tr,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+            ),
+            onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+            footerWidgetOnTap: () =>
+                Get.offAllNamed(RouteHelper.getDashboardRoute()));
+      }
+    } else {
+      showCustomSnackBar("Something went wrong");
+    }
+  }
+
+  void gotoNextScreen() {
+    if (formKey.currentState != null && formKey.currentState.validate()) {
+      if (Get.parameters['trnsType'] == TrnsType.NIDFees.index.toString()) {
+        if (controller.selectedBillUserType == BillUserType.Self.index) {
+          recipientPhoneNumberController.text =
+              controller.trnsRepo.getUserMobile();
+        }
+        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else if (Get.parameters['trnsType'] ==
+          TrnsType.CashIn.index.toString()) {
+        checkUserStatus();
+        // Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+        //     int.parse(Get.parameters['trnsType'])));
+      } else if (Get.parameters['trnsType'] ==
+          TrnsType.Institution.index.toString()) {
+        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else if (Get.parameters['trnsType'] ==
+          TrnsType.Insurance.index.toString()) {
+        if (selectedBillUserType == BillUserType.Self.index) {
+          recipientPhoneNumberController.text =
+              controller.trnsRepo.getUserMobile();
+        }
+        Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else if (Get.parameters['trnsType'] ==
+          TrnsType.DPDCPostPaid.index.toString()) {
+        if (selectedBillUserType == BillUserType.Self.index) {
+          recipientPhoneNumberController.text =
+              controller.trnsRepo.getUserMobile();
+        }
+        DPDCBillCheck();
+      } else if (Get.parameters['trnsType'] ==
+          TrnsType.DESCOPrePaid.index.toString()) {
+        if (selectedBillUserType == BillUserType.Self.index) {
+          recipientPhoneNumberController.text =
+              controller.trnsRepo.getUserMobile();
+        }
+        Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else if (Get.parameters['trnsType'] ==
+          TrnsType.DESCOPostPaid.index.toString()) {
+        if (selectedBillUserType == BillUserType.Self.index) {
+          recipientPhoneNumberController.text =
+              controller.trnsRepo.getUserMobile();
+        }
+        DESCOPostPaidBillCheck();
+      }
+    }
+  }
+
+  void DESCOPostPaidBillCheck() async {
+    Response response =
+        await controller.DESCOPostPaidDueCheck(customerNumberController.text);
+    if (response.statusCode == 200) {
+      if (double.parse(response.body["billAmount"]) > 0) {
+        controller.trnsAmount = (response.body["billAmount"]);
+        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else {
+        showMessageDialog(
+            isError: false,
+            bodyContent: Column(
+              children: [
+                Text(
+                  'Bill Already Paid!',
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                      color: PrimaryColor),
+                ),
+                Text(
+                  'Customer Number: ${customerNumberController.text}',
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                ),
+              ],
+            ),
+            footerContent: Text(
+              'home'.tr,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+            ),
+            bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+            footerBgColor: PrimaryColor,
+            onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+            footerWidgetOnTap: () =>
+                Get.offAllNamed(RouteHelper.getDashboardRoute()));
+      }
+    } else {
+      showCustomSnackBar("Something went wrong");
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     return SafeArea(
-        child: GetBuilder<TrnsController>(initState: (_) {
-      TrnsController controller = Get.find<TrnsController>();
-      controller.resetValues();
-      controller.isLoading = false;
-      if (int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index) {
-        controller.isLoading = true;
-        controller.fetchNidServices();
-      }
-    }, builder: (controller) {
-      return Scaffold(
-        appBar: CustomAppBar(
-          title: getTrnsAppBarTitle(
-              transactionType: int.parse(Get.parameters['trnsType']),
-              overWriteTitle: controller.companyAppBarTitle()),
-        ),
-        body: controller.isLoading
-            ? Container(
-                child: Center(
-                  child: CircularProgressIndicator(),
+        child: GetBuilder<TrnsController>(
+            initState: (_) {},
+            builder: (controller) {
+              return Scaffold(
+                appBar: CustomAppBar(
+                  title: getTrnsAppBarTitle(
+                      transactionType: int.parse(Get.parameters['trnsType']),
+                      overWriteTitle: controller.companyAppBarTitle()),
                 ),
-              )
-            : SingleChildScrollView(
-                child: Padding(
-                  padding: EdgeInsets.only(
-                      left: AppLeftPadding, right: AppRightPadding, top: 30),
-                  child: FormBuilder(
-                    autovalidateMode: AutovalidateMode.disabled,
-                    key: controller.formKey,
-                    child: Column(
-                      children: [
-                        getHeaderInfo(controller),
-                        SpaceVerticalSmall(),
-                        getFormFields(controller, context),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-        bottomNavigationBar: BottomWidget(
-          children: [
-            Padding(
-              padding: EdgeInsets.only(
-                  bottom: SizeConfig.screenHeight * FooterTextPadding),
-              child: controller.isNextLoading
-                  ? Container(
-                      child: Center(
-                        child: CircularProgressIndicator(),
+                body: isLoading
+                    ? Container(
+                        child: Center(
+                          child: CircularProgressIndicator(),
+                        ),
+                      )
+                    : SingleChildScrollView(
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                              left: AppLeftPadding,
+                              right: AppRightPadding,
+                              top: 30),
+                          child: FormBuilder(
+                            autovalidateMode: AutovalidateMode.disabled,
+                            key: formKey,
+                            child: Column(
+                              children: [
+                                getHeaderInfo(controller),
+                                SpaceVerticalSmall(),
+                                getFormFields(controller, context),
+                              ],
+                            ),
+                          ),
+                        ),
                       ),
-                    )
-                  : FooterButton(
-                      title: 'next'.tr,
-                      onPress: controller.isLoading
-                          ? null
-                          : () => controller.gotoNextScreen()),
-            ),
-          ],
-        ),
-      );
-    }));
+                bottomNavigationBar: BottomWidget(
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.only(
+                          bottom: SizeConfig.screenHeight * FooterTextPadding),
+                      child: isNextLoading
+                          ? Container(
+                              child: Center(
+                                child: CircularProgressIndicator(),
+                              ),
+                            )
+                          : FooterButton(
+                              title: 'next'.tr,
+                              onPress:
+                                  isLoading ? null : () => gotoNextScreen()),
+                    ),
+                  ],
+                ),
+              );
+            }));
   }
 }

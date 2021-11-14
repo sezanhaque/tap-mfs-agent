@@ -548,8 +548,6 @@ class TrnsSubmitScreen extends StatelessWidget {
   }
 
   void resetThisPage(TrnsController controller) {
-    controller.isLoading = false;
-    controller.ErrorMessage = '';
     controller.pinValid = false;
     pinCodeController.clear();
   }
@@ -587,18 +585,19 @@ class TrnsSubmitScreen extends StatelessWidget {
   void showSuccessDialogWithoutInfo(
       String descText, TrnsController controller) {
     showMessageDialog(
-        isError: false,
-        bodyContent: Text(
-          descText,
-          textAlign: TextAlign.center,
-        ),
-        footerContent: Text(
-          'home'.tr,
-          style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-        ),
-        footerBgColor: PrimaryColor,
-        footerWidgetOnTap: () => controller.backToHome());
+      isError: false,
+      bodyContent: Text(
+        descText,
+        textAlign: TextAlign.center,
+      ),
+      footerContent: Text(
+        'home'.tr,
+        style: TextStyle(
+            fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+      ),
+      footerBgColor: PrimaryColor,
+      // footerWidgetOnTap: () => controller.backToHome()
+    );
   }
 
   void getSuccessDialog(TrnsController controller, payload) {
@@ -634,55 +633,56 @@ class TrnsSubmitScreen extends StatelessWidget {
           '৳ ${controller.amountTextController.text} টাকার বিল পেমেন্ট সফলভাবে সম্পন্ন হয়েছে।';
 
     showMessageDialog(
-        onClose: () => controller.backToHome(),
-        isDismissible: false,
-        isError: false,
-        isTrnsactionSuccess: true,
-        bodyContent: Column(
-          children: [
-            Text(
-              "congratulations".tr,
-              style: TextStyle(
-                  color: PrimaryColor,
-                  fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE + 2),
+      // onClose: () => controller.backToHome(),
+      isDismissible: false,
+      isError: false,
+      isTrnsactionSuccess: true,
+      bodyContent: Column(
+        children: [
+          Text(
+            "congratulations".tr,
+            style: TextStyle(
+                color: PrimaryColor,
+                fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE + 2),
+          ),
+          SpaceVerticalMedium(),
+          Text(
+            descText,
+            textAlign: TextAlign.center,
+          ),
+          SpaceVerticalMedium(),
+          CardWrap(
+            cardWidth: double.maxFinite,
+            color: COLOR_INPUT_TEXT_BACKGROUND,
+            child: Padding(
+              padding: const EdgeInsets.all(15.0),
+              child: getTransactionSummary(controller),
             ),
-            SpaceVerticalMedium(),
-            Text(
-              descText,
-              textAlign: TextAlign.center,
-            ),
-            SpaceVerticalMedium(),
-            CardWrap(
-              cardWidth: double.maxFinite,
-              color: COLOR_INPUT_TEXT_BACKGROUND,
-              child: Padding(
-                padding: const EdgeInsets.all(15.0),
-                child: getTransactionSummary(controller),
-              ),
-            ),
-            SpaceVerticalMedium(),
-            ...getTransactionAmountInfoCells(
-                controller: controller, payload: payload),
-          ],
-        ),
-        footerContent: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SvgPicture.asset(
-              ImageConstants.home_solid,
-              width: 30,
-              color: PrimaryColor,
-            ),
-            Text(
-              'home'.tr,
-              style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_LARGE, color: PrimaryColor),
-            ),
-            SpaceVerticalSmall()
-          ],
-        ),
-        // footerBgColor: PrimaryColor,
-        footerWidgetOnTap: () => controller.backToHome());
+          ),
+          SpaceVerticalMedium(),
+          ...getTransactionAmountInfoCells(
+              controller: controller, payload: payload),
+        ],
+      ),
+      footerContent: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          SvgPicture.asset(
+            ImageConstants.home_solid,
+            width: 30,
+            color: PrimaryColor,
+          ),
+          Text(
+            'home'.tr,
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_LARGE, color: PrimaryColor),
+          ),
+          SpaceVerticalSmall()
+        ],
+      ),
+      // footerBgColor: PrimaryColor,
+      // footerWidgetOnTap: () => controller.backToHome()
+    );
   }
 
   void getErrorDialog(TrnsController controller, String errorText) {
@@ -765,7 +765,6 @@ class TrnsSubmitScreen extends StatelessWidget {
         child: GetBuilder<TrnsController>(initState: (_) {
       TrnsController controller = Get.find<TrnsController>();
       resetThisPage(controller);
-      controller.isLoading = true;
       controller.checkBalanceAndFetchCharges(setLoading: true, screen: this);
     }, builder: (controller) {
       return Scaffold(
@@ -798,7 +797,7 @@ class TrnsSubmitScreen extends StatelessWidget {
             title: getTrnsAppBarTitle(
                 transactionType: int.parse(Get.parameters['trnsType']),
                 overWriteTitle: controller.companyAppBarTitle())),
-        body: controller.isLoading
+        body: false
             ? Container(
                 child: Center(
                   child: CircularProgressIndicator(),

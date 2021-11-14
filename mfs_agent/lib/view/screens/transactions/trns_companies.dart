@@ -148,8 +148,6 @@ class TrnsCompaniesScreen extends StatelessWidget {
     return SafeArea(
       child: GetBuilder<TrnsController>(
         initState: (_) {
-          Get.find<TrnsController>().resetValues();
-          Get.find<TrnsController>().isLoading = true;
           Get.find<TrnsController>()
               .fetchCompanies(int.parse(Get.parameters['trnsType']));
         },
@@ -160,7 +158,7 @@ class TrnsCompaniesScreen extends StatelessWidget {
                   transactionType: int.parse(Get.parameters['trnsType'])),
             ),
             //bottomNavigationBar: BottomNavBar(),
-            body: controller.isLoading
+            body: false
                 ? Container(child: Center(child: CircularProgressIndicator()))
                 : Container(
                     child: SingleChildScrollView(

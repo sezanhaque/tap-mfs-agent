@@ -24,7 +24,7 @@ import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 // }
 
 class BillScreen extends StatelessWidget {
-  // List<Color> gridColors = [GridColor3, Green100, GridColor1, GridColor2];
+  bool isLoading = true;
   List<Color> gridColors = [GridColor3, Green100, GridColor1, GridColor2];
   int _gridColorIndex = 0;
   int getGridColorIndex() {
@@ -204,7 +204,6 @@ class BillScreen extends StatelessWidget {
       GestureDetector(
         onTap: () {
           if (ImplementedBills.contains('INSTITUTIONS')) {
-            Get.find<TrnsController>().resetValues();
             Get.toNamed(
                 RouteHelper.getTrnsCompaniesScreen(TrnsType.Institution.index));
           } else {
@@ -241,7 +240,6 @@ class BillScreen extends StatelessWidget {
       GestureDetector(
         onTap: () {
           if (ImplementedBills.contains('DONATION')) {
-            Get.find<TrnsController>().resetValues();
             Get.toNamed(
                 RouteHelper.getTrnsCompaniesScreen(TrnsType.Institution.index));
           } else {
@@ -279,15 +277,22 @@ class BillScreen extends StatelessWidget {
     return staticGridItems;
   }
 
+  Future<void> initPage() async {
+    TrnsController trnsController = Get.find<TrnsController>();
+    isLoading = true;
+    trnsController.update();
+    await trnsController.fetchUtilities();
+    isLoading = false;
+    trnsController.update();
+  }
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     return SafeArea(
       child: GetBuilder<TrnsController>(
         initState: (_) {
-          TrnsController trnsController = Get.find<TrnsController>();
-          trnsController.isLoading = true;
-          trnsController.fetchUtilities();
+          initPage();
         },
         builder: (controller) {
           return Scaffold(
@@ -295,7 +300,7 @@ class BillScreen extends StatelessWidget {
               title: "bill_payment".tr,
             ),
             //bottomNavigationBar: BottomNavBar(),
-            body: controller.isLoading
+            body: isLoading
                 ? Container(child: Center(child: CircularProgressIndicator()))
                 : SingleChildScrollView(
                     child: Padding(

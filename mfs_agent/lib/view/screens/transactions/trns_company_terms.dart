@@ -48,10 +48,7 @@ class TrnsCompanyTermsScreen extends StatelessWidget {
     SizeConfig().init(context);
     return SafeArea(
         child: GetBuilder<TrnsController>(initState: (_) {
-      Get.find<TrnsController>().resetValues();
-      Get.find<TrnsController>().isLoading = false;
       if (int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index) {
-        Get.find<TrnsController>().isLoading = true;
         Get.find<TrnsController>().fetchNidServices();
       }
     }, builder: (controller) {
@@ -60,69 +57,63 @@ class TrnsCompanyTermsScreen extends StatelessWidget {
           title: getTrnsAppBarTitle(
               transactionType: int.parse(Get.parameters['trnsType'])),
         ),
-        body: controller.isLoading
+        body: false
             ? Container(
                 child: Center(
                   child: CircularProgressIndicator(),
                 ),
               )
-            : controller.ErrorMessage != ""
-                ? Text(controller.ErrorMessage)
-                : Container(
-                    child: Padding(
-                      padding: EdgeInsets.only(
-                          left: AppLeftPadding,
-                          right: AppRightPadding,
-                          top: 30),
-                      child: FormBuilder(
-                        autovalidateMode: AutovalidateMode.disabled,
-                        child: Column(
-                          children: [
-                            getHeaderInfo(controller),
-                            SpaceVerticalMedium(),
-                            HeaderUnderlined(
-                                title: "terms_and_conditions".tr,
-                                textColor: COLOR_INPUT_TEXT),
-                            SpaceVerticalMedium(),
-                            Flexible(
-                              child: Scrollbar(
-                                isAlwaysShown: true,
-                                // height: 500,
-                                // scrollDirection: Axis.vertical,
-                                child: SingleChildScrollView(
-                                  padding: EdgeInsets.only(right: 23),
-                                  child: Text(
-                                    'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed',
-                                    style: TextStyle(
-                                      fontSize: 18,
-                                    ),
-                                  ),
+            : Container(
+                child: Padding(
+                  padding: EdgeInsets.only(
+                      left: AppLeftPadding, right: AppRightPadding, top: 30),
+                  child: FormBuilder(
+                    autovalidateMode: AutovalidateMode.disabled,
+                    child: Column(
+                      children: [
+                        getHeaderInfo(controller),
+                        SpaceVerticalMedium(),
+                        HeaderUnderlined(
+                            title: "terms_and_conditions".tr,
+                            textColor: COLOR_INPUT_TEXT),
+                        SpaceVerticalMedium(),
+                        Flexible(
+                          child: Scrollbar(
+                            isAlwaysShown: true,
+                            // height: 500,
+                            // scrollDirection: Axis.vertical,
+                            child: SingleChildScrollView(
+                              padding: EdgeInsets.only(right: 23),
+                              child: Text(
+                                'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed',
+                                style: TextStyle(
+                                  fontSize: 18,
                                 ),
                               ),
                             ),
-                            SpaceVerticalSmall(),
-                            FormBuilderCheckbox(
-                              contentPadding:
-                                  EdgeInsets.symmetric(horizontal: 0.0),
-                              name: 'accept_terms',
-                              initialValue: isTermsChecked,
-                              onChanged: (val) {
-                                isTermsChecked = val;
-                                controller.update();
-                              },
-                              title: Text(
-                                "I agree to the terms & conditions.",
-                                style: TextStyle(
-                                    fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
-                      ),
+                        SpaceVerticalSmall(),
+                        FormBuilderCheckbox(
+                          contentPadding: EdgeInsets.symmetric(horizontal: 0.0),
+                          name: 'accept_terms',
+                          initialValue: isTermsChecked,
+                          onChanged: (val) {
+                            isTermsChecked = val;
+                            controller.update();
+                          },
+                          title: Text(
+                            "I agree to the terms & conditions.",
+                            style: TextStyle(
+                                fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-        bottomNavigationBar: controller.isLoading ||
-                controller.ErrorMessage != ""
+                ),
+              ),
+        bottomNavigationBar: false
             ? SizedBox.shrink()
             : BottomWidget(
                 children: [

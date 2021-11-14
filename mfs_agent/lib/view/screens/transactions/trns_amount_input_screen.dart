@@ -127,10 +127,8 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
   void checkInputRange(String code) {
     TrnsController controller = Get.find<TrnsController>();
     List<ConfigDataModel> configDataList = [];
-    controller.isNextLoading = true;
     controller.update();
     controller.fetchConfigData().then((response) {
-      controller.isNextLoading = false;
       controller.update();
       if (response.statusCode == 200) {
         List<ConfigDataModel>.from(response.body['featuresConfigList'].map((e) {
@@ -184,17 +182,14 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
         }
       }
     }).catchError((value) {
-      controller.isNextLoading = false;
       controller.update();
     });
   }
 
   void sufficientBalanceCheck(String code) {
     TrnsController controller = Get.find<TrnsController>();
-    controller.isNextLoading = true;
     controller.update();
     controller.fetchFeesAndCharges(code).then((response) {
-      controller.isNextLoading = false;
       controller.update();
       feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
       if (feesAndCharges.HasSufficientBalance) {
@@ -205,17 +200,14 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
             message: 'Insufficient Funds', type: SnackbarType.Failed.index);
       }
     }).catchError((error) {
-      controller.isNextLoading = false;
       controller.update();
       print(error);
     });
   }
 
   void checkAmountThreshold(TrnsController controller) {
-    controller.isNextLoading = true;
     controller.update();
     controller.fetchDescoPrepaidBreakdown().then((response) {
-      controller.isNextLoading = false;
       controller.update();
       if (response.statusCode == 200) {
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
@@ -236,7 +228,6 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
             footerWidgetOnTap: () => Get.back());
       }
     }).catchError((err) {
-      controller.isNextLoading = false;
       controller.update();
       showMessageDialog(
           isError: true,
@@ -255,7 +246,6 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
 
   void gotoNextScreen(TrnsController controller) {
     // controller.checkBalanceAndFetchCharges(setLoading: false);
-    controller.ErrorMessage = '';
     controller.pinValid = false;
     if (int.parse(Get.parameters['trnsType']) == TrnsType.DESCOPrePaid.index) {
       checkAmountThreshold(controller);
@@ -287,7 +277,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
             Padding(
               padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
-              child: controller.isNextLoading
+              child: false
                   ? Container(
                       child: Center(
                         child: CircularProgressIndicator(),
@@ -306,7 +296,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
               transactionType: int.parse(Get.parameters['trnsType']),
               overWriteTitle: controller.companyAppBarTitle()),
         ),
-        body: controller.isLoading
+        body: false
             ? Container(
                 child: Center(
                   child: CircularProgressIndicator(),

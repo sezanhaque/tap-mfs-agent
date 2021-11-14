@@ -316,10 +316,8 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
 
   void sufficientBalanceCheck(String code) {
     TrnsController controller = Get.find<TrnsController>();
-    controller.isNextLoading = true;
     controller.update();
     controller.fetchFeesAndCharges(code).then((response) {
-      controller.isNextLoading = false;
       controller.update();
       feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
       if (feesAndCharges.HasSufficientBalance) {
@@ -330,7 +328,6 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
             message: 'Insufficient Funds', type: SnackbarType.Failed.index);
       }
     }).catchError((error) {
-      controller.isNextLoading = false;
       controller.update();
       print(error);
     });
@@ -349,10 +346,8 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
       sufficientBalanceCheck('DPDC');
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.NIDFees.index)) {
-      controller.isNextLoading = true;
       controller.update();
       await controller.checkBalanceAndFetchCharges(setLoading: false);
-      controller.isNextLoading = false;
       controller.update();
       if (controller.walletBalance >=
           (double.parse(controller.amountTextController.text != ''
@@ -381,12 +376,8 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
       controller.descoBreakdown = '';
       if (int.parse(Get.parameters['trnsType']) ==
           TrnsType.DESCOPrePaid.index) {
-        controller.isLoading = true;
-
         controller.fetchDescoPrepaidConfirmationBreakdown();
-      } else {
-        controller.isLoading = false;
-      }
+      } else {}
     }, builder: (controller) {
       return Scaffold(
         bottomNavigationBar: BottomWidget(
@@ -394,7 +385,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
             Padding(
               padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight * FooterTextPadding),
-              child: controller.isNextLoading
+              child: false
                   ? Container(
                       child: Center(
                         child: CircularProgressIndicator(),
@@ -402,7 +393,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                     )
                   : FooterButton(
                       title: 'pay_bill'.tr,
-                      onPress: controller.isLoading ? null : () => onNext()),
+                      onPress: false ? null : () => onNext()),
             ),
           ],
         ),
@@ -410,7 +401,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
             title: getTrnsAppBarTitle(
                 transactionType: int.parse(Get.parameters['trnsType']),
                 overWriteTitle: controller.companyAppBarTitle())),
-        body: controller.isLoading
+        body: false
             ? Container(
                 child: Center(
                   child: CircularProgressIndicator(),
