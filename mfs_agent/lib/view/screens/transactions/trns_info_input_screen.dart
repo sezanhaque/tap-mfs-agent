@@ -497,6 +497,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               : SizedBox.shrink(),
         ],
       );
+
   void updateSelectedBillUserType(value) {
     selectedBillUserType = value;
     if (selectedBillUserType != BillUserType.Self.index) {
