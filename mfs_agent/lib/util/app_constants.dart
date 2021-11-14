@@ -2,22 +2,17 @@ import 'package:get/get.dart';
 import 'package:mfs_agent/data/model/response/language_model.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 
-enum APP_MODE
-{
-  MOCK,
-  STAGING,
-  PRODUCTION
-}
+enum APP_MODE { MOCK, STAGING, PRODUCTION }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.PRODUCTION;
+  static const APP_MODE app_mode = APP_MODE.STAGING;
   static const String APP_NAME = 'tap Agent';
 
   static String BASE_URL = app_mode == APP_MODE.MOCK
       ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
-      : app_mode == APP_MODE.STAGING?
-      "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING"
-      : "https://api.bdkepler.com/agent_middleware-0.0.1-RELEASE";
+      : app_mode == APP_MODE.STAGING
+          ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING"
+          : "https://api.bdkepler.com/agent_middleware-0.0.1-RELEASE";
 
   static const String REG_USER_PRESENCE_CHECK_URI =
       "/user_presence?userNumber=";
