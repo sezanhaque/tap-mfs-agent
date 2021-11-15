@@ -4,7 +4,7 @@ import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 
 class AmountTag extends StatelessWidget {
-  final double amount;
+  final int amount;
 
   const AmountTag({Key key, @required this.amount}) : super(key: key);
 
