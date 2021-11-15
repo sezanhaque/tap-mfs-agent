@@ -82,6 +82,7 @@
   "text_side_menu_logout": "লগ আউট",
   "enter_a_valid_pin": "আপনার পিন নম্বরটি দিন",
   "pin_do_not_match": "পিন নম্বর মিলছে না। পুনরায় পিন নম্বর দিন",
+  "new_pin_not_old_pin": "নতুন পিনটি যেনো পুরাতন পিন না হয়",
   "new_pin": "নতুন পিন দিন",
   "current_pin": "বর্তমান পিন",
   "confirm_new_pin": "পুনরায় নতুন পিন দিন",

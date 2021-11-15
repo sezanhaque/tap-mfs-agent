@@ -63,6 +63,17 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
     }
   }
 
+  String newPinValidator(val) {
+    String result = pinValidator(val);
+    if(result==null){
+      if(currentPinController.text.trim() != ''&&
+          newPinController.text==currentPinController.text){
+          return "new_pin_not_old_pin".tr;
+      }
+    }
+    return result;
+  }
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -140,7 +151,7 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
                       suffixIconOnTap: () =>
                           pinVisibilityToggle(PinType.NewPin.index),
                       obscureText: hideNewPinInput,
-                      validator: (val) => pinValidator(val),
+                      validator: (val) => newPinValidator(val),
                     ),
                     SpaceVerticalMedium(),
                     ShadowedTextField(

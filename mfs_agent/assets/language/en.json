@@ -82,6 +82,7 @@
   "text_side_menu_logout": "Log Out",
   "enter_a_valid_pin": "Enter valid pin",
   "pin_do_not_match": "PINs do not match.",
+  "new_pin_not_old_pin": "New pin can't be same as old pin",
   "new_pin": "New PIN",
   "current_pin": "Current PIN",
   "confirm_new_pin": "Confirm New PIN",
