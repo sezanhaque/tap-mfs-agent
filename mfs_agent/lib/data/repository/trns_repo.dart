@@ -51,6 +51,19 @@ class TrnsRepo {
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
+  Future<Response> nidCharges({
+    String nidNo,
+    int correctionType,
+    int serviceType = 1,
+  }) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.getData(
+        '${AppConstants.NID_FEE_CHARGES}?nidNo=$nidNo&correctionType=$correctionType&serviceType=$serviceType',
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
   Future<Response> nidFeePayment({
     String nidNo,
     int correctionType,

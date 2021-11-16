@@ -157,12 +157,10 @@ class TrnsController extends GetxController implements GetxService {
     // } else
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.CashIn.index)) {
       transactionType = 'DP';
-    }
-    // else if ((int.parse(Get.parameters['trnsType']) ==
-    //     TrnsType.Insurance.index)) {
-    //   transactionType = 'NID';
-    // }
-    else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.NIDFees.index)) {
+      transactionType = 'NID';
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DPDCPostPaid.index)) {
       transactionType = 'DPDC';
     } else if ((int.parse(Get.parameters['trnsType']) ==
@@ -723,6 +721,12 @@ class TrnsController extends GetxController implements GetxService {
     _isLoading = false;
 
     update();
+  }
+
+  Future<Response> getNidCharges() async {
+    return trnsRepo.nidCharges(
+        nidNo: nidNumberTextController.text,
+        correctionType: selectedCorrectionType.id);
   }
 
   void nidFeesSubmit(TrnsSubmitScreen that) async {
