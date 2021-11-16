@@ -70,6 +70,15 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
           newPinController.text==currentPinController.text){
           return "new_pin_not_old_pin".tr;
       }
+      String pattern = r'(\d)\1{3}';
+      // r'\+?(88)?0?1[3456789][0-9]{8}\b';
+      RegExp regExp = new RegExp(pattern);
+      if(regExp.hasMatch(val)){
+        return "enter_non_same_digits_pin".tr;
+      }
+      if("0123456789".contains(val)||"9876543210".contains(val)){
+        return "enter_non_series_digits_pin".tr;
+      }
     }
     return result;
   }
