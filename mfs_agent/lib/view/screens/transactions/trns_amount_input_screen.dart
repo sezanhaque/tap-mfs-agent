@@ -171,10 +171,12 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
         } else {
           if (int.parse(Get.parameters['trnsType']) == TrnsType.CashIn.index) {
             sufficientBalanceCheck(code);
-          }
-          if (int.parse(Get.parameters['trnsType']) ==
-              TrnsType.Insurance.index) {
+          } else if (int.parse(Get.parameters['trnsType']) ==
+              TrnsType.B2BREFUND.index) {
             sufficientBalanceCheck(code);
+          } else if (int.parse(Get.parameters['trnsType']) ==
+              TrnsType.Insurance.index) {
+            sufficientBalanceCheck(controller.selectedCompany.code);
           } else {
             Get.toNamed(RouteHelper.getTrnsSubmitScreen(
                 int.parse(Get.parameters['trnsType'])));
@@ -209,13 +211,54 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     });
   }
 
+  void checkAmountThreshold(TrnsController controller) {
+    controller.isNextLoading = true;
+    controller.update();
+    controller.fetchDescoPrepaidBreakdown().then((response) {
+      controller.isNextLoading = false;
+      controller.update();
+      if (response.statusCode == 200) {
+        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else {
+        showMessageDialog(
+            isError: true,
+            isDismissible: true,
+            onClose: () {},
+            bodyContent:
+                Text(response.body['message'], textAlign: TextAlign.center),
+            footerContent: Text(
+              'back'.tr,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+            ),
+            footerBgColor: ErrorColor,
+            footerWidgetOnTap: () => Get.back());
+      }
+    }).catchError((err) {
+      controller.isNextLoading = false;
+      controller.update();
+      showMessageDialog(
+          isError: true,
+          isDismissible: true,
+          bodyContent:
+              Text('something_went_wrong'.tr, textAlign: TextAlign.center),
+          footerContent: Text(
+            'back'.tr,
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+          ),
+          footerBgColor: ErrorColor,
+          footerWidgetOnTap: () => Get.back());
+    });
+  }
+
   void gotoNextScreen(TrnsController controller) {
     // controller.checkBalanceAndFetchCharges(setLoading: false);
     controller.ErrorMessage = '';
     controller.pinValid = false;
     if (int.parse(Get.parameters['trnsType']) == TrnsType.DESCOPrePaid.index) {
-      Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-          int.parse(Get.parameters['trnsType'])));
+      checkAmountThreshold(controller);
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.B2BREFUND.index) {
       checkInputRange('PAY');
@@ -230,7 +273,12 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     }
   }
 
-  List<double> amounts = [100, 200, 1000, 5000];
+  void shiftCursorToLeft(TextEditingController textController) {
+    textController.selection = TextSelection.fromPosition(
+        TextPosition(offset: textController.text.length));
+  }
+
+  List<int> amounts = [100, 200, 1000, 5000];
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -306,76 +354,73 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                                   child: Column(
                                     children: [
                                       Expanded(
-                                        child: GestureDetector(
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.center,
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            children: [
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.center,
-                                                children: [
-                                                  Text(
-                                                    "৳ ",
-                                                    style: TextStyle(
-                                                        fontSize: Dimensions
-                                                            .FONT_SIZE_EXTRA_OVER_LARGE),
-                                                  ),
-                                                  ConstrainedBox(
-                                                    constraints: BoxConstraints(
-                                                        minWidth: 10),
-                                                    child: IntrinsicWidth(
-                                                      child: TextField(
-                                                        // autofocus: true,
-                                                        focusNode:
-                                                            amountFocusNode,
-                                                        maxLength: 7,
-                                                        inputFormatters: [
-                                                          FilteringTextInputFormatter
-                                                              .allow(RegExp(
-                                                                  r'[0-9]')),
-                                                        ],
-                                                        controller: controller
-                                                            .amountTextController,
-                                                        style: TextStyle(
-                                                            fontSize: Dimensions
-                                                                .FONT_SIZE_EXTRA_OVER_LARGE),
-                                                        keyboardType:
-                                                            TextInputType
-                                                                .number,
-                                                        decoration:
-                                                            new InputDecoration(
-                                                          counterText: "",
-                                                          prefixIconConstraints:
-                                                              BoxConstraints(
-                                                            minWidth: 5,
-                                                            minHeight: 5,
-                                                          ),
-                                                          border:
-                                                              InputBorder.none,
-                                                          focusedBorder:
-                                                              InputBorder.none,
-                                                          enabledBorder:
-                                                              InputBorder.none,
-                                                          errorBorder:
-                                                              InputBorder.none,
-                                                          disabledBorder:
-                                                              InputBorder.none,
-                                                          contentPadding:
-                                                              EdgeInsets.zero,
-                                                          //hintText: "Amount",
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                Text(
+                                                  "৳ ",
+                                                  style: TextStyle(
+                                                      fontSize: Dimensions
+                                                          .FONT_SIZE_EXTRA_OVER_LARGE),
+                                                ),
+                                                ConstrainedBox(
+                                                  constraints: BoxConstraints(
+                                                      minWidth: 10),
+                                                  child: IntrinsicWidth(
+                                                    child: TextField(
+                                                      // autofocus: true,
+                                                      focusNode:
+                                                          amountFocusNode,
+                                                      maxLength: 7,
+                                                      inputFormatters: [
+                                                        FilteringTextInputFormatter
+                                                            .allow(RegExp(
+                                                                r'[0-9]')),
+                                                      ],
+                                                      controller: controller
+                                                          .amountTextController,
+                                                      style: TextStyle(
+                                                          fontSize: Dimensions
+                                                              .FONT_SIZE_EXTRA_OVER_LARGE),
+                                                      keyboardType:
+                                                          TextInputType.number,
+                                                      decoration:
+                                                          new InputDecoration(
+                                                        counterText: "",
+                                                        prefixIconConstraints:
+                                                            BoxConstraints(
+                                                          minWidth: 5,
+                                                          minHeight: 5,
                                                         ),
+                                                        border:
+                                                            InputBorder.none,
+                                                        focusedBorder:
+                                                            InputBorder.none,
+                                                        enabledBorder:
+                                                            InputBorder.none,
+                                                        errorBorder:
+                                                            InputBorder.none,
+                                                        disabledBorder:
+                                                            InputBorder.none,
+                                                        contentPadding:
+                                                            EdgeInsets.zero,
+                                                        //hintText: "Amount",
                                                       ),
                                                     ),
                                                   ),
-                                                ],
-                                              ),
-                                              Text("current_balance".tr +
-                                                  ": ৳${controller.walletBanance}")
-                                            ],
-                                          ),
+                                                ),
+                                              ],
+                                            ),
+                                            Text("current_balance".tr +
+                                                ": ৳${controller.walletBalance}")
+                                          ],
                                         ),
                                       ),
                                       Container(
@@ -404,6 +449,9 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                                                                   .toString();
                                                               controller
                                                                   .update();
+                                                              shiftCursorToLeft(
+                                                                  controller
+                                                                      .amountTextController);
                                                             },
                                                             child: AmountTag(
                                                                 amount: amounts[

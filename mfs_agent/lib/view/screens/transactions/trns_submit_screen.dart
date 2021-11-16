@@ -5,7 +5,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/trns_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/models/fees_and_charges_model.dart';
@@ -16,7 +15,6 @@ import 'package:mfs_agent/view/clonedWidgets/slide_to_confirm.dart';
 import 'package:mfs_agent/view/commonComponents/card.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/info_cell.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
@@ -198,7 +196,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
           InfoCell(
               title: "commission".tr,
-              text: feesAndCharges.CommissionAmount.toStringAsFixed(2)),
+              text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
         ],
       ),
       Row(
@@ -212,7 +210,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           InfoCell(
               title: payload != null ? "current_balance".tr : "new_balance".tr,
               // title: "বর্তমান ব্যালেন্স",
-              text: "৳ " + (controller.walletBanance).toStringAsFixed(2)),
+              text: "৳ " + (feesAndCharges.NewBalance).toStringAsFixed(2)),
         ],
       ),
     ];
@@ -258,7 +256,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           SpaceHorizontalMedium(),
           InfoCell(
               title: payload != null ? "current_balance".tr : "new_balance".tr,
-              text: "৳ " + (controller.walletBanance).toStringAsFixed(2)),
+              text: "৳ " + (feesAndCharges.NewBalance).toStringAsFixed(2)),
         ],
       ),
     ];
@@ -292,7 +290,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
           InfoCell(
               title: "commission".tr,
-              text: feesAndCharges.CommissionAmount.toStringAsFixed(2)),
+              text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
         ],
       ),
       Row(
@@ -304,7 +302,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           SpaceHorizontalMedium(),
           InfoCell(
               title: payload != null ? "current_balance".tr : "new_balance".tr,
-              text: "৳ " + (controller.walletBanance).toStringAsFixed(2)),
+              text: "৳ " + (feesAndCharges.NewBalance).toStringAsFixed(2)),
         ],
       ),
     ];
@@ -332,21 +330,23 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           InfoCell(
               title: "amount".tr,
-              text: "৳ ${controller.amountTextController.text}"),
+              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
-          // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
-          InfoCell(title: "commission".tr, text: "  -  "),
+          InfoCell(
+              title: "commission".tr,
+              text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
         ],
       ),
       Row(
         children: [
           InfoCell(
               title: "charge".tr,
-              text: "৳ ${double.parse(controller.amountTextController.text)}"),
+              text:
+                  "৳ ${feesAndCharges.ChargeAmount != null ? feesAndCharges.ChargeAmount.toStringAsFixed(2) : 0}"),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: payload != null ? "current_balance".tr : "new_balance".tr,
-              text: "৳ " + (controller.walletBanance).toStringAsFixed(2)),
+              title: "new_balance".tr,
+              text: "৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}"),
         ],
       ),
     ];
@@ -389,7 +389,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           SpaceHorizontalMedium(),
           InfoCell(
               title: payload != null ? "current_balance".tr : "new_balance".tr,
-              text: "৳ " + (controller.walletBanance).toStringAsFixed(2)),
+              text: "৳ " + (feesAndCharges.NewBalance).toStringAsFixed(2)),
         ],
       ),
     ];
@@ -756,24 +756,6 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
         ),
         barrierDismissible: false);
-  }
-
-  void sufficientBalanceCheck() {
-    String code = '';
-
-    TrnsController controller = Get.find<TrnsController>();
-    controller.fetchFeesAndCharges(code).then((response) {
-      feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
-      if (feesAndCharges.HasSufficientBalance) {
-        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-            int.parse(Get.parameters['trnsType'])));
-      } else {
-        showSnackBar(
-            message: 'Insufficient Funds', type: SnackbarType.Failed.index);
-      }
-    }).catchError((error) {
-      print(error);
-    });
   }
 
   @override

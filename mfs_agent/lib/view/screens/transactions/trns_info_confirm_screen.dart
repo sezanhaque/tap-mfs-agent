@@ -354,7 +354,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
       await controller.checkBalanceAndFetchCharges(setLoading: false);
       controller.isNextLoading = false;
       controller.update();
-      if (controller.walletBanance >=
+      if (controller.walletBalance >=
           (double.parse(controller.amountTextController.text != ''
                   ? controller.amountTextController.text
                   : '0.0') -
