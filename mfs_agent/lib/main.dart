@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:camera/camera.dart';
+import 'package:connectivity/connectivity.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -11,13 +12,15 @@ import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
 import 'package:mfs_agent/controller/localization_controller.dart';
 import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/controller/theme_controller.dart';
+import 'package:mfs_agent/helper/check_internet_connectivity.dart';
+import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/notification_helper.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
+import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/messages.dart';
-import 'package:mfs_agent/view/screens/auth/sign-in/sign_in_screen.dart';
-import 'package:mfs_agent/view/screens/customer_registration/customer_reg_nid_camera_screen.dart';
-import 'package:mfs_agent/view/screens/customer_registration/customer_reg_photo_camera_screen.dart';
+import 'package:mfs_agent/view/commonComponents/confirm_dialog.dart';
+import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:url_strategy/url_strategy.dart';
 
 import 'helper/get_di.dart' as di;
@@ -54,20 +57,84 @@ class MyApp extends StatelessWidget {
   final Map<String, Map<String, String>> languages;
   final List<CameraDescription> cameras;
 
+  final CheckInternetConnectivity _connectivity =
+      CheckInternetConnectivity.instance;
+
   MyApp({@required this.languages, @required this.cameras});
+
+  void checkInternet() {
+    _connectivity.initialize();
+    // _connectivity.connectionChange.listen((response) {
+    //   print("From Main Dart response: $response)");
+    //   bool isOnline = false;
+    //   if (response.keys.toList()[0] == ConnectivityResult.wifi ||
+    //       response.keys.toList()[0] == ConnectivityResult.mobile) {
+    //     if (response.values.toList()[0] != true) {
+    //       // getProcessingDialog();
+    //       Get.dialog(ConfirmDialog(
+    //         text: 'no_internet'.tr,
+    //       ));
+    //       isOnline = false;
+    //     } else {
+    //       isOnline = true;
+    //     }
+    //   } else {
+    //     // getProcessingDialog();
+    //     Get.dialog(ConfirmDialog(
+    //       text: 'no_internet'.tr,
+    //     ));
+    //     isOnline = false;
+    //   }
+    //   print("Internet : ${isOnline ? 'Connected' : 'Not connected'}");
+    // });
+  }
+
+  void getProcessingDialog() {
+    Get.dialog(
+        WillPopScope(
+          onWillPop: () {},
+          child: AppDialog(
+            isDismissible: false,
+            child: Center(
+              child: (Column(
+                children: [
+                  Container(
+                    height: 83,
+                    width: 83,
+                    decoration: BoxDecoration(
+                        color: Colors.white,
+                        // shape: BoxShape.circle,
+                        borderRadius: BorderRadius.all(Radius.circular(100)),
+                        border: Border.all(width: 4, color: PrimaryColor)),
+                    child: Center(child: CircularProgressIndicator()),
+                  ),
+                  SpaceVerticalMedium(),
+                  Text('no_internet'.tr),
+                  SpaceVerticalMedium(),
+                  Text('no_internet_message'.tr),
+                  SpaceVerticalMedium(),
+                ],
+              )),
+            ),
+          ),
+        ),
+        barrierDismissible: false);
+  }
 
   @override
   Widget build(BuildContext context) {
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-      statusBarColor: Colors.green,
-      statusBarBrightness: Brightness.light,
-      statusBarIconBrightness: Brightness.light
-    ));
+        statusBarColor: Colors.green,
+        statusBarBrightness: Brightness.light,
+        statusBarIconBrightness: Brightness.light));
     Get.find<RegistrationController>().cameras = cameras;
     Get.find<CustomerOnboardingController>().cameras = cameras;
     return GetBuilder<ThemeController>(
       builder: (themeController) {
         return GetBuilder<LocalizationController>(
+          initState: (_) {
+            checkInternet();
+          },
           builder: (localizeController) {
             return GetMaterialApp(
               title: AppConstants.APP_NAME,
