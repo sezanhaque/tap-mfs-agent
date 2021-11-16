@@ -89,7 +89,8 @@ class TrnsSubmitScreen extends StatelessWidget {
               children: [
                 InfoCell(
                     title: "transaction_number".tr,
-                    text: "${payload['trxId']}",
+                    // text: "${payload['trxId']}",
+                    text: " -",
                     enableCopy: true),
                 SpaceHorizontalMedium(),
                 InfoCell(
