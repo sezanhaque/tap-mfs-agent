@@ -54,7 +54,7 @@ class TrnsSubmitScreen extends StatelessWidget {
   List<Widget> getTransactionAmountInfoCells(
       {TrnsController controller, payload = null}) {
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
-      return getNidTransactionAmountInfoCells(controller);
+      return getNidTransactionAmountInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.CashIn.index)) {
       return getCashInTransactionAmountInfoCells(controller, payload);
@@ -80,32 +80,51 @@ class TrnsSubmitScreen extends StatelessWidget {
       return [SizedBox.shrink()];
   }
 
-  List<Widget> getNidTransactionAmountInfoCells(TrnsController controller) {
+  List<Widget> getNidTransactionAmountInfoCells(
+      TrnsController controller, payload) {
     // return [SizedBox.shrink()];
-    return [Text(successMessage)];
-    // return [
-    //   Row(
-    //     children: [
-    //       InfoCell(
-    //           title: "অ্যামাউণ্ট",
-    //           text: "৳ ${controller.amountTextController.text}"),
-    //       SpaceHorizontalMedium(),
-    //       InfoCell(title: "কমিশন", text: controller.chargeAmount.toString()),
-    //     ],
-    //   ),
-    //   Row(
-    //     children: [
-    //       InfoCell(
-    //           title: "টোটাল অ্যামাউণ্ট",
-    //           text:
-    //               "৳ ${double.parse(controller.amountTextController.text) + controller.chargeAmount}"),
-    //       SpaceHorizontalMedium(),
-    //       InfoCell(
-    //           title: "বর্তমান ব্যালেন্স",
-    //           text: controller.walletBanance.toString()),
-    //     ],
-    //   ),
-    // ];
+    return [
+      payload != null
+          ? Row(
+              children: [
+                InfoCell(
+                    title: "transaction_number".tr,
+                    // text: "${payload['trxId']}",
+                    text: " -",
+                    enableCopy: true),
+                SpaceHorizontalMedium(),
+                InfoCell(
+                    title: "time".tr,
+                    text: DateTime.now().hour.toString() +
+                        ':' +
+                        DateTime.now().minute.toString()),
+              ],
+            )
+          : SizedBox.shrink(),
+      Row(
+        children: [
+          InfoCell(
+              title: "amount".tr,
+              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
+          SpaceHorizontalMedium(),
+          InfoCell(
+              title: "commission".tr,
+              text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
+        ],
+      ),
+      Row(
+        children: [
+          InfoCell(
+              title: "charge".tr,
+              text:
+                  "৳ ${feesAndCharges.ChargeAmount != null ? feesAndCharges.ChargeAmount.toStringAsFixed(2) : 0}"),
+          SpaceHorizontalMedium(),
+          InfoCell(
+              title: payload != null ? "current_balance".tr : "new_balance".tr,
+              text: "৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}"),
+        ],
+      ),
+    ];
   }
 
   List<Widget> getCashInTransactionAmountInfoCells(

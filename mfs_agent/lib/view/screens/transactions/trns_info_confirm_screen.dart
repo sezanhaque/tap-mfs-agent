@@ -277,6 +277,10 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                   ": ${controller.recipientPhoneNumberController.text ?? ""}",
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
             ),
+            Text(
+              "amount".tr + ": ৳${controller.amountTextController.text ?? ""}",
+              style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+            ),
           ],
         ),
       ),
@@ -349,26 +353,21 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
       sufficientBalanceCheck('DPDC');
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.NIDFees.index)) {
-      controller.isNextLoading = true;
-      controller.update();
-      await controller.checkBalanceAndFetchCharges(setLoading: false);
-      controller.isNextLoading = false;
-      controller.update();
-      if (controller.walletBalance >=
-          (double.parse(controller.amountTextController.text != ''
-                  ? controller.amountTextController.text
-                  : '0.0') -
-              controller.chargeAmount)) {
-        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-            int.parse(Get.parameters['trnsType'])));
-      } else {
-        showSnackBar(
-            message: 'Insufficient Balance', type: SnackbarType.Failed.index);
-      }
+      sufficientBalanceCheck('NID');
     } else {
       Get.toNamed(RouteHelper.getTrnsSubmitScreen(
           int.parse(Get.parameters['trnsType'])));
     }
+  }
+
+  void fetchNidCharges() {
+    TrnsController controller = Get.find<TrnsController>();
+    controller.isLoading = true;
+    controller.getNidCharges().then((response) {
+      controller.amountTextController.text = response.body['Amount'].toString();
+      controller.isLoading = false;
+      controller.update();
+    });
   }
 
   bool isUiReady = true;
@@ -378,12 +377,16 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     return SafeArea(
         child: GetBuilder<TrnsController>(initState: (_) async {
       TrnsController controller = Get.find<TrnsController>();
+
       controller.descoBreakdown = '';
       if (int.parse(Get.parameters['trnsType']) ==
           TrnsType.DESCOPrePaid.index) {
         controller.isLoading = true;
 
         controller.fetchDescoPrepaidConfirmationBreakdown();
+      } else if (int.parse(Get.parameters['trnsType']) ==
+          TrnsType.NIDFees.index) {
+        fetchNidCharges();
       } else {
         controller.isLoading = false;
       }

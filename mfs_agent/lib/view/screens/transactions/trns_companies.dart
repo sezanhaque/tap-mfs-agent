@@ -32,7 +32,9 @@ class TrnsCompaniesScreen extends StatelessWidget {
       controller.nextPageFromCompanies();
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.Insurance.index) {
-      showTermsAndConditionDialog(controller);
+      // showTermsAndConditionDialog(controller);
+      Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
+          int.parse(Get.parameters['trnsType'])));
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.Utilities.index) {
       controller.nextPageFromCompanies();
