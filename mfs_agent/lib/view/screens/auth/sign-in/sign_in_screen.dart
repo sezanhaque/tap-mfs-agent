@@ -78,7 +78,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                     } else {
                                       //showCustomSnackBar(status.message);
                                       Get.dialog(ConfirmDialog(
-                                        text: status.message,
+                                        text: "login_pin_error_message".tr,
                                       ));
                                     }
                                   });

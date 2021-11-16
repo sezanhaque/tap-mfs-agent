@@ -42,6 +42,7 @@
   "reg_first_step_failed_msg": "Your registration could not be completed.\nPlease enter PIN & try again.  ",
   "enter_pin_again": "Enter PIN Again.",
   "pin_error_msg": "Enter 4 Digit PIN.",
+  "login_pin_error_message": "Your provided PIN is incorrect. Kindly enter the correct PIN.",
   "front_id_preview": "Front ID Preview",
   "back_id_preview": "Back ID Preview",
   "selfie_preview": "Selfie Preview",
