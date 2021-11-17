@@ -13,14 +13,10 @@ import 'package:mfs_agent/controller/localization_controller.dart';
 import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/controller/theme_controller.dart';
 import 'package:mfs_agent/helper/check_internet_connectivity.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/notification_helper.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/messages.dart';
-import 'package:mfs_agent/view/commonComponents/confirm_dialog.dart';
-import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:url_strategy/url_strategy.dart';
 
 import 'helper/get_di.dart' as di;
@@ -62,65 +58,6 @@ class MyApp extends StatelessWidget {
 
   MyApp({@required this.languages, @required this.cameras});
 
-  void checkInternet() {
-    _connectivity.initialize();
-    // _connectivity.connectionChange.listen((response) {
-    //   print("From Main Dart response: $response)");
-    //   bool isOnline = false;
-    //   if (response.keys.toList()[0] == ConnectivityResult.wifi ||
-    //       response.keys.toList()[0] == ConnectivityResult.mobile) {
-    //     if (response.values.toList()[0] != true) {
-    //       // getProcessingDialog();
-    //       Get.dialog(ConfirmDialog(
-    //         text: 'no_internet'.tr,
-    //       ));
-    //       isOnline = false;
-    //     } else {
-    //       isOnline = true;
-    //     }
-    //   } else {
-    //     // getProcessingDialog();
-    //     Get.dialog(ConfirmDialog(
-    //       text: 'no_internet'.tr,
-    //     ));
-    //     isOnline = false;
-    //   }
-    //   print("Internet : ${isOnline ? 'Connected' : 'Not connected'}");
-    // });
-  }
-
-  void getProcessingDialog() {
-    Get.dialog(
-        WillPopScope(
-          onWillPop: () {},
-          child: AppDialog(
-            isDismissible: false,
-            child: Center(
-              child: (Column(
-                children: [
-                  Container(
-                    height: 83,
-                    width: 83,
-                    decoration: BoxDecoration(
-                        color: Colors.white,
-                        // shape: BoxShape.circle,
-                        borderRadius: BorderRadius.all(Radius.circular(100)),
-                        border: Border.all(width: 4, color: PrimaryColor)),
-                    child: Center(child: CircularProgressIndicator()),
-                  ),
-                  SpaceVerticalMedium(),
-                  Text('no_internet'.tr),
-                  SpaceVerticalMedium(),
-                  Text('no_internet_message'.tr),
-                  SpaceVerticalMedium(),
-                ],
-              )),
-            ),
-          ),
-        ),
-        barrierDismissible: false);
-  }
-
   @override
   Widget build(BuildContext context) {
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
@@ -133,7 +70,7 @@ class MyApp extends StatelessWidget {
       builder: (themeController) {
         return GetBuilder<LocalizationController>(
           initState: (_) {
-            checkInternet();
+            _connectivity.initialize();
           },
           builder: (localizeController) {
             return GetMaterialApp(

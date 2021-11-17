@@ -2,13 +2,22 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:connectivity/connectivity.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
-import 'package:mfs_agent/view/commonComponents/confirm_dialog.dart';
+import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/image_constants.dart';
+import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 
 class CheckInternetConnectivity {
   CheckInternetConnectivity._();
   static final _instance = CheckInternetConnectivity._();
+  bool isOnline = false;
+
+  static const int DEFAULT_PORT = 53;
+  static const Duration DEFAULT_TIMEOUT = const Duration(seconds: 10);
+  static InternetAddress DEFAULT_HOST = InternetAddress('8.8.8.8');
 
   //This is what's used to retrieve the instance through the app
   static CheckInternetConnectivity get instance => _instance;
@@ -21,75 +30,67 @@ class CheckInternetConnectivity {
 
   Stream get connectionChange => _controller.stream;
 
-  // void initialize() async {
-  //   ConnectivityResult result = await _connectivity.checkConnectivity();
-  //   _checkInternetStatus(result);
-  //   _connectivity.onConnectivityChanged.listen((result) {
-  //     _checkInternetStatus(result);
-  //   });
-  // }
-
-  // void _checkInternetStatus(ConnectivityResult result) async {
-  //   bool isOnline = false;
-  //   try {
-  //     await InternetAddress.lookup('google.com').then((value) => {
-  //           if (value.isNotEmpty && value[0].rawAddress.isNotEmpty)
-  //             {isOnline = true}
-  //           else
-  //             {isOnline = false}
-  //         });
-  //   } on SocketException catch (_) {
-  //     isOnline = false;
-  //   }
-  //   _controller.sink.add({result: isOnline});
-  // }
-  // void initialize() async {
-  //   ConnectivityResult result = await _connectivity.checkConnectivity();
-  //   _checkInternetStatus(result);
-  //   _connectivity.onConnectivityChanged.listen((result) {
-  //     _checkInternetStatus(result);
-  //   });
-  // }
-
   void initialize() async {
-    ConnectivityResult result = await _connectivity.checkConnectivity();
-    _checkInternetStatus(result);
+    await _connectivity.checkConnectivity().then((result) {
+      _checkInternetStatus(result);
+    });
     _connectivity.onConnectivityChanged.listen((result) {
       _checkInternetStatus(result);
     });
   }
 
   void _checkInternetStatus(ConnectivityResult result) async {
-    bool isOnline = false;
-    print("Connectivity result: $result");
     if (result == ConnectivityResult.wifi ||
         result == ConnectivityResult.mobile) {
+      Socket socketRequest;
       try {
-        await InternetAddress.lookup('google.com').then((value) => {
-              if (value.isEmpty && value[0].rawAddress.isEmpty)
-                {
-                  isOnline = false,
-                  Get.dialog(ConfirmDialog(
-                    text: 'No Internet',
-                  ))
-                }
-              else
-                isOnline = true
-            });
-      } on SocketException catch (_) {
+        socketRequest = await Socket.connect(
+          DEFAULT_HOST,
+          DEFAULT_PORT,
+          timeout: DEFAULT_TIMEOUT,
+        );
+        socketRequest?.destroy();
+        isOnline = true;
+      } catch (e) {
+        socketRequest?.destroy();
         isOnline = false;
-        Get.dialog(ConfirmDialog(
-          text: 'No Internet',
-        ));
+        getErrorDialog();
       }
     } else {
       isOnline = false;
-      Get.dialog(ConfirmDialog(
-        text: 'No Internet',
-      ));
+      getErrorDialog();
     }
     print("Internet : ${isOnline ? 'Connected' : 'Not Connected'}");
+    if (isOnline) {
+      Get.back();
+    }
   }
 
   void disposeStream() => _controller.close();
+
+  void getErrorDialog() {
+    Get.dialog(
+        WillPopScope(
+          onWillPop: () {},
+          child: AppDialog(
+            isDismissible: false,
+            child: Center(
+              child: (Column(
+                children: [
+                  Image.asset(
+                    ImageConstants.NO_INTERNET,
+                    fit: BoxFit.fitWidth,
+                  ),
+                  SpaceVerticalSmall(),
+                  Text('No internet connection found.'),
+                  SpaceVerticalSmall(),
+                  Text('Check your connection or Try again.'),
+                  SpaceVerticalMedium(),
+                ],
+              )),
+            ),
+          ),
+        ),
+        barrierDismissible: false);
+  }
 }
