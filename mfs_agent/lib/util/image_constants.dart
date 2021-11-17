@@ -78,4 +78,5 @@ class ImageConstants {
   static const ARROW_LEFT_RED = "assets/icons/tap_arrow_left_red.svg";
   static const ARROW_RIGHT_GREEN = "assets/icons/tap_arrow_right_green.svg";
   static const ARROW_DOWN_GREEN = "assets/icons/tap_arrow_down_green.svg";
+  static const NO_INTERNET = "assets/image/no_internet.jpg";
 }
