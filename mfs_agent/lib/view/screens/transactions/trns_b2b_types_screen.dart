@@ -46,7 +46,7 @@ class TrnsB2bTypesScreen extends StatelessWidget {
         builder: (controller) {
           return Scaffold(
             appBar: CustomAppBar(
-              title: 'B2B',
+              title: 'b2b'.tr,
             ),
             //bottomNavigationBar: BottomNavBar(),
             body: Container(

@@ -278,9 +278,22 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
         TextPosition(offset: textController.text.length));
   }
 
-  List<int> amounts = [100, 200, 1000, 5000];
+  List<int> getAmounts()
+  {
+    if ((int.parse(Get.parameters['trnsType']) ==
+          TrnsType.DESCOPrePaid.index)) {
+        return [200, 500, 1000, 2000];
+      } else if ((int.parse(Get.parameters['trnsType']) ==
+          TrnsType.B2BREFUND.index)) {
+        return [500, 800, 2500, 5000];
+      }else{
+        return [100, 200, 1000, 5000];
+      }
+  }
+
   @override
   Widget build(BuildContext context) {
+    List<int> amounts = getAmounts();
     SizeConfig().init(context);
     return SafeArea(
         child: GetBuilder<TrnsController>(initState: (_) {

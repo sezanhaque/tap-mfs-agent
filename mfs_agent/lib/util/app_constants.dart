@@ -38,6 +38,7 @@ class AppConstants {
 
   static const String NID_SERVICES_LIST = '/nid_services';
   static const String NID_FEE_PAYMENT = '/nid_payment';
+  static const String NID_FEE_CHARGES='/nid_fee_amount';
   static const String BILL_CHARGE = '/fee_charge';
   static const String DESCO_PREPAID_CONFIRMATION_BREAKDOWN =
       '/desco_prepaid_bill';
