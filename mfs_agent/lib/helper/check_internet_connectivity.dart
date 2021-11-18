@@ -15,6 +15,9 @@ class CheckInternetConnectivity {
   static final _instance = CheckInternetConnectivity._();
   bool isOnline = false;
 
+  /// If already one Error Dialog is showing, then don't show another one
+  bool isErrorDialogShown = false;
+
   static const int DEFAULT_PORT = 53;
   static const Duration DEFAULT_TIMEOUT = const Duration(seconds: 10);
   static InternetAddress DEFAULT_HOST = InternetAddress('8.8.8.8');
@@ -54,21 +57,23 @@ class CheckInternetConnectivity {
       } catch (e) {
         socketRequest?.destroy();
         isOnline = false;
-        getErrorDialog();
+        isErrorDialogShown == false ? getErrorDialog() : null;
       }
     } else {
       isOnline = false;
-      getErrorDialog();
+      isErrorDialogShown == false ? getErrorDialog() : null;
     }
-    print("Internet : ${isOnline ? 'Connected' : 'Not Connected'}");
     if (isOnline) {
+      isErrorDialogShown = false;
       Get.back();
     }
+    // print("Internet : ${isOnline ? 'Connected' : 'Not Connected'}");
   }
 
   void disposeStream() => _controller.close();
 
   void getErrorDialog() {
+    isErrorDialogShown = true;
     Get.dialog(
         WillPopScope(
           onWillPop: () {},
