@@ -18,6 +18,7 @@ import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
+import 'package:mfs_agent/view/commonComponents/shadowed_radio_button.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
 class TrnsAmountInputScreen extends StatefulWidget {
@@ -27,6 +28,11 @@ class TrnsAmountInputScreen extends StatefulWidget {
 
 class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
   var amountFocusNode = new FocusNode();
+  TextEditingController dsrPhoneNumberController =
+      new TextEditingController(text: "");
+  TextEditingController destributorPhoneNumberController =
+      new TextEditingController(text: "");
+  bool isDsrSelected = true;
   FeesAndChargesModel feesAndCharges = new FeesAndChargesModel();
   ConfigDataModel configData = new ConfigDataModel();
   Widget nidHeaderInfo() => Row(
@@ -64,23 +70,55 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
           ),
         ],
       );
-  Widget b2bRefundHeaderInfo(String recipientNumber) => Row(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Text(
-            "To:",
-            style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
-          ),
-          SpaceHorizontalSmall(),
-          Text(
-            'DSO (${recipientNumber != '' ? recipientNumber : 'Not found'})',
-            style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
-          ),
-        ],
-      );
+  Widget b2bRefundHeaderInfo(String recipientNumber) =>
+      dsrPhoneNumberController.text != '' &&
+              destributorPhoneNumberController.text != ''
+          ? LayoutBuilder(
+              builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
+                  Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: BillUserType.values
+                          .map((e) => ShadowedRadioButton(
+                                width: ((lconstraints.maxWidth) / 2) - 12.5,
+                                // leadingImagePath: e.index == 0
+                                //     ? ImageConstants.USER
+                                //     : ImageConstants.USERS,
+                                text:
+                                    // '${e.index == 0 ? 'DSO' : 'Distributor'} (${recipientNumber})',
+                                    '${e.index == 0 ? 'DSO' : 'Distributor'}',
+                                value: e.index == 0 ? true : false,
+                                groupValue: isDsrSelected,
+                                onChange: (value) {
+                                  print(value);
+                                  isDsrSelected = value;
+
+                                  Get.find<TrnsController>().update();
+                                  // controller.updateSelectedBillUserType(value);
+                                },
+                              ))
+                          .toList()),
+            )
+          : Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  "To:",
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                      color: SubTextColor),
+                ),
+                SpaceHorizontalSmall(),
+                Text(
+                  recipientNumber != ''
+                      ? '${isDsrSelected ? 'DSO' : 'Distributor'} (${recipientNumber})'
+                      : 'Not Found',
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                      color: SubTextColor),
+                ),
+              ],
+            );
   Widget insuranceHeaderInfo(TrnsController controller) => Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -119,8 +157,9 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.B2BREFUND.index)) {
       // controller.recipientPhoneNumberController.text = '017111111111';
-      return b2bRefundHeaderInfo(
-          controller.recipientPhoneNumberController.text);
+      return b2bRefundHeaderInfo(isDsrSelected
+          ? dsrPhoneNumberController.text
+          : destributorPhoneNumberController.text);
     }
   }
 
@@ -196,17 +235,25 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     controller.fetchFeesAndCharges(code).then((response) {
       controller.isNextLoading = false;
       controller.update();
-      feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
-      if (feesAndCharges.HasSufficientBalance) {
-        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-            int.parse(Get.parameters['trnsType'])));
-      } else {
-        showSnackBar(
-            message: 'Insufficient Funds', type: SnackbarType.Failed.index);
-      }
+      if (response.statusCode == 200) {
+        feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
+        if (feesAndCharges.HasSufficientBalance) {
+          Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+              int.parse(Get.parameters['trnsType'])));
+        } else {
+          showSnackBar(
+              message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+        }
+      } else {}
+      showSnackBar(
+          message: 'Something went wrong. Try later.',
+          type: SnackbarType.Failed.index);
     }).catchError((error) {
       controller.isNextLoading = false;
       controller.update();
+      showSnackBar(
+          message: 'Something went wrong. Try later.',
+          type: SnackbarType.Failed.index);
       print(error);
     });
   }
@@ -261,6 +308,12 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
       checkAmountThreshold(controller);
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.B2BREFUND.index) {
+      if (isDsrSelected)
+        controller.recipientPhoneNumberController.text =
+            dsrPhoneNumberController.text;
+      else
+        controller.recipientPhoneNumberController.text =
+            destributorPhoneNumberController.text;
       checkInputRange('PAY');
     } else if (int.parse(Get.parameters['trnsType']) == TrnsType.CashIn.index) {
       checkInputRange('DP');
@@ -278,17 +331,52 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
         TextPosition(offset: textController.text.length));
   }
 
-  List<int> getAmounts()
-  {
+  List<int> getAmounts() {
     if ((int.parse(Get.parameters['trnsType']) ==
-          TrnsType.DESCOPrePaid.index)) {
-        return [200, 500, 1000, 2000];
-      } else if ((int.parse(Get.parameters['trnsType']) ==
-          TrnsType.B2BREFUND.index)) {
-        return [500, 800, 2500, 5000];
-      }else{
-        return [100, 200, 1000, 5000];
+        TrnsType.DESCOPrePaid.index)) {
+      return [200, 500, 1000, 2000];
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.B2BREFUND.index)) {
+      return [500, 800, 2500, 5000];
+    } else {
+      return [100, 200, 1000, 5000];
+    }
+  }
+
+  void getRefundNumbers() async {
+    TrnsController controller = Get.find<TrnsController>();
+    controller.isLoading = true;
+
+    Response response = await controller.fetchRefundNumbers();
+    if (response.body != null &&
+        (response.body?.containsKey('dsrNumber') ||
+            response.body?.containsKey('distributorNumber'))) {
+      isDsrSelected = false;
+      if (response.body?.containsKey('dsrNumber')) {
+        isDsrSelected = true;
+        dsrPhoneNumberController.text = response.body['dsrNumber'];
       }
+      if (response.body?.containsKey('distributorNumber'))
+        destributorPhoneNumberController.text =
+            response.body['distributorNumber'];
+    } else {
+      showMessageDialog(
+          onClose: () => controller.backToHome(),
+          isError: true,
+          bodyContent: Text(
+            'dso_error_text'.tr,
+            textAlign: TextAlign.center,
+          ),
+          footerContent: Text(
+            'home'.tr,
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+          ),
+          footerBgColor: ErrorColor,
+          footerWidgetOnTap: () => controller.backToHome());
+    }
+    controller.isLoading = false;
+    controller.update();
   }
 
   @override
@@ -297,7 +385,11 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     SizeConfig().init(context);
     return SafeArea(
         child: GetBuilder<TrnsController>(initState: (_) {
-      Get.find<TrnsController>().initializeAmountInputScreen();
+      if (int.parse(Get.parameters['trnsType']) != TrnsType.B2BREFUND.index) {
+        Get.find<TrnsController>().initializeAmountInputScreen();
+      } else {
+        getRefundNumbers();
+      }
     }, builder: (controller) {
       return Scaffold(
         bottomNavigationBar: BottomWidget(

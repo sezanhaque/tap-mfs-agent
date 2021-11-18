@@ -3,12 +3,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
+import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/app_enums.dart';
+import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/view/commonComponents/confirm_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
+import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
@@ -112,12 +115,35 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                                                 ),
                                               );
                                               break;
+                                            case CustomerStatus.InvalidUserType:
+                                              Get.dialog(
+                                                ConfirmDialog(
+                                                  text:
+                                                  'customer_registration_invalid_number'
+                                                      .tr,
+                                                ),
+                                              );
+                                              break;
                                             case CustomerStatus
                                                 .ExistingWithoutKyc:
-                                              showOperatorSelectorBottomSheet(
-                                                null,
-                                                onboardController,
-                                              );
+                                              showMessageDialog(
+                                                  isError: false,
+                                                  isDismissible: true,
+                                                  bodyContent: Text(
+                                                    'customer_registered_without_ekyc'.tr,
+                                                    textAlign: TextAlign.center,
+                                                  ),
+                                                  footerContent: Text(
+                                                    'proceed'.tr,
+                                                    style: TextStyle(
+                                                        fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+                                                  ),
+                                                  footerBgColor: PrimaryColor,
+                                                  bodyIcon: "assets/icons/ic_alert.svg",
+                                                  footerWidgetOnTap: () => showOperatorSelectorBottomSheet(
+                                                    null,
+                                                    onboardController,
+                                                  ));
                                               break;
                                             case CustomerStatus.NewUser:
                                               showOperatorSelectorBottomSheet(

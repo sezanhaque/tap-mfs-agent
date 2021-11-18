@@ -49,7 +49,7 @@ class SubUtilitiesScreen extends StatelessWidget {
                 fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
           ),
           footerBgColor: PrimaryColor,
-          bodyIcon: "assets/icons/ic_coming_soon.svg",
+            bodyIcon: "assets/icons/ic_coming_soon.svg",
           footerWidgetOnTap: () {
             Get.back();
           });

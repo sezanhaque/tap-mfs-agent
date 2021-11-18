@@ -305,39 +305,41 @@ class TrnsController extends GetxController implements GetxService {
             ? null
             : double.parse(amountTextController.text));
   }
-
+  Future<Response> fetchRefundNumbers () async {
+    return trnsRepo.fetchDSONumber();
+  }
   Future<ResponseModel> initializeAmountInputScreen() async {
     isLoading = true;
     amountTextController.text = '';
     var trnsType = int.parse(Get.parameters['trnsType']);
     var actions = [trnsRepo.balanceCheck()];
-    if (trnsType == TrnsType.B2BREFUND.index) {
-      recipientPhoneNumberController.text = '';
-      actions.add(trnsRepo.fetchDSONumber());
-    }
+    // if (trnsType == TrnsType.B2BREFUND.index) {
+    //   recipientPhoneNumberController.text = '';
+    //   actions.add(trnsRepo.fetchDSONumber());
+    // }
     Future.wait(actions).then((responses) {
       setBalanceFromResponse(responses[0]);
-      if (trnsType == TrnsType.B2BREFUND.index) {
-        if (responses[1].body != null &&
-            responses[1].body?.containsKey('dsrNumber')) {
-          recipientPhoneNumberController.text = responses[1].body['dsrNumber'];
-        } else {
-          showMessageDialog(
-              onClose: () => backToHome(),
-              isError: true,
-              bodyContent: Text(
-                'dso_error_text'.tr,
-                textAlign: TextAlign.center,
-              ),
-              footerContent: Text(
-                'home'.tr,
-                style: TextStyle(
-                    fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-              ),
-              footerBgColor: ErrorColor,
-              footerWidgetOnTap: () => backToHome());
-        }
-      }
+      // if (trnsType == TrnsType.B2BREFUND.index) {
+      //   if (responses[1].body != null &&
+      //       responses[1].body?.containsKey('dsrNumber')) {
+      //     recipientPhoneNumberController.text = responses[1].body['dsrNumber'];
+      //   } else {
+      //     showMessageDialog(
+      //         onClose: () => backToHome(),
+      //         isError: true,
+      //         bodyContent: Text(
+      //           'dso_error_text'.tr,
+      //           textAlign: TextAlign.center,
+      //         ),
+      //         footerContent: Text(
+      //           'home'.tr,
+      //           style: TextStyle(
+      //               fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+      //         ),
+      //         footerBgColor: ErrorColor,
+      //         footerWidgetOnTap: () => backToHome());
+      //   }
+      // }
       isLoading = false;
       update();
     }).catchError((err) {
