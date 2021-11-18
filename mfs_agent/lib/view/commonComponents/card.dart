@@ -189,7 +189,9 @@ class CardBody extends StatelessWidget {
                         text,
                         maxLines: 1,
                         softWrap: false,
-                        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                        style: TextStyle(
+                            fontSize: Dimensions.FONT_SIZE_SMALL,
+                            fontWeight: FontWeight.w500),
                         textAlign: TextAlign.center,
                       ),
                     ],

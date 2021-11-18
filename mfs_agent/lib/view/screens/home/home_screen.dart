@@ -325,7 +325,7 @@ class HomeScreen extends StatelessWidget {
                       padding: EdgeInsets.only(
                           left: HomeLeftPadding, right: HomeRightPadding),
                       child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           GestureDetector(
