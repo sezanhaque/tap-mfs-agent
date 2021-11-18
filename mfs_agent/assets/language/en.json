@@ -70,6 +70,8 @@
   "camera_shop_instruction": "Take a picture of your shop with the shop name visible",
   "enter_customer_wallet_number": "Enter Customer Number",
   "customer_mobile_number_error_msg": "Correctly enter customer's 11-digit number",
+  "customer_registration_invalid_number": "Please provide new number or valid customer number.",
+  "customer_registered_without_ekyc": "This number is already registered as customer, but e-KYC has not been completed.",
   "customer_account_being_created": "Please wait.\nCustomer account is being created.",
   "customer_creation_success_msg": "Customer Wallet has been created successfully.",
   "customer_reg_first_step_failed_msg": "Due to some technical issues, we were unable to create the customer account. Please enter PIN to try again.",

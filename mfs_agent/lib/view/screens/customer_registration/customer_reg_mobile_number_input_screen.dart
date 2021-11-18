@@ -112,6 +112,15 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                                                 ),
                                               );
                                               break;
+                                            case CustomerStatus.InvalidUserType:
+                                              Get.dialog(
+                                                ConfirmDialog(
+                                                  text:
+                                                  'customer_registration_invalid_number'
+                                                      .tr,
+                                                ),
+                                              );
+                                              break;
                                             case CustomerStatus
                                                 .ExistingWithoutKyc:
                                               showOperatorSelectorBottomSheet(

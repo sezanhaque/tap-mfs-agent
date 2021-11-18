@@ -324,13 +324,19 @@ class CustomerOnboardingController extends GetxController
   }
 
   CustomerStatus getCustomerFlag(Response<dynamic> response) {
-    String status = response.body.toString();
+    String status = response.body["RegistrationStatus"].toString();
+    String userType = response.body["UserType"].toString();
     print("Status of customer ---> $status");
+    print("Status of customer ---> $userType");
 
     if (status == "EKYCCOMPLETED")
       return CustomerStatus.ExistingWithKyc;
-    else if (status == "EKYCNOTCOMPLETED")
-      return CustomerStatus.ExistingWithoutKyc;
+    else if (status == "EKYCNOTCOMPLETED"){
+        if(userType.toLowerCase() == "user")
+          return CustomerStatus.ExistingWithoutKyc;
+        else
+          return CustomerStatus.InvalidUserType;
+    }
     else if (status == "NOTFOUND")
       return CustomerStatus.NewUser;
     else
