@@ -265,5 +265,6 @@
   "no_internet_message": "Please make sure you are connected to the internet. Thank you!",
   "email": "Email",
   "new_balance": "New balance",
-  "transaction_number_copied": "Transaction number copied."
+  "transaction_number_copied": "Transaction number copied.",
+  "proceed": "Proceed"
 }

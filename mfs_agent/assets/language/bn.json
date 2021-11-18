@@ -261,5 +261,6 @@
   "sign_in_header_1st_line": "ট্যাপ এজেন্ট",
   "sign_in_header_2nd_line": "অ্যাপে স্বাগতম",
   "new_balance": "নতুন ব্যালেন্স",
-  "transaction_number_copied": "লেনদেন নম্বর কপি করা হয়েছে।"
+  "transaction_number_copied": "লেনদেন নম্বর কপি করা হয়েছে।",
+  "proceed": "এগিয়ে যান"
 }
