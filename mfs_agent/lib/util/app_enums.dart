@@ -1,1 +1,1 @@
-enum CustomerStatus { ExistingWithKyc, ExistingWithoutKyc, NewUser, Default }
+enum CustomerStatus { ExistingWithKyc, ExistingWithoutKyc, NewUser, InvalidUserType, Default }
