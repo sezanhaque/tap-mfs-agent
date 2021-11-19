@@ -10,7 +10,6 @@ import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/trns_repo.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/models/companyModel.dart';
 import 'package:mfs_agent/models/fees_and_charges_model.dart';
 import 'package:mfs_agent/models/utilityModel.dart';
@@ -790,21 +789,59 @@ class TrnsController extends GetxController implements GetxService {
               Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
                   int.parse(Get.parameters['trnsType'])));
             else {
-              showSnackBar(
-                  message: 'User not found.', type: SnackbarType.Failed.index);
+              showMessageDialog(
+                  isError: true,
+                  isDismissible: true,
+                  onClose: () {},
+                  bodyContent:
+                      Text('User not found.', textAlign: TextAlign.center),
+                  footerContent: Text(
+                    'back'.tr,
+                    style: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_LARGE,
+                        color: BtnTextColor),
+                  ),
+                  footerBgColor: ErrorColor,
+                  footerWidgetOnTap: () {
+                    Get.back();
+                  });
             }
           } else {
-            showSnackBar(
-                message: 'Something went wrong.',
-                type: SnackbarType.Failed.index);
+            showMessageDialog(
+                isError: true,
+                isDismissible: true,
+                onClose: () {},
+                bodyContent:
+                    Text('Something went wrong.', textAlign: TextAlign.center),
+                footerContent: Text(
+                  'back'.tr,
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_LARGE,
+                      color: BtnTextColor),
+                ),
+                footerBgColor: ErrorColor,
+                footerWidgetOnTap: () {
+                  Get.back();
+                });
           }
         }).catchError((error) {
           isNextLoading = false;
           update();
-          showSnackBar(
-              message: 'Something went wrong.',
-              type: SnackbarType.Failed.index);
-          print(error);
+          showMessageDialog(
+              isError: true,
+              isDismissible: true,
+              onClose: () {},
+              bodyContent:
+                  Text('Something went wrong.', textAlign: TextAlign.center),
+              footerContent: Text(
+                'back'.tr,
+                style: TextStyle(
+                    fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+              ),
+              footerBgColor: ErrorColor,
+              footerWidgetOnTap: () {
+                Get.back();
+              });
         });
         // checkUserStatus();
         // Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
@@ -962,31 +999,6 @@ class TrnsController extends GetxController implements GetxService {
     } else {
       showCustomSnackBar("Something went wrong");
     }
-    isNextLoading = false;
-    update();
-    return responseModel;
-  }
-
-  Future<ResponseModel> checkUserStatus() async {
-    isNextLoading = true;
-
-    update();
-    Response response =
-        await trnsRepo.checkUserStatus(recipientPhoneNumberController.text, '');
-    ResponseModel responseModel;
-    if (response.statusCode == 200) {
-      if (response.body["userStatus"] == false)
-        showCustomSnackBar("user_not_found".tr);
-      else {
-        _isLoading = false;
-        update();
-        Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-            int.parse(Get.parameters['trnsType'])));
-      }
-    }
-    // else {
-    //   showCustomSnackBar("user_not_found".tr);
-    // }
     isNextLoading = false;
     update();
     return responseModel;
