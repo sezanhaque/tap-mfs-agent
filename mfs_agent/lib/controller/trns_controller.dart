@@ -522,8 +522,7 @@ class TrnsController extends GetxController implements GetxService {
       // ErrorMessage = 'something_went_wrong'.tr;
     } else {
       Get.back();
-      that.getErrorDialog(
-          this, 'Something went wrong. Please try again later.');
+      that.getErrorDialog(this, 'something_went_wrong'.tr);
     }
 
     _isLoading = false;
@@ -560,8 +559,7 @@ class TrnsController extends GetxController implements GetxService {
       // ErrorMessage = 'something_went_wrong'.tr;
     } else {
       Get.back();
-      that.getErrorDialog(
-          this, 'Something went wrong. Please try again later.');
+      that.getErrorDialog(this, 'something_went_wrong'.tr);
     }
 
     _isLoading = false;
@@ -591,8 +589,7 @@ class TrnsController extends GetxController implements GetxService {
       // ErrorMessage = 'something_went_wrong'.tr;
     } else {
       Get.back();
-      that.getErrorDialog(
-          this, 'Something went wrong. Please try again later.');
+      that.getErrorDialog(this, 'something_went_wrong'.tr);
     }
 
     _isLoading = false;
@@ -624,8 +621,7 @@ class TrnsController extends GetxController implements GetxService {
       // ErrorMessage = 'something_went_wrong'.tr;
     } else {
       Get.back();
-      that.getErrorDialog(
-          this, 'Something went wrong. Please try again later.');
+      that.getErrorDialog(this, 'something_went_wrong'.tr);
     }
 
     _isLoading = false;
@@ -658,8 +654,7 @@ class TrnsController extends GetxController implements GetxService {
       // ErrorMessage = 'something_went_wrong'.tr;
     } else {
       Get.back();
-      that.getErrorDialog(
-          this, 'Something went wrong. Please try again later.');
+      that.getErrorDialog(this, 'something_went_wrong'.tr);
     }
 
     _isLoading = false;
@@ -690,8 +685,7 @@ class TrnsController extends GetxController implements GetxService {
       // ErrorMessage = 'something_went_wrong'.tr;
     } else {
       Get.back();
-      that.getErrorDialog(
-          this, 'Something went wrong. Please try again later.');
+      that.getErrorDialog(this, 'something_went_wrong'.tr);
     }
 
     _isLoading = false;
@@ -722,8 +716,7 @@ class TrnsController extends GetxController implements GetxService {
       // ErrorMessage = 'something_went_wrong'.tr;
     } else {
       Get.back();
-      that.getErrorDialog(
-          this, 'Something went wrong. Please try again later.');
+      that.getErrorDialog(this, 'something_went_wrong'.tr);
     }
 
     _isLoading = false;
@@ -759,8 +752,7 @@ class TrnsController extends GetxController implements GetxService {
       // ErrorMessage = 'something_went_wrong'.tr;
     } else {
       Get.back();
-      that.getErrorDialog(
-          this, 'Something went wrong. Please try again later.');
+      that.getErrorDialog(this, 'something_went_wrong'.tr);
     }
     _isLoading = false;
 
@@ -794,7 +786,7 @@ class TrnsController extends GetxController implements GetxService {
                   isDismissible: true,
                   onClose: () {},
                   bodyContent:
-                      Text('User not found.', textAlign: TextAlign.center),
+                      Text('user_not_found'.tr, textAlign: TextAlign.center),
                   footerContent: Text(
                     'back'.tr,
                     style: TextStyle(
@@ -811,8 +803,8 @@ class TrnsController extends GetxController implements GetxService {
                 isError: true,
                 isDismissible: true,
                 onClose: () {},
-                bodyContent:
-                    Text('Something went wrong.', textAlign: TextAlign.center),
+                bodyContent: Text('something_went_wrong'.tr,
+                    textAlign: TextAlign.center),
                 footerContent: Text(
                   'back'.tr,
                   style: TextStyle(
@@ -832,7 +824,7 @@ class TrnsController extends GetxController implements GetxService {
               isDismissible: true,
               onClose: () {},
               bodyContent:
-                  Text('Something went wrong.', textAlign: TextAlign.center),
+                  Text('something_went_wrong'.tr, textAlign: TextAlign.center),
               footerContent: Text(
                 'back'.tr,
                 style: TextStyle(
@@ -944,7 +936,7 @@ class TrnsController extends GetxController implements GetxService {
                 Get.offAllNamed(RouteHelper.getDashboardRoute()));
       }
     } else {
-      showCustomSnackBar("Something went wrong");
+      showCustomSnackBar('something_went_wrong'.tr);
     }
     isNextLoading = false;
     update();
@@ -997,7 +989,7 @@ class TrnsController extends GetxController implements GetxService {
                 Get.offAllNamed(RouteHelper.getDashboardRoute()));
       }
     } else {
-      showCustomSnackBar("Something went wrong");
+      showCustomSnackBar('something_went_wrong'.tr);
     }
     isNextLoading = false;
     update();
