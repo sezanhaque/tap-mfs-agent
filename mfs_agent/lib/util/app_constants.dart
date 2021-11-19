@@ -25,6 +25,7 @@ class AppConstants {
 
   static const String BALANCE_CHECK = '/check_balance';
   static const String DSO_NUMBER = '/GetAgentDistributorData';
+  static const String USER_TYPE = '/user_type';
   static const String CONFIG_DATA = '/config-data';
 
   static const String PIN_UPDATE = '/update_pin';
@@ -38,7 +39,7 @@ class AppConstants {
 
   static const String NID_SERVICES_LIST = '/nid_services';
   static const String NID_FEE_PAYMENT = '/nid_payment';
-  static const String NID_FEE_CHARGES='/nid_fee_amount';
+  static const String NID_FEE_CHARGES = '/nid_fee_amount';
   static const String BILL_CHARGE = '/fee_charge';
   static const String DESCO_PREPAID_CONFIRMATION_BREAKDOWN =
       '/desco_prepaid_bill';

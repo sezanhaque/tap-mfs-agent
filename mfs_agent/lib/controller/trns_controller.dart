@@ -10,6 +10,7 @@ import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/trns_repo.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
+import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/models/companyModel.dart';
 import 'package:mfs_agent/models/fees_and_charges_model.dart';
 import 'package:mfs_agent/models/utilityModel.dart';
@@ -305,9 +306,15 @@ class TrnsController extends GetxController implements GetxService {
             ? null
             : double.parse(amountTextController.text));
   }
-  Future<Response> fetchRefundNumbers () async {
+
+  Future<Response> checkUserType(String number) {
+    return trnsRepo.userType(number);
+  }
+
+  Future<Response> fetchRefundNumbers() async {
     return trnsRepo.fetchDSONumber();
   }
+
   Future<ResponseModel> initializeAmountInputScreen() async {
     isLoading = true;
     amountTextController.text = '';
@@ -772,7 +779,34 @@ class TrnsController extends GetxController implements GetxService {
             int.parse(Get.parameters['trnsType'])));
       } else if (Get.parameters['trnsType'] ==
           TrnsType.CashIn.index.toString()) {
-        checkUserStatus();
+        isNextLoading = true;
+        update();
+        checkUserType(recipientPhoneNumberController.text).then((response) {
+          isNextLoading = false;
+          update();
+          if (response.statusCode == 200 &&
+              response.body.containsKey('userType')) {
+            if (response.body['userType'] == 'User')
+              Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+                  int.parse(Get.parameters['trnsType'])));
+            else {
+              showSnackBar(
+                  message: 'User not found.', type: SnackbarType.Failed.index);
+            }
+          } else {
+            showSnackBar(
+                message: 'Something went wrong.',
+                type: SnackbarType.Failed.index);
+          }
+        }).catchError((error) {
+          isNextLoading = false;
+          update();
+          showSnackBar(
+              message: 'Something went wrong.',
+              type: SnackbarType.Failed.index);
+          print(error);
+        });
+        // checkUserStatus();
         // Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
         //     int.parse(Get.parameters['trnsType'])));
       } else if (Get.parameters['trnsType'] ==

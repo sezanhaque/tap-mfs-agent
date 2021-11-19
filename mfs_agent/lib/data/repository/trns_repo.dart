@@ -277,6 +277,17 @@ class TrnsRepo {
     );
   }
 
+  Future<Response> userType(number) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.getData(
+      // AppConstants.DSO_NUMBER + '?UserNumber=880166912860',
+      AppConstants.USER_TYPE + '?userNumber=88${number}',
+      headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'},
+    );
+  }
+
   Future<Response> fetchConfigData() async {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
