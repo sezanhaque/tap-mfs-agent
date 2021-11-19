@@ -75,26 +75,27 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
               destributorPhoneNumberController.text != ''
           ? LayoutBuilder(
               builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
-                  Row(
+                  Column(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: BillUserType.values
-                          .map((e) => ShadowedRadioButton(
-                                width: ((lconstraints.maxWidth) / 2) - 12.5,
-                                // leadingImagePath: e.index == 0
-                                //     ? ImageConstants.USER
-                                //     : ImageConstants.USERS,
-                                text:
-                                    // '${e.index == 0 ? 'DSO' : 'Distributor'} (${recipientNumber})',
-                                    '${e.index == 0 ? 'DSO' : 'Distributor'}',
-                                value: e.index == 0 ? true : false,
-                                groupValue: isDsrSelected,
-                                onChange: (value) {
-                                  print(value);
-                                  isDsrSelected = value;
-
-                                  Get.find<TrnsController>().update();
-                                  // controller.updateSelectedBillUserType(value);
-                                },
+                          .map((e) => Column(
+                                children: [
+                                  ShadowedRadioButton(
+                                    text:
+                                        // '${e.index == 0 ? 'DSO' : 'Distributor'} (${recipientNumber})',
+                                        '${e.index == 0 ? 'DSO (${dsrPhoneNumberController.text})' : 'Distributor (${destributorPhoneNumberController.text}'}',
+                                    value: e.index == 0 ? true : false,
+                                    groupValue: isDsrSelected,
+                                    onChange: (value) {
+                                      print(value);
+                                      isDsrSelected = value;
+                                      Get.find<TrnsController>().update();
+                                    },
+                                  ),
+                                  e.index == 0
+                                      ? SpaceVerticalSmall()
+                                      : SizedBox.shrink()
+                                ],
                               ))
                           .toList()),
             )
