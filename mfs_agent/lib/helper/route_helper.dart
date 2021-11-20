@@ -30,6 +30,7 @@ import 'package:mfs_agent/view/screens/customer_registration/customer_reg_otp_in
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_photo_camera_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_photo_instruction_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_second_step_complete_screen.dart';
+import 'package:mfs_agent/view/screens/customer_registration/customer_reg_terms_conditions_screen.dart';
 import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
 import 'package:mfs_agent/view/screens/home/notification.dart';
 import 'package:mfs_agent/view/screens/home/qrcode_screen.dart';
@@ -98,6 +99,7 @@ class RouteHelper {
   static const String _customerRegMobileNumberInput =
       '/customer-reg-mobile-number-input';
   static const String _customerRegOtpInput = '/customer-reg-otp-input';
+  static const String _customerRegTerms = '/customer-reg-terms';
   static const String _customerRegOtherInfo = '/customer-reg-other-info';
 
   static const String _customerRegNidCamera = '/customer-reg-nid-camera';
@@ -235,6 +237,8 @@ class RouteHelper {
       '$_customerRegMobileNumberInput';
 
   static String getCustomerRegOtpInputRoute() => '$_customerRegOtpInput';
+
+  static String getCustomerRegTermsRoute() => '$_customerRegTerms';
 
   static String getCustomerRegOtherInfoRoute() => '$_customerRegOtherInfo';
 
@@ -443,6 +447,11 @@ class RouteHelper {
     GetPage(
       name: _customerRegOtpInput,
       page: () => CustomerRegOtpInputScreen(),
+    ),
+
+    GetPage(
+      name: _customerRegTerms,
+      page: () => CustomerRegTermsConditionsScreen(),
     ),
 
     GetPage(

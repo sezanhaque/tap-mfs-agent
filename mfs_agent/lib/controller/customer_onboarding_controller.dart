@@ -10,20 +10,25 @@ import 'package:mfs_agent/data/model/response/response_model.dart';
 import 'package:mfs_agent/data/repository/customer_onboarding_repo.dart';
 import 'package:mfs_agent/models/nid_info_model.dart';
 import 'package:mfs_agent/models/reg_other_info_model.dart';
+import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/app_enums.dart';
 import 'package:mfs_agent/util/date_time_util.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class CustomerOnboardingController extends GetxController
     implements GetxService {
   final CustomerOnboardingRepo repository;
+  final SharedPreferences sharedPreferences;
   List<CameraDescription> cameras;
 
-  CustomerOnboardingController({@required this.repository});
+  CustomerOnboardingController(
+      {@required this.repository, @required this.sharedPreferences});
 
   bool _isLoading = false;
 
   bool get isLoading => _isLoading;
+  bool agreedToTerms = false;
 
   var customerMobileNumber = "".obs;
   var mobileNumberValidationError = "".obs;
@@ -331,13 +336,12 @@ class CustomerOnboardingController extends GetxController
 
     if (status == "EKYCCOMPLETED")
       return CustomerStatus.ExistingWithKyc;
-    else if (status == "EKYCNOTCOMPLETED"){
-        if(userType.toLowerCase() == "user")
-          return CustomerStatus.ExistingWithoutKyc;
-        else
-          return CustomerStatus.InvalidUserType;
-    }
-    else if (status == "NOTFOUND")
+    else if (status == "EKYCNOTCOMPLETED") {
+      if (userType.toLowerCase() == "user")
+        return CustomerStatus.ExistingWithoutKyc;
+      else
+        return CustomerStatus.InvalidUserType;
+    } else if (status == "NOTFOUND")
       return CustomerStatus.NewUser;
     else
       return CustomerStatus.Default;
@@ -380,5 +384,23 @@ class CustomerOnboardingController extends GetxController
 
     nidInfoModel = null;
     regOtherInfo = new RegOtherInfo();
+  }
+
+  void toggleAgreeToTerms() {
+    agreedToTerms = agreedToTerms ? false : true;
+    update();
+  }
+
+  void agreeToTerms(bool value) {
+    agreedToTerms = value;
+    update();
+  }
+
+  String getTermsUrl() {
+    var languageCode = sharedPreferences.getString(AppConstants.LANGUAGE_CODE);
+    if (languageCode == "bn")
+      return AppConstants.CUSOMER_REG_TERMS_BN;
+    else
+      return AppConstants.CUSOMER_REG_TERMS_EN;
   }
 }

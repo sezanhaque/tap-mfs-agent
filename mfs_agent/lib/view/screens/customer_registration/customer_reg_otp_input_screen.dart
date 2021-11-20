@@ -266,7 +266,7 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
         break;
       case CustomerStatus.NewUser:
         Get.toNamed(
-          RouteHelper.getCustomerRegOtherInfoRoute(),
+          RouteHelper.getCustomerRegTermsRoute(),
         );
         break;
       case CustomerStatus.ExistingWithKyc:

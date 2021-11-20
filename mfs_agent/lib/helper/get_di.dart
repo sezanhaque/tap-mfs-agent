@@ -96,7 +96,10 @@ Future<Map<String, Map<String, String>>> init() async {
       ));
   Get.lazyPut(() => AboutController(sharedPreferences: Get.find()));
   Get.lazyPut(() => TapLimitController(sharedPreferences: Get.find()));
-  Get.lazyPut(() => CustomerOnboardingController(repository: Get.find()));
+  Get.lazyPut(() => CustomerOnboardingController(
+        repository: Get.find(),
+        sharedPreferences: Get.find(),
+      ));
 
   // Retrieving localized data
   Map<String, Map<String, String>> _languages = Map();

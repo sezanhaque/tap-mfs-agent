@@ -17,6 +17,9 @@ class AppConstants {
   static String TERAMS_AND_CONDITIONS_URL =
       "https://www.google.com";
 
+  static String CUSOMER_REG_TERMS_EN = "https://api.bdkepler.com/agent-terms-and-conditions-en.html";
+  static String CUSOMER_REG_TERMS_BN = "https://api.bdkepler.com/agent-terms-and-conditions-bn.html";
+
   static const String REG_USER_PRESENCE_CHECK_URI =
       "/user_presence?userNumber=";
   static const String GENERATE_OTP_URI = "/generate-otp";
