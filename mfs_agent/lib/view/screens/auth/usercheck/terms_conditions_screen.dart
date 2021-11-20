@@ -113,7 +113,7 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
                       height: SizeConfig.screenHeight * 0.8,
                       width: SizeConfig.screenWidth,
                       child: WebView(
-                        initialUrl: AppConstants.TERAMS_AND_CONDITIONS_URL,
+                        initialUrl: AppConstants.TERMS_AND_CONDITIONS_URL,
                         javascriptMode: JavascriptMode.unrestricted,
                         onWebViewCreated:
                             (WebViewController webViewController) {

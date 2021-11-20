@@ -14,11 +14,11 @@ class AppConstants {
           ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING"
           : "https://api.bdkepler.com/agent_middleware-0.0.1-RELEASE";
 
-  static String TERAMS_AND_CONDITIONS_URL =
+  static String TERMS_AND_CONDITIONS_URL =
       "https://www.google.com";
 
-  static String CUSOMER_REG_TERMS_EN = "https://api.bdkepler.com/agent-terms-and-conditions-en.html";
-  static String CUSOMER_REG_TERMS_BN = "https://api.bdkepler.com/agent-terms-and-conditions-bn.html";
+  static String CUSOMER_REG_TERMS_EN = "https://api.bdkepler.com/agent-customer-acquisition-terms-and-conditions-en.html";
+  static String CUSOMER_REG_TERMS_BN = "https://api.bdkepler.com/agent-customer-acquisition-terms-and-conditions-bn.html";
 
   static const String REG_USER_PRESENCE_CHECK_URI =
       "/user_presence?userNumber=";
