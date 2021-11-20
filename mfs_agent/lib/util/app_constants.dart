@@ -14,6 +14,9 @@ class AppConstants {
           ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING"
           : "https://api.bdkepler.com/agent_middleware-0.0.1-RELEASE";
 
+  static String TERAMS_AND_CONDITIONS_URL =
+      "https://www.google.com";
+
   static const String REG_USER_PRESENCE_CHECK_URI =
       "/user_presence?userNumber=";
   static const String GENERATE_OTP_URI = "/generate-otp";
