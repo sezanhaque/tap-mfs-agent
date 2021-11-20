@@ -1,4 +1,6 @@
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:mfs_agent/controller/localization_controller.dart';
 import 'package:mfs_agent/data/model/response/language_model.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 
@@ -14,11 +16,17 @@ class AppConstants {
           ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING"
           : "https://api.bdkepler.com/agent_middleware-0.0.1-RELEASE";
 
-  static String TERMS_AND_CONDITIONS_URL =
-      "https://www.google.com";
+  static String TERMS_AND_CONDITIONS_URL = AppConstants
+              .languages[Get.find<LocalizationController>().selectedIndex]
+              .languageCode ==
+          "en"
+      ? "https://api.bdkepler.com/agent-terms-and-conditions-en.html"
+      : "https://api.bdkepler.com/agent-terms-and-conditions-bn.html";
 
-  static String CUSOMER_REG_TERMS_EN = "https://api.bdkepler.com/agent-customer-acquisition-terms-and-conditions-en.html";
-  static String CUSOMER_REG_TERMS_BN = "https://api.bdkepler.com/agent-customer-acquisition-terms-and-conditions-bn.html";
+  static String CUSOMER_REG_TERMS_EN =
+      "https://api.bdkepler.com/agent-customer-acquisition-terms-and-conditions-en.html";
+  static String CUSOMER_REG_TERMS_BN =
+      "https://api.bdkepler.com/agent-customer-acquisition-terms-and-conditions-bn.html";
 
   static const String REG_USER_PRESENCE_CHECK_URI =
       "/user_presence?userNumber=";

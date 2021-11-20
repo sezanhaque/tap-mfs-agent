@@ -115,10 +115,11 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
                       child: WebView(
                         initialUrl: AppConstants.TERMS_AND_CONDITIONS_URL,
                         javascriptMode: JavascriptMode.unrestricted,
-                        onWebViewCreated:
-                            (WebViewController webViewController) {
-                          _webViewController = webViewController;
-                        },
+                        zoomEnabled: true,
+                        // onWebViewCreated:
+                        //     (WebViewController webViewController) {
+                        //   _webViewController = webViewController;
+                        // },
                       ),
                     ),
                   ),
