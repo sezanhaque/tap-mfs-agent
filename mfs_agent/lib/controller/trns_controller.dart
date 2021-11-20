@@ -54,7 +54,7 @@ class TrnsController extends GetxController implements GetxService {
       new TextEditingController(text: "");
   TextEditingController nidNumberTextController =
       new TextEditingController(text: "");
-
+  bool isRefundDSR = true;
   TextEditingController customerNumberController =
       new TextEditingController(text: "");
   TextEditingController locationCodeController =
@@ -368,7 +368,7 @@ class TrnsController extends GetxController implements GetxService {
     });
   }
 
-  Future<ResponseModel> fetchBalance() async {
+  Future<Response> fetchBalance() async {
     walletBalance = 0.00;
     Response response = await trnsRepo.balanceCheck();
     if (response.statusCode != 200) {
@@ -381,6 +381,7 @@ class TrnsController extends GetxController implements GetxService {
     }
     isLoading = false;
     update();
+    return null;
   }
 
   Future<Response> fetchDescoPrepaidBreakdown() async {

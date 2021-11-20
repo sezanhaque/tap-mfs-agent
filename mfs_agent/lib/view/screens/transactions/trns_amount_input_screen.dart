@@ -83,13 +83,16 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                                   ShadowedRadioButton(
                                     text:
                                         // '${e.index == 0 ? 'DSO' : 'Distributor'} (${recipientNumber})',
-                                        '${e.index == 0 ? 'DSO (${dsrPhoneNumberController.text})' : 'Distributor (${destributorPhoneNumberController.text}'}',
+                                        '${e.index == 0 ? 'DSO (${dsrPhoneNumberController.text})' : 'Distributor (${destributorPhoneNumberController.text})'}',
                                     value: e.index == 0 ? true : false,
                                     groupValue: isDsrSelected,
                                     onChange: (value) {
                                       print(value);
                                       isDsrSelected = value;
-                                      Get.find<TrnsController>().update();
+                                      TrnsController controller =
+                                          Get.find<TrnsController>();
+                                      controller.isRefundDSR = value;
+                                      controller.update();
                                     },
                                   ),
                                   e.index == 0
@@ -347,8 +350,12 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
   void getRefundNumbers() async {
     TrnsController controller = Get.find<TrnsController>();
     controller.isLoading = true;
-
-    Response response = await controller.fetchRefundNumbers();
+    List<Future<Response>> actions = [
+      controller.fetchRefundNumbers(),
+      controller.fetchBalance()
+    ];
+    List<Response> reponses = await Future.wait(actions);
+    Response response = reponses[0];
     if (response.body != null &&
         (response.body?.containsKey('dsrNumber') ||
             response.body?.containsKey('distributorNumber'))) {

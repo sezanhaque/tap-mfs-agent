@@ -558,7 +558,7 @@ class TrnsSubmitScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "To: DSO (${controller.recipientPhoneNumberController.text})",
+          "To: ${controller.isRefundDSR ? 'DSO' : 'Distributor'} (${controller.recipientPhoneNumberController.text})",
           style: TextStyle(
               fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
         ),
