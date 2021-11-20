@@ -248,10 +248,11 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
           showSnackBar(
               message: 'Insufficient Funds', type: SnackbarType.Failed.index);
         }
-      } else {}
-      showSnackBar(
-          message: 'Something went wrong. Try later.',
-          type: SnackbarType.Failed.index);
+      } else {
+        showSnackBar(
+            message: 'Something went wrong. Try later.',
+            type: SnackbarType.Failed.index);
+      }
     }).catchError((error) {
       controller.isNextLoading = false;
       controller.update();
