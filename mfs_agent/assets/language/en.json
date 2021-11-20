@@ -234,7 +234,7 @@
   "last_date_of_payment": "Last Date of Payment",
   "energy_cost": "Energy Cost",
   "charges": "Charges",
-  "charge":"Charge",
+  "charge": "Charge",
   "demand_charge": "Demand Charge",
   "meter_rent": "Meter Rent",
   "vat": "VAT",
@@ -257,7 +257,7 @@
   "coming_soon": "Stay tuned for updates.",
   "back": "Back",
   "amount": "Amount",
-  "commission" :"Commission",
+  "commission": "Commission",
   "time": "Time",
   "sign_in_header_1st_line": "Welcome to",
   "sign_in_header_2nd_line": "tap Agent",
@@ -266,5 +266,6 @@
   "email": "Email",
   "new_balance": "New balance",
   "transaction_number_copied": "Transaction number copied.",
-  "proceed": "Proceed"
+  "proceed": "Proceed",
+  "electricty": "Electricty"
 }

@@ -128,8 +128,8 @@ class CardBody extends StatelessWidget {
       return SvgPicture.asset(
         imgPath,
         fit: BoxFit.contain,
-        // height: 30,
-        // width: 30,
+        height: 30,
+        width: 30,
       );
     } else if (this.imageType == ImgType.Network.index) {
       return Image.network(

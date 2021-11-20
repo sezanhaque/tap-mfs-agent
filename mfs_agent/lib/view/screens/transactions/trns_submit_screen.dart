@@ -759,7 +759,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                         child: Container(
                           child: Center(
                               child: Text(
-                            "আবার চেষ্টা করুন",
+                            "please_try_again".tr,
                             textAlign: TextAlign.center,
                             style: TextStyle(
                                 fontSize: Dimensions.FONT_SIZE_LARGE,
