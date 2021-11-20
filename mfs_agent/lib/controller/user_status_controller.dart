@@ -40,7 +40,7 @@ class UserStatusController extends GetxController implements GetxService {
       String verificationStatus = response.body["verificationStatus"];
       shouldGoToRegistration =
           shouldRegisterUser(userStatus, verificationStatus);
-      saveUserMobileNumber();
+      //saveUserMobileNumber();
       //saveUserMno();
       /*userStatusRepo.saveUserToken(response.body["token"]);
       await userStatusRepo.updateToken();*/

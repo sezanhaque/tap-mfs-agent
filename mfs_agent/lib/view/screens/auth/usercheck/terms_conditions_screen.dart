@@ -59,6 +59,7 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
                 title: 'next'.tr,
                 onPress: () {
                   if (userStatusController.agreedToTerms) {
+                    userStatusController.saveUserMobileNumber();
                     userStatusController.saveUserMno();
                     Get.offAllNamed(
                       RouteHelper.getSignInRoute(
