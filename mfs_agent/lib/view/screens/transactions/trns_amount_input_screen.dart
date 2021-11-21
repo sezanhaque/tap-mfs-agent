@@ -357,15 +357,24 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     ];
     List<Response> reponses = await Future.wait(actions);
     Response response = reponses[0];
-    if (response.body != null &&
-        (response.body?.containsKey('dsrNumber') ||
-            response.body?.containsKey('distributorNumber'))) {
+    bool numberExists = response.body != null &&
+        response.body?.containsKey('dsrNumber') &&
+        response.body['dsrNumber'] != null &&
+        response.body['dsrNumber'] != '';
+    numberExists = numberExists ||
+        (response.body != null &&
+            response.body?.containsKey('distributorNumber') &&
+            response.body['distributorNumber'] != null &&
+            response.body['distributorNumber'] != '');
+    if (numberExists) {
       isDsrSelected = false;
-      if (response.body?.containsKey('dsrNumber')) {
+      if (response.body['dsrNumber'] != null &&
+          response.body['dsrNumber'] != '') {
         isDsrSelected = true;
         dsrPhoneNumberController.text = response.body['dsrNumber'];
       }
-      if (response.body?.containsKey('distributorNumber'))
+      if (response.body['distributorNumber'] != null &&
+          response.body['distributorNumber'] != '')
         destributorPhoneNumberController.text =
             response.body['distributorNumber'];
     } else {
