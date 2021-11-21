@@ -353,10 +353,10 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     controller.isLoading = true;
     List<Future<Response>> actions = [
       controller.fetchRefundNumbers(),
-      controller.fetchBalance()
+      controller.fetchCurrentBalance()
     ];
-    List<Response> reponses = await Future.wait(actions);
-    Response response = reponses[0];
+    List<Response> responses = await Future.wait(actions);
+    Response response = responses[0];
     bool numberExists = response.body != null &&
         response.body?.containsKey('dsrNumber') &&
         response.body['dsrNumber'] != null &&
@@ -377,6 +377,26 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
           response.body['distributorNumber'] != '')
         destributorPhoneNumberController.text =
             response.body['distributorNumber'];
+      if (responses[1].statusCode == 200) {
+        controller.walletBalance = double.parse(
+            double.parse(responses[1].body["currentBalance"])
+                .toStringAsFixed(2));
+      } else {
+        showMessageDialog(
+            onClose: () => controller.backToHome(),
+            isError: true,
+            bodyContent: Text(
+              'something_went_wrong'.tr,
+              textAlign: TextAlign.center,
+            ),
+            footerContent: Text(
+              'home'.tr,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+            ),
+            footerBgColor: ErrorColor,
+            footerWidgetOnTap: () => controller.backToHome());
+      }
     } else {
       showMessageDialog(
           onClose: () => controller.backToHome(),

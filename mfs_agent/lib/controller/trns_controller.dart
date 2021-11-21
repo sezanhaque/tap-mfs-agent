@@ -368,6 +368,10 @@ class TrnsController extends GetxController implements GetxService {
     });
   }
 
+  Future<Response> fetchCurrentBalance() {
+    return trnsRepo.balanceCheck();
+  }
+
   Future<Response> fetchBalance() async {
     walletBalance = 0.00;
     Response response = await trnsRepo.balanceCheck();
@@ -1049,16 +1053,14 @@ class TrnsController extends GetxController implements GetxService {
     return '';
   }
 
-  String getTrxID(String message){
-    if(message==null||message==""){
+  String getTrxID(String message) {
+    if (message == null || message == "") {
       return "-";
-    }
-    else if(message.contains("TxID:")){
+    } else if (message.contains("TxID:")) {
       return message.toString().split('TxID:')[1].trim();
-    }
-    else if(message.contains("TxID#")){
+    } else if (message.contains("TxID#")) {
       return message.toString().split('TxID#')[1].trim();
-    }else{
+    } else {
       return "-";
     }
   }
