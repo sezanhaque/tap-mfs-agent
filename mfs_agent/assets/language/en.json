@@ -267,5 +267,9 @@
   "new_balance": "New balance",
   "transaction_number_copied": "Transaction number copied.",
   "proceed": "Proceed",
-  "electricty": "Electricty"
+  "electricity": "Electricty",
+  "gas": "Gas",
+  "water": "Water",
+  "tv/dth": "TV/DTH",
+  "internet": "Internet"
 }

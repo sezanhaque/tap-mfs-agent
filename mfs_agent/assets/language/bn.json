@@ -263,5 +263,9 @@
   "new_balance": "নতুন ব্যালেন্স",
   "transaction_number_copied": "লেনদেন নম্বর কপি করা হয়েছে।",
   "proceed": "এগিয়ে যান",
-  "electricty": "বিদ্যুৎ"
+  "electricity": "বিদ্যুৎ",
+  "gas": "গ্যাস",
+  "water": "পানি",
+  "tv/dth": "টিভি/ডিটিএইচ",
+  "internet": "ইন্টারনেট"
 }
