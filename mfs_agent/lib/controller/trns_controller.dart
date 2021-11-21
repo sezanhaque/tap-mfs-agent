@@ -501,7 +501,7 @@ class TrnsController extends GetxController implements GetxService {
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
     if (response.statusCode == 200) {
-      var trxId = response.body['message'].toString().split('TxID#')[1].trim();
+      var trxId = getTrxID(response.body['message'].toString());
       // chargeAmount = double.parse(response.body['message']
       //     .toString()
       //     .split('Received TK.')[1]
@@ -544,7 +544,7 @@ class TrnsController extends GetxController implements GetxService {
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
     if (response.statusCode == 200) {
-      var trxId = response.body['message'].toString().split('TxID:')[1].trim();
+      var trxId = getTrxID(response.body['message'].toString());
       // chargeAmount = double.parse(response.body['message']
       //     .toString()
       //     .split('Received TK.')[1]
@@ -579,7 +579,7 @@ class TrnsController extends GetxController implements GetxService {
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
     if (response.statusCode == 200) {
-      var trxId = response.body['message'].toString().split('TxID#')[1].trim();
+      var trxId = getTrxID(response.body['message'].toString());
       Get.back();
       var payload = {'trxId': trxId, 'charge': 0};
       that.getSuccessDialog(this, payload);
@@ -610,7 +610,7 @@ class TrnsController extends GetxController implements GetxService {
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
     if (response.statusCode == 200) {
-      var trxId = response.body['message'].toString().split('TxID#')[1].trim();
+      var trxId = getTrxID(response.body['message'].toString());
 
       var payload = {'trxId': trxId, 'charge': 0};
       Get.back();
@@ -643,7 +643,7 @@ class TrnsController extends GetxController implements GetxService {
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
     if (response.statusCode == 200) {
-      var trxId = response.body['message'].toString().split('TxID:')[1].trim();
+      var trxId = getTrxID(response.body['message'].toString());
 
       var payload = {'trxId': trxId, 'charge': 0};
       Get.back();
@@ -674,7 +674,7 @@ class TrnsController extends GetxController implements GetxService {
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
     if (response.statusCode == 200) {
-      var trxId = response.body['message'].toString().split('TxID#')[1].trim();
+      var trxId = getTrxID(response.body['message'].toString());
 
       var payload = {'trxId': trxId, 'charge': 0};
       Get.back();
@@ -705,7 +705,7 @@ class TrnsController extends GetxController implements GetxService {
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
     // {message: An amount of Tk. 1000.0 deposited from 8801812345238.Your current balance is Tk. 78197.0. Fees: Received TK. 0.41 Paid TK. 1000.0. TxID: 4602ff2b-d3b1-46af-85da-89ebcea00fd7}
     if (response.statusCode == 200) {
-      var trxId = response.body['message'].toString().split('TxID:')[1].trim();
+      var trxId = getTrxID(response.body['message'].toString());
 
       var payload = {'trxId': trxId, 'charge': 0};
       await fetchBalance();
@@ -1047,5 +1047,19 @@ class TrnsController extends GetxController implements GetxService {
       return selectedCompany.description;
     }
     return '';
+  }
+
+  String getTrxID(String message){
+    if(message==null||message==""){
+      return "-";
+    }
+    else if(message.contains("TxID:")){
+      return message.toString().split('TxID:')[1].trim();
+    }
+    else if(message.contains("TxID#")){
+      return message.toString().split('TxID#')[1].trim();
+    }else{
+      return "-";
+    }
   }
 }
