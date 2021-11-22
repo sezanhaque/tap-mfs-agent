@@ -294,7 +294,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           SpaceVerticalMedium(),
           ShadowedTextField(
             formKey: controller.formKey,
-            inputFormatters: [BlacklistingTextInputFormatter(RegExp(r'\s'))],
+            //inputFormatters: [BlacklistingTextInputFormatter(RegExp(r'\s'))],
             isError: controller.checkFieldHasError('recipientShortName'),
             formControlName: 'recipientShortName',
             keyboardType: TextInputType.text,

@@ -79,6 +79,9 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
       if("0123456789".contains(val)||"9876543210".contains(val)){
         return "enter_non_series_digits_pin".tr;
       }
+      if(val==val.split('').reversed.join()){
+        return "enter_non_palindrome_digits_pin".tr;
+      }
     }
     return result;
   }

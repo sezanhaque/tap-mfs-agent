@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:mfs_agent/controller/trns_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/size_config.dart';
@@ -95,9 +96,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                 SpaceHorizontalMedium(),
                 InfoCell(
                     title: "time".tr,
-                    text: DateTime.now().hour.toString() +
-                        ':' +
-                        DateTime.now().minute.toString()),
+                    text: DateFormat("hh:mm").format(DateTime.now())),
               ],
             )
           : SizedBox.shrink(),
@@ -148,9 +147,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                 SpaceHorizontalMedium(),
                 InfoCell(
                     title: "time".tr,
-                    text: DateTime.now().hour.toString() +
-                        ':' +
-                        DateTime.now().minute.toString()),
+                    text: DateFormat("hh:mm").format(DateTime.now())),
               ],
             )
           : SizedBox.shrink(),
@@ -200,9 +197,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                 SpaceHorizontalMedium(),
                 InfoCell(
                     title: "time".tr,
-                    text: DateTime.now().hour.toString() +
-                        ':' +
-                        DateTime.now().minute.toString()),
+                    text: DateFormat("hh:mm").format(DateTime.now())),
               ],
             )
           : SizedBox.shrink(),
@@ -248,9 +243,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                 SpaceHorizontalMedium(),
                 InfoCell(
                     title: "time".tr,
-                    text: DateTime.now().hour.toString() +
-                        ':' +
-                        DateTime.now().minute.toString()),
+                    text: DateFormat("hh:mm").format(DateTime.now())),
               ],
             )
           : SizedBox.shrink(),
@@ -294,9 +287,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                 SpaceHorizontalMedium(),
                 InfoCell(
                     title: "time".tr,
-                    text: DateTime.now().hour.toString() +
-                        ':' +
-                        DateTime.now().minute.toString()),
+                    text: DateFormat("hh:mm").format(DateTime.now())),
               ],
             )
           : SizedBox.shrink(),
@@ -339,9 +330,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                 SpaceHorizontalMedium(),
                 InfoCell(
                     title: "time".tr,
-                    text: DateTime.now().hour.toString() +
-                        ':' +
-                        DateTime.now().minute.toString()),
+                    text: DateFormat("hh:mm").format(DateTime.now())),
               ],
             )
           : SizedBox.shrink(),
@@ -384,9 +373,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                 SpaceHorizontalMedium(),
                 InfoCell(
                     title: "time".tr,
-                    text: DateTime.now().hour.toString() +
-                        ':' +
-                        DateTime.now().minute.toString()),
+                    text: DateFormat("hh:mm").format(DateTime.now())),
               ],
             )
           : SizedBox.shrink(),
@@ -642,7 +629,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           "বিল পেমেন্ট সফলভাবে সম্পন্ন হয়েছে";
     else if (Get.parameters['trnsType'] == TrnsType.B2BREFUND.index.toString())
       descText =
-          'আপনার ৳ ${controller.amountTextController.text} টাকার ই-মানি রিকুয়েস্ট সফলভাবে গৃহীত হয়েছে।';
+          'আপনার ৳ ${controller.amountTextController.text} টাকার রিফান্ড রিকুয়েস্ট সফলভাবে গৃহীত হয়েছে।';
     else if (Get.parameters['trnsType'] ==
         TrnsType.Institution.index.toString())
       descText = 'Tuition Fees সফলভাবে গৃহীত হয়েছে।';
