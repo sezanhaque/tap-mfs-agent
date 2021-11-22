@@ -2,6 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/trns_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
@@ -9,11 +11,13 @@ import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/models/companyModel.dart';
+import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/view/commonComponents/card.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/header_underlined.dart';
+import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
 // class HomeScreen extends StatefulWidget {
@@ -133,6 +137,54 @@ class TrnsCompaniesScreen extends StatelessWidget {
         barrierDismissible: false);
   }
 
+  /// This is the function that builds the search bar widget
+  Widget searchBar(TrnsController controller) {
+    return Container(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'search_institution_name'.tr,
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w300),
+          ),
+          SizedBox(
+            height: 15,
+          ),
+          FormBuilder(
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            child: ShadowedTextField(
+              ctrl: controller.searchTextController,
+              keyboardType: TextInputType.text,
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExp(r'^[a-zA-Z ]+$')),
+              ],
+              autofocus: false,
+              hintText: getPlaceholderText().tr,
+              onChange: (text) {
+                controller.searchText.value = text;
+              },
+            ),
+          ),
+          SizedBox(
+            height: 15,
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Get the placeholder text for the search bar
+  String getPlaceholderText() {
+    int trnsType = int.parse(Get.parameters['trnsType']);
+    if (trnsType == TrnsType.Institution.index) {
+      return "institution_name_hint".tr;
+    } else if (trnsType == TrnsType.Insurance.index) {
+      return "insurance_name_hint".tr;
+    } else if (trnsType == TrnsType.Utilities.index) {
+      return "all_organizations".tr;
+    }
+  }
+
   String getHeaderText() {
     int trnsType = int.parse(Get.parameters['trnsType']);
     if (trnsType == TrnsType.Institution.index) {
@@ -175,6 +227,10 @@ class TrnsCompaniesScreen extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            int.parse(Get.parameters['trnsType']) ==
+                                    TrnsType.Institution.index
+                                ? searchBar(controller)
+                                : Container(),
                             HeaderUnderlined(
                                 title: getHeaderText(),
                                 textColor: COLOR_INPUT_TEXT),

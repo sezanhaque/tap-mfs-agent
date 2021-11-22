@@ -37,6 +37,8 @@ class TrnsController extends GetxController implements GetxService {
   int selectedBillUserType = BillUserType.Self.index;
   double chargeAmount = 0;
   double walletBalance = 0;
+  var searchText = "".obs;
+  TextEditingController searchTextController = TextEditingController(text: "");
 
   NidServiceModel selectedCorrectionType;
   GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
@@ -129,6 +131,8 @@ class TrnsController extends GetxController implements GetxService {
     nidNumberTextController.text = '';
     customerNumberController.text = '';
     locationCodeController.text = '';
+    searchText = ''.obs;
+    searchTextController.text = '';
   }
   //
   // fetchCharge() async {
