@@ -233,8 +233,10 @@ class TrnsController extends GetxController implements GetxService {
     }
     Response response = await trnsRepo.getBillInstitutions();
     if (response.statusCode == 200) {
-      companies = List<CompanyModel>.from(
-          response.body.map((e) => CompanyModel.fromJson(e)).toList());
+      companies = response.body != null
+          ? List<CompanyModel>.from(
+              response.body.map((e) => CompanyModel.fromJson(e)).toList())
+          : [];
       foundCompanies = companies;
     } else {
       showMessageDialog(
@@ -266,8 +268,10 @@ class TrnsController extends GetxController implements GetxService {
     }
     Response response = await trnsRepo.getInsuranceCompanies();
     if (response.statusCode == 200) {
-      companies = List<CompanyModel>.from(
-          response.body.map((e) => CompanyModel.fromJson(e)).toList());
+      companies = response.body != null
+          ? List<CompanyModel>.from(
+              response.body.map((e) => CompanyModel.fromJson(e)).toList())
+          : [];
       foundCompanies = companies;
     } else {
       showMessageDialog(
