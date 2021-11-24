@@ -275,5 +275,7 @@
   "gas": "Gas",
   "water": "Water",
   "tv/dth": "TV/DTH",
-  "internet": "Internet"
+  "internet": "Internet",
+  "fees": "Fees",
+  "fees_payment": "Fees Payment​"
 }
