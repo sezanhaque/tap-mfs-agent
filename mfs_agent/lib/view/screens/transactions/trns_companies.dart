@@ -161,7 +161,7 @@ class TrnsCompaniesScreen extends StatelessWidget {
               autofocus: false,
               hintText: getPlaceholderText().tr,
               onChange: (text) {
-                controller.searchText.value = text;
+                Get.find<TrnsController>().onSearchTextChanged(text);
               },
             ),
           ),
@@ -187,6 +187,9 @@ class TrnsCompaniesScreen extends StatelessWidget {
 
   String getHeaderText() {
     int trnsType = int.parse(Get.parameters['trnsType']);
+    if (Get.find<TrnsController>().searchTextController.text.isNotEmpty) {
+      return "searched_result".tr;
+    }
     if (trnsType == TrnsType.Institution.index) {
       return "all_institutions".tr;
     } else if (trnsType == TrnsType.Insurance.index) {
@@ -206,6 +209,7 @@ class TrnsCompaniesScreen extends StatelessWidget {
           Get.find<TrnsController>().isLoading = true;
           Get.find<TrnsController>()
               .fetchCompanies(int.parse(Get.parameters['trnsType']));
+          Get.find<TrnsController>().searchTextController.text = "";
         },
         builder: (controller) {
           return Scaffold(
@@ -227,6 +231,7 @@ class TrnsCompaniesScreen extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            // searchBar(controller),
                             int.parse(Get.parameters['trnsType']) ==
                                     TrnsType.Institution.index
                                 ? searchBar(controller)
@@ -239,11 +244,11 @@ class TrnsCompaniesScreen extends StatelessWidget {
                                 shrinkWrap: true,
                                 physics: NeverScrollableScrollPhysics(),
                                 itemCount: controller
-                                    .getChunks(controller.companies)
+                                    .getChunks(controller.foundCompanies)
                                     .length,
                                 itemBuilder: (BuildContext context, int index) {
                                   var companyChunks = controller
-                                      .getChunks(controller.companies);
+                                      .getChunks(controller.foundCompanies);
                                   return Column(
                                     children: [
                                       Row(
