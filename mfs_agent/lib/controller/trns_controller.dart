@@ -37,6 +37,7 @@ class TrnsController extends GetxController implements GetxService {
   int selectedBillUserType = BillUserType.Self.index;
   double chargeAmount = 0;
   double walletBalance = 0;
+  TextEditingController searchTextController = TextEditingController(text: "");
 
   NidServiceModel selectedCorrectionType;
   GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
@@ -60,6 +61,7 @@ class TrnsController extends GetxController implements GetxService {
   TextEditingController locationCodeController =
       new TextEditingController(text: "");
   List<CompanyModel> companies = [];
+  List<CompanyModel> foundCompanies = [];
   // List<InsuranceCompanyModel> insuranceCompanies = [];
   DPDCPostPaidBody dpdcPostPaidBody;
   bool get isLoading => _isLoading;
@@ -233,6 +235,7 @@ class TrnsController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       companies = List<CompanyModel>.from(
           response.body.map((e) => CompanyModel.fromJson(e)).toList());
+      foundCompanies = companies;
     } else {
       showMessageDialog(
           isError: true,
@@ -253,7 +256,7 @@ class TrnsController extends GetxController implements GetxService {
     }
     isLoading = false;
     update();
-    return companies;
+    return foundCompanies;
   }
 
   Future<List<CompanyModel>> fetchInsuranceCompanies() async {
@@ -265,6 +268,7 @@ class TrnsController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       companies = List<CompanyModel>.from(
           response.body.map((e) => CompanyModel.fromJson(e)).toList());
+      foundCompanies = companies;
     } else {
       showMessageDialog(
           isError: true,
@@ -285,7 +289,7 @@ class TrnsController extends GetxController implements GetxService {
     }
     isLoading = false;
     update();
-    return companies;
+    return foundCompanies;
   }
 
   void setBalanceFromResponse(response) {
@@ -1063,5 +1067,24 @@ class TrnsController extends GetxController implements GetxService {
     } else {
       return "-";
     }
+  }
+
+  /// This function is called whenever the text field changes
+  onSearchTextChanged(String enteredKeyword) {
+    List<CompanyModel> _searchResults = [];
+
+    enteredKeyword.isEmpty
+        ? _searchResults = companies
+        : _searchResults = companies.where((company) {
+            return company.description
+                    .toLowerCase()
+                    .contains(enteredKeyword.toLowerCase()) ||
+                company.code
+                    .toLowerCase()
+                    .contains(enteredKeyword.toLowerCase());
+          }).toList();
+
+    foundCompanies = _searchResults;
+    update();
   }
 }
