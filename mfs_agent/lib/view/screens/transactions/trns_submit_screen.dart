@@ -590,23 +590,6 @@ class TrnsSubmitScreen extends StatelessWidget {
         barrierDismissible: false);
   }
 
-  void showSuccessDialogWithoutInfo(
-      String descText, TrnsController controller) {
-    showMessageDialog(
-        isError: false,
-        bodyContent: Text(
-          descText,
-          textAlign: TextAlign.center,
-        ),
-        footerContent: Text(
-          'home'.tr,
-          style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-        ),
-        footerBgColor: PrimaryColor,
-        footerWidgetOnTap: () => controller.backToHome());
-  }
-
   void getSuccessDialog(TrnsController controller, payload) {
     String descText = '';
     successMessage = '';

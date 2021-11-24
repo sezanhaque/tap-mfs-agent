@@ -11,7 +11,6 @@ import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/models/companyModel.dart';
-import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/view/commonComponents/card.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
@@ -199,6 +198,13 @@ class TrnsCompaniesScreen extends StatelessWidget {
     }
   }
 
+  int getTrnsTypeTitle() {
+    if (Get.parameters.containsKey('trnsType')) {
+      return int.parse(Get.parameters['trnsType']);
+    }
+    return null;
+  }
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -214,8 +220,7 @@ class TrnsCompaniesScreen extends StatelessWidget {
         builder: (controller) {
           return Scaffold(
             appBar: CustomAppBar(
-              title: getTrnsAppBarTitle(
-                  transactionType: int.parse(Get.parameters['trnsType'])),
+              title: getTrnsAppBarTitle(transactionType: getTrnsTypeTitle()),
             ),
             //bottomNavigationBar: BottomNavBar(),
             body: controller.isLoading
