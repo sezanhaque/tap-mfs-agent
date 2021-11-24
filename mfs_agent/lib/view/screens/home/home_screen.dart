@@ -321,13 +321,28 @@ class HomeScreen extends StatelessWidget {
                     ),
 
                     SpaceVerticalMedium(),
+
                     Padding(
                       padding: EdgeInsets.only(
                           left: HomeLeftPadding, right: HomeRightPadding),
                       child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          GestureDetector(
+                            onTap: () {
+                              Get.toNamed(
+                                  RouteHelper.getfeesMainScreeenRoute());
+                            },
+                            child: GridCardUnit(
+                              cardWidth: (SizeConfig.screenWidth - 97) / 2,
+                              cardHeight:
+                                  ((SizeConfig.screenWidth - 97) / 2) / 1.2,
+                              color: GridColor4,
+                              cardBodyImgPath: ImageConstants.bill_pay,
+                              cardBodyText: 'fees'.tr,
+                            ),
+                          ),
                           GestureDetector(
                             onTap: () {
                               showMessageDialog(

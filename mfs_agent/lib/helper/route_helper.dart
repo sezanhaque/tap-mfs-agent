@@ -42,6 +42,7 @@ import 'package:mfs_agent/view/screens/registration/shop_image.dart';
 import 'package:mfs_agent/view/screens/splash/splash_screen.dart';
 import 'package:mfs_agent/view/screens/tap_limit/tap_limit_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/billpay_main_screen.dart';
+import 'package:mfs_agent/view/screens/transactions/fees_main_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/sub_utilities_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_amount_input_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_b2b_types_screen.dart';
@@ -113,6 +114,7 @@ class RouteHelper {
 
   //transactions
   static const String _billpayMainScreeen = '/bill-pay-main-screen';
+  static const String _feesMainScreeen = '/fees-main-screen';
   static const String _trnsInfoInputScreen = '/trns-info-input-screen';
   static const String _trnsInfoConfirmationScreen =
       '/trns-info-confirmation-screen';
@@ -206,6 +208,8 @@ class RouteHelper {
   static String getNotificationRoute() => '$_notification';
 
   static String getBillpayMainScreeenRoute() => '$_billpayMainScreeen';
+
+  static String getfeesMainScreeenRoute() => '$_feesMainScreeen';
 
   static String getTrnsInfoInputScreen(int trnsType) =>
       '$_trnsInfoInputScreen?trnsType=$trnsType';
@@ -415,6 +419,12 @@ class RouteHelper {
     GetPage(
       name: _tapLimit,
       page: () => TapLimitScreen(),
+    ),
+
+    // fees
+    GetPage(
+      name: _feesMainScreeen,
+      page: () => FeesScreen(),
     ),
 
     // billpay

@@ -236,7 +236,7 @@
   "last_date_of_payment": "পেমেন্টর শেষ তারিখ",
   "energy_cost": "এনার্জি খরচ",
   "charges": "চার্জ",
-  "charge":"চার্জ",
+  "charge": "চার্জ",
   "demand_charge": "ডিমান্ড চার্জ",
   "meter_rent": "মিটার রেন্ট",
   "vat": "ভ্যাট",
@@ -253,12 +253,12 @@
   "today": "আজ",
   "nominee_empty_error": "Please enter nominee name!",
   "nominee_relation_empty_error": "Please enter relation with nominee!",
-  "dso_error_text" : "আপনার এজেন্ট নাম্বারটি কোন ডিএসও নাম্বারের সাথে সংযুক্ত নয়। অনুগ্রহ করে ডিস্ট্রিবিউটরের সাথে যোগাযোগ করুন।",
+  "dso_error_text": "আপনার এজেন্ট নাম্বারটি কোন ডিএসও নাম্বারের সাথে সংযুক্ত নয়। অনুগ্রহ করে ডিস্ট্রিবিউটরের সাথে যোগাযোগ করুন।",
   "amount": "অ্যামাউণ্ট",
   "back": "ফিরে যান",
-  "commission" :"কমিশন",
+  "commission": "কমিশন",
   "time": "সময়",
-  "email": "ইমেইল", 
+  "email": "ইমেইল",
   "sign_in_header_1st_line": "ট্যাপ এজেন্ট",
   "sign_in_header_2nd_line": "অ্যাপে স্বাগতম",
   "new_balance": "নতুন ব্যালেন্স",
@@ -270,5 +270,7 @@
   "tv/dth": "টিভি/ডিটিএইচ",
   "internet": "ইন্টারনেট",
   "not_available": "এই বৈশিষ্ট্য বর্তমানে উপলব্ধ নয়।",
-  "coming_soon": "আপডেটের জন্য সাথে থাকুন।"
+  "coming_soon": "আপডেটের জন্য সাথে থাকুন।",
+  "fees": "ফিস",
+  "fees_payment": "ফিস পেমেন্ট"
 }
