@@ -276,5 +276,15 @@
   "not_available": "এই বৈশিষ্ট্য বর্তমানে উপলব্ধ নয়।",
   "coming_soon": "আপডেটের জন্য সাথে থাকুন।",
   "fees": "ফিস",
-  "fees_payment": "ফিস পেমেন্ট"
+  "fees_payment": "ফিস পেমেন্ট",
+  "transferred_successfully": "ট্রান্সফার সফলভাবে সম্পন্ন হয়েছে",
+  "bill_paid_successfully" :"বিল পেমেন্ট সফলভাবে সম্পন্ন হয়েছে।",
+  "refunded_successfully" :"রিফান্ড রিকুয়েস্ট সফলভাবে গৃহীত হয়েছে।",
+  "tuition_paid_successfully" :"প্রাতিষ্ঠানিক বিল সফলভাবে গৃহীত হয়েছে।",
+  "insurance": "বীমা",
+  "bill": "Bill",
+  "payment_collected_successfully": "পেমেন্ট সফলভাবে গৃহীত হয়েছে",
+  "bill_collected_successfully": "পেমেন্ট সফলভাবে গৃহীত হয়েছে",
+  "nid_bill_collected_successfully": "NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে"
+
 }

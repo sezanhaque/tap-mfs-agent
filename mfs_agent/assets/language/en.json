@@ -278,5 +278,14 @@
   "tv/dth": "TV/DTH",
   "internet": "Internet",
   "fees": "Fees",
-  "fees_payment": "Fees Payment​"
+  "fees_payment": "Fees Payment",
+  "transferred_successfully": "transferred successfully.",
+  "bill_paid_successfully" :"bill paid successfully.",
+
+  "refunded_successfully" :"refund request collected.",
+  "tuition_paid_successfully" :"Tuition Fees collected successfully",
+  "insurance": "Insurance",
+  "bill": "Bill",
+  "payment_collected_successfully": "payment collected successfully",
+  "nid_bill_collected_successfully": "NID Service related bill collected successfully"
 }

@@ -597,30 +597,26 @@ class TrnsSubmitScreen extends StatelessWidget {
 
     if (Get.parameters['trnsType'] == TrnsType.CashIn.index.toString())
       descText =
-          '৳ ${controller.amountTextController.text} টাকা ট্রান্সফার সফলভাবে সম্পন্ন হয়েছে';
+          '৳ ${controller.amountTextController.text} ${'transferred_successfully'.tr}';
     else if (Get.parameters['trnsType'] == TrnsType.Insurance.index.toString())
       descText =
-          "৳ ${controller.amountTextController.text} টাকার Insurance পেমেন্ট সফলভাবে গৃহীত হয়েছে";
+          "৳ ${controller.amountTextController.text} ${'insurance'.tr} ${'payment_collected_successfully'.tr}";
     else if (Get.parameters['trnsType'] == TrnsType.NIDFees.index.toString())
-      descText =
-          // "৳ ${controller.amountTextController.text} টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
-          "NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
+      descText = "nid_bill_collected_successfully".tr;
     else if (Get.parameters['trnsType'] ==
         TrnsType.DPDCPostPaid.index.toString())
-      descText =
-          // "৳ ${controller.amountTextController.text} টাকার NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে";
-          "বিল পেমেন্ট সফলভাবে সম্পন্ন হয়েছে";
+      descText = 'bill_paid_successfully'.tr;
     else if (Get.parameters['trnsType'] == TrnsType.B2BREFUND.index.toString())
       descText =
-          'আপনার ৳ ${controller.amountTextController.text} টাকার রিফান্ড রিকুয়েস্ট সফলভাবে গৃহীত হয়েছে।';
+          '৳ ${controller.amountTextController.text} ${'refunded_successfully'.tr}';
     else if (Get.parameters['trnsType'] ==
         TrnsType.Institution.index.toString())
-      descText = 'Tuition Fees সফলভাবে গৃহীত হয়েছে।';
+      descText = 'tuition_paid_successfully'.tr;
     else if ((Get.parameters['trnsType'] ==
             TrnsType.DESCOPrePaid.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.DESCOPostPaid.index.toString()))
       descText =
-          '৳ ${controller.amountTextController.text} টাকার বিল পেমেন্ট সফলভাবে সম্পন্ন হয়েছে।';
+          '৳ ${controller.amountTextController.text} ${'bill_paid_successfully'.tr}';
 
     showMessageDialog(
         onClose: () => controller.backToHome(),
