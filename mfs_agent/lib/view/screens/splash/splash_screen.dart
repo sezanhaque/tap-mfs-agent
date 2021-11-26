@@ -67,7 +67,7 @@ class _SplashScreenState extends State<SplashScreen> {
       } else {
         Get.find<SplashController>().clearRegDone();
         // Get.offAllNamed(RouteHelper.getOnBoardingRoute());
-        Get.toNamed(RouteHelper.getUserMobileNumberInputRoute());
+        Get.offAllNamed(RouteHelper.getUserMobileNumberInputRoute());
         /*if (AppConstants.languages.length > 1 &&
                 Get.find<SplashController>().showIntro()) {
               Get.offNamed(RouteHelper.getSignInRoute());
