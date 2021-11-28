@@ -133,7 +133,7 @@
   "passport_photo": "এক কপি পাসপোর্ট সাইজ ছবি",
   "trade_license_photocopy": "ট্রেড লাইসেন্স এর ফটোকপি",
   "nid_fees": "NID ফি পেমেন্ট",
-  "current_balance": "ব্বর্তমান ব্যালেন্স",
+  "current_balance": "বর্তমান ব্যালেন্স",
   "billing_information": "Billing Information",
   "correction_type": "Correction Type",
   "notification_number": "নোটিফিকেশান নাম্বার",
@@ -285,6 +285,7 @@
   "bill": "Bill",
   "payment_collected_successfully": "পেমেন্ট সফলভাবে গৃহীত হয়েছে",
   "bill_collected_successfully": "পেমেন্ট সফলভাবে গৃহীত হয়েছে",
-  "nid_bill_collected_successfully": "NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে"
+  "nid_bill_collected_successfully": "NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে",
+  "enter_your_pin_correctly": "সঠিকভাবে আপনার পিন নাম্বার লিখুন"
 
 }

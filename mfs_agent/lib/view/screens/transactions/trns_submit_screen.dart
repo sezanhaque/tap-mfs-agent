@@ -799,7 +799,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                     children: [
                       Center(
                         child: Text(
-                          "লেনদেনের বিবরণী",
+                          "transaction_summary".tr,
                           style: TextStyle(
                               fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
                         ),
@@ -821,7 +821,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                       SpaceVerticalMedium(),
                       Center(
                         child: Text(
-                          "সঠিকভাবে আপনার পিন নাম্বার লিখুন",
+                          "enter_your_pin_correctly".tr,
                         ),
                       ),
                       SpaceVerticalMedium(),

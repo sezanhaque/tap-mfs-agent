@@ -72,7 +72,7 @@ class BillScreen extends StatelessWidget {
             cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
             color: gridColors[getGridColorIndex()],
             cardBodyImgPath: item.categoryIconSource,
-            cardFooterText: "${item.categoryTitle}".toLowerCase().tr,
+            cardFooterText: "${item.categoryTitle}".toLowerCase(),
           ),
         )));
   }

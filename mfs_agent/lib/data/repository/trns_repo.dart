@@ -1,5 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:mfs_agent/controller/localization_controller.dart';
 import 'package:mfs_agent/data/api/api_client.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -315,7 +318,8 @@ class TrnsRepo {
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
     return await apiClient.getData(
       AppConstants.GET_UTILITIES,
-      headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'},
+      headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token', "Accept-Language": AppConstants
+          .languages[Get.find<LocalizationController>().selectedIndex].languageCode},
     );
   }
 

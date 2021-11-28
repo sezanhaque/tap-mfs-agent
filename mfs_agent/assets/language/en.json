@@ -272,7 +272,7 @@
   "new_balance": "New balance",
   "transaction_number_copied": "Transaction number copied.",
   "proceed": "Proceed",
-  "electricity": "Electricty",
+  "electricity": "Electricity",
   "gas": "Gas",
   "water": "Water",
   "tv/dth": "TV/DTH",
@@ -287,5 +287,7 @@
   "insurance": "Insurance",
   "bill": "Bill",
   "payment_collected_successfully": "payment collected successfully",
-  "nid_bill_collected_successfully": "NID Service related bill collected successfully"
+  "nid_bill_collected_successfully": "NID Service related bill collected successfully",
+  "enter_your_pin_correctly": "Kindly enter your correct PIN"
+
 }
