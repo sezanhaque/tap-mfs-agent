@@ -363,7 +363,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
   void fetchNidCharges() {
     TrnsController controller = Get.find<TrnsController>();
     controller.isLoading = true;
-    controller.fetchFeesAndCharges("NID").then((response) {
+    controller.getNidCharges().then((response) {
       controller.amountTextController.text = response.body['Amount'] != null
           ? response.body['Amount'].toString()
           : '';

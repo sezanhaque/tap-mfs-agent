@@ -7,7 +7,7 @@ import 'package:mfs_agent/util/image_constants.dart';
 enum APP_MODE { MOCK, STAGING, PRODUCTION }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.STAGING;
+  static const APP_MODE app_mode = APP_MODE.PRODUCTION;
   static const String APP_NAME = 'tap Agent';
 
   static String BASE_URL = app_mode == APP_MODE.MOCK
