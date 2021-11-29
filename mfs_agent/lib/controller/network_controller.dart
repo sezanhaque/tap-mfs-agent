@@ -16,6 +16,7 @@ class InternetController extends GetxController {
   Timer _timer;
   bool isOnline = false;
   bool _firstTime = true;
+  bool _rechekingInternet = false;
 
   /// If already one Error Dialog is showing, then don't show another one
   bool isErrorDialogShown = false;
@@ -56,62 +57,75 @@ class InternetController extends GetxController {
   /// This is the method that will be called to check the connection status
   Future<void> _checkConnectionStatus(
       {@required ConnectivityResult result}) async {
+    /// If the result is wifi/mobile, then check the connection status
     if (result == ConnectivityResult.wifi ||
         result == ConnectivityResult.mobile) {
-      await checkInternetConnection();
-    } else {
+      // print("Result: $result");
+      await checkInternetConnection().then((result) async {
+        /// If internet connection is not available
+        /// then goto the recheckInternet method to check the connection continuously
+        if (!result) {
+          await recheckInternet();
+        }
+      });
+    }
+
+    /// If the recheckInternet is already in progress, then don't do anything
+    else if (!_rechekingInternet) {
       isOnline = false;
       isErrorDialogShown == false ? getErrorDialog() : null;
-      !_firstTime ? await recheckInternet() : null;
+      await recheckInternet();
     }
-    if (isOnline) {
-      isErrorDialogShown = false;
-      Get.back();
-    }
+
+    /// If internet is not available, then show error dialog
+    isOnline ? isErrorDialogShown = false : null;
   }
 
   /// This is the method that will be called to check the internet connection
-  Future<void> checkInternetConnection() async {
+  Future<bool> checkInternetConnection() async {
     // print("is online: $isOnline");
-    if (!isOnline) {
-      Socket socketRequest;
-      try {
-        socketRequest = await Socket.connect(
-          DEFAULT_HOST,
-          DEFAULT_PORT,
-          timeout: DEFAULT_TIMEOUT,
-        );
-        socketRequest?.destroy();
-        isOnline = true;
-        // print('Internet is connected');
-      } catch (e) {
-        socketRequest?.destroy();
-        isOnline = false;
-        isErrorDialogShown == false ? getErrorDialog() : null;
-        // print('Internet is not connected');
+
+    Socket socketRequest;
+    try {
+      socketRequest = await Socket.connect(
+        DEFAULT_HOST,
+        DEFAULT_PORT,
+        timeout: DEFAULT_TIMEOUT,
+      );
+      socketRequest?.destroy();
+      // print('Internet is connected');
+
+      /// As internet is available, if there is any error dialog showing, then dismiss it
+      /// and also clear the timer, stop the _rechekingInternet time period
+      if (isErrorDialogShown) {
+        _timer?.cancel();
+        _rechekingInternet = false;
+        isErrorDialogShown = false;
+        Get.back();
       }
-    }
-    if (isOnline && isErrorDialogShown) {
-      _timer?.cancel();
-      Get.back();
+      return isOnline = true;
+    } catch (e) {
+      socketRequest?.destroy();
+      isErrorDialogShown == false ? getErrorDialog() : null;
+      // print('Internet is not connected');
+      return isOnline = false;
     }
   }
 
   /// This is the method that will be called to recheck the internet connection
   Future<void> recheckInternet() async {
+    _rechekingInternet = true;
     switch (isOnline) {
       case true:
         break;
       case false:
+        _timer?.cancel();
 
         /// If internet is not available, then check for internet connection after 10 seconds repeatedly
-        _timer = Timer.periodic(Duration(seconds: 10), (timer) {
+        _timer = Timer.periodic(Duration(seconds: 10), (timer) async {
           // print("Time: ${DateTime.now()}");
-          if (isOnline) {
-            timer.cancel();
-          } else {
-            checkInternetConnection();
-          }
+          isErrorDialogShown == false ? getErrorDialog() : null;
+          await checkInternetConnection();
         });
         break;
     }
