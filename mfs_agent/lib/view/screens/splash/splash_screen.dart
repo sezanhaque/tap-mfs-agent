@@ -21,30 +21,30 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
 
-    bool _firstTime = true;
-    _onConnectivityChanged = Connectivity()
-        .onConnectivityChanged
-        .listen((ConnectivityResult result) {
-      if (!_firstTime) {
-        bool isNotConnected = result != ConnectivityResult.wifi &&
-            result != ConnectivityResult.mobile;
-        isNotConnected
-            ? SizedBox()
-            : ScaffoldMessenger.of(context).hideCurrentSnackBar();
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          backgroundColor: isNotConnected ? Colors.red : Colors.green,
-          duration: Duration(seconds: isNotConnected ? 6000 : 3),
-          content: Text(
-            isNotConnected ? 'no_connection' : 'connected',
-            textAlign: TextAlign.center,
-          ),
-        ));
-        if (!isNotConnected) {
-          _route();
-        }
-      }
-      _firstTime = false;
-    });
+    // bool _firstTime = true;
+    // _onConnectivityChanged = Connectivity()
+    //     .onConnectivityChanged
+    //     .listen((ConnectivityResult result) {
+    //   if (!_firstTime) {
+    //     bool isNotConnected = result != ConnectivityResult.wifi &&
+    //         result != ConnectivityResult.mobile;
+    //     isNotConnected
+    //         ? SizedBox()
+    //         : ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    //     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+    //       backgroundColor: isNotConnected ? Colors.red : Colors.green,
+    //       duration: Duration(seconds: isNotConnected ? 6000 : 3),
+    //       content: Text(
+    //         isNotConnected ? 'no_connection' : 'connected',
+    //         textAlign: TextAlign.center,
+    //       ),
+    //     ));
+    //     if (!isNotConnected) {
+    //       _route();
+    //     }
+    //   }
+    //   _firstTime = false;
+    // });
 
     Get.find<SplashController>().initSharedData();
     _route();
@@ -52,7 +52,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   void dispose() {
-    _onConnectivityChanged.cancel();
+    // _onConnectivityChanged.cancel();
     super.dispose();
   }
 

@@ -43,14 +43,15 @@ class HomeController extends GetxController implements GetxService {
         Future.delayed(const Duration(milliseconds: 5000), () {
           showBalance.value = !showBalance.value;
         });
-      } else {
-        showBalance.value = false;
-        showSnackBar(
-            title: "no_internet".tr,
-            message: "no_internet_message".tr,
-            type: SnackbarType.Warning.index,
-            position: SnackPosition.TOP);
       }
+      // else {
+      //   showBalance.value = false;
+      //   showSnackBar(
+      //       title: "no_internet".tr,
+      //       message: "no_internet_message".tr,
+      //       type: SnackbarType.Warning.index,
+      //       position: SnackPosition.TOP);
+      // }
     }
   }
 

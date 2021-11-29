@@ -1,9 +1,11 @@
 import 'dart:convert';
 
+import 'package:connectivity/connectivity.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/about_controller.dart';
 import 'package:mfs_agent/controller/auth_controller.dart';
+import 'package:mfs_agent/controller/network_controller.dart';
 import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
 import 'package:mfs_agent/controller/home_controller.dart';
 import 'package:mfs_agent/controller/localization_controller.dart';
@@ -100,6 +102,8 @@ Future<Map<String, Map<String, String>>> init() async {
         repository: Get.find(),
         sharedPreferences: Get.find(),
       ));
+  Get.lazyPut(() => InternetController(
+      connectivity: new Connectivity(), sharedPreferences: Get.find()));
 
   // Retrieving localized data
   Map<String, Map<String, String>> _languages = Map();

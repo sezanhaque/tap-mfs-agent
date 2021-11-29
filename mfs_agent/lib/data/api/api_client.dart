@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart' as Foundation;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mfs_agent/controller/network_controller.dart';
 import 'package:mfs_agent/controller/user_status_controller.dart';
 import 'package:mfs_agent/data/model/response/error_response.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
@@ -200,15 +203,12 @@ class ApiClient extends GetConnect implements GetxService {
             statusText: _response.body['message']);
       }
     } else if (_response.hasError && _response.body == null) {
+      Get.find<InternetController>().isOnline = false;
+      Get.find<InternetController>().recheckInternet();
       _response = Response(
           statusCode: 0,
           statusText:
               'Connection to API server failed due to internet connection');
-      showSnackBar(
-          title: 'no_internet'.tr,
-          message: 'no_internet_message'.tr,
-          type: SnackbarType.Warning.index,
-          position: SnackPosition.TOP);
     }
     return _response;
   }

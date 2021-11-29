@@ -7,11 +7,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
+import 'package:mfs_agent/controller/network_controller.dart';
 import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
 import 'package:mfs_agent/controller/localization_controller.dart';
 import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/controller/theme_controller.dart';
-import 'package:mfs_agent/helper/check_internet_connectivity.dart';
 import 'package:mfs_agent/helper/notification_helper.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/util/app_constants.dart';
@@ -52,9 +52,6 @@ class MyApp extends StatelessWidget {
   final Map<String, Map<String, String>> languages;
   final List<CameraDescription> cameras;
 
-  final CheckInternetConnectivity _connectivity =
-      CheckInternetConnectivity.instance;
-
   MyApp({@required this.languages, @required this.cameras});
 
   @override
@@ -69,7 +66,7 @@ class MyApp extends StatelessWidget {
       builder: (themeController) {
         return GetBuilder<LocalizationController>(
           initState: (_) {
-            _connectivity.initialize();
+            Get.find<InternetController>().initialize();
           },
           builder: (localizeController) {
             return GetMaterialApp(
