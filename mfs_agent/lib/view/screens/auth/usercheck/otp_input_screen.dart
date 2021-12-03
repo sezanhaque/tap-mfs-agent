@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/user_status_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
@@ -12,6 +13,7 @@ import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
+import 'package:telephony/telephony.dart';
 
 class OtpInputScreen extends StatefulWidget {
   OtpInputScreen({Key key}) : super(key: key);
@@ -27,6 +29,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
   int _start = 20;
   bool isTimeOut = true;
   bool isSuccess = false;
+  final telephony = Telephony.instance;
 
   TextEditingController ctrl1 = new TextEditingController();
 
@@ -59,6 +62,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
   void initState() {
     super.initState();
     startTimer();
+    initPlatformState();
   }
 
   @override
@@ -66,6 +70,26 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
     super.dispose();
     //ctrl1.dispose();
     _timer.cancel();
+  }
+
+  Future<void> initPlatformState() async {
+    // Platform messages may fail, so we use a try/catch PlatformException.
+    // If the widget was removed from the tree while the asynchronous platform
+    // message was in flight, we want to discard the reply rather than calling
+    // setState to update our non-existent appearance.
+
+    final bool result = await telephony.requestPhoneAndSmsPermissions;
+
+    if (result != null && result) {
+      telephony.listenIncomingSms(
+          onNewMessage: onMessage, listenInBackground: false);
+    }
+  }
+
+  onMessage(SmsMessage message) async {
+    String formatOtp = message.body.split('OTP is ')[1].split('.')[0];
+    print(formatOtp);
+    ctrl1.text = formatOtp;
   }
 
   @override
