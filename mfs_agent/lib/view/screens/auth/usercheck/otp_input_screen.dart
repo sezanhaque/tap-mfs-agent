@@ -87,9 +87,12 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
   }
 
   onMessage(SmsMessage message) async {
-    String formatOtp = message.body.split('OTP is ')[1].split('.')[0];
-    print(formatOtp);
-    ctrl1.text = formatOtp;
+    try {
+      String formatOtp = message.body.split('OTP is ')[1].split('.')[0];
+      ctrl1.text = formatOtp;
+    } on Exception catch (_) {
+      print('invalid otp');
+    }
   }
 
   @override
