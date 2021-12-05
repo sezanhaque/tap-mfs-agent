@@ -43,6 +43,7 @@ class CustomerOnboardingController extends GetxController
   var otpReferenceId = "";
 
   var name = "";
+  var lastName = "";
   var gender = "Male";
   var occupation = "";
   var nominee = "";
@@ -131,8 +132,8 @@ class CustomerOnboardingController extends GetxController
     String lastName;
 
     try {
-      firstName = name.split(" ")[0];
-      lastName = name.split(" ")[1];
+      firstName = name;
+      lastName = this.lastName;
     } catch (e) {
       firstName = name;
       lastName = "";

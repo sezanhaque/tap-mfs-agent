@@ -88,12 +88,21 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
 
   onMessage(SmsMessage message) async {
     try {
-      String formatOtp = message.body.split('OTP is ')[1].split('.')[0];
+      String formatOtp = filterOptCode(message.body);
       ctrl1.text = formatOtp;
     } on Exception catch (_) {
       print('invalid otp');
     }
   }
+
+  String filterOptCode(String message) {
+  String pattern = "(|^)\\d{6}";
+  RegExp regExp = new RegExp(pattern);
+  if (regExp.hasMatch(message)) {
+  return regExp.firstMatch(message)?.group(0);
+  }
+  return "";
+}
 
   @override
   Widget build(BuildContext context) {

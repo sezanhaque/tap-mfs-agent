@@ -56,7 +56,7 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                           height: 15,
                         ),
                         ShadowedTextField(
-                          hintText: 'name'.tr,
+                          hintText: 'first_name'.tr,
                           inputFormatters: <TextInputFormatter>[
                             FilteringTextInputFormatter.allow(
                                 RegExp(r'[a-zA-Z.]')),
@@ -64,6 +64,20 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                           keyboardType: TextInputType.name,
                           onChange: (value) {
                             onboardController.name = value;
+                          },
+                        ),
+                        SizedBox(
+                          height: 15,
+                        ),
+                        ShadowedTextField(
+                          hintText: 'last_name'.tr,
+                          inputFormatters: <TextInputFormatter>[
+                            FilteringTextInputFormatter.allow(
+                                RegExp(r'[a-zA-Z.]')),
+                          ],
+                          keyboardType: TextInputType.name,
+                          onChange: (value) {
+                            onboardController.lastName = value;
                           },
                         ),
                         SizedBox(
@@ -101,12 +115,14 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                     Padding(
                       padding: EdgeInsets.only(
                           bottom: SizeConfig.screenHeight * FooterTextPadding),
-                      child: FooterButton(
+                      child: !Get.find<CustomerOnboardingController>().isLoading
+                      ? FooterButton(
                         title: 'next'.tr,
                         onPress: () {
                           registerCustomer(onboardController);
                         },
-                      ),
+                      )
+                      :Center(child: CircularProgressIndicator()),
                     ),
                   ],
                 ),

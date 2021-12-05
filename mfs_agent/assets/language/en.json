@@ -103,6 +103,8 @@
   "take_picture_again": "Capture NID Again",
   "national_id_info": "Information from Customer's NID Card",
   "name": "Name",
+  "first_name": "First Name",
+  "last_name": "Last Name",
   "nid_number": "NID Number",
   "father_name": "Father's Name",
   "mother_name": "Mother's Name",
@@ -266,8 +268,6 @@
   "time": "Time",
   "sign_in_header_1st_line": "Welcome to",
   "sign_in_header_2nd_line": "tap Agent",
-  "no_internet": "No Internet!",
-  "no_internet_message": "Please make sure you are connected to the internet. Thank you!",
   "email": "Email",
   "new_balance": "New balance",
   "transaction_number_copied": "Transaction number copied.",
@@ -288,6 +288,8 @@
   "bill": "Bill",
   "payment_collected_successfully": "payment collected successfully",
   "nid_bill_collected_successfully": "NID Service related bill collected successfully",
-  "enter_your_pin_correctly": "Kindly enter your correct PIN"
+  "enter_your_pin_correctly": "Kindly enter your correct PIN",
 
+  "no_internet": "No Internet!",
+  "no_internet_message": "Please make sure you are connected to the internet. Thank you!"
 }

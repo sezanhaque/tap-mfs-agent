@@ -39,14 +39,14 @@ void showOperatorSelectorBottomSheet(
               ),
             ],
           ),
-          SizedBox(height: 20.0),
+          SizedBox(height: 30.0),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
               InkWell(
                 child: Container(
-                  height: 75,
-                  width: 75,
+                  height: 60,
+                  width: 60,
                   decoration: BoxDecoration(
                     color: Colors.white,
                     boxShadow: [
@@ -73,8 +73,8 @@ void showOperatorSelectorBottomSheet(
               ),
               InkWell(
                 child: Container(
-                  height: 75,
-                  width: 75,
+                  height: 60,
+                  width: 60,
                   decoration: BoxDecoration(
                     color: Colors.white,
                     boxShadow: [
@@ -101,8 +101,36 @@ void showOperatorSelectorBottomSheet(
               ),
               InkWell(
                 child: Container(
-                  height: 75,
-                  width: 75,
+                  height: 60,
+                  width: 60,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    boxShadow: [
+                      BoxShadow(
+                        color: RadiusColor,
+                        blurRadius: 5,
+                        spreadRadius: .2,
+                      ),
+                    ],
+                    borderRadius: BorderRadius.all(Radius.circular(10)),
+                    image: DecorationImage(
+                      image: AssetImage(ImageConstants.logo_airtel),
+                      fit: BoxFit.scaleDown,
+                    ),
+                  ),
+                ),
+                onTap: () {
+                  setMnoAndCallOtpApi(
+                    userStatusController,
+                    customerOnboardingController,
+                    "Airtel",
+                  );
+                },
+              ),
+              InkWell(
+                child: Container(
+                  height: 60,
+                  width: 60,
                   decoration: BoxDecoration(
                     color: Colors.white,
                     boxShadow: [
@@ -123,14 +151,14 @@ void showOperatorSelectorBottomSheet(
                   setMnoAndCallOtpApi(
                     userStatusController,
                     customerOnboardingController,
-                    "BanglaLink",
+                    "Banglalink",
                   );
                 },
               ),
               InkWell(
                 child: Container(
-                  height: 75,
-                  width: 75,
+                  height: 60,
+                  width: 60,
                   decoration: BoxDecoration(
                     color: Colors.white,
                     boxShadow: [

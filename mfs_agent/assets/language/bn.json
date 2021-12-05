@@ -103,6 +103,8 @@
   "take_picture_again": "জাতীয় পরিচয়পত্রের ছবি পুনরায় তুলুন",
   "national_id_info": "গ্রাহকের জাতীয় পরিচয়পত্রের এর তথ্য",
   "name": "নাম",
+  "first_name": "নামের প্রথম অংশ",
+  "last_name": "নামের শেষাংশ",
   "nid_number": "NID নাম্বার",
   "father_name": "বাবার নাম",
   "mother_name": "মায়ের নাম",
@@ -286,6 +288,8 @@
   "payment_collected_successfully": "পেমেন্ট সফলভাবে গৃহীত হয়েছে",
   "bill_collected_successfully": "পেমেন্ট সফলভাবে গৃহীত হয়েছে",
   "nid_bill_collected_successfully": "NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে",
-  "enter_your_pin_correctly": "সঠিকভাবে আপনার পিন নাম্বার লিখুন"
+  "enter_your_pin_correctly": "সঠিকভাবে আপনার পিন নাম্বার লিখুন",
 
+  "no_internet": "No Internet!",
+  "no_internet_message": "Please make sure you are connected to the internet. Thank you!"
 }

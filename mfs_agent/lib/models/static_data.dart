@@ -14,12 +14,12 @@ List<MobileOperator> operators = [
     isSelected: false,
     name: "Robi",
   ),
-  /*new MobileOperator(
+  new MobileOperator(
     key: '3',
     imagePath: ImageConstants.logo_airtel,
     isSelected: false,
     name: "Airtel",
-  ),*/
+  ),
   new MobileOperator(
     key: '4',
     imagePath: ImageConstants.logo_banglalink,
