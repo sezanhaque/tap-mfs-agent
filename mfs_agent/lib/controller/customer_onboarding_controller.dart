@@ -303,7 +303,11 @@ class CustomerOnboardingController extends GetxController
 
   bool isOtherInputsValid() {
     if (name.isBlank) {
-      showCustomSnackBar('name_empty_error'.tr);
+      showCustomSnackBar('first_name_empty_error'.tr);
+      return false;
+    }
+    if (lastName.isBlank) {
+      showCustomSnackBar('last_name_empty_error'.tr);
       return false;
     }
     if (gender.isBlank) {

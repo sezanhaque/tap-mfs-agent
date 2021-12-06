@@ -198,7 +198,8 @@
   "insurance": "ইনস্যুরেন্স",
   "insurance_payment": "Insurance Payment",
   "policy_number": "Policy Number",
-  "name_empty_error": "Please enter name!",
+  "first_name_empty_error": "Please enter first name!",
+  "last_name_empty_error": "Please enter last name!",
   "gender_empty_error": "Please enter gender!",
   "nid_empty_error": "Please enter NID number!",
   "occupation_empty_error": "Please enter occupation!",
@@ -284,12 +285,12 @@
   "refunded_successfully" :"রিফান্ড রিকুয়েস্ট সফলভাবে গৃহীত হয়েছে।",
   "tuition_paid_successfully" :"প্রাতিষ্ঠানিক বিল সফলভাবে গৃহীত হয়েছে।",
   "insurance": "বীমা",
-  "bill": "Bill",
+  "bill": "বিল",
   "payment_collected_successfully": "পেমেন্ট সফলভাবে গৃহীত হয়েছে",
   "bill_collected_successfully": "পেমেন্ট সফলভাবে গৃহীত হয়েছে",
   "nid_bill_collected_successfully": "NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে",
   "enter_your_pin_correctly": "সঠিকভাবে আপনার পিন নাম্বার লিখুন",
 
-  "no_internet": "No Internet!",
-  "no_internet_message": "Please make sure you are connected to the internet. Thank you!"
+  "no_internet": "ইন্টারনেট সংযোগ নেই!",
+  "no_internet_message": "আপনি ইন্টারনেটের সাথে সংযুক্ত আছেন তা নিশ্চিত করুন। ধন্যবাদ!"
 }
