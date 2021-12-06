@@ -10,6 +10,7 @@ import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/models/fees_and_charges_model.dart';
 import 'package:mfs_agent/util/app_constants.dart';
+import 'package:mfs_agent/util/date_time_util.dart';
 import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/clonedWidgets/slide_to_confirm.dart';
@@ -49,6 +50,9 @@ class TrnsSubmitScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.B2BREFUND.index)) {
       return getB2bRefundSummary(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.MerchantPayment.index)) {
+      return getMerchantPaymentTransactionSummary(controller);
     }
   }
 
@@ -77,6 +81,9 @@ class TrnsSubmitScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.Institution.index)) {
       return [Text(successMessage)];
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.MerchantPayment.index)) {
+      return getMerchantPaymentTransactionAmountInfoCells(controller, payload);
     } else
       return [SizedBox.shrink()];
   }
@@ -401,6 +408,64 @@ class TrnsSubmitScreen extends StatelessWidget {
     ];
   }
 
+  List<Widget> getMerchantPaymentTransactionAmountInfoCells(
+      TrnsController controller, payload) {
+    double charge = controller.chargeAmount;
+    // double charge =
+    //     (payload != null ? payload['charge'] : controller.chargeAmount);
+    double balance = payload != null
+        ? controller.walletBalance
+        : (controller.walletBalance -
+            double.parse(controller.amountTextController.text) +
+            charge);
+    return [
+      payload != null
+          ? Row(
+              children: [
+                InfoCell(
+                    title: "transaction_number".tr,
+                    text: "${payload['trxId']}",
+                    enableCopy: true),
+                SpaceHorizontalMedium(),
+                InfoCell(
+                  title: "সময়",
+                  // text: DateTime.now().hour.toString() +
+                  //     ':' +
+                  //     DateTime.now().minute.toString()
+                  text: DateTimeUtil.getCurrentTime(date: DateTime.now()),
+                ),
+              ],
+            )
+          : SizedBox.shrink(),
+      Row(
+        children: [
+          InfoCell(
+              title: "amount".tr,
+              text: "৳ ${controller.amountTextController.text}"),
+          // text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
+          SpaceHorizontalMedium(),
+          InfoCell(title: "commission".tr, text: "৳ " + (charge).toString()),
+        ],
+      ),
+      Row(
+        children: [
+          InfoCell(
+              title: "total_amount".tr,
+              text:
+                  "৳ ${double.parse(controller.amountTextController.text) - charge}"),
+
+          SpaceHorizontalMedium(),
+          InfoCell(
+              title: "new_balance".tr,
+              text: "৳ " + (balance).toStringAsFixed(2)),
+          // InfoCell(
+          //     title: "new_balance".tr,
+          //     text: "৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}"),
+        ],
+      ),
+    ];
+  }
+
   Widget getNidTransactionSummary(TrnsController controller) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -553,6 +618,17 @@ class TrnsSubmitScreen extends StatelessWidget {
     );
   }
 
+  Widget getMerchantPaymentTransactionSummary(TrnsController controller) =>
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "To: " + controller.recipientPhoneNumberController.text,
+            style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+          ),
+        ],
+      );
+
   void resetThisPage(TrnsController controller) {
     controller.isLoading = false;
     controller.ErrorMessage = '';
@@ -617,6 +693,10 @@ class TrnsSubmitScreen extends StatelessWidget {
         Get.parameters['trnsType'] == TrnsType.DESCOPostPaid.index.toString()))
       descText =
           '৳ ${controller.amountTextController.text} ${'bill_paid_successfully'.tr}';
+    else if (Get.parameters['trnsType'] ==
+        TrnsType.MerchantPayment.index.toString())
+      descText =
+          '৳ ${controller.amountTextController.text} ${'payment_collected_successfully'.tr}';
 
     showMessageDialog(
         onClose: () => controller.backToHome(),
@@ -715,8 +795,8 @@ class TrnsSubmitScreen extends StatelessWidget {
                     GestureDetector(
                       onTap: () {
                         Get.back();
-                        // resetThisPage(controller);
-                        controller.update();
+                        resetThisPage(controller);
+                        // controller.update();
                       },
                       child: CardWrap(
                         cardWidth: double.maxFinite,
