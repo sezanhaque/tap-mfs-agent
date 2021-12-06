@@ -17,6 +17,8 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
   /// Initializing every text editing controller used in this screen
   TextEditingController applicantNameBenEditingController =
       new TextEditingController();
+  TextEditingController applicantNameEngEditingController =
+  new TextEditingController();
   TextEditingController nidNoEditingController = new TextEditingController();
   TextEditingController fatherNameEditingController =
       new TextEditingController();
@@ -34,6 +36,8 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
 
     applicantNameBenEditingController.text =
         onboardingController.nidInfoModel.applicantNameBen;
+    applicantNameEngEditingController.text =
+        onboardingController.nidInfoModel.applicantNameEng;
     nidNoEditingController.text = onboardingController.nidInfoModel.nidNo;
     fatherNameEditingController.text =
         onboardingController.nidInfoModel.fatherName;
@@ -91,7 +95,7 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                               height: 15,
                             ),
                             TitleText(
-                              text: 'name'.tr,
+                              text: 'nid_name_bangla'.tr,
                               fontSize: 18,
                               color: SubTextColor,
                             ),
@@ -111,6 +115,25 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                             //   keyboardType: TextInputType.name,
                             //   onChange: null,
                             // ),
+                            SizedBox(
+                              height: 15,
+                            ),
+                            TitleText(
+                              text: 'nid_name_english'.tr,
+                              fontSize: 18,
+                              color: SubTextColor,
+                            ),
+
+                            ShadowedTextField(
+                              ctrl: applicantNameEngEditingController,
+                              keyboardType: TextInputType.name,
+                              canEdit: true,
+                              onChange: (value) {
+                                onboardController
+                                    .nidInfoModel.applicantNameEng = value;
+                              },
+                            ),
+
                             SizedBox(
                               height: 15,
                             ),
