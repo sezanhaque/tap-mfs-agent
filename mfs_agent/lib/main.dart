@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
+import 'package:mfs_agent/controller/network_controller.dart';
 import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
 import 'package:mfs_agent/controller/localization_controller.dart';
 import 'package:mfs_agent/controller/registration_controller.dart';
@@ -55,11 +56,18 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+        statusBarColor: Colors.green,
+        statusBarBrightness: Brightness.light,
+        statusBarIconBrightness: Brightness.light));
     Get.find<RegistrationController>().cameras = cameras;
     Get.find<CustomerOnboardingController>().cameras = cameras;
     return GetBuilder<ThemeController>(
       builder: (themeController) {
         return GetBuilder<LocalizationController>(
+          initState: (_) {
+            Get.find<InternetController>().initialize();
+          },
           builder: (localizeController) {
             return GetMaterialApp(
               title: AppConstants.APP_NAME,
@@ -86,7 +94,8 @@ class MyApp extends StatelessWidget {
               transitionDuration: Duration(
                 milliseconds: 500,
               ),
-              //home: SignInScreen(userPhoneNumber: "01672843580"),
+              //home: SignInScreen(userPhoneNumber: "01812345251"),
+              //home:CustomerRegPhotoCameraScreen(),
             );
           },
         );

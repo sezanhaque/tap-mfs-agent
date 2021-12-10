@@ -12,7 +12,7 @@ import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/card.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
+import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/header_underlined.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
@@ -37,19 +37,6 @@ class BillScreen extends StatelessWidget {
     return _gridColorIndex % 3;
   }
 
-  getChunks(data) {
-    var chunks = [];
-    for (var i = 0; i < data.length; i += 3) {
-      chunks.add(data.sublist(i, i + 3 > data.length ? data.length : i + 3));
-    }
-    if (chunks[chunks.length - 1].length < 3) {
-      var nulls =
-          List.generate(3 - chunks[chunks.length - 1].length, (index) => null);
-      chunks[chunks.length - 1].addAll(nulls);
-    }
-    return chunks;
-  }
-
   List<Widget> makeGridItems(List<UtilityModel> fetchedData) {
     _gridColorIndex = -1;
     List<Widget> grids = [];
@@ -58,7 +45,26 @@ class BillScreen extends StatelessWidget {
             if (ImplementedBills.contains(item.categoryTitle.toUpperCase())) {
               Get.toNamed(RouteHelper.getSubUtilitiesScreen(item.categoryId));
             } else {
-              showCustomSnackBar('Coming Soon');
+              // showCustomSnackBar('Coming Soon');
+              showMessageDialog(
+                  isError: false,
+                  bodyContent: Column(
+                    children: [
+                      Text('not_available'.tr, style: RichTextNormaStyle),
+                      Text('coming_soon'.tr, style: RichTextBoldStyle)
+                    ],
+                  ),
+                  footerContent: Text(
+                    'back'.tr,
+                    style: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_LARGE,
+                        color: BtnTextColor),
+                  ),
+                  footerBgColor: PrimaryColor,
+                  bodyIcon: "assets/icons/ic_coming_soon.svg",
+                  footerWidgetOnTap: () {
+                    Get.back();
+                  });
             }
           },
           child: GridCardUnit(
@@ -66,103 +72,9 @@ class BillScreen extends StatelessWidget {
             cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
             color: gridColors[getGridColorIndex()],
             cardBodyImgPath: item.categoryIconSource,
-            cardFooterText: item.categoryTitle,
+            cardFooterText: "${item.categoryTitle}",
           ),
         )));
-  }
-
-  List<Widget> makeStaticGridItems() {
-    _gridColorIndex = -1;
-    List<Widget> staticGridItems = [
-      GestureDetector(
-        onTap: () {
-          if (ImplementedBills.contains('NID')) {
-            Get.toNamed(
-                RouteHelper.getTrnsInfoInputScreen(TrnsType.NIDFees.index));
-          } else {
-            showCustomSnackBar('Coming Soon');
-          }
-        },
-        child: GridCardUnit(
-          cardWidth: (SizeConfig.screenWidth - 60) / 3,
-          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
-          color: gridColors[getGridColorIndex()],
-          cardBodyImgPath: ImageConstants.nid,
-          cardFooterText: 'nid'.tr,
-        ),
-      ),
-      GestureDetector(
-        onTap: () {
-          if (ImplementedBills.contains('PASSPORT')) {
-            Get.toNamed(
-                RouteHelper.getTrnsInfoInputScreen(TrnsType.NIDFees.index));
-          } else {
-            showCustomSnackBar('Coming Soon');
-          }
-        },
-        child: GridCardUnit(
-          cardWidth: (SizeConfig.screenWidth - 60) / 3,
-          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
-          color: gridColors[getGridColorIndex()],
-          cardBodyImgPath: ImageConstants.PASSPORT,
-          cardFooterText: 'passport_fee'.tr,
-        ),
-      ),
-      GestureDetector(
-        onTap: () {
-          if (ImplementedBills.contains('INSURANCE')) {
-            Get.toNamed(
-                RouteHelper.getTrnsCompaniesScreen(TrnsType.Insurance.index));
-          } else {
-            showCustomSnackBar('Coming Soon');
-          }
-        },
-        child: GridCardUnit(
-          cardWidth: (SizeConfig.screenWidth - 60) / 3,
-          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
-          color: gridColors[getGridColorIndex()],
-          cardBodyImgPath: ImageConstants.INSURANCE,
-          cardFooterText: 'insurance'.tr,
-        ),
-      ),
-      GestureDetector(
-        onTap: () {
-          if (ImplementedBills.contains('INSTITUTIONS')) {
-            Get.find<TrnsController>().resetValues();
-            Get.toNamed(
-                RouteHelper.getTrnsCompaniesScreen(TrnsType.Institution.index));
-          } else {
-            showCustomSnackBar('Coming Soon');
-          }
-        },
-        child: GridCardUnit(
-          cardWidth: (SizeConfig.screenWidth - 60) / 3,
-          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
-          color: gridColors[getGridColorIndex()],
-          cardBodyImgPath: ImageConstants.INSTITUTION,
-          cardFooterText: 'institution_bill'.tr,
-        ),
-      ),
-      GestureDetector(
-        onTap: () {
-          if (ImplementedBills.contains('DONATION')) {
-            Get.find<TrnsController>().resetValues();
-            Get.toNamed(
-                RouteHelper.getTrnsCompaniesScreen(TrnsType.Institution.index));
-          } else {
-            showCustomSnackBar('Coming Soon');
-          }
-        },
-        child: GridCardUnit(
-          cardWidth: (SizeConfig.screenWidth - 60) / 3,
-          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
-          color: gridColors[getGridColorIndex()],
-          cardBodyImgPath: ImageConstants.DONATION,
-          cardFooterText: 'donation'.tr,
-        ),
-      )
-    ];
-    return staticGridItems;
   }
 
   @override
@@ -193,62 +105,44 @@ class BillScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          HeaderUnderlined(
-                              title: "bill".tr, textColor: COLOR_INPUT_TEXT),
-                          SpaceVerticalMedium(),
-                          ...getChunks(makeGridItems(controller.utilities))
-                              .map((items) => Column(
-                                    children: [
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: List<Widget>.from(
-                                            items.map((item) => item == null
-                                                ? Container(
-                                                    width: (SizeConfig
-                                                                .screenWidth -
-                                                            60) /
-                                                        3,
-                                                    height: (SizeConfig
-                                                                .screenWidth -
-                                                            60) /
-                                                        3.6,
-                                                  )
-                                                : item)),
-                                      ),
-                                      SpaceVerticalMedium(),
-                                    ],
-                                  )),
-                          HeaderUnderlined(
-                              title: "fee".tr, textColor: COLOR_INPUT_TEXT),
-                          SpaceVerticalMedium(),
-                          ...getChunks(makeStaticGridItems())
-                              .map((items) => Column(
-                                    children: [
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: List<Widget>.from(
-                                            items.map((item) => item == null
-                                                ? Container(
-                                                    width: (SizeConfig
-                                                                .screenWidth -
-                                                            60) /
-                                                        3,
-                                                    height: (SizeConfig
-                                                                .screenWidth -
-                                                            60) /
-                                                        3.6,
-                                                  )
-                                                : item)),
-                                      ),
-                                      SpaceVerticalMedium(),
-                                    ],
-                                  )),
+                          controller.utilities.length > 0
+                              ? Column(
+                                  children: [
+                                    // HeaderUnderlined(
+                                    //     title: "bill".tr,
+                                    //     textColor: COLOR_INPUT_TEXT),
+                                    // SpaceVerticalMedium(),
+                                    ...controller
+                                        .getChunks(
+                                            makeGridItems(controller.utilities))
+                                        .map((items) => Column(
+                                              children: [
+                                                Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children:
+                                                      List<Widget>.from(
+                                                          items.map((item) =>
+                                                              item == null
+                                                                  ? Container(
+                                                                      width:
+                                                                          (SizeConfig.screenWidth - 60) /
+                                                                              3,
+                                                                      height: (SizeConfig.screenWidth -
+                                                                              60) /
+                                                                          3.6,
+                                                                    )
+                                                                  : item)),
+                                                ),
+                                                SpaceVerticalMedium(),
+                                              ],
+                                            )),
+                                  ],
+                                )
+                              : SizedBox.shrink(),
                         ],
                       ),
                     ),

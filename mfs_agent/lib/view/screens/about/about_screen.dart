@@ -6,7 +6,7 @@ import 'package:mfs_agent/controller/about_controller.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
-import 'package:mfs_agent/view/commonComponents/common_appbar.dart';
+import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/custom_text_field.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 
@@ -19,7 +19,10 @@ class _AboutScreenState extends State<AboutScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppBar(text: "text_side_menu_about".tr),
+      appBar: CustomAppBar(
+        title: 'text_side_menu_about'.tr,
+        actionButtons: [],
+      ),
       body: SafeArea(
         child: GetBuilder<AboutController>(builder: (aboutController) {
           return SingleChildScrollView(

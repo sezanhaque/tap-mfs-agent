@@ -184,10 +184,14 @@ class ConfirmationSliderState extends State<ConfirmationSlider> {
       child: Stack(
         children: <Widget>[
           Center(
-            child: Text(
-              widget.text,
-              style:
-                  widget.disabled ? style.copyWith(color: SubTextColor) : style,
+            child: Padding(
+              padding: const EdgeInsets.only(left: 20.0),
+              child: Text(
+                widget.text,
+                style: widget.disabled
+                    ? style.copyWith(color: SubTextColor)
+                    : style,
+              ),
             ),
           ),
           Positioned(

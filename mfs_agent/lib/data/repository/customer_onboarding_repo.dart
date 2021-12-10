@@ -22,10 +22,9 @@ class CustomerOnboardingRepo {
     @required this.sharedPreferences,
   });
 
-  Future<Response> checkUserStatus(String phoneNumber, String operator) async {
-    return await apiClient.postData(
-      "${AppConstants.CUSTOMER_CHECK_URI}$phoneNumber",
-      {},
+  Future<Response> checkUserStatus(String phoneNumber) async {
+    return await apiClient.getData(
+      "${AppConstants.CUSTOMER_REG_CHECK_URI}$phoneNumber",
       headers: {},
     );
   }
@@ -68,36 +67,19 @@ class CustomerOnboardingRepo {
     String dob,
     String occupation,
     String mno,
-    String regType,
   ) async {
-    var body;
-    if (regType == AppConstants.REG_PAPER_KYC) {
-      body = {
-        "mobileNumber": mobileNumber,
-        "nid": nid,
-        "pin": base64.encode(utf8.encode("1234")),
-        "firstName": firstName,
-        "lastName": lastName,
-        "gender": gender,
-        "accountType": accountType,
-        "dob": dob,
-        "occupation": occupation,
-        "mno": mno,
-      };
-    } else {
-      body = {
-        "mobileNumber": mobileNumber,
-        "nid": nid,
-        "pin": base64.encode(utf8.encode(pin)),
-        "firstName": firstName,
-        "lastName": lastName,
-        "gender": gender,
-        "accountType": accountType,
-        "dob": dob,
-        "occupation": occupation,
-        "mno": mno,
-      };
-    }
+    var body = {
+      "mobileNumber": mobileNumber,
+      "nid": nid,
+      "pin": base64.encode(utf8.encode(pin)),
+      "firstName": firstName,
+      "lastName": lastName,
+      "gender": gender,
+      "accountType": accountType,
+      "dob": dob,
+      "occupation": occupation,
+      "mno": mno,
+    };
     return await apiClient.postData(
       AppConstants.CUSTOMER_REGISTRATION_URI,
       body,

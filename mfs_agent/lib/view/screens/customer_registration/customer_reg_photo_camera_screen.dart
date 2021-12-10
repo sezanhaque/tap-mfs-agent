@@ -11,10 +11,8 @@ import 'package:image/image.dart' as img;
 import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/image_util.dart';
-import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
 class CustomerRegPhotoCameraScreen extends StatefulWidget {
@@ -33,10 +31,10 @@ class _CustomerRegPhotoCameraScreenState
   Future<void> _initializeControllerFuture;
   int selectedCamera = 0; //getting the back camera
 
-  final int _initialOriginX = 250;
-  final int _initialOriginY = 180;
-  final int _initialWidth = 700;
-  final int _initialHeight = 700;
+  int _initialOriginX = 280;
+  int _initialOriginY = 180;
+  int _initialWidth = 700;
+  int _initialHeight = 700;
 
   initializeCamera(int cameraIndex) async {
     _controller = CameraController(
@@ -69,132 +67,140 @@ class _CustomerRegPhotoCameraScreenState
       child: GetBuilder<CustomerOnboardingController>(
         builder: (onboardController) {
           return Scaffold(
-            body: Stack(
-              alignment: FractionalOffset.center,
-              children: [
-                new Positioned.fill(
-                  child: FutureBuilder<void>(
-                    future: _initializeControllerFuture,
-                    builder: (context, snapshot) {
-                      if (snapshot.connectionState == ConnectionState.done) {
-                        // If the Future is complete, display the preview.
-                        return CameraPreview(_controller);
-                      } else {
-                        // Otherwise, display a loading indicator.
-                        return const Center(child: CircularProgressIndicator());
-                      }
-                    },
-                  ),
-                ),
-                new IgnorePointer(
-                  child: new ClipPath(
-                    clipper: new InvertedCircleClipper(),
-                    child: new Container(
-                      color: Colors.black, // new Color.fromRGBO(0, 0, 0, 0.5),
-                    ),
-                  ),
-                ),
-                Align(
-                  alignment: Alignment.topLeft,
-                  child: Padding(
-                    padding: EdgeInsets.only(
-                      left: AppLeftPadding,
-                      right: AppRightPadding,
-                      top: 40,
-                    ),
-                    child: CustomIconButton(
-                      icon: Icons.arrow_back,
-                      color: Colors.white,
-                      onPressed: () {
-                        Get.back();
+            body: WillPopScope(
+              onWillPop: () async {
+                return false;
+              },
+              child: Stack(
+                alignment: FractionalOffset.center,
+                children: [
+                  new Positioned.fill(
+                    child: FutureBuilder<void>(
+                      future: _initializeControllerFuture,
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState == ConnectionState.done) {
+                          // If the Future is complete, display the preview.
+                          return CameraPreview(_controller);
+                        } else {
+                          // Otherwise, display a loading indicator.
+                          return const Center(
+                              child: CircularProgressIndicator());
+                        }
                       },
                     ),
                   ),
-                ),
-                Align(
-                  alignment: Alignment.topCenter,
-                  child: Container(
-                    width: double.infinity,
-                    height: SizeConfig.screenHeight,
-                    padding: EdgeInsets.all(20.0),
-                    //color: Color.fromRGBO(00, 00, 00, 0.7),
-                    child: Align(
-                      alignment: Alignment.center,
-                      child: Material(
-                        color: Colors.transparent,
-                        child: Column(
-                          children: [
-                            SizedBox(
-                              height: (SizeConfig.screenWidth) * 0.2,
-                            ),
-                            TitleText(
-                              text: 'tap_to_focus'.tr,
-                              color: Colors.white,
-                            ),
-                            SizedBox(
-                              height: (SizeConfig.screenWidth) * 0.7,
-                            ),
-                            TitleText(
-                              text: 'position_face'.tr,
-                              color: Colors.white,
-                            ),
-                          ],
+                  new IgnorePointer(
+                    child: new ClipPath(
+                      clipper: new InvertedCircleClipper(),
+                      child: new Container(
+                        color:
+                            Colors.black, // new Color.fromRGBO(0, 0, 0, 0.5),
+                      ),
+                    ),
+                  ),
+                  /*Align(
+                    alignment: Alignment.topLeft,
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        left: AppLeftPadding,
+                        right: AppRightPadding,
+                        top: 40,
+                      ),
+                      child: CustomIconButton(
+                        icon: Icons.arrow_back,
+                        color: Colors.white,
+                        onPressed: () {
+                          Get.back();
+                        },
+                      ),
+                    ),
+                  ),*/
+                  Align(
+                    alignment: Alignment.topCenter,
+                    child: Container(
+                      width: double.infinity,
+                      height: SizeConfig.screenHeight,
+                      padding: EdgeInsets.all(20.0),
+                      //color: Color.fromRGBO(00, 00, 00, 0.7),
+                      child: Align(
+                        alignment: Alignment.center,
+                        child: Material(
+                          color: Colors.transparent,
+                          child: Column(
+                            children: [
+                              SizedBox(
+                                height: (SizeConfig.screenWidth) * 0.2,
+                              ),
+                              TitleText(
+                                text: 'tap_to_focus'.tr,
+                                color: Colors.white,
+                              ),
+                              SizedBox(
+                                height: (SizeConfig.screenWidth) * 0.7,
+                              ),
+                              TitleText(
+                                text: 'position_face'.tr,
+                                color: Colors.white,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-                Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Container(
-                    width: double.infinity,
-                    height: SizeConfig.screenHeight * .2, // 180.0,
-                    padding: EdgeInsets.all(20.0),
-                    //color: Color.fromRGBO(00, 00, 00, 0.7),
-                    child: Align(
-                      alignment: Alignment.center,
-                      child: Material(
-                        color: Colors.transparent,
-                        child: Column(
-                          children: [
-                            Obx(
-                              () => onboardController.isCameraInProcess.value
-                                  ? CircularProgressIndicator()
-                                  : GestureDetector(
-                                      onTap: () {
-                                        captureImage(onboardController);
-                                      },
-                                      child: Container(
-                                        height:
-                                            getProportionateScreenHeight(70),
-                                        width: getProportionateScreenHeight(70),
-                                        padding: EdgeInsets.all(1.5),
-                                        decoration: BoxDecoration(
-                                          color: Colors.red,
-                                          border: Border.all(
-                                            //width: 1.5,
-                                            color: Colors.white,
-                                            width: 5,
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Container(
+                      width: double.infinity,
+                      height: SizeConfig.screenHeight * .2, // 180.0,
+                      padding: EdgeInsets.all(20.0),
+                      //color: Color.fromRGBO(00, 00, 00, 0.7),
+                      child: Align(
+                        alignment: Alignment.center,
+                        child: Material(
+                          color: Colors.transparent,
+                          child: Column(
+                            children: [
+                              Obx(
+                                () => onboardController.isCameraInProcess.value
+                                    ? CircularProgressIndicator()
+                                    : GestureDetector(
+                                        onTap: () {
+                                          captureImage(onboardController);
+                                        },
+                                        child: Container(
+                                          height:
+                                              getProportionateScreenHeight(70),
+                                          width:
+                                              getProportionateScreenHeight(70),
+                                          padding: EdgeInsets.all(1.5),
+                                          decoration: BoxDecoration(
+                                            color: Colors.red,
+                                            border: Border.all(
+                                              //width: 1.5,
+                                              color: Colors.white,
+                                              width: 5,
+                                            ),
+                                            shape: BoxShape.circle,
                                           ),
-                                          shape: BoxShape.circle,
                                         ),
                                       ),
-                                    ),
-                            ),
-                            SizedBox(
-                              height: 10,
-                            ),
-                            TitleText(
-                              text: 'tap_to_take_photo'.tr,
-                              color: Colors.white,
-                            ),
-                          ],
+                              ),
+                              SizedBox(
+                                height: 10,
+                              ),
+                              TitleText(
+                                text: 'tap_to_take_photo'.tr,
+                                color: Colors.white,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           );
         },
@@ -206,35 +212,91 @@ class _CustomerRegPhotoCameraScreenState
     onboardController.isCameraInProcess.value = true;
     _controller.takePicture().then(
       (file) async {
+        //we need height and width of the image, that is why we convert it to a
+        // image object from file
+
         final bytes = await File(file.path).readAsBytes();
         final img.Image capturedImage = img.decodeImage(bytes);
 
-        int originX =
-            ImageUtil.getOriginX(_initialOriginX, capturedImage.height);
-        int originY =
-            ImageUtil.getOriginY(_initialOriginY, capturedImage.width);
-        int newWidth =
-            ImageUtil.getNewWidth(_initialWidth, capturedImage.height);
-        int newHeight =
-            ImageUtil.getNewHeight(_initialHeight, capturedImage.width);
+        ImageProperties properties =
+            await FlutterNativeImage.getImageProperties(file.path);
+        print(
+            "Image height: ${properties.height} -- Image width: ${properties.width} -- Orientation: ${properties.orientation}");
 
-        if (originX + newWidth > capturedImage.height)
-          newWidth = capturedImage.height - originX;
+        bool isInverted = false;
+        File croppedFile;
 
-        if (originY + newHeight > capturedImage.width)
-          newHeight = capturedImage.width - originY;
+        if (properties.orientation == ImageOrientation.rotate90 ||
+            properties.orientation == ImageOrientation.rotate180 ||
+            properties.orientation == ImageOrientation.rotate270)
+          isInverted = true;
 
-        File croppedFile = await FlutterNativeImage.cropImage(
-          file.path,
-          originX,
-          originY,
-          newWidth,
-          newHeight,
-        );
+        // then we calculate new origin points from where we'll start cropping and
+        // the width and height of the portion to crop. we have to do this
+        // calculation because all cameras don't produce 1080p photos,
+
+        if (isInverted) {
+          int originX =
+              ImageUtil.getOriginX(_initialOriginX, capturedImage.height);
+          int originY =
+              ImageUtil.getOriginY(_initialOriginY, capturedImage.width);
+          int newWidth =
+              ImageUtil.getNewWidth(_initialWidth, capturedImage.height);
+          int newHeight =
+              ImageUtil.getNewHeight(_initialHeight, capturedImage.width);
+
+          if (originX + newWidth > capturedImage.height)
+            newWidth = capturedImage.height - originX;
+
+          if (originY + newHeight > capturedImage.width)
+            newHeight = capturedImage.width - originY;
+
+          // here we crop the image using the cropper library
+          croppedFile = await FlutterNativeImage.cropImage(
+            file.path,
+            originX,
+            originY,
+            newWidth,
+            newHeight,
+          );
+        } else {
+          _initialOriginX = 180;
+          _initialOriginY = 270;
+          _initialWidth = 700;
+          _initialHeight = 700;
+
+          int originX = ImageUtil.getOriginX(
+              _initialOriginX, capturedImage.width,
+              inverted: false);
+          int originY = ImageUtil.getOriginY(
+              _initialOriginY, capturedImage.height,
+              inverted: false);
+          int newWidth = ImageUtil.getNewWidth(
+              _initialWidth, capturedImage.width,
+              inverted: false);
+          int newHeight = ImageUtil.getNewHeight(
+              _initialHeight, capturedImage.height,
+              inverted: false);
+
+          if (originX + newWidth > capturedImage.width)
+            newWidth = capturedImage.width - originX;
+
+          if (originY + newHeight > capturedImage.height)
+            newHeight = capturedImage.height - originY;
+
+          // here we crop the image using the cropper library
+          croppedFile = await FlutterNativeImage.cropImage(
+            file.path,
+            originX,
+            originY,
+            newWidth,
+            newHeight,
+          );
+        }
 
         onboardController.customerImageFile = croppedFile;
         onboardController.isCameraInProcess.value = false;
-        Get.toNamed(
+        Get.offNamed(
           RouteHelper.getCustomerRegImagePreviewRoute(
             AppConstants.REG_IMAGE_TYPE_CUSTOMER,
           ),

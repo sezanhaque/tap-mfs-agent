@@ -3,20 +3,22 @@ import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
-import 'package:mfs_agent/helper/route_helper.dart';
+import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
+import 'package:mfs_agent/util/app_enums.dart';
+import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/view/commonComponents/confirm_dialog.dart';
-import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
+import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
+import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
+import 'package:mfs_agent/view/screens/customer_registration/operator_selector_bottomsheet.dart';
 
 class CustomerRegMobileNumberInputScreen extends StatelessWidget {
-  final String regType;
-
-  CustomerRegMobileNumberInputScreen(this.regType, {Key key}) : super(key: key);
+  CustomerRegMobileNumberInputScreen({Key key}) : super(key: key);
 
   bool isError = false;
 
@@ -28,45 +30,10 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
         builder: (onboardController) {
           return Scaffold(
             resizeToAvoidBottomInset: true,
-            // bottomNavigationBar: BottomWidget(
-            //   children: [
-            //     Padding(
-            //       padding: EdgeInsets.only(
-            //           bottom: SizeConfig.screenHeight * FooterTextPadding),
-            //       child: !onboardController.isLoading
-            //           ? FooterButton(
-            //               title: 'next'.tr,
-            //               onPress: () {
-            //                 if (onboardController.isMobileNumberValid()) {
-            //                   onboardController
-            //                       .checkUserStatus(
-            //                           onboardController
-            //                               .customerMobileNumber.value,
-            //                           "")
-            //                       .then((status) async {
-            //                     if (status.isSuccess) {
-            //                       if (onboardController.isExistingUser)
-            //                         Get.dialog(ConfirmDialog(
-            //                           text: 'number_already_used_message'.tr,
-            //                         ));
-            //                       else
-            //                         Get.toNamed(
-            //                           RouteHelper
-            //                               .getCustomerRegOperatorSelectionRoute(
-            //                             regType,
-            //                           ),
-            //                         );
-            //                     } else {
-            //                       showCustomSnackBar(status.message);
-            //                     }
-            //                   });
-            //                 }
-            //               },
-            //             )
-            //           : Center(child: CircularProgressIndicator()),
-            //     ),
-            //   ],
-            // ),
+            appBar: CustomAppBar(
+              title: 'customer_registration'.tr,
+              actionButtons: [],
+            ),
             body: Container(
                 child: Padding(
               padding: EdgeInsets.only(
@@ -81,15 +48,6 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      CustomIconButton(
-                        icon: Icons.arrow_back,
-                        onPressed: () {
-                          Get.back();
-                        },
-                      ),
-                      SizedBox(
-                        height: 20,
-                      ),
                       Text(
                         'enter_customer_wallet_number'.tr,
                         style: TextStyle(
@@ -135,54 +93,79 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  // Obx(
-                  //   () => onboardController.shouldShowError.value
-                  //       ? Text(
-                  //           onboardController.mobileNumberValidationError.value,
-                  //           style: TextStyle(
-                  //               color: ErrorColor,
-                  //               fontWeight: FontWeight.w300,
-                  //               fontSize: 16),
-                  //         )
-                  //       : SizedBox(height: 10),
-                  // ),
                   Padding(
                     padding: EdgeInsets.only(
                         bottom: SizeConfig.screenHeight * FooterTextPadding),
                     child: !onboardController.isLoading
                         ? FooterButton(
                             title: 'next'.tr,
-                            onPress: onboardController
-                                        .customerMobileNumber.value.length ==
-                                    11
+                            onPress: onboardController.isMobileNumberValid()
                                 ? () {
-                                    if (onboardController
-                                        .isMobileNumberValid()) {
-                                      onboardController
-                                          .checkUserStatus(
-                                              onboardController
-                                                  .customerMobileNumber.value,
-                                              "")
-                                          .then((status) async {
+                                    onboardController.checkUserStatus().then(
+                                      (status) async {
                                         if (status.isSuccess) {
-                                          if (onboardController.isExistingUser)
-                                            Get.dialog(ConfirmDialog(
-                                              text:
-                                                  'number_already_used_message'
+                                          switch (
+                                              onboardController.customerFlag) {
+                                            case CustomerStatus.ExistingWithKyc:
+                                              Get.dialog(
+                                                ConfirmDialog(
+                                                  text:
+                                                      'number_already_used_message'
+                                                          .tr,
+                                                ),
+                                              );
+                                              break;
+                                            case CustomerStatus.InvalidUserType:
+                                              Get.dialog(
+                                                ConfirmDialog(
+                                                  text:
+                                                  'customer_registration_invalid_number'
                                                       .tr,
-                                            ));
-                                          else
-                                            Get.toNamed(
-                                              RouteHelper
-                                                  .getCustomerRegOperatorSelectionRoute(
-                                                regType,
-                                              ),
-                                            );
+                                                ),
+                                              );
+                                              break;
+                                            case CustomerStatus
+                                                .ExistingWithoutKyc:
+                                              showMessageDialog(
+                                                  isError: false,
+                                                  isDismissible: true,
+                                                  bodyContent: Text(
+                                                    'customer_registered_without_ekyc'.tr,
+                                                    textAlign: TextAlign.center,
+                                                  ),
+                                                  footerContent: Text(
+                                                    'proceed'.tr,
+                                                    style: TextStyle(
+                                                        fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+                                                  ),
+                                                  footerBgColor: PrimaryColor,
+                                                  bodyIcon: "assets/icons/ic_alert.svg",
+                                                  footerWidgetOnTap: () => showOperatorSelectorBottomSheet(
+                                                    null,
+                                                    onboardController,
+                                                  ));
+                                              break;
+                                            case CustomerStatus.NewUser:
+                                              showOperatorSelectorBottomSheet(
+                                                null,
+                                                onboardController,
+                                              );
+                                              break;
+                                            case CustomerStatus.Default:
+                                              showCustomSnackBar(
+                                                'something_went_wrong'.tr,
+                                                isError: true,
+                                              );
+                                              break;
+                                          }
                                         } else {
-                                          showCustomSnackBar(status.message);
+                                          showCustomSnackBar(
+                                            status.message,
+                                            isError: true,
+                                          );
                                         }
-                                      });
-                                    }
+                                      },
+                                    );
                                   }
                                 : null,
                           )

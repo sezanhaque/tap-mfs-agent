@@ -4,7 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/view/screens/home/Offer.dart';
 import 'package:mfs_agent/view/screens/home/home_screen.dart';
-import 'package:mfs_agent/view/screens/home/statement.dart';
+import 'package:mfs_agent/view/screens/home/statement_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   final int pageIndex;
@@ -32,7 +32,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       //HomeScreen(navigateTo: (int pageIndex) => _setPage(pageIndex)),
       HomeScreen(),
       StatementPage(),
-      Offer(),
+      // Offer(),
       // OrderRequestScreen(),
       // OrderScreen(),
       // ProfileScreen(),
@@ -88,12 +88,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       backgroundColor: Colors.green.shade500,
                       activeIcon: SvgPicture.asset(
                           "assets/icons/ic_statement_selected.svg")),
-                  BottomNavigationBarItem(
-                      icon: SvgPicture.asset("assets/icons/ic_offer.svg"),
-                      label: "offer".tr,
-                      backgroundColor: Colors.green.shade500,
-                      activeIcon: SvgPicture.asset(
-                          "assets/icons/ic_offer_selected.svg"))
+                  // BottomNavigationBarItem(
+                  //     icon: SvgPicture.asset("assets/icons/ic_offer.svg"),
+                  //     label: "offer".tr,
+                  //     backgroundColor: Colors.green.shade500,
+                  //     activeIcon: SvgPicture.asset(
+                  //         "assets/icons/ic_offer_selected.svg"))
                 ],
               ),
         // BottomAppBar(
@@ -137,7 +137,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   void _setPage(int pageIndex) {
-    if (pageIndex == 1) return;
+    // if (pageIndex == 1) return;
     setState(() {
       _pageController.jumpToPage(pageIndex);
       _pageIndex = pageIndex;

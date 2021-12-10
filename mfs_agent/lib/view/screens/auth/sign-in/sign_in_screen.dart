@@ -41,6 +41,9 @@ class _SignInScreenState extends State<SignInScreen> {
     SizeConfig().init(context);
     return SafeArea(
       child: GetBuilder<SignInController>(
+        initState: (_) {
+          Get.find<SignInController>().pin = "".obs;
+        },
         builder: (signinController) {
           if (widget.userPhoneNumber.isBlank) {
             signinController.mobileNumber =
@@ -75,7 +78,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                     } else {
                                       //showCustomSnackBar(status.message);
                                       Get.dialog(ConfirmDialog(
-                                        text: status.message,
+                                        text: "login_pin_error_message".tr,
                                       ));
                                     }
                                   });
@@ -135,12 +138,12 @@ class _SignInScreenState extends State<SignInScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   TitleText(
-                                    text: 'tap_agent'.tr,
+                                    text: 'sign_in_header_1st_line'.tr,
                                     fontSize: 35,
                                     fontHeight: 1,
                                   ),
                                   TitleText(
-                                    text: 'welcome_to'.tr,
+                                    text: 'sign_in_header_2nd_line'.tr,
                                     fontSize: 35,
                                     fontHeight: 1,
                                   ),
@@ -148,7 +151,7 @@ class _SignInScreenState extends State<SignInScreen> {
                               ),
                               Container(
                                 height: getProportionateScreenHeight(70),
-                                width: getProportionateScreenHeight(60),
+                                width: getProportionateScreenHeight(70),
                                 decoration: BoxDecoration(
                                   color: Colors.white,
                                   borderRadius:

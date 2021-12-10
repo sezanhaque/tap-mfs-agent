@@ -2,6 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/trns_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
@@ -14,6 +16,7 @@ import 'package:mfs_agent/view/commonComponents/card.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/header_underlined.dart';
+import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
 // class HomeScreen extends StatefulWidget {
@@ -32,7 +35,9 @@ class TrnsCompaniesScreen extends StatelessWidget {
       controller.nextPageFromCompanies();
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.Insurance.index) {
-      showTermsAndConditionDialog(controller);
+      // showTermsAndConditionDialog(controller);
+      Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
+          int.parse(Get.parameters['trnsType'])));
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.Utilities.index) {
       controller.nextPageFromCompanies();
@@ -80,7 +85,10 @@ class TrnsCompaniesScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text("terms_and_conditions".tr),
+                Text(
+                  "terms_and_conditions".tr,
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
                 SpaceVerticalMedium(),
                 RichText(
                   text: new TextSpan(
@@ -128,8 +136,59 @@ class TrnsCompaniesScreen extends StatelessWidget {
         barrierDismissible: false);
   }
 
+  /// This is the function that builds the search bar widget
+  Widget searchBar(TrnsController controller) {
+    return Container(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'search_institution_name'.tr,
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w300),
+          ),
+          SizedBox(
+            height: 15,
+          ),
+          FormBuilder(
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            child: ShadowedTextField(
+              ctrl: controller.searchTextController,
+              keyboardType: TextInputType.text,
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExp(r'^[a-zA-Z ]+$')),
+              ],
+              autofocus: false,
+              hintText: getPlaceholderText().tr,
+              onChange: (text) {
+                Get.find<TrnsController>().onSearchTextChanged(text);
+              },
+            ),
+          ),
+          SizedBox(
+            height: 15,
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Get the placeholder text for the search bar
+  String getPlaceholderText() {
+    int trnsType = int.parse(Get.parameters['trnsType']);
+    if (trnsType == TrnsType.Institution.index) {
+      return "institution_name_hint".tr;
+    } else if (trnsType == TrnsType.Insurance.index) {
+      return "insurance_name_hint".tr;
+    } else if (trnsType == TrnsType.Utilities.index) {
+      return "all_organizations".tr;
+    }
+  }
+
   String getHeaderText() {
     int trnsType = int.parse(Get.parameters['trnsType']);
+    if (Get.find<TrnsController>().searchTextController.text.isNotEmpty) {
+      return "searched_result".tr;
+    }
     if (trnsType == TrnsType.Institution.index) {
       return "all_institutions".tr;
     } else if (trnsType == TrnsType.Insurance.index) {
@@ -137,6 +196,13 @@ class TrnsCompaniesScreen extends StatelessWidget {
     } else if (trnsType == TrnsType.Utilities.index) {
       return "all_organizations".tr;
     }
+  }
+
+  int getTrnsTypeTitle() {
+    if (Get.parameters.containsKey('trnsType')) {
+      return int.parse(Get.parameters['trnsType']);
+    }
+    return null;
   }
 
   @override
@@ -149,12 +215,12 @@ class TrnsCompaniesScreen extends StatelessWidget {
           Get.find<TrnsController>().isLoading = true;
           Get.find<TrnsController>()
               .fetchCompanies(int.parse(Get.parameters['trnsType']));
+          Get.find<TrnsController>().searchTextController.text = "";
         },
         builder: (controller) {
           return Scaffold(
             appBar: CustomAppBar(
-              title: getTrnsAppBarTitle(
-                  transactionType: int.parse(Get.parameters['trnsType'])),
+              title: getTrnsAppBarTitle(transactionType: getTrnsTypeTitle()),
             ),
             //bottomNavigationBar: BottomNavBar(),
             body: controller.isLoading
@@ -170,6 +236,11 @@ class TrnsCompaniesScreen extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            // searchBar(controller),
+                            int.parse(Get.parameters['trnsType']) ==
+                                    TrnsType.Institution.index
+                                ? searchBar(controller)
+                                : Container(),
                             HeaderUnderlined(
                                 title: getHeaderText(),
                                 textColor: COLOR_INPUT_TEXT),
@@ -178,11 +249,11 @@ class TrnsCompaniesScreen extends StatelessWidget {
                                 shrinkWrap: true,
                                 physics: NeverScrollableScrollPhysics(),
                                 itemCount: controller
-                                    .getChunks(controller.companies)
+                                    .getChunks(controller.foundCompanies)
                                     .length,
                                 itemBuilder: (BuildContext context, int index) {
                                   var companyChunks = controller
-                                      .getChunks(controller.companies);
+                                      .getChunks(controller.foundCompanies);
                                   return Column(
                                     children: [
                                       Row(

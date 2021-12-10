@@ -5,11 +5,12 @@ import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
 class TermsConditionsScreen extends StatefulWidget {
   TermsConditionsScreen({Key key}) : super(key: key);
@@ -20,6 +21,7 @@ class TermsConditionsScreen extends StatefulWidget {
 
 class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
   Color borderColor = Color(0xFFC2C2C2);
+  WebViewController _webViewController;
 
   /*void _showConfirmApply(BuildContext context) {
     showDialog<void>(
@@ -59,24 +61,14 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
               child: FooterButton(
                 title: 'next'.tr,
                 onPress: () {
-                  //_showConfirmApply(context);
-                  //Navigator.pushNamed(context, '/sign-in');
-                  //Get.toNamed(RouteHelper.getSignInRoute());
                   if (userStatusController.agreedToTerms) {
-                    userStatusController.checkUserStatus().then((status) async {
-                      if (status.isSuccess) {
-                        if (userStatusController.shouldGoToRegistration)
-                          Get.toNamed(RouteHelper.getPinInputForRegRoute());
-                        else
-                          Get.offAllNamed(
-                            RouteHelper.getSignInRoute(
-                              userStatusController.mobileNumber.value,
-                            ),
-                          );
-                      } else {
-                        showCustomSnackBar(status.message);
-                      }
-                    });
+                    userStatusController.saveUserMobileNumber();
+                    userStatusController.saveUserMno();
+                    Get.offAllNamed(
+                      RouteHelper.getSignInRoute(
+                        userStatusController.mobileNumber.value,
+                      ),
+                    );
                   }
                 },
               ),
@@ -117,10 +109,17 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
                 Expanded(
                   child: SingleChildScrollView(
                     scrollDirection: Axis.vertical,
-                    child: Text(
-                      'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed',
-                      style: TextStyle(
-                        fontSize: 18,
+                    child: Container(
+                      height: SizeConfig.screenHeight * 0.8,
+                      width: SizeConfig.screenWidth,
+                      child: WebView(
+                        initialUrl: AppConstants.TERMS_AND_CONDITIONS_URL,
+                        javascriptMode: JavascriptMode.unrestricted,
+                        zoomEnabled: true,
+                        // onWebViewCreated:
+                        //     (WebViewController webViewController) {
+                        //   _webViewController = webViewController;
+                        // },
                       ),
                     ),
                   ),

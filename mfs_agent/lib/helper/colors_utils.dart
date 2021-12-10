@@ -18,6 +18,7 @@ const MaterialColor kPrimaryColor = const MaterialColor(
 );
 
 const Color Green100 = Color(0xFFCEE3D6);
+const Color Green500 = Color(0xFF006E2D);
 const Color BtnTextColor = Colors.white;
 const Color BtnDisableColor = Color(0xFFB2E8C7);
 const Color BtnSplashColor = Color(0xFFFBCEC9);
@@ -37,3 +38,6 @@ const GridColor7 = BtnDisableColor;
 
 const COLOR_INPUT_TEXT_BACKGROUND = Color(0xffF4F4F4);
 const COLOR_INPUT_TEXT = Color(0xff3C3C3C);
+
+const Color Blue500 = Color(0xff03B0EA);
+const Color Yellow400 = Color(0xffFCA23C);

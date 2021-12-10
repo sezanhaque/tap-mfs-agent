@@ -2,6 +2,7 @@ class ImageConstants {
   static const String home_outlined = 'assets/icons/tap_home_outlined.svg';
   static const String home_solid = 'assets/icons/tap_home_solid.svg';
   static const String lock = 'assets/image/lock.png';
+  static const String logo = 'assets/icons/ic_logo.svg';
   static const String logo_tap = 'assets/image/tap_logo.png';
   static const String logo_tap_gif = 'assets/logo/tap_logo_gif.gif';
 
@@ -22,15 +23,17 @@ class ImageConstants {
   static const String scan_qr = 'assets/image/scan_qr.svg';
 
   static const String add_money = 'assets/image/addmoney.png';
-  static const String bill_pay = 'assets/image/billpay.png';
-  static const String customer_reg = 'assets/image/customer_reg.png';
-  static const String b2b = 'assets/image/b2b.png';
-  static const String cashin = 'assets/image/cashin.png';
+  static const String bill_pay = 'assets/icons/ic_bill_pay.svg';
+  static const String customer_reg = 'assets/icons/ic_customer_reg.svg';
+  static const String b2b = 'assets/icons/ic_btob.svg';
+  static const String cashin = 'assets/icons/ic_cash_in.svg';
   static const String fundtransfer = 'assets/image/fundtransfer.png';
-  static const String topup = 'assets/image/topup.png';
+  static const String topup = 'assets/icons/ic_top_up.svg';
+  static const String merchant_payment = 'assets/icons/ic_merchant_payment.svg';
 
   static const String done = 'assets/icons/done.png';
   static const String nid = 'assets/image/nid.png';
+  static const String nidSvg = 'assets/icons/tap_nid.svg';
   static const String selfie = 'assets/image/selfie.png';
   static const String trade = 'assets/image/trade.png';
   static const String tin = 'assets/image/tin.png';
@@ -69,4 +72,11 @@ class ImageConstants {
   static const USER = "assets/icons/tap_user.svg";
   static const USERS = "assets/icons/tap_users.svg";
   static const BILL_PAY_SUCCESS = "assets/icons/tap_billpaid.svg";
+  static const WALLET = "assets/icons/tap_wallet.svg";
+  static const REFUND = "assets/icons/tap_refund.svg";
+  static const REQUEST_MONEY = "assets/icons/tap_request.svg";
+  static const ARROW_LEFT_RED = "assets/icons/tap_arrow_left_red.svg";
+  static const ARROW_RIGHT_GREEN = "assets/icons/tap_arrow_right_green.svg";
+  static const ARROW_DOWN_GREEN = "assets/icons/tap_arrow_down_green.svg";
+  static const NO_INTERNET = "assets/image/no_internet.jpg";
 }

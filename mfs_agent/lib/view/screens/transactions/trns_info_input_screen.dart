@@ -27,11 +27,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           "nid_fees".tr,
           style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
         ),
-        Container(
-          child: Image(
-              image: AssetImage(ImageConstants.nid),
-              height: 23,
-              fit: BoxFit.fitHeight),
+        SvgPicture.asset(
+          ImageConstants.nidSvg,
+          height: 23,
+          fit: BoxFit.fitHeight,
+          color: PrimaryColor,
         ),
       ];
 
@@ -54,7 +54,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         ),
       ];
   List<Widget> cashInHeaderInfo() => [SizedBox.shrink()];
-  List<Widget> paymentHeaderInfo() => [SizedBox.shrink()];
+  List<Widget> merchantPaymentHeaderInfo() => [SizedBox.shrink()];
 
   Widget getHeaderInfo(controller) {
     List<Widget> contents = [];
@@ -79,8 +79,8 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         TrnsType.DESCOPostPaid.index)) {
       contents = companyHeaderInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.Payment.index)) {
-      contents = paymentHeaderInfo();
+        TrnsType.MerchantPayment.index)) {
+      contents = merchantPaymentHeaderInfo();
     }
     return Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -215,6 +215,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           SpaceVerticalMedium(),
           ShadowedTextField(
             suffixIconPath: ImageConstants.PERSON,
+            isError: controller.checkFieldHasError('notificationNumber'),
             formControlName: 'notificationNumber',
             maxLength: 11,
             inputFormatters: [
@@ -222,6 +223,16 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               // FilteringTextInputFormatter.allow(
               //     RegExp(r'(^(\+8801|8801|01|008801))[1|3-9]{1}(\d){8}')),
             ],
+            onChange: (val) {
+              if (controller
+                  .formKey.currentState.fields['notificationNumber'].hasError) {
+                controller.formKey.currentState.fields['notificationNumber']
+                    .reset();
+                controller.formKey.currentState.fields['notificationNumber']
+                    .didChange(val);
+                controller.update();
+              }
+            },
             validator: (value) {
               if (value == null || value.trim() == "") {
                 return "required".tr;
@@ -287,7 +298,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           SpaceVerticalMedium(),
           ShadowedTextField(
             formKey: controller.formKey,
-            inputFormatters: [BlacklistingTextInputFormatter(RegExp(r'\s'))],
+            //inputFormatters: [BlacklistingTextInputFormatter(RegExp(r'\s'))],
             isError: controller.checkFieldHasError('recipientShortName'),
             formControlName: 'recipientShortName',
             keyboardType: TextInputType.text,
@@ -346,7 +357,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     children: BillUserType.values
                         .map((e) => ShadowedRadioButton(
                               width: ((lconstraints.maxWidth) / 2) - 12.5,
-                              leadingImagePath: ImageConstants.nid,
+                              leadingImagePath: e.index == 0
+                                  ? ImageConstants.USER
+                                  : ImageConstants.USERS,
                               text: e.toString().split('.')[1],
                               value: e.index,
                               groupValue: controller.selectedBillUserType,
@@ -557,8 +570,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               : SizedBox.shrink(),
         ],
       );
-
-  Widget paymentFormFields(TrnsController controller, context) => Column(
+  Widget merchantPaymentFormFields(TrnsController controller, context) => Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -638,8 +650,8 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         TrnsType.DESCOPostPaid.index)) {
       return DESCOPrePaidFormFields(controller, context);
     } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.Payment.index)) {
-      return paymentFormFields(controller, context);
+        TrnsType.MerchantPayment.index)) {
+      return merchantPaymentFormFields(controller, context);
     } else
       SizedBox.shrink();
   }
@@ -661,9 +673,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         appBar: CustomAppBar(
           title: getTrnsAppBarTitle(
               transactionType: int.parse(Get.parameters['trnsType']),
-              overWriteTitle: controller.selectedCompany != null
-                  ? controller.selectedCompany.description
-                  : ''),
+              overWriteTitle: controller.companyAppBarTitle()),
         ),
         body: controller.isLoading
             ? Container(
@@ -701,7 +711,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     )
                   : FooterButton(
                       title: 'next'.tr,
-                      onPress: () => controller.gotoNextScreen()),
+                      onPress: controller.isLoading
+                          ? null
+                          : () => controller.gotoNextScreen()),
             ),
           ],
         ),

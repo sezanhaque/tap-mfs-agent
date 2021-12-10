@@ -62,11 +62,14 @@ class ConfirmDialog extends StatelessWidget {
           SizedBox(
             height: 30,
           ),
-          TitleText(
-            text: text, //'number_already_used_message'.tr,
-            textAlign: TextAlign.center,
-            fontSize: 18,
-            fontHeight: 1,
+          Container(
+            padding: EdgeInsets.all(10.0),
+            child: TitleText(
+              text: text, //'number_already_used_message'.tr,
+              textAlign: TextAlign.center,
+              fontSize: 18,
+              fontHeight: 1,
+            ),
           ),
           SizedBox(
             height: 30,

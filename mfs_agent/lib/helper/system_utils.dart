@@ -3,7 +3,9 @@ List<String> ImplementedBills = [
   'INSURANCE',
   'INSTITUTIONS',
   'ELECTRICITY',
-  // 'DPDC POSTPAID',
-  // 'DESCO PREPAID',
-  // 'DESCO POSTPAID'
+  'DPDC',
+  'DESCO',
+  'DESPR',
+  'B2BREFUND',
+  "বিদ্যুৎ"
 ];

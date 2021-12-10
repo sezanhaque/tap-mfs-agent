@@ -3,6 +3,8 @@ import 'package:mfs_agent/util/dimensions.dart';
 
 const double AppLeftPadding = 20.0;
 const double AppRightPadding = 20.0;
+const double HomeLeftPadding = 23.0;
+const double HomeRightPadding = 23.0;
 const Color TextFieldFillColor = Colors.white;
 const Color TextFieldBorderColor = Color(0xFFC2C2C2);
 const double BtnBorderRadious = 10.0;
@@ -104,3 +106,6 @@ Widget inputShadowBox({color, child}) => Container(
         ],
       ),
     );
+
+/// * Use this enum on Snackbar / Toasts / Notification /Message Box
+enum SnackbarType { Success, Information, Warning, Failed }

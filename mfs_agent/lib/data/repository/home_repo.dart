@@ -27,4 +27,8 @@ class HomeRepo {
   String getUserMobile() {
     return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER) ?? "";
   }
+
+  String getUserName() {
+    return sharedPreferences.getString(AppConstants.AGENT_USER_NAME) ?? "";
+  }
 }

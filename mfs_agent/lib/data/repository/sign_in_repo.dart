@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
@@ -49,5 +50,13 @@ class SignInRepo {
 
   bool isLoggedIn() {
     return sharedPreferences.containsKey(AppConstants.TOKEN);
+  }
+
+  Future<bool> clearSharedData() async {
+    if (!GetPlatform.isWeb) {
+      await FirebaseMessaging.instance.unsubscribeFromTopic(AppConstants.TOPIC);
+    }
+    await sharedPreferences.remove(AppConstants.TOKEN);
+    return true;
   }
 }

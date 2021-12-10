@@ -63,6 +63,29 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
     }
   }
 
+  String newPinValidator(val) {
+    String result = pinValidator(val);
+    if(result==null){
+      if(currentPinController.text.trim() != ''&&
+          newPinController.text==currentPinController.text){
+          return "new_pin_not_old_pin".tr;
+      }
+      String pattern = r'(\d)\1{3}';
+      // r'\+?(88)?0?1[3456789][0-9]{8}\b';
+      RegExp regExp = new RegExp(pattern);
+      if(regExp.hasMatch(val)){
+        return "enter_non_same_digits_pin".tr;
+      }
+      if("0123456789".contains(val)||"9876543210".contains(val)){
+        return "enter_non_series_digits_pin".tr;
+      }
+      if(val==val.split('').reversed.join()){
+        return "enter_non_palindrome_digits_pin".tr;
+      }
+    }
+    return result;
+  }
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -107,8 +130,8 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
                     SpaceVerticalMedium(),
                     ShadowedTextField(
                       suffixIconPath: hideCurrentPinInput
-                          ? ImageConstants.ICON_HIDE_PASSWORD
-                          : ImageConstants.ICON_SHOW_PASSWORD,
+                          ? ImageConstants.ICON_SHOW_PASSWORD
+                          : ImageConstants.ICON_HIDE_PASSWORD,
                       suffixIconOnTap: () =>
                           pinVisibilityToggle(PinType.CurrentPin.index),
                       formKey: formKey,
@@ -135,12 +158,12 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
                       formControlName: 'newPin',
                       hintText: "new_pin".tr,
                       suffixIconPath: hideNewPinInput
-                          ? ImageConstants.ICON_HIDE_PASSWORD
-                          : ImageConstants.ICON_SHOW_PASSWORD,
+                          ? ImageConstants.ICON_SHOW_PASSWORD
+                          : ImageConstants.ICON_HIDE_PASSWORD,
                       suffixIconOnTap: () =>
                           pinVisibilityToggle(PinType.NewPin.index),
                       obscureText: hideNewPinInput,
-                      validator: (val) => pinValidator(val),
+                      validator: (val) => newPinValidator(val),
                     ),
                     SpaceVerticalMedium(),
                     ShadowedTextField(
@@ -154,8 +177,8 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
                       formControlName: 'confirm_new_pin',
                       hintText: "confirm_new_pin".tr,
                       suffixIconPath: hideConfirmNewPinInput
-                          ? ImageConstants.ICON_HIDE_PASSWORD
-                          : ImageConstants.ICON_SHOW_PASSWORD,
+                          ? ImageConstants.ICON_SHOW_PASSWORD
+                          : ImageConstants.ICON_HIDE_PASSWORD,
                       suffixIconOnTap: () =>
                           pinVisibilityToggle(PinType.ConfirmNewPin.index),
                       obscureText: hideConfirmNewPinInput,

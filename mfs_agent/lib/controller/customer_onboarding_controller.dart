@@ -11,23 +11,29 @@ import 'package:mfs_agent/data/repository/customer_onboarding_repo.dart';
 import 'package:mfs_agent/models/nid_info_model.dart';
 import 'package:mfs_agent/models/reg_other_info_model.dart';
 import 'package:mfs_agent/util/app_constants.dart';
+import 'package:mfs_agent/util/app_enums.dart';
 import 'package:mfs_agent/util/date_time_util.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class CustomerOnboardingController extends GetxController
     implements GetxService {
   final CustomerOnboardingRepo repository;
+  final SharedPreferences sharedPreferences;
   List<CameraDescription> cameras;
 
-  CustomerOnboardingController({@required this.repository});
+  CustomerOnboardingController(
+      {@required this.repository, @required this.sharedPreferences});
 
   bool _isLoading = false;
 
   bool get isLoading => _isLoading;
+  bool agreedToTerms = false;
 
   var customerMobileNumber = "".obs;
   var mobileNumberValidationError = "".obs;
   var shouldShowError = false.obs;
+  var apiResponseMessage = ""; //to show api error while uploading photo
   TextEditingController customerMobileNumberController;
   var pin = "".obs;
   var obscurePin = true.obs;
@@ -37,15 +43,13 @@ class CustomerOnboardingController extends GetxController
   var otpReferenceId = "";
 
   var name = "";
+  var lastName = "";
   var gender = "Male";
   var occupation = "";
-  var dob = "";
-  var nid = "";
   var nominee = "";
   var nomineeRelation = "";
 
-  bool agreedToTerms = false;
-  bool isExistingUser;
+  CustomerStatus customerFlag = CustomerStatus.Default;
 
   var isCameraInProcess = false.obs;
   File nidFrontImageFile;
@@ -62,21 +66,22 @@ class CustomerOnboardingController extends GetxController
   var isShopSelectedFromGallery = false.obs;
   var isShopSelectedFromCamera = false.obs;
 
-  NidInfoModel nidInfoModel;
+  NidInfoModel nidInfoModel = new NidInfoModel();
   RegOtherInfo regOtherInfo = new RegOtherInfo();
 
-  Future<ResponseModel> checkUserStatus(
-      String phoneNUmber, String operator) async {
+  Future<ResponseModel> checkUserStatus() async {
     _isLoading = true;
     update();
-    Response response = await repository.checkUserStatus(phoneNUmber, operator);
+    Response response = await repository.checkUserStatus(
+      customerMobileNumber.value,
+    );
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      isExistingUser = response.body["userStatus"];
-      responseModel =
-          ResponseModel(true, response.body["message"] ?? 'successful');
+      customerFlag = getCustomerFlag(response);
+      responseModel = ResponseModel(true, response.toString() ?? 'Successful');
     } else {
-      responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
+      responseModel =
+          ResponseModel(false, response.body["message"] ?? "Failed!");
     }
     _isLoading = false;
     update();
@@ -120,15 +125,15 @@ class CustomerOnboardingController extends GetxController
     return responseModel;
   }
 
-  Future<ResponseModel> registerCustomer(String regType) async {
+  Future<ResponseModel> registerCustomer() async {
     _isLoading = true;
     update();
     String firstName;
     String lastName;
 
     try {
-      firstName = name.split(" ")[0];
-      lastName = name.split(" ")[1];
+      firstName = name;
+      lastName = this.lastName;
     } catch (e) {
       firstName = name;
       lastName = "";
@@ -137,23 +142,26 @@ class CustomerOnboardingController extends GetxController
       getUserToken(),
       getAgentMobileNumber(),
       customerMobileNumber.value,
-      nid,
-      pin.value,
+      "",
+      "1234",
+      //the default pin is 1234, will be reset from server
       firstName,
       lastName,
       getGenderValue(),
       "GENERAL",
       DateTimeUtil.formatDateToString(
-          DateTime.now(), DateTimeUtil.DATE_FORMAT_1),
+        DateTime.now(),
+        DateTimeUtil.DATE_FORMAT_1,
+      ),
       occupation,
       mno,
-      regType,
     );
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      responseModel = ResponseModel(true, 'successful');
+      responseModel = ResponseModel(true, 'Successful');
     } else {
-      responseModel = ResponseModel(false, response.statusText);
+      responseModel =
+          ResponseModel(false, response.body["message"] ?? "Failed!");
     }
     _isLoading = false;
     update();
@@ -190,14 +198,18 @@ class CustomerOnboardingController extends GetxController
     Map map = jsonDecode(await response.stream.bytesToString());
     print("Customer NID response after decode => " + map.toString());
 
+    try {
+      apiResponseMessage = map["message"];
+    } catch (e) {
+      print(e);
+    }
+
     if (response.statusCode == 200) {
       try {
         nidInfoModel = NidInfoModel.fromJson(map["data"]);
       } catch (e) {
         print(e);
       }
-      String message = map["message"];
-      showCustomSnackBar(message, isError: false);
       _isSuccess = true;
     } else {
       ApiChecker.checkApi(Response(
@@ -230,14 +242,13 @@ class CustomerOnboardingController extends GetxController
     Map map = jsonDecode(await response.stream.bytesToString());
     print("document response after decode => " + map.toString());
 
-    if (response.statusCode == 200) {
-      try {
-        String message = map["message"];
-        showCustomSnackBar(message, isError: false);
-      } catch (e) {
-        print(e);
-      }
+    try {
+      apiResponseMessage = map["message"];
+    } catch (e) {
+      print(e);
+    }
 
+    if (response.statusCode == 200) {
       _isSuccess = true;
     } else {
       ApiChecker.checkApi(Response(
@@ -254,7 +265,7 @@ class CustomerOnboardingController extends GetxController
   }
 
   bool isMobileNumberValid() {
-    String pattern = r'\+?(88)?0?1[56789][0-9]{8}\b';
+    String pattern = r'\+?(88)?0?1[3456789][0-9]{8}\b';
     RegExp regExp = new RegExp(pattern);
 
     if (customerMobileNumber.value.length != 11 ||
@@ -266,16 +277,6 @@ class CustomerOnboardingController extends GetxController
     mobileNumberValidationError.value = "";
     shouldShowError.value = false;
     return true;
-  }
-
-  void toggleAgreeToTerms() {
-    agreedToTerms = agreedToTerms ? false : true;
-    update();
-  }
-
-  void agreeToTerms(bool value) {
-    agreedToTerms = value;
-    update();
   }
 
   String getGenderValue() {
@@ -296,9 +297,17 @@ class CustomerOnboardingController extends GetxController
     return pin.value != null && pin.value.length == 4;
   }
 
-  bool isOtherInputsValid(String regType) {
+  bool isOtpValid() {
+    return pin.value != null && pin.value.length == 6;
+  }
+
+  bool isOtherInputsValid() {
     if (name.isBlank) {
-      showCustomSnackBar('name_empty_error'.tr);
+      showCustomSnackBar('first_name_empty_error'.tr);
+      return false;
+    }
+    if (lastName.isBlank) {
+      showCustomSnackBar('last_name_empty_error'.tr);
       return false;
     }
     if (gender.isBlank) {
@@ -309,10 +318,94 @@ class CustomerOnboardingController extends GetxController
       showCustomSnackBar('occupation_empty_error'.tr);
       return false;
     }
-    if (regType == AppConstants.REG_PAPER_KYC && nid.isBlank) {
-      showCustomSnackBar('nid_empty_error'.tr);
+    return true;
+  }
+
+  bool isNomineeInputsValid() {
+    if (nominee.isBlank) {
+      showCustomSnackBar('nominee_empty_error'.tr);
+      return false;
+    }
+    if (nomineeRelation.isBlank) {
+      showCustomSnackBar('nominee_relation_empty_error'.tr);
       return false;
     }
     return true;
+  }
+
+  CustomerStatus getCustomerFlag(Response<dynamic> response) {
+    String status = response.body["RegistrationStatus"].toString();
+    String userType = response.body["UserType"].toString();
+    print("Status of customer ---> $status");
+    print("Status of customer ---> $userType");
+
+    if (status == "EKYCCOMPLETED")
+      return CustomerStatus.ExistingWithKyc;
+    else if (status == "EKYCNOTCOMPLETED") {
+      if (userType.toLowerCase() == "user")
+        return CustomerStatus.ExistingWithoutKyc;
+      else
+        return CustomerStatus.InvalidUserType;
+    } else if (status == "NOTFOUND")
+      return CustomerStatus.NewUser;
+    else
+      return CustomerStatus.Default;
+  }
+
+  void resetData() {
+    _isLoading = false;
+
+    customerMobileNumber = "".obs;
+    mobileNumberValidationError = "".obs;
+    shouldShowError = false.obs;
+    apiResponseMessage = ""; //to show api error while uploading photo
+    pin = "".obs;
+    obscurePin = true.obs;
+
+    mno = "";
+    customerFlag = CustomerStatus.Default;
+    otpReferenceId = "";
+
+    name = "";
+    gender = "Male";
+    occupation = "";
+    nominee = "";
+    nomineeRelation = "";
+
+    isCameraInProcess = false.obs;
+    nidFrontImageFile = null;
+    nidBackImageFile = null;
+    customerImageFile = null;
+    tradeLicenseImageFile = null;
+    tinImageFile = null;
+    shopImageFile = null;
+
+    isTlSelectedFromGallery = false.obs;
+    isTlSelectedFromCamera = false.obs;
+    isTinSelectedFromGallery = false.obs;
+    isTinSelectedFromCamera = false.obs;
+    isShopSelectedFromGallery = false.obs;
+    isShopSelectedFromCamera = false.obs;
+
+    nidInfoModel = null;
+    regOtherInfo = new RegOtherInfo();
+  }
+
+  void toggleAgreeToTerms() {
+    agreedToTerms = agreedToTerms ? false : true;
+    update();
+  }
+
+  void agreeToTerms(bool value) {
+    agreedToTerms = value;
+    update();
+  }
+
+  String getTermsUrl() {
+    var languageCode = sharedPreferences.getString(AppConstants.LANGUAGE_CODE);
+    if (languageCode == "bn")
+      return AppConstants.CUSOMER_REG_TERMS_BN;
+    else
+      return AppConstants.CUSOMER_REG_TERMS_EN;
   }
 }

@@ -8,16 +8,15 @@ import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
-import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
+import 'package:mfs_agent/util/app_enums.dart';
+import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/title_text.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class CustomerRegOtpInputScreen extends StatefulWidget {
-  final String regType;
-
-  CustomerRegOtpInputScreen(this.regType, {Key key}) : super(key: key);
+  CustomerRegOtpInputScreen({Key key}) : super(key: key);
 
   @override
   _CustomerRegOtpInputScreenState createState() =>
@@ -80,33 +79,10 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
         builder: (onboardController) {
           return Scaffold(
             resizeToAvoidBottomInset: true,
-            // bottomNavigationBar: BottomWidget(
-            //   children: [
-            //     Padding(
-            //       padding: EdgeInsets.only(
-            //           bottom: SizeConfig.screenHeight * FooterTextPadding),
-            //       child: !onboardController.isLoading
-            //           ? FooterButton(
-            //               title: 'next'.tr,
-            //               onPress: onboardController.pin.value != null &&
-            //                       onboardController.pin.value.length == 6
-            //                   ? () {
-            //                       onboardController
-            //                           .validateOtp()
-            //                           .then((status) async {
-            //                         if (status.isSuccess) {
-            //                           goToRoute(widget.regType);
-            //                         } else {
-            //                           showCustomSnackBar(status.message);
-            //                         }
-            //                       });
-            //                     }
-            //                   : null,
-            //             )
-            //           : Center(child: CircularProgressIndicator()),
-            //     ),
-            //   ],
-            // ),
+            appBar: CustomAppBar(
+              title: 'customer_registration'.tr,
+              actionButtons: [],
+            ),
             body: Container(
               child: Padding(
                 padding: EdgeInsets.only(
@@ -121,15 +97,6 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        CustomIconButton(
-                          icon: Icons.arrow_back,
-                          onPressed: () {
-                            Get.back();
-                          },
-                        ),
-                        SizedBox(
-                          height: 20,
-                        ),
                         Text(
                           'input_otp_message'.tr,
                           style: TextStyle(
@@ -262,14 +229,14 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
                       child: !onboardController.isLoading
                           ? FooterButton(
                               title: 'next'.tr,
-                              onPress: onboardController.pin.value != null &&
-                                      onboardController.pin.value.length == 6
+                              onPress: onboardController.isOtpValid()
                                   ? () {
                                       onboardController
                                           .validateOtp()
                                           .then((status) async {
                                         if (status.isSuccess) {
-                                          goToRoute(widget.regType);
+                                          onboardController.pin.value = "";
+                                          goToRoute(onboardController);
                                         } else {
                                           showCustomSnackBar(status.message);
                                         }
@@ -289,10 +256,23 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
     );
   }
 
-  void goToRoute(String regType) {
-    if (widget.regType == AppConstants.REG_E_KYC)
-      Get.toNamed(RouteHelper.getCustomerRegTermsRoute());
-    else
-      Get.toNamed(RouteHelper.getCustomerRegOtherInfoRoute(regType));
+  void goToRoute(CustomerOnboardingController controller) {
+    switch (controller.customerFlag) {
+      case CustomerStatus.ExistingWithoutKyc:
+        Get.toNamed(
+          RouteHelper.getCustomerRegNidCameraRoute(
+              AppConstants.REG_IMAGE_TYPE_NID_FRONT),
+        );
+        break;
+      case CustomerStatus.NewUser:
+        Get.toNamed(
+          RouteHelper.getCustomerRegTermsRoute(),
+        );
+        break;
+      case CustomerStatus.ExistingWithKyc:
+      case CustomerStatus.Default:
+      default:
+        break;
+    }
   }
 }

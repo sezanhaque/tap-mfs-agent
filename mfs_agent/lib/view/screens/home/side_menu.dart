@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:mfs_agent/controller/localization_controller.dart';
 import 'package:mfs_agent/controller/user_status_controller.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
+import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/screens/home/side_menu_list_item.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -31,16 +32,20 @@ class _SideMenuState extends State<SideMenu> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SizedBox(height: 50),
-                    SvgPicture.asset("assets/icons/tap_drawer_icon.svg"),
-                    SizedBox(height: 30),
+                    // SvgPicture.asset("assets/icons/tap_drawer_icon.svg"),
+                    SvgPicture.asset(
+                      ImageConstants.logo,
+                      height: 54.00,
+                    ),
+                    SizedBox(height: 10),
                     Text(
-                      "মায়ের দোয়া টেলিকম",
+                      userStatusController.getUserName(),
                       style:
                           TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
                     ),
                     SizedBox(height: 5),
                     Text(
-                      "01738036557",
+                      userStatusController.getUserMobile(),
                       style: TextStyle(color: Colors.grey.shade500),
                     ),
                     SizedBox(height: 10),
@@ -111,16 +116,16 @@ Widget SideMenuList(UserStatusController controller) {
   return Expanded(
       child: ListView(
     children: [
-      SideMenuItem(
-        icon: "assets/icons/ic_tap_limit.svg",
-        text: "text_side_menu_tap_limit".tr,
-        onTap: () {
-          Get.toNamed(RouteHelper.getTapLimit());
-        },
-      ),
-      SideMenuItem(
-          icon: "assets/icons/ic_tap_report_transaction.svg",
-          text: "text_side_menu_report_transaction".tr),
+      // SideMenuItem(
+      //   icon: "assets/icons/ic_tap_limit.svg",
+      //   text: "text_side_menu_tap_limit".tr,
+      //   onTap: () {
+      //     Get.toNamed(RouteHelper.getTapLimit());
+      //   },
+      // ),
+      // SideMenuItem(
+      //     icon: "assets/icons/ic_tap_report_transaction.svg",
+      //     text: "text_side_menu_report_transaction".tr),
       SideMenuItem(
         icon: "assets/icons/ic_change_pin.svg",
         text: "text_change_pin".tr,
@@ -133,17 +138,17 @@ Widget SideMenuList(UserStatusController controller) {
           onTap: () => launch("tel://16733"),
           icon: "assets/icons/ic_customer_care.svg",
           text: "text_side_menu_customer_care".tr),
-      SideMenuItem(
-          icon: "assets/icons/ic_helpdesk.svg",
-          text: "text_side_menu_help_desk_support".tr),
-      SideMenuItem(
-        icon: "assets/icons/ic_about.svg",
-        text: "text_side_menu_about".tr,
-        onTap: () {
-          //Navigator.pushNamed(context, '/pin-change');
-          Get.toNamed(RouteHelper.getAbout());
-        },
-      ),
+      // SideMenuItem(
+      //     icon: "assets/icons/ic_helpdesk.svg",
+      //     text: "text_side_menu_help_desk_support".tr),
+      // SideMenuItem(
+      //   icon: "assets/icons/ic_about.svg",
+      //   text: "text_side_menu_about".tr,
+      //   onTap: () {
+      //     //Navigator.pushNamed(context, '/pin-change');
+      //     Get.toNamed(RouteHelper.getAbout());
+      //   },
+      // ),
       GestureDetector(
         onTap: () => controller.logout(),
         child: SideMenuItem(

@@ -24,7 +24,7 @@ List<MobileOperator> operators = [
     key: '4',
     imagePath: ImageConstants.logo_banglalink,
     isSelected: false,
-    name: "BanglaLink",
+    name: "Banglalink",
   ),
   new MobileOperator(
     key: '5',

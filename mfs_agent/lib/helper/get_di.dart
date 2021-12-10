@@ -1,9 +1,11 @@
 import 'dart:convert';
 
+import 'package:connectivity/connectivity.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/about_controller.dart';
 import 'package:mfs_agent/controller/auth_controller.dart';
+import 'package:mfs_agent/controller/network_controller.dart';
 import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
 import 'package:mfs_agent/controller/home_controller.dart';
 import 'package:mfs_agent/controller/localization_controller.dart';
@@ -13,13 +15,13 @@ import 'package:mfs_agent/controller/pin_change_controller.dart';
 import 'package:mfs_agent/controller/registration_controller.dart';
 import 'package:mfs_agent/controller/sign_in_controller.dart';
 import 'package:mfs_agent/controller/splash_controller.dart';
+import 'package:mfs_agent/controller/statement_controller.dart';
 import 'package:mfs_agent/controller/tap_limit_controller.dart';
 import 'package:mfs_agent/controller/theme_controller.dart';
 import 'package:mfs_agent/controller/trns_controller.dart';
 import 'package:mfs_agent/controller/user_status_controller.dart';
 import 'package:mfs_agent/data/api/api_client.dart';
 import 'package:mfs_agent/data/model/response/language_model.dart';
-import 'package:mfs_agent/data/repository/Trns_repo.dart';
 import 'package:mfs_agent/data/repository/auth_repo.dart';
 import 'package:mfs_agent/data/repository/customer_onboarding_repo.dart';
 import 'package:mfs_agent/data/repository/home_repo.dart';
@@ -30,6 +32,8 @@ import 'package:mfs_agent/data/repository/order_repo.dart';
 import 'package:mfs_agent/data/repository/registration_repo.dart';
 import 'package:mfs_agent/data/repository/sign_in_repo.dart';
 import 'package:mfs_agent/data/repository/splash_repo.dart';
+import 'package:mfs_agent/data/repository/statement_repo.dart';
+import 'package:mfs_agent/data/repository/trns_repo.dart';
 import 'package:mfs_agent/data/repository/user_status_repo.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -62,6 +66,9 @@ Future<Map<String, Map<String, String>>> init() async {
       () => OrderRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   Get.lazyPut(
       () => TrnsRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
+  Get.lazyPut(() =>
+      StatementRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
+
   Get.lazyPut(
       () => MenuRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
   Get.lazyPut(() => CustomerOnboardingRepo(
@@ -83,13 +90,20 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => NotificationController(notificationRepo: Get.find()));
   Get.lazyPut(() => OrderController(orderRepo: Get.find()));
   Get.lazyPut(() => TrnsController(trnsRepo: Get.find()));
+  Get.lazyPut(() => StatementController(statementRepo: Get.find()));
+
   Get.lazyPut(() => PinChangeController(
         sharedPreferences: Get.find(),
         menuRepo: Get.find(),
       ));
   Get.lazyPut(() => AboutController(sharedPreferences: Get.find()));
   Get.lazyPut(() => TapLimitController(sharedPreferences: Get.find()));
-  Get.lazyPut(() => CustomerOnboardingController(repository: Get.find()));
+  Get.lazyPut(() => CustomerOnboardingController(
+        repository: Get.find(),
+        sharedPreferences: Get.find(),
+      ));
+  Get.lazyPut(() => InternetController(
+      connectivity: new Connectivity(), sharedPreferences: Get.find()));
 
   // Retrieving localized data
   Map<String, Map<String, String>> _languages = Map();

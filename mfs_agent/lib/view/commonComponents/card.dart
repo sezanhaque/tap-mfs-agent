@@ -155,46 +155,86 @@ class CardBody extends StatelessWidget {
       cardHeight: cardHeight,
       cardWidth: cardWidth,
       color: color,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Container(
-            height: 50,
-            width: 50,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              shape: BoxShape.circle,
+      child: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Container(
+              height: 50,
+              width: 50,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                shape: BoxShape.circle,
+              ),
+              child: Center(
+                  child: this.imageType != ImgType.Default.index
+                      ? (this.imageType == ImgType.Network.index
+                          ? Container(
+                              child: Image.network(
+                                imgPath,
+                                fit: BoxFit.contain,
+                                height: 50,
+                                width: 50,
+                                errorBuilder: (BuildContext context,
+                                    Object exception, StackTrace stackTrace) {
+                                  return Text(
+                                    'Logo',
+                                    style: TextStyle(
+                                        fontSize: Dimensions.FONT_SIZE_SMALL),
+                                  );
+                                },
+                              ),
+                            )
+                          : Container(
+                              child: SvgPicture.asset(
+                                imgPath,
+                                fit: BoxFit.contain,
+                                height: 25,
+                                width: 25,
+                              ),
+                            ))
+                      : Container(
+                          height: 25,
+                          width: 25,
+                          decoration: BoxDecoration(
+                              image: DecorationImage(
+                                  image: AssetImage(imgPath),
+                                  fit: BoxFit.contain)),
+                        )),
+              // Center(
+              //   child: Container(
+              //       height: 30,
+              //       width: 30,
+              //       decoration: BoxDecoration(
+              //         // shape: BoxShape.circle,
+              //         image: this.imageType != ImgType.Default.index
+              //             ? null
+              //             : DecorationImage(
+              //                 image: AssetImage(imgPath),
+              //                 fit: BoxFit.contain),
+              //       ),
+              //       child: Center(child: nonDefaultImageWidget())),
+              // ),
             ),
-            child: Center(
-              child: Container(
-                  height: 30,
-                  width: 30,
-                  decoration: BoxDecoration(
-                    // shape: BoxShape.circle,
-                    image: this.imageType != ImgType.Default.index
-                        ? null
-                        : DecorationImage(
-                            image: AssetImage(imgPath), fit: BoxFit.contain),
-                  ),
-                  child: Center(child: nonDefaultImageWidget())),
-            ),
-          ),
-          text != null
-              ? Column(
-                  children: [
-                    SizedBox(
-                      height: 15,
-                    ),
-                    TitleText(
-                      text: text,
-                      fontHeight: 1,
-                      fontSize: 14,
-                    ),
-                  ],
-                )
-              : Container()
-        ],
+            text != null
+                ? Column(
+                    children: [
+                      SpaceVerticalSmall(),
+                      Text(
+                        text,
+                        maxLines: 1,
+                        softWrap: false,
+                        style: TextStyle(
+                            fontSize: Dimensions.FONT_SIZE_SMALL,
+                            fontWeight: FontWeight.w500),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  )
+                : Container()
+          ],
+        ),
       ),
     );
   }

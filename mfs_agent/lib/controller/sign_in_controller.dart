@@ -39,7 +39,7 @@ class SignInController extends GetxController implements GetxService {
             ResponseModel(true, response?.body["message"] ?? 'Successful');
       else
         responseModel = ResponseModel(
-            false, 'Agent not verified. Please contact customer care.');
+            false, response?.body["message"] ?? 'No Agent Found!'/*'Agent not verified. Please contact customer care.'*/);
     } else {
       responseModel = ResponseModel(false, response.statusText ?? "Failed!");
     }
@@ -55,6 +55,7 @@ class SignInController extends GetxController implements GetxService {
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       signInRepo.saveUserToken(response.body["jwt"]);
+      saveUserName(response.body["userLoginInfo"]["userName"]);
       saveUserMobileNumber(mobileNumber);
       responseModel =
           ResponseModel(true, response?.body["message"] ?? 'Successful');
@@ -78,6 +79,11 @@ class SignInController extends GetxController implements GetxService {
       newPhoneNumber = phoneNumber;
     return await sharedPreferences.setString(
         AppConstants.USER_MOBILE_NUMBER, newPhoneNumber);
+  }
+
+  Future<void> saveUserName(String userName) async {
+    return await sharedPreferences.setString(
+        AppConstants.AGENT_USER_NAME, userName);
   }
 
   bool isInputsValid() {
@@ -112,7 +118,11 @@ class SignInController extends GetxController implements GetxService {
   }
 
   bool shouldAllowLogin(String userStatus, String verificationStatus) {
-    return userStatus == AppConstants.USER_STATUS_PRESENT &&
-        (verificationStatus == null || verificationStatus == "null");
+    return userStatus == AppConstants.USER_STATUS_PRESENT/* &&
+        (verificationStatus == null || verificationStatus == "null")*/;
+  }
+
+  Future<bool> clearSharedData() async {
+    return await signInRepo.clearSharedData();
   }
 }

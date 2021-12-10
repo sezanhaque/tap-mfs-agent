@@ -33,7 +33,7 @@ class _ShadowedRadioButtonState extends State<ShadowedRadioButton> {
       onTap: () => widget.onChange(widget.value),
       child: Container(
         padding: EdgeInsets.all(15),
-        height: 48,
+        // height: 48,
         width: widget.width,
         decoration: BoxDecoration(
           color: widget.value == widget.groupValue ? Green100 : Colors.white,
@@ -55,21 +55,25 @@ class _ShadowedRadioButtonState extends State<ShadowedRadioButton> {
             widget.leadingImagePath != ''
                 ? SvgPicture.asset(widget.leadingImagePath)
                 : SizedBox.shrink(),
-            SpaceHorizontalMedium(),
-            widget.text != null ? Text(widget.text) : SizedBox.shrink(),
-            SpaceHorizontalMedium(),
+            widget.leadingImagePath != ''
+                ? SpaceHorizontalMedium()
+                : SizedBox.shrink(),
             Expanded(
-              child: Container(
-                alignment: Alignment.centerRight,
                 child: Container(
-                  // width: 15,
-                  child: AppRadio(
-                    value: widget.value,
-                    groupValue: widget.groupValue,
-                    onChanged: (value) {
-                      widget.onChange(value);
-                    },
-                  ),
+              child:
+                  widget.text != null ? Text(widget.text) : SizedBox.shrink(),
+            )),
+            SpaceHorizontalMedium(),
+            Container(
+              alignment: Alignment.centerRight,
+              child: Container(
+                // width: 15,
+                child: AppRadio(
+                  value: widget.value,
+                  groupValue: widget.groupValue,
+                  onChanged: (value) {
+                    widget.onChange(value);
+                  },
                 ),
               ),
             )

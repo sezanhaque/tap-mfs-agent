@@ -17,25 +17,18 @@ import 'package:mfs_agent/view/screens/auth/registration/reg_shop_camera_screen.
 import 'package:mfs_agent/view/screens/auth/registration/registration_complete_screen.dart';
 import 'package:mfs_agent/view/screens/auth/registration/technical_error_screen.dart';
 import 'package:mfs_agent/view/screens/auth/sign-in/sign_in_screen.dart';
-import 'package:mfs_agent/view/screens/auth/usercheck/operator_selection_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/otp_input_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/terms_conditions_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/user_on_boarding_screen.dart';
 import 'package:mfs_agent/view/screens/auth/usercheck/user_status_mobile_number_input_screen.dart';
-import 'package:mfs_agent/view/screens/customer_registration/customer_reg_circular_success_screen.dart';
-import 'package:mfs_agent/view/screens/customer_registration/customer_reg_first_step_complete_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_image_preview_screen.dart';
-import 'package:mfs_agent/view/screens/customer_registration/customer_reg_main_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_mobile_number_input_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_nid_camera_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_nid_info_screen.dart';
-import 'package:mfs_agent/view/screens/customer_registration/customer_reg_nid_instructions.dart';
-import 'package:mfs_agent/view/screens/customer_registration/customer_reg_operator_selection_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_other_info_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_otp_input_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_photo_camera_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_photo_instruction_screen.dart';
-import 'package:mfs_agent/view/screens/customer_registration/customer_reg_pin_input_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_second_step_complete_screen.dart';
 import 'package:mfs_agent/view/screens/customer_registration/customer_reg_terms_conditions_screen.dart';
 import 'package:mfs_agent/view/screens/dashboard/dashboard_screen.dart';
@@ -49,12 +42,15 @@ import 'package:mfs_agent/view/screens/registration/shop_image.dart';
 import 'package:mfs_agent/view/screens/splash/splash_screen.dart';
 import 'package:mfs_agent/view/screens/tap_limit/tap_limit_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/billpay_main_screen.dart';
+import 'package:mfs_agent/view/screens/transactions/fees_main_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/sub_utilities_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_amount_input_screen.dart';
+import 'package:mfs_agent/view/screens/transactions/trns_b2b_types_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_companies.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_company_terms.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_info_confirm_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_info_input_screen.dart';
+import 'package:mfs_agent/view/screens/transactions/trns_otp_confirmation_screen.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_submit_screen.dart';
 
 class RouteHelper {
@@ -63,7 +59,6 @@ class RouteHelper {
 
   static const String _userStatusMobileNumberInput =
       '/user-status-mobile-number-input';
-  static const String _operatorSelection = '/operator-selection';
   static const String _otpInput = '/otp-input';
   static const String _termsConditions = '/terms-conditions';
   static const String _signIn = '/sign-in';
@@ -102,22 +97,12 @@ class RouteHelper {
   static const String _notification = '/notification';
 
   //customer onboarding
-  static const String _customerRegMainScreen = '/customer-reg-main-screen';
   static const String _customerRegMobileNumberInput =
       '/customer-reg-mobile-number-input';
-  static const String _customerRegOperatorSelection =
-      '/customer-reg-operator-selection';
   static const String _customerRegOtpInput = '/customer-reg-otp-input';
-  static const String _customerRegTermsAndCondition =
-      '/customer-reg-terms-conditions';
+  static const String _customerRegTerms = '/customer-reg-terms';
   static const String _customerRegOtherInfo = '/customer-reg-other-info';
-  static const String _customerRegPinInput = '/customer-reg-pin-input';
-  static const String _customerRegCircularSuccess =
-      '/customer-reg-circular-success';
-  static const String _customerRegFirstStepComplete =
-      '/customer-reg-first-step-complete';
-  static const String _customerRegNidInstruction =
-      '/customer-reg-nid-instruction';
+
   static const String _customerRegNidCamera = '/customer-reg-nid-camera';
   static const String _customerRegImagePreview = '/customer-reg-image-preview';
   static const String _customerRegNidInfo = '/customer-reg-nid-info';
@@ -129,14 +114,18 @@ class RouteHelper {
 
   //transactions
   static const String _billpayMainScreeen = '/bill-pay-main-screen';
+  static const String _feesMainScreeen = '/fees-main-screen';
   static const String _trnsInfoInputScreen = '/trns-info-input-screen';
   static const String _trnsInfoConfirmationScreen =
       '/trns-info-confirmation-screen';
+  static const String _trnsOtpConfirmationScreen =
+      '/trns-otp-confirmation-screen';
   static const String _trnsAmountInputScreen = '/trns_amount_input_screen';
   static const String _trnsSubmitScreen = '/trns_submit_screen';
   static const String _trnsCompaniesScreen = '/trns_companies_screen';
   static const String _trnsCompanyTermsScreen = '/trns_company_terms_screen';
   static const String _subUtilitiesScreen = '/sub_utilities_screen';
+  static const String _b2bTypesScreen = '/b2bTypes_screen';
 
   static String getInitialRoute() => '$_initial';
 
@@ -149,8 +138,6 @@ class RouteHelper {
 
   static String getUserMobileNumberInputRoute() =>
       '$_userStatusMobileNumberInput';
-
-  static String getOperatorSelectionRoute() => '$_operatorSelection';
 
   static String getOtpInputRoute() => '$_otpInput';
 
@@ -222,11 +209,16 @@ class RouteHelper {
 
   static String getBillpayMainScreeenRoute() => '$_billpayMainScreeen';
 
+  static String getfeesMainScreeenRoute() => '$_feesMainScreeen';
+
   static String getTrnsInfoInputScreen(int trnsType) =>
       '$_trnsInfoInputScreen?trnsType=$trnsType';
 
   static String getTrnsInfoConfirmationScreen(int trnsType) =>
       '$_trnsInfoConfirmationScreen?trnsType=$trnsType';
+
+  static String getTrnsOtpConfirmScreen(int trnsType) =>
+      '$_trnsOtpConfirmationScreen?trnsType=$trnsType';
 
   static String getTrnsAmountInputScreen(int trnsType) =>
       '$_trnsAmountInputScreen?trnsType=$trnsType';
@@ -240,36 +232,19 @@ class RouteHelper {
   static String getSubUtilitiesScreen(int categoryID) =>
       '$_subUtilitiesScreen?categoryID=$categoryID';
 
+  static String getB2bTypesScreen() => '$_b2bTypesScreen';
+
   static String getTrnsSubmitScreen(int trnsType) =>
       '$_trnsSubmitScreen?trnsType=$trnsType';
 
-  static String getCustomerRegMainScreenRoute() => '$_customerRegMainScreen';
+  static String getCustomerRegMobileNumberRoute() =>
+      '$_customerRegMobileNumberInput';
 
-  static String getCustomerRegMobileNumberRoute(String regType) =>
-      '$_customerRegMobileNumberInput?regType=$regType';
+  static String getCustomerRegOtpInputRoute() => '$_customerRegOtpInput';
 
-  static String getCustomerRegOperatorSelectionRoute(String regType) =>
-      '$_customerRegOperatorSelection?regType=$regType';
+  static String getCustomerRegTermsRoute() => '$_customerRegTerms';
 
-  static String getCustomerRegOtpInputRoute(String regType) =>
-      '$_customerRegOtpInput?regType=$regType';
-
-  static String getCustomerRegTermsRoute() => '$_customerRegTermsAndCondition';
-
-  static String getCustomerRegOtherInfoRoute(String regType) =>
-      '$_customerRegOtherInfo?regType=$regType';
-
-  static String getCustomerRegPinInputRoute() => '$_customerRegPinInput';
-
-  static String getCustomerRegCircularSuccessRoute(
-          String message, String buttonTitle, String fromPage) =>
-      '$_customerRegCircularSuccess?message=$message&buttonTitle=$buttonTitle&fromPage=$fromPage';
-
-  static String getCustomerRegFirstStepCompleteRoute(String regType) =>
-      '$_customerRegFirstStepComplete?regType=$regType';
-
-  static String getCustomerRegNidInstructionRoute() =>
-      '$_customerRegNidInstruction';
+  static String getCustomerRegOtherInfoRoute() => '$_customerRegOtherInfo';
 
   static String getCustomerRegNidCameraRoute(String imageType) =>
       '$_customerRegNidCamera?imageType=$imageType';
@@ -302,10 +277,7 @@ class RouteHelper {
       name: _userStatusMobileNumberInput,
       page: () => UserStatusMobileNumberInputScreen(),
     ),
-    GetPage(
-      name: _operatorSelection,
-      page: () => OperatorSelectionScreen(),
-    ),
+
     GetPage(
       name: _otpInput,
       page: () => OtpInputScreen(),
@@ -449,6 +421,12 @@ class RouteHelper {
       page: () => TapLimitScreen(),
     ),
 
+    // fees
+    GetPage(
+      name: _feesMainScreeen,
+      page: () => FeesScreen(),
+    ),
+
     // billpay
     GetPage(
       name: _billpayMainScreeen,
@@ -460,58 +438,37 @@ class RouteHelper {
     ),
     GetPage(
         name: _trnsInfoConfirmationScreen, page: () => TrnsInfoConfirmScreen()),
+    GetPage(
+        name: _trnsOtpConfirmationScreen,
+        page: () => TrnsOtpConfirmationScreen()),
     GetPage(name: _trnsAmountInputScreen, page: () => TrnsAmountInputScreen()),
     GetPage(name: _trnsSubmitScreen, page: () => TrnsSubmitScreen()),
     GetPage(name: _trnsCompaniesScreen, page: () => TrnsCompaniesScreen()),
     GetPage(
         name: _trnsCompanyTermsScreen, page: () => TrnsCompanyTermsScreen()),
     GetPage(name: _subUtilitiesScreen, page: () => SubUtilitiesScreen()),
+    GetPage(name: _b2bTypesScreen, page: () => TrnsB2bTypesScreen()),
 
-    GetPage(
-      name: _customerRegMainScreen,
-      page: () => CustomerRegistartionMainScreen(),
-    ),
     GetPage(
       name: _customerRegMobileNumberInput,
-      page: () => CustomerRegMobileNumberInputScreen(Get.parameters['regType']),
-    ),
-    GetPage(
-      name: _customerRegOperatorSelection,
-      page: () => CustomerRegOperatorSelectionScreen(Get.parameters['regType']),
-    ),
-    GetPage(
-      name: _customerRegOtpInput,
-      page: () => CustomerRegOtpInputScreen(Get.parameters['regType']),
-    ),
-    GetPage(
-      name: _customerRegTermsAndCondition,
-      page: () => CustomerRegTermsConditionsScreen(),
-    ),
-    GetPage(
-      name: _customerRegOtherInfo,
-      page: () => CustomerRegOtherInfoScreen(Get.parameters['regType']),
+      page: () => CustomerRegMobileNumberInputScreen(),
     ),
 
     GetPage(
-      name: _customerRegPinInput,
-      page: () => CustomerRegPinInputScreen(),
+      name: _customerRegOtpInput,
+      page: () => CustomerRegOtpInputScreen(),
     ),
+
     GetPage(
-      name: _customerRegCircularSuccess,
-      page: () => CustomerRegCircularSuccessScreen(
-        message: Get.parameters['message'],
-        buttonTitle: Get.parameters['buttonTitle'],
-        fromPage: Get.parameters['fromPage'],
-      ),
+      name: _customerRegTerms,
+      page: () => CustomerRegTermsConditionsScreen(),
     ),
+
     GetPage(
-      name: _customerRegFirstStepComplete,
-      page: () => CustomerRegFirstStepCompleteScreen(Get.parameters['regType']),
+      name: _customerRegOtherInfo,
+      page: () => CustomerRegOtherInfoScreen(),
     ),
-    GetPage(
-      name: _customerRegNidInstruction,
-      page: () => CustomerRegNidInstructionsScreen(),
-    ),
+
     GetPage(
       name: _customerRegNidCamera,
       page: () =>

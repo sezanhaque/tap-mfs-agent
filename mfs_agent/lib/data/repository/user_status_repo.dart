@@ -14,7 +14,7 @@ class UserStatusRepo {
 
   UserStatusRepo({@required this.apiClient, @required this.sharedPreferences});
 
-  Future<Response> checkUserStatus(String phoneNumber, String operator) async {
+  Future<Response> checkUserStatus(String phoneNumber) async {
     return await apiClient.getData(
       AppConstants.REG_USER_PRESENCE_CHECK_URI + phoneNumber,
       headers: {'Content-Type': 'application/json; charset=UTF-8'},
@@ -102,5 +102,9 @@ class UserStatusRepo {
       "phone": sharedPreferences.getString(AppConstants.USER_MNO),
       "reset_token": getUserToken()
     });
+  }
+
+  String getUserName() {
+    return sharedPreferences.getString(AppConstants.AGENT_USER_NAME) ?? "";
   }
 }
