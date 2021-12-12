@@ -77,7 +77,7 @@ class CustomerRegSecondStepCompleteScreen extends StatelessWidget {
                           width: double.infinity,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.all(Radius.circular(20)),
-                            color: BtnDisableColor,
+                            color: GridColor2,
                           ),
                           child: Padding(
                             padding: EdgeInsets.symmetric(
@@ -106,7 +106,6 @@ class CustomerRegSecondStepCompleteScreen extends StatelessWidget {
                                   text: 'customer_reg_successfully_complete'.tr,
                                   textAlign: TextAlign.center,
                                   fontSize: 18,
-                                  color: kPrimaryColor,
                                 ),
                                 SizedBox(
                                   height: 10,
