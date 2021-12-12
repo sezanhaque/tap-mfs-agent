@@ -261,7 +261,7 @@ class _CustomerRegPhotoCameraScreenState
           );
         } else {
           _initialOriginX = 180;
-          _initialOriginY = 270;
+          _initialOriginY = 280;
           _initialWidth = 700;
           _initialHeight = 700;
 
