@@ -154,7 +154,7 @@
   "paper_KYC": "Paper KYC",
   "gender": "Gender",
   "occupation": "Occupation",
-  "customer_reg_successfully_complete": "Congratulations!\n New customer registration\n has been completed successfully.",
+  "customer_reg_successfully_complete": "Customer registration request has been submitted.",
   "customer_scrutiny_nid_msg": "The NID Card and Picture of the customer will be verified. Customer can now enjoy using the app till the verification is complete. To use please request the customer to download tap app from play store.",
   "statement": "Statements",
   "offer": "অফার",
