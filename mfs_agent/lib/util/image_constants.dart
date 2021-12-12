@@ -29,7 +29,7 @@ class ImageConstants {
   static const String cashin = 'assets/icons/ic_cash_in.svg';
   static const String fundtransfer = 'assets/image/fundtransfer.png';
   static const String topup = 'assets/icons/ic_top_up.svg';
-  static const String payment = 'assets/icons/ic_payment.svg';
+  static const String merchant_payment = 'assets/icons/ic_merchant_payment.svg';
 
   static const String done = 'assets/icons/done.png';
   static const String nid = 'assets/image/nid.png';

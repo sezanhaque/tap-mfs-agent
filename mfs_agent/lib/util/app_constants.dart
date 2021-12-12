@@ -136,6 +136,7 @@ class AppConstants {
   static const String DPDCPostPaidSumbit = "/dpdc_pay";
   static const String GETFEESANDCHARGES =
       "/GetFeesAndChargesWithCommissionDetail";
+  static const String MERCHANT_PAYMENT = "/merchant_payment";
 
   static const String MINI_STATEMENT = "/mini_statement";
 

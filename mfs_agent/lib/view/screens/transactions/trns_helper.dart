@@ -10,7 +10,8 @@ enum TrnsType {
   DPDCPostPaid,
   DESCOPrePaid,
   DESCOPostPaid,
-  B2BREFUND
+  B2BREFUND,
+  MerchantPayment,
 }
 
 enum BillUserType { Self, Other }

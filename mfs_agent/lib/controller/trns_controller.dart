@@ -497,6 +497,8 @@ class TrnsController extends GetxController implements GetxService {
       descoPrePaidSubmit(that);
     } else if (trnsType == TrnsType.DPDCPostPaid.index) {
       dpdcPostpaidSubmit(that);
+    } else if (trnsType == TrnsType.MerchantPayment.index) {
+      merchantPaymentSubmit(that);
     }
   }
 
@@ -737,6 +739,44 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
+  void merchantPaymentSubmit(TrnsSubmitScreen that) async {
+    // _isLoading = true;
+    that.getProcessingDialog();
+    update();
+    // await checkBalanceAndFetchCharges();
+    Response response = await trnsRepo.merchantPaymentSubmit(
+        recipientNumber: recipientPhoneNumberController.text,
+        // recipientNumber: "01729069555",
+        amount: double.parse(amountTextController.text),
+        notificationNumber: "01704320043",
+        purpose: "Loan",
+        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+    Get.back();
+    if (response.statusCode == 200) {
+      var trxId = response.body['message'].toString().split('TxID:')[1].trim();
+      // var chargeAmount = double.parse(response.body['message']
+      //     .toString()
+      //     .split('Received TK.')[1]
+      //     .split('. Paid')[0]);
+
+      var chargeAmount = 0;
+
+      var payload = {'trxId': trxId, 'charge': chargeAmount};
+      await fetchBalance();
+      that.getSuccessDialog(this, payload);
+    } else if (response.statusCode == 400) {
+      that.getErrorDialog(this, response.body['message']);
+      // ErrorMessage = 'something_went_wrong'.tr;
+    } else {
+      that.getErrorDialog(
+          this, 'Something went wrong. Please try again later.');
+    }
+
+    _isLoading = false;
+
+    update();
+  }
+
   Future<Response> getNidCharges() async {
     return trnsRepo.nidCharges(
         nidNo: nidNumberTextController.text,
@@ -881,6 +921,71 @@ class TrnsController extends GetxController implements GetxService {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
         DESCOPostPaidBillCheck();
+      } else if (Get.parameters['trnsType'] ==
+          TrnsType.MerchantPayment.index.toString()) {
+        checkUserType(recipientPhoneNumberController.text).then((response) {
+          isNextLoading = false;
+          update();
+          if (response.statusCode == 200 &&
+              response.body.containsKey('userType')) {
+            if (response.body['userType'] == 'User')
+              Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+                  int.parse(Get.parameters['trnsType'])));
+            else {
+              showMessageDialog(
+                  isError: true,
+                  isDismissible: true,
+                  onClose: () {},
+                  bodyContent:
+                      Text('user_not_found'.tr, textAlign: TextAlign.center),
+                  footerContent: Text(
+                    'back'.tr,
+                    style: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_LARGE,
+                        color: BtnTextColor),
+                  ),
+                  footerBgColor: ErrorColor,
+                  footerWidgetOnTap: () {
+                    Get.back();
+                  });
+            }
+          } else {
+            showMessageDialog(
+                isError: true,
+                isDismissible: true,
+                onClose: () {},
+                bodyContent: Text('something_went_wrong'.tr,
+                    textAlign: TextAlign.center),
+                footerContent: Text(
+                  'back'.tr,
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_LARGE,
+                      color: BtnTextColor),
+                ),
+                footerBgColor: ErrorColor,
+                footerWidgetOnTap: () {
+                  Get.back();
+                });
+          }
+        }).catchError((error) {
+          isNextLoading = false;
+          update();
+          showMessageDialog(
+              isError: true,
+              isDismissible: true,
+              onClose: () {},
+              bodyContent:
+                  Text('something_went_wrong'.tr, textAlign: TextAlign.center),
+              footerContent: Text(
+                'back'.tr,
+                style: TextStyle(
+                    fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+              ),
+              footerBgColor: ErrorColor,
+              footerWidgetOnTap: () {
+                Get.back();
+              });
+        });
       }
     }
   }

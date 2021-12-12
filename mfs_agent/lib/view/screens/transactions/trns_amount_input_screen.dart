@@ -145,6 +145,24 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
           ),
         ],
       );
+  
+  Widget merchantPaymentHeaderInfo(String recipientNumber) => Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Text(
+            "To:",
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
+          ),
+          SpaceHorizontalSmall(),
+          Text(
+            recipientNumber,
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
+          ),
+        ],
+      );
 
   Widget getHeaderInfo({payload, TrnsController controller}) {
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
@@ -164,6 +182,9 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
       return b2bRefundHeaderInfo(isDsrSelected
           ? dsrPhoneNumberController.text
           : destributorPhoneNumberController.text);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.MerchantPayment.index)) {
+      return merchantPaymentHeaderInfo(payload['recipientNumber']);
     }
   }
 
