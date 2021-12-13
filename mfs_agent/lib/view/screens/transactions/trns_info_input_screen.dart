@@ -6,6 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/trns_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
@@ -13,6 +14,7 @@ import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
+import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_counter.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_dropdown_field.dart';
@@ -111,6 +113,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           ),
           SpaceVerticalMedium(),
           ShadowedDropDownField(
+            value: controller.selectedCorrectionType.id.toString(),
             validator: FormBuilderValidators.required(context,
                 errorText: "required".tr),
             onChange: (val) {
@@ -592,6 +595,49 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       SizedBox.shrink();
   }
 
+  void onNextTap() {
+    TrnsController controller = Get.find<TrnsController>();
+    if (Get.parameters['trnsType'] == TrnsType.NIDFees.index.toString()) {
+      if (controller.selectedBillUserType == BillUserType.Self.index) {
+        controller.recipientPhoneNumberController.text =
+            controller.trnsRepo.getUserMobile();
+      }
+
+      fetchNidCharges();
+    } else {
+      controller.gotoNextScreen();
+    }
+  }
+
+  void fetchNidCharges() {
+    TrnsController controller = Get.find<TrnsController>();
+    controller.isNextLoading = true;
+    controller.update();
+    controller.getNidCharges().then((response) {
+      if (response.body['Amount'] == null) {
+        controller.isNextLoading = false;
+        controller.update();
+        showMessageDialog(
+            onClose: () => Get.back(),
+            isError: true,
+            bodyContent:
+                Text('invalid_nid_number'.tr, textAlign: TextAlign.center),
+            footerContent: Text(
+              'try_again'.tr,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+            ),
+            footerBgColor: ErrorColor,
+            footerWidgetOnTap: () => Get.back());
+      } else {
+        controller.isNextLoading = false;
+        controller.update();
+        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType'])));
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -647,9 +693,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     )
                   : FooterButton(
                       title: 'next'.tr,
-                      onPress: controller.isLoading
-                          ? null
-                          : () => controller.gotoNextScreen()),
+                      onPress: controller.isLoading ? null : () => onNextTap()),
             ),
           ],
         ),

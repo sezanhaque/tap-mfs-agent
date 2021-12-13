@@ -295,5 +295,6 @@
   "no_internet_message": "Please make sure you are connected to the internet. Thank you!",
 
   "nid_name_english": "Name (English)",
-  "nid_name_bangla": "Name (Bangla)"
+  "nid_name_bangla": "Name (Bangla)",
+  "invalid_nid_number": "Invalid NID number"
 }

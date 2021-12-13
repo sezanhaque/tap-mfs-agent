@@ -775,14 +775,7 @@ class TrnsController extends GetxController implements GetxService {
   void gotoNextScreen() {
     if (formKey.currentState != null && formKey.currentState.validate()) {
       amountTextController.text = '';
-      if (Get.parameters['trnsType'] == TrnsType.NIDFees.index.toString()) {
-        if (selectedBillUserType == BillUserType.Self.index) {
-          recipientPhoneNumberController.text = trnsRepo.getUserMobile();
-        }
-        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType'])));
-      } else if (Get.parameters['trnsType'] ==
-          TrnsType.CashIn.index.toString()) {
+      if (Get.parameters['trnsType'] == TrnsType.CashIn.index.toString()) {
         isNextLoading = true;
         update();
         checkUserType(recipientPhoneNumberController.text).then((response) {

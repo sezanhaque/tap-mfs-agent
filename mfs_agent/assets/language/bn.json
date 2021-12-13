@@ -295,5 +295,7 @@
   "no_internet_message": "আপনি ইন্টারনেটের সাথে সংযুক্ত আছেন তা নিশ্চিত করুন। ধন্যবাদ!",
 
   "nid_name_english": "নাম (ইংলিশ)",
-  "nid_name_bangla": "নাম (বাংলা)"
+  "nid_name_bangla": "নাম (বাংলা)",
+  "invalid_nid_number": "এনআইডি নাম্বারটি সঠিক নয়"
+
 }
