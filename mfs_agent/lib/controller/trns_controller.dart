@@ -1065,9 +1065,9 @@ class TrnsController extends GetxController implements GetxService {
     if (message == null || message == "") {
       return "-";
     } else if (message.contains("TxID:")) {
-      return message.toString().split('TxID:')[1].trim();
+      return message.toString().split('TxID:').last.trim();
     } else if (message.contains("TxID#")) {
-      return message.toString().split('TxID#')[1].trim();
+      return message.toString().split('TxID#').last.trim();
     } else {
       return "-";
     }
