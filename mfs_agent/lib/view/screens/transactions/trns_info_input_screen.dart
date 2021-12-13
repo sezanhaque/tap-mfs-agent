@@ -91,7 +91,6 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ShadowedTextField(
-            canEdit: false,
             isError: controller.checkFieldHasError('nidNumber'),
             formControlName: 'nidNumber',
             validator: (value) {
