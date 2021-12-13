@@ -18,7 +18,7 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
   TextEditingController applicantNameBenEditingController =
       new TextEditingController();
   TextEditingController applicantNameEngEditingController =
-  new TextEditingController();
+      new TextEditingController();
   TextEditingController nidNoEditingController = new TextEditingController();
   TextEditingController fatherNameEditingController =
       new TextEditingController();
@@ -241,7 +241,7 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                             ShadowedTextField(
                               ctrl: dobEditingController,
                               keyboardType: TextInputType.name,
-                              canEdit: true,
+                              canEdit: false,
                               onChange: (value) {
                                 onboardController.nidInfoModel.dob = value;
                               },
