@@ -245,4 +245,34 @@ class CustomerOnboardingRepo {
       );
     }).toList();
   }
+
+  List<DropdownMenuItem<String>> getOccupationList() {
+    List<String> occupationValues =
+    [
+      "Farmer",
+      "Businessman",
+      "Self Employed",
+      "Govt Service",
+      "Private Service",
+      "Housewife",
+      "Student",
+      "Retired Person",
+      "Landlord",
+      "Army",
+      "Navy",
+      "Air Force",
+      "BGB",
+      "Police",
+      "Others"
+    ];
+    return occupationValues.map((item) {
+      return DropdownMenuItem<String>(
+        value: item,
+        child: Text(
+          item,
+          style: TextStyle(color: Colors.black),
+        ),
+      );
+    }).toList();
+  }
 }

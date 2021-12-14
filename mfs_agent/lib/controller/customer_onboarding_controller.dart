@@ -264,6 +264,10 @@ class CustomerOnboardingController extends GetxController
     return repository.getGenderList();
   }
 
+  List<DropdownMenuItem<String>> getOccupationList() {
+    return repository.getOccupationList();
+  }
+
   bool isMobileNumberValid() {
     String pattern = r'\+?(88)?0?1[3456789][0-9]{8}\b';
     RegExp regExp = new RegExp(pattern);

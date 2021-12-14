@@ -904,7 +904,23 @@ class TrnsController extends GetxController implements GetxService {
         amountTextController.text = (response.body["billAmount"]);
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
             int.parse(Get.parameters['trnsType'])));
-      } else {
+      }
+      else if(response.body["billAmount"].contains("\"\""))
+      {
+        showMessageDialog(
+            onClose: () => Get.back(),
+            isError: true,
+            bodyContent:
+            Text('invalid_dpdc_details'.tr, textAlign: TextAlign.center),
+            footerContent: Text(
+              'try_again'.tr,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+            ),
+            footerBgColor: ErrorColor,
+            footerWidgetOnTap: () => Get.back());
+      }
+      else {
         showMessageDialog(
             isDismissible: true,
             isError: false,

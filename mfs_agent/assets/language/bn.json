@@ -276,8 +276,8 @@
   "water": "পানি",
   "tv/dth": "টিভি/ডিটিএইচ",
   "internet": "ইন্টারনেট",
-  "not_available": "এই বৈশিষ্ট্য বর্তমানে উপলব্ধ নয়।",
-  "coming_soon": "আপডেটের জন্য সাথে থাকুন।",
+  "not_available": "সার্ভিস সংক্রান্ত তথ্য",
+  "coming_soon": "সার্ভিস টি শীঘ্রই আসছে!",
   "fees": "ফিস",
   "fees_payment": "ফিস পেমেন্ট",
   "transferred_successfully": "ট্রান্সফার সফলভাবে সম্পন্ন হয়েছে",
@@ -296,6 +296,8 @@
 
   "nid_name_english": "নাম (ইংলিশ)",
   "nid_name_bangla": "নাম (বাংলা)",
-  "invalid_nid_number": "এনআইডি নাম্বারটি সঠিক নয়"
+
+  "invalid_nid_number": "এনআইডি নাম্বারটি সঠিক নয়",
+  "invalid_dpdc_details": "ডিপিডিসি বিল নাম্বারটি সঠিক নয়"
 
 }

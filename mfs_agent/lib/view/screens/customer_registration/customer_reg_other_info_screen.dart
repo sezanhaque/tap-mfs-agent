@@ -100,13 +100,27 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                         SizedBox(
                           height: 15,
                         ),
-                        ShadowedTextField(
+                        ShadowedDropDownField(
+                          icon: SvgIcon(
+                            iconpath: ImageConstants.ARROW_DOWN_GREEN,
+                            color: PrimaryColor,
+                            height: 16,
+                          ),
+                          //value: onboardController.gender,
+                          list: onboardController.getOccupationList(),
                           hintText: 'occupation'.tr,
                           keyboardType: TextInputType.name,
                           onChange: (value) {
                             onboardController.occupation = value;
                           },
                         ),
+                        // ShadowedTextField(
+                        //   hintText: 'occupation'.tr,
+                        //   keyboardType: TextInputType.name,
+                        //   onChange: (value) {
+                        //     onboardController.occupation = value;
+                        //   },
+                        // ),
                         SizedBox(
                           height: 15,
                         ),
