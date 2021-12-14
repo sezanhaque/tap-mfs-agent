@@ -296,6 +296,8 @@
 
   "nid_name_english": "নাম (ইংলিশ)",
   "nid_name_bangla": "নাম (বাংলা)",
-  "invalid_nid_number": "এনআইডি নাম্বারটি সঠিক নয়"
+
+  "invalid_nid_number": "এনআইডি নাম্বারটি সঠিক নয়",
+  "invalid_dpdc_details": "ডিপিডিসি বিল নাম্বারটি সঠিক নয়"
 
 }
