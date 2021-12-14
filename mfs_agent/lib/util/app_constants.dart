@@ -7,7 +7,7 @@ import 'package:mfs_agent/util/image_constants.dart';
 enum APP_MODE { MOCK, STAGING, PRODUCTION }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.STAGING;
+  static const APP_MODE app_mode = APP_MODE.PRODUCTION;
   static const String APP_NAME = 'tap Agent';
 
   static String BASE_URL = app_mode == APP_MODE.MOCK
@@ -27,6 +27,8 @@ class AppConstants {
       "https://api.bdkepler.com/agent-customer-acquisition-terms-and-conditions-en.html";
   static String CUSOMER_REG_TERMS_BN =
       "https://api.bdkepler.com/agent-customer-acquisition-terms-and-conditions-bn.html";
+
+  static String APP_DOMAIN = "https://api.bdkepler.com/";
 
   static const String REG_USER_PRESENCE_CHECK_URI =
       "/user_presence?userNumber=";

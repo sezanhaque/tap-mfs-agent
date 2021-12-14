@@ -623,7 +623,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "To: " + controller.recipientPhoneNumberController.text,
+            "To: " + controller.merchantNameController.text,
             style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
           ),
         ],

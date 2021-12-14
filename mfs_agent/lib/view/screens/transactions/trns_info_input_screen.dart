@@ -6,6 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:mfs_agent/controller/trns_controller.dart';
 import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/helper/size_config.dart';
 import 'package:mfs_agent/helper/ui_utils.dart';
 import 'package:mfs_agent/util/app_constants.dart';
@@ -13,6 +14,7 @@ import 'package:mfs_agent/util/dimensions.dart';
 import 'package:mfs_agent/util/image_constants.dart';
 import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
 import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
+import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/footer_button.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_counter.dart';
 import 'package:mfs_agent/view/commonComponents/shadowed_dropdown_field.dart';
@@ -570,7 +572,8 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               : SizedBox.shrink(),
         ],
       );
-  Widget merchantPaymentFormFields(TrnsController controller, context) => Column(
+  Widget merchantPaymentFormFields(TrnsController controller, context) =>
+      Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -609,9 +612,39 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             height: 163,
             child: GestureDetector(
                 onTap: () async {
-                  controller.recipientPhoneNumberController.text =
-                      await Get.to(QrReaderScreen());
-                  controller.update();
+                  controller.recipientPhoneNumberController.text = "";
+                  controller.merchantNameController.text = "";
+
+                  await Get.to(QrReaderScreen()).then((link) async {
+                    print("Link: $link");
+                    if (link.contains(AppConstants.APP_DOMAIN)) {
+                      await controller
+                          .fetchMerchant(link: link)
+                          .then((isFetched) {
+                        if (isFetched) {
+                          Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+                              int.parse(Get.parameters['trnsType'])));
+                        }
+                      });
+                    } else {
+                      showMessageDialog(
+                          isError: true,
+                          isDismissible: true,
+                          onClose: () {},
+                          bodyContent: Text("Please scan a valid QR code",
+                              textAlign: TextAlign.center),
+                          footerContent: Text(
+                            'back'.tr,
+                            style: TextStyle(
+                                fontSize: Dimensions.FONT_SIZE_LARGE,
+                                color: BtnTextColor),
+                          ),
+                          footerBgColor: ErrorColor,
+                          footerWidgetOnTap: () {
+                            Get.back();
+                          });
+                    }
+                  });
                 },
                 child: SvgPicture.asset(
                   ImageConstants.scan_qr,

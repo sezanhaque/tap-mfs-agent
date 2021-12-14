@@ -145,8 +145,8 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
           ),
         ],
       );
-  
-  Widget merchantPaymentHeaderInfo(String recipientNumber) => Row(
+
+  Widget merchantPaymentHeaderInfo(TrnsController controller) => Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -157,7 +157,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
           ),
           SpaceHorizontalSmall(),
           Text(
-            recipientNumber,
+            controller.merchantNameController.text,
             style: TextStyle(
                 fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
           ),
@@ -184,7 +184,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
           : destributorPhoneNumberController.text);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {
-      return merchantPaymentHeaderInfo(payload['recipientNumber']);
+      return merchantPaymentHeaderInfo(controller);
     }
   }
 
@@ -241,6 +241,9 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
           } else if (int.parse(Get.parameters['trnsType']) ==
               TrnsType.Insurance.index) {
             sufficientBalanceCheck(controller.selectedCompany.code);
+          } else if (int.parse(Get.parameters['trnsType']) ==
+              TrnsType.MerchantPayment.index) {
+            sufficientBalanceCheck(code);
           } else {
             Get.toNamed(RouteHelper.getTrnsSubmitScreen(
                 int.parse(Get.parameters['trnsType'])));
@@ -346,6 +349,9 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.Insurance.index) {
       checkInputRange('INS');
+    } else if (int.parse(Get.parameters['trnsType']) ==
+        TrnsType.MerchantPayment.index) {
+      checkInputRange('MPAY');
     } else {
       Get.toNamed(RouteHelper.getTrnsSubmitScreen(
           int.parse(Get.parameters['trnsType'])));
