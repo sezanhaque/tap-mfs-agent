@@ -33,10 +33,21 @@ class _SideMenuState extends State<SideMenu> {
                   children: [
                     SizedBox(height: 50),
                     // SvgPicture.asset("assets/icons/tap_drawer_icon.svg"),
-                    SvgPicture.asset(
-                      ImageConstants.logo,
+
+                    Container(
                       height: 54.00,
+                      width: 54,
+                      decoration: BoxDecoration(
+                        color: Colors.red,
+                        image: DecorationImage(
+                            image: AssetImage(ImageConstants.logo_jpeg),
+                            fit: BoxFit.fitHeight),
+                      ),
                     ),
+                    // SvgPicture.asset(
+                    //   ImageConstants.logo,
+                    //   height: 54.00,
+                    // ),
                     SizedBox(height: 10),
                     Text(
                       userStatusController.getUserName(),

@@ -3,7 +3,8 @@ class ImageConstants {
   static const String home_solid = 'assets/icons/tap_home_solid.svg';
   static const String lock = 'assets/image/lock.png';
   static const String logo = 'assets/icons/ic_logo.svg';
-  static const String logo_tap = 'assets/image/tap_logo.png';
+  static const String logo_jpeg = 'assets/icons/ic_logo.jpeg';
+  static const String logo_tap = 'assets/image/tap_logo.jpeg';
   static const String logo_tap_gif = 'assets/logo/tap_logo_gif.gif';
 
   static const String logo_grameen = 'assets/image/grameen.png';
