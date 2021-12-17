@@ -45,7 +45,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.tap.agent"
+        applicationId "com.trustaxiatapay.agentapp"
         minSdkVersion 21
         targetSdkVersion 30
         versionCode flutterVersionCode.toInteger()
