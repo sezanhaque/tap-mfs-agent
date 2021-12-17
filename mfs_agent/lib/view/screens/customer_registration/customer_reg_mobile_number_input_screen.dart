@@ -1,21 +1,21 @@
+import 'package:agentapp/controller/customer_onboarding_controller.dart';
+import 'package:agentapp/helper/colors_utils.dart';
+import 'package:agentapp/helper/size_config.dart';
+import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/util/app_constants.dart';
+import 'package:agentapp/util/app_enums.dart';
+import 'package:agentapp/util/dimensions.dart';
+import 'package:agentapp/view/commonComponents/confirm_dialog.dart';
+import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
+import 'package:agentapp/view/commonComponents/custom_dialog.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
+import 'package:agentapp/view/commonComponents/footer_button.dart';
+import 'package:agentapp/view/commonComponents/shadowed_text_field.dart';
+import 'package:agentapp/view/screens/customer_registration/operator_selector_bottomsheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/helper/size_config.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/app_constants.dart';
-import 'package:mfs_agent/util/app_enums.dart';
-import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/view/commonComponents/confirm_dialog.dart';
-import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
-import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
-import 'package:mfs_agent/view/commonComponents/footer_button.dart';
-import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
-import 'package:mfs_agent/view/screens/customer_registration/operator_selector_bottomsheet.dart';
 
 class CustomerRegMobileNumberInputScreen extends StatelessWidget {
   CustomerRegMobileNumberInputScreen({Key key}) : super(key: key);
@@ -119,8 +119,8 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                                               Get.dialog(
                                                 ConfirmDialog(
                                                   text:
-                                                  'customer_registration_invalid_number'
-                                                      .tr,
+                                                      'customer_registration_invalid_number'
+                                                          .tr,
                                                 ),
                                               );
                                               break;
@@ -130,20 +130,25 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                                                   isError: false,
                                                   isDismissible: true,
                                                   bodyContent: Text(
-                                                    'customer_registered_without_ekyc'.tr,
+                                                    'customer_registered_without_ekyc'
+                                                        .tr,
                                                     textAlign: TextAlign.center,
                                                   ),
                                                   footerContent: Text(
                                                     'proceed'.tr,
                                                     style: TextStyle(
-                                                        fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+                                                        fontSize: Dimensions
+                                                            .FONT_SIZE_LARGE,
+                                                        color: BtnTextColor),
                                                   ),
                                                   footerBgColor: PrimaryColor,
-                                                  bodyIcon: "assets/icons/ic_alert.svg",
-                                                  footerWidgetOnTap: () => showOperatorSelectorBottomSheet(
-                                                    null,
-                                                    onboardController,
-                                                  ));
+                                                  bodyIcon:
+                                                      "assets/icons/ic_alert.svg",
+                                                  footerWidgetOnTap: () =>
+                                                      showOperatorSelectorBottomSheet(
+                                                        null,
+                                                        onboardController,
+                                                      ));
                                               break;
                                             case CustomerStatus.NewUser:
                                               showOperatorSelectorBottomSheet(

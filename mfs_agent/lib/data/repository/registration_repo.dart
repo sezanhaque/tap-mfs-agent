@@ -2,14 +2,14 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:agentapp/data/api/api_client.dart';
+import 'package:agentapp/models/nid_info_model.dart';
+import 'package:agentapp/models/reg_other_info_model.dart';
+import 'package:agentapp/util/app_constants.dart';
+import 'package:agentapp/util/date_time_util.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import 'package:mfs_agent/data/api/api_client.dart';
-import 'package:mfs_agent/models/nid_info_model.dart';
-import 'package:mfs_agent/models/reg_other_info_model.dart';
-import 'package:mfs_agent/util/app_constants.dart';
-import 'package:mfs_agent/util/date_time_util.dart';
 import 'package:path/path.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -66,8 +66,8 @@ class RegistrationRepo {
       'Content-Type': 'multipart/form-data',
     };
 
-    var uri =
-        Uri.parse('${AppConstants.BASE_URL}${AppConstants.AGENT_NID_UPLOAD_URI}');
+    var uri = Uri.parse(
+        '${AppConstants.BASE_URL}${AppConstants.AGENT_NID_UPLOAD_URI}');
 
     // create multipart request
     var request = new http.MultipartRequest("POST", uri);
@@ -342,7 +342,7 @@ class RegistrationRepo {
     }).toList();
   }
 
-  void setRegDone(bool isRegDone){
+  void setRegDone(bool isRegDone) {
     sharedPreferences.setBool(AppConstants.FIRST_REG_DONE, isRegDone);
   }
 }

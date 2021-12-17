@@ -1,12 +1,12 @@
+import 'package:agentapp/helper/colors_utils.dart';
+import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/util/image_constants.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import "package:get/get_utils/src/extensions/internacionalization.dart";
-import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 
 Widget InfoCell({String title, String text, enableCopy = false}) {
   return Expanded(

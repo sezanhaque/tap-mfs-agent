@@ -1,5 +1,5 @@
-import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/styles.dart';
+import 'package:agentapp/util/dimensions.dart';
+import 'package:agentapp/util/styles.dart';
 import 'package:flutter/material.dart';
 
 class CustomButton extends StatelessWidget {
@@ -10,14 +10,25 @@ class CustomButton extends StatelessWidget {
   final double height;
   final double width;
   final double fontSize;
-  CustomButton({this.onPressed, @required this.buttonText, this.transparent = false, this.margin, this.width, this.height, this.fontSize});
+  CustomButton(
+      {this.onPressed,
+      @required this.buttonText,
+      this.transparent = false,
+      this.margin,
+      this.width,
+      this.height,
+      this.fontSize});
 
   @override
   Widget build(BuildContext context) {
     final ButtonStyle _flatButtonStyle = TextButton.styleFrom(
-      backgroundColor: onPressed == null ? Theme.of(context).disabledColor : transparent
-          ? Colors.transparent : Theme.of(context).primaryColor,
-      minimumSize: Size(width != null ? width : 1170, height != null ? height : 50),
+      backgroundColor: onPressed == null
+          ? Theme.of(context).disabledColor
+          : transparent
+              ? Colors.transparent
+              : Theme.of(context).primaryColor,
+      minimumSize:
+          Size(width != null ? width : 1170, height != null ? height : 50),
       padding: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(5),
@@ -29,10 +40,15 @@ class CustomButton extends StatelessWidget {
       child: TextButton(
         onPressed: onPressed,
         style: _flatButtonStyle,
-        child: Text(buttonText ??'', textAlign: TextAlign.center, style: robotoBold.copyWith(
-          color: transparent ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
-          fontSize: fontSize != null ? fontSize : Dimensions.FONT_SIZE_LARGE,
-        )),
+        child: Text(buttonText ?? '',
+            textAlign: TextAlign.center,
+            style: robotoBold.copyWith(
+              color: transparent
+                  ? Theme.of(context).primaryColor
+                  : Theme.of(context).cardColor,
+              fontSize:
+                  fontSize != null ? fontSize : Dimensions.FONT_SIZE_LARGE,
+            )),
       ),
     );
   }

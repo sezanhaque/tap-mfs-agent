@@ -1,15 +1,15 @@
+import 'package:agentapp/helper/colors_utils.dart';
+import 'package:agentapp/helper/size_config.dart';
+import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/util/dimensions.dart';
+import 'package:agentapp/view/clonedWidgets/slide_to_confirm.dart';
+import 'package:agentapp/view/commonComponents/countdownTimer.dart';
+import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
+import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/helper/size_config.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/view/clonedWidgets/slide_to_confirm.dart';
-import 'package:mfs_agent/view/commonComponents/countdownTimer.dart';
-import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
-import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class TrnsOtpConfirmationScreen extends StatefulWidget {

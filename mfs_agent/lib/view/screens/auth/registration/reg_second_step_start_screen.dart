@@ -1,16 +1,16 @@
+import 'package:agentapp/controller/localization_controller.dart';
+import 'package:agentapp/helper/colors_utils.dart';
+import 'package:agentapp/helper/route_helper.dart';
+import 'package:agentapp/helper/size_config.dart';
+import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/util/image_constants.dart';
+import 'package:agentapp/view/commonComponents/bottom_widget.dart';
+import 'package:agentapp/view/commonComponents/custom_raised_button.dart';
+import 'package:agentapp/view/commonComponents/footer_button.dart';
+import 'package:agentapp/view/commonComponents/icon_text.dart';
+import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/controller/localization_controller.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/helper/route_helper.dart';
-import 'package:mfs_agent/helper/size_config.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
-import 'package:mfs_agent/view/commonComponents/custom_raised_button.dart';
-import 'package:mfs_agent/view/commonComponents/footer_button.dart';
-import 'package:mfs_agent/view/commonComponents/icon_text.dart';
-import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
 class RegSecondStepStartScreen extends StatelessWidget {
   RegSecondStepStartScreen({Key key}) : super(key: key);

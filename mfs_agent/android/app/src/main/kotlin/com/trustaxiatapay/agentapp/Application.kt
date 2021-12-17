@@ -1,4 +1,4 @@
-package com.tap.mfs_agent
+package com.trustaxiatapay.agentapp
 
 import io.flutter.app.FlutterApplication
 import io.flutter.plugin.common.PluginRegistry

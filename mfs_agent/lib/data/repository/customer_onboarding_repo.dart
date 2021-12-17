@@ -2,14 +2,14 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:agentapp/data/api/api_client.dart';
+import 'package:agentapp/models/nid_info_model.dart';
+import 'package:agentapp/util/app_constants.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:http/http.dart' as http;
-import 'package:mfs_agent/data/api/api_client.dart';
-import 'package:mfs_agent/models/nid_info_model.dart';
-import 'package:mfs_agent/util/app_constants.dart';
 import 'package:path/path.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -247,8 +247,7 @@ class CustomerOnboardingRepo {
   }
 
   List<DropdownMenuItem<String>> getOccupationList() {
-    List<String> occupationValues =
-    [
+    List<String> occupationValues = [
       "Farmer",
       "Businessman",
       "Self Employed",

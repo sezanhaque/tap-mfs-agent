@@ -1,8 +1,8 @@
+import 'package:agentapp/helper/colors_utils.dart';
+import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/util/dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/dimensions.dart';
 
 void showCustomSnackBar(String message, {bool isError = true}) {
   if (message == null || message.isBlank) message = " ";

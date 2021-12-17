@@ -1,13 +1,13 @@
+import 'package:agentapp/controller/localization_controller.dart';
+import 'package:agentapp/data/model/response/language_model.dart';
+import 'package:agentapp/util/image_constants.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/controller/localization_controller.dart';
-import 'package:mfs_agent/data/model/response/language_model.dart';
-import 'package:mfs_agent/util/image_constants.dart';
 
 enum APP_MODE { MOCK, STAGING, PRODUCTION }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.STAGING;
-  static const String APP_NAME = 'tap Agent';
+  static const APP_MODE app_mode = APP_MODE.PRODUCTION;
+  static const String APP_NAME = 'trustaxiatapay Agent';
 
   static String BASE_URL = app_mode == APP_MODE.MOCK
       ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
@@ -92,7 +92,7 @@ class AppConstants {
   static const String USER_NUMBER = 'user_number';
   static const String NOTIFICATION = 'notification';
   static const String SEARCH_HISTORY = 'search_history';
-  static const String TOPIC = 'mfs_agent';
+  static const String TOPIC = 'agentapp';
   static const String ZONE_ID = 'zoneId';
 
   static const String REGISTRATION_SERVICE_NAME = "REGISTRATION";

@@ -1,7 +1,7 @@
+import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/util/dimensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/dimensions.dart';
 
 class AmountTag extends StatelessWidget {
   final int amount;

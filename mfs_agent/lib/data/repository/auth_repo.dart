@@ -2,6 +2,9 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:agentapp/data/api/api_client.dart';
+import 'package:agentapp/data/model/response/profile_model.dart';
+import 'package:agentapp/util/app_constants.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
@@ -9,9 +12,6 @@ import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:mfs_agent/data/api/api_client.dart';
-import 'package:mfs_agent/data/model/response/profile_model.dart';
-import 'package:mfs_agent/util/app_constants.dart';
 import 'package:path/path.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

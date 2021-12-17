@@ -1,17 +1,17 @@
+import 'package:agentapp/controller/pin_change_controller.dart';
+import 'package:agentapp/helper/size_config.dart';
+import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/util/image_constants.dart';
+import 'package:agentapp/view/commonComponents/bottom_widget.dart';
+import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
+import 'package:agentapp/view/commonComponents/footer_button.dart';
+import 'package:agentapp/view/commonComponents/shadowed_text_field.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
-import 'package:mfs_agent/controller/pin_change_controller.dart';
-import 'package:mfs_agent/helper/size_config.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
-import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
-import 'package:mfs_agent/view/commonComponents/footer_button.dart';
-import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
 
 enum PinType { CurrentPin, NewPin, ConfirmNewPin }
 
@@ -65,21 +65,21 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
 
   String newPinValidator(val) {
     String result = pinValidator(val);
-    if(result==null){
-      if(currentPinController.text.trim() != ''&&
-          newPinController.text==currentPinController.text){
-          return "new_pin_not_old_pin".tr;
+    if (result == null) {
+      if (currentPinController.text.trim() != '' &&
+          newPinController.text == currentPinController.text) {
+        return "new_pin_not_old_pin".tr;
       }
       String pattern = r'(\d)\1{3}';
       // r'\+?(88)?0?1[3456789][0-9]{8}\b';
       RegExp regExp = new RegExp(pattern);
-      if(regExp.hasMatch(val)){
+      if (regExp.hasMatch(val)) {
         return "enter_non_same_digits_pin".tr;
       }
-      if("0123456789".contains(val)||"9876543210".contains(val)){
+      if ("0123456789".contains(val) || "9876543210".contains(val)) {
         return "enter_non_series_digits_pin".tr;
       }
-      if(val==val.split('').reversed.join()){
+      if (val == val.split('').reversed.join()) {
         return "enter_non_palindrome_digits_pin".tr;
       }
     }

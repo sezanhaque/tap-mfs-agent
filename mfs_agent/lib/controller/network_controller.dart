@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/util/image_constants.dart';
+import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:connectivity/connectivity.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class InternetController extends GetxController {

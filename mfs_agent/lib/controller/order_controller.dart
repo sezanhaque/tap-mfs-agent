@@ -1,11 +1,11 @@
+import 'package:agentapp/data/api/api_checker.dart';
+import 'package:agentapp/data/model/body/update_status_body.dart';
+import 'package:agentapp/data/model/response/order_details_model.dart';
+import 'package:agentapp/data/model/response/order_model.dart';
+import 'package:agentapp/data/repository/order_repo.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/data/api/api_checker.dart';
-import 'package:mfs_agent/data/model/body/update_status_body.dart';
-import 'package:mfs_agent/data/model/response/order_details_model.dart';
-import 'package:mfs_agent/data/model/response/order_model.dart';
-import 'package:mfs_agent/data/repository/order_repo.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 
 class OrderController extends GetxController implements GetxService {
   final OrderRepo orderRepo;

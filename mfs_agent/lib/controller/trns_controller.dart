@@ -1,25 +1,25 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:agentapp/data/model/body/dpdc_postpaid_body.dart';
+import 'package:agentapp/data/model/response/nid_service_model.dart';
+import 'package:agentapp/data/model/response/response_model.dart';
+import 'package:agentapp/data/repository/trns_repo.dart';
+import 'package:agentapp/helper/colors_utils.dart';
+import 'package:agentapp/helper/route_helper.dart';
+import 'package:agentapp/models/companyModel.dart';
+import 'package:agentapp/models/fees_and_charges_model.dart';
+import 'package:agentapp/models/utilityModel.dart';
+import 'package:agentapp/util/app_constants.dart';
+import 'package:agentapp/util/dimensions.dart';
+import 'package:agentapp/util/image_constants.dart';
+import 'package:agentapp/view/commonComponents/custom_dialog.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
+import 'package:agentapp/view/screens/transactions/trns_helper.dart';
+import 'package:agentapp/view/screens/transactions/trns_submit_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/data/model/body/dpdc_postpaid_body.dart';
-import 'package:mfs_agent/data/model/response/nid_service_model.dart';
-import 'package:mfs_agent/data/model/response/response_model.dart';
-import 'package:mfs_agent/data/repository/trns_repo.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/helper/route_helper.dart';
-import 'package:mfs_agent/models/companyModel.dart';
-import 'package:mfs_agent/models/fees_and_charges_model.dart';
-import 'package:mfs_agent/models/utilityModel.dart';
-import 'package:mfs_agent/util/app_constants.dart';
-import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
-import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
-import 'package:mfs_agent/view/screens/transactions/trns_submit_screen.dart';
 
 class TrnsController extends GetxController implements GetxService {
   final TrnsRepo trnsRepo;
@@ -904,14 +904,12 @@ class TrnsController extends GetxController implements GetxService {
         amountTextController.text = (response.body["billAmount"]);
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
             int.parse(Get.parameters['trnsType'])));
-      }
-      else if(response.body["billAmount"].contains("\"\""))
-      {
+      } else if (response.body["billAmount"].contains("\"\"")) {
         showMessageDialog(
             onClose: () => Get.back(),
             isError: true,
             bodyContent:
-            Text('invalid_dpdc_details'.tr, textAlign: TextAlign.center),
+                Text('invalid_dpdc_details'.tr, textAlign: TextAlign.center),
             footerContent: Text(
               'try_again'.tr,
               style: TextStyle(
@@ -919,8 +917,7 @@ class TrnsController extends GetxController implements GetxService {
             ),
             footerBgColor: ErrorColor,
             footerWidgetOnTap: () => Get.back());
-      }
-      else {
+      } else {
         showMessageDialog(
             isDismissible: true,
             isError: false,

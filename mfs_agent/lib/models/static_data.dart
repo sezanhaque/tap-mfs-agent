@@ -1,5 +1,5 @@
-import 'package:mfs_agent/models/mobile_operator.dart';
-import 'package:mfs_agent/util/image_constants.dart';
+import 'package:agentapp/models/mobile_operator.dart';
+import 'package:agentapp/util/image_constants.dart';
 
 List<MobileOperator> operators = [
   new MobileOperator(

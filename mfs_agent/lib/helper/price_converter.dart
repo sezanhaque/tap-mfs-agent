@@ -1,12 +1,13 @@
-import 'package:mfs_agent/controller/splash_controller.dart';
+import 'package:agentapp/controller/splash_controller.dart';
 import 'package:get/get.dart';
 
 class PriceConverter {
-  static String convertPrice(double price, {double discount, String discountType, int asFixed = 2}) {
-    if(discount != null && discountType != null){
-      if(discountType == 'amount') {
+  static String convertPrice(double price,
+      {double discount, String discountType, int asFixed = 2}) {
+    if (discount != null && discountType != null) {
+      if (discountType == 'amount') {
         price = price - discount;
-      }else if(discountType == 'percent') {
+      } else if (discountType == 'percent') {
         price = price - ((discount / 100) * price);
       }
     }
@@ -14,26 +15,29 @@ class PriceConverter {
         '${(price).toStringAsFixed(asFixed).replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},')}';
   }
 
-  static double convertWithDiscount(double price, double discount, String discountType) {
-    if(discountType == 'amount') {
+  static double convertWithDiscount(
+      double price, double discount, String discountType) {
+    if (discountType == 'amount') {
       price = price - discount;
-    }else if(discountType == 'percent') {
+    } else if (discountType == 'percent') {
       price = price - ((discount / 100) * price);
     }
     return price;
   }
 
-  static double calculation(double amount, double discount, String type, int quantity) {
+  static double calculation(
+      double amount, double discount, String type, int quantity) {
     double calculatedAmount = 0;
-    if(type == 'amount') {
+    if (type == 'amount') {
       calculatedAmount = discount * quantity;
-    }else if(type == 'percent') {
+    } else if (type == 'percent') {
       calculatedAmount = (discount / 100) * (amount * quantity);
     }
     return calculatedAmount;
   }
 
-  static String percentageCalculation(String price, String discount, String discountType) {
+  static String percentageCalculation(
+      String price, String discount, String discountType) {
     return '$discount${discountType == 'percent' ? '%' : Get.find<SplashController>().configModel.currencySymbol} OFF';
   }
 }

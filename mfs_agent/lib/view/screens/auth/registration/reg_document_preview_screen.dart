@@ -1,12 +1,12 @@
+import 'package:agentapp/controller/registration_controller.dart';
+import 'package:agentapp/helper/colors_utils.dart';
+import 'package:agentapp/helper/size_config.dart';
+import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/util/app_constants.dart';
+import 'package:agentapp/view/commonComponents/custom_icon_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
-import 'package:mfs_agent/controller/registration_controller.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/helper/size_config.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/app_constants.dart';
-import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
 
 class RegDocumentCameraPreviewScreen extends StatefulWidget {
   RegDocumentCameraPreviewScreen({

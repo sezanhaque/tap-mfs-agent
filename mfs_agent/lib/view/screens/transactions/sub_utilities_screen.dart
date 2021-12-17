@@ -1,21 +1,21 @@
+import 'package:agentapp/controller/trns_controller.dart';
+import 'package:agentapp/helper/colors_utils.dart';
+import 'package:agentapp/helper/route_helper.dart';
+import 'package:agentapp/helper/size_config.dart';
+import 'package:agentapp/helper/system_utils.dart';
+import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/models/companyModel.dart';
+import 'package:agentapp/util/dimensions.dart';
+import 'package:agentapp/util/styles.dart';
+import 'package:agentapp/view/commonComponents/card.dart';
+import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
+import 'package:agentapp/view/commonComponents/custom_dialog.dart';
+import 'package:agentapp/view/commonComponents/header_underlined.dart';
+import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/controller/trns_controller.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/helper/route_helper.dart';
-import 'package:mfs_agent/helper/size_config.dart';
-import 'package:mfs_agent/helper/system_utils.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/models/companyModel.dart';
-import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/styles.dart';
-import 'package:mfs_agent/view/commonComponents/card.dart';
-import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
-import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
-import 'package:mfs_agent/view/commonComponents/header_underlined.dart';
-import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
 class SubUtilitiesScreen extends StatelessWidget {
   void cardOnTap(CompanyModel company, TrnsController controller) {
@@ -49,7 +49,7 @@ class SubUtilitiesScreen extends StatelessWidget {
                 fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
           ),
           footerBgColor: PrimaryColor,
-            bodyIcon: "assets/icons/ic_coming_soon.svg",
+          bodyIcon: "assets/icons/ic_coming_soon.svg",
           footerWidgetOnTap: () {
             Get.back();
           });

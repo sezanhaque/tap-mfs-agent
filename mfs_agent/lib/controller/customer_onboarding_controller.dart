@@ -1,19 +1,19 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:agentapp/data/api/api_checker.dart';
+import 'package:agentapp/data/model/response/response_model.dart';
+import 'package:agentapp/data/repository/customer_onboarding_repo.dart';
+import 'package:agentapp/models/nid_info_model.dart';
+import 'package:agentapp/models/reg_other_info_model.dart';
+import 'package:agentapp/util/app_constants.dart';
+import 'package:agentapp/util/app_enums.dart';
+import 'package:agentapp/util/date_time_util.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
-import 'package:mfs_agent/data/api/api_checker.dart';
-import 'package:mfs_agent/data/model/response/response_model.dart';
-import 'package:mfs_agent/data/repository/customer_onboarding_repo.dart';
-import 'package:mfs_agent/models/nid_info_model.dart';
-import 'package:mfs_agent/models/reg_other_info_model.dart';
-import 'package:mfs_agent/util/app_constants.dart';
-import 'package:mfs_agent/util/app_enums.dart';
-import 'package:mfs_agent/util/date_time_util.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CustomerOnboardingController extends GetxController

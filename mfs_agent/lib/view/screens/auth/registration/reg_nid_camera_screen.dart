@@ -1,5 +1,13 @@
 import 'dart:io';
 
+import 'package:agentapp/controller/registration_controller.dart';
+import 'package:agentapp/helper/route_helper.dart';
+import 'package:agentapp/helper/size_config.dart';
+import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/util/app_constants.dart';
+import 'package:agentapp/util/image_util.dart';
+import 'package:agentapp/view/commonComponents/custom_icon_button.dart';
+import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_native_image/flutter_native_image.dart';
@@ -8,14 +16,6 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:image/image.dart' as img;
-import 'package:mfs_agent/controller/registration_controller.dart';
-import 'package:mfs_agent/helper/route_helper.dart';
-import 'package:mfs_agent/helper/size_config.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/app_constants.dart';
-import 'package:mfs_agent/util/image_util.dart';
-import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
-import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
 class RegNidCameraScreen extends StatefulWidget {
   RegNidCameraScreen({Key key, this.imageType}) : super(key: key);
@@ -248,7 +248,6 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
   captureImage(RegistrationController regController) {
     regController.isCameraInProcess.value = true;
     _controller.takePicture().then((file) async {
-
       //we need height and width of the image, that is why we convert it to a
       // image object from file
       final bytes = await File(file.path).readAsBytes();

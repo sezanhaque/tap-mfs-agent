@@ -1,9 +1,7 @@
+import 'package:agentapp/data/model/response/response_model.dart';
+import 'package:agentapp/data/repository/home_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/data/model/response/response_model.dart';
-import 'package:mfs_agent/data/repository/home_repo.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 
 class HomeController extends GetxController implements GetxService {
   final HomeRepo homeRepo;

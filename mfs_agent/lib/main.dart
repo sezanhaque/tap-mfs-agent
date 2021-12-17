@@ -1,5 +1,14 @@
 import 'dart:async';
 
+import 'package:agentapp/controller/customer_onboarding_controller.dart';
+import 'package:agentapp/controller/localization_controller.dart';
+import 'package:agentapp/controller/network_controller.dart';
+import 'package:agentapp/controller/registration_controller.dart';
+import 'package:agentapp/controller/theme_controller.dart';
+import 'package:agentapp/helper/notification_helper.dart';
+import 'package:agentapp/helper/route_helper.dart';
+import 'package:agentapp/util/app_constants.dart';
+import 'package:agentapp/util/messages.dart';
 import 'package:camera/camera.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -7,15 +16,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/controller/network_controller.dart';
-import 'package:mfs_agent/controller/customer_onboarding_controller.dart';
-import 'package:mfs_agent/controller/localization_controller.dart';
-import 'package:mfs_agent/controller/registration_controller.dart';
-import 'package:mfs_agent/controller/theme_controller.dart';
-import 'package:mfs_agent/helper/notification_helper.dart';
-import 'package:mfs_agent/helper/route_helper.dart';
-import 'package:mfs_agent/util/app_constants.dart';
-import 'package:mfs_agent/util/messages.dart';
 import 'package:url_strategy/url_strategy.dart';
 
 import 'helper/get_di.dart' as di;

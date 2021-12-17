@@ -1,6 +1,6 @@
+import 'package:agentapp/helper/size_config.dart';
+import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:flutter/material.dart';
-import 'package:mfs_agent/helper/size_config.dart';
-import 'package:mfs_agent/view/commonComponents/title_text.dart';
 import 'package:get/get.dart';
 
 class TopAlert extends StatelessWidget {

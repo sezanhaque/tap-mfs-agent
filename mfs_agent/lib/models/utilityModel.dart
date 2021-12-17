@@ -1,4 +1,4 @@
-import 'package:mfs_agent/models/companyModel.dart';
+import 'package:agentapp/models/companyModel.dart';
 
 class UtilityModel {
   int categoryId;
@@ -15,7 +15,9 @@ class UtilityModel {
     categoryId = json['categoryId'];
     categoryTitle = json['categoryTitle'];
     categoryIconSource = json['categoryIconSource'];
-    itemList = json['itemList']==null? []: List<CompanyModel>.from(
-        json['itemList'].map((item) => new CompanyModel.fromJson(item)));
+    itemList = json['itemList'] == null
+        ? []
+        : List<CompanyModel>.from(
+            json['itemList'].map((item) => new CompanyModel.fromJson(item)));
   }
 }

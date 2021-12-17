@@ -1,17 +1,17 @@
+import 'package:agentapp/controller/statement_controller.dart';
+import 'package:agentapp/helper/colors_utils.dart';
+import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/models/statement_model.dart';
+import 'package:agentapp/util/dimensions.dart';
+import 'package:agentapp/util/image_constants.dart';
+import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:mfs_agent/controller/statement_controller.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/models/statement_model.dart';
-import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 
 class StatementPage extends StatelessWidget {
   StatementPage({Key key}) : super(key: key);

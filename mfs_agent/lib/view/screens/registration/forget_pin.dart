@@ -1,14 +1,14 @@
+import 'package:agentapp/controller/localization_controller.dart';
+import 'package:agentapp/helper/colors_utils.dart';
+import 'package:agentapp/helper/size_config.dart';
+import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/util/app_constants.dart';
+import 'package:agentapp/util/image_constants.dart';
+import 'package:agentapp/view/commonComponents/custom_raised_button.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
+import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/controller/localization_controller.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/helper/size_config.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/app_constants.dart';
-import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/view/commonComponents/custom_raised_button.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
-import 'package:mfs_agent/view/commonComponents/title_text.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ForgetPin extends StatelessWidget {
@@ -84,7 +84,7 @@ class ForgetPin extends StatelessWidget {
                   ),
                   TitleText(
                     text:
-                        'Don\'t worry, we\'ve got your back! Just call our helpline using the mobile number you have registered on your tap account. ',
+                        'Don\'t worry, we\'ve got your back! Just call our helpline using the mobile number you have registered on your trustaxiatapay account. ',
                     fontSize: 14,
                   ),
                   SizedBox(

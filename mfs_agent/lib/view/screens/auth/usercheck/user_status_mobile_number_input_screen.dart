@@ -1,16 +1,16 @@
+import 'package:agentapp/controller/user_status_controller.dart';
+import 'package:agentapp/helper/size_config.dart';
+import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/util/app_constants.dart';
+import 'package:agentapp/view/commonComponents/confirm_dialog.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
+import 'package:agentapp/view/commonComponents/footer_button.dart';
+import 'package:agentapp/view/commonComponents/shadowed_text_field.dart';
+import 'package:agentapp/view/screens/customer_registration/operator_selector_bottomsheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/controller/user_status_controller.dart';
-import 'package:mfs_agent/helper/size_config.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/app_constants.dart';
-import 'package:mfs_agent/view/commonComponents/confirm_dialog.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
-import 'package:mfs_agent/view/commonComponents/footer_button.dart';
-import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
-import 'package:mfs_agent/view/screens/customer_registration/operator_selector_bottomsheet.dart';
 
 class UserStatusMobileNumberInputScreen extends StatelessWidget {
   UserStatusMobileNumberInputScreen({Key key}) : super(key: key);

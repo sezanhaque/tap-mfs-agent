@@ -1,7 +1,7 @@
+import 'package:agentapp/helper/colors_utils.dart';
+import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
 import 'custom_icon_button.dart';
 

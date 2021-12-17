@@ -1,4 +1,4 @@
-package com.example.mfs_agent
+package com.example.agentapp
 
 import io.flutter.embedding.android.FlutterActivity
 

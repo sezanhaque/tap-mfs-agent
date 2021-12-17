@@ -1,10 +1,10 @@
 import 'dart:async';
 
+import 'package:agentapp/helper/colors_utils.dart';
+import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/util/dimensions.dart';
 import 'package:flutter/material.dart';
 import "package:get/get_utils/src/extensions/internacionalization.dart";
-import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/dimensions.dart';
 
 class CountdownTimer extends StatefulWidget {
   CountdownTimer({Key key, this.onComplete, this.startFrom}) : super(key: key);

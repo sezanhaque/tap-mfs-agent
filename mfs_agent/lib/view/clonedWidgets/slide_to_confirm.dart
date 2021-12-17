@@ -1,6 +1,6 @@
+import 'package:agentapp/helper/colors_utils.dart';
+import 'package:agentapp/util/dimensions.dart';
 import 'package:flutter/material.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/util/dimensions.dart';
 
 class ConfirmationSlider extends StatefulWidget {
   /// Height of the slider. Defaults to 70.

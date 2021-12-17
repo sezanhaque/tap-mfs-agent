@@ -1,6 +1,6 @@
+import 'package:agentapp/data/repository/statement_repo.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/data/repository/statement_repo.dart';
 
 class StatementController extends GetxController implements GetxService {
   final StatementRepo statementRepo;

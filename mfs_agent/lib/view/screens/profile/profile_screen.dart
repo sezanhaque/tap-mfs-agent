@@ -1,16 +1,16 @@
+import 'package:agentapp/controller/auth_controller.dart';
+import 'package:agentapp/controller/splash_controller.dart';
+import 'package:agentapp/controller/theme_controller.dart';
+import 'package:agentapp/helper/route_helper.dart';
+import 'package:agentapp/util/dimensions.dart';
+import 'package:agentapp/util/image_constants.dart';
+import 'package:agentapp/util/styles.dart';
+import 'package:agentapp/view/commonComponents/confirmation_dialog.dart';
+import 'package:agentapp/view/screens/profile/widget/profile_bg_widget.dart';
+import 'package:agentapp/view/screens/profile/widget/profile_button.dart';
+import 'package:agentapp/view/screens/profile/widget/profile_card.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/controller/auth_controller.dart';
-import 'package:mfs_agent/controller/splash_controller.dart';
-import 'package:mfs_agent/controller/theme_controller.dart';
-import 'package:mfs_agent/helper/route_helper.dart';
-import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/util/styles.dart';
-import 'package:mfs_agent/view/commonComponents/confirmation_dialog.dart';
-import 'package:mfs_agent/view/screens/profile/widget/profile_bg_widget.dart';
-import 'package:mfs_agent/view/screens/profile/widget/profile_button.dart';
-import 'package:mfs_agent/view/screens/profile/widget/profile_card.dart';
 
 class ProfileScreen extends StatelessWidget {
   @override

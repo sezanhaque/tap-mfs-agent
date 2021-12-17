@@ -1,6 +1,6 @@
+import 'package:agentapp/helper/ui_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
 
 class SvgIcon extends StatelessWidget {
   final String iconpath;

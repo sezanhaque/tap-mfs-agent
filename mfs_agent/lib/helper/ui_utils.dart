@@ -1,5 +1,5 @@
+import 'package:agentapp/util/dimensions.dart';
 import 'package:flutter/material.dart';
-import 'package:mfs_agent/util/dimensions.dart';
 
 const double AppLeftPadding = 20.0;
 const double AppRightPadding = 20.0;

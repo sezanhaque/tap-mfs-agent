@@ -1,10 +1,10 @@
+import 'package:agentapp/controller/user_status_controller.dart';
+import 'package:agentapp/data/repository/menu_repo.dart';
+import 'package:agentapp/helper/colors_utils.dart';
+import 'package:agentapp/util/dimensions.dart';
+import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/controller/user_status_controller.dart';
-import 'package:mfs_agent/data/repository/menu_repo.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PinChangeController extends GetxController implements GetxService {

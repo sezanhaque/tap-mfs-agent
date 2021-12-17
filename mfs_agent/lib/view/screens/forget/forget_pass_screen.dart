@@ -1,13 +1,13 @@
+import 'package:agentapp/controller/auth_controller.dart';
+import 'package:agentapp/util/dimensions.dart';
+import 'package:agentapp/util/image_constants.dart';
+import 'package:agentapp/util/styles.dart';
+import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
+import 'package:agentapp/view/commonComponents/custom_button.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
+import 'package:agentapp/view/commonComponents/custom_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/controller/auth_controller.dart';
-import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/util/styles.dart';
-import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
-import 'package:mfs_agent/view/commonComponents/custom_button.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
-import 'package:mfs_agent/view/commonComponents/custom_text_field.dart';
 
 class ForgetPassScreen extends StatelessWidget {
   final TextEditingController _numberController = TextEditingController();

@@ -1,12 +1,12 @@
 import 'dart:ui';
 
+import 'package:agentapp/helper/size_config.dart';
+import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/util/dimensions.dart';
+import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:mfs_agent/helper/size_config.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/view/commonComponents/title_text.dart';
 
 class GridCardUnit extends StatelessWidget {
   final Color color;

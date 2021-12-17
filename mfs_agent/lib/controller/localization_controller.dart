@@ -1,7 +1,7 @@
+import 'package:agentapp/util/app_constants.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/util/app_constants.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LocalizationController extends GetxController {

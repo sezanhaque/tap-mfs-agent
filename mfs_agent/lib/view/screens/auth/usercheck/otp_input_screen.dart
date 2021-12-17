@@ -1,17 +1,17 @@
 import 'dart:async';
 
+import 'package:agentapp/controller/user_status_controller.dart';
+import 'package:agentapp/helper/colors_utils.dart';
+import 'package:agentapp/helper/route_helper.dart';
+import 'package:agentapp/helper/size_config.dart';
+import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/view/commonComponents/custom_icon_button.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
+import 'package:agentapp/view/commonComponents/footer_button.dart';
+import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/controller/user_status_controller.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/helper/route_helper.dart';
-import 'package:mfs_agent/helper/size_config.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/view/commonComponents/custom_icon_button.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
-import 'package:mfs_agent/view/commonComponents/footer_button.dart';
-import 'package:mfs_agent/view/commonComponents/title_text.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:telephony/telephony.dart';
 
@@ -96,13 +96,13 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
   }
 
   String filterOptCode(String message) {
-  String pattern = "(|^)\\d{6}";
-  RegExp regExp = new RegExp(pattern);
-  if (regExp.hasMatch(message)) {
-  return regExp.firstMatch(message)?.group(0);
+    String pattern = "(|^)\\d{6}";
+    RegExp regExp = new RegExp(pattern);
+    if (regExp.hasMatch(message)) {
+      return regExp.firstMatch(message)?.group(0);
+    }
+    return "";
   }
-  return "";
-}
 
   @override
   Widget build(BuildContext context) {

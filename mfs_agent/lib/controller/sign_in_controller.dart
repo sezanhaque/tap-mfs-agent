@@ -1,8 +1,8 @@
+import 'package:agentapp/data/model/response/response_model.dart';
+import 'package:agentapp/data/repository/sign_in_repo.dart';
+import 'package:agentapp/util/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/data/model/response/response_model.dart';
-import 'package:mfs_agent/data/repository/sign_in_repo.dart';
-import 'package:mfs_agent/util/app_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SignInController extends GetxController implements GetxService {
@@ -39,7 +39,9 @@ class SignInController extends GetxController implements GetxService {
             ResponseModel(true, response?.body["message"] ?? 'Successful');
       else
         responseModel = ResponseModel(
-            false, response?.body["message"] ?? 'No Agent Found!'/*'Agent not verified. Please contact customer care.'*/);
+            false,
+            response?.body["message"] ??
+                'No Agent Found!' /*'Agent not verified. Please contact customer care.'*/);
     } else {
       responseModel = ResponseModel(false, response.statusText ?? "Failed!");
     }
@@ -118,8 +120,11 @@ class SignInController extends GetxController implements GetxService {
   }
 
   bool shouldAllowLogin(String userStatus, String verificationStatus) {
-    return userStatus == AppConstants.USER_STATUS_PRESENT/* &&
-        (verificationStatus == null || verificationStatus == "null")*/;
+    return userStatus ==
+            AppConstants
+                .USER_STATUS_PRESENT /* &&
+        (verificationStatus == null || verificationStatus == "null")*/
+        ;
   }
 
   Future<bool> clearSharedData() async {

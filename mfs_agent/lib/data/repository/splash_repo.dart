@@ -1,7 +1,7 @@
+import 'package:agentapp/data/api/api_client.dart';
+import 'package:agentapp/util/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/data/api/api_client.dart';
-import 'package:mfs_agent/util/app_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SplashRepo {

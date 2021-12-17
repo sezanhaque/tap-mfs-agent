@@ -1,13 +1,13 @@
+import 'package:agentapp/controller/notification_controller.dart';
+import 'package:agentapp/controller/splash_controller.dart';
+import 'package:agentapp/helper/date_converter.dart';
+import 'package:agentapp/util/dimensions.dart';
+import 'package:agentapp/util/image_constants.dart';
+import 'package:agentapp/util/styles.dart';
+import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
+import 'package:agentapp/view/screens/notification/widget/notification_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/controller/notification_controller.dart';
-import 'package:mfs_agent/controller/splash_controller.dart';
-import 'package:mfs_agent/helper/date_converter.dart';
-import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/util/styles.dart';
-import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
-import 'package:mfs_agent/view/screens/notification/widget/notification_dialog.dart';
 
 class NotificationScreen extends StatelessWidget {
   @override

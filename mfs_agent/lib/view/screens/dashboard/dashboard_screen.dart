@@ -1,10 +1,9 @@
+import 'package:agentapp/view/screens/home/home_screen.dart';
+import 'package:agentapp/view/screens/home/statement_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/view/screens/home/Offer.dart';
-import 'package:mfs_agent/view/screens/home/home_screen.dart';
-import 'package:mfs_agent/view/screens/home/statement_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   final int pageIndex;

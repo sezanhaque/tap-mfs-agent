@@ -1,5 +1,5 @@
-import 'package:mfs_agent/data/api/api_client.dart';
-import 'package:mfs_agent/util/app_constants.dart';
+import 'package:agentapp/data/api/api_client.dart';
+import 'package:agentapp/util/app_constants.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -7,10 +7,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 class NotificationRepo {
   final ApiClient apiClient;
   final SharedPreferences sharedPreferences;
-  NotificationRepo({@required this.apiClient, @required this.sharedPreferences});
+  NotificationRepo(
+      {@required this.apiClient, @required this.sharedPreferences});
 
   Future<Response> getNotificationList() async {
-    return await apiClient.getData('${AppConstants.NOTIFICATION_URI}${getUserToken()}');
+    return await apiClient
+        .getData('${AppConstants.NOTIFICATION_URI}${getUserToken()}');
   }
 
   String getUserToken() {

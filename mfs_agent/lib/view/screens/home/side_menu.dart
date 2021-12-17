@@ -1,11 +1,11 @@
+import 'package:agentapp/controller/localization_controller.dart';
+import 'package:agentapp/controller/user_status_controller.dart';
+import 'package:agentapp/helper/route_helper.dart';
+import 'package:agentapp/util/image_constants.dart';
+import 'package:agentapp/view/screens/home/side_menu_list_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/controller/localization_controller.dart';
-import 'package:mfs_agent/controller/user_status_controller.dart';
-import 'package:mfs_agent/helper/route_helper.dart';
-import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/view/screens/home/side_menu_list_item.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class SideMenu extends StatefulWidget {

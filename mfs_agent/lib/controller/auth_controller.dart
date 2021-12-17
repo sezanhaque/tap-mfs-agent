@@ -1,14 +1,14 @@
 import 'dart:convert';
 
+import 'package:agentapp/data/api/api_checker.dart';
+import 'package:agentapp/data/model/response/profile_model.dart';
+import 'package:agentapp/data/model/response/response_model.dart';
+import 'package:agentapp/data/repository/auth_repo.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
-import 'package:mfs_agent/data/api/api_checker.dart';
-import 'package:mfs_agent/data/model/response/profile_model.dart';
-import 'package:mfs_agent/data/model/response/response_model.dart';
-import 'package:mfs_agent/data/repository/auth_repo.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 
 class AuthController extends GetxController implements GetxService {
   final AuthRepo authRepo;

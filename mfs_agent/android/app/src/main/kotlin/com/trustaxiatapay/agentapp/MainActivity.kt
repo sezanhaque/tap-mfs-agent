@@ -1,4 +1,4 @@
-package com.tap.mfs_agent
+package com.trustaxiatapay.agentapp
 
 import io.flutter.embedding.android.FlutterActivity
 
