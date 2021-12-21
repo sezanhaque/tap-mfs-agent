@@ -28,6 +28,8 @@ class AppConstants {
   static String CUSOMER_REG_TERMS_BN =
       "https://api.bdkepler.com/agent-customer-acquisition-terms-and-conditions-bn.html";
 
+  static String APP_DOMAIN = "https://api.bdkepler.com/";
+
   static const String REG_USER_PRESENCE_CHECK_URI =
       "/user_presence?userNumber=";
   static const String GENERATE_OTP_URI = "/generate-otp";

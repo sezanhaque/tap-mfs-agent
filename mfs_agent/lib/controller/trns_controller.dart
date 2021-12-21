@@ -12,6 +12,7 @@ import 'package:mfs_agent/helper/colors_utils.dart';
 import 'package:mfs_agent/helper/route_helper.dart';
 import 'package:mfs_agent/models/companyModel.dart';
 import 'package:mfs_agent/models/fees_and_charges_model.dart';
+import 'package:mfs_agent/models/merchant_model.dart';
 import 'package:mfs_agent/models/utilityModel.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:mfs_agent/util/dimensions.dart';
@@ -20,6 +21,7 @@ import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
 import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 import 'package:mfs_agent/view/screens/transactions/trns_submit_screen.dart';
+import 'package:http/http.dart' as http;
 
 class TrnsController extends GetxController implements GetxService {
   final TrnsRepo trnsRepo;
@@ -62,6 +64,9 @@ class TrnsController extends GetxController implements GetxService {
       new TextEditingController(text: "");
   List<CompanyModel> companies = [];
   List<CompanyModel> foundCompanies = [];
+  MerchantModel merchant = MerchantModel();
+  TextEditingController merchantNameController =
+      new TextEditingController(text: "");
   // List<InsuranceCompanyModel> insuranceCompanies = [];
   DPDCPostPaidBody dpdcPostPaidBody;
   bool get isLoading => _isLoading;
@@ -131,6 +136,7 @@ class TrnsController extends GetxController implements GetxService {
     nidNumberTextController.text = '';
     customerNumberController.text = '';
     locationCodeController.text = '';
+    merchantNameController.text = '';
   }
   //
   // fetchCharge() async {
@@ -177,6 +183,9 @@ class TrnsController extends GetxController implements GetxService {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.Insurance.index)) {
       transactionType = selectedCompany.code;
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.MerchantPayment.index)) {
+      transactionType = "MPAY";
     }
     // else if ((int.parse(Get.parameters['trnsType']) ==
     //     TrnsType.Insurance.index)) {
@@ -294,6 +303,47 @@ class TrnsController extends GetxController implements GetxService {
     isLoading = false;
     update();
     return foundCompanies;
+  }
+
+  /// fetch merchant details
+  Future<bool> fetchMerchant({@required String link}) async {
+    if (!isLoading) {
+      isLoading = true;
+      update();
+    }
+    final response = await http.get(Uri.parse(link));
+    MerchantModel merchant = new MerchantModel();
+    bool isFetched = false;
+
+    if (response.statusCode == 200) {
+      merchant = MerchantModel.fromJson(jsonDecode(response.body));
+      String _phoneNumber = merchant.accountNumber.toString();
+      if (_phoneNumber.startsWith('8')) {
+        _phoneNumber = _phoneNumber.substring(2);
+      }
+      recipientPhoneNumberController.text = _phoneNumber;
+      merchantNameController.text = merchant.accountName;
+      isFetched = true;
+    } else {
+      isFetched = false;
+      showMessageDialog(
+          isError: true,
+          isDismissible: true,
+          onClose: () {},
+          bodyContent: Text("Please try again.", textAlign: TextAlign.center),
+          footerContent: Text(
+            'back'.tr,
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+          ),
+          footerBgColor: ErrorColor,
+          footerWidgetOnTap: () {
+            Get.back();
+          });
+    }
+    isLoading = false;
+    update();
+    return isFetched;
   }
 
   void setBalanceFromResponse(response) {
@@ -923,21 +973,27 @@ class TrnsController extends GetxController implements GetxService {
         DESCOPostPaidBillCheck();
       } else if (Get.parameters['trnsType'] ==
           TrnsType.MerchantPayment.index.toString()) {
+        isNextLoading = true;
+        update();
         checkUserType(recipientPhoneNumberController.text).then((response) {
           isNextLoading = false;
+          merchantNameController.text = "";
           update();
           if (response.statusCode == 200 &&
               response.body.containsKey('userType')) {
-            if (response.body['userType'] == 'User')
+            if (response.body['userType'] == 'Merchant') {
+              merchantNameController.text == ""
+                  ? merchantNameController.text = response.body['userName']
+                  : "";
               Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
                   int.parse(Get.parameters['trnsType'])));
-            else {
+            } else {
               showMessageDialog(
                   isError: true,
                   isDismissible: true,
                   onClose: () {},
-                  bodyContent:
-                      Text('user_not_found'.tr, textAlign: TextAlign.center),
+                  bodyContent: Text('merchant_not_found'.tr,
+                      textAlign: TextAlign.center),
                   footerContent: Text(
                     'back'.tr,
                     style: TextStyle(
@@ -986,6 +1042,9 @@ class TrnsController extends GetxController implements GetxService {
                 Get.back();
               });
         });
+
+        // Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+        //     int.parse(Get.parameters['trnsType'])));
       }
     }
   }

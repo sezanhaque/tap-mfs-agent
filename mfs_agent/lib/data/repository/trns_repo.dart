@@ -4,8 +4,10 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:mfs_agent/controller/localization_controller.dart';
 import 'package:mfs_agent/data/api/api_client.dart';
+import 'package:mfs_agent/models/merchant_model.dart';
 import 'package:mfs_agent/util/app_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:http/http.dart' as http;
 
 class TrnsRepo {
   final ApiClient apiClient;
@@ -377,5 +379,11 @@ class TrnsRepo {
 
     return await apiClient.postData(AppConstants.GETFEESANDCHARGES, body,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  /// Get Merchant info using QR Code
+  Future<http.Response> getMerchantInfoFromQRCode(
+      {@required String link}) async {
+    return await http.get(Uri.parse(link));
   }
 }
