@@ -87,8 +87,8 @@ class CustomerRegSecondStepCompleteScreen extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
                                 Container(
-                                  height: getProportionateScreenHeight(70),
-                                  width: getProportionateScreenHeight(60),
+                                  height: getProportionateScreenHeight(80),
+                                  width: getProportionateScreenHeight(80),
                                   decoration: BoxDecoration(
                                     color: Colors.white,
                                     borderRadius:
