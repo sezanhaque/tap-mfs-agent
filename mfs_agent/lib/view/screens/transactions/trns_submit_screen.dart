@@ -410,14 +410,6 @@ class TrnsSubmitScreen extends StatelessWidget {
 
   List<Widget> getMerchantPaymentTransactionAmountInfoCells(
       TrnsController controller, payload) {
-    double charge = controller.chargeAmount;
-    // double charge =
-    //     (payload != null ? payload['charge'] : controller.chargeAmount);
-    double balance = payload != null
-        ? controller.walletBalance
-        : (controller.walletBalance -
-            double.parse(controller.amountTextController.text) +
-            charge);
     return [
       payload != null
           ? Row(
@@ -441,26 +433,23 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           InfoCell(
               title: "amount".tr,
-              text: "৳ ${controller.amountTextController.text}"),
-          // text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
+              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
-          InfoCell(title: "commission".tr, text: "৳ " + (charge).toString()),
+          InfoCell(
+              title: "commission".tr,
+              text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
         ],
       ),
       Row(
         children: [
           InfoCell(
               title: "total_amount".tr,
-              text:
-                  "৳ ${double.parse(controller.amountTextController.text) - charge}"),
+              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
 
           SpaceHorizontalMedium(),
           InfoCell(
               title: "new_balance".tr,
-              text: "৳ " + (balance).toStringAsFixed(2)),
-          // InfoCell(
-          //     title: "new_balance".tr,
-          //     text: "৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}"),
+              text: "৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}"),
         ],
       ),
     ];

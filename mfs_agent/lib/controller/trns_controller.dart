@@ -136,6 +136,7 @@ class TrnsController extends GetxController implements GetxService {
     nidNumberTextController.text = '';
     customerNumberController.text = '';
     locationCodeController.text = '';
+    merchantNameController.text = '';
   }
   //
   // fetchCharge() async {
@@ -182,6 +183,9 @@ class TrnsController extends GetxController implements GetxService {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.Insurance.index)) {
       transactionType = selectedCompany.code;
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.MerchantPayment.index)) {
+      transactionType = "MPAY";
     }
     // else if ((int.parse(Get.parameters['trnsType']) ==
     //     TrnsType.Insurance.index)) {
@@ -969,8 +973,78 @@ class TrnsController extends GetxController implements GetxService {
         DESCOPostPaidBillCheck();
       } else if (Get.parameters['trnsType'] ==
           TrnsType.MerchantPayment.index.toString()) {
-        Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-            int.parse(Get.parameters['trnsType'])));
+        isNextLoading = true;
+        update();
+        checkUserType(recipientPhoneNumberController.text).then((response) {
+          isNextLoading = false;
+          merchantNameController.text = "";
+          update();
+          if (response.statusCode == 200 &&
+              response.body.containsKey('userType')) {
+            if (response.body['userType'] == 'Merchant') {
+              merchantNameController.text == ""
+                  ? merchantNameController.text = response.body['userName']
+                  : "";
+              Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+                  int.parse(Get.parameters['trnsType'])));
+            } else {
+              showMessageDialog(
+                  isError: true,
+                  isDismissible: true,
+                  onClose: () {},
+                  bodyContent: Text('merchant_not_found'.tr,
+                      textAlign: TextAlign.center),
+                  footerContent: Text(
+                    'back'.tr,
+                    style: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_LARGE,
+                        color: BtnTextColor),
+                  ),
+                  footerBgColor: ErrorColor,
+                  footerWidgetOnTap: () {
+                    Get.back();
+                  });
+            }
+          } else {
+            showMessageDialog(
+                isError: true,
+                isDismissible: true,
+                onClose: () {},
+                bodyContent: Text('something_went_wrong'.tr,
+                    textAlign: TextAlign.center),
+                footerContent: Text(
+                  'back'.tr,
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_LARGE,
+                      color: BtnTextColor),
+                ),
+                footerBgColor: ErrorColor,
+                footerWidgetOnTap: () {
+                  Get.back();
+                });
+          }
+        }).catchError((error) {
+          isNextLoading = false;
+          update();
+          showMessageDialog(
+              isError: true,
+              isDismissible: true,
+              onClose: () {},
+              bodyContent:
+                  Text('something_went_wrong'.tr, textAlign: TextAlign.center),
+              footerContent: Text(
+                'back'.tr,
+                style: TextStyle(
+                    fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+              ),
+              footerBgColor: ErrorColor,
+              footerWidgetOnTap: () {
+                Get.back();
+              });
+        });
+
+        // Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+        //     int.parse(Get.parameters['trnsType'])));
       }
     }
   }

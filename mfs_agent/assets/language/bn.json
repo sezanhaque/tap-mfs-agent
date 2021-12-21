@@ -9,6 +9,7 @@
   "next": "পরবর্তী ধাপ",
   "mobile_number": "মোবাইল নাম্বার",
   "merchant_mobile_number": "মার্চেন্ট মোবাইল নাম্বার",
+  "merchant_not_found": "মার্চেন্ট খুঁজে পাওয়া যায়নি",
   "enter_your_mobile_number": "আপনার মোবাইল নাম্বার দিন",
   "mobile_number_error_msg": "আপনার ১১ ডিজিটের নাম্বার সঠিকভাবে দিন",
   "select_mobile_operator": "মোবাইল অপারেটর সিলেক্ট করুন",
