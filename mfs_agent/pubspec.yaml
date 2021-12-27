@@ -1,7 +1,7 @@
 name: agentapp
 description: Agent app for MFS
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.2+2
 
 environment:
   sdk: ">=2.7.0 <3.0.0"
@@ -42,7 +42,7 @@ dependencies:
   flutter_launcher_icons: ^0.9.2
   intl: ^0.17.0
   webview_flutter: ^2.3.1
-  telephony: ^0.1.4
+
 
 dev_dependencies:
   flutter_test:
