@@ -44,7 +44,8 @@ class _CustomerRegNidCameraScreenState
       ResolutionPreset.veryHigh,
       enableAudio: false,
     );
-    _controller.setFlashMode(FlashMode.off);
+
+    // _controller.setFlashMode(FlashMode.off);
 
     _initializeControllerFuture = _controller.initialize();
   }
@@ -83,6 +84,7 @@ class _CustomerRegNidCameraScreenState
                       builder: (context, snapshot) {
                         if (snapshot.connectionState == ConnectionState.done) {
                           // If the Future is complete, display the preview.
+                          _controller.setFlashMode(FlashMode.off);
                           return CameraPreview(_controller);
                         } else {
                           // Otherwise, display a loading indicator.
