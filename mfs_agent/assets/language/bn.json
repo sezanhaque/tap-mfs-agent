@@ -161,7 +161,6 @@
   "offer": "অফার",
   "new_customer_reg": "নতুন নিবন্ধিত গ্রাহক",
   "new_agent_acquisition": "New Agent Acquisition",
-  "version": "ভার্সন 0.0.1, বিল্ড 1",
   "transaction": "লেনদেন",
   "transaction_summary": "লেনদেনের সারসংক্ষেপ",
   "total_transaction": "সর্বমোট \nনিবন্ধন",
@@ -298,6 +297,7 @@
   "nid_name_bangla": "নাম (বাংলা)",
 
   "invalid_nid_number": "এনআইডি নাম্বারটি সঠিক নয়",
-  "invalid_dpdc_details": "ডিপিডিসি বিল নাম্বারটি সঠিক নয়"
+  "invalid_dpdc_details": "ডিপিডিসি বিল নাম্বারটি সঠিক নয়",
 
+  "version": "ভার্সন 0.0.1, বিল্ড 1"
 }

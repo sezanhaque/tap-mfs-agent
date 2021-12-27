@@ -160,7 +160,6 @@
   "offer": "অফার",
   "new_customer_reg": "New Customer Registered",
   "new_agent_acquisition": "New Agent Acquisition",
-  "version": "Version 0.0.1, Build 1",
   "transaction": "Transaction",
   "transaction_summary": "Transaction Summary",
   "total_transaction": "সর্বমোট \nনিবন্ধন",
@@ -298,5 +297,7 @@
   "nid_name_bangla": "Name (Bangla)",
 
   "invalid_nid_number": "Invalid NID number",
-  "invalid_dpdc_details": "Invalid DPDC bill details"
+  "invalid_dpdc_details": "Invalid DPDC bill details",
+
+  "version": "Version 0.0.1, Build 1"
 }
