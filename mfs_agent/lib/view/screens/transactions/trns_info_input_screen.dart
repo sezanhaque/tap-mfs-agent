@@ -22,6 +22,24 @@ import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:mfs_agent/controller/trns_controller.dart';
+import 'package:mfs_agent/helper/colors_utils.dart';
+import 'package:mfs_agent/helper/route_helper.dart';
+import 'package:mfs_agent/helper/size_config.dart';
+import 'package:mfs_agent/helper/ui_utils.dart';
+import 'package:mfs_agent/util/app_constants.dart';
+import 'package:mfs_agent/util/dimensions.dart';
+import 'package:mfs_agent/util/image_constants.dart';
+import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
+import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
+import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
+import 'package:mfs_agent/view/commonComponents/footer_button.dart';
+import 'package:mfs_agent/view/commonComponents/shadowed_counter.dart';
+import 'package:mfs_agent/view/commonComponents/shadowed_dropdown_field.dart';
+import 'package:mfs_agent/view/commonComponents/shadowed_radio_button.dart';
+import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
+import 'package:mfs_agent/view/screens/home/qr_reader_screen.dart';
+import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
 class TrnsPayInfoInputScreen extends StatelessWidget {
   List<Widget> nidHeaderInfo() => [
@@ -56,6 +74,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         ),
       ];
   List<Widget> cashInHeaderInfo() => [SizedBox.shrink()];
+  List<Widget> merchantPaymentHeaderInfo() => [SizedBox.shrink()];
 
   Widget getHeaderInfo(controller) {
     List<Widget> contents = [];
@@ -79,6 +98,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPostPaid.index)) {
       contents = companyHeaderInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.MerchantPayment.index)) {
+      contents = merchantPaymentHeaderInfo();
     }
     return Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -571,12 +593,93 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               : SizedBox.shrink(),
         ],
       );
+  Widget merchantPaymentFormFields(TrnsController controller, context) =>
+      Column(
   Widget DESCOPostPaidFormFields(TrnsController controller, context) => Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SpaceVerticalMedium(),
           ShadowedTextField(
+            suffixIconPath: ImageConstants.PERSON,
+            formControlName: 'notificationNumber',
+            maxLength: 11,
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+              // FilteringTextInputFormatter.allow(
+              //     RegExp(r'(^(\+8801|8801|01|008801))[1|3-9]{1}(\d){8}')),
+            ],
+            validator: (value) {
+              if (value == null || value.trim() == "") {
+                return "required".tr;
+              } else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value)) {
+                return "invalid_phone_message".tr;
+              } else
+                return null;
+            },
+            ctrl: controller.recipientPhoneNumberController,
+            hintText: "merchant_mobile_number".tr,
+          ),
+          SpaceVerticalExtraLarge(),
+          Center(
+            child: Text(
+              "or".tr,
+              style: TextStyle(color: SubTextColor),
+              textAlign: TextAlign.center,
+            ),
+          ),
+          SpaceVerticalExtraLarge(),
+          Container(
+            alignment: Alignment(0, 0),
+            height: 163,
+            child: GestureDetector(
+                onTap: () async {
+                  controller.recipientPhoneNumberController.text = "";
+                  controller.merchantNameController.text = "";
+
+                  await Get.to(QrReaderScreen()).then((link) async {
+                    print("Link: $link");
+                    if (link.contains(AppConstants.APP_DOMAIN)) {
+                      await controller
+                          .fetchMerchant(link: link)
+                          .then((isFetched) {
+                        if (isFetched) {
+                          Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+                              int.parse(Get.parameters['trnsType'])));
+                        }
+                      });
+                    } else {
+                      showMessageDialog(
+                          isError: true,
+                          isDismissible: true,
+                          onClose: () {},
+                          bodyContent: Text("Please scan a valid QR code",
+                              textAlign: TextAlign.center),
+                          footerContent: Text(
+                            'back'.tr,
+                            style: TextStyle(
+                                fontSize: Dimensions.FONT_SIZE_LARGE,
+                                color: BtnTextColor),
+                          ),
+                          footerBgColor: ErrorColor,
+                          footerWidgetOnTap: () {
+                            Get.back();
+                          });
+                    }
+                  });
+                },
+                child: SvgPicture.asset(
+                  ImageConstants.scan_qr,
+                  fit: BoxFit.scaleDown,
+                )),
+          ),
+          SpaceVerticalMedium(),
+          Center(
+            child: Text(
+              "scan_qr_code".tr,
+              textAlign: TextAlign.center,
+            ),
+          ),
             formKey: controller.formKey,
             keyboardType: TextInputType.text,
             formControlName: 'meterNumber',
@@ -667,6 +770,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       return DESCOPrePaidFormFields(controller, context);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPostPaid.index)) {
+      return DESCOPrePaidFormFields(controller, context);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.MerchantPayment.index)) {
+      return merchantPaymentFormFields(controller, context);
       return DESCOPostPaidFormFields(controller, context);
     } else
       SizedBox.shrink();

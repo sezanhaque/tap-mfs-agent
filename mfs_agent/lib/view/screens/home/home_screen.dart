@@ -345,35 +345,37 @@ class HomeScreen extends StatelessWidget {
                           ),
                           GestureDetector(
                             onTap: () {
-                              showMessageDialog(
-                                  isError: false,
-                                  bodyContent: Column(
-                                    children: [
-                                      Text('not_available'.tr,
-                                          style: RichTextNormaStyle),
-                                      Text('coming_soon'.tr,
-                                          style: RichTextBoldStyle)
-                                    ],
-                                  ),
-                                  footerContent: Text(
-                                    'back'.tr,
-                                    style: TextStyle(
-                                        fontSize: Dimensions.FONT_SIZE_LARGE,
-                                        color: BtnTextColor),
-                                  ),
-                                  footerBgColor: PrimaryColor,
-                                  bodyIcon: "assets/icons/ic_coming_soon.svg",
-                                  footerWidgetOnTap: () {
-                                    Get.back();
-                                  });
+                              Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
+                                  TrnsType.MerchantPayment.index));
+                              // showMessageDialog(
+                              //     isError: false,
+                              //     bodyContent: Column(
+                              //       children: [
+                              //         Text('not_available'.tr,
+                              //             style: RichTextNormaStyle),
+                              //         Text('coming_soon'.tr,
+                              //             style: RichTextBoldStyle)
+                              //       ],
+                              //     ),
+                              //     footerContent: Text(
+                              //       'back'.tr,
+                              //       style: TextStyle(
+                              //           fontSize: Dimensions.FONT_SIZE_LARGE,
+                              //           color: BtnTextColor),
+                              //     ),
+                              //     footerBgColor: PrimaryColor,
+                              //     bodyIcon: "assets/icons/ic_coming_soon.svg",
+                              //     footerWidgetOnTap: () {
+                              //       Get.back();
+                              //     });
                             },
                             child: GridCardUnit(
                               cardWidth: (SizeConfig.screenWidth - 97) / 2,
                               cardHeight:
                                   ((SizeConfig.screenWidth - 97) / 2) / 1.2,
                               color: GridColor2,
-                              cardBodyImgPath: ImageConstants.payment,
-                              cardBodyText: 'payment'.tr,
+                              cardBodyImgPath: ImageConstants.merchant_payment,
+                              cardBodyText: 'merchant_payment'.tr,
                             ),
                           ),
                         ],
