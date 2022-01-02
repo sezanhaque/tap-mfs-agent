@@ -22,24 +22,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/controller/trns_controller.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/helper/route_helper.dart';
-import 'package:mfs_agent/helper/size_config.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/util/app_constants.dart';
-import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/view/commonComponents/bottom_widget.dart';
-import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
-import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
-import 'package:mfs_agent/view/commonComponents/footer_button.dart';
-import 'package:mfs_agent/view/commonComponents/shadowed_counter.dart';
-import 'package:mfs_agent/view/commonComponents/shadowed_dropdown_field.dart';
-import 'package:mfs_agent/view/commonComponents/shadowed_radio_button.dart';
-import 'package:mfs_agent/view/commonComponents/shadowed_text_field.dart';
-import 'package:mfs_agent/view/screens/home/qr_reader_screen.dart';
-import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 
 class TrnsPayInfoInputScreen extends StatelessWidget {
   List<Widget> nidHeaderInfo() => [
@@ -593,6 +575,84 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               : SizedBox.shrink(),
         ],
       );
+
+  Widget DESCOPostPaidFormFields(TrnsController controller, context) => Column(
+    mainAxisAlignment: MainAxisAlignment.start,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      SpaceVerticalMedium(),
+      ShadowedTextField(
+        formKey: controller.formKey,
+        keyboardType: TextInputType.text,
+        formControlName: 'meterNumber',
+        validator: (value) {
+          if (value == null || value.trim() == "")
+            return "required".tr;
+          else
+            return null;
+        },
+        ctrl: controller.customerNumberController,
+        hintText: "bill_number".tr,
+      ),
+      SpaceVerticalMedium(),
+      LayoutBuilder(
+        builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
+            Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: BillUserType.values
+                    .map((e) => ShadowedRadioButton(
+                  width: ((lconstraints.maxWidth) / 2) - 12.5,
+                  leadingImagePath: e.index == 0
+                      ? ImageConstants.USER
+                      : ImageConstants.USERS,
+                  text: e.toString().split('.')[1],
+                  value: e.index,
+                  groupValue: controller.selectedBillUserType,
+                  onChange: (value) {
+                    controller.updateSelectedBillUserType(value);
+                  },
+                ))
+                    .toList()),
+      ),
+      SpaceVerticalMedium(),
+      controller.selectedBillUserType == BillUserType.Other.index
+          ?
+      // SizedBox.shrink()
+      ShadowedTextField(
+        isError: controller.checkFieldHasError('notificationNumber'),
+        formControlName: 'notificationNumber',
+        maxLength: 11,
+        inputFormatters: [
+          FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+        ],
+        onChange: (val) {
+          if (controller.formKey.currentState
+              .fields['notificationNumber'].hasError) {
+            controller
+                .formKey.currentState.fields['notificationNumber']
+                .reset();
+            controller
+                .formKey.currentState.fields['notificationNumber']
+                .didChange(val);
+            controller.update();
+          }
+        },
+        validator: (value) {
+          if (value == null || value.trim() == "")
+            return "required".tr;
+          else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+            return "invalid_phone_message".tr;
+          else
+            return null;
+        },
+        ctrl: controller.recipientPhoneNumberController,
+        hintText: "notification_number".tr,
+      )
+          : SizedBox.shrink(),
+    ],
+  );
+
+
   Widget merchantPaymentFormFields(TrnsController controller, context) =>
       Column(
   Widget DESCOPostPaidFormFields(TrnsController controller, context) => Column(
@@ -770,11 +830,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       return DESCOPrePaidFormFields(controller, context);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPostPaid.index)) {
-      return DESCOPrePaidFormFields(controller, context);
+      return DESCOPostPaidFormFields(controller, context);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {
       return merchantPaymentFormFields(controller, context);
-      return DESCOPostPaidFormFields(controller, context);
     } else
       SizedBox.shrink();
   }

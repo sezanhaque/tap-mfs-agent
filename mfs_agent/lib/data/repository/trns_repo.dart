@@ -5,10 +5,6 @@ import 'package:flutter/foundation.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
-import 'package:mfs_agent/controller/localization_controller.dart';
-import 'package:mfs_agent/data/api/api_client.dart';
-import 'package:mfs_agent/models/merchant_model.dart';
-import 'package:mfs_agent/util/app_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
