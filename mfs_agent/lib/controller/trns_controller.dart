@@ -20,23 +20,6 @@ import 'package:agentapp/view/screens/transactions/trns_submit_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
-import 'package:mfs_agent/data/model/body/dpdc_postpaid_body.dart';
-import 'package:mfs_agent/data/model/response/nid_service_model.dart';
-import 'package:mfs_agent/data/model/response/response_model.dart';
-import 'package:mfs_agent/data/repository/trns_repo.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/helper/route_helper.dart';
-import 'package:mfs_agent/models/companyModel.dart';
-import 'package:mfs_agent/models/fees_and_charges_model.dart';
-import 'package:mfs_agent/models/merchant_model.dart';
-import 'package:mfs_agent/models/utilityModel.dart';
-import 'package:mfs_agent/util/app_constants.dart';
-import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
-import 'package:mfs_agent/view/commonComponents/custom_snackbar.dart';
-import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
-import 'package:mfs_agent/view/screens/transactions/trns_submit_screen.dart';
 import 'package:http/http.dart' as http;
 
 class TrnsController extends GetxController implements GetxService {

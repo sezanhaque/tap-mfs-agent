@@ -18,21 +18,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:mfs_agent/controller/trns_controller.dart';
-import 'package:mfs_agent/helper/colors_utils.dart';
-import 'package:mfs_agent/helper/size_config.dart';
-import 'package:mfs_agent/helper/ui_utils.dart';
-import 'package:mfs_agent/models/fees_and_charges_model.dart';
-import 'package:mfs_agent/util/app_constants.dart';
-import 'package:mfs_agent/util/date_time_util.dart';
-import 'package:mfs_agent/util/dimensions.dart';
-import 'package:mfs_agent/util/image_constants.dart';
-import 'package:mfs_agent/view/clonedWidgets/slide_to_confirm.dart';
-import 'package:mfs_agent/view/commonComponents/card.dart';
-import 'package:mfs_agent/view/commonComponents/custom_app_bar.dart';
-import 'package:mfs_agent/view/commonComponents/custom_dialog.dart';
-import 'package:mfs_agent/view/commonComponents/info_cell.dart';
-import 'package:mfs_agent/view/screens/transactions/trns_helper.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class TrnsSubmitScreen extends StatelessWidget {
@@ -434,12 +419,8 @@ class TrnsSubmitScreen extends StatelessWidget {
                     enableCopy: true),
                 SpaceHorizontalMedium(),
                 InfoCell(
-                  title: "সময়",
-                  // text: DateTime.now().hour.toString() +
-                  //     ':' +
-                  //     DateTime.now().minute.toString()
-                  text: DateTimeUtil.getCurrentTime(date: DateTime.now()),
-                ),
+                  title: "time".tr,
+                  text: DateFormat("hh:mm").format(DateTime.now())),
               ],
             )
           : SizedBox.shrink(),

@@ -652,10 +652,8 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
     ],
   );
 
-
   Widget merchantPaymentFormFields(TrnsController controller, context) =>
       Column(
-  Widget DESCOPostPaidFormFields(TrnsController controller, context) => Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -740,73 +738,6 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
           ),
-            formKey: controller.formKey,
-            keyboardType: TextInputType.text,
-            formControlName: 'meterNumber',
-            validator: (value) {
-              if (value == null || value.trim() == "")
-                return "required".tr;
-              else
-                return null;
-            },
-            ctrl: controller.customerNumberController,
-            hintText: "bill_number".tr,
-          ),
-          SpaceVerticalMedium(),
-          LayoutBuilder(
-            builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
-                Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: BillUserType.values
-                        .map((e) => ShadowedRadioButton(
-                              width: ((lconstraints.maxWidth) / 2) - 12.5,
-                              leadingImagePath: e.index == 0
-                                  ? ImageConstants.USER
-                                  : ImageConstants.USERS,
-                              text: e.toString().split('.')[1],
-                              value: e.index,
-                              groupValue: controller.selectedBillUserType,
-                              onChange: (value) {
-                                controller.updateSelectedBillUserType(value);
-                              },
-                            ))
-                        .toList()),
-          ),
-          SpaceVerticalMedium(),
-          controller.selectedBillUserType == BillUserType.Other.index
-              ?
-              // SizedBox.shrink()
-              ShadowedTextField(
-                  isError: controller.checkFieldHasError('notificationNumber'),
-                  formControlName: 'notificationNumber',
-                  maxLength: 11,
-                  inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
-                  ],
-                  onChange: (val) {
-                    if (controller.formKey.currentState
-                        .fields['notificationNumber'].hasError) {
-                      controller
-                          .formKey.currentState.fields['notificationNumber']
-                          .reset();
-                      controller
-                          .formKey.currentState.fields['notificationNumber']
-                          .didChange(val);
-                      controller.update();
-                    }
-                  },
-                  validator: (value) {
-                    if (value == null || value.trim() == "")
-                      return "required".tr;
-                    else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
-                      return "invalid_phone_message".tr;
-                    else
-                      return null;
-                  },
-                  ctrl: controller.recipientPhoneNumberController,
-                  hintText: "notification_number".tr,
-                )
-              : SizedBox.shrink(),
         ],
       );
 
