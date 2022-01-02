@@ -10,6 +10,7 @@ import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/models/companyModel.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
 import 'package:agentapp/models/utilityModel.dart';
+import 'package:agentapp/models/merchant_model.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
