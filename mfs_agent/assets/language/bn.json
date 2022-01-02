@@ -55,7 +55,7 @@
   "take_a_new_one": "আবার ছবি তুলুন",
   "reg_second_step_success_msg": "আপনার NID কার্ডের তথ্য সফলভাবে যাচাই করা সম্ভব হয়েছে। সকল তথ্য মিলিয়ে নিতে পরের ধাপে ট্যাপ করুন।",
   "reg_second_step_failed_msg": "টেকনিকাল সমস্যার কারনে আপনার জাতীয় পরিচয়পত্রের তথ্য সফলভাবে এক্সট্র্যাক্ট করা সম্ভব হয়নি। NID কার্ডের ছবি নতুন করে দিয়ে পুনরায় চেষ্টা করুন।",
-  "agent_nid_being_verified": "প্অনুগ্রহ করে অপেক্ষা করুন|\nআপনার NID কার্ডের তথ্য যাচাই করা হচ্ছে।",
+  "agent_nid_being_verified": "অনুগ্রহ করে অপেক্ষা করুন|\nআপনার NID কার্ডের তথ্য যাচাই করা হচ্ছে।",
   "complete_registration": "নিবন্ধন শেষ করুন",
   "select_from_gallery": "গ্যালারী থেকে সিলেক্ট করুন",
   "capture_photo": "ছবি তুলুন",
@@ -75,7 +75,7 @@
   "search_institution_name": "প্রতিষ্ঠানের নাম অনুসন্ধান করুন",
   "customer_mobile_number_error_msg": "গ্রাহকের ১১ ডিজিটের নাম্বার সঠিকভাবে দিন",
   "customer_registration_invalid_number": "Please provide new number or valid customer number.",
-  "customer_registered_without_ekyc": "This number is already registered as customer, but e-KYC has not been completed.",
+  "customer_registered_without_ekyc": "এই নম্বরটি ইতিমধ্যেই গ্রাহক হিসাবে নিবন্ধিত, কিন্তু ই-কেওয়াইসি সম্পূর্ণ হয়নি",
   "customer_account_being_created": "অনুগ্রহ করে অপেক্ষা করুন। গ্রাহকের একাউন্টটি তৈরি করা হচ্ছে|",
   "customer_creation_success_msg": "গ্রাহকের একাউন্টটি সফলভাবে তৈরি হয়েছে|",
   "customer_reg_first_step_failed_msg": "টেকনিকাল সমস্যার কারনে গ্রাহকের অ্যাকাউন্ট তৈরি হয়নি। পিন নাম্বার নতুন করে দিয়ে পুনরায় চেষ্টা করুন।",
@@ -302,5 +302,5 @@
   "invalid_nid_number": "এনআইডি নাম্বারটি সঠিক নয়",
   "invalid_dpdc_details": "ডিপিডিসি বিল নাম্বারটি সঠিক নয়",
 
-  "version": "ভার্সন 1.0.2, বিল্ড 2"
+  "version": "ভার্সন ১.০.৩, বিল্ড ৩"
 }
