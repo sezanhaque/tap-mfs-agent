@@ -30,6 +30,9 @@ class SubUtilitiesScreen extends StatelessWidget {
       } else if (controller.selectedCompany.code == 'DESCO') {
         Get.toNamed(
             RouteHelper.getTrnsInfoInputScreen(TrnsType.DESCOPostPaid.index));
+      } else if (controller.selectedCompany.code == 'REBPR') {
+        Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
+            TrnsType.PolliBidyutPrePaid.index));
       }
     } else {
       // showCustomSnackBar('Coming Soon');

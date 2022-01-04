@@ -50,6 +50,9 @@ class TrnsSubmitScreen extends StatelessWidget {
         TrnsType.B2BREFUND.index)) {
       return getB2bRefundSummary(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.PolliBidyutPrePaid.index)) {
+      return getPolliBidyutPrePaidSummary(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {
       return getMerchantPaymentTransactionSummary(controller);
     }
@@ -80,6 +83,10 @@ class TrnsSubmitScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.Institution.index)) {
       return [Text(successMessage)];
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.PolliBidyutPrePaid.index)) {
+      return getPolliBidyutPrePaidTransactionAmountInfoCells(
+          controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {
       return getMerchantPaymentTransactionAmountInfoCells(controller, payload);
@@ -407,6 +414,80 @@ class TrnsSubmitScreen extends StatelessWidget {
     ];
   }
 
+  /// Get Polli Bidyut PrePaid Transaction Amount Info Cells
+  List<Widget> getPolliBidyutPrePaidTransactionAmountInfoCells(
+      TrnsController controller, payload) {
+    return [
+      payload != null
+          ? Row(
+              children: [
+                InfoCell(
+                    title: "transaction_number".tr,
+                    text: "${payload['trxId']}",
+                    enableCopy: true),
+                SpaceHorizontalMedium(),
+                InfoCell(
+                    title: "time".tr,
+                    text: DateFormat("hh:mm").format(DateTime.now())),
+              ],
+            )
+          : SizedBox.shrink(),
+      Row(
+        children: [
+          InfoCell(
+              title: "amount".tr,
+              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
+          SpaceHorizontalMedium(),
+          InfoCell(
+              title: "commission".tr,
+              text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
+        ],
+      ),
+      Row(
+        children: [
+          InfoCell(
+              title: "charge".tr,
+              text:
+                  "৳ ${feesAndCharges.ChargeAmount == null ? 0 : feesAndCharges.ChargeAmount.toStringAsFixed(2)}"),
+          SpaceHorizontalMedium(),
+          InfoCell(
+              title: "total_amount".tr,
+              text: "৳ " + (feesAndCharges.TotalPayable).toStringAsFixed(2)),
+          // title: payload != null ? "current_balance".tr : "new_balance".tr,
+          // text: "৳ " + (feesAndCharges.NewBalance).toStringAsFixed(2)),
+        ],
+      ),
+      SpaceVerticalMedium(),
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CardWrap(
+            // boxConstraints: new BoxConstraints(
+            //   minHeight: 35.0,
+            // ),
+            cardWidth: double.maxFinite,
+            color: COLOR_INPUT_TEXT_BACKGROUND,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 10.5, bottom: 10.5),
+              child: Column(
+                children: [
+                  Center(
+                    child: Text(
+                      "new_balance".tr +
+                          ": ৳ " +
+                          (feesAndCharges.NewBalance).toStringAsFixed(2),
+                      style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    ];
+  }
+
   List<Widget> getMerchantPaymentTransactionAmountInfoCells(
       TrnsController controller, payload) {
     return [
@@ -419,8 +500,8 @@ class TrnsSubmitScreen extends StatelessWidget {
                     enableCopy: true),
                 SpaceHorizontalMedium(),
                 InfoCell(
-                  title: "time".tr,
-                  text: DateFormat("hh:mm").format(DateTime.now())),
+                    title: "time".tr,
+                    text: DateFormat("hh:mm").format(DateTime.now())),
               ],
             )
           : SizedBox.shrink(),
@@ -440,7 +521,6 @@ class TrnsSubmitScreen extends StatelessWidget {
           InfoCell(
               title: "total_amount".tr,
               text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
-
           SpaceHorizontalMedium(),
           InfoCell(
               title: "new_balance".tr,
@@ -602,6 +682,27 @@ class TrnsSubmitScreen extends StatelessWidget {
     );
   }
 
+  /// Get Polli Bidyut PrePaid Transaction Summary
+  Widget getPolliBidyutPrePaidSummary(TrnsController controller) {
+    // String billingDate =
+    //     "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "to".tr + ": " + "polli_bidyut_prepaid".tr,
+          style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
+        ),
+        Text(
+          "meter_no".tr + ": ${controller.customerNumberController.text}",
+          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+        ),
+      ],
+    );
+  }
+
   Widget getMerchantPaymentTransactionSummary(TrnsController controller) =>
       Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -674,7 +775,8 @@ class TrnsSubmitScreen extends StatelessWidget {
       descText = 'tuition_paid_successfully'.tr;
     else if ((Get.parameters['trnsType'] ==
             TrnsType.DESCOPrePaid.index.toString() ||
-        Get.parameters['trnsType'] == TrnsType.DESCOPostPaid.index.toString()))
+        Get.parameters['trnsType'] == TrnsType.DESCOPostPaid.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.PolliBidyutPrePaid.index.toString()))
       descText =
           '৳ ${controller.amountTextController.text} ${'bill_paid_successfully'.tr}';
     else if (Get.parameters['trnsType'] ==

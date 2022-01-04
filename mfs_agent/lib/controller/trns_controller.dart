@@ -178,6 +178,9 @@ class TrnsController extends GetxController implements GetxService {
         TrnsType.DESCOPostPaid.index)) {
       transactionType = 'DESCO';
     } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.PolliBidyutPrePaid.index)) {
+      transactionType = 'REBPR';
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.B2BREFUND.index)) {
       transactionType = 'PAY';
     } else if ((int.parse(Get.parameters['trnsType']) ==
@@ -547,6 +550,8 @@ class TrnsController extends GetxController implements GetxService {
       descoPrePaidSubmit(that);
     } else if (trnsType == TrnsType.DPDCPostPaid.index) {
       dpdcPostpaidSubmit(that);
+    } else if (trnsType == TrnsType.PolliBidyutPrePaid.index) {
+      polliBidyutPrePaidSubmit(that);
     } else if (trnsType == TrnsType.MerchantPayment.index) {
       merchantPaymentSubmit(that);
     }
@@ -789,6 +794,39 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
+  /// Submit for Polli Bidyut PrePaid
+  void polliBidyutPrePaidSubmit(TrnsSubmitScreen that) async {
+    // _isLoading = true;
+    that.getProcessingDialog();
+    update();
+    // await checkBalanceAndFetchCharges();
+    Response response = await trnsRepo.polliBidyutPrepaidSubmit(
+        notificationNumber: recipientPhoneNumberController.text,
+        meterNumber: customerNumberController.text,
+        amount: amountTextController.text,
+        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+
+    if (response.statusCode == 200) {
+      var trxId = getTrxID(response.body['message'].toString());
+
+      var payload = {'trxId': trxId, 'charge': 0};
+      Get.back();
+      that.getSuccessDialog(this, payload);
+      // showSuccessDialogWithoutInfo(desc, this);
+    } else if (response.statusCode == 400) {
+      Get.back();
+      that.getErrorDialog(this, response.body['message']);
+      // ErrorMessage = 'something_went_wrong'.tr;
+    } else {
+      Get.back();
+      that.getErrorDialog(this, 'something_went_wrong'.tr);
+    }
+
+    _isLoading = false;
+
+    update();
+  }
+
   void merchantPaymentSubmit(TrnsSubmitScreen that) async {
     // _isLoading = true;
     that.getProcessingDialog();
@@ -964,6 +1002,13 @@ class TrnsController extends GetxController implements GetxService {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
         DESCOPostPaidBillCheck();
+      } else if (Get.parameters['trnsType'] ==
+          TrnsType.PolliBidyutPrePaid.index.toString()) {
+        if (selectedBillUserType == BillUserType.Self.index) {
+          recipientPhoneNumberController.text = trnsRepo.getUserMobile();
+        }
+        Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+            int.parse(Get.parameters['trnsType'])));
       } else if (Get.parameters['trnsType'] ==
           TrnsType.MerchantPayment.index.toString()) {
         isNextLoading = true;

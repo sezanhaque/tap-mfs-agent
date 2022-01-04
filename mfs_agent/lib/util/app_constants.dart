@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 enum APP_MODE { MOCK, STAGING, PRODUCTION }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.PRODUCTION;
+  static const APP_MODE app_mode = APP_MODE.STAGING;
   static const String APP_NAME = 'trustaxiatapay Agent';
 
   static String BASE_URL = app_mode == APP_MODE.MOCK
@@ -135,6 +135,7 @@ class AppConstants {
   static const String DESCOPostPaidSumbit = "/desco_postpaid";
   static const String DESCOPrePaidSumbit = "/desco_prepaid";
   static const String DPDCPostPaidSumbit = "/dpdc_pay";
+  static const String PolliBidyutPrePaidSumbit = "/reb_prepaid";
   static const String GETFEESANDCHARGES =
       "/GetFeesAndChargesWithCommissionDetail";
   static const String MERCHANT_PAYMENT = "/merchant_payment";

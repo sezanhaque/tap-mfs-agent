@@ -197,7 +197,7 @@
   "congratulations": "অভিনন্দন!",
   "transaction_number": "ট্রানজেকশন নাম্বার",
   "transaction_id_copied": "Transaction ID copied.",
-  "insurance": "ইনস্যুরেন্স",
+  "insurance": "বীমা",
   "insurance_payment": "Insurance Payment",
   "policy_number": "Policy Number",
   "first_name_empty_error": "Please enter first name!",
@@ -283,11 +283,9 @@
   "fees": "ফিস",
   "fees_payment": "ফিস পেমেন্ট",
   "transferred_successfully": "ট্রান্সফার সফলভাবে সম্পন্ন হয়েছে",
-  "bill_paid_successfully" :"বিল পেমেন্ট সফলভাবে সম্পন্ন হয়েছে।",
-  "refunded_successfully" :"রিফান্ড রিকুয়েস্ট সফলভাবে গৃহীত হয়েছে।",
-  "tuition_paid_successfully" :"প্রাতিষ্ঠানিক বিল সফলভাবে গৃহীত হয়েছে।",
-  "insurance": "বীমা",
-  "bill": "বিল",
+  "bill_paid_successfully": "টাকার বিল পেমেন্ট সফলভাবে সম্পন্ন হয়েছে।",
+  "refunded_successfully": "রিফান্ড রিকুয়েস্ট সফলভাবে গৃহীত হয়েছে।",
+  "tuition_paid_successfully": "প্রাতিষ্ঠানিক বিল সফলভাবে গৃহীত হয়েছে।",
   "payment_collected_successfully": "পেমেন্ট সফলভাবে গৃহীত হয়েছে",
   "bill_collected_successfully": "পেমেন্ট সফলভাবে গৃহীত হয়েছে",
   "nid_bill_collected_successfully": "NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে",
@@ -298,6 +296,8 @@
 
   "nid_name_english": "নাম (ইংলিশ)",
   "nid_name_bangla": "নাম (বাংলা)",
+
+  "polli_bidyut_prepaid": "পল্লীবিদ্যুৎ (প্রিপেইড)",
 
   "invalid_nid_number": "এনআইডি নাম্বারটি সঠিক নয়",
   "invalid_dpdc_details": "ডিপিডিসি বিল নাম্বারটি সঠিক নয়",

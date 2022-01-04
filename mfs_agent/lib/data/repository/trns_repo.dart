@@ -231,6 +231,26 @@ class TrnsRepo {
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
+  /// Polli Bidyut PrePaid Submit
+  Future<Response> polliBidyutPrepaidSubmit(
+      {String notificationNumber,
+      String meterNumber,
+      String amount,
+      String pin}) async {
+    var body = {
+      "meterNumber": meterNumber,
+      "notificationNumber": notificationNumber,
+      "billAmount": amount,
+      "pin": pin
+    };
+
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.postData(AppConstants.PolliBidyutPrePaidSumbit, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
   String getUserMobile() {
     return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER) ?? "";
   }
