@@ -135,6 +135,10 @@ class AppConstants {
   static const String DESCOPostPaidSumbit = "/desco_postpaid";
   static const String DESCOPrePaidSumbit = "/desco_prepaid";
   static const String DPDCPostPaidSumbit = "/dpdc_pay";
+  static const String NESCOPrepaidBillCheck = "/nesco_prepaid_bill";
+  static const String NESCOPrepaidBillSubmit = "/nesco_prepaid";
+  static const String NESCOPostpaidBillCheck = "/nesco_bill";
+  static const String NESCOPostpaidBillSubmit = "/nesco_postpaid";
   static const String GETFEESANDCHARGES =
       "/GetFeesAndChargesWithCommissionDetail";
   static const String MERCHANT_PAYMENT = "/merchant_payment";

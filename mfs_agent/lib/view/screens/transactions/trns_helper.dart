@@ -12,6 +12,8 @@ enum TrnsType {
   DESCOPostPaid,
   B2BREFUND,
   MerchantPayment,
+  NESCOPrepaid,
+  NESCOPostpaid
 }
 
 enum BillUserType { Self, Other }

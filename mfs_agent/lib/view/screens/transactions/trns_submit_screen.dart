@@ -586,6 +586,50 @@ class TrnsSubmitScreen extends StatelessWidget {
     );
   }
 
+  Widget getNESCOPostPaidSummary(TrnsController controller) {
+    // String billingDate =
+    //     "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "To: DESCO (Postpaid)",
+          style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
+        ),
+        // Text(
+        //   "meter_no".tr + ": ${controller.customerNumberController.text ?? ""}",
+        //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+        // ),
+        Text(
+          "bill_number".tr + ": ${controller.customerNumberController.text}",
+          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+        ),
+      ],
+    );
+  }
+
+  Widget getNESCOPrePaidSummary(TrnsController controller) {
+    // String billingDate =
+    //     "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "To: DESCO (Prepaid)",
+          style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
+        ),
+        Text(
+          "meter_no".tr + ": ${controller.customerNumberController.text ?? ""}",
+          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+        ),
+      ],
+    );
+  }
+
   Widget getB2bRefundSummary(TrnsController controller) {
     // String billingDate =
     //     "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
