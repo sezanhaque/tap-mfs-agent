@@ -1,19 +1,19 @@
 import 'package:agentapp/controller/home_controller.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_controller.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
-import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:agentapp/view/screens/home/side_menu.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
+import 'package:pdf/widgets.dart' as pw;
 // class HomeScreen extends StatefulWidget {
 //   const HomeScreen({Key key}) : super(key: key);
 
@@ -23,6 +23,10 @@ import 'package:get/get.dart';
 
 class HomeScreen extends StatelessWidget {
   //bool showBalance = false;
+  generatePdf() async {
+    pw.Widget pdfcontent = pw.Text('content');
+    generateReceiptPdf(pdfcontent);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -168,6 +172,7 @@ class HomeScreen extends StatelessWidget {
                                 ),
                               ),
                               onTap: () {
+                                // generatePdf()
                                 homeController.viewBalance();
                               },
                             )),
