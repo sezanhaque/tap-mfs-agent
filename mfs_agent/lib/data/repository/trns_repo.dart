@@ -232,7 +232,7 @@ class TrnsRepo {
   }
 
   /// Polli Bidyut PrePaid Submit
-  Future<Response> polliBidyutPrepaidSubmit(
+  Future<Response> REBPrepaidSubmit(
       {String notificationNumber,
       String meterNumber,
       String amount,
@@ -247,7 +247,31 @@ class TrnsRepo {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
-    return await apiClient.postData(AppConstants.PolliBidyutPrePaidSumbit, body,
+    return await apiClient.postData(AppConstants.REBPrepaidSumbit, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  /// Get Polli Bidyut PrePaid Pending List
+  Future<Response> getREBPrepaidPendingList(
+      {String meterNo, String notificationNumber, String billAmount}) async {
+    var body = {
+      "meterNumber": meterNo,
+      "notificationNumber": notificationNumber,
+      "billAmount": billAmount,
+    };
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.getData(AppConstants.REBPrepaidPendingList,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  /// Get Polli Bidyut Prepaid Receipt
+  Future<Response> REBPrepaidReceipt({String trxId}) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.getData(AppConstants.REBPrepaidReceipt + trxId,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 

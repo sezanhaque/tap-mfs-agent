@@ -183,7 +183,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
           ? dsrPhoneNumberController.text
           : destributorPhoneNumberController.text);
     } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.PolliBidyutPrePaid.index)) {
+        TrnsType.REBPrepaid.index)) {
       return insuranceHeaderInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {
@@ -353,7 +353,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
         TrnsType.Insurance.index) {
       checkInputRange('INS');
     } else if (int.parse(Get.parameters['trnsType']) ==
-        TrnsType.PolliBidyutPrePaid.index) {
+        TrnsType.REBPrepaid.index) {
       sufficientBalanceCheck('REBPR');
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index) {

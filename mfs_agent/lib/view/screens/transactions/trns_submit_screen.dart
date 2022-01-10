@@ -25,7 +25,7 @@ class TrnsSubmitScreen extends StatelessWidget {
   FeesAndChargesModel feesAndCharges = new FeesAndChargesModel();
 
   String successMessage = '';
-  Widget getTransactionSummary(controller) {
+  Widget getTransactionSummary(controller, [payload]) {
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
       return getNidTransactionSummary(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
@@ -50,8 +50,8 @@ class TrnsSubmitScreen extends StatelessWidget {
         TrnsType.B2BREFUND.index)) {
       return getB2bRefundSummary(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.PolliBidyutPrePaid.index)) {
-      return getPolliBidyutPrePaidSummary(controller);
+        TrnsType.REBPrepaid.index)) {
+      return getREBPrepaidSummary(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {
       return getMerchantPaymentTransactionSummary(controller);
@@ -84,9 +84,8 @@ class TrnsSubmitScreen extends StatelessWidget {
         TrnsType.Institution.index)) {
       return [Text(successMessage)];
     } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.PolliBidyutPrePaid.index)) {
-      return getPolliBidyutPrePaidTransactionAmountInfoCells(
-          controller, payload);
+        TrnsType.REBPrepaid.index)) {
+      return getREBPrepaidTransactionAmountInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {
       return getMerchantPaymentTransactionAmountInfoCells(controller, payload);
@@ -415,7 +414,7 @@ class TrnsSubmitScreen extends StatelessWidget {
   }
 
   /// Get Polli Bidyut PrePaid Transaction Amount Info Cells
-  List<Widget> getPolliBidyutPrePaidTransactionAmountInfoCells(
+  List<Widget> getREBPrepaidTransactionAmountInfoCells(
       TrnsController controller, payload) {
     return [
       payload != null
@@ -476,7 +475,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                       "new_balance".tr +
                           ": ৳ " +
                           (feesAndCharges.NewBalance).toStringAsFixed(2),
-                      style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                      style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
                     ),
                   ),
                 ],
@@ -683,24 +682,68 @@ class TrnsSubmitScreen extends StatelessWidget {
   }
 
   /// Get Polli Bidyut PrePaid Transaction Summary
-  Widget getPolliBidyutPrePaidSummary(TrnsController controller) {
-    // String billingDate =
-    //     "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
+  Widget getREBPrepaidSummary(TrnsController controller, payload) {
+    // if (payload != null && payload.containsKey('trxId'))
+    //   print("Summary payload: ${payload['trxId']}");
+    return Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          /// Details
+          Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "to".tr + ": " + "REBPrepaid".tr,
+                style: TextStyle(
+                    fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                    color: PrimaryColor),
+              ),
+              Text(
+                "meter_no".tr + ": ${controller.customerNumberController.text}",
+                style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+              ),
+            ],
+          ),
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          "to".tr + ": " + "polli_bidyut_prepaid".tr,
-          style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
-        ),
-        Text(
-          "meter_no".tr + ": ${controller.customerNumberController.text}",
-          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-        ),
-      ],
-    );
+          /// Button
+          payload != null && payload.containsKey('trxId')
+              ? Container(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      ElevatedButton(
+                        child: Text(
+                          'download_receipt'.tr.toUpperCase(),
+                          style: TextStyle(
+                              fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
+                        ),
+                        onPressed: () {
+                          controller.REBPrepaidReceipt(
+                              that: this, trxId: payload['trxId']);
+                          // controller.REBPrepaidReceipt(
+                          //     that: this, trxId: 'REBPRRYJREOF5PF60752421');
+                        },
+                        style: ButtonStyle(
+                          padding: MaterialStateProperty.all(
+                              EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
+                          backgroundColor: MaterialStateColor.resolveWith(
+                              (states) => PrimaryColor),
+                          shape:
+                              MaterialStateProperty.all<RoundedRectangleBorder>(
+                            RoundedRectangleBorder(
+                              borderRadius: BorderRadiusSmall,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              : SizedBox.shrink(),
+        ]);
   }
 
   Widget getMerchantPaymentTransactionSummary(TrnsController controller) =>
@@ -721,7 +764,7 @@ class TrnsSubmitScreen extends StatelessWidget {
     pinCodeController.clear();
   }
 
-  void getProcessingDialog() {
+  void getProcessingDialog({String message = "processing"}) {
     Get.dialog(
         WillPopScope(
           onWillPop: () {},
@@ -741,7 +784,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                     child: Center(child: CircularProgressIndicator()),
                   ),
                   SpaceVerticalMedium(),
-                  Text("Processing.."),
+                  Text("${'$message'.tr}"),
                   SpaceVerticalMedium(),
                 ],
               )),
@@ -776,7 +819,7 @@ class TrnsSubmitScreen extends StatelessWidget {
     else if ((Get.parameters['trnsType'] ==
             TrnsType.DESCOPrePaid.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.DESCOPostPaid.index.toString() ||
-        Get.parameters['trnsType'] == TrnsType.PolliBidyutPrePaid.index.toString()))
+        Get.parameters['trnsType'] == TrnsType.REBPrepaid.index.toString()))
       descText =
           '৳ ${controller.amountTextController.text} ${'bill_paid_successfully'.tr}';
     else if (Get.parameters['trnsType'] ==
@@ -808,7 +851,7 @@ class TrnsSubmitScreen extends StatelessWidget {
               color: COLOR_INPUT_TEXT_BACKGROUND,
               child: Padding(
                 padding: const EdgeInsets.all(15.0),
-                child: getTransactionSummary(controller),
+                child: getTransactionSummary(controller, payload),
               ),
             ),
             SpaceVerticalMedium(),

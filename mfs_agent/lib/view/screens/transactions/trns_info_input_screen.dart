@@ -10,6 +10,7 @@ import 'package:agentapp/view/commonComponents/bottom_widget.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
+import 'package:agentapp/view/commonComponents/header_underlined.dart';
 import 'package:agentapp/view/commonComponents/shadowed_counter.dart';
 import 'package:agentapp/view/commonComponents/shadowed_dropdown_field.dart';
 import 'package:agentapp/view/commonComponents/shadowed_radio_button.dart';
@@ -58,6 +59,60 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
   List<Widget> cashInHeaderInfo() => [SizedBox.shrink()];
   List<Widget> merchantPaymentHeaderInfo() => [SizedBox.shrink()];
 
+  List<Widget> PalliBidyutHeaderInfo(TrnsController controller) => [
+        Container(
+          // constraints: BoxConstraints(maxWidth: 250.0, minHeight: 50.0),
+          height: 60.0,
+          width: 330.0,
+          margin: EdgeInsets.all(10),
+          child: RaisedButton(
+            onPressed: () {},
+            shape: RoundedRectangleBorder(
+                side: BorderSide(color: COLOR_INPUT_TEXT)),
+            color: BtnTextColor,
+            child: Padding(
+              padding: EdgeInsets.all(0),
+              child: Container(
+                alignment: Alignment.center,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: <Widget>[
+                    Text(
+                      'new_bill'.tr,
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: COLOR_INPUT_TEXT,
+                      ),
+                    ),
+                    Icon(
+                      Icons.arrow_forward,
+                      color: PrimaryColor,
+                    )
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+
+        // Text(
+        //   "to".tr + ': ',
+        //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+        // ),
+        // SpaceHorizontalMedium(),
+        // Expanded(
+        //   child: Text(
+        //     controller.selectedCompany.description,
+        //     style: TextStyle(color: SubTextColor),
+        //   ),
+        // ),
+        // SpaceHorizontalMedium(),
+        // Container(
+        //   child: Image.network(controller.selectedCompany.iconSource,
+        //       height: 40, width: 40, fit: BoxFit.contain),
+        // ),
+      ];
+
   Widget getHeaderInfo(controller) {
     List<Widget> contents = [];
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
@@ -81,8 +136,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         TrnsType.DESCOPostPaid.index)) {
       contents = companyHeaderInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.PolliBidyutPrePaid.index)) {
+        TrnsType.REBPrepaid.index)) {
       contents = companyHeaderInfo(controller);
+      // contents = PalliBidyutHeaderInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {
       contents = merchantPaymentHeaderInfo();
@@ -655,8 +711,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         ],
       );
 
-  Widget PolliBidyutPrePaidFormFields(TrnsController controller, context) =>
-      Column(
+  Widget REBPrepaidFormFields(TrnsController controller, context) => Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -729,6 +784,25 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   hintText: "notification_number".tr,
                 )
               : SizedBox.shrink(),
+        ],
+      );
+
+  Widget REBPrepaidFormFieldsDemo(TrnsController controller, context) => Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          HeaderUnderlined(
+              title: "pending_bills".tr, textColor: COLOR_INPUT_TEXT),
+          SpaceVerticalSmall(),
+          Container(
+            child: Text(
+              "no_recent_bills".tr,
+              textAlign: TextAlign.start,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE,
+                  color: COLOR_INPUT_TEXT),
+            ),
+          ),
         ],
       );
 
@@ -822,6 +896,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       );
 
   Widget getFormFields(controller, context) {
+    print("Context: $context");
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
       return nidFormFields(controller, context);
     } else if ((int.parse(Get.parameters['trnsType']) ==
@@ -843,8 +918,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         TrnsType.DESCOPostPaid.index)) {
       return DESCOPostPaidFormFields(controller, context);
     } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.PolliBidyutPrePaid.index)) {
-      return PolliBidyutPrePaidFormFields(controller, context);
+        TrnsType.REBPrepaid.index)) {
+      return REBPrepaidFormFields(controller, context);
+      // return REBPrepaidFormFieldsDemo(controller, context);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {
       return merchantPaymentFormFields(controller, context);
