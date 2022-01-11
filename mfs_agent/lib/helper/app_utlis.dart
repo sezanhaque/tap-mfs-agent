@@ -16,7 +16,7 @@ generateReceiptPdf(pw.Widget content) async {
   );
   pdf.addPage(pw.Page(
       margin: pw.EdgeInsets.all(0),
-      pageFormat: PdfPageFormat.a4,
+      pageFormat: PdfPageFormat(1800, 2800),
       build: (pw.Context context) {
         return pw.LayoutBuilder(
             builder: (lcontext, pw.BoxConstraints lconstraints) => pw.Container(
@@ -24,7 +24,8 @@ generateReceiptPdf(pw.Widget content) async {
                   children: [
                     pw.Positioned.fill(
                         child: pw.Image(assetImage,
-                            alignment: pw.Alignment(0, -1),
+                            alignment: pw.Alignment(-1, -1),
+                            width: lconstraints.maxWidth * .80,
                             fit: pw.BoxFit.fitWidth)),
                     pw.Container(
                         child: pw.Column(
