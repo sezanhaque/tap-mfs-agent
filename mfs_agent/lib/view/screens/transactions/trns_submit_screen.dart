@@ -1,4 +1,5 @@
 import 'package:agentapp/controller/trns_controller.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
@@ -10,6 +11,7 @@ import 'package:agentapp/view/clonedWidgets/slide_to_confirm.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
+import 'package:agentapp/view/commonComponents/header_underlined.dart';
 import 'package:agentapp/view/commonComponents/info_cell.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/cupertino.dart';
@@ -19,6 +21,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
+import 'package:pdf/widgets.dart' as pw;
 
 class TrnsSubmitScreen extends StatelessWidget {
   TextEditingController pinCodeController = new TextEditingController(text: "");
@@ -708,41 +711,42 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
 
           /// Button
-          payload != null && payload.containsKey('trxId')
-              ? Container(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      ElevatedButton(
-                        child: Text(
-                          'download_receipt'.tr.toUpperCase(),
-                          style: TextStyle(
-                              fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
-                        ),
-                        onPressed: () {
-                          controller.REBPrepaidReceipt(
-                              that: this, trxId: payload['trxId']);
-                          // controller.REBPrepaidReceipt(
-                          //     that: this, trxId: 'REBPRRYJREOF5PF60752421');
-                        },
-                        style: ButtonStyle(
-                          padding: MaterialStateProperty.all(
-                              EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
-                          backgroundColor: MaterialStateColor.resolveWith(
-                              (states) => PrimaryColor),
-                          shape:
-                              MaterialStateProperty.all<RoundedRectangleBorder>(
-                            RoundedRectangleBorder(
-                              borderRadius: BorderRadiusSmall,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
+          // payload != null && payload.containsKey('trxId')
+          //     ?
+          Container(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                ElevatedButton(
+                  child: Text(
+                    'download_receipt'.tr.toUpperCase(),
+                    style:
+                        TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
                   ),
-                )
-              : SizedBox.shrink(),
+                  onPressed: () {
+                    // controller.REBPrepaidReceipt(
+                    //     that: this, trxId: payload['trxId']);
+                    // controller.REBPrepaidReceipt(
+                    //     that: this, trxId: 'REBPRPC32SJJDQI88690252');
+                    generatePdf();
+                  },
+                  style: ButtonStyle(
+                    padding: MaterialStateProperty.all(
+                        EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
+                    backgroundColor: MaterialStateColor.resolveWith(
+                        (states) => PrimaryColor),
+                    shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                      RoundedRectangleBorder(
+                        borderRadius: BorderRadiusSmall,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          )
+          // : SizedBox.shrink(),
         ]);
   }
 
@@ -950,6 +954,231 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
         ),
         barrierDismissible: false);
+  }
+
+  generatePdf() async {
+    pw.Widget pdfcontent = REBPrepaidReceiptPDF();
+    generateReceiptPdf(pdfcontent);
+  }
+
+  pw.Widget REBPrepaidReceiptPDF() {
+    var demoData = {
+      "organizationName": "Polli Bidyut",
+      "meterNumber": "123400000011",
+      "customerName": "Rafsan Ameen",
+      "billAmount": "1",
+      "paymentDate": "Mon Jan 10 08:34:18 BDT 2022",
+      "tapAccountNumber": "01812345238",
+      "transactionId": "REBPRU6ELUA1Y8W52714902",
+      "chargeAmount": "5",
+      "token": "1094-8679-9843-0460-8259",
+      "sequenceNumber": "29"
+    };
+    return pw.Padding(
+      padding: pw.EdgeInsets.only(
+          left: AppLeftPadding, right: AppRightPadding, top: 20),
+      child: pw.Column(
+        mainAxisAlignment: pw.MainAxisAlignment.start,
+        crossAxisAlignment: pw.CrossAxisAlignment.start,
+        children: [
+          // HeaderUnderlined(
+          //     title: "billing_information".tr, textColor: COLOR_INPUT_TEXT),
+          // SpaceVerticalSmall(),
+          pw.Text("billing_information".tr),
+          pw.Container(
+            width: (SizeConfig.screenWidth - 40),
+            // color: COLOR_INPUT_TEXT_BACKGROUND,
+            child: pw.Padding(
+              padding: const pw.EdgeInsets.only(
+                  top: 10.0, bottom: 10.0, left: 10.0, right: 50.0),
+              child: pw.Row(
+                mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: pw.CrossAxisAlignment.center,
+                children: [
+                  /// Details
+                  pw.Container(
+                    // color: Colors.red,
+                    child: pw.Column(
+                      mainAxisAlignment: pw.MainAxisAlignment.center,
+                      crossAxisAlignment: pw.CrossAxisAlignment.start,
+                      children: [
+                        pw.Text(
+                          "organization_name".tr,
+                          style: pw.TextStyle(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            // color: PrimaryColor
+                          ),
+                        ),
+                        pw.Text(
+                          "meter_number".tr,
+                          style: pw.TextStyle(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            // color: PrimaryColor
+                          ),
+                        ),
+                        pw.Text(
+                          "customer_name".tr,
+                          style: pw.TextStyle(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            // color: PrimaryColor
+                          ),
+                        ),
+                        pw.Text(
+                          "bill_amount".tr,
+                          style: pw.TextStyle(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            // color: PrimaryColor
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  pw.Container(
+                    // color: Colors.blue,
+                    child: pw.Column(
+                      mainAxisAlignment: pw.MainAxisAlignment.center,
+                      crossAxisAlignment: pw.CrossAxisAlignment.start,
+                      children: [
+                        pw.Text(
+                          demoData['organizationName'],
+                          style: pw.TextStyle(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            // color: SubTextColor
+                          ),
+                        ),
+                        pw.Text(
+                          demoData['meterNumber'],
+                          style: pw.TextStyle(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            // color: SubTextColor
+                          ),
+                        ),
+                        pw.Text(
+                          demoData['customerName'],
+                          style: pw.TextStyle(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            // color: SubTextColor
+                          ),
+                        ),
+                        pw.Text(
+                          "BDT " + demoData['billAmount'],
+                          style: pw.TextStyle(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            // color: SubTextColor
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                ],
+              ),
+            ),
+          ),
+          // SpaceVerticalSmall(),
+          // HeaderUnderlined(
+          //     title: "payment_information".tr, textColor: COLOR_INPUT_TEXT),
+          // SpaceVerticalSmall(),
+          pw.Text("billing_information".tr),
+          pw.Container(
+            width: (SizeConfig.screenWidth - 40),
+            // color: COLOR_INPUT_TEXT_BACKGROUND,
+            child: pw.Padding(
+              padding: const pw.EdgeInsets.only(
+                  top: 10.0, bottom: 10.0, left: 5.0, right: 5.0),
+              child: pw.Row(
+                mainAxisAlignment: pw.MainAxisAlignment.spaceEvenly,
+                crossAxisAlignment: pw.CrossAxisAlignment.center,
+                children: [
+                  /// Details
+                  pw.Column(
+                    mainAxisAlignment: pw.MainAxisAlignment.center,
+                    crossAxisAlignment: pw.CrossAxisAlignment.start,
+                    children: [
+                      pw.Text(
+                        "payment_date".tr,
+                        style: pw.TextStyle(
+                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                          // color: PrimaryColor
+                        ),
+                      ),
+                      pw.Text(
+                        "tap_account_number".tr,
+                        style: pw.TextStyle(
+                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                          // color: PrimaryColor
+                        ),
+                      ),
+                      pw.Text(
+                        "transaction_id".tr,
+                        style: pw.TextStyle(
+                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                          // color: PrimaryColor
+                        ),
+                      ),
+                      pw.Text(
+                        "token".tr,
+                        style: pw.TextStyle(
+                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                          // color: PrimaryColor
+                        ),
+                      ),
+                      pw.Text(
+                        "sequence_number".tr,
+                        style: pw.TextStyle(
+                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                          // color: PrimaryColor
+                        ),
+                      ),
+                    ],
+                  ),
+                  pw.Column(
+                    mainAxisAlignment: pw.MainAxisAlignment.center,
+                    crossAxisAlignment: pw.CrossAxisAlignment.start,
+                    children: [
+                      pw.Text(
+                        demoData['paymentDate'],
+                        style: pw.TextStyle(
+                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                          // color: SubTextColor
+                        ),
+                      ),
+                      pw.Text(
+                        demoData['tapAccountNumber'],
+                        style: pw.TextStyle(
+                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                          // color: SubTextColor
+                        ),
+                      ),
+                      pw.Text(
+                        demoData['transactionId'],
+                        style: pw.TextStyle(
+                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                          // color: SubTextColor
+                        ),
+                      ),
+                      pw.Text(
+                        demoData['token'],
+                        style: pw.TextStyle(
+                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                          // color: SubTextColor
+                        ),
+                      ),
+                      pw.Text(
+                        demoData['sequenceNumber'],
+                        style: pw.TextStyle(
+                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                          // color: SubTextColor
+                        ),
+                      ),
+                    ],
+                  )
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   @override

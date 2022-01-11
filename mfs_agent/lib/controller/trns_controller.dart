@@ -9,6 +9,7 @@ import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/repository/trns_repo.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
+import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/companyModel.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
 import 'package:agentapp/models/utilityModel.dart';
@@ -18,17 +19,20 @@ import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
+import 'package:agentapp/view/screens/transactions/reb_prepaid_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:agentapp/view/screens/transactions/trns_submit_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 class TrnsController extends GetxController implements GetxService {
   final TrnsRepo trnsRepo;
+  final SharedPreferences sharedPreferences;
 
-  TrnsController({@required this.trnsRepo});
+  TrnsController({@required this.sharedPreferences, @required this.trnsRepo});
   List<NidServiceModel> _nidServices;
   List<REBPrepaidServiceModel> _rebServices;
   REBPrepaidReceiptModel _rebPrepaidReceiptModel;
@@ -69,6 +73,7 @@ class TrnsController extends GetxController implements GetxService {
       new TextEditingController(text: "");
   List<CompanyModel> companies = [];
   List<CompanyModel> foundCompanies = [];
+  List<REBPrepaidServiceModel> rebPrepaidServiceList = [];
   MerchantModel merchant = MerchantModel();
   TextEditingController merchantNameController =
       new TextEditingController(text: "");
@@ -837,31 +842,90 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   // fetch Polli Bidyut PrePaid Pending List
-  void fetchREBPrepaidPendingList(
-      {String meterNo, String notificationNumber, String billAmount}) async {
-    if (!_isLoading) {
-      _isLoading = true;
+  Future<List<REBPrepaidServiceModel>> getREBPrepaidPendingList() async {
+    if (!isLoading) {
+      isLoading = true;
       update();
     }
-    Response response = await trnsRepo.getREBPrepaidPendingList(
-        meterNo: meterNo,
-        notificationNumber: notificationNumber,
-        billAmount: billAmount);
-    ResponseModel responseModel;
+    Response response = await trnsRepo.getREBPrepaidPendingList();
+    var res = response.body['rebPendingTransactionList'];
+    print("Res: $res");
+    print("response.body: ${response.body}");
     if (response.statusCode == 200) {
-      ErrorMessage = '';
-      print(
-          "response.body: ${response.body['rebPendingTransactionList'].toString()}");
-      if (response.body['rebPendingTransactionList'].toString() != null)
-        _rebServices = List<REBPrepaidServiceModel>.from(response.body
-            .map((e) => REBPrepaidServiceModel.fromJson(e))
-            .toList());
+      rebPrepaidServiceList = response.body != null
+          ? List<REBPrepaidServiceModel>.from(response
+              .body['rebPendingTransactionList']
+              .map((e) => REBPrepaidServiceModel.fromJson(e))
+              .toList())
+          : [];
+      print("rebPrepaidServiceList: ${rebPrepaidServiceList[0].transactionId}");
     } else {
-      ErrorMessage = 'something_went_wrong'.tr;
+      showMessageDialog(
+          isError: true,
+          isDismissible: true,
+          onClose: () {},
+          bodyContent:
+              Text(response.body['message'], textAlign: TextAlign.center),
+          footerContent: Text(
+            'back'.tr,
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+          ),
+          footerBgColor: ErrorColor,
+          footerWidgetOnTap: () {
+            Get.back();
+          });
     }
-
     _isLoading = false;
     update();
+    return rebPrepaidServiceList;
+  }
+
+  // Retry Polli Bidyut PrePaid
+  Future<void> REBPrepaidRetry(
+      {String meterNumber, String amount, REBPrepaidScreen screen}) async {
+    if (!isLoading) {
+      isLoading = true;
+      update();
+    }
+    customerNumberController.text = meterNumber;
+    recipientPhoneNumberController.text =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    amountTextController.text = amount;
+    sufficientBalanceCheck('REBPR');
+    _isLoading = false;
+    update();
+  }
+
+  void sufficientBalanceCheck(String code) {
+    isNextLoading = true;
+    update();
+    fetchFeesAndCharges(code).then((response) {
+      isNextLoading = false;
+      update();
+      if (response.statusCode == 200) {
+        FeesAndChargesModel feesAndCharges =
+            new FeesAndChargesModel.fromJson(response.body);
+        if (feesAndCharges.HasSufficientBalance) {
+          Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+              int.parse(Get.parameters['trnsType'])));
+        } else {
+          showSnackBar(
+              message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+        }
+      } else {
+        showSnackBar(
+            message: 'Something went wrong. Try later.',
+            type: SnackbarType.Failed.index);
+      }
+    }).catchError((error) {
+      isNextLoading = false;
+      update();
+      showSnackBar(
+          message: 'Something went wrong. Try later.',
+          type: SnackbarType.Failed.index);
+      print(error);
+    });
   }
 
   /// Get Polli Bidyut Prepaid Receipt
@@ -1066,10 +1130,10 @@ class TrnsController extends GetxController implements GetxService {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
-        // Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-        //     int.parse(Get.parameters['trnsType'])));
-        Get.toNamed(RouteHelper.getREBPrepaidRoute(
+        Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
             int.parse(Get.parameters['trnsType'])));
+        // Get.toNamed(RouteHelper.getREBPrepaidRoute(
+        //     int.parse(Get.parameters['trnsType'])));
       } else if (Get.parameters['trnsType'] ==
           TrnsType.MerchantPayment.index.toString()) {
         isNextLoading = true;

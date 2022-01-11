@@ -137,6 +137,7 @@ class AppConstants {
   static const String DPDCPostPaidSumbit = "/dpdc_pay";
   static const String REBPrepaidSumbit = "/reb_prepaid";
   static const String REBPrepaidPendingList = "/reb_pending_list";
+  static const String REBPrepaidRetry= "/reb_prepaid_retry?transactionId=";
   static const String REBPrepaidReceipt = "/reb_details?transactionId=";
   static const String GETFEESANDCHARGES =
       "/GetFeesAndChargesWithCommissionDetail";

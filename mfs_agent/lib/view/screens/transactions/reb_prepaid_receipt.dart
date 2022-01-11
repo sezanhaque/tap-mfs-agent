@@ -1,5 +1,6 @@
 import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
+import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
@@ -57,7 +58,7 @@ class REBPrepaidReceipt extends StatelessWidget {
                           textColor: COLOR_INPUT_TEXT),
                       SpaceVerticalSmall(),
                       CardWrap(
-                        cardWidth: double.maxFinite,
+                        cardWidth: (SizeConfig.screenWidth - 40),
                         color: COLOR_INPUT_TEXT_BACKGROUND,
                         child: Padding(
                           padding: const EdgeInsets.only(
@@ -151,7 +152,7 @@ class REBPrepaidReceipt extends StatelessWidget {
                           textColor: COLOR_INPUT_TEXT),
                       SpaceVerticalSmall(),
                       CardWrap(
-                        cardWidth: double.maxFinite,
+                        cardWidth: (SizeConfig.screenWidth - 40),
                         color: COLOR_INPUT_TEXT_BACKGROUND,
                         child: Padding(
                           padding: const EdgeInsets.only(

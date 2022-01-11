@@ -252,17 +252,27 @@ class TrnsRepo {
   }
 
   /// Get Polli Bidyut PrePaid Pending List
-  Future<Response> getREBPrepaidPendingList(
-      {String meterNo, String notificationNumber, String billAmount}) async {
-    var body = {
-      "meterNumber": meterNo,
-      "notificationNumber": notificationNumber,
-      "billAmount": billAmount,
-    };
+  Future<Response> getREBPrepaidPendingList() async {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
     return await apiClient.getData(AppConstants.REBPrepaidPendingList,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  /// Retry Polli Bidyut PrePaid
+  Future<Response> REBPrepaidRetry() async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    String toUserNumber = getUserMobile();
+    // var body = {
+    //   "meterNumber": meterNumber,
+    //   "notificationNumber": notificationNumber,
+    //   "billAmount": amount,
+    //   "pin": pin
+    // };
+    return await apiClient.getData(AppConstants.REBPrepaidRetry,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 

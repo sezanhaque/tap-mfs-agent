@@ -1,19 +1,19 @@
 class REBPrepaidServiceModel {
-  String meterNumber;
-  String notificationNumber;
   String transactionId;
-  double billAmount;
+  String transactionDate;
+  String meterNumber;
+  String amount;
 
   REBPrepaidServiceModel(
-      {this.meterNumber,
-      this.notificationNumber,
+      {this.transactionDate,
       this.transactionId,
-      this.billAmount});
+      this.meterNumber,
+      this.amount});
 
   REBPrepaidServiceModel.fromJson(Map<String, dynamic> json) {
-    meterNumber = json['meterNumber'];
-    notificationNumber = json['notificationNumber'];
     transactionId = json['transactionId'];
-    billAmount = json['billAmount'];
+    transactionDate = json['transactionDate'];
+    meterNumber = json['meterNumber'];
+    amount = json['amount'];
   }
 }
