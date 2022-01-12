@@ -1,4 +1,5 @@
 import 'package:agentapp/controller/trns_controller.dart';
+import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
@@ -20,7 +21,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
 class REBPrepaidScreen extends StatelessWidget {
-
   Widget TypeCell(imagePath, text) {
     return Container(
       height: 50,
@@ -165,11 +165,6 @@ class REBPrepaidScreen extends StatelessWidget {
           controller.rebPrepaidServiceList = [];
           controller.isLoading = true;
           await controller.getREBPrepaidPendingList();
-          if (controller.rebPrepaidServiceList.length > 0) {
-            controller.rebPrepaidServiceList.forEach((element) {
-              print("Transacton id: ${element.transactionId}");
-            });
-          }
           // controller.isLoading = false;
         },
         builder: (controller) {
@@ -220,10 +215,8 @@ class REBPrepaidScreen extends StatelessWidget {
                                 : ListView.builder(
                                     shrinkWrap: true,
                                     physics: NeverScrollableScrollPhysics(),
-                                    itemCount: controller
-                                        .getChunks(
-                                            controller.rebPrepaidServiceList)
-                                        .length,
+                                    itemCount:
+                                        controller.rebPrepaidServiceList.length,
                                     itemBuilder:
                                         (BuildContext context, int index) {
                                       return PendingBills(

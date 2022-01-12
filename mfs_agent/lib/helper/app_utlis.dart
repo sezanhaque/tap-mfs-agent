@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:agentapp/util/image_constants.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
@@ -11,9 +12,16 @@ import 'colors_utils.dart';
 
 generateReceiptPdf(pw.Widget content) async {
   final pdf = pw.Document();
-  var assetImage = pw.MemoryImage(
+  var footerImage = pw.MemoryImage(
     (await rootBundle.load(ImageConstants.FOOTER_PDF_PNG)).buffer.asUint8List(),
   );
+  var tapLogo = pw.MemoryImage(
+    (await rootBundle.load(ImageConstants.TAP_LOGO)).buffer.asUint8List(),
+  );
+  var rebLogo = pw.MemoryImage(
+    (await rootBundle.load(ImageConstants.REB_LOGO)).buffer.asUint8List(),
+  );
+
   pdf.addPage(pw.Page(
       margin: pw.EdgeInsets.all(0),
       pageFormat: PdfPageFormat(1800, 2800),
@@ -22,30 +30,91 @@ generateReceiptPdf(pw.Widget content) async {
             builder: (lcontext, pw.BoxConstraints lconstraints) => pw.Container(
                     child: pw.Stack(
                   children: [
-                    pw.Positioned.fill(
-                        child: pw.Image(assetImage,
-                            alignment: pw.Alignment(-1, -1),
-                            width: lconstraints.maxWidth * .80,
-                            fit: pw.BoxFit.fitWidth)),
                     pw.Container(
                         child: pw.Column(
+                      mainAxisAlignment: pw.MainAxisAlignment.start,
                       crossAxisAlignment: pw.CrossAxisAlignment.start,
                       children: [
                         pw.Container(
-                          height: 100,
-                          color: PdfColor.fromHex(
-                              '#${BtnDisableColor.value.toRadixString(16)}'),
+                          alignment: pw.Alignment.center,
+                          height: 400,
+                          padding: pw.EdgeInsets.only(
+                              top: 20, left: 60, bottom: 20, right: 60),
+                          color: PdfColor.fromInt(REBPrepaidReceiptHeaderColor),
+                          child: pw.Row(children: [
+                            pw.Expanded(
+                              flex: 40,
+                              child: pw.Container(
+                                alignment: pw.Alignment.center,
+                                // color: PdfColors.red,
+                                child: pw.Row(children: [
+                                  /// TAP Logo
+                                  pw.Image(tapLogo,
+                                      alignment: pw.Alignment.center,
+                                      width: lconstraints.maxWidth * .12,
+                                      fit: pw.BoxFit.fitWidth),
+
+                                  /// Green bar
+                                  pw.Padding(
+                                    padding: pw.EdgeInsets.only(
+                                        left: 80,
+                                        top: 50,
+                                        bottom: 50,
+                                        right: 80),
+                                    child: pw.Container(
+                                      width: 5,
+                                      color: PdfColor.fromInt(
+                                          REBPrepaidReceiptHeaderTextColor),
+                                    ),
+                                  ),
+
+                                  /// REB Logo
+                                  pw.Image(rebLogo,
+                                      alignment: pw.Alignment.center,
+                                      width: lconstraints.maxWidth * .10,
+                                      height: lconstraints.maxHeight * .08,
+                                      fit: pw.BoxFit.fill),
+                                ]),
+                              ),
+                            ),
+                            pw.Expanded(
+                              flex: 60,
+                              child: pw.Container(
+                                alignment: pw.Alignment.center,
+                                // color: PdfColors.blue,
+                                child: pw.Row(
+                                    mainAxisAlignment: pw.MainAxisAlignment.end,
+                                    crossAxisAlignment:
+                                        pw.CrossAxisAlignment.end,
+                                    children: [
+                                      pw.Text("Money Receipt",
+                                          textAlign: pw.TextAlign.right,
+                                          style: pw.TextStyle(
+                                            fontSize: 100,
+                                            color: PdfColor.fromInt(
+                                                REBPrepaidReceiptHeaderTextColor),
+                                          )),
+                                    ]),
+                              ),
+                            ),
+                          ]),
                         ),
                         pw.Container(
-                          height: 10,
-                          color: PdfColor.fromHex(
-                              '#${Green500.value.toRadixString(16)}'),
+                          height: 15,
+                          color: PdfColor.fromInt(PrimaryColor.value),
                         ),
                         pw.Expanded(
                             child: pw.Container(
                                 padding: pw.EdgeInsets.all(57), child: content))
                       ],
-                    ))
+                    )),
+
+                    /// Footer Image
+                    pw.Positioned.fill(
+                        child: pw.Image(footerImage,
+                            alignment: pw.Alignment(-1, -1),
+                            width: lconstraints.maxWidth * .80,
+                            fit: pw.BoxFit.fitWidth)),
                   ],
                 ))); // Center
       })); // Page
