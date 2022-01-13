@@ -721,10 +721,10 @@ class TrnsSubmitScreen extends StatelessWidget {
                               fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
                         ),
                         onPressed: () {
-                          // controller.REBPrepaidReceipt(
-                          //     that: this, trxId: payload['trxId']);
                           controller.REBPrepaidReceipt(
-                              that: this, trxId: 'REBPRPC32SJJDQI88690252');
+                              that: this, trxId: payload['trxId']);
+                          // controller.REBPrepaidReceipt(
+                          //     that: this, trxId: 'REBPRPC32SJJDQI88690252');
                           // generatePdf();
                         },
                         style: ButtonStyle(
