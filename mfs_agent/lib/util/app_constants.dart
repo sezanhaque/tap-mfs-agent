@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 enum APP_MODE { MOCK, STAGING, PRODUCTION }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.PRODUCTION;
+  static const APP_MODE app_mode = APP_MODE.STAGING;
   static const String APP_NAME = 'trustaxiatapay Agent';
 
   static String BASE_URL = app_mode == APP_MODE.MOCK
@@ -139,6 +139,10 @@ class AppConstants {
   static const String NESCOPrepaidBillSubmit = "/nesco_prepaid";
   static const String NESCOPostpaidBillCheck = "/nesco_bill";
   static const String NESCOPostpaidBillSubmit = "/nesco_postpaid";
+  static const String REBPrepaidSumbit = "/reb_prepaid";
+  static const String REBPrepaidPendingList = "/reb_pending_list";
+  static const String REBPrepaidRetry= "/reb_prepaid_retry?transactionId=";
+  static const String REBPrepaidReceipt = "/reb_details?transactionId=";
   static const String GETFEESANDCHARGES =
       "/GetFeesAndChargesWithCommissionDetail";
   static const String MERCHANT_PAYMENT = "/merchant_payment";

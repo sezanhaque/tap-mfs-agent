@@ -10,6 +10,7 @@ enum TrnsType {
   DPDCPostPaid,
   DESCOPrePaid,
   DESCOPostPaid,
+  REBPrepaid,
   B2BREFUND,
   MerchantPayment,
   NESCOPrepaid,
@@ -28,7 +29,12 @@ String getTrnsAppBarTitle(
     return "institution_bill".tr;
   else if (transactionType == TrnsType.Insurance.index)
     return "insurance_payment".tr;
-  else if (transactionType == TrnsType.B2BREFUND.index) return "refund".tr;
+  else if (transactionType == TrnsType.B2BREFUND.index)
+    return "refund".tr;
+  else if (transactionType == TrnsType.REBPrepaid.index)
+    return "REBPrepaid".tr;
+  else if (transactionType == TrnsType.MerchantPayment.index)
+    return "merchant_payment".tr;
   return overWriteTitle;
 }
 

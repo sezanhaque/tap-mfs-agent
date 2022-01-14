@@ -231,6 +231,60 @@ class TrnsRepo {
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
+  /// Polli Bidyut PrePaid Submit
+  Future<Response> REBPrepaidSubmit(
+      {String notificationNumber,
+      String meterNumber,
+      String amount,
+      String pin}) async {
+    var body = {
+      "meterNumber": meterNumber,
+      "notificationNumber": notificationNumber,
+      "billAmount": amount,
+      "pin": pin
+    };
+
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.postData(AppConstants.REBPrepaidSumbit, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  /// Get Polli Bidyut PrePaid Pending List
+  Future<Response> getREBPrepaidPendingList() async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.getData(AppConstants.REBPrepaidPendingList,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  /// Retry Polli Bidyut PrePaid
+  Future<Response> REBPrepaidRetry() async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    String toUserNumber = getUserMobile();
+    // var body = {
+    //   "meterNumber": meterNumber,
+    //   "notificationNumber": notificationNumber,
+    //   "billAmount": amount,
+    //   "pin": pin
+    // };
+    return await apiClient.getData(AppConstants.REBPrepaidRetry,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  /// Get Polli Bidyut Prepaid Receipt
+  Future<Response> REBPrepaidReceipt({String trxId}) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.getData(AppConstants.REBPrepaidReceipt + trxId,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
   String getUserMobile() {
     return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER) ?? "";
   }

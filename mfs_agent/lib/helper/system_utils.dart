@@ -6,6 +6,7 @@ List<String> ImplementedBills = [
   'DPDC',
   'DESCO',
   'DESPR',
+  'REBPR',
   'B2BREFUND',
   "বিদ্যুৎ"
 ];

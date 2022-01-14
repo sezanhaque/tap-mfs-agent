@@ -74,10 +74,14 @@ class ImageConstants {
   static const USERS = "assets/icons/tap_users.svg";
   static const BILL_PAY_SUCCESS = "assets/icons/tap_billpaid.svg";
   static const WALLET = "assets/icons/tap_wallet.svg";
+  static const NEW_BILL = "assets/icons/tap_new_bill.svg";
   static const REFUND = "assets/icons/tap_refund.svg";
   static const REQUEST_MONEY = "assets/icons/tap_request.svg";
   static const ARROW_LEFT_RED = "assets/icons/tap_arrow_left_red.svg";
   static const ARROW_RIGHT_GREEN = "assets/icons/tap_arrow_right_green.svg";
   static const ARROW_DOWN_GREEN = "assets/icons/tap_arrow_down_green.svg";
   static const NO_INTERNET = "assets/image/no_internet.jpg";
+  static const FOOTER_PDF_PNG = "assets/icons/footerimage.png";
+  static const TAP_LOGO = "assets/image/tap_logo_old.png";
+  static const REB_LOGO = "assets/image/reb_logo.png";
 }

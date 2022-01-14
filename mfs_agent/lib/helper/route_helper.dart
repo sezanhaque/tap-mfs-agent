@@ -42,6 +42,8 @@ import 'package:agentapp/view/screens/splash/splash_screen.dart';
 import 'package:agentapp/view/screens/tap_limit/tap_limit_screen.dart';
 import 'package:agentapp/view/screens/transactions/billpay_main_screen.dart';
 import 'package:agentapp/view/screens/transactions/fees_main_screen.dart';
+import 'package:agentapp/view/screens/transactions/reb_prepaid_receipt.dart';
+import 'package:agentapp/view/screens/transactions/reb_prepaid_screen.dart';
 import 'package:agentapp/view/screens/transactions/sub_utilities_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_amount_input_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_b2b_types_screen.dart';
@@ -126,6 +128,8 @@ class RouteHelper {
   static const String _trnsCompanyTermsScreen = '/trns_company_terms_screen';
   static const String _subUtilitiesScreen = '/sub_utilities_screen';
   static const String _b2bTypesScreen = '/b2bTypes_screen';
+  static const String _rebPrepaid = '/reb-prepaid';
+  static const String _rebPrepaidReceipt = '/reb-prepaid-receipt';
 
   static String getInitialRoute() => '$_initial';
 
@@ -261,6 +265,13 @@ class RouteHelper {
 
   static String getCustomerRegSecondStepCompleteRoute() =>
       '$_customerRegSecondStepComplete';
+
+  static String getREBPrepaidRoute(int trnsType) =>
+      '$_rebPrepaid?trnsType=$trnsType';
+
+  static String getREBPrepaidReceipt(int trnsType) =>
+      '$_rebPrepaidReceipt?trnsType=$trnsType';
+      
 
   static List<GetPage> routes = [
     GetPage(
@@ -495,6 +506,16 @@ class RouteHelper {
       name: _customerRegSecondStepComplete,
       page: () => CustomerRegSecondStepCompleteScreen(),
     ),
+
+    GetPage(
+      name: _rebPrepaid,
+      page: () => REBPrepaidScreen(),
+    ),
+
+    GetPage(
+      name: _rebPrepaidReceipt,
+      page: () => REBPrepaidReceipt(),
+    )
 
     /*GetPage(
       name: _qrCodeReader,

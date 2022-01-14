@@ -3,10 +3,15 @@ import 'dart:convert';
 
 import 'package:agentapp/data/model/body/dpdc_postpaid_body.dart';
 import 'package:agentapp/data/model/response/nid_service_model.dart';
+import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
+import 'package:agentapp/data/model/response/reb_prepaid_service_model.dart';
 import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/repository/trns_repo.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
+import 'package:agentapp/helper/size_config.dart';
+import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/companyModel.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
 import 'package:agentapp/models/utilityModel.dart';
@@ -16,18 +21,26 @@ import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
+import 'package:agentapp/view/screens/transactions/reb_prepaid_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:agentapp/view/screens/transactions/trns_submit_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:pdf/pdf.dart';
+import 'package:pdf/widgets.dart' as pw;
 
 class TrnsController extends GetxController implements GetxService {
   final TrnsRepo trnsRepo;
+  final SharedPreferences sharedPreferences;
 
-  TrnsController({@required this.trnsRepo});
+  TrnsController({@required this.sharedPreferences, @required this.trnsRepo});
   List<NidServiceModel> _nidServices;
+  List<REBPrepaidServiceModel> _rebServices;
+  REBPrepaidReceiptModel _rebPrepaidReceiptModel;
+  REBPrepaidReceiptModel get rebPrepaidReceiptModel => rebPrepaidReceiptModel;
   List<UtilityModel> utilities = [];
   UtilityModel selectedUtility;
   CompanyModel selectedCompany;
@@ -64,6 +77,7 @@ class TrnsController extends GetxController implements GetxService {
       new TextEditingController(text: "");
   List<CompanyModel> companies = [];
   List<CompanyModel> foundCompanies = [];
+  List<REBPrepaidServiceModel> rebPrepaidServiceList = [];
   MerchantModel merchant = MerchantModel();
   TextEditingController merchantNameController =
       new TextEditingController(text: "");
@@ -137,6 +151,7 @@ class TrnsController extends GetxController implements GetxService {
     customerNumberController.text = '';
     locationCodeController.text = '';
     merchantNameController.text = '';
+    // _rebServices = [];
   }
   //
   // fetchCharge() async {
@@ -186,6 +201,9 @@ class TrnsController extends GetxController implements GetxService {
       transactionType = 'NESCO';
     }
     else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.REBPrepaid.index)) {
+      transactionType = 'REBPR';
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.B2BREFUND.index)) {
       transactionType = 'PAY';
     } else if ((int.parse(Get.parameters['trnsType']) ==
@@ -561,6 +579,8 @@ class TrnsController extends GetxController implements GetxService {
     }
     else if (trnsType == TrnsType.DPDCPostPaid.index) {
       dpdcPostpaidSubmit(that);
+    } else if (trnsType == TrnsType.REBPrepaid.index) {
+      REBPrepaidSubmit(that);
     } else if (trnsType == TrnsType.MerchantPayment.index) {
       merchantPaymentSubmit(that);
     }
@@ -970,6 +990,454 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
+  /// Submit for Polli Bidyut PrePaid
+  void REBPrepaidSubmit(TrnsSubmitScreen that) async {
+    // Get.to(RouteHelper.getREBPrepaidReceipt());
+    // that.getSuccessDialog(this, {'trxId': 'REBPRRYJREOF5PF60752421'});
+
+    // _isLoading = true;
+    that.getProcessingDialog(message: "${'making_payment'.tr}");
+    update();
+    // await checkBalanceAndFetchCharges();
+    Response response = await trnsRepo.REBPrepaidSubmit(
+        notificationNumber: recipientPhoneNumberController.text,
+        meterNumber: customerNumberController.text,
+        amount: amountTextController.text,
+        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+
+    if (response.statusCode == 200) {
+      var trxId = getTrxID(response.body['message'].toString());
+
+      var payload = {'trxId': trxId};
+      Get.back();
+      that.getSuccessDialog(this, payload);
+      // showSuccessDialogWithoutInfo(desc, this);
+    } else if (response.statusCode == 400) {
+      Get.back();
+      that.getErrorDialog(this, response.body['message']);
+      // ErrorMessage = 'something_went_wrong'.tr;
+    } else {
+      Get.back();
+      that.getErrorDialog(this, 'something_went_wrong'.tr);
+    }
+
+    _isLoading = false;
+
+    update();
+  }
+
+  // fetch Polli Bidyut PrePaid Pending List
+  Future<List<REBPrepaidServiceModel>> getREBPrepaidPendingList() async {
+    if (!isLoading) {
+      isLoading = true;
+      update();
+    }
+    Response response = await trnsRepo.getREBPrepaidPendingList();
+    var res = response.body['rebPendingTransactionList'];
+    print("Res: $res");
+    print("response.body: ${response.body}");
+    if (response.statusCode == 200) {
+      rebPrepaidServiceList = response.body != null
+          ? List<REBPrepaidServiceModel>.from(response
+              .body['rebPendingTransactionList']
+              .map((e) => REBPrepaidServiceModel.fromJson(e))
+              .toList())
+          : [];
+    } else {
+      showMessageDialog(
+          isError: true,
+          isDismissible: true,
+          onClose: () {},
+          bodyContent:
+              Text(response.body['message'], textAlign: TextAlign.center),
+          footerContent: Text(
+            'back'.tr,
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+          ),
+          footerBgColor: ErrorColor,
+          footerWidgetOnTap: () {
+            Get.back();
+          });
+    }
+    _isLoading = false;
+    update();
+    return rebPrepaidServiceList;
+  }
+
+  // Retry Polli Bidyut PrePaid
+  Future<void> REBPrepaidRetry(
+      {String meterNumber, String amount, REBPrepaidScreen screen}) async {
+    if (!isLoading) {
+      isLoading = true;
+      update();
+    }
+    customerNumberController.text = meterNumber;
+    recipientPhoneNumberController.text =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    amountTextController.text = amount;
+    sufficientBalanceCheck('REBPR');
+    _isLoading = false;
+    update();
+  }
+
+  void sufficientBalanceCheck(String code) {
+    isNextLoading = true;
+    update();
+    fetchFeesAndCharges(code).then((response) {
+      isNextLoading = false;
+      update();
+      if (response.statusCode == 200) {
+        FeesAndChargesModel feesAndCharges =
+            new FeesAndChargesModel.fromJson(response.body);
+        if (feesAndCharges.HasSufficientBalance) {
+          Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+              int.parse(Get.parameters['trnsType'])));
+        } else {
+          showSnackBar(
+              message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+        }
+      } else {
+        showSnackBar(
+            message: 'Something went wrong. Try later.',
+            type: SnackbarType.Failed.index);
+      }
+    }).catchError((error) {
+      isNextLoading = false;
+      update();
+      showSnackBar(
+          message: 'Something went wrong. Try later.',
+          type: SnackbarType.Failed.index);
+      print(error);
+    });
+  }
+
+  /// Get Polli Bidyut Prepaid Receipt
+  void REBPrepaidReceipt({TrnsSubmitScreen that, String trxId}) async {
+    that.getProcessingDialog();
+    update();
+    Response response = await trnsRepo.REBPrepaidReceipt(trxId: trxId);
+    if (response.statusCode == 200) {
+      Get.back();
+      ErrorMessage = '';
+      _rebPrepaidReceiptModel = REBPrepaidReceiptModel.fromJson(response.body);
+      generateREBPrepaidPdf(_rebPrepaidReceiptModel);
+      // Get.toNamed(RouteHelper.getREBPrepaidReceipt(
+      //     int.parse(Get.parameters['trnsType'])));
+    } else {
+      Get.back();
+      var errorMessage = jsonDecode(response.body['message']);
+      that.getErrorDialog(this, '${errorMessage['message']}');
+    }
+    _isLoading = false;
+    update();
+  }
+
+  /// Generate Polli Bidyut Prepaid Receipt PDF
+  generateREBPrepaidPdf(REBPrepaidReceiptModel model) async {
+    pw.Widget pdfcontent = REBPrepaidReceiptPDF(model);
+    generateReceiptPdf(pdfcontent);
+  }
+
+  /// Get Polli Bidyut Prepaid PDF Widget
+  pw.Widget REBPrepaidReceiptPDF(REBPrepaidReceiptModel model) {
+    return pw.Padding(
+      padding: pw.EdgeInsets.only(
+          left: AppLeftPadding, right: AppRightPadding, top: 50),
+      child: pw.Column(
+        mainAxisAlignment: pw.MainAxisAlignment.start,
+        crossAxisAlignment: pw.CrossAxisAlignment.start,
+        children: [
+          /// Billing Information
+          pw.Column(
+            children: [
+              pw.Container(
+                padding: pw.EdgeInsets.only(left: 10),
+                alignment: pw.Alignment(-1, 0),
+                child: pw.Text(
+                  "billing_information".tr,
+                  textAlign: pw.TextAlign.left,
+                  style: pw.TextStyle(
+                    fontSize: 70,
+                    color: PdfColor.fromInt(COLOR_INPUT_TEXT.value),
+                  ),
+                ),
+              ),
+              pw.SizedBox(height: 30),
+              pw.Container(
+                height: 2,
+                color: PdfColor.fromInt(SubTextColor.value),
+              ),
+            ],
+          ),
+          pw.SizedBox(height: 40),
+          pw.Container(
+            width: (SizeConfig.screenWidth * 5),
+            decoration: pw.BoxDecoration(
+              color: PdfColor.fromInt(COLOR_INPUT_TEXT_BACKGROUND.value),
+              border: pw.Border.all(
+                width: 1,
+                color: PdfColor.fromInt(TextFieldBorderColor.value),
+              ),
+              borderRadius: pw.BorderRadius.circular(40),
+            ),
+            child: pw.Padding(
+              padding: const pw.EdgeInsets.only(
+                  top: 30.0, bottom: 30.0, left: 30.0, right: 30.0),
+              child: pw.Row(
+                mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: pw.CrossAxisAlignment.center,
+                children: [
+                  /// Details
+                  pw.Expanded(
+                    flex: 50,
+                    child: pw.Container(
+                      // color: Colors.red,
+                      child: pw.Column(
+                        mainAxisAlignment: pw.MainAxisAlignment.center,
+                        crossAxisAlignment: pw.CrossAxisAlignment.start,
+                        children: [
+                          pw.Text(
+                            "organization_name".tr,
+                            style: pw.TextStyle(
+                              fontSize: 40,
+                              color: PdfColor.fromInt(
+                                  REBPrepaidReceiptHeaderTextColor),
+                            ),
+                          ),
+                          pw.SizedBox(height: 8),
+                          pw.Text(
+                            "meter_number".tr,
+                            style: pw.TextStyle(
+                              fontSize: 40,
+                              color: PdfColor.fromInt(
+                                  REBPrepaidReceiptHeaderTextColor),
+                            ),
+                          ),
+                          pw.SizedBox(height: 8),
+                          pw.Text(
+                            "customer_name".tr,
+                            style: pw.TextStyle(
+                              fontSize: 40,
+                              color: PdfColor.fromInt(
+                                  REBPrepaidReceiptHeaderTextColor),
+                            ),
+                          ),
+                          pw.SizedBox(height: 8),
+                          pw.Text(
+                            "bill_amount".tr,
+                            style: pw.TextStyle(
+                              fontSize: 40,
+                              color: PdfColor.fromInt(
+                                  REBPrepaidReceiptHeaderTextColor),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+
+                  pw.Expanded(
+                      flex: 50,
+                      child: pw.Container(
+                        // color: Colors.blue,
+                        child: pw.Column(
+                          mainAxisAlignment: pw.MainAxisAlignment.center,
+                          crossAxisAlignment: pw.CrossAxisAlignment.start,
+                          children: [
+                            pw.Text(
+                              model.organizationName,
+                              style: pw.TextStyle(
+                                fontSize: 40,
+                                color: PdfColor.fromInt(SubTextColor.value),
+                              ),
+                            ),
+                            pw.SizedBox(height: 8),
+                            pw.Text(
+                              model.meterNumber,
+                              style: pw.TextStyle(
+                                fontSize: 40,
+                                color: PdfColor.fromInt(SubTextColor.value),
+                              ),
+                            ),
+                            pw.SizedBox(height: 8),
+                            pw.Text(
+                              model.customerName != null
+                                  ? model.customerName
+                                  : '-',
+                              style: pw.TextStyle(
+                                fontSize: 40,
+                                color: PdfColor.fromInt(SubTextColor.value),
+                              ),
+                            ),
+                            pw.SizedBox(height: 8),
+                            pw.Text(
+                              "BDT " + model.billAmount,
+                              style: pw.TextStyle(
+                                fontSize: 40,
+                                color: PdfColor.fromInt(SubTextColor.value),
+                              ),
+                            ),
+                          ],
+                        ),
+                      )),
+                ],
+              ),
+            ),
+          ),
+
+          /// Payment Details
+          pw.SizedBox(height: 70),
+          pw.Column(
+            children: [
+              pw.Container(
+                padding: pw.EdgeInsets.only(left: 10),
+                alignment: pw.Alignment(-1, 0),
+                child: pw.Text(
+                  "payment_information".tr,
+                  textAlign: pw.TextAlign.left,
+                  style: pw.TextStyle(
+                    fontSize: 70,
+                    color: PdfColor.fromInt(COLOR_INPUT_TEXT.value),
+                  ),
+                ),
+              ),
+              pw.SizedBox(height: 30),
+              pw.Container(
+                height: 2,
+                color: PdfColor.fromInt(SubTextColor.value),
+              ),
+            ],
+          ),
+          pw.SizedBox(height: 40),
+          pw.Container(
+            width: (SizeConfig.screenWidth * 5),
+            decoration: pw.BoxDecoration(
+              color: PdfColor.fromInt(COLOR_INPUT_TEXT_BACKGROUND.value),
+              border: pw.Border.all(
+                width: 1,
+                color: PdfColor.fromInt(TextFieldBorderColor.value),
+              ),
+              borderRadius: pw.BorderRadius.circular(40),
+            ),
+            child: pw.Padding(
+              padding: const pw.EdgeInsets.only(
+                  top: 30.0, bottom: 30.0, left: 30.0, right: 30.0),
+              child: pw.Row(
+                mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: pw.CrossAxisAlignment.center,
+                children: [
+                  /// Details
+                  pw.Expanded(
+                    flex: 50,
+                    child: pw.Column(
+                      mainAxisAlignment: pw.MainAxisAlignment.center,
+                      crossAxisAlignment: pw.CrossAxisAlignment.start,
+                      children: [
+                        pw.Text(
+                          "payment_date".tr,
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(
+                                REBPrepaidReceiptHeaderTextColor),
+                          ),
+                        ),
+                        pw.SizedBox(height: 8),
+                        pw.Text(
+                          "tap_account_number".tr,
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(
+                                REBPrepaidReceiptHeaderTextColor),
+                          ),
+                        ),
+                        pw.SizedBox(height: 8),
+                        pw.Text(
+                          "transaction_id".tr,
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(
+                                REBPrepaidReceiptHeaderTextColor),
+                          ),
+                        ),
+                        pw.SizedBox(height: 8),
+                        pw.Text(
+                          "token".tr,
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(
+                                REBPrepaidReceiptHeaderTextColor),
+                          ),
+                        ),
+                        pw.SizedBox(height: 8),
+                        pw.Text(
+                          "sequence_number".tr,
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(
+                                REBPrepaidReceiptHeaderTextColor),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  pw.Expanded(
+                      flex: 50,
+                      child: pw.Column(
+                        mainAxisAlignment: pw.MainAxisAlignment.center,
+                        crossAxisAlignment: pw.CrossAxisAlignment.start,
+                        children: [
+                          pw.Text(
+                            model.paymentDate,
+                            style: pw.TextStyle(
+                              fontSize: 40,
+                              color: PdfColor.fromInt(SubTextColor.value),
+                            ),
+                          ),
+                          pw.SizedBox(height: 8),
+                          pw.Text(
+                            model.tapAccountNumber,
+                            style: pw.TextStyle(
+                              fontSize: 40,
+                              color: PdfColor.fromInt(SubTextColor.value),
+                            ),
+                          ),
+                          pw.SizedBox(height: 8),
+                          pw.Text(
+                            model.transactionId,
+                            style: pw.TextStyle(
+                              fontSize: 40,
+                              color: PdfColor.fromInt(SubTextColor.value),
+                            ),
+                          ),
+                          pw.SizedBox(height: 8),
+                          pw.Text(
+                            model.token,
+                            style: pw.TextStyle(
+                              fontSize: 40,
+                              color: PdfColor.fromInt(SubTextColor.value),
+                            ),
+                          ),
+                          pw.SizedBox(height: 8),
+                          pw.Text(
+                            model.sequenceNumber,
+                            style: pw.TextStyle(
+                              fontSize: 40,
+                              color: PdfColor.fromInt(SubTextColor.value),
+                            ),
+                          ),
+                        ],
+                      )),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   void merchantPaymentSubmit(TrnsSubmitScreen that) async {
     // _isLoading = true;
     that.getProcessingDialog();
@@ -1161,6 +1629,15 @@ class TrnsController extends GetxController implements GetxService {
         nescoPostpaidBillCheck();
       }
       else if (Get.parameters['trnsType'] ==
+          TrnsType.REBPrepaid.index.toString()) {
+        if (selectedBillUserType == BillUserType.Self.index) {
+          recipientPhoneNumberController.text = trnsRepo.getUserMobile();
+        }
+        Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+            int.parse(Get.parameters['trnsType'])));
+        // Get.toNamed(RouteHelper.getREBPrepaidRoute(
+        //     int.parse(Get.parameters['trnsType'])));
+      } else if (Get.parameters['trnsType'] ==
           TrnsType.MerchantPayment.index.toString()) {
         isNextLoading = true;
         update();
@@ -1438,6 +1915,8 @@ class TrnsController extends GetxController implements GetxService {
       return "-";
     } else if (message.contains("TxID:")) {
       return message.toString().split('TxID:').last.trim();
+    } else if (message.contains("TxId:")) {
+      return message.toString().split('TxId:').last.trim();
     } else if (message.contains("TxID#")) {
       return message.toString().split('TxID#').last.trim();
     } else {
