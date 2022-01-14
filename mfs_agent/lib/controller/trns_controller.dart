@@ -14,8 +14,8 @@ import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/companyModel.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
-import 'package:agentapp/models/utilityModel.dart';
 import 'package:agentapp/models/merchant_model.dart';
+import 'package:agentapp/models/utilityModel.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
@@ -28,9 +28,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
+import 'package:shared_preferences/shared_preferences.dart';
 
 class TrnsController extends GetxController implements GetxService {
   final TrnsRepo trnsRepo;
@@ -192,15 +192,13 @@ class TrnsController extends GetxController implements GetxService {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPostPaid.index)) {
       transactionType = 'DESCO';
-    }
-    else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.NESCOPrepaid.index)) {
       transactionType = 'NESPR';
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.NESCOPostpaid.index)) {
       transactionType = 'NESCO';
-    }
-    else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.REBPrepaid.index)) {
       transactionType = 'REBPR';
     } else if ((int.parse(Get.parameters['trnsType']) ==
@@ -477,6 +475,11 @@ class TrnsController extends GetxController implements GetxService {
         customerNumberController.text, amountTextController.text);
   }
 
+  Future<Response> fetchNescoPrepaidBreakdown() async {
+    return trnsRepo.nescoPrepaidConfirmBreakdown(
+        customerNumberController.text, amountTextController.text);
+  }
+
   void fetchDescoPrepaidConfirmationBreakdown() async {
     if (!_isLoading) {
       _isLoading = true;
@@ -571,13 +574,11 @@ class TrnsController extends GetxController implements GetxService {
       descoPostPaidSubmit(that);
     } else if (trnsType == TrnsType.DESCOPrePaid.index) {
       descoPrePaidSubmit(that);
-    }
-    else if (trnsType == TrnsType.NESCOPostpaid.index) {
+    } else if (trnsType == TrnsType.NESCOPostpaid.index) {
       nescoPostpaidSubmit(that);
     } else if (trnsType == TrnsType.NESCOPrepaid.index) {
       nescoPrepaidSubmit(that);
-    }
-    else if (trnsType == TrnsType.DPDCPostPaid.index) {
+    } else if (trnsType == TrnsType.DPDCPostPaid.index) {
       dpdcPostpaidSubmit(that);
     } else if (trnsType == TrnsType.REBPrepaid.index) {
       REBPrepaidSubmit(that);
@@ -728,11 +729,6 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
-  Future<Response> fetchNescoPrepaidBreakdown() async {
-    return trnsRepo.descoPrepaidConfirmBreakdown(
-        customerNumberController.text, amountTextController.text);
-  }
-
   void fetchNescoPrepaidConfirmationBreakdown() async {
     if (!_isLoading) {
       _isLoading = true;
@@ -740,7 +736,7 @@ class TrnsController extends GetxController implements GetxService {
     }
     trnsRepo
         .descoPrepaidConfirmBreakdown(
-        customerNumberController.text, amountTextController.text)
+            customerNumberController.text, amountTextController.text)
         .then((response) {
       if (response.statusCode == 200) {
         descoBreakdown = response.body['message'];
@@ -750,7 +746,7 @@ class TrnsController extends GetxController implements GetxService {
             isDismissible: true,
             onClose: () {},
             bodyContent:
-            Text(response.body['message'], textAlign: TextAlign.center),
+                Text(response.body['message'], textAlign: TextAlign.center),
             footerContent: Text(
               'back'.tr,
               style: TextStyle(
@@ -766,7 +762,7 @@ class TrnsController extends GetxController implements GetxService {
           isError: true,
           isDismissible: true,
           bodyContent:
-          Text('something_went_wrong'.tr, textAlign: TextAlign.center),
+              Text('something_went_wrong'.tr, textAlign: TextAlign.center),
           footerContent: Text(
             'back'.tr,
             style: TextStyle(
@@ -811,7 +807,6 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
-
   Future<ResponseModel> nescoPostpaidBillCheck() async {
     isNextLoading = true;
     update();
@@ -822,7 +817,7 @@ class TrnsController extends GetxController implements GetxService {
         : now.month.toString();
     billingMonthController.text = month;
     Response response =
-    await trnsRepo.DESCOPostPaidDueCheck(customerNumberController.text);
+        await trnsRepo.DESCOPostPaidDueCheck(customerNumberController.text);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       if (double.parse(response.body["billAmount"]) > 0) {
@@ -1613,8 +1608,13 @@ class TrnsController extends GetxController implements GetxService {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
         DESCOPostPaidBillCheck();
-      }
-      else if (Get.parameters['trnsType'] ==
+      } else if (Get.parameters['trnsType'] ==
+          TrnsType.NESCOPostpaid.index.toString()) {
+        if (selectedBillUserType == BillUserType.Self.index) {
+          recipientPhoneNumberController.text = trnsRepo.getUserMobile();
+        }
+        DESCOPostPaidBillCheck();
+      } else if (Get.parameters['trnsType'] ==
           TrnsType.NESCOPrepaid.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
@@ -1627,8 +1627,7 @@ class TrnsController extends GetxController implements GetxService {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
         nescoPostpaidBillCheck();
-      }
-      else if (Get.parameters['trnsType'] ==
+      } else if (Get.parameters['trnsType'] ==
           TrnsType.REBPrepaid.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
@@ -1898,11 +1897,9 @@ class TrnsController extends GetxController implements GetxService {
         return 'DESCO (Postpaid)';
       } else if (selectedCompany.code == 'DESPR') {
         return 'DESCO (Prepaid)';
-      }
-      else if (selectedCompany.code == 'NESCO') {
+      } else if (selectedCompany.code == 'NESCO') {
         return 'NESCO (Postpaid)';
-      }
-      else if (selectedCompany.code == 'NESPR') {
+      } else if (selectedCompany.code == 'NESPR') {
         return 'NESCO (Prepaid)';
       }
       return selectedCompany.description;

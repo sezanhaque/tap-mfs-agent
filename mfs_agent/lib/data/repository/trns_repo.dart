@@ -5,8 +5,8 @@ import 'package:flutter/foundation.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 class TrnsRepo {
   final ApiClient apiClient;
@@ -32,6 +32,18 @@ class TrnsRepo {
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
     return await apiClient.postData(
         AppConstants.DESCO_PREPAID_CONFIRMATION_BREAKDOWN +
+            // '?meterNo=661120014510&amount=500',
+            '?meterNo=${meterNo}&amount=${amount}',
+        {},
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  Future<Response> nescoPrepaidConfirmBreakdown(meterNo, amount) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.postData(
+        AppConstants.NESCO_PREPAID_CONFIRMATION_BREAKDOWN +
             // '?meterNo=661120014510&amount=500',
             '?meterNo=${meterNo}&amount=${amount}',
         {},
@@ -440,23 +452,23 @@ class TrnsRepo {
     return await http.get(Uri.parse(link));
   }
 
-  Future<Response> nescoPrepaidConfirmBreakdown(meterNo, amount) async {
-    String token = sharedPreferences.getString(AppConstants.TOKEN);
-    String phonenumber =
-    sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
-    return await apiClient.postData(
-        AppConstants.DESCO_PREPAID_CONFIRMATION_BREAKDOWN +
-            // '?meterNo=661120014510&amount=500',
-            '?meterNo=${meterNo}&amount=${amount}',
-        {},
-        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
-  }
+  // Future<Response> nescoPrepaidConfirmBreakdown(meterNo, amount) async {
+  //   String token = sharedPreferences.getString(AppConstants.TOKEN);
+  //   String phonenumber =
+  //       sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+  //   return await apiClient.postData(
+  //       AppConstants.DESCO_PREPAID_CONFIRMATION_BREAKDOWN +
+  //           // '?meterNo=661120014510&amount=500',
+  //           '?meterNo=${meterNo}&amount=${amount}',
+  //       {},
+  //       headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  // }
 
   Future<Response> nescoPrepaidSubmit(
       {String notificationNumber,
-        String billNumber,
-        String amount,
-        String pin}) async {
+      String billNumber,
+      String amount,
+      String pin}) async {
     var body = {
       "meterNumber": billNumber,
       "notificationNumber": notificationNumber,
@@ -466,7 +478,7 @@ class TrnsRepo {
 
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
-    sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
     return await apiClient.postData(AppConstants.DESCOPrePaidSumbit, body,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
@@ -474,7 +486,7 @@ class TrnsRepo {
   Future<Response> nescoPostpaidGetDue(String meterNumber) async {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
-    sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
 
     // var querybody = {
     //   "billNo": '092017024405'
@@ -496,7 +508,7 @@ class TrnsRepo {
     };
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
-    sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
     return await apiClient.postData(AppConstants.DESCOPostPaidSumbit, body,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }

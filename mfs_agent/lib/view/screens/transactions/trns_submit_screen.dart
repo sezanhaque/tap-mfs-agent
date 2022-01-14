@@ -55,6 +55,9 @@ class TrnsSubmitScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {
       return getMerchantPaymentTransactionSummary(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.NESCOPrepaid.index)) {
+      return getDESCOPrePaidSummary(controller);
     }
   }
 

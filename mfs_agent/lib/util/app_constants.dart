@@ -58,6 +58,8 @@ class AppConstants {
   static const String BILL_CHARGE = '/fee_charge';
   static const String DESCO_PREPAID_CONFIRMATION_BREAKDOWN =
       '/desco_prepaid_bill';
+  static const String NESCO_PREPAID_CONFIRMATION_BREAKDOWN =
+      '/nesco_prepaid_bill';
 
   //old Project API URLS
   static const String CONFIG_URI = '/api/v1/config';
@@ -141,7 +143,7 @@ class AppConstants {
   static const String NESCOPostpaidBillSubmit = "/nesco_postpaid";
   static const String REBPrepaidSumbit = "/reb_prepaid";
   static const String REBPrepaidPendingList = "/reb_pending_list";
-  static const String REBPrepaidRetry= "/reb_prepaid_retry?transactionId=";
+  static const String REBPrepaidRetry = "/reb_prepaid_retry?transactionId=";
   static const String REBPrepaidReceipt = "/reb_details?transactionId=";
   static const String GETFEESANDCHARGES =
       "/GetFeesAndChargesWithCommissionDetail";
