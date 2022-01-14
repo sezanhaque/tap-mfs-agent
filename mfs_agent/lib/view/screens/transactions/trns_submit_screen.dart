@@ -57,7 +57,7 @@ class TrnsSubmitScreen extends StatelessWidget {
       return getMerchantPaymentTransactionSummary(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.NESCOPrepaid.index)) {
-      return getDESCOPrePaidSummary(controller);
+      return getNESCOPrePaidSummary(controller);
     }
   }
 
@@ -668,6 +668,26 @@ class TrnsSubmitScreen extends StatelessWidget {
     );
   }
 
+  Widget getNESCOPrePaidSummary(TrnsController controller) {
+    // String billingDate =
+    //     "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "To: NESCO (Prepaid)",
+          style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
+        ),
+        Text(
+          "meter_no".tr + ": ${controller.customerNumberController.text ?? ""}",
+          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+        ),
+      ],
+    );
+  }
+
   Widget getNESCOPostPaidSummary(TrnsController controller) {
     // String billingDate =
     //     "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
@@ -686,26 +706,6 @@ class TrnsSubmitScreen extends StatelessWidget {
         // ),
         Text(
           "bill_number".tr + ": ${controller.customerNumberController.text}",
-          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-        ),
-      ],
-    );
-  }
-
-  Widget getNESCOPrePaidSummary(TrnsController controller) {
-    // String billingDate =
-    //     "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          "To: DESCO (Prepaid)",
-          style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
-        ),
-        Text(
-          "meter_no".tr + ": ${controller.customerNumberController.text ?? ""}",
           style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
         ),
       ],
@@ -867,6 +867,8 @@ class TrnsSubmitScreen extends StatelessWidget {
     else if ((Get.parameters['trnsType'] ==
             TrnsType.DESCOPrePaid.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.DESCOPostPaid.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.NESCOPrepaid.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.NESCOPostpaid.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.REBPrepaid.index.toString()))
       descText =
           '৳ ${controller.amountTextController.text} ${'bill_paid_successfully'.tr}';

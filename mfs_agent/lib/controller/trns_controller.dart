@@ -56,7 +56,8 @@ class TrnsController extends GetxController implements GetxService {
 
   NidServiceModel selectedCorrectionType;
   GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
-  String descoBreakdown = '';
+  String billBreakdown = '';
+  String billTransactionId = '';
   TextEditingController recipientPhoneNumberController =
       new TextEditingController(text: "");
   TextEditingController billingMonthController =
@@ -490,7 +491,7 @@ class TrnsController extends GetxController implements GetxService {
             customerNumberController.text, amountTextController.text)
         .then((response) {
       if (response.statusCode == 200) {
-        descoBreakdown = response.body['message'];
+        billBreakdown = response.body['message'];
       } else {
         showMessageDialog(
             isError: true,
@@ -735,11 +736,12 @@ class TrnsController extends GetxController implements GetxService {
       update();
     }
     trnsRepo
-        .descoPrepaidConfirmBreakdown(
+        .nescoPrepaidConfirmBreakdown(
             customerNumberController.text, amountTextController.text)
         .then((response) {
       if (response.statusCode == 200) {
-        descoBreakdown = response.body['message'];
+        billBreakdown = response.body['message'];
+        billTransactionId = response.body['transactionId'];
       } else {
         showMessageDialog(
             isError: true,
@@ -780,9 +782,10 @@ class TrnsController extends GetxController implements GetxService {
     that.getProcessingDialog();
     update();
     // await checkBalanceAndFetchCharges();
-    Response response = await trnsRepo.descoPrepaidSubmit(
+    Response response = await trnsRepo.nescoPrepaidSubmit(
         notificationNumber: recipientPhoneNumberController.text,
         billNumber: customerNumberController.text,
+        transactionId: billTransactionId,
         amount: amountTextController.text,
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
@@ -1613,7 +1616,7 @@ class TrnsController extends GetxController implements GetxService {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
-        DESCOPostPaidBillCheck();
+        NESCOPostPaidBillCheck();
       } else if (Get.parameters['trnsType'] ==
           TrnsType.NESCOPrepaid.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
@@ -1809,6 +1812,59 @@ class TrnsController extends GetxController implements GetxService {
     billingMonthController.text = month;
     Response response =
         await trnsRepo.DESCOPostPaidDueCheck(customerNumberController.text);
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      if (double.parse(response.body["billAmount"]) > 0) {
+        amountTextController.text = (response.body["billAmount"]);
+        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else {
+        showMessageDialog(
+            isError: false,
+            bodyContent: Column(
+              children: [
+                Text(
+                  'Bill Already Paid!',
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                      color: PrimaryColor),
+                ),
+                Text(
+                  'Customer Number: ${customerNumberController.text}',
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                ),
+              ],
+            ),
+            footerContent: Text(
+              'home'.tr,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+            ),
+            bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+            footerBgColor: PrimaryColor,
+            onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+            footerWidgetOnTap: () =>
+                Get.offAllNamed(RouteHelper.getDashboardRoute()));
+      }
+    } else {
+      showCustomSnackBar('something_went_wrong'.tr);
+    }
+    isNextLoading = false;
+    update();
+    return responseModel;
+  }
+
+  Future<ResponseModel> NESCOPostPaidBillCheck() async {
+    isNextLoading = true;
+    update();
+    final DateTime now = DateTime.now();
+    String month = now.year.toString();
+    month += (now.month - 1).toString().length == 1
+        ? '0' + (now.month - 1).toString()
+        : now.month.toString();
+    billingMonthController.text = month;
+    Response response =
+        await trnsRepo.NESCOPostPaidDueCheck(customerNumberController.text);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       if (double.parse(response.body["billAmount"]) > 0) {
