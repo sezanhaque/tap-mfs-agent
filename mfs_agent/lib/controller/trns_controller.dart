@@ -55,6 +55,8 @@ class TrnsController extends GetxController implements GetxService {
   TextEditingController searchTextController = TextEditingController(text: "");
 
   NidServiceModel selectedCorrectionType;
+  int selectedBillMonth = null;
+  int selectedBillYear = null;
   GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
   String billBreakdown = '';
   String billTransactionId = '';
@@ -139,6 +141,8 @@ class TrnsController extends GetxController implements GetxService {
     _isLoading = false;
     _isNextLoading = false;
     policyNumberController.text = '';
+    selectedBillMonth = null;
+    selectedBillYear = null;
     pinValid = false;
     ErrorMessage = '';
     selectedBillUserType = BillUserType.Self.index;
@@ -1863,8 +1867,8 @@ class TrnsController extends GetxController implements GetxService {
         ? '0' + (now.month - 1).toString()
         : now.month.toString();
     billingMonthController.text = month;
-    Response response =
-        await trnsRepo.NESCOPostPaidDueCheck(customerNumberController.text);
+    Response response = await trnsRepo.NESCOPostPaidDueCheck(
+        customerNumberController.text, selectedBillMonth + 1, selectedBillYear);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       if (double.parse(response.body["billAmount"]) > 0) {

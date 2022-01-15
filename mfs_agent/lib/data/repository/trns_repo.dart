@@ -364,12 +364,17 @@ class TrnsRepo {
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
-  Future<Response> NESCOPostPaidDueCheck(String meterNumber) async {
+  Future<Response> NESCOPostPaidDueCheck(
+      String meterNumber, int billMonth, int billYear) async {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
 
-    var body = {"accountNo": meterNumber, "billMonth": null, "billYear": null};
+    var body = {
+      "accountNo": meterNumber,
+      "billMonth": billMonth,
+      "billYear": billYear
+    };
 
     return await apiClient.postData(AppConstants.NESCOPostPaidBILL_CHECK, body,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});

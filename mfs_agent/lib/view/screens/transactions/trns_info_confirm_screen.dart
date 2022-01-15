@@ -354,6 +354,9 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         TrnsType.NESCOPrepaid.index)) {
       sufficientBalanceCheck('NESPR');
     } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.NESCOPostpaid.index)) {
+      sufficientBalanceCheck('NESCO');
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       sufficientBalanceCheck('DESPR');
     } else if ((int.parse(Get.parameters['trnsType']) ==

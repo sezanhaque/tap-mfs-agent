@@ -58,6 +58,9 @@ class TrnsSubmitScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.NESCOPrepaid.index)) {
       return getNESCOPrePaidSummary(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.NESCOPostpaid.index)) {
+      return getNESCOPostPaidSummary(controller);
     }
   }
 
@@ -91,6 +94,12 @@ class TrnsSubmitScreen extends StatelessWidget {
       return getREBPrepaidTransactionAmountInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {
+      return getMerchantPaymentTransactionAmountInfoCells(controller, payload);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.NESCOPostpaid.index)) {
+      return getMerchantPaymentTransactionAmountInfoCells(controller, payload);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.NESCOPrepaid.index)) {
       return getMerchantPaymentTransactionAmountInfoCells(controller, payload);
     } else
       return [SizedBox.shrink()];
@@ -696,14 +705,10 @@ class TrnsSubmitScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "To: DESCO (Postpaid)",
+          "To: NESCO (Postpaid)",
           style: TextStyle(
               fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
         ),
-        // Text(
-        //   "meter_no".tr + ": ${controller.customerNumberController.text ?? ""}",
-        //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-        // ),
         Text(
           "bill_number".tr + ": ${controller.customerNumberController.text}",
           style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
