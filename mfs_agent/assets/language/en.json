@@ -288,6 +288,7 @@
   "meter_number": "Meter Number",
   "meter_no": "Meter No",
   "bill_month": "Bill Month",
+  "bill_year": "Bill Year",
   "postpaid_billing_information": "Postpaid Billing Information",
   "prepaid_billing_breakdown": "Prepaid Bill Breakdown",
   "bill_due": "Due Amount",

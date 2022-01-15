@@ -8,5 +8,7 @@ List<String> ImplementedBills = [
   'DESPR',
   'REBPR',
   'B2BREFUND',
-  "বিদ্যুৎ"
+  "বিদ্যুৎ",
+  "NESCO",
+  "NESPR"
 ];

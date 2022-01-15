@@ -5,8 +5,8 @@ import 'package:flutter/foundation.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 class TrnsRepo {
   final ApiClient apiClient;
@@ -34,6 +34,18 @@ class TrnsRepo {
         AppConstants.DESCO_PREPAID_CONFIRMATION_BREAKDOWN +
             // '?meterNo=661120014510&amount=500',
             '?meterNo=${meterNo}&amount=${amount}',
+        {},
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  Future<Response> nescoPrepaidConfirmBreakdown(meterNo, amount) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.postData(
+        AppConstants.NESCO_PREPAID_CONFIRMATION_BREAKDOWN +
+            // '?meterNo=661120014510&amount=500',
+            '?customerNo=${meterNo}&amount=${amount}',
         {},
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
@@ -210,6 +222,25 @@ class TrnsRepo {
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
+  // Future<Response> nescoPrepaidSubmit(
+  //     {String notificationNumber,
+  //     String billNumber,
+  //     String amount,
+  //     String pin}) async {
+  //   var body = {
+  //     "meterNumber": billNumber,
+  //     "notificationNumber": notificationNumber,
+  //     "billAmount": amount,
+  //     "pin": pin
+  //   };
+  //
+  //   String token = sharedPreferences.getString(AppConstants.TOKEN);
+  //   String phonenumber =
+  //       sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+  //   return await apiClient.postData(AppConstants.DESCOPrePaidSumbit, body,
+  //       headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  // }
+
   Future<Response> dpdcPostpaidSubmit(
       {String notificationNumber,
       String accountNumber,
@@ -333,6 +364,22 @@ class TrnsRepo {
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
+  Future<Response> NESCOPostPaidDueCheck(
+      String meterNumber, int billMonth, int billYear) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+
+    var body = {
+      "accountNo": meterNumber,
+      "billMonth": billMonth,
+      "billYear": billYear
+    };
+
+    return await apiClient.postData(AppConstants.NESCOPostPaidBILL_CHECK, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
   Future<Response> balanceCheck() async {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
@@ -440,25 +487,28 @@ class TrnsRepo {
     return await http.get(Uri.parse(link));
   }
 
-  Future<Response> nescoPrepaidConfirmBreakdown(meterNo, amount) async {
-    String token = sharedPreferences.getString(AppConstants.TOKEN);
-    String phonenumber =
-    sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
-    return await apiClient.postData(
-        AppConstants.DESCO_PREPAID_CONFIRMATION_BREAKDOWN +
-            // '?meterNo=661120014510&amount=500',
-            '?meterNo=${meterNo}&amount=${amount}',
-        {},
-        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
-  }
+  // Future<Response> nescoPrepaidConfirmBreakdown(meterNo, amount) async {
+  //   String token = sharedPreferences.getString(AppConstants.TOKEN);
+  //   String phonenumber =
+  //       sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+  //   return await apiClient.postData(
+  //       AppConstants.DESCO_PREPAID_CONFIRMATION_BREAKDOWN +
+  //           // '?meterNo=661120014510&amount=500',
+  //           '?meterNo=${meterNo}&amount=${amount}',
+  //       {},
+  //       headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  // }
 
   Future<Response> nescoPrepaidSubmit(
       {String notificationNumber,
-        String billNumber,
-        String amount,
-        String pin}) async {
+      String billNumber,
+      String transactionId,
+      String amount,
+      String pin}) async {
     var body = {
-      "meterNumber": billNumber,
+      "meterNumber": null,
+      "customerNumber": billNumber,
+      "transactionId": transactionId,
       "notificationNumber": notificationNumber,
       "billAmount": amount,
       "pin": pin
@@ -466,15 +516,15 @@ class TrnsRepo {
 
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
-    sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
-    return await apiClient.postData(AppConstants.DESCOPrePaidSumbit, body,
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.postData(AppConstants.NESCOPrePaidSumbit, body,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
   Future<Response> nescoPostpaidGetDue(String meterNumber) async {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
-    sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
 
     // var querybody = {
     //   "billNo": '092017024405'
@@ -488,15 +538,25 @@ class TrnsRepo {
   }
 
   Future<Response> nescoPostpaidSubmit(
-      {String notificationNumber, String billNumber, String pin}) async {
+      {String notificationNumber,
+      String billNumber,
+      int billMonth,
+      int billYear,
+      int billAmount,
+      String transactionId,
+      String pin}) async {
     var body = {
-      "billNumber": billNumber,
+      "accountNo": billNumber,
+      "billMonth": billMonth,
+      "billYear": billYear,
+      "billAmount": billAmount,
+      "transactionId": transactionId,
       "notificationNumber": notificationNumber,
       "pin": pin
     };
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
-    sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
     return await apiClient.postData(AppConstants.DESCOPostPaidSumbit, body,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }

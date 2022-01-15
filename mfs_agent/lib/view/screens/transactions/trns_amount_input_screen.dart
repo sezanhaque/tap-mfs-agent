@@ -188,6 +188,9 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {
       return merchantPaymentHeaderInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.NESCOPrepaid.index)) {
+      return insuranceHeaderInfo(controller);
     }
   }
 
@@ -293,7 +296,11 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
   void checkAmountThreshold(TrnsController controller) {
     controller.isNextLoading = true;
     controller.update();
-    controller.fetchDescoPrepaidBreakdown().then((response) {
+    var action = controller.fetchDescoPrepaidBreakdown;
+    if (int.parse(Get.parameters['trnsType']) == TrnsType.NESCOPrepaid.index) {
+      action = controller.fetchNescoPrepaidBreakdown;
+    }
+    action().then((response) {
       controller.isNextLoading = false;
       controller.update();
       if (response.statusCode == 200) {
@@ -337,6 +344,9 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     controller.ErrorMessage = '';
     controller.pinValid = false;
     if (int.parse(Get.parameters['trnsType']) == TrnsType.DESCOPrePaid.index) {
+      checkAmountThreshold(controller);
+    } else if (int.parse(Get.parameters['trnsType']) ==
+        TrnsType.NESCOPrepaid.index) {
       checkAmountThreshold(controller);
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.B2BREFUND.index) {

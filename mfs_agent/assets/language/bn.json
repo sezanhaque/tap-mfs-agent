@@ -235,6 +235,7 @@
   "customer_number": "Customer Number",
   "location_code": "অবস্থান কোড",
   "bill_month": "বিল মাস",
+  "bill_year": "বিল বছর",
   "postpaid_billing_information": "পোস্টপেইড বিলের বিস্তারিত",
   "prepaid_billing_breakdown": "প্রিপেইড বিলের বিস্তারিত",
   "pay_bill": "পে বিল",
