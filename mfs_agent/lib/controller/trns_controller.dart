@@ -872,9 +872,13 @@ class TrnsController extends GetxController implements GetxService {
     that.getProcessingDialog();
     update();
     // await checkBalanceAndFetchCharges();
-    Response response = await trnsRepo.descoPostpaidSubmit(
+    Response response = await trnsRepo.nescoPostpaidSubmit(
         notificationNumber: recipientPhoneNumberController.text,
         billNumber: customerNumberController.text,
+        billMonth: selectedBillMonth,
+        billYear: selectedBillYear,
+        billAmount: int.parse(amountTextController.text),
+        transactionId: billTransactionId,
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
     if (response.statusCode == 200) {

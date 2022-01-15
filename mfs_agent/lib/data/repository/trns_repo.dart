@@ -538,9 +538,19 @@ class TrnsRepo {
   }
 
   Future<Response> nescoPostpaidSubmit(
-      {String notificationNumber, String billNumber, String pin}) async {
+      {String notificationNumber,
+      String billNumber,
+      int billMonth,
+      int billYear,
+      int billAmount,
+      String transactionId,
+      String pin}) async {
     var body = {
-      "billNumber": billNumber,
+      "accountNo": billNumber,
+      "billMonth": billMonth,
+      "billYear": billYear,
+      "billAmount": billAmount,
+      "transactionId": transactionId,
       "notificationNumber": notificationNumber,
       "pin": pin
     };
