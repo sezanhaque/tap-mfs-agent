@@ -538,6 +538,22 @@ class TrnsSubmitScreen extends StatelessWidget {
               text: "৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}"),
         ],
       ),
+      SpaceVerticalMedium(),
+      CardWrap(
+        cardWidth: double.maxFinite,
+        color: COLOR_INPUT_TEXT_BACKGROUND,
+        child: Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Center(
+            child: Text(
+              "new_balance".tr +
+                  "৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}",
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+            ),
+          ),
+        ),
+      ),
     ];
   }
 
@@ -805,7 +821,8 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           Text(
             "To: " + controller.merchantNameController.text,
-            style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_DEFAULT, color: PrimaryColor),
           ),
         ],
       );
