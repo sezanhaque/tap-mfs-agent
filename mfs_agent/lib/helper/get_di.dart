@@ -89,8 +89,10 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => AuthController(authRepo: Get.find()));
   Get.lazyPut(() => NotificationController(notificationRepo: Get.find()));
   Get.lazyPut(() => OrderController(orderRepo: Get.find()));
-  Get.lazyPut(() => TrnsController(sharedPreferences: Get.find(), trnsRepo: Get.find()));
-  Get.lazyPut(() => StatementController(statementRepo: Get.find()));
+  Get.lazyPut(() =>
+      TrnsController(sharedPreferences: Get.find(), trnsRepo: Get.find()));
+  Get.lazyPut(() =>
+      StatementController(statementRepo: Get.find(), trnsRepo: Get.find()));
 
   Get.lazyPut(() => PinChangeController(
         sharedPreferences: Get.find(),

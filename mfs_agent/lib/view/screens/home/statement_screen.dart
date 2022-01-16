@@ -1,11 +1,17 @@
 import 'package:agentapp/controller/statement_controller.dart';
+import 'package:agentapp/controller/trns_controller.dart';
+import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/statement_model.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
+import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
+import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
+import 'package:agentapp/view/commonComponents/svg_icon.dart';
+import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -25,7 +31,109 @@ class StatementPage extends StatelessWidget {
         currentDate.day == other.day;
   }
 
-  Widget ListTile(StatementModel item) {
+  void getProcessingDialog({String message = "processing"}) {
+    Get.dialog(
+        WillPopScope(
+          onWillPop: () {},
+          child: AppDialog(
+            isDismissible: false,
+            child: Center(
+              child: (Column(
+                children: [
+                  Container(
+                    height: 83,
+                    width: 83,
+                    decoration: BoxDecoration(
+                        color: Colors.white,
+                        // shape: BoxShape.circle,
+                        borderRadius: BorderRadius.all(Radius.circular(100)),
+                        border: Border.all(width: 4, color: PrimaryColor)),
+                    child: Center(child: CircularProgressIndicator()),
+                  ),
+                  SpaceVerticalMedium(),
+                  Text("${'$message'.tr}"),
+                  SpaceVerticalMedium(),
+                ],
+              )),
+            ),
+          ),
+        ),
+        barrierDismissible: false);
+  }
+
+  void getErrorDialog(StatementController controller, String errorText) {
+    Get.dialog(
+        WillPopScope(
+          onWillPop: () {
+            Get.back();
+            controller.update();
+          },
+          child: AppDialog(
+            isDismissible: false,
+            padding: EdgeInsets.only(top: 10),
+            child: Container(
+              child: Container(
+                constraints: BoxConstraints(
+                  minHeight: 100,
+                  minWidth: double.infinity,
+                ),
+                child: Container(
+                    // color: Colors.red,
+                    child: Column(
+                  children: [
+                    Container(
+                        // color: Colors.pink,
+                        child: SvgPicture.asset(
+                      ImageConstants.TRNS_ALERT,
+                      height: 125,
+                      fit: BoxFit.fitHeight,
+                    )),
+                    SpaceVerticalMedium(),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Text(
+                        errorText,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    SpaceVerticalMedium(),
+                    GestureDetector(
+                      onTap: () {
+                        Get.back();
+                        resetThisPage(controller);
+                        // controller.update();
+                      },
+                      child: CardWrap(
+                        cardWidth: double.maxFinite,
+                        cardHeight: 51,
+                        color: ErrorColor,
+                        child: Container(
+                          child: Center(
+                              child: Text(
+                            "please_try_again".tr,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                fontSize: Dimensions.FONT_SIZE_LARGE,
+                                color: BtnTextColor),
+                          )),
+                        ),
+                      ),
+                    )
+                  ],
+                )),
+              ),
+            ),
+          ),
+        ),
+        barrierDismissible: false);
+  }
+
+  void resetThisPage(StatementController controller) {
+    controller.isLoading = false;
+    controller.ErrorMessage = '';
+  }
+
+  Widget ListTile(StatementModel item, StatementController controller) {
     DateTime dateData = DateTime.parse(item.transactionDate);
     String dateText = '';
     if (isSameDate(dateData)) {
@@ -55,6 +163,7 @@ class StatementPage extends StatelessWidget {
             border: Border(bottom: BorderSide(color: RadiusColor))),
 
         child: Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
             Container(
               height: 40,
@@ -76,7 +185,9 @@ class StatementPage extends StatelessWidget {
             SpaceHorizontalSmall(),
             SpaceHorizontalSmall(),
             Expanded(
+              flex: 50,
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
@@ -98,25 +209,53 @@ class StatementPage extends StatelessWidget {
                 ],
               ),
             ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text(
-                  '৳${item.amount.toStringAsFixed(2)}',
-                  style: TextStyle(
-                    fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                    color:
-                        item.actionType == 'CREDIT' ? PrimaryColor : ErrorColor,
+            Expanded(
+              flex: 50,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  item.transactionType == "REBPR"
+                      ? SizedBox(
+                          child: IconButton(
+                              padding: EdgeInsets.zero,
+                              constraints: BoxConstraints(),
+                              icon: SvgIcon(
+                                iconpath: ImageConstants.pdf_download,
+                                color: PrimaryColor,
+                                height: 30,
+                              ),
+                              onPressed: () {
+                                controller.REBPrepaidReceipt(
+                                    that: this, trxId: item.txCode);
+                              }),
+                        )
+                      : SizedBox.shrink(),
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        '৳${item.amount.toStringAsFixed(2)}',
+                        style: TextStyle(
+                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                          color: item.actionType == 'CREDIT'
+                              ? PrimaryColor
+                              : ErrorColor,
+                        ),
+                      ),
+                      Text(
+                        '${dateText}',
+                        style: TextStyle(
+                            fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                            color: SubTextColor),
+                        textAlign: TextAlign.end,
+                      ),
+                    ],
                   ),
-                ),
-                Text(
-                  '${dateText}',
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                      color: SubTextColor),
-                  textAlign: TextAlign.end,
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         ),
@@ -154,7 +293,9 @@ class StatementPage extends StatelessWidget {
                 child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [...statements.map((item) => ListTile(item))])),
+                    children: [
+                    ...statements.map((item) => ListTile(item, controller))
+                  ])),
       );
     }));
   }
