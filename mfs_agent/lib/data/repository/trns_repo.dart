@@ -557,7 +557,7 @@ class TrnsRepo {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
-    return await apiClient.postData(AppConstants.DESCOPostPaidSumbit, body,
+    return await apiClient.postData(AppConstants.NESCOPostpaidBillSubmit, body,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 }

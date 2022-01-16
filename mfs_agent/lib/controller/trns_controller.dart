@@ -814,58 +814,58 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
-  Future<ResponseModel> nescoPostpaidBillCheck() async {
-    isNextLoading = true;
-    update();
-    final DateTime now = DateTime.now();
-    String month = now.year.toString();
-    month += (now.month - 1).toString().length == 1
-        ? '0' + (now.month - 1).toString()
-        : now.month.toString();
-    billingMonthController.text = month;
-    Response response =
-        await trnsRepo.DESCOPostPaidDueCheck(customerNumberController.text);
-    ResponseModel responseModel;
-    if (response.statusCode == 200) {
-      if (double.parse(response.body["billAmount"]) > 0) {
-        amountTextController.text = (response.body["billAmount"]);
-        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType'])));
-      } else {
-        showMessageDialog(
-            isError: false,
-            bodyContent: Column(
-              children: [
-                Text(
-                  'Bill Already Paid!',
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-                      color: PrimaryColor),
-                ),
-                Text(
-                  'Customer Number: ${customerNumberController.text}',
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                ),
-              ],
-            ),
-            footerContent: Text(
-              'home'.tr,
-              style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-            ),
-            bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
-            footerBgColor: PrimaryColor,
-            onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
-            footerWidgetOnTap: () =>
-                Get.offAllNamed(RouteHelper.getDashboardRoute()));
-      }
-    } else {
-      showCustomSnackBar('something_went_wrong'.tr);
-    }
-    isNextLoading = false;
-    update();
-    return responseModel;
-  }
+  // Future<ResponseModel> nescoPostpaidBillCheck() async {
+  //   isNextLoading = true;
+  //   update();
+  //   final DateTime now = DateTime.now();
+  //   String month = now.year.toString();
+  //   month += (now.month - 1).toString().length == 1
+  //       ? '0' + (now.month - 1).toString()
+  //       : now.month.toString();
+  //   billingMonthController.text = month;
+  //   Response response =
+  //       await trnsRepo.NESCOPostPaidDueCheck(customerNumberController.text);
+  //   ResponseModel responseModel;
+  //   if (response.statusCode == 200) {
+  //     if (double.parse(response.body["billAmount"]) > 0) {
+  //       amountTextController.text = (response.body["billAmount"]);
+  //       Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+  //           int.parse(Get.parameters['trnsType'])));
+  //     } else {
+  //       showMessageDialog(
+  //           isError: false,
+  //           bodyContent: Column(
+  //             children: [
+  //               Text(
+  //                 'Bill Already Paid!',
+  //                 style: TextStyle(
+  //                     fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+  //                     color: PrimaryColor),
+  //               ),
+  //               Text(
+  //                 'Customer Number: ${customerNumberController.text}',
+  //                 style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+  //               ),
+  //             ],
+  //           ),
+  //           footerContent: Text(
+  //             'home'.tr,
+  //             style: TextStyle(
+  //                 fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+  //           ),
+  //           bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+  //           footerBgColor: PrimaryColor,
+  //           onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+  //           footerWidgetOnTap: () =>
+  //               Get.offAllNamed(RouteHelper.getDashboardRoute()));
+  //     }
+  //   } else {
+  //     showCustomSnackBar('something_went_wrong'.tr);
+  //   }
+  //   isNextLoading = false;
+  //   update();
+  //   return responseModel;
+  // }
 
   void nescoPostpaidSubmit(TrnsSubmitScreen that) async {
     // _isLoading = true;
@@ -875,7 +875,7 @@ class TrnsController extends GetxController implements GetxService {
     Response response = await trnsRepo.nescoPostpaidSubmit(
         notificationNumber: recipientPhoneNumberController.text,
         billNumber: customerNumberController.text,
-        billMonth: selectedBillMonth,
+        billMonth: selectedBillMonth+1,
         billYear: selectedBillYear,
         billAmount: int.parse(amountTextController.text),
         transactionId: billTransactionId,
@@ -1632,13 +1632,15 @@ class TrnsController extends GetxController implements GetxService {
         }
         Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
             int.parse(Get.parameters['trnsType'])));
-      } else if (Get.parameters['trnsType'] ==
-          TrnsType.NESCOPostpaid.index.toString()) {
-        if (selectedBillUserType == BillUserType.Self.index) {
-          recipientPhoneNumberController.text = trnsRepo.getUserMobile();
-        }
-        nescoPostpaidBillCheck();
-      } else if (Get.parameters['trnsType'] ==
+      }
+      // else if (Get.parameters['trnsType'] ==
+      //     TrnsType.NESCOPostpaid.index.toString()) {
+      //   if (selectedBillUserType == BillUserType.Self.index) {
+      //     recipientPhoneNumberController.text = trnsRepo.getUserMobile();
+      //   }
+      //   nescoPostpaidBillCheck();
+      // }
+      else if (Get.parameters['trnsType'] ==
           TrnsType.REBPrepaid.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
@@ -1877,6 +1879,7 @@ class TrnsController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       if (double.parse(response.body["billAmount"]) > 0) {
         amountTextController.text = (response.body["billAmount"]);
+        billTransactionId = response.body['transactionId'];
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
             int.parse(Get.parameters['trnsType'])));
       } else {

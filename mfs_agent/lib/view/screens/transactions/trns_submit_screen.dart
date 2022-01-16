@@ -530,12 +530,12 @@ class TrnsSubmitScreen extends StatelessWidget {
       Row(
         children: [
           InfoCell(
-              title: "total_amount".tr,
-              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
+              title: "charge".tr,
+              text: "৳ ${feesAndCharges.ChargeAmount.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: "new_balance".tr,
-              text: "৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}"),
+              title: "total_amount".tr,
+              text: "৳ ${feesAndCharges.TotalPayable.toStringAsFixed(2)}"),
         ],
       ),
       SpaceVerticalMedium(),

@@ -830,7 +830,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                 return null;
             },
             ctrl: controller.customerNumberController,
-            hintText: "meter_number".tr,
+            hintText: "customer_number".tr,
           ),
           SpaceVerticalMedium(),
           LayoutBuilder(
@@ -914,7 +914,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               return null;
           },
           ctrl: controller.customerNumberController,
-          hintText: "customer_number".tr,
+          hintText: "consumer_number".tr,
         ),
         SpaceVerticalMedium(),
         ShadowedDropDownField(
@@ -1116,7 +1116,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           SpaceVerticalMedium(),
           Center(
             child: Text(
-              "scan_qr_code".tr,
+              "scan_merchant_qr_code".tr,
               textAlign: TextAlign.center,
             ),
           ),
