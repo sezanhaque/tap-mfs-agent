@@ -13,7 +13,9 @@ import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
+import 'package:agentapp/view/commonComponents/header_underlined.dart';
 import 'package:agentapp/view/commonComponents/shadowed_radio_button.dart';
+import 'package:agentapp/view/commonComponents/shadowed_text_field.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -272,8 +274,13 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
       if (response.statusCode == 200) {
         feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
         if (feesAndCharges.HasSufficientBalance) {
-          Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-              int.parse(Get.parameters['trnsType'])));
+          if ((int.parse(Get.parameters['trnsType']) ==
+              TrnsType.MerchantPayment.index)) {
+            merchantPurposePopup();
+          } else {
+            Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+                int.parse(Get.parameters['trnsType'])));
+          }
         } else {
           showSnackBar(
               message: 'Insufficient Funds', type: SnackbarType.Failed.index);
@@ -372,6 +379,87 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
       Get.toNamed(RouteHelper.getTrnsSubmitScreen(
           int.parse(Get.parameters['trnsType'])));
     }
+  }
+
+  void merchantPurposePopup() {
+    Get.find<TrnsController>().merchantPurposeInputController.text = "1";
+    Get.bottomSheet(
+      Container(
+        margin: const EdgeInsets.symmetric(vertical: 20.0),
+        padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
+        height: 220.0,
+        child: Column(
+          children: [
+            Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                HeaderUnderlined(
+                    title: "Counter/Purpose", textColor: COLOR_INPUT_TEXT),
+              ],
+            ),
+            SpaceVerticalLarge(),
+            ShadowedTextField(
+              formControlName: 'merchantPurposeInputController',
+              hintText: "Ex: 1",
+              ctrl: Get.find<TrnsController>().merchantPurposeInputController,
+              keyboardType: TextInputType.number,
+              maxLength: 1,
+              canEdit: false,
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExp(r'[1]')),
+              ],
+            ),
+            SpaceVerticalMedium(),
+            MaterialButton(
+              height: SizeConfig.screenHeight * BtnHeight,
+              minWidth: double.infinity,
+              splashColor: PrimaryColor,
+              disabledColor: BtnDisableColor,
+              disabledTextColor: BtnTextColor,
+              color: PrimaryColor,
+              textColor: BtnTextColor,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadiusMedium,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  Text(
+                    'next'.tr,
+                    style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_LARGE,
+                      fontWeight: FontWeight.w400,
+                      color: Colors.white,
+                    ),
+                  ),
+                  Icon(
+                    Icons.arrow_forward,
+                    color: Colors.white,
+                  )
+                ],
+              ),
+              onPressed: () {
+                Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+                    int.parse(Get.parameters['trnsType'])));
+              },
+            )
+          ],
+        ),
+      ),
+      backgroundColor: Colors.white,
+      isDismissible: true,
+      shape: RoundedRectangleBorder(
+        side: BorderSide.none,
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+          bottomLeft: Radius.zero,
+          bottomRight: Radius.zero,
+        ),
+      ),
+      enableDrag: false,
+    );
   }
 
   void shiftCursorToLeft(TextEditingController textController) {

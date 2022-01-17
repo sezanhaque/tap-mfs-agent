@@ -82,6 +82,9 @@ class TrnsController extends GetxController implements GetxService {
   MerchantModel merchant = MerchantModel();
   TextEditingController merchantNameController =
       new TextEditingController(text: "");
+  TextEditingController merchantPurposeInputController =
+      TextEditingController(text: "1");
+  bool merchantFormFieldError = false;
   // List<InsuranceCompanyModel> insuranceCompanies = [];
   DPDCPostPaidBody dpdcPostPaidBody;
   bool get isLoading => _isLoading;
@@ -154,6 +157,8 @@ class TrnsController extends GetxController implements GetxService {
     customerNumberController.text = '';
     locationCodeController.text = '';
     merchantNameController.text = '';
+    merchantPurposeInputController.text = '1';
+    merchantFormFieldError = false;
     // _rebServices = [];
   }
   //
@@ -1150,9 +1155,9 @@ class TrnsController extends GetxController implements GetxService {
     // await checkBalanceAndFetchCharges();
     Response response = await trnsRepo.merchantPaymentSubmit(
         recipientNumber: recipientPhoneNumberController.text,
-        // recipientNumber: "01729069555",
         amount: double.parse(amountTextController.text),
-        notificationNumber: "01704320043",
+        notificationNumber:
+            sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER),
         purpose: "Loan",
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
     Get.back();
