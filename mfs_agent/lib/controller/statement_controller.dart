@@ -1,12 +1,14 @@
-import 'package:agentapp/controller/trns_controller.dart';
+import 'dart:async';
+import 'dart:convert';
+
 import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/repository/statement_repo.dart';
 import 'package:agentapp/data/repository/trns_repo.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/view/screens/home/statement_screen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
-import 'dart:async';
-import 'dart:convert';
+import 'package:pdf/widgets.dart' as pw;
 
 class StatementController extends GetxController implements GetxService {
   final StatementRepo statementRepo;
@@ -26,6 +28,11 @@ class StatementController extends GetxController implements GetxService {
     return statementRepo.getStatementData();
   }
 
+  generateREBPrepaidPdf(REBPrepaidReceiptModel model) async {
+    pw.Widget pdfcontent = REBPrepaidReceiptPDF(model);
+    generateReceiptPdf(pdfcontent);
+  }
+
   /// Get Polli Bidyut Prepaid Receipt
   void REBPrepaidReceipt({StatementPage that, String trxId}) async {
     that.getProcessingDialog();
@@ -35,7 +42,7 @@ class StatementController extends GetxController implements GetxService {
       Get.back();
       ErrorMessage = '';
       _rebPrepaidReceiptModel = REBPrepaidReceiptModel.fromJson(response.body);
-      Get.find<TrnsController>().generateREBPrepaidPdf(_rebPrepaidReceiptModel);
+      generateREBPrepaidPdf(_rebPrepaidReceiptModel);
     } else {
       Get.back();
       var errorMessage = jsonDecode(response.body['message']);
