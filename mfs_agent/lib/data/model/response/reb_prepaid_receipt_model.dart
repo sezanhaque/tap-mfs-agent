@@ -24,7 +24,7 @@ class REBPrepaidReceiptModel {
   REBPrepaidReceiptModel.fromJson(Map<String, dynamic> json) {
     organizationName = json['organizationName'];
     meterNumber = json['meterNumber'];
-    customerName = json['customerName'] ? json['customerName'] : "";
+    customerName = json['customerName'] ?? '';
     billAmount = json['billAmount'];
     paymentDate = json['paymentDate'];
     tapAccountNumber = json['tapAccountNumber'];
