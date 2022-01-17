@@ -14,8 +14,8 @@ import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/companyModel.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
-import 'package:agentapp/models/utilityModel.dart';
 import 'package:agentapp/models/merchant_model.dart';
+import 'package:agentapp/models/utilityModel.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
@@ -28,9 +28,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
+import 'package:shared_preferences/shared_preferences.dart';
 
 class TrnsController extends GetxController implements GetxService {
   final TrnsRepo trnsRepo;
@@ -55,8 +55,11 @@ class TrnsController extends GetxController implements GetxService {
   TextEditingController searchTextController = TextEditingController(text: "");
 
   NidServiceModel selectedCorrectionType;
+  int selectedBillMonth = null;
+  int selectedBillYear = null;
   GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
-  String descoBreakdown = '';
+  String billBreakdown = '';
+  String billTransactionId = '';
   TextEditingController recipientPhoneNumberController =
       new TextEditingController(text: "");
   TextEditingController billingMonthController =
@@ -138,6 +141,8 @@ class TrnsController extends GetxController implements GetxService {
     _isLoading = false;
     _isNextLoading = false;
     policyNumberController.text = '';
+    selectedBillMonth = null;
+    selectedBillYear = null;
     pinValid = false;
     ErrorMessage = '';
     selectedBillUserType = BillUserType.Self.index;
@@ -192,6 +197,12 @@ class TrnsController extends GetxController implements GetxService {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPostPaid.index)) {
       transactionType = 'DESCO';
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.NESCOPrepaid.index)) {
+      transactionType = 'NESPR';
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.NESCOPostpaid.index)) {
+      transactionType = 'NESCO';
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.REBPrepaid.index)) {
       transactionType = 'REBPR';
@@ -469,6 +480,11 @@ class TrnsController extends GetxController implements GetxService {
         customerNumberController.text, amountTextController.text);
   }
 
+  Future<Response> fetchNescoPrepaidBreakdown() async {
+    return trnsRepo.nescoPrepaidConfirmBreakdown(
+        customerNumberController.text, amountTextController.text);
+  }
+
   void fetchDescoPrepaidConfirmationBreakdown() async {
     if (!_isLoading) {
       _isLoading = true;
@@ -479,7 +495,7 @@ class TrnsController extends GetxController implements GetxService {
             customerNumberController.text, amountTextController.text)
         .then((response) {
       if (response.statusCode == 200) {
-        descoBreakdown = response.body['message'];
+        billBreakdown = response.body['message'];
       } else {
         showMessageDialog(
             isError: true,
@@ -563,6 +579,10 @@ class TrnsController extends GetxController implements GetxService {
       descoPostPaidSubmit(that);
     } else if (trnsType == TrnsType.DESCOPrePaid.index) {
       descoPrePaidSubmit(that);
+    } else if (trnsType == TrnsType.NESCOPostpaid.index) {
+      nescoPostpaidSubmit(that);
+    } else if (trnsType == TrnsType.NESCOPrepaid.index) {
+      nescoPrepaidSubmit(that);
     } else if (trnsType == TrnsType.DPDCPostPaid.index) {
       dpdcPostpaidSubmit(that);
     } else if (trnsType == TrnsType.REBPrepaid.index) {
@@ -698,6 +718,173 @@ class TrnsController extends GetxController implements GetxService {
 
       var payload = {'trxId': trxId, 'charge': 0};
       Get.back();
+      that.getSuccessDialog(this, payload);
+      // showSuccessDialogWithoutInfo(desc, this);
+    } else if (response.statusCode == 400) {
+      Get.back();
+      that.getErrorDialog(this, response.body['message']);
+      // ErrorMessage = 'something_went_wrong'.tr;
+    } else {
+      Get.back();
+      that.getErrorDialog(this, 'something_went_wrong'.tr);
+    }
+
+    _isLoading = false;
+
+    update();
+  }
+
+  void fetchNescoPrepaidConfirmationBreakdown() async {
+    if (!_isLoading) {
+      _isLoading = true;
+      update();
+    }
+    trnsRepo
+        .nescoPrepaidConfirmBreakdown(
+            customerNumberController.text, amountTextController.text)
+        .then((response) {
+      if (response.statusCode == 200) {
+        billBreakdown = response.body['message'];
+        billTransactionId = response.body['transactionId'];
+      } else {
+        showMessageDialog(
+            isError: true,
+            isDismissible: true,
+            onClose: () {},
+            bodyContent:
+                Text(response.body['message'], textAlign: TextAlign.center),
+            footerContent: Text(
+              'back'.tr,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+            ),
+            footerBgColor: ErrorColor,
+            footerWidgetOnTap: () => Get.back());
+      }
+      _isLoading = false;
+      update();
+    }).catchError((err) {
+      showMessageDialog(
+          isError: true,
+          isDismissible: true,
+          bodyContent:
+              Text('something_went_wrong'.tr, textAlign: TextAlign.center),
+          footerContent: Text(
+            'back'.tr,
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+          ),
+          footerBgColor: ErrorColor,
+          footerWidgetOnTap: () => Get.back());
+      _isLoading = false;
+      update();
+    });
+  }
+
+  void nescoPrepaidSubmit(TrnsSubmitScreen that) async {
+    // _isLoading = true;
+    that.getProcessingDialog();
+    update();
+    // await checkBalanceAndFetchCharges();
+    Response response = await trnsRepo.nescoPrepaidSubmit(
+        notificationNumber: recipientPhoneNumberController.text,
+        billNumber: customerNumberController.text,
+        transactionId: billTransactionId,
+        amount: amountTextController.text,
+        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+
+    if (response.statusCode == 200) {
+      var trxId = getTrxID(response.body['message'].toString());
+
+      var payload = {'trxId': trxId, 'charge': 0};
+      Get.back();
+      that.getSuccessDialog(this, payload);
+      // showSuccessDialogWithoutInfo(desc, this);
+    } else if (response.statusCode == 400) {
+      Get.back();
+      that.getErrorDialog(this, response.body['message']);
+      // ErrorMessage = 'something_went_wrong'.tr;
+    } else {
+      Get.back();
+      that.getErrorDialog(this, 'something_went_wrong'.tr);
+    }
+
+    _isLoading = false;
+
+    update();
+  }
+
+  // Future<ResponseModel> nescoPostpaidBillCheck() async {
+  //   isNextLoading = true;
+  //   update();
+  //   final DateTime now = DateTime.now();
+  //   String month = now.year.toString();
+  //   month += (now.month - 1).toString().length == 1
+  //       ? '0' + (now.month - 1).toString()
+  //       : now.month.toString();
+  //   billingMonthController.text = month;
+  //   Response response =
+  //       await trnsRepo.NESCOPostPaidDueCheck(customerNumberController.text);
+  //   ResponseModel responseModel;
+  //   if (response.statusCode == 200) {
+  //     if (double.parse(response.body["billAmount"]) > 0) {
+  //       amountTextController.text = (response.body["billAmount"]);
+  //       Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+  //           int.parse(Get.parameters['trnsType'])));
+  //     } else {
+  //       showMessageDialog(
+  //           isError: false,
+  //           bodyContent: Column(
+  //             children: [
+  //               Text(
+  //                 'Bill Already Paid!',
+  //                 style: TextStyle(
+  //                     fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+  //                     color: PrimaryColor),
+  //               ),
+  //               Text(
+  //                 'Customer Number: ${customerNumberController.text}',
+  //                 style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+  //               ),
+  //             ],
+  //           ),
+  //           footerContent: Text(
+  //             'home'.tr,
+  //             style: TextStyle(
+  //                 fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+  //           ),
+  //           bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+  //           footerBgColor: PrimaryColor,
+  //           onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+  //           footerWidgetOnTap: () =>
+  //               Get.offAllNamed(RouteHelper.getDashboardRoute()));
+  //     }
+  //   } else {
+  //     showCustomSnackBar('something_went_wrong'.tr);
+  //   }
+  //   isNextLoading = false;
+  //   update();
+  //   return responseModel;
+  // }
+
+  void nescoPostpaidSubmit(TrnsSubmitScreen that) async {
+    // _isLoading = true;
+    that.getProcessingDialog();
+    update();
+    // await checkBalanceAndFetchCharges();
+    Response response = await trnsRepo.nescoPostpaidSubmit(
+        notificationNumber: recipientPhoneNumberController.text,
+        billNumber: customerNumberController.text,
+        billMonth: selectedBillMonth+1,
+        billYear: selectedBillYear,
+        billAmount: int.parse(amountTextController.text),
+        transactionId: billTransactionId,
+        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+
+    if (response.statusCode == 200) {
+      var trxId = getTrxID(response.body['message'].toString());
+      Get.back();
+      var payload = {'trxId': trxId, 'charge': 0};
       that.getSuccessDialog(this, payload);
       // showSuccessDialogWithoutInfo(desc, this);
     } else if (response.statusCode == 400) {
@@ -1433,6 +1620,27 @@ class TrnsController extends GetxController implements GetxService {
         }
         DESCOPostPaidBillCheck();
       } else if (Get.parameters['trnsType'] ==
+          TrnsType.NESCOPostpaid.index.toString()) {
+        if (selectedBillUserType == BillUserType.Self.index) {
+          recipientPhoneNumberController.text = trnsRepo.getUserMobile();
+        }
+        NESCOPostPaidBillCheck();
+      } else if (Get.parameters['trnsType'] ==
+          TrnsType.NESCOPrepaid.index.toString()) {
+        if (selectedBillUserType == BillUserType.Self.index) {
+          recipientPhoneNumberController.text = trnsRepo.getUserMobile();
+        }
+        Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+            int.parse(Get.parameters['trnsType'])));
+      }
+      // else if (Get.parameters['trnsType'] ==
+      //     TrnsType.NESCOPostpaid.index.toString()) {
+      //   if (selectedBillUserType == BillUserType.Self.index) {
+      //     recipientPhoneNumberController.text = trnsRepo.getUserMobile();
+      //   }
+      //   nescoPostpaidBillCheck();
+      // }
+      else if (Get.parameters['trnsType'] ==
           TrnsType.REBPrepaid.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
@@ -1656,6 +1864,60 @@ class TrnsController extends GetxController implements GetxService {
     return responseModel;
   }
 
+  Future<ResponseModel> NESCOPostPaidBillCheck() async {
+    isNextLoading = true;
+    update();
+    final DateTime now = DateTime.now();
+    String month = now.year.toString();
+    month += (now.month - 1).toString().length == 1
+        ? '0' + (now.month - 1).toString()
+        : now.month.toString();
+    billingMonthController.text = month;
+    Response response = await trnsRepo.NESCOPostPaidDueCheck(
+        customerNumberController.text, selectedBillMonth + 1, selectedBillYear);
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      if (double.parse(response.body["billAmount"]) > 0) {
+        amountTextController.text = (response.body["billAmount"]);
+        billTransactionId = response.body['transactionId'];
+        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else {
+        showMessageDialog(
+            isError: false,
+            bodyContent: Column(
+              children: [
+                Text(
+                  'Bill Already Paid!',
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                      color: PrimaryColor),
+                ),
+                Text(
+                  'Customer Number: ${customerNumberController.text}',
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                ),
+              ],
+            ),
+            footerContent: Text(
+              'home'.tr,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+            ),
+            bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+            footerBgColor: PrimaryColor,
+            onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+            footerWidgetOnTap: () =>
+                Get.offAllNamed(RouteHelper.getDashboardRoute()));
+      }
+    } else {
+      showCustomSnackBar('something_went_wrong'.tr);
+    }
+    isNextLoading = false;
+    update();
+    return responseModel;
+  }
+
   void resetCompanyValues() {
     isLoading = false;
     ErrorMessage = '';
@@ -1702,6 +1964,10 @@ class TrnsController extends GetxController implements GetxService {
         return 'DESCO (Postpaid)';
       } else if (selectedCompany.code == 'DESPR') {
         return 'DESCO (Prepaid)';
+      } else if (selectedCompany.code == 'NESCO') {
+        return 'NESCO (Postpaid)';
+      } else if (selectedCompany.code == 'NESPR') {
+        return 'NESCO (Prepaid)';
       }
       return selectedCompany.description;
     }

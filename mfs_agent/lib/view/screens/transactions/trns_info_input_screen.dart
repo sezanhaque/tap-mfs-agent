@@ -4,6 +4,7 @@ import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/app_constants.dart';
+import 'package:agentapp/util/date_time_util.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/bottom_widget.dart';
@@ -56,6 +57,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               height: 40, width: 40, fit: BoxFit.contain),
         ),
       ];
+
   List<Widget> cashInHeaderInfo() => [SizedBox.shrink()];
   List<Widget> merchantPaymentHeaderInfo() => [SizedBox.shrink()];
 
@@ -134,6 +136,12 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       contents = companyHeaderInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPostPaid.index)) {
+      contents = companyHeaderInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.NESCOPrepaid.index)) {
+      contents = companyHeaderInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.NESCOPostpaid.index)) {
       contents = companyHeaderInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.REBPrepaid.index)) {
@@ -806,6 +814,226 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         ],
       );
 
+  Widget NESCOPrePaidFormFields(TrnsController controller, context) => Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SpaceVerticalMedium(),
+          ShadowedTextField(
+            formKey: controller.formKey,
+            keyboardType: TextInputType.text,
+            formControlName: 'meterNumber',
+            validator: (value) {
+              if (value == null || value.trim() == "")
+                return "required".tr;
+              else
+                return null;
+            },
+            ctrl: controller.customerNumberController,
+            hintText: "customer_number".tr,
+          ),
+          SpaceVerticalMedium(),
+          LayoutBuilder(
+            builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
+                Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: BillUserType.values
+                        .map((e) => ShadowedRadioButton(
+                              width: ((lconstraints.maxWidth) / 2) - 12.5,
+                              leadingImagePath: e.index == 0
+                                  ? ImageConstants.USER
+                                  : ImageConstants.USERS,
+                              text: e.toString().split('.')[1],
+                              value: e.index,
+                              groupValue: controller.selectedBillUserType,
+                              onChange: (value) {
+                                controller.updateSelectedBillUserType(value);
+                              },
+                            ))
+                        .toList()),
+          ),
+          SpaceVerticalMedium(),
+          controller.selectedBillUserType == BillUserType.Other.index
+              ?
+              // SizedBox.shrink()
+              ShadowedTextField(
+                  isError: controller.checkFieldHasError('notificationNumber'),
+                  formControlName: 'notificationNumber',
+                  maxLength: 11,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                  ],
+                  onChange: (val) {
+                    if (controller.formKey.currentState
+                        .fields['notificationNumber'].hasError) {
+                      controller
+                          .formKey.currentState.fields['notificationNumber']
+                          .reset();
+                      controller
+                          .formKey.currentState.fields['notificationNumber']
+                          .didChange(val);
+                      controller.update();
+                    }
+                  },
+                  validator: (value) {
+                    if (value == null || value.trim() == "")
+                      return "required".tr;
+                    else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                      return "invalid_phone_message".tr;
+                    else
+                      return null;
+                  },
+                  ctrl: controller.recipientPhoneNumberController,
+                  hintText: "notification_number".tr,
+                )
+              : SizedBox.shrink(),
+        ],
+      );
+
+  Widget NESCOPostPaidFormFields(TrnsController controller, context) {
+    List<int> years = [
+      DateTime.now().year - 2,
+      DateTime.now().year - 1,
+      DateTime.now().year,
+      DateTime.now().year + 1
+    ];
+
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SpaceVerticalMedium(),
+        ShadowedTextField(
+          formKey: controller.formKey,
+          keyboardType: TextInputType.text,
+          formControlName: 'meterNumber',
+          validator: (value) {
+            if (value == null || value.trim() == "")
+              return "required".tr;
+            else
+              return null;
+          },
+          ctrl: controller.customerNumberController,
+          hintText: "consumer_number".tr,
+        ),
+        SpaceVerticalMedium(),
+        ShadowedDropDownField(
+          value: controller.selectedBillMonth == null
+              ? null
+              : controller.selectedBillMonth.toString(),
+          validator:
+              FormBuilderValidators.required(context, errorText: "required".tr),
+          onChange: (val) {
+            // controller.updateCorrectionType(int.parse(val));
+            controller.selectedBillMonth = DateTimeUtil.months
+                .indexOf(DateTimeUtil.months[int.parse(val)]);
+            if (controller.formKey.currentState.fields['billMonth'].hasError) {
+              controller.formKey.currentState.fields['billMonth'].reset();
+              controller.formKey.currentState.fields['billMonth']
+                  .didChange(val);
+              controller.update();
+            }
+          },
+          formControlName: 'billMonth',
+          // value: regController.regOtherInfo.shopType,
+          list: List<DropdownMenuItem<String>>.from(
+              DateTimeUtil.months.map((item) => DropdownMenuItem<String>(
+                    value: DateTimeUtil.months.indexOf(item).toString(),
+                    child: Text(
+                      item,
+                      style: TextStyle(color: Colors.black),
+                    ),
+                  ))),
+          hintText: 'bill_month'.tr,
+          keyboardType: TextInputType.name,
+        ),
+        SpaceVerticalMedium(),
+        ShadowedDropDownField(
+          value: controller.selectedBillYear == null
+              ? null
+              : controller.selectedBillYear.toString(),
+          validator:
+              FormBuilderValidators.required(context, errorText: "required".tr),
+          onChange: (val) {
+            controller.selectedBillYear = int.parse(val);
+            if (controller
+                .formKey.currentState.fields['selectedBillYear'].hasError) {
+              controller.formKey.currentState.fields['selectedBillYear']
+                  .reset();
+              controller.formKey.currentState.fields['selectedBillYear']
+                  .didChange(val);
+              controller.update();
+            }
+          },
+          formControlName: 'selectedBillYear',
+          // value: regController.regOtherInfo.shopType,
+          list: List<DropdownMenuItem<String>>.from(
+              years.map((item) => DropdownMenuItem<String>(
+                    value: item.toString(),
+                    child: Text(
+                      item.toString(),
+                      style: TextStyle(color: Colors.black),
+                    ),
+                  ))),
+          hintText: 'bill_year'.tr,
+          keyboardType: TextInputType.name,
+        ),
+        SpaceVerticalMedium(),
+        LayoutBuilder(
+          builder: (BuildContext lcontext, BoxConstraints lconstraints) => Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: BillUserType.values
+                  .map((e) => ShadowedRadioButton(
+                        width: ((lconstraints.maxWidth) / 2) - 12.5,
+                        leadingImagePath: e.index == 0
+                            ? ImageConstants.USER
+                            : ImageConstants.USERS,
+                        text: e.toString().split('.')[1],
+                        value: e.index,
+                        groupValue: controller.selectedBillUserType,
+                        onChange: (value) {
+                          controller.updateSelectedBillUserType(value);
+                        },
+                      ))
+                  .toList()),
+        ),
+        SpaceVerticalMedium(),
+        controller.selectedBillUserType == BillUserType.Other.index
+            ?
+            // SizedBox.shrink()
+            ShadowedTextField(
+                isError: controller.checkFieldHasError('notificationNumber'),
+                formControlName: 'notificationNumber',
+                maxLength: 11,
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                ],
+                onChange: (val) {
+                  if (controller.formKey.currentState
+                      .fields['notificationNumber'].hasError) {
+                    controller.formKey.currentState.fields['notificationNumber']
+                        .reset();
+                    controller.formKey.currentState.fields['notificationNumber']
+                        .didChange(val);
+                    controller.update();
+                  }
+                },
+                validator: (value) {
+                  if (value == null || value.trim() == "")
+                    return "required".tr;
+                  else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                    return "invalid_phone_message".tr;
+                  else
+                    return null;
+                },
+                ctrl: controller.recipientPhoneNumberController,
+                hintText: "notification_number".tr,
+              )
+            : SizedBox.shrink(),
+      ],
+    );
+  }
+
   Widget merchantPaymentFormFields(TrnsController controller, context) =>
       Column(
         mainAxisAlignment: MainAxisAlignment.start,
@@ -888,7 +1116,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           SpaceVerticalMedium(),
           Center(
             child: Text(
-              "scan_qr_code".tr,
+              "scan_merchant_qr_code".tr,
               textAlign: TextAlign.center,
             ),
           ),
@@ -918,6 +1146,12 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         TrnsType.DESCOPostPaid.index)) {
       return DESCOPostPaidFormFields(controller, context);
     } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.NESCOPrepaid.index)) {
+      return NESCOPrePaidFormFields(controller, context);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.NESCOPostpaid.index)) {
+      return NESCOPostPaidFormFields(controller, context);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.REBPrepaid.index)) {
       return REBPrepaidFormFields(controller, context);
       // return REBPrepaidFormFieldsDemo(controller, context);
@@ -935,7 +1169,6 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         controller.recipientPhoneNumberController.text =
             controller.trnsRepo.getUserMobile();
       }
-
       fetchNidCharges();
     } else {
       controller.gotoNextScreen();

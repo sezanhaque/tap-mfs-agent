@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 enum APP_MODE { MOCK, STAGING, PRODUCTION }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.STAGING;
+  static const APP_MODE app_mode = APP_MODE.PRODUCTION;
   static const String APP_NAME = 'trustaxiatapay Agent';
 
   static String BASE_URL = app_mode == APP_MODE.MOCK
@@ -58,6 +58,8 @@ class AppConstants {
   static const String BILL_CHARGE = '/fee_charge';
   static const String DESCO_PREPAID_CONFIRMATION_BREAKDOWN =
       '/desco_prepaid_bill';
+  static const String NESCO_PREPAID_CONFIRMATION_BREAKDOWN =
+      '/nesco_prepaid_bill';
 
   //old Project API URLS
   static const String CONFIG_URI = '/api/v1/config';
@@ -132,12 +134,18 @@ class AppConstants {
   static const String B2b_REFUND = "/p2p";
   static const String DPDCBILL_CHECK = "/dpdc_bill";
   static const String DESCOPostPaidBILL_CHECK = "/desco_bill";
+  static const String NESCOPostPaidBILL_CHECK = "/nesco_bill";
   static const String DESCOPostPaidSumbit = "/desco_postpaid";
   static const String DESCOPrePaidSumbit = "/desco_prepaid";
+  static const String NESCOPrePaidSumbit = "/nesco_prepaid";
   static const String DPDCPostPaidSumbit = "/dpdc_pay";
+  static const String NESCOPrepaidBillCheck = "/nesco_prepaid_bill";
+  static const String NESCOPrepaidBillSubmit = "/nesco_prepaid";
+  static const String NESCOPostpaidBillCheck = "/nesco_bill";
+  static const String NESCOPostpaidBillSubmit = "/nesco_postpaid";
   static const String REBPrepaidSumbit = "/reb_prepaid";
   static const String REBPrepaidPendingList = "/reb_pending_list";
-  static const String REBPrepaidRetry= "/reb_prepaid_retry?transactionId=";
+  static const String REBPrepaidRetry = "/reb_prepaid_retry?transactionId=";
   static const String REBPrepaidReceipt = "/reb_details?transactionId=";
   static const String GETFEESANDCHARGES =
       "/GetFeesAndChargesWithCommissionDetail";

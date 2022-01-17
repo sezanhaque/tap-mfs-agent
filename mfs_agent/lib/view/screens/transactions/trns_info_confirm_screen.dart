@@ -144,13 +144,8 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
   }
 
   Widget DESCOPreSummaryInfo(TrnsController controller) {
-    if (controller.descoBreakdown == '') return SizedBox.shrink();
-    int idx = controller.descoBreakdown.indexOf(":");
-    List parts = [
-      controller.descoBreakdown.substring(0, idx).trim(),
-      controller.descoBreakdown.substring(idx + 1).trim()
-    ][1]
-        .split(';');
+    if (controller.billBreakdown == '') return SizedBox.shrink();
+    List parts = controller.billBreakdown.trim().split(';');
     return Column(
       children: [
         CardWrap(
@@ -300,6 +295,12 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPostPaid.index)) {
       contents = DESCOPostPaidSummaryInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.NESCOPrepaid.index)) {
+      contents = DESCOPreSummaryInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.NESCOPostpaid.index)) {
+      contents = DESCOPostPaidSummaryInfo(controller);
     }
     return contents;
   }
@@ -313,6 +314,10 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     } else if (type == TrnsType.DESCOPrePaid.index) {
       return "prepaid_billing_breakdown".tr;
     } else if (type == TrnsType.DESCOPostPaid.index) {
+      return "postpaid_billing_information".tr;
+    } else if (type == TrnsType.NESCOPrepaid.index) {
+      return "prepaid_billing_breakdown".tr;
+    } else if (type == TrnsType.NESCOPostpaid.index) {
       return "postpaid_billing_information".tr;
     }
     return "billing_information".tr;
@@ -345,6 +350,12 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPostPaid.index)) {
       sufficientBalanceCheck('DESCO');
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.NESCOPrepaid.index)) {
+      sufficientBalanceCheck('NESPR');
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.NESCOPostpaid.index)) {
+      sufficientBalanceCheck('NESCO');
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       sufficientBalanceCheck('DESPR');
@@ -380,12 +391,16 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         child: GetBuilder<TrnsController>(initState: (_) async {
       TrnsController controller = Get.find<TrnsController>();
 
-      controller.descoBreakdown = '';
+      controller.billBreakdown = '';
       if (int.parse(Get.parameters['trnsType']) ==
           TrnsType.DESCOPrePaid.index) {
         controller.isLoading = true;
 
         controller.fetchDescoPrepaidConfirmationBreakdown();
+      } else if (int.parse(Get.parameters['trnsType']) ==
+          TrnsType.NESCOPrepaid.index) {
+        controller.isLoading = true;
+        controller.fetchNescoPrepaidConfirmationBreakdown();
       } else if (int.parse(Get.parameters['trnsType']) ==
           TrnsType.NIDFees.index) {
         fetchNidCharges();

@@ -181,6 +181,7 @@
   "invalid_phone_message": "Enter a valid phone number.",
   "required": "Required",
   "scan_qr_code": "গ্রাহকের ওয়ালেটের QR কোড স্ক্যান করুন",
+  "scan_merchant_qr_code": "মার্চেন্টের ওয়ালেটের QR কোড স্ক্যান করুন",
   "or": "অথবা",
   "customer_mobile_number": "Customer Mobile Number",
   "something_went_wrong": "Something Went Wrong",
@@ -232,9 +233,11 @@
   "try_again": "আবার চেষ্টা করুন",
   "passport_fee": "পাসপোর্ট ফি পেমেন্ট",
   "donation": "ডোনেশন",
-  "customer_number": "Customer Number",
+  "customer_number": "গ্রাহকের নাম্বার",
+  "consumer_number": "গ্রাহক নাম্বার",
   "location_code": "অবস্থান কোড",
   "bill_month": "বিল মাস",
+  "bill_year": "বিল বছর",
   "postpaid_billing_information": "পোস্টপেইড বিলের বিস্তারিত",
   "prepaid_billing_breakdown": "প্রিপেইড বিলের বিস্তারিত",
   "pay_bill": "পে বিল",
@@ -321,5 +324,5 @@
   "invalid_nid_number": "এনআইডি নাম্বারটি সঠিক নয়",
   "invalid_dpdc_details": "ডিপিডিসি বিল নাম্বারটি সঠিক নয়",
 
-  "version": "ভার্সন ১.০.৩, বিল্ড ৩"
+  "version": "ভার্সন ১.০.৪, বিল্ড ৪"
 }

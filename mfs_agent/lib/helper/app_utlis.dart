@@ -119,7 +119,7 @@ generateReceiptPdf(pw.Widget content) async {
                 ))); // Center
       })); // Page
   var dir = await getTemporaryDirectory();
-  final file = File("${dir.path}/example.pdf");
+  final file = File("${dir.path}/reb_prepaid_receipt.pdf");
   await file.writeAsBytes(await pdf.save());
-  OpenFile.open("${dir.path}/example.pdf");
+  OpenFile.open("${dir.path}/reb_prepaid_receipt.pdf");
 }

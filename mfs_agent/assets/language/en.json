@@ -177,6 +177,7 @@
   "invalid_phone_message": "Enter a valid phone number.",
   "required": "Required",
   "scan_qr_code": "Scan Customer Wallet QR Code",
+  "scan_merchant_qr_code": "Scan Merchant Wallet QR Code",
   "or": "or",
   "customer_mobile_number": "Customer Mobile Number",
   "something_went_wrong": "Something Went Wrong",
@@ -224,6 +225,7 @@
   "passport_fee": "Passport Fee Payment",
   "donation": "Donation",
   "customer_number": "Customer Number",
+  "consumer_number": "Consumer Number",
   "customer_name": "Customer Name",
   "location_code": "Location Code",
   "fee": "Fee",
@@ -288,6 +290,7 @@
   "meter_number": "Meter Number",
   "meter_no": "Meter No",
   "bill_month": "Bill Month",
+  "bill_year": "Bill Year",
   "postpaid_billing_information": "Postpaid Billing Information",
   "prepaid_billing_breakdown": "Prepaid Bill Breakdown",
   "bill_due": "Due Amount",
@@ -310,7 +313,7 @@
   "payment_information": "Payment Information",
   "organization_name": "Organization Name",
   "payment_date": "Payment Date",
-  "tap_account_number": "Tap Account",
+  "tap_account_number": "tap Account",
   "token": "Token",
   "sequence_number": "Sequence Number",
 
@@ -323,5 +326,5 @@
   "invalid_nid_number": "Invalid NID number",
   "invalid_dpdc_details": "Invalid DPDC bill details",
 
-  "version": "Version 1.0.3, Build 3"
+  "version": "Version 1.0.4, Build 4"
 }
