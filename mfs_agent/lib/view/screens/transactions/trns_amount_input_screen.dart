@@ -407,16 +407,13 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                 formControlName: 'merchantPurpose',
                 hintText: "Ex: 1",
                 ctrl: Get.find<TrnsController>().merchantPurposeInputController,
-                keyboardType: TextInputType.number,
-                maxLength: 1,
+                keyboardType: TextInputType.text,
                 inputFormatters: [
-                  FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                  FilteringTextInputFormatter.allow(RegExp(r'[0-9a-zA-Z.]')),
                 ],
                 validator: (value) {
                   if (value.trim() == '') {
                     return "required".tr;
-                  } else if (value != "1") {
-                    return "Type Counter/Purpose 1";
                   }
                 },
               ),
@@ -453,6 +450,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
               onPressed: () {
                 if (formKey.currentState != null &&
                     formKey.currentState.validate()) {
+                  Navigator.pop(context);
                   Get.toNamed(RouteHelper.getTrnsSubmitScreen(
                       int.parse(Get.parameters['trnsType'])));
                 }
