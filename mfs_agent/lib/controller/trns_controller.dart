@@ -1508,7 +1508,10 @@ class TrnsController extends GetxController implements GetxService {
                 Get.offAllNamed(RouteHelper.getDashboardRoute()));
       }
     } else {
-      showCustomSnackBar('something_went_wrong'.tr);
+      String message = response.body.containsKey('message')
+          ? response.body['message']
+          : 'something_went_wrong'.tr;
+      showModalErrorMessage(message);
     }
     isNextLoading = false;
     update();
@@ -1561,11 +1564,27 @@ class TrnsController extends GetxController implements GetxService {
                 Get.offAllNamed(RouteHelper.getDashboardRoute()));
       }
     } else {
-      showCustomSnackBar('something_went_wrong'.tr);
+      String message = response.body.containsKey('message')
+          ? response.body['message']
+          : 'something_went_wrong'.tr;
+      showModalErrorMessage(message);
     }
     isNextLoading = false;
     update();
     return responseModel;
+  }
+
+  void showModalErrorMessage(message) {
+    showMessageDialog(
+        isError: true,
+        bodyContent: Text(message, textAlign: TextAlign.center),
+        footerContent: Text(
+          'try_again'.tr,
+          style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+        ),
+        footerBgColor: ErrorColor,
+        footerWidgetOnTap: () => Get.back());
   }
 
   Future<ResponseModel> NESCOPostPaidBillCheck() async {
@@ -1615,7 +1634,10 @@ class TrnsController extends GetxController implements GetxService {
                 Get.offAllNamed(RouteHelper.getDashboardRoute()));
       }
     } else {
-      showCustomSnackBar('something_went_wrong'.tr);
+      String message = response.body.containsKey('message')
+          ? response.body['message']
+          : 'something_went_wrong'.tr;
+      showModalErrorMessage(message);
     }
     isNextLoading = false;
     update();

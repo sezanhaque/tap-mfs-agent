@@ -67,440 +67,45 @@ class TrnsSubmitScreen extends StatelessWidget {
   List<Widget> getTransactionAmountInfoCells(
       {TrnsController controller, payload = null}) {
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
-      return getNidTransactionAmountInfoCells(controller, payload);
+      return getTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.CashIn.index)) {
-      return getCashInTransactionAmountInfoCells(controller, payload);
+      return getTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.Insurance.index)) {
-      return getInsuranceTransactionAmountInfoCells(controller, payload);
+      return getTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DPDCPostPaid.index)) {
-      return getDPDCPostPaidTransactionAmountInfoCells(controller, payload);
+      return getTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
-      return getDESCOPostPaidTransactionAmountInfoCells(controller, payload);
+      return getTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPostPaid.index)) {
-      return getDESCOPostPaidTransactionAmountInfoCells(controller, payload);
+      return getTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.B2BREFUND.index)) {
-      return getB2bRefundInfoCells(controller, payload);
+      return getTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.Institution.index)) {
       return [Text(successMessage)];
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.REBPrepaid.index)) {
-      return getREBPrepaidTransactionAmountInfoCells(controller, payload);
+      return getTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {
-      return getMerchantPaymentTransactionAmountInfoCells(controller, payload);
+      return getTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.NESCOPostpaid.index)) {
-      return getMerchantPaymentTransactionAmountInfoCells(controller, payload);
+      return getTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.NESCOPrepaid.index)) {
-      return getMerchantPaymentTransactionAmountInfoCells(controller, payload);
+      return getTransactionInfoCells(controller, payload);
     } else
       return [SizedBox.shrink()];
   }
 
-  List<Widget> getNidTransactionAmountInfoCells(
-      TrnsController controller, payload) {
-    // return [SizedBox.shrink()];
-    return [
-      payload != null
-          ? Row(
-              children: [
-                InfoCell(
-                    title: "transaction_number".tr,
-                    // text: "${payload['trxId']}",
-                    text: " -",
-                    enableCopy: true),
-                SpaceHorizontalMedium(),
-                InfoCell(
-                    title: "time".tr,
-                    text: DateFormat("hh:mm").format(DateTime.now())),
-              ],
-            )
-          : SizedBox.shrink(),
-      Row(
-        children: [
-          InfoCell(
-              title: "amount".tr,
-              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
-          SpaceHorizontalMedium(),
-          InfoCell(
-              title: "commission".tr,
-              text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
-        ],
-      ),
-      Row(
-        children: [
-          InfoCell(
-              title: "charge".tr,
-              text:
-                  "৳ ${feesAndCharges.ChargeAmount != null ? feesAndCharges.ChargeAmount.toStringAsFixed(2) : 0}"),
-          SpaceHorizontalMedium(),
-          InfoCell(
-              title: payload != null ? "current_balance".tr : "new_balance".tr,
-              text: "৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}"),
-        ],
-      ),
-    ];
-  }
-
-  List<Widget> getCashInTransactionAmountInfoCells(
-      TrnsController controller, payload) {
-    // double charge = controller.chargeAmount;
-    // double charge =
-    //     (payload != null ? payload['charge'] : controller.chargeAmount);
-    // double balance = payload != null
-    //     ? controller.walletBanance
-    //     : (controller.walletBanance -
-    //         double.parse(controller.amountTextController.text) +
-    //         charge);
-    return [
-      payload != null
-          ? Row(
-              children: [
-                InfoCell(
-                    title: "transaction_number".tr,
-                    text: "${payload['trxId']}",
-                    enableCopy: true),
-                SpaceHorizontalMedium(),
-                InfoCell(
-                    title: "time".tr,
-                    text: DateFormat("hh:mm").format(DateTime.now())),
-              ],
-            )
-          : SizedBox.shrink(),
-      Row(
-        children: [
-          InfoCell(
-              title: "amount".tr,
-              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
-          SpaceHorizontalMedium(),
-          InfoCell(
-              title: "commission".tr,
-              text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
-        ],
-      ),
-      Row(
-        children: [
-          InfoCell(
-              title: "charge".tr,
-              text:
-                  "৳ ${feesAndCharges.ChargeAmount != null ? feesAndCharges.ChargeAmount.toStringAsFixed(2) : 0}"),
-          SpaceHorizontalMedium(),
-          InfoCell(
-              title: "new_balance".tr,
-              text: "৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}"),
-        ],
-      ),
-    ];
-  }
-
-  List<Widget> getInsuranceTransactionAmountInfoCells(
-      TrnsController controller, payload) {
-    // double charge = controller.chargeAmount;
-    // double charge =
-    // double balance = payload != null
-    //     ? controller.walletBanance
-    //     : (controller.walletBanance -
-    //         double.parse(controller.amountTextController.text) +
-    //         charge);
-    return [
-      payload != null
-          ? Row(
-              children: [
-                InfoCell(
-                    title: "transaction_number".tr,
-                    text: "${payload['trxId']}",
-                    enableCopy: true),
-                SpaceHorizontalMedium(),
-                InfoCell(
-                    title: "time".tr,
-                    text: DateFormat("hh:mm").format(DateTime.now())),
-              ],
-            )
-          : SizedBox.shrink(),
-      Row(
-        children: [
-          InfoCell(
-              title: "amount".tr,
-              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
-          SpaceHorizontalMedium(),
-          // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
-          InfoCell(
-              title: "commission".tr,
-              text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
-        ],
-      ),
-      Row(
-        children: [
-          InfoCell(
-              // title: "টোটাল অ্যামাউণ্ট",
-              title: "charge".tr,
-              text:
-                  "৳ ${feesAndCharges.ChargeAmount != null ? feesAndCharges.ChargeAmount.toStringAsFixed(2) : 0}"),
-          SpaceHorizontalMedium(),
-          InfoCell(
-              title: payload != null ? "current_balance".tr : "new_balance".tr,
-              // title: "বর্তমান ব্যালেন্স",
-              text: "৳ " + (feesAndCharges.NewBalance).toStringAsFixed(2)),
-        ],
-      ),
-    ];
-  }
-
-  List<Widget> getDPDCPostPaidTransactionAmountInfoCells(
-      TrnsController controller, payload) {
-    return [
-      payload != null
-          ? Row(
-              children: [
-                InfoCell(
-                    title: "transaction_number".tr,
-                    text: "${payload['trxId']}",
-                    enableCopy: true),
-                SpaceHorizontalMedium(),
-                InfoCell(
-                    title: "time".tr,
-                    text: DateFormat("hh:mm").format(DateTime.now())),
-              ],
-            )
-          : SizedBox.shrink(),
-      Row(
-        children: [
-          InfoCell(
-              title: "amount".tr,
-              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
-          SpaceHorizontalMedium(),
-          // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
-          InfoCell(
-              title: "commission".tr,
-              text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
-        ],
-      ),
-      Row(
-        children: [
-          InfoCell(
-              title: "charge".tr,
-              text:
-                  "৳ ${feesAndCharges.ChargeAmount == null ? 0 : feesAndCharges.ChargeAmount.toStringAsFixed(2)}"),
-          SpaceHorizontalMedium(),
-          InfoCell(
-              title: payload != null ? "current_balance".tr : "new_balance".tr,
-              text: "৳ " + (feesAndCharges.NewBalance).toStringAsFixed(2)),
-        ],
-      ),
-    ];
-  }
-
-  List<Widget> getDESCOPostPaidTransactionAmountInfoCells(
-      TrnsController controller, payload) {
-    return [
-      payload != null
-          ? Row(
-              children: [
-                InfoCell(
-                    title: "transaction_number".tr,
-                    text: "${payload['trxId']}",
-                    enableCopy: true),
-                SpaceHorizontalMedium(),
-                InfoCell(
-                    title: "time".tr,
-                    text: DateFormat("hh:mm").format(DateTime.now())),
-              ],
-            )
-          : SizedBox.shrink(),
-      Row(
-        children: [
-          InfoCell(
-              title: "amount".tr,
-              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
-          SpaceHorizontalMedium(),
-          // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
-          InfoCell(
-              title: "commission".tr,
-              text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
-        ],
-      ),
-      Row(
-        children: [
-          InfoCell(
-              title: "charge".tr,
-              text:
-                  "৳ ${feesAndCharges.ChargeAmount == null ? 0 : feesAndCharges.ChargeAmount.toStringAsFixed(2)}"),
-          SpaceHorizontalMedium(),
-          InfoCell(
-              title: payload != null ? "current_balance".tr : "new_balance".tr,
-              text: "৳ " + (feesAndCharges.NewBalance).toStringAsFixed(2)),
-        ],
-      ),
-    ];
-  }
-
-  List<Widget> getB2bRefundInfoCells(TrnsController controller, payload) {
-    return [
-      payload != null
-          ? Row(
-              children: [
-                InfoCell(
-                    title: "transaction_number".tr,
-                    text: "${payload['trxId']}",
-                    enableCopy: true),
-                SpaceHorizontalMedium(),
-                InfoCell(
-                    title: "time".tr,
-                    text: DateFormat("hh:mm").format(DateTime.now())),
-              ],
-            )
-          : SizedBox.shrink(),
-      Row(
-        children: [
-          InfoCell(
-              title: "amount".tr,
-              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
-          SpaceHorizontalMedium(),
-          InfoCell(
-              title: "commission".tr,
-              text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
-        ],
-      ),
-      Row(
-        children: [
-          InfoCell(
-              title: "charge".tr,
-              text:
-                  "৳ ${feesAndCharges.ChargeAmount != null ? feesAndCharges.ChargeAmount.toStringAsFixed(2) : 0}"),
-          SpaceHorizontalMedium(),
-          InfoCell(
-              title: "new_balance".tr,
-              text: "৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}"),
-        ],
-      ),
-    ];
-  }
-
-  List<Widget> getDESCOPrePaidTransactionAmountInfoCells(
-      TrnsController controller, payload) {
-    return [
-      payload != null
-          ? Row(
-              children: [
-                InfoCell(
-                    title: "transaction_number".tr,
-                    text: "${payload['trxId']}",
-                    enableCopy: true),
-                SpaceHorizontalMedium(),
-                InfoCell(
-                    title: "time".tr,
-                    text: DateFormat("hh:mm").format(DateTime.now())),
-              ],
-            )
-          : SizedBox.shrink(),
-      Row(
-        children: [
-          InfoCell(
-              title: "amount".tr,
-              text: "৳ ${controller.amountTextController.text}"),
-          SpaceHorizontalMedium(),
-          // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
-          InfoCell(title: "commission".tr, text: "  -  "),
-        ],
-      ),
-      Row(
-        children: [
-          InfoCell(
-              title: "charge".tr,
-              text: "৳ ${double.parse(controller.amountTextController.text)}"),
-          SpaceHorizontalMedium(),
-          InfoCell(
-              title: payload != null ? "current_balance".tr : "new_balance".tr,
-              text: "৳ " + (feesAndCharges.NewBalance).toStringAsFixed(2)),
-        ],
-      ),
-    ];
-  }
-
-  /// Get Polli Bidyut PrePaid Transaction Amount Info Cells
-  List<Widget> getREBPrepaidTransactionAmountInfoCells(
-      TrnsController controller, payload) {
-    return [
-      payload != null
-          ? Row(
-              children: [
-                InfoCell(
-                    title: "transaction_number".tr,
-                    text: "${payload['trxId']}",
-                    enableCopy: true),
-                SpaceHorizontalMedium(),
-                InfoCell(
-                    title: "time".tr,
-                    text: DateFormat("hh:mm").format(DateTime.now())),
-              ],
-            )
-          : SizedBox.shrink(),
-      Row(
-        children: [
-          InfoCell(
-              title: "amount".tr,
-              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
-          SpaceHorizontalMedium(),
-          InfoCell(
-              title: "commission".tr,
-              text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
-        ],
-      ),
-      Row(
-        children: [
-          InfoCell(
-              title: "charge".tr,
-              text:
-                  "৳ ${feesAndCharges.ChargeAmount == null ? 0 : feesAndCharges.ChargeAmount.toStringAsFixed(2)}"),
-          SpaceHorizontalMedium(),
-          InfoCell(
-              title: "total_amount".tr,
-              text: "৳ " + (feesAndCharges.TotalPayable).toStringAsFixed(2)),
-          // title: payload != null ? "current_balance".tr : "new_balance".tr,
-          // text: "৳ " + (feesAndCharges.NewBalance).toStringAsFixed(2)),
-        ],
-      ),
-      SpaceVerticalMedium(),
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          CardWrap(
-            // boxConstraints: new BoxConstraints(
-            //   minHeight: 35.0,
-            // ),
-            cardWidth: double.maxFinite,
-            color: COLOR_INPUT_TEXT_BACKGROUND,
-            child: Padding(
-              padding: const EdgeInsets.only(top: 10.5, bottom: 10.5),
-              child: Column(
-                children: [
-                  Center(
-                    child: Text(
-                      "new_balance".tr +
-                          ": ৳ " +
-                          (feesAndCharges.NewBalance).toStringAsFixed(2),
-                      style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    ];
-  }
-
-  List<Widget> getMerchantPaymentTransactionAmountInfoCells(
-      TrnsController controller, payload) {
+  List<Widget> getTransactionInfoCells(TrnsController controller, payload) {
     return [
       payload != null
           ? Row(
@@ -556,6 +161,446 @@ class TrnsSubmitScreen extends StatelessWidget {
       ),
     ];
   }
+
+  // List<Widget> getNidTransactionAmountInfoCells(
+  //     TrnsController controller, payload) {
+  //   // return [SizedBox.shrink()];
+  //   return [
+  //     payload != null
+  //         ? Row(
+  //             children: [
+  //               InfoCell(
+  //                   title: "transaction_number".tr,
+  //                   // text: "${payload['trxId']}",
+  //                   text: " -",
+  //                   enableCopy: true),
+  //               SpaceHorizontalMedium(),
+  //               InfoCell(
+  //                   title: "time".tr,
+  //                   text: DateFormat("hh:mm").format(DateTime.now())),
+  //             ],
+  //           )
+  //         : SizedBox.shrink(),
+  //     Row(
+  //       children: [
+  //         InfoCell(
+  //             title: "amount".tr,
+  //             text:
+  //                 "৳ ${feesAndCharges.Amount != null ? feesAndCharges.Amount.toStringAsFixed(2) : 0}"),
+  //         SpaceHorizontalMedium(),
+  //         InfoCell(
+  //             title: "commission".tr,
+  //             text:
+  //                 "৳ ${feesAndCharges.CommissionAmount != null ? feesAndCharges.CommissionAmount.toStringAsFixed(2) : 0}"),
+  //       ],
+  //     ),
+  //     Row(
+  //       children: [
+  //         InfoCell(
+  //             title: "charge".tr,
+  //             text:
+  //                 "৳ ${feesAndCharges.ChargeAmount != null ? feesAndCharges.ChargeAmount.toStringAsFixed(2) : 0}"),
+  //         SpaceHorizontalMedium(),
+  //         InfoCell(
+  //             title: payload != null ? "current_balance".tr : "new_balance".tr,
+  //             text:
+  //                 "৳ ${feesAndCharges.NewBalance != null ? feesAndCharges.NewBalance.toStringAsFixed(2) : 0}"),
+  //       ],
+  //     ),
+  //   ];
+  // }
+  //
+  // List<Widget> getCashInTransactionAmountInfoCells(
+  //     TrnsController controller, payload) {
+  //   return [
+  //     payload != null
+  //         ? Row(
+  //             children: [
+  //               InfoCell(
+  //                   title: "transaction_number".tr,
+  //                   text: "${payload['trxId']}",
+  //                   enableCopy: true),
+  //               SpaceHorizontalMedium(),
+  //               InfoCell(
+  //                   title: "time".tr,
+  //                   text: DateFormat("hh:mm").format(DateTime.now())),
+  //             ],
+  //           )
+  //         : SizedBox.shrink(),
+  //     Row(
+  //       children: [
+  //         InfoCell(
+  //             title: "amount".tr,
+  //             text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
+  //         SpaceHorizontalMedium(),
+  //         InfoCell(
+  //             title: "commission".tr,
+  //             text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
+  //       ],
+  //     ),
+  //     Row(
+  //       children: [
+  //         InfoCell(
+  //             title: "charge".tr,
+  //             text:
+  //                 "৳ ${feesAndCharges.ChargeAmount != null ? feesAndCharges.ChargeAmount.toStringAsFixed(2) : 0}"),
+  //         SpaceHorizontalMedium(),
+  //         InfoCell(
+  //             title: "new_balance".tr,
+  //             text: "৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}"),
+  //       ],
+  //     ),
+  //   ];
+  // }
+  //
+  // List<Widget> getInsuranceTransactionAmountInfoCells(
+  //     TrnsController controller, payload) {
+  //   return [
+  //     payload != null
+  //         ? Row(
+  //             children: [
+  //               InfoCell(
+  //                   title: "transaction_number".tr,
+  //                   text: "${payload['trxId']}",
+  //                   enableCopy: true),
+  //               SpaceHorizontalMedium(),
+  //               InfoCell(
+  //                   title: "time".tr,
+  //                   text: DateFormat("hh:mm").format(DateTime.now())),
+  //             ],
+  //           )
+  //         : SizedBox.shrink(),
+  //     Row(
+  //       children: [
+  //         InfoCell(
+  //             title: "amount".tr,
+  //             text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
+  //         SpaceHorizontalMedium(),
+  //         // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
+  //         InfoCell(
+  //             title: "commission".tr,
+  //             text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
+  //       ],
+  //     ),
+  //     Row(
+  //       children: [
+  //         InfoCell(
+  //             // title: "টোটাল অ্যামাউণ্ট",
+  //             title: "charge".tr,
+  //             text:
+  //                 "৳ ${feesAndCharges.ChargeAmount != null ? feesAndCharges.ChargeAmount.toStringAsFixed(2) : 0}"),
+  //         SpaceHorizontalMedium(),
+  //         InfoCell(
+  //             title: payload != null ? "current_balance".tr : "new_balance".tr,
+  //             // title: "বর্তমান ব্যালেন্স",
+  //             text: "৳ " + (feesAndCharges.NewBalance).toStringAsFixed(2)),
+  //       ],
+  //     ),
+  //   ];
+  // }
+  //
+  // List<Widget> getDPDCPostPaidTransactionAmountInfoCells(
+  //     TrnsController controller, payload) {
+  //   return [
+  //     payload != null
+  //         ? Row(
+  //             children: [
+  //               InfoCell(
+  //                   title: "transaction_number".tr,
+  //                   text: "${payload['trxId']}",
+  //                   enableCopy: true),
+  //               SpaceHorizontalMedium(),
+  //               InfoCell(
+  //                   title: "time".tr,
+  //                   text: DateFormat("hh:mm").format(DateTime.now())),
+  //             ],
+  //           )
+  //         : SizedBox.shrink(),
+  //     Row(
+  //       children: [
+  //         InfoCell(
+  //             title: "amount".tr,
+  //             text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
+  //         SpaceHorizontalMedium(),
+  //         // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
+  //         InfoCell(
+  //             title: "commission".tr,
+  //             text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
+  //       ],
+  //     ),
+  //     Row(
+  //       children: [
+  //         InfoCell(
+  //             title: "charge".tr,
+  //             text:
+  //                 "৳ ${feesAndCharges.ChargeAmount == null ? 0 : feesAndCharges.ChargeAmount.toStringAsFixed(2)}"),
+  //         SpaceHorizontalMedium(),
+  //         InfoCell(
+  //             title: payload != null ? "current_balance".tr : "new_balance".tr,
+  //             text: "৳ " + (feesAndCharges.NewBalance).toStringAsFixed(2)),
+  //       ],
+  //     ),
+  //   ];
+  // }
+  //
+  // List<Widget> getDESCOPostPaidTransactionAmountInfoCells(
+  //     TrnsController controller, payload) {
+  //   return [
+  //     payload != null
+  //         ? Row(
+  //             children: [
+  //               InfoCell(
+  //                   title: "transaction_number".tr,
+  //                   text: "${payload['trxId']}",
+  //                   enableCopy: true),
+  //               SpaceHorizontalMedium(),
+  //               InfoCell(
+  //                   title: "time".tr,
+  //                   text: DateFormat("hh:mm").format(DateTime.now())),
+  //             ],
+  //           )
+  //         : SizedBox.shrink(),
+  //     Row(
+  //       children: [
+  //         InfoCell(
+  //             title: "amount".tr,
+  //             text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
+  //         SpaceHorizontalMedium(),
+  //         // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
+  //         InfoCell(
+  //             title: "commission".tr,
+  //             text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
+  //       ],
+  //     ),
+  //     Row(
+  //       children: [
+  //         InfoCell(
+  //             title: "charge".tr,
+  //             text:
+  //                 "৳ ${feesAndCharges.ChargeAmount == null ? 0 : feesAndCharges.ChargeAmount.toStringAsFixed(2)}"),
+  //         SpaceHorizontalMedium(),
+  //         InfoCell(
+  //             title: payload != null ? "current_balance".tr : "new_balance".tr,
+  //             text: "৳ " + (feesAndCharges.NewBalance).toStringAsFixed(2)),
+  //       ],
+  //     ),
+  //   ];
+  // }
+  //
+  // List<Widget> getB2bRefundInfoCells(TrnsController controller, payload) {
+  //   return [
+  //     payload != null
+  //         ? Row(
+  //             children: [
+  //               InfoCell(
+  //                   title: "transaction_number".tr,
+  //                   text: "${payload['trxId']}",
+  //                   enableCopy: true),
+  //               SpaceHorizontalMedium(),
+  //               InfoCell(
+  //                   title: "time".tr,
+  //                   text: DateFormat("hh:mm").format(DateTime.now())),
+  //             ],
+  //           )
+  //         : SizedBox.shrink(),
+  //     Row(
+  //       children: [
+  //         InfoCell(
+  //             title: "amount".tr,
+  //             text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
+  //         SpaceHorizontalMedium(),
+  //         InfoCell(
+  //             title: "commission".tr,
+  //             text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
+  //       ],
+  //     ),
+  //     Row(
+  //       children: [
+  //         InfoCell(
+  //             title: "charge".tr,
+  //             text:
+  //                 "৳ ${feesAndCharges.ChargeAmount != null ? feesAndCharges.ChargeAmount.toStringAsFixed(2) : 0}"),
+  //         SpaceHorizontalMedium(),
+  //         InfoCell(
+  //             title: "new_balance".tr,
+  //             text: "৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}"),
+  //       ],
+  //     ),
+  //   ];
+  // }
+  //
+  // List<Widget> getDESCOPrePaidTransactionAmountInfoCells(
+  //     TrnsController controller, payload) {
+  //   return [
+  //     payload != null
+  //         ? Row(
+  //             children: [
+  //               InfoCell(
+  //                   title: "transaction_number".tr,
+  //                   text: "${payload['trxId']}",
+  //                   enableCopy: true),
+  //               SpaceHorizontalMedium(),
+  //               InfoCell(
+  //                   title: "time".tr,
+  //                   text: DateFormat("hh:mm").format(DateTime.now())),
+  //             ],
+  //           )
+  //         : SizedBox.shrink(),
+  //     Row(
+  //       children: [
+  //         InfoCell(
+  //             title: "amount".tr,
+  //             text: "৳ ${controller.amountTextController.text}"),
+  //         SpaceHorizontalMedium(),
+  //         // InfoCell(title: "কমিশন", text: "৳ " + (charge).toString()),
+  //         InfoCell(title: "commission".tr, text: "  -  "),
+  //       ],
+  //     ),
+  //     Row(
+  //       children: [
+  //         InfoCell(
+  //             title: "charge".tr,
+  //             text: "৳ ${double.parse(controller.amountTextController.text)}"),
+  //         SpaceHorizontalMedium(),
+  //         InfoCell(
+  //             title: payload != null ? "current_balance".tr : "new_balance".tr,
+  //             text: "৳ " + (feesAndCharges.NewBalance).toStringAsFixed(2)),
+  //       ],
+  //     ),
+  //   ];
+  // }
+  //
+  // /// Get Polli Bidyut PrePaid Transaction Amount Info Cells
+  // List<Widget> getREBPrepaidTransactionAmountInfoCells(
+  //     TrnsController controller, payload) {
+  //   return [
+  //     payload != null
+  //         ? Row(
+  //             children: [
+  //               InfoCell(
+  //                   title: "transaction_number".tr,
+  //                   text: "${payload['trxId']}",
+  //                   enableCopy: true),
+  //               SpaceHorizontalMedium(),
+  //               InfoCell(
+  //                   title: "time".tr,
+  //                   text: DateFormat("hh:mm").format(DateTime.now())),
+  //             ],
+  //           )
+  //         : SizedBox.shrink(),
+  //     Row(
+  //       children: [
+  //         InfoCell(
+  //             title: "amount".tr,
+  //             text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
+  //         SpaceHorizontalMedium(),
+  //         InfoCell(
+  //             title: "commission".tr,
+  //             text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
+  //       ],
+  //     ),
+  //     Row(
+  //       children: [
+  //         InfoCell(
+  //             title: "charge".tr,
+  //             text:
+  //                 "৳ ${feesAndCharges.ChargeAmount == null ? 0 : feesAndCharges.ChargeAmount.toStringAsFixed(2)}"),
+  //         SpaceHorizontalMedium(),
+  //         InfoCell(
+  //             title: "total_amount".tr,
+  //             text: "৳ " + (feesAndCharges.TotalPayable).toStringAsFixed(2)),
+  //         // title: payload != null ? "current_balance".tr : "new_balance".tr,
+  //         // text: "৳ " + (feesAndCharges.NewBalance).toStringAsFixed(2)),
+  //       ],
+  //     ),
+  //     SpaceVerticalMedium(),
+  //     Column(
+  //       crossAxisAlignment: CrossAxisAlignment.start,
+  //       children: [
+  //         CardWrap(
+  //           // boxConstraints: new BoxConstraints(
+  //           //   minHeight: 35.0,
+  //           // ),
+  //           cardWidth: double.maxFinite,
+  //           color: COLOR_INPUT_TEXT_BACKGROUND,
+  //           child: Padding(
+  //             padding: const EdgeInsets.only(top: 10.5, bottom: 10.5),
+  //             child: Column(
+  //               children: [
+  //                 Center(
+  //                   child: Text(
+  //                     "new_balance".tr +
+  //                         ": ৳ " +
+  //                         (feesAndCharges.NewBalance).toStringAsFixed(2),
+  //                     style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+  //                   ),
+  //                 ),
+  //               ],
+  //             ),
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //   ];
+  // }
+  //
+  // List<Widget> getMerchantPaymentTransactionAmountInfoCells(
+  //     TrnsController controller, payload) {
+  //   return [
+  //     payload != null
+  //         ? Row(
+  //             children: [
+  //               InfoCell(
+  //                   title: "transaction_number".tr,
+  //                   text: "${payload['trxId']}",
+  //                   enableCopy: true),
+  //               SpaceHorizontalMedium(),
+  //               InfoCell(
+  //                   title: "time".tr,
+  //                   text: DateFormat("hh:mm").format(DateTime.now())),
+  //             ],
+  //           )
+  //         : SizedBox.shrink(),
+  //     Row(
+  //       children: [
+  //         InfoCell(
+  //             title: "amount".tr,
+  //             text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
+  //         SpaceHorizontalMedium(),
+  //         InfoCell(
+  //             title: "commission".tr,
+  //             text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
+  //       ],
+  //     ),
+  //     Row(
+  //       children: [
+  //         InfoCell(
+  //             title: "charge".tr,
+  //             text: "৳ ${feesAndCharges.ChargeAmount.toStringAsFixed(2)}"),
+  //         SpaceHorizontalMedium(),
+  //         InfoCell(
+  //             title: "total_amount".tr,
+  //             text: "৳ ${feesAndCharges.TotalPayable.toStringAsFixed(2)}"),
+  //       ],
+  //     ),
+  //     SpaceVerticalMedium(),
+  //     CardWrap(
+  //       cardWidth: double.maxFinite,
+  //       color: COLOR_INPUT_TEXT_BACKGROUND,
+  //       child: Padding(
+  //         padding: const EdgeInsets.all(15.0),
+  //         child: Center(
+  //           child: Text(
+  //             "new_balance".tr +
+  //                 "৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}",
+  //             textAlign: TextAlign.center,
+  //             style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+  //           ),
+  //         ),
+  //       ),
+  //     ),
+  //   ];
+  // }
 
   Widget getNidTransactionSummary(TrnsController controller) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
