@@ -20,6 +20,7 @@ import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
@@ -29,6 +30,7 @@ class TrnsAmountInputScreen extends StatefulWidget {
 }
 
 class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
+  GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
   var amountFocusNode = new FocusNode();
   TextEditingController dsrPhoneNumberController =
       new TextEditingController(text: "");
@@ -387,7 +389,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
       Container(
         margin: const EdgeInsets.symmetric(vertical: 20.0),
         padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
-        height: 220.0,
+        height: 240.0,
         child: Column(
           children: [
             Column(
@@ -399,16 +401,22 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
               ],
             ),
             SpaceVerticalLarge(),
-            ShadowedTextField(
-              formControlName: 'merchantPurposeInputController',
-              hintText: "Ex: 1",
-              ctrl: Get.find<TrnsController>().merchantPurposeInputController,
-              keyboardType: TextInputType.number,
-              maxLength: 1,
-              canEdit: false,
-              inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExp(r'[1]')),
-              ],
+            FormBuilder(
+              key: formKey,
+              child: ShadowedTextField(
+                formControlName: 'merchantPurpose',
+                hintText: "Ex: 1",
+                ctrl: Get.find<TrnsController>().merchantPurposeInputController,
+                keyboardType: TextInputType.text,
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(RegExp(r'[0-9a-zA-Z.]')),
+                ],
+                validator: (value) {
+                  if (value.trim() == '') {
+                    return "required".tr;
+                  }
+                },
+              ),
             ),
             SpaceVerticalMedium(),
             MaterialButton(
@@ -440,8 +448,12 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                 ],
               ),
               onPressed: () {
-                Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-                    int.parse(Get.parameters['trnsType'])));
+                if (formKey.currentState != null &&
+                    formKey.currentState.validate()) {
+                  Navigator.pop(context);
+                  Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+                      int.parse(Get.parameters['trnsType'])));
+                }
               },
             )
           ],

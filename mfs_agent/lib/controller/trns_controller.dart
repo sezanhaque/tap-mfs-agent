@@ -1158,7 +1158,7 @@ class TrnsController extends GetxController implements GetxService {
         amount: double.parse(amountTextController.text),
         notificationNumber:
             sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER),
-        purpose: "Loan",
+        purpose: merchantPurposeInputController.text,
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
     Get.back();
     if (response.statusCode == 200) {
