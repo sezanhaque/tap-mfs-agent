@@ -183,7 +183,6 @@ class StatementPage extends StatelessWidget {
             SpaceHorizontalSmall(),
             SpaceHorizontalSmall(),
             Expanded(
-              flex: 50,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
