@@ -6,7 +6,7 @@ import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
-import 'package:open_file/open_file.dart';
+import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -124,7 +124,9 @@ generateReceiptPdf(pw.Widget content) async {
   var dir = await getTemporaryDirectory();
   final file = File("${dir.path}/reb_prepaid_receipt.pdf");
   await file.writeAsBytes(await pdf.save());
-  OpenFile.open("${dir.path}/reb_prepaid_receipt.pdf");
+  // Printing.sharePdf(bytes: await pdf.save(), filename: 'my-document.pdf');
+
+  OpenFilex.open("${dir.path}/reb_prepaid_receipt.pdf");
 }
 
 /// Get Polli Bidyut Prepaid PDF Widget

@@ -42,7 +42,7 @@ dependencies:
   flutter_launcher_icons: ^0.9.2
   intl: ^0.17.0
   webview_flutter: ^2.3.1
-  open_file: ^3.2.1
+  open_filex: ^3.4.0
   pdf: ^3.6.4
 
 dev_dependencies:
@@ -75,3 +75,6 @@ flutter:
           weight: 700
         - asset: assets/font/Roboto-Black.ttf
           weight: 900
+    - family: Helvetica
+      fonts:
+        - asset: assets/font/Helvetica.ttf
