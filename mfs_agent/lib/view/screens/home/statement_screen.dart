@@ -1,6 +1,4 @@
 import 'package:agentapp/controller/statement_controller.dart';
-import 'package:agentapp/controller/trns_controller.dart';
-import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/statement_model.dart';
@@ -11,7 +9,6 @@ import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/svg_icon.dart';
-import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -136,10 +133,11 @@ class StatementPage extends StatelessWidget {
   Widget ListTile(StatementModel item, StatementController controller) {
     DateTime dateData = DateTime.parse(item.transactionDate);
     String dateText = '';
+    String timeText = DateFormat.jm().format(dateData);
     if (isSameDate(dateData)) {
-      dateText = 'today'.tr + ', ${DateFormat.jm().format(dateData)}';
+      dateText = 'today'.tr;
     } else {
-      dateText = '${DateFormat.yMd().add_jm().format(dateData)}';
+      dateText = DateFormat('dd/MM/yyyy').format(dateData);
     }
     String userName = '';
     if (item.actionType == 'DEBIT')
@@ -163,7 +161,7 @@ class StatementPage extends StatelessWidget {
             border: Border(bottom: BorderSide(color: RadiusColor))),
 
         child: Row(
-          mainAxisSize: MainAxisSize.min,
+          // mainAxisSize: MainAxisSize.min,
           children: [
             Container(
               height: 40,
@@ -187,7 +185,6 @@ class StatementPage extends StatelessWidget {
             Expanded(
               flex: 50,
               child: Column(
-                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
@@ -209,53 +206,48 @@ class StatementPage extends StatelessWidget {
                 ],
               ),
             ),
-            Expanded(
-              flex: 50,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  item.transactionType == "REBPR"
-                      ? SizedBox(
-                          child: IconButton(
-                              padding: EdgeInsets.zero,
-                              constraints: BoxConstraints(),
-                              icon: SvgIcon(
-                                iconpath: ImageConstants.pdf_download,
-                                color: PrimaryColor,
-                                height: 30,
-                              ),
-                              onPressed: () {
-                                controller.REBPrepaidReceipt(
-                                    that: this, trxId: item.txCode);
-                              }),
-                        )
-                      : SizedBox.shrink(),
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        '৳${item.amount.toStringAsFixed(2)}',
-                        style: TextStyle(
-                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                          color: item.actionType == 'CREDIT'
-                              ? PrimaryColor
-                              : ErrorColor,
+            item.transactionType == "REBPR"
+                ? SizedBox(
+                    child: IconButton(
+                        padding: EdgeInsets.zero,
+                        constraints: BoxConstraints(),
+                        icon: SvgIcon(
+                          iconpath: ImageConstants.pdf_download,
+                          color: PrimaryColor,
+                          height: 30,
                         ),
-                      ),
-                      Text(
-                        '${dateText}',
-                        style: TextStyle(
-                            fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                            color: SubTextColor),
-                        textAlign: TextAlign.end,
-                      ),
-                    ],
+                        onPressed: () {
+                          controller.REBPrepaidReceipt(
+                              that: this, trxId: item.txCode);
+                        }),
+                  )
+                : SizedBox.shrink(),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  '৳${item.amount.toStringAsFixed(2)}',
+                  style: TextStyle(
+                    fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                    color:
+                        item.actionType == 'CREDIT' ? PrimaryColor : ErrorColor,
                   ),
-                ],
-              ),
+                ),
+                Text(
+                  '${dateText}',
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                      color: SubTextColor),
+                  textAlign: TextAlign.end,
+                ),
+                Text(
+                  '${timeText}',
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                      color: SubTextColor),
+                  textAlign: TextAlign.end,
+                ),
+              ],
             ),
           ],
         ),
