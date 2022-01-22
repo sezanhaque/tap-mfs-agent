@@ -128,7 +128,7 @@ class TrnsSubmitScreen extends StatelessWidget {
               text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: "commission".tr,
+              title: "instant_commission".tr,
               text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
         ],
       ),
@@ -139,7 +139,7 @@ class TrnsSubmitScreen extends StatelessWidget {
               text: "৳ ${feesAndCharges.ChargeAmount.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: "total_amount".tr,
+              title: "net_amount".tr,
               text: "৳ ${feesAndCharges.TotalPayable.toStringAsFixed(2)}"),
         ],
       ),
