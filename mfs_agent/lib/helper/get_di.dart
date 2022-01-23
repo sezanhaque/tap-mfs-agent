@@ -92,7 +92,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() =>
       TrnsController(sharedPreferences: Get.find(), trnsRepo: Get.find()));
   Get.lazyPut(() =>
-      StatementController(statementRepo: Get.find(), trnsRepo: Get.find()));
+      StatementController(statementRepo: Get.find()));
 
   Get.lazyPut(() => PinChangeController(
         sharedPreferences: Get.find(),

@@ -21,4 +21,13 @@ class StatementRepo {
     );
     return _response;
   }
+
+  /// Get Polli Bidyut Prepaid Receipt
+  Future<Response> REBPrepaidReceipt({String trxId}) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+    sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.getData(AppConstants.REBPrepaidReceipt + trxId,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
 }

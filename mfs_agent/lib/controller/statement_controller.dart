@@ -12,8 +12,7 @@ import 'package:pdf/widgets.dart' as pw;
 
 class StatementController extends GetxController implements GetxService {
   final StatementRepo statementRepo;
-  final TrnsRepo trnsRepo;
-  StatementController({@required this.statementRepo, @required this.trnsRepo});
+  StatementController({@required this.statementRepo});
   String ErrorMessage = "";
   REBPrepaidReceiptModel _rebPrepaidReceiptModel;
   bool _isLoading = false;
@@ -37,7 +36,7 @@ class StatementController extends GetxController implements GetxService {
   void REBPrepaidReceipt({StatementPage that, String trxId}) async {
     that.getProcessingDialog();
     update();
-    Response response = await trnsRepo.REBPrepaidReceipt(trxId: trxId);
+    Response response = await statementRepo.REBPrepaidReceipt(trxId: trxId);
     if (response.statusCode == 200) {
       Get.back();
       ErrorMessage = '';
