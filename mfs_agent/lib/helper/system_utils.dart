@@ -10,5 +10,13 @@ List<String> ImplementedBills = [
   'B2BREFUND',
   "বিদ্যুৎ",
   "NESCO",
-  "NESPR"
+  "NESPR",
+  "WATER",
+  "পানি",
+  "WASADE",
+  "WASAKE",
+  "GAS",
+  "গ্যাস",
+  "BAKHRE",
+  "WZPDCE"
 ];

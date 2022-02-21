@@ -67,6 +67,12 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPostPaid.index)) {
       contents = companyHeaderInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+            TrnsType.WASADE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index)) {
+      contents = companyHeaderInfo(controller);
     }
     return Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -248,6 +254,105 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     );
   }
 
+  /// Extra fields for Bakhrabad Gas (BAKHRE) Summary
+  List<Widget> BAKHRESummary(TrnsController controller) {
+    return [
+      Text(
+        "customer_online_code".tr +
+            ": ${controller.customerNumberController.text}",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+      Text(
+        "mobile_number".tr + ": ${controller.ekPayMobileNumberController.text}",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+    ];
+  }
+
+  Widget EkPaySummaryInfo(TrnsController controller) {
+    return Column(
+      children: [
+        CardWrap(
+          cardWidth: double.maxFinite,
+          color: COLOR_INPUT_TEXT_BACKGROUND,
+          child: Padding(
+            padding: const EdgeInsets.all(15.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (int.parse(Get.parameters['trnsType']) ==
+                    TrnsType.BAKHRE.index)
+                  ...BAKHRESummary(controller)
+                else if (int.parse(Get.parameters['trnsType']) ==
+                    TrnsType.WZPDCE.index) ...[
+                  Text(
+                    "account_number".tr +
+                        ": ${controller.customerNumberController.text}",
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
+                ] else ...[
+                  Text(
+                    "bill_number".tr +
+                        ": ${controller.customerNumberController.text}",
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
+                ],
+                Text(
+                  "meter_no".tr +
+                      ": ${controller.customerNumberController.text}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index)
+                    ? Text(
+                        "bill_type".tr +
+                            ": ${controller.selectedEkPayBillType}",
+                        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                      )
+                    : SizedBox.shrink(),
+                Text(
+                  "bill_due".tr + ": ৳${controller.amountTextController.text}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
+                  "last_date_of_payment".tr + ": Null",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+              ],
+            ),
+          ),
+        ),
+        SpaceVerticalMedium(),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            RichText(
+              text: TextSpan(
+                children: <TextSpan>[
+                  TextSpan(text: 'Bill Status: ', style: RichTextNormaStyle),
+                  TextSpan(
+                      text: 'Unpaid',
+                      style: TextStyle(
+                          fontWeight: FontWeight.w400, color: ErrorColor)),
+                ],
+              ),
+            ),
+            RichText(
+              text: TextSpan(
+                children: <TextSpan>[
+                  TextSpan(text: 'Due Amount: ', style: RichTextNormaStyle),
+                  TextSpan(
+                      text: "৳ ${controller.amountTextController.text}",
+                      style: TextStyle(
+                          fontWeight: FontWeight.w400, color: ErrorColor)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
   Widget nidSummaryInfo(TrnsController controller) {
     return CardWrap(
       cardWidth: double.maxFinite,
@@ -301,6 +406,12 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.NESCOPostpaid.index)) {
       contents = DESCOPostPaidSummaryInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+            TrnsType.WASADE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index)) {
+      contents = EkPaySummaryInfo(controller);
     }
     return contents;
   }
@@ -365,6 +476,16 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.NIDFees.index)) {
       sufficientBalanceCheck('NID');
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+                TrnsType.WASADE.index ||
+            int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index ||
+            int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index)) {
+      sufficientBalanceCheck(TrnsType
+          .values[int.parse(Get.parameters["trnsType"])]
+          .toString()
+          .split('.')
+          .last);
     } else {
       Get.toNamed(RouteHelper.getTrnsSubmitScreen(
           int.parse(Get.parameters['trnsType'])));
@@ -450,7 +571,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                         getSummaryHeadText(),
                         style: TextStyle(
                             fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                            fontWeight: FontWeight.bold),
+                            fontWeight: FontWeight.w400),
                       ),
                       SpaceVerticalMedium(),
                       Container(

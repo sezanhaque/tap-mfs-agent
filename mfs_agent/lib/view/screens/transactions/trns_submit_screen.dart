@@ -61,6 +61,15 @@ class TrnsSubmitScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.NESCOPostpaid.index)) {
       return getNESCOPostPaidSummary(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.NESCOPostpaid.index)) {
+      return getNESCOPostPaidSummary(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+            TrnsType.WASADE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index)) {
+      return getEkPaySummary(controller, payload);
     }
   }
 
@@ -100,6 +109,12 @@ class TrnsSubmitScreen extends StatelessWidget {
       return getTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.NESCOPrepaid.index)) {
+      return getTransactionInfoCells(controller, payload);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+            TrnsType.WASADE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index)) {
       return getTransactionInfoCells(controller, payload);
     } else
       return [SizedBox.shrink()];
@@ -860,6 +875,83 @@ class TrnsSubmitScreen extends StatelessWidget {
         ]);
   }
 
+  /// Get Ek Pay Transaction Summary
+  Widget getEkPaySummary(TrnsController controller, payload) {
+    // if (payload != null && payload.containsKey('trxId'))
+    //   print("Summary payload: ${payload['trxId']}");
+    return Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          /// Details
+          Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "to".tr +
+                    ": " +
+
+                    /// Get the Trns Type parameter from route and match with the the TrnsType enum
+                    /// Ex: if the route contains 'WASADE' then the TrnsType will be 'Trnstype.WASADE'
+                    /// Then we split the string and get the last word which is 'WASADE'
+                    '${TrnsType.values[int.parse(Get.parameters["trnsType"])].toString().split('.').last}'
+                        .tr,
+                style: TextStyle(
+                    fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                    color: PrimaryColor),
+              ),
+              Text(
+                int.parse(Get.parameters["trnsType"]) == TrnsType.WASADE.index
+                    ? "meter_no".tr +
+                        ": ${controller.customerNumberController.text} "
+                    : "bill_number".tr +
+                        ": ${controller.customerNumberController.text}",
+                style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+              ),
+            ],
+          ),
+
+          /// Button
+          // payload != null && payload.containsKey('trxId')
+          //     ? Container(
+          //         child: Column(
+          //           mainAxisAlignment: MainAxisAlignment.center,
+          //           crossAxisAlignment: CrossAxisAlignment.center,
+          //           children: [
+          //             ElevatedButton(
+          //               child: Text(
+          //                 'download_receipt'.tr.toUpperCase(),
+          //                 style: TextStyle(
+          //                     fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
+          //               ),
+          //               onPressed: () {
+          //                 controller.REBPrepaidReceipt(
+          //                     that: this, trxId: payload['trxId']);
+          //                 // controller.REBPrepaidReceipt(
+          //                 //     that: this, trxId: 'REBPRPC32SJJDQI88690252');
+          //                 // generatePdf();
+          //               },
+          //               style: ButtonStyle(
+          //                 padding: MaterialStateProperty.all(
+          //                     EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
+          //                 backgroundColor: MaterialStateColor.resolveWith(
+          //                     (states) => PrimaryColor),
+          //                 shape:
+          //                     MaterialStateProperty.all<RoundedRectangleBorder>(
+          //                   RoundedRectangleBorder(
+          //                     borderRadius: BorderRadiusSmall,
+          //                   ),
+          //                 ),
+          //               ),
+          //             ),
+          //           ],
+          //         ),
+          //       )
+          //     : SizedBox.shrink(),
+        ]);
+  }
+
   Widget getMerchantPaymentTransactionSummary(TrnsController controller) =>
       Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -936,7 +1028,11 @@ class TrnsSubmitScreen extends StatelessWidget {
         Get.parameters['trnsType'] == TrnsType.DESCOPostPaid.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.NESCOPrepaid.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.NESCOPostpaid.index.toString() ||
-        Get.parameters['trnsType'] == TrnsType.REBPrepaid.index.toString()))
+        Get.parameters['trnsType'] == TrnsType.REBPrepaid.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.WASADE.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.WASAKE.index.toString() ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index)))
       descText =
           '৳ ${controller.amountTextController.text} ${'bill_paid_successfully'.tr}';
     else if (Get.parameters['trnsType'] ==

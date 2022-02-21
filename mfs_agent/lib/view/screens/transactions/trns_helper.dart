@@ -14,7 +14,11 @@ enum TrnsType {
   B2BREFUND,
   MerchantPayment,
   NESCOPrepaid,
-  NESCOPostpaid
+  NESCOPostpaid,
+  WASADE,
+  WASAKE,
+  BAKHRE,
+  WZPDCE
 }
 
 enum BillUserType { Self, Other }

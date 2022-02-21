@@ -251,6 +251,7 @@
   "meter_number": "মিটার নাম্বার",
   "meter_no": "মিটার নাম্বার",
   "bill_number": "বিল নাম্বার",
+  "bill_type": "বিল টাইপ",
   "bill_due": "বিল বকেয়া",
   "bill_amount": "বিল পরিমাণ",
   "last_date_of_payment": "পেমেন্টর শেষ তারিখ",
@@ -303,6 +304,7 @@
   "nid_bill_collected_successfully": "NID Service সংক্রান্ত বিল সফলভাবে গৃহীত হয়েছে",
   "enter_your_pin_correctly": "সঠিকভাবে আপনার পিন নাম্বার লিখুন",
   "select_your_option": "নিচে থেকে আপনার প্রয়োজনীয় অপশনটি সিলেক্ট করুন",
+  "bill_already_paid": "বিল পেমেন্ট করা হয়েছে।",
 
   "no_internet": "ইন্টারনেট সংযোগ নেই!",
   "no_internet_message": "আপনি ইন্টারনেটের সাথে সংযুক্ত আছেন তা নিশ্চিত করুন। ধন্যবাদ!",
@@ -325,6 +327,13 @@
 
   "invalid_nid_number": "এনআইডি নাম্বারটি সঠিক নয়",
   "invalid_dpdc_details": "ডিপিডিসি বিল নাম্বারটি সঠিক নয়",
+
+  "WASADE": "ঢাকা ওয়াসা",
+  "WASAKE": "খুলনা ওয়াসা",
+  "BAKHRE": "বাখরাবাদ গ্যাস",
+  "WZPDCE": "ওয়েস্ট জোন পোস্ট পেইড",
+  "customer_online_code": "গ্রাহক অনলাইন কোড",
+  "account_number": "অ্যাকাউন্ট নাম্বার",
 
   "version": "ভার্সন ১.০.৫, বিল্ড ৫"
 }

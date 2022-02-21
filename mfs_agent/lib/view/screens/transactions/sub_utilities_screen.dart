@@ -40,6 +40,14 @@ class SubUtilitiesScreen extends StatelessWidget {
         // Get.toNamed(
         //     RouteHelper.getTrnsInfoInputScreen(TrnsType.REBPrepaid.index));
         Get.toNamed(RouteHelper.getREBPrepaidRoute(TrnsType.REBPrepaid.index));
+      } else if (controller.selectedCompany.code == 'WASADE') {
+        Get.toNamed(RouteHelper.getTrnsInfoInputScreen(TrnsType.WASADE.index));
+      } else if (controller.selectedCompany.code == 'WASAKE') {
+        Get.toNamed(RouteHelper.getTrnsInfoInputScreen(TrnsType.WASAKE.index));
+      } else if (controller.selectedCompany.code == 'BAKHRE') {
+        Get.toNamed(RouteHelper.getTrnsInfoInputScreen(TrnsType.BAKHRE.index));
+      } else if (controller.selectedCompany.code == 'WZPDCE') {
+        Get.toNamed(RouteHelper.getTrnsInfoInputScreen(TrnsType.WZPDCE.index));
       }
     } else {
       // showCustomSnackBar('Coming Soon');

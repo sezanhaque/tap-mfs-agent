@@ -1,10 +1,13 @@
 import 'package:agentapp/controller/localization_controller.dart';
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/util/app_constants.dart';
+import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -558,6 +561,138 @@ class TrnsRepo {
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
     return await apiClient.postData(AppConstants.NESCOPostpaidBillSubmit, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  /// This function is called to get Wasa Bill Types
+  List<DropdownMenuItem<String>> getEkPayBillTypes() {
+    List<String> billTypes = ["Meter", "Non-Meter"];
+    return billTypes.map((item) {
+      return DropdownMenuItem<String>(
+        value: item,
+        child: Text(
+          item,
+          style: TextStyle(color: Colors.black),
+        ),
+      );
+    }).toList();
+  }
+
+  /// This function is called to get Wasa Bill Due Check
+  Future<Response> EkPayDueCheck(
+      {String billerType,
+      String billNo,
+      String billType,
+      String billMobileNo}) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    billType == "Meter" ? billType = "M" : billType = "";
+    var body = {};
+
+    /// If Transaction type is Bakhrabad Gas (BAKHRE)
+    if (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) {
+      body = {
+        "billerType": billerType,
+        "billNo": billNo,
+        "billType": billType,
+        "billMobileNo": billMobileNo,
+      };
+    }
+
+    /// Else Transaction type is Dhaka WASA (WASADE), Khulna WASA (WASAKE) / West Zone Post Paid (WZPDCE)
+    else {
+      body = {
+        "billerType": billerType,
+        "billNo": billNo,
+        "billType": billType,
+      };
+    }
+
+    return await apiClient.postData(AppConstants.EKPAY_BILL, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  /// This function is called to get Bakhrabad Gas (BAKHRE) Due Check
+  Future<Response> EkPayBAKHREDueCheck(
+      {String billerType,
+      String billNo,
+      String billType,
+      String billMobileNo}) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    billType == "Meter" ? billType = "M" : billType = "";
+
+    var body = {
+      "billerType": billerType,
+      "billNo": billNo,
+      "billType": billType,
+      "billMobileNo": billMobileNo
+    };
+
+    return await apiClient.postData(AppConstants.EKPAY_BILL, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  /// Polli Bidyut PrePaid Submit
+  Future<Response> EkPaySubmit(
+      {String billerType,
+      String billNo,
+      String billType,
+      String billMobileNo,
+      String billAmount,
+      String transactionId,
+      String fee,
+      String notificationNumber,
+      String pin}) async {
+    var body = {};
+
+    /// If Transaction type is Bakhrabad Gas (BAKHRE)
+    if (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) {
+      body = {
+        "billerType": billerType,
+        "billNo": billNo,
+        "billType": billType,
+        "billMobileNo": billMobileNo,
+        "billAmount": billAmount,
+        "transactionId": transactionId,
+        "notificationNumber": notificationNumber,
+        "fee": fee,
+        "pin": pin
+      };
+    }
+
+    /// Else Transaction type is Khulna WASA (WASAKE)
+    else if (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) {
+      body = {
+        "billerType": billerType,
+        "billNo": billNo,
+        "billType": billType,
+        "billAmount": billAmount,
+        "transactionId": transactionId,
+        "notificationNumber": notificationNumber,
+        "fee": fee,
+        "pin": pin
+      };
+    }
+
+    /// Else if Transaction type is Dhaka WASA (WASADE) / West Zone Post Paid (WZPDCE)
+    else {
+      body = {
+        "billerType": billerType,
+        "billNo": billNo,
+        "transactionId": transactionId,
+        "notificationNumber": notificationNumber,
+        "billAmount": billAmount,
+        "pin": pin,
+        "fee": fee
+      };
+    }
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.postData(AppConstants.EKPAY_PAYMENT, body,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 }

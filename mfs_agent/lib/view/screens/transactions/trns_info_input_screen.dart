@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
@@ -150,6 +152,12 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {
       contents = merchantPaymentHeaderInfo();
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+            TrnsType.WASADE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index)) {
+      contents = companyHeaderInfo(controller);
     }
     return Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1123,6 +1131,145 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         ],
       );
 
+  Widget EkPayFormFields(TrnsController controller, context) => Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SpaceVerticalMedium(),
+          ShadowedTextField(
+            formKey: controller.formKey,
+            keyboardType: TextInputType.text,
+            formControlName: 'meterNumber',
+            validator: (value) {
+              if (value == null || value.trim() == "")
+                return "required".tr;
+              else
+                return null;
+            },
+            ctrl: controller.customerNumberController,
+            hintText: int.parse(Get.parameters['trnsType']) ==
+                    TrnsType.BAKHRE.index
+                ? "customer_online_code".tr
+                : int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index
+                    ? "account_number".tr
+                    : "bill_number".tr,
+          ),
+          SpaceVerticalMedium(),
+
+          /// If TrnsType is Bakhrabad Gas (BAKHRE) then show Mobile Number field
+          if (int.parse(Get.parameters['trnsType']) ==
+              TrnsType.BAKHRE.index) ...[
+            ShadowedTextField(
+              ctrl: controller.ekPayMobileNumberController,
+              validator: FormBuilderValidators.required(context,
+                  errorText: "required".tr),
+              onChange: (value) {
+                controller.selectedEkPayBillType = value;
+                if (controller.formKey.currentState.fields['mobileNumberInput']
+                    .hasError) {
+                  controller.formKey.currentState.fields['mobileNumberInput']
+                      .reset();
+                  controller.formKey.currentState.fields['mobileNumberInput']
+                      .didChange(value);
+                  controller.update();
+                }
+              },
+              formControlName: 'mobileNumberInput',
+              hintText: 'mobile_number'.tr,
+              keyboardType: TextInputType.number,
+            ),
+            SpaceVerticalMedium(),
+          ] else
+            SizedBox.shrink(),
+
+          /// If TrnsType is West Zone Post Paid (WZPDCE) / Bakhrabad Gas (BAKHRE) then show Bill Type field
+          if (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index ||
+              int.parse(Get.parameters['trnsType']) ==
+                  TrnsType.BAKHRE.index) ...[
+            ShadowedDropDownField(
+              validator: FormBuilderValidators.required(context,
+                  errorText: "required".tr),
+              onChange: (value) {
+                controller.selectedEkPayBillType = value;
+                if (controller
+                    .formKey.currentState.fields['billTypeSelector'].hasError) {
+                  controller.formKey.currentState.fields['billTypeSelector']
+                      .reset();
+                  controller.formKey.currentState.fields['billTypeSelector']
+                      .didChange(value);
+                  controller.update();
+                }
+              },
+              list: controller.getEkPayBillTypes(),
+              formControlName: 'billTypeSelector',
+              hintText: 'bill_type'.tr,
+              keyboardType: TextInputType.name,
+            ),
+            // SpaceVerticalMedium(),
+          ] else
+            SizedBox.shrink(),
+
+          /// If TrnsType is Khulna WASA (WASAKE) / Bakhrabad Gas (BAKHRE) then create a medium space
+          if (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index ||
+              int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index)
+            SpaceVerticalMedium(),
+          LayoutBuilder(
+            builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
+                Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: BillUserType.values
+                        .map((e) => ShadowedRadioButton(
+                              width: ((lconstraints.maxWidth) / 2) - 12.5,
+                              leadingImagePath: e.index == 0
+                                  ? ImageConstants.USER
+                                  : ImageConstants.USERS,
+                              text: e.toString().split('.')[1],
+                              value: e.index,
+                              groupValue: controller.selectedBillUserType,
+                              onChange: (value) {
+                                controller.updateSelectedBillUserType(value);
+                              },
+                            ))
+                        .toList()),
+          ),
+          SpaceVerticalMedium(),
+          controller.selectedBillUserType == BillUserType.Other.index
+              ?
+              // SizedBox.shrink()
+              ShadowedTextField(
+                  isError: controller.checkFieldHasError('notificationNumber'),
+                  formControlName: 'notificationNumber',
+                  maxLength: 11,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                  ],
+                  onChange: (val) {
+                    if (controller.formKey.currentState
+                        .fields['notificationNumber'].hasError) {
+                      controller
+                          .formKey.currentState.fields['notificationNumber']
+                          .reset();
+                      controller
+                          .formKey.currentState.fields['notificationNumber']
+                          .didChange(val);
+                      controller.update();
+                    }
+                  },
+                  validator: (value) {
+                    if (value == null || value.trim() == "")
+                      return "required".tr;
+                    else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                      return "invalid_phone_message".tr;
+                    else
+                      return null;
+                  },
+                  ctrl: controller.recipientPhoneNumberController,
+                  hintText: "notification_number".tr,
+                )
+              : SizedBox.shrink(),
+        ],
+      );
+
   Widget getFormFields(controller, context) {
     print("Context: $context");
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
@@ -1158,6 +1305,12 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {
       return merchantPaymentFormFields(controller, context);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+            TrnsType.WASADE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index)) {
+      return EkPayFormFields(controller, context);
     } else
       SizedBox.shrink();
   }
@@ -1215,6 +1368,22 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       if (int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index) {
         controller.isLoading = true;
         controller.fetchNidServices();
+      } else if (int.parse(Get.parameters['trnsType']) ==
+          TrnsType.WASADE.index) {
+        controller.selectedEkPayBillerType = "WASADE";
+        controller.customerNumberController.text = "210400315920";
+      } else if (int.parse(Get.parameters['trnsType']) ==
+          TrnsType.WASAKE.index) {
+        controller.selectedEkPayBillerType = "WASAKE";
+        controller.customerNumberController.text = "2987140";
+      } else if (int.parse(Get.parameters['trnsType']) ==
+          TrnsType.BAKHRE.index) {
+        controller.selectedEkPayBillerType = "BAKHRE";
+        controller.customerNumberController.text = "1010NM-101070";
+      } else if (int.parse(Get.parameters['trnsType']) ==
+          TrnsType.WZPDCE.index) {
+        controller.selectedEkPayBillerType = "WZPDCE";
+        controller.customerNumberController.text = "301231097";
       }
     }, builder: (controller) {
       return Scaffold(

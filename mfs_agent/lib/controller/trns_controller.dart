@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:ffi';
 
 import 'package:agentapp/data/model/body/dpdc_postpaid_body.dart';
 import 'package:agentapp/data/model/response/nid_service_model.dart';
@@ -36,6 +37,11 @@ class TrnsController extends GetxController implements GetxService {
 
   TrnsController({@required this.sharedPreferences, @required this.trnsRepo});
   List<NidServiceModel> _nidServices;
+  String selectedEkPayBillType = "";
+  String selectedEkPayBillerType = "";
+  String ekPayTransactionId = "";
+  TextEditingController ekPayMobileNumberController =
+      TextEditingController(text: "");
   List<REBPrepaidServiceModel> _rebServices;
   REBPrepaidReceiptModel _rebPrepaidReceiptModel;
   REBPrepaidReceiptModel get rebPrepaidReceiptModel => rebPrepaidReceiptModel;
@@ -159,6 +165,10 @@ class TrnsController extends GetxController implements GetxService {
     merchantNameController.text = '';
     merchantPurposeInputController.text = '1';
     merchantFormFieldError = false;
+    selectedEkPayBillType = "";
+    selectedEkPayBillerType = "";
+    ekPayTransactionId = "";
+    ekPayMobileNumberController.text = "";
     // _rebServices = [];
   }
   //
@@ -218,6 +228,18 @@ class TrnsController extends GetxController implements GetxService {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {
       transactionType = "MPAY";
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.WASADE.index)) {
+      transactionType = "WASADE";
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.WASAKE.index)) {
+      transactionType = "WASAKE";
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.BAKHRE.index)) {
+      transactionType = "BAKHRE";
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.WZPDCE.index)) {
+      transactionType = "WZPDCE";
     }
     // else if ((int.parse(Get.parameters['trnsType']) ==
     //     TrnsType.Insurance.index)) {
@@ -592,6 +614,11 @@ class TrnsController extends GetxController implements GetxService {
       REBPrepaidSubmit(that);
     } else if (trnsType == TrnsType.MerchantPayment.index) {
       merchantPaymentSubmit(that);
+    } else if (trnsType == TrnsType.WASADE.index ||
+        trnsType == TrnsType.WASAKE.index ||
+        trnsType == TrnsType.BAKHRE.index ||
+        trnsType == TrnsType.WZPDCE.index) {
+      EkPaySubmit(that);
     }
   }
 
@@ -1427,6 +1454,15 @@ class TrnsController extends GetxController implements GetxService {
 
         // Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
         //     int.parse(Get.parameters['trnsType'])));
+      } else if (Get.parameters['trnsType'] ==
+              TrnsType.WASADE.index.toString() ||
+          Get.parameters['trnsType'] == TrnsType.WASAKE.index.toString() ||
+          Get.parameters['trnsType'] == TrnsType.BAKHRE.index.toString() ||
+          Get.parameters['trnsType'] == TrnsType.WZPDCE.index.toString()) {
+        if (selectedBillUserType == BillUserType.Self.index) {
+          recipientPhoneNumberController.text = trnsRepo.getUserMobile();
+        }
+        EkPayDueCheck();
       }
     }
   }
@@ -1730,6 +1766,107 @@ class TrnsController extends GetxController implements GetxService {
           }).toList();
 
     foundCompanies = _searchResults;
+    update();
+  }
+
+  /// ___________ Ek Pay ___________
+
+  /// This function is called to get Wasa Bill Types
+  List<DropdownMenuItem<String>> getEkPayBillTypes() {
+    return trnsRepo.getEkPayBillTypes();
+  }
+
+  /// This function is called to check Ek Pay Due
+  Future<ResponseModel> EkPayDueCheck() async {
+    isNextLoading = true;
+    update();
+    Response response = await trnsRepo.EkPayDueCheck(
+        billNo: customerNumberController.text,
+        billerType: selectedEkPayBillerType.toString(),
+        billType: selectedEkPayBillType,
+        billMobileNo: ekPayMobileNumberController.text);
+
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      if (double.parse(response.body["billAmount"]) > 0) {
+        amountTextController.text = (response.body["billAmount"]);
+        ekPayTransactionId = (response.body['transactionId']);
+        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else {
+        showMessageDialog(
+            isError: false,
+            bodyContent: Column(
+              children: [
+                Text(
+                  "bill_already_paid".tr,
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                      color: PrimaryColor),
+                ),
+                Text(
+                  '${"bill_number".tr + ": " + customerNumberController.text}',
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                ),
+              ],
+            ),
+            footerContent: Text(
+              'home'.tr,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+            ),
+            bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+            footerBgColor: PrimaryColor,
+            onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+            footerWidgetOnTap: () =>
+                Get.offAllNamed(RouteHelper.getDashboardRoute()));
+      }
+    } else {
+      String message = response.body.containsKey('message')
+          ? response.body['message']
+          : 'something_went_wrong'.tr;
+      showModalErrorMessage(message);
+    }
+    isNextLoading = false;
+    update();
+    return responseModel;
+  }
+
+  /// This function is called to submit Ek Pay
+  Future<void> EkPaySubmit(TrnsSubmitScreen that) async {
+    // _isLoading = true;
+    that.getProcessingDialog();
+    update();
+
+    Response response = await trnsRepo.EkPaySubmit(
+        billerType: selectedEkPayBillerType,
+        billNo: customerNumberController.text,
+        billType: selectedEkPayBillType,
+        billMobileNo: ekPayMobileNumberController.text,
+        billAmount: amountTextController.text,
+        transactionId: ekPayTransactionId,
+        fee: chargeAmount.toString(),
+        notificationNumber: recipientPhoneNumberController.text,
+        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+
+    if (response.statusCode == 200) {
+      var trxId = getTrxID(response.body['message'].toString());
+
+      var payload = {'trxId': trxId, 'charge': 0};
+      Get.back();
+      that.getSuccessDialog(this, payload);
+      // showSuccessDialogWithoutInfo(desc, this);
+    } else if (response.statusCode == 400) {
+      Get.back();
+      that.getErrorDialog(this, response.body['message']);
+      // ErrorMessage = 'something_went_wrong'.tr;
+    } else {
+      Get.back();
+      that.getErrorDialog(this, 'something_went_wrong'.tr);
+    }
+
+    _isLoading = false;
+
     update();
   }
 }
