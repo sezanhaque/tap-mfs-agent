@@ -45,8 +45,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 else
                   Get.close(timesToBack);
               },
-              child: Padding(
-                padding: EdgeInsets.only(left: 20, right: 12),
+              child: Center(
                 child: leadingIconPath != null
                     ? AssetImage(leadingIconPath)
                     : Icon(

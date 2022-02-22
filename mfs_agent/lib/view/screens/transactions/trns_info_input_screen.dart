@@ -304,12 +304,15 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               //     RegExp(r'(^(\+8801|8801|01|008801))[1|3-9]{1}(\d){8}')),
             ],
             onChange: (val) {
+              controller.recipientPhoneNumberController.value =
+                  TextEditingValue(
+                      text: val,
+                      selection: TextSelection(
+                          baseOffset: val.length, extentOffset: val.length));
               if (controller
                   .formKey.currentState.fields['notificationNumber'].hasError) {
                 controller.formKey.currentState.fields['notificationNumber']
                     .reset();
-                controller.formKey.currentState.fields['notificationNumber']
-                    .didChange(val);
                 controller.update();
               }
             },
@@ -412,11 +415,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             isError: controller.checkFieldHasError('policyNumber'),
             formControlName: 'policyNumber',
             onChange: (val) {
+              controller.policyNumberController.value = TextEditingValue(
+                  text: val,
+                  selection: TextSelection(
+                      baseOffset: val.length, extentOffset: val.length));
               if (controller
                   .formKey.currentState.fields['policyNumber'].hasError) {
                 controller.formKey.currentState.fields['policyNumber'].reset();
-                controller.formKey.currentState.fields['policyNumber']
-                    .didChange(val);
                 controller.update();
               }
             },
@@ -461,14 +466,17 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
                   ],
                   onChange: (val) {
+                    controller.recipientPhoneNumberController.value =
+                        TextEditingValue(
+                            text: val,
+                            selection: TextSelection(
+                                baseOffset: val.length,
+                                extentOffset: val.length));
                     if (controller.formKey.currentState
                         .fields['notificationNumber'].hasError) {
                       controller
                           .formKey.currentState.fields['notificationNumber']
                           .reset();
-                      controller
-                          .formKey.currentState.fields['notificationNumber']
-                          .didChange(val);
                       controller.update();
                     }
                   },
@@ -550,14 +558,17 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
                   ],
                   onChange: (val) {
+                    controller.recipientPhoneNumberController.value =
+                        TextEditingValue(
+                            text: val,
+                            selection: TextSelection(
+                                baseOffset: val.length,
+                                extentOffset: val.length));
                     if (controller.formKey.currentState
                         .fields['notificationNumber'].hasError) {
                       controller
                           .formKey.currentState.fields['notificationNumber']
                           .reset();
-                      controller
-                          .formKey.currentState.fields['notificationNumber']
-                          .didChange(val);
                       controller.update();
                     }
                   },
@@ -625,14 +636,17 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
                   ],
                   onChange: (val) {
+                    controller.recipientPhoneNumberController.value =
+                        TextEditingValue(
+                            text: val,
+                            selection: TextSelection(
+                                baseOffset: val.length,
+                                extentOffset: val.length));
                     if (controller.formKey.currentState
                         .fields['notificationNumber'].hasError) {
                       controller
                           .formKey.currentState.fields['notificationNumber']
                           .reset();
-                      controller
-                          .formKey.currentState.fields['notificationNumber']
-                          .didChange(val);
                       controller.update();
                     }
                   },
@@ -701,14 +715,17 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
                   ],
                   onChange: (val) {
+                    controller.recipientPhoneNumberController.value =
+                        TextEditingValue(
+                            text: val,
+                            selection: TextSelection(
+                                baseOffset: val.length,
+                                extentOffset: val.length));
                     if (controller.formKey.currentState
                         .fields['notificationNumber'].hasError) {
                       controller
                           .formKey.currentState.fields['notificationNumber']
                           .reset();
-                      controller
-                          .formKey.currentState.fields['notificationNumber']
-                          .didChange(val);
                       controller.update();
                     }
                   },
@@ -777,14 +794,17 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
                   ],
                   onChange: (val) {
+                    controller.recipientPhoneNumberController.value =
+                        TextEditingValue(
+                            text: val,
+                            selection: TextSelection(
+                                baseOffset: val.length,
+                                extentOffset: val.length));
                     if (controller.formKey.currentState
                         .fields['notificationNumber'].hasError) {
                       controller
                           .formKey.currentState.fields['notificationNumber']
                           .reset();
-                      controller
-                          .formKey.currentState.fields['notificationNumber']
-                          .didChange(val);
                       controller.update();
                     }
                   },
@@ -872,14 +892,17 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
                   ],
                   onChange: (val) {
+                    controller.recipientPhoneNumberController.value =
+                        TextEditingValue(
+                            text: val,
+                            selection: TextSelection(
+                                baseOffset: val.length,
+                                extentOffset: val.length));
                     if (controller.formKey.currentState
                         .fields['notificationNumber'].hasError) {
                       controller
                           .formKey.currentState.fields['notificationNumber']
                           .reset();
-                      controller
-                          .formKey.currentState.fields['notificationNumber']
-                          .didChange(val);
                       controller.update();
                     }
                   },
@@ -1017,12 +1040,16 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
                 ],
                 onChange: (val) {
+                  controller.recipientPhoneNumberController.value =
+                      TextEditingValue(
+                          text: val,
+                          selection: TextSelection(
+                              baseOffset: val.length,
+                              extentOffset: val.length));
                   if (controller.formKey.currentState
                       .fields['notificationNumber'].hasError) {
                     controller.formKey.currentState.fields['notificationNumber']
                         .reset();
-                    controller.formKey.currentState.fields['notificationNumber']
-                        .didChange(val);
                     controller.update();
                   }
                 },
@@ -1049,14 +1076,29 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         children: [
           SpaceVerticalMedium(),
           ShadowedTextField(
+            maxLength: 11,
             suffixIconPath: ImageConstants.PERSON,
             formControlName: 'notificationNumber',
-            maxLength: 11,
+            ctrl: controller.recipientPhoneNumberController,
+            hintText: "merchant_mobile_number".tr,
             inputFormatters: [
               FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
               // FilteringTextInputFormatter.allow(
               //     RegExp(r'(^(\+8801|8801|01|008801))[1|3-9]{1}(\d){8}')),
             ],
+            onChange: (val) {
+              controller.recipientPhoneNumberController.value =
+                  TextEditingValue(
+                      text: val,
+                      selection: TextSelection(
+                          baseOffset: val.length, extentOffset: val.length));
+              if (controller
+                  .formKey.currentState.fields['notificationNumber'].hasError) {
+                controller.formKey.currentState.fields['notificationNumber']
+                    .reset();
+                controller.update();
+              }
+            },
             validator: (value) {
               if (value == null || value.trim() == "") {
                 return "required".tr;
@@ -1065,8 +1107,6 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               } else
                 return null;
             },
-            ctrl: controller.recipientPhoneNumberController,
-            hintText: "merchant_mobile_number".tr,
           ),
           SpaceVerticalExtraLarge(),
           Center(
@@ -1131,21 +1171,18 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         ],
       );
 
+  /// Ek Pay Form Fields
   Widget EkPayFormFields(TrnsController controller, context) => Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SpaceVerticalMedium(),
+
+          /// Meter Number Text Field
           ShadowedTextField(
             formKey: controller.formKey,
             keyboardType: TextInputType.text,
             formControlName: 'meterNumber',
-            validator: (value) {
-              if (value == null || value.trim() == "")
-                return "required".tr;
-              else
-                return null;
-            },
             ctrl: controller.customerNumberController,
             hintText: int.parse(Get.parameters['trnsType']) ==
                     TrnsType.BAKHRE.index
@@ -1153,30 +1190,60 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                 : int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index
                     ? "account_number".tr
                     : "bill_number".tr,
+            onChange: (val) {
+              controller.customerNumberController.value = TextEditingValue(
+                  text: val,
+                  selection: TextSelection(
+                      baseOffset: val.length, extentOffset: val.length));
+              if (controller
+                  .formKey.currentState.fields['meterNumber'].hasError) {
+                controller.formKey.currentState.fields['meterNumber'].reset();
+                controller.update();
+              }
+            },
+            validator: (value) {
+              if (value == null || value.trim() == "")
+                return "required".tr;
+              else
+                return null;
+            },
           ),
           SpaceVerticalMedium(),
 
           /// If TrnsType is Bakhrabad Gas (BAKHRE) then show Mobile Number field
+          /// Mobile Number Text Field
           if (int.parse(Get.parameters['trnsType']) ==
               TrnsType.BAKHRE.index) ...[
             ShadowedTextField(
+              formControlName: 'mobileNumberInput',
+              maxLength: 11,
               ctrl: controller.ekPayMobileNumberController,
-              validator: FormBuilderValidators.required(context,
-                  errorText: "required".tr),
+              hintText: 'mobile_number'.tr,
+              keyboardType: TextInputType.number,
+              isError: controller.checkFieldHasError('mobileNumberInput'),
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+              ],
               onChange: (value) {
-                controller.selectedEkPayBillType = value;
+                controller.ekPayMobileNumberController.value = TextEditingValue(
+                    text: value,
+                    selection: TextSelection(
+                        baseOffset: value.length, extentOffset: value.length));
                 if (controller.formKey.currentState.fields['mobileNumberInput']
                     .hasError) {
                   controller.formKey.currentState.fields['mobileNumberInput']
                       .reset();
-                  controller.formKey.currentState.fields['mobileNumberInput']
-                      .didChange(value);
                   controller.update();
                 }
               },
-              formControlName: 'mobileNumberInput',
-              hintText: 'mobile_number'.tr,
-              keyboardType: TextInputType.number,
+              validator: (value) {
+                if (value == null || value.trim() == "")
+                  return "required".tr;
+                else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                  return "invalid_phone_message".tr;
+                else
+                  return null;
+              },
             ),
             SpaceVerticalMedium(),
           ] else
@@ -1187,10 +1254,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               int.parse(Get.parameters['trnsType']) ==
                   TrnsType.BAKHRE.index) ...[
             ShadowedDropDownField(
+              isError: controller.checkFieldHasError('billTypeSelector'),
               validator: FormBuilderValidators.required(context,
                   errorText: "required".tr),
               onChange: (value) {
-                controller.selectedEkPayBillType = value;
                 if (controller
                     .formKey.currentState.fields['billTypeSelector'].hasError) {
                   controller.formKey.currentState.fields['billTypeSelector']
@@ -1210,6 +1277,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             SizedBox.shrink(),
 
           /// If TrnsType is Khulna WASA (WASAKE) / Bakhrabad Gas (BAKHRE) then create a medium space
+          /// Bill Type / Meter Type Field
           if (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index ||
               int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index)
             SpaceVerticalMedium(),
@@ -1235,23 +1303,30 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           SpaceVerticalMedium(),
           controller.selectedBillUserType == BillUserType.Other.index
               ?
-              // SizedBox.shrink()
+
+              /// Notification Type Field
               ShadowedTextField(
-                  isError: controller.checkFieldHasError('notificationNumber'),
                   formControlName: 'notificationNumber',
                   maxLength: 11,
+                  ctrl: controller.recipientPhoneNumberController,
+                  hintText: "notification_number".tr,
+                  keyboardType: TextInputType.number,
+                  isError: controller.checkFieldHasError('notificationNumber'),
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
                   ],
                   onChange: (val) {
+                    controller.recipientPhoneNumberController.value =
+                        TextEditingValue(
+                            text: val,
+                            selection: TextSelection(
+                                baseOffset: val.length,
+                                extentOffset: val.length));
                     if (controller.formKey.currentState
                         .fields['notificationNumber'].hasError) {
                       controller
                           .formKey.currentState.fields['notificationNumber']
                           .reset();
-                      controller
-                          .formKey.currentState.fields['notificationNumber']
-                          .didChange(val);
                       controller.update();
                     }
                   },
@@ -1263,8 +1338,6 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     else
                       return null;
                   },
-                  ctrl: controller.recipientPhoneNumberController,
-                  hintText: "notification_number".tr,
                 )
               : SizedBox.shrink(),
         ],
@@ -1371,7 +1444,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       } else if (int.parse(Get.parameters['trnsType']) ==
           TrnsType.WASADE.index) {
         controller.selectedEkPayBillerType = "WASADE";
-        controller.customerNumberController.text = "210400315920";
+        // controller.customerNumberController.text = "210400315920";
       } else if (int.parse(Get.parameters['trnsType']) ==
           TrnsType.WASAKE.index) {
         controller.selectedEkPayBillerType = "WASAKE";
@@ -1379,11 +1452,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       } else if (int.parse(Get.parameters['trnsType']) ==
           TrnsType.BAKHRE.index) {
         controller.selectedEkPayBillerType = "BAKHRE";
-        controller.customerNumberController.text = "1010NM-101070";
+        // controller.customerNumberController.text = "1010NM-101070";
       } else if (int.parse(Get.parameters['trnsType']) ==
           TrnsType.WZPDCE.index) {
         controller.selectedEkPayBillerType = "WZPDCE";
-        controller.customerNumberController.text = "301231097";
+        controller.customerNumberController.text = "303222065";
       }
     }, builder: (controller) {
       return Scaffold(

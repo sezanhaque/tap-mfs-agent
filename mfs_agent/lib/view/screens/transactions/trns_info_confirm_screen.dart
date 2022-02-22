@@ -297,11 +297,6 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                     style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                   ),
                 ],
-                Text(
-                  "meter_no".tr +
-                      ": ${controller.customerNumberController.text}",
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                ),
                 (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index)
                     ? Text(
                         "bill_type".tr +
@@ -313,10 +308,12 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                   "bill_due".tr + ": ৳${controller.amountTextController.text}",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
-                Text(
-                  "last_date_of_payment".tr + ": Null",
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                ),
+                if (controller.ekPayDueDate != null &&
+                    controller.ekPayDueDate != '')
+                  Text(
+                    "last_date_of_payment".tr + ": ${controller.ekPayDueDate}",
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
               ],
             ),
           ),

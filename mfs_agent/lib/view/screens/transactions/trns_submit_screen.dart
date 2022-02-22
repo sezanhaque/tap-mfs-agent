@@ -902,11 +902,8 @@ class TrnsSubmitScreen extends StatelessWidget {
                     color: PrimaryColor),
               ),
               Text(
-                int.parse(Get.parameters["trnsType"]) == TrnsType.WASADE.index
-                    ? "meter_no".tr +
-                        ": ${controller.customerNumberController.text} "
-                    : "bill_number".tr +
-                        ": ${controller.customerNumberController.text}",
+                "bill_number".tr +
+                    ": ${controller.customerNumberController.text}",
                 style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
               ),
             ],

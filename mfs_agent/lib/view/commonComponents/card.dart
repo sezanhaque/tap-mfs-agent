@@ -171,21 +171,23 @@ class CardBody extends StatelessWidget {
                   child: this.imageType != ImgType.Default.index
                       ? (this.imageType == ImgType.Network.index
                           ? Container(
-                              child: Image.network(
-                                imgPath,
-                                fit: BoxFit.contain,
-                                height: 50,
-                                width: 50,
-                                errorBuilder: (BuildContext context,
-                                    Object exception, StackTrace stackTrace) {
-                                  return Text(
-                                    'Logo',
-                                    style: TextStyle(
-                                        fontSize: Dimensions.FONT_SIZE_SMALL),
-                                  );
-                                },
+                              child: ClipOval(
+                              child: SizedBox.fromSize(
+                                size: Size.fromRadius(50),
+                                child: Image.network(
+                                  imgPath,
+                                  fit: BoxFit.contain,
+                                  errorBuilder: (BuildContext context,
+                                      Object exception, StackTrace stackTrace) {
+                                    return Text(
+                                      'Logo',
+                                      style: TextStyle(
+                                          fontSize: Dimensions.FONT_SIZE_SMALL),
+                                    );
+                                  },
+                                ),
                               ),
-                            )
+                            ))
                           : Container(
                               child: SvgPicture.asset(
                                 imgPath,

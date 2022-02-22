@@ -37,11 +37,17 @@ class TrnsController extends GetxController implements GetxService {
 
   TrnsController({@required this.sharedPreferences, @required this.trnsRepo});
   List<NidServiceModel> _nidServices;
+
+  /// ____Ek Pay____
   String selectedEkPayBillType = "";
   String selectedEkPayBillerType = "";
   String ekPayTransactionId = "";
+  String ekPayDueDate = "";
   TextEditingController ekPayMobileNumberController =
       TextEditingController(text: "");
+
+  /// ____Ek Pay____
+
   List<REBPrepaidServiceModel> _rebServices;
   REBPrepaidReceiptModel _rebPrepaidReceiptModel;
   REBPrepaidReceiptModel get rebPrepaidReceiptModel => rebPrepaidReceiptModel;
@@ -1721,19 +1727,7 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   String companyAppBarTitle() {
-    if (selectedCompany != null) {
-      if (selectedCompany.code == 'DESCO') {
-        return 'DESCO (Postpaid)';
-      } else if (selectedCompany.code == 'DESPR') {
-        return 'DESCO (Prepaid)';
-      } else if (selectedCompany.code == 'NESCO') {
-        return 'NESCO (Postpaid)';
-      } else if (selectedCompany.code == 'NESPR') {
-        return 'NESCO (Prepaid)';
-      }
-      return selectedCompany.description;
-    }
-    return '';
+    return selectedCompany != null ? selectedCompany.description : '';
   }
 
   String getTrxID(String message) {
@@ -1791,6 +1785,7 @@ class TrnsController extends GetxController implements GetxService {
       if (double.parse(response.body["billAmount"]) > 0) {
         amountTextController.text = (response.body["billAmount"]);
         ekPayTransactionId = (response.body['transactionId']);
+        ekPayDueDate = (response.body['dueDate']);
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
             int.parse(Get.parameters['trnsType'])));
       } else {

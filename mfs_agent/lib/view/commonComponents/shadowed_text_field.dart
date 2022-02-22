@@ -52,6 +52,10 @@ class ShadowedTextField extends StatefulWidget {
 
 class _ShadowedTextFieldState extends State<ShadowedTextField> {
   formFieldOnChange(String value) {
+    widget.ctrl.value = TextEditingValue(
+        text: value,
+        selection: TextSelection(
+            baseOffset: value.length, extentOffset: value.length));
     if (widget.formKey != null &&
         widget.formKey.currentState.fields[widget.formControlName].hasError) {
       widget.formKey.currentState.fields[widget.formControlName].reset();
