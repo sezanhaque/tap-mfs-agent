@@ -1258,6 +1258,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               validator: FormBuilderValidators.required(context,
                   errorText: "required".tr),
               onChange: (value) {
+                controller.selectedEkPayBillType = value;
                 if (controller
                     .formKey.currentState.fields['billTypeSelector'].hasError) {
                   controller.formKey.currentState.fields['billTypeSelector']
@@ -1448,7 +1449,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       } else if (int.parse(Get.parameters['trnsType']) ==
           TrnsType.WASAKE.index) {
         controller.selectedEkPayBillerType = "WASAKE";
-        controller.customerNumberController.text = "2987140";
+        // controller.customerNumberController.text = "2987140";
       } else if (int.parse(Get.parameters['trnsType']) ==
           TrnsType.BAKHRE.index) {
         controller.selectedEkPayBillerType = "BAKHRE";
@@ -1456,7 +1457,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       } else if (int.parse(Get.parameters['trnsType']) ==
           TrnsType.WZPDCE.index) {
         controller.selectedEkPayBillerType = "WZPDCE";
-        controller.customerNumberController.text = "303222065";
+        // controller.customerNumberController.text = "303222065";
       }
     }, builder: (controller) {
       return Scaffold(
