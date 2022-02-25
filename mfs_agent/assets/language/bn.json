@@ -322,7 +322,7 @@
   "tap_account_number": "ট্যাপ অ্যাকাউন্ট",
   "token": "টোকেন",
   "sequence_number": "সিকুয়েন্স নাম্বার",
-
+  "types_of_payment": "Types of payment",
   "invalid_nid_number": "এনআইডি নাম্বারটি সঠিক নয়",
   "invalid_dpdc_details": "ডিপিডিসি বিল নাম্বারটি সঠিক নয়",
 

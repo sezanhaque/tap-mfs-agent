@@ -324,6 +324,7 @@
 
   "nid_name_english": "Name (English)",
   "nid_name_bangla": "Name (Bangla)",
+  "types_of_payment": "Types of payment",
 
   "invalid_nid_number": "Invalid NID number",
   "invalid_dpdc_details": "Invalid DPDC bill details",
