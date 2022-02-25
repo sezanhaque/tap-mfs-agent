@@ -578,7 +578,7 @@ class TrnsRepo {
     }).toList();
   }
 
-  /// This function is called to get Wasa Bill Due Check
+  /// This function is called to get Ek Pay Bill Due Check
   Future<Response> EkPayDueCheck(
       {String billerType,
       String billNo,
@@ -600,7 +600,15 @@ class TrnsRepo {
       };
     }
 
-    /// Else Transaction type is Dhaka WASA (WASADE), Khulna WASA (WASAKE) / West Zone Post Paid (WZPDCE)
+    /// Else if Transaction type is West Zone Post Paid (WZPDCE)
+    else if (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) {
+      body = {
+        "billerType": billerType,
+        "billAccountNo": billNo,
+      };
+    }
+
+    /// Else Transaction type is Dhaka WASA (WASADE), Khulna WASA (WASAKE)
     else {
       body = {
         "billerType": billerType,
@@ -613,29 +621,7 @@ class TrnsRepo {
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
-  /// This function is called to get Bakhrabad Gas (BAKHRE) Due Check
-  Future<Response> EkPayBAKHREDueCheck(
-      {String billerType,
-      String billNo,
-      String billType,
-      String billMobileNo}) async {
-    String token = sharedPreferences.getString(AppConstants.TOKEN);
-    String phonenumber =
-        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
-    billType == "Meter" ? billType = "M" : billType = "";
-
-    var body = {
-      "billerType": billerType,
-      "billNo": billNo,
-      "billType": billType,
-      "billMobileNo": billMobileNo
-    };
-
-    return await apiClient.postData(AppConstants.EKPAY_BILL, body,
-        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
-  }
-
-  /// Polli Bidyut PrePaid Submit
+  /// Ek Pay Submit
   Future<Response> EkPaySubmit(
       {String billerType,
       String billNo,
@@ -677,7 +663,20 @@ class TrnsRepo {
       };
     }
 
-    /// Else if Transaction type is Dhaka WASA (WASADE) / West Zone Post Paid (WZPDCE)
+    /// Else if Transaction type is West Zone Post Paid (WZPDCE)
+    else if (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) {
+      body = {
+        "billerType": billerType,
+        "billAccountNo": billNo,
+        "transactionId": transactionId,
+        "notificationNumber": notificationNumber,
+        "billAmount": billAmount,
+        "pin": pin,
+        "fee": fee
+      };
+    }
+
+    /// Else if Transaction type is Dhaka WASA (WASADE)
     else {
       body = {
         "billerType": billerType,
