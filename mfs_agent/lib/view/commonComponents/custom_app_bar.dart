@@ -30,32 +30,69 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: Colors.white,
       elevation: 3,
       toolbarHeight: 52,
-      title: Text(
-        title,
-        style: TextStyle(color: SubTextColor, fontWeight: FontWeight.w400),
-      ),
-      leading: showLeadingIcon
-          ? InkWell(
-              onTap: () {
-                /*=> onLeadingIconPressed != null
+      centerTitle: false,
+      titleSpacing: 0.0,
+      automaticallyImplyLeading: false,
+      title: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: <Widget>[
+          showLeadingIcon
+              ? InkWell(
+                  onTap: () {
+                    /*=> onLeadingIconPressed != null
                   ? onLeadingIconPressed
                   : Get.back(),*/
-                if (timesToBack == 0)
-                  Get.back();
-                else
-                  Get.close(timesToBack);
-              },
-              child: Center(
-                child: leadingIconPath != null
-                    ? AssetImage(leadingIconPath)
-                    : Icon(
-                        Icons.arrow_back,
-                        color: Colors.green,
-                        size: 28,
-                      ),
-              ),
-            )
-          : null,
+                    if (timesToBack == 0)
+                      Get.back();
+                    else
+                      Get.close(timesToBack);
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 15.0),
+                    child: leadingIconPath != null
+                        ? AssetImage(leadingIconPath)
+                        : Icon(
+                            Icons.arrow_back,
+                            color: Colors.green,
+                            size: 28,
+                          ),
+                  ),
+                )
+              : null,
+          Padding(
+            padding: const EdgeInsets.only(left: 10.0),
+            child: Text(
+              title,
+              style:
+                  TextStyle(color: SubTextColor, fontWeight: FontWeight.w400),
+            ),
+          ),
+        ],
+      ),
+      // leading: showLeadingIcon
+      //     ? InkWell(
+      //         onTap: () {
+      //           /*=> onLeadingIconPressed != null
+      //             ? onLeadingIconPressed
+      //             : Get.back(),*/
+      //           if (timesToBack == 0)
+      //             Get.back();
+      //           else
+      //             Get.close(timesToBack);
+      //         },
+      //         child: Padding(
+      //           padding: const EdgeInsets.only(left: 15.0),
+      //           child: leadingIconPath != null
+      //               ? AssetImage(leadingIconPath)
+      //               : Icon(
+      //                   Icons.arrow_back,
+      //                   color: Colors.green,
+      //                   size: 28,
+      //                 ),
+      //         ),
+      //       )
+      //     : null,
       actions: actionButtons != null
           ? [
               ...actionButtons,

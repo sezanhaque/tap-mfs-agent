@@ -325,7 +325,8 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
             RichText(
               text: TextSpan(
                 children: <TextSpan>[
-                  TextSpan(text: 'Bill Status: ', style: RichTextNormaStyle),
+                  TextSpan(
+                      text: "${'bill_status'.tr}: ", style: RichTextNormaStyle),
                   TextSpan(
                       text: 'Unpaid',
                       style: TextStyle(
@@ -336,7 +337,8 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
             RichText(
               text: TextSpan(
                 children: <TextSpan>[
-                  TextSpan(text: 'Due Amount: ', style: RichTextNormaStyle),
+                  TextSpan(
+                      text: "${'due_amount'.tr}: ", style: RichTextNormaStyle),
                   TextSpan(
                       text: "৳ ${controller.amountTextController.text}",
                       style: TextStyle(
