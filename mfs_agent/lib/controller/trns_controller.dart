@@ -65,10 +65,12 @@ class TrnsController extends GetxController implements GetxService {
   TextEditingController searchTextController = TextEditingController(text: "");
 
   NidServiceModel selectedCorrectionType;
+  String selectedPolicyType = null;
   int selectedBillMonth = null;
   int selectedBillYear = null;
   GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
   String billBreakdown = '';
+  String billType = '';
   String billTransactionId = '';
   TextEditingController recipientPhoneNumberController =
       new TextEditingController(text: "");
@@ -152,6 +154,7 @@ class TrnsController extends GetxController implements GetxService {
 
   resetValues({TextEditingController pinCodeController = null}) {
     _isLoading = false;
+    selectedPolicyType = null;
     _isNextLoading = false;
     policyNumberController.text = '';
     selectedBillMonth = null;
@@ -527,6 +530,8 @@ class TrnsController extends GetxController implements GetxService {
         .then((response) {
       if (response.statusCode == 200) {
         billBreakdown = response.body['message'];
+        billType = response.body['billType'];
+        billTransactionId = response.body['transactionId'];
       } else {
         showMessageDialog(
             isError: true,
@@ -678,6 +683,7 @@ class TrnsController extends GetxController implements GetxService {
     // await checkBalanceAndFetchCharges();
     Response response = await trnsRepo.insurancePaymentSubmit(
         policyNo: policyNumberController.text,
+        policyType: selectedPolicyType,
         amount: double.parse(amountTextController.text),
         code: selectedCompany.code,
         notificationNumber: recipientPhoneNumberController.text,
@@ -746,6 +752,8 @@ class TrnsController extends GetxController implements GetxService {
     Response response = await trnsRepo.descoPrepaidSubmit(
         notificationNumber: recipientPhoneNumberController.text,
         billNumber: customerNumberController.text,
+        billType: billType,
+        transactionId: billTransactionId,
         amount: amountTextController.text,
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 

@@ -163,9 +163,11 @@ class TrnsRepo {
       String code,
       double amount,
       String pin,
+      String policyType,
       String notificationNumber}) async {
     var body = {
       "policyNo": policyNo,
+      "policyType": policyType ?? '',
       "code": code,
       "amount": amount,
       "pin": pin,
@@ -210,11 +212,15 @@ class TrnsRepo {
       {String notificationNumber,
       String billNumber,
       String amount,
+      String billType,
+      String transactionId,
       String pin}) async {
     var body = {
       "meterNumber": billNumber,
       "notificationNumber": notificationNumber,
       "billAmount": amount,
+      "billType": billType,
+      "transactionId": transactionId,
       "pin": pin
     };
 

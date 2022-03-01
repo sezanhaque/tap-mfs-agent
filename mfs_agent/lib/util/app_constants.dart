@@ -185,7 +185,15 @@ class AppConstants {
         countryCode: 'BN',
         languageCode: 'bn'),
   ];
-
+  static List<String> MAPolicyTypes = [
+    "Premium",
+    "Application",
+    "Repayment of Loan",
+    "Repayment of APL",
+    "Reinstatement (Auto surrender)",
+    "Reinstatement (Lapse)",
+    "Balance Premium"
+  ];
   static String getDeviceTypeString() {
     if (GetPlatform.isAndroid)
       return "ANDROID";

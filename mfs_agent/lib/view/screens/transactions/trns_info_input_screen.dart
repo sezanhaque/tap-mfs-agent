@@ -435,6 +435,34 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             hintText: "policy_number".tr,
           ),
           SpaceVerticalMedium(),
+          controller.selectedCompany.code == 'MA'
+              ? Column(
+                  children: [
+                    ShadowedDropDownField(
+                      value: controller.selectedPolicyType,
+                      validator: FormBuilderValidators.required(context,
+                          errorText: "required".tr),
+                      onChange: (val) {
+                        controller.selectedPolicyType = (val);
+                      },
+                      formControlName: 'policyType',
+                      // value: regController.regOtherInfo.shopType,
+                      list: List<DropdownMenuItem<String>>.from(
+                          AppConstants.MAPolicyTypes.map(
+                              (item) => DropdownMenuItem<String>(
+                                    value: item,
+                                    child: Text(
+                                      item,
+                                      style: TextStyle(color: Colors.black),
+                                    ),
+                                  ))),
+                      hintText: "types_of_payment".tr,
+                      keyboardType: TextInputType.name,
+                    ),
+                    SpaceVerticalMedium(),
+                  ],
+                )
+              : SizedBox.shrink(),
           LayoutBuilder(
             builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
                 Row(
