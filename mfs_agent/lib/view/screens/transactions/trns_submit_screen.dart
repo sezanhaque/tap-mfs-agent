@@ -167,7 +167,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           child: Center(
             child: Text(
               "new_balance".tr +
-                  "৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}",
+                  " ৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
             ),
@@ -1004,19 +1004,16 @@ class TrnsSubmitScreen extends StatelessWidget {
     if (payload.containsKey('message')) successMessage = payload['message'];
 
     if (Get.parameters['trnsType'] == TrnsType.CashIn.index.toString())
-      descText =
-          '৳ ${controller.amountTextController.text} ${'transferred_successfully'.tr}';
+      descText = '${'transferred_successfully'.tr}';
     else if (Get.parameters['trnsType'] == TrnsType.Insurance.index.toString())
-      descText =
-          "৳ ${controller.amountTextController.text} ${'insurance'.tr} ${'payment_collected_successfully'.tr}";
+      descText = "${'insurance'.tr} ${'payment_collected_successfully'.tr}";
     else if (Get.parameters['trnsType'] == TrnsType.NIDFees.index.toString())
       descText = "nid_bill_collected_successfully".tr;
     else if (Get.parameters['trnsType'] ==
         TrnsType.DPDCPostPaid.index.toString())
       descText = 'bill_paid_successfully'.tr;
     else if (Get.parameters['trnsType'] == TrnsType.B2BREFUND.index.toString())
-      descText =
-          '৳ ${controller.amountTextController.text} ${'refunded_successfully'.tr}';
+      descText = '${'refunded_successfully'.tr}';
     else if (Get.parameters['trnsType'] ==
         TrnsType.Institution.index.toString())
       descText = 'tuition_paid_successfully'.tr;
@@ -1030,12 +1027,10 @@ class TrnsSubmitScreen extends StatelessWidget {
         Get.parameters['trnsType'] == TrnsType.WASAKE.index.toString() ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index)))
-      descText =
-          '৳ ${controller.amountTextController.text} ${'bill_paid_successfully'.tr}';
+      descText = '${'bill_paid_successfully'.tr}';
     else if (Get.parameters['trnsType'] ==
         TrnsType.MerchantPayment.index.toString())
-      descText =
-          '৳ ${controller.amountTextController.text} ${'payment_collected_successfully'.tr}';
+      descText = '${'payment_collected_successfully'.tr}';
 
     showMessageDialog(
         onClose: () => controller.backToHome(),
@@ -1051,9 +1046,17 @@ class TrnsSubmitScreen extends StatelessWidget {
                   fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE + 2),
             ),
             SpaceVerticalMedium(),
-            Text(
-              descText,
+            RichText(
               textAlign: TextAlign.center,
+              text: TextSpan(
+                style: TextStyle(color: Colors.black),
+                children: <TextSpan>[
+                  TextSpan(
+                      text: "৳ ${controller.amountTextController.text}",
+                      style: TextStyle(color: PrimaryColor)),
+                  TextSpan(text: " $descText"),
+                ],
+              ),
             ),
             SpaceVerticalMedium(),
             CardWrap(
@@ -1171,6 +1174,7 @@ class TrnsSubmitScreen extends StatelessWidget {
       resetThisPage(controller);
       controller.isLoading = true;
       controller.checkBalanceAndFetchCharges(setLoading: true, screen: this);
+      print("${'Bill Type ' + controller.selectedEkPayBillType}");
     }, builder: (controller) {
       return Scaffold(
         bottomNavigationBar: Padding(
