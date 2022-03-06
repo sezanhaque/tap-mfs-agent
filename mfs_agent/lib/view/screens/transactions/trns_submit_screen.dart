@@ -901,11 +901,23 @@ class TrnsSubmitScreen extends StatelessWidget {
                     fontSize: Dimensions.FONT_SIZE_DEFAULT,
                     color: PrimaryColor),
               ),
-              Text(
-                "bill_number".tr +
-                    ": ${controller.customerNumberController.text}",
-                style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-              ),
+              int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index
+                  ? Text(
+                      '${"customer_online_code".tr + ": " + controller.customerNumberController.text}',
+                      style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                    )
+                  : int.parse(Get.parameters['trnsType']) ==
+                          TrnsType.WZPDCE.index
+                      ? Text(
+                          '${"account_number".tr + ": " + controller.customerNumberController.text}',
+                          style:
+                              TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                        )
+                      : Text(
+                          '${"bill_number".tr + ": " + controller.customerNumberController.text}',
+                          style:
+                              TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                        ),
             ],
           ),
 

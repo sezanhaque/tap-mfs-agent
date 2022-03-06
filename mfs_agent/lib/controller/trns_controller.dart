@@ -1807,10 +1807,24 @@ class TrnsController extends GetxController implements GetxService {
                       fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
                       color: PrimaryColor),
                 ),
-                Text(
-                  '${"bill_number".tr + ": " + customerNumberController.text}',
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                ),
+                int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index
+                    ? Text(
+                        '${"customer_online_code".tr + ": " + customerNumberController.text}',
+                        style:
+                            TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                      )
+                    : int.parse(Get.parameters['trnsType']) ==
+                            TrnsType.WZPDCE.index
+                        ? Text(
+                            '${"account_number".tr + ": " + customerNumberController.text}',
+                            style: TextStyle(
+                                fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                          )
+                        : Text(
+                            '${"bill_number".tr + ": " + customerNumberController.text}',
+                            style: TextStyle(
+                                fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                          ),
               ],
             ),
             footerContent: Text(
