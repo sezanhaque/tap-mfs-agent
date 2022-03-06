@@ -3,7 +3,7 @@ import 'package:agentapp/data/model/response/language_model.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:get/get.dart';
 
-enum APP_MODE { MOCK, STAGING, PRODUCTION }
+enum APP_MODE { MOCK, STAGING, PRODUCTION, UAT }
 
 class AppConstants {
   static const APP_MODE app_mode = APP_MODE.STAGING;
@@ -13,7 +13,9 @@ class AppConstants {
       ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
       : app_mode == APP_MODE.STAGING
           ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING"
-          : "https://api.bdkepler.com/agent_middleware-0.0.1-RELEASE";
+          : app_mode == APP_MODE.UAT
+               ? "https://api.bdkepler.com/agent_middleware-0.0.2-RELEASE"
+                : "https://api.bdkepler.com/agent_middleware-0.0.1-RELEASE";
 
   static String TERMS_AND_CONDITIONS_URL = AppConstants
               .languages[Get.find<LocalizationController>().selectedIndex]

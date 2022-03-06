@@ -600,7 +600,7 @@ class TrnsRepo {
     if (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) {
       body = {
         "billerType": billerType,
-        "billNo": billNo,
+        "billAccountNo": billNo,
         "billType": billType,
         "billMobileNo": billMobileNo,
       };
@@ -644,7 +644,7 @@ class TrnsRepo {
     if (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) {
       body = {
         "billerType": billerType,
-        "billNo": billNo,
+        "billAccountNo": billNo,
         "billType": billType,
         "billMobileNo": billMobileNo,
         "billAmount": billAmount,
