@@ -630,7 +630,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                 return null;
             },
             ctrl: controller.customerNumberController,
-            hintText: "meter_number".tr,
+            hintText: "account_number".tr,
           ),
           SpaceVerticalMedium(),
           LayoutBuilder(

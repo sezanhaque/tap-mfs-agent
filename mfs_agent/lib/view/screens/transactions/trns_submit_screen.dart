@@ -746,7 +746,7 @@ class TrnsSubmitScreen extends StatelessWidget {
               fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
         ),
         Text(
-          "meter_no".tr + ": ${controller.customerNumberController.text ?? ""}",
+          "account_number".tr + ": ${controller.customerNumberController.text ?? ""}",
           style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
         ),
       ],
