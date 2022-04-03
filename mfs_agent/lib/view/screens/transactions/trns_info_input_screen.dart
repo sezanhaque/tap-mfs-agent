@@ -555,6 +555,30 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             hintText: "location_code".tr,
           ),
           SpaceVerticalMedium(),
+          ShadowedDropDownField(
+            value: controller.DPDCPostPaidBillMonth == ''
+                ? null
+                : controller.DPDCPostPaidBillMonth,
+            validator: FormBuilderValidators.required(context,
+                errorText: "required".tr),
+            onChange: (value) {
+              controller.DPDCPostPaidBillMonth = value;
+
+              if (controller.formKey.currentState.fields['serviceTypeSelector']
+                  .hasError) {
+                controller.formKey.currentState.fields['serviceTypeSelector']
+                    .reset();
+                controller.formKey.currentState.fields['serviceTypeSelector']
+                    .didChange(value);
+                controller.update();
+              }
+            },
+            formControlName: 'serviceTypeSelector',
+            list: controller.getDPDCBillMonths(),
+            hintText: 'bill_month'.tr,
+            keyboardType: TextInputType.name,
+          ),
+          SpaceVerticalMedium(),
           LayoutBuilder(
             builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
                 Row(

@@ -72,6 +72,7 @@ class TrnsController extends GetxController implements GetxService {
   String billBreakdown = '';
   String billType = '';
   String billTransactionId = '';
+  String DPDCPostPaidBillMonth = '';
   TextEditingController recipientPhoneNumberController =
       new TextEditingController(text: "");
   TextEditingController billingMonthController =
@@ -178,6 +179,7 @@ class TrnsController extends GetxController implements GetxService {
     selectedEkPayBillerType = "";
     ekPayTransactionId = "";
     ekPayMobileNumberController.text = "";
+    DPDCPostPaidBillMonth = "";
     // _rebServices = [];
   }
   //
@@ -1885,5 +1887,10 @@ class TrnsController extends GetxController implements GetxService {
     _isLoading = false;
 
     update();
+  }
+
+  /// This function is called to get DPDC Post Paid Bill Months
+  List<DropdownMenuItem<String>> getDPDCBillMonths() {
+    return trnsRepo.getDPDCBillMonths();
   }
 }
