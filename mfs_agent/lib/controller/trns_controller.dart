@@ -1486,17 +1486,18 @@ class TrnsController extends GetxController implements GetxService {
   Future<ResponseModel> DPDCBillCheck() async {
     isNextLoading = true;
     update();
-    final DateTime now = DateTime.now();
+    // final DateTime now = DateTime.now();
     // String month = now.year.toString();
     // month += (now.month - 1).toString().length == 1
     //     ? '0' + (now.month - 1).toString()
     //     : now.month.toString();
-    var newDate = new DateTime(now.year, now.month - 1, now.day);
-    String month = newDate.year.toString();
-    month += newDate.month.toString().length == 1
-        ? '0' + newDate.month.toString()
-        : newDate.month.toString();
-    billingMonthController.text = month;
+    // var newDate = new DateTime(now.year, now.month - 1, now.day);
+    // String month = newDate.year.toString();
+    // month += newDate.month.toString().length == 1
+    //     ? '0' + newDate.month.toString()
+    //     : newDate.month.toString();
+    // billingMonthController.text = month;
+    billingMonthController.text = DPDCPostPaidBillMonth;
     Response response = await trnsRepo.DPDCDueFetch(
         locationCodeController.text,
         billingMonthController.text,
@@ -1543,7 +1544,8 @@ class TrnsController extends GetxController implements GetxService {
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
                 ),
                 Text(
-                  'Bill Month: ${AppConstants.Months[now.month - 1]} ${now.year}',
+                  // 'Bill Month: ${AppConstants.Months[now.month - 1]} ${now.year}',
+                  'Bill Month: ${DPDCPostPaidBillMonth}',
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
                 ),
               ],
@@ -1573,12 +1575,13 @@ class TrnsController extends GetxController implements GetxService {
   Future<ResponseModel> DESCOPostPaidBillCheck() async {
     isNextLoading = true;
     update();
-    final DateTime now = DateTime.now();
-    String month = now.year.toString();
-    month += (now.month - 1).toString().length == 1
-        ? '0' + (now.month - 1).toString()
-        : now.month.toString();
-    billingMonthController.text = month;
+    // final DateTime now = DateTime.now();
+    // String month = now.year.toString();
+    // month += (now.month - 1).toString().length == 1
+    //     ? '0' + (now.month - 1).toString()
+    //     : now.month.toString();
+    // billingMonthController.text = month;
+    billingMonthController.text = DPDCPostPaidBillMonth;
     Response response =
         await trnsRepo.DESCOPostPaidDueCheck(customerNumberController.text);
     ResponseModel responseModel;
