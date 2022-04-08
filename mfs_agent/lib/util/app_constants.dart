@@ -14,8 +14,8 @@ class AppConstants {
       : app_mode == APP_MODE.STAGING
           ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING"
           : app_mode == APP_MODE.UAT
-               ? "https://api.bdkepler.com/agent_middleware-0.0.2-RELEASE"
-                : "https://api.bdkepler.com/agent_middleware-0.0.1-RELEASE";
+              ? "https://api.bdkepler.com/agent_middleware-0.0.2-RELEASE"
+              : "https://api.bdkepler.com/agent_middleware-0.0.1-RELEASE";
 
   static String TERMS_AND_CONDITIONS_URL = AppConstants
               .languages[Get.find<LocalizationController>().selectedIndex]
@@ -127,11 +127,13 @@ class AppConstants {
   static const String SIGN_OUT = "signOut";
 
   //bill apis
-  static const String GET_INSTITUTIONS = "/getInstitution";
+  static const String GET_INSTITUTIONS = "/getInstitution/v2";
   static const String GET_UTILITIES = "/getUtility";
   static const String GET_INSURANCE_COMPANIES = "/getInsurance";
   static const String CASH_IN = "/cash-in";
   static const String TUITION_PAYMENT = "/tuitionPayment";
+  static const String MAKE_TUITION_PAYMENT = "/make_tuition_payment";
+  static const String FETCH_TUITION_DETAILS = "/fetch_tuition_details";
   static const String INSURANCE_PAYMENT = "/insurancePayment";
   static const String B2b_REFUND = "/p2p";
   static const String DPDCBILL_CHECK = "/dpdc_bill";

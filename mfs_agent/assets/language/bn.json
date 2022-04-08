@@ -328,6 +328,7 @@
   "types_of_payment": "Types of payment",
   "invalid_nid_number": "এনআইডি নাম্বারটি সঠিক নয়",
   "invalid_dpdc_details": "ডিপিডিসি বিল নাম্বারটি সঠিক নয়",
+  "invalid_institution_details": "প্রতিষ্ঠানের বিল নাম্বারটি সঠিক নয়",
 
   "WASADE": "ঢাকা ওয়াসা",
   "WASAKE": "খুলনা ওয়াসা",

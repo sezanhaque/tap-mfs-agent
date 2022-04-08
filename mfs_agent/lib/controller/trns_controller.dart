@@ -645,6 +645,7 @@ class TrnsController extends GetxController implements GetxService {
         numberOfMonth: noOfMonths.toString(),
         shortName: recipientShortName.text,
         institutionCode: selectedCompany.code,
+        flow: selectedCompany.flow,
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
     if (response.statusCode == 200) {
@@ -1338,8 +1339,9 @@ class TrnsController extends GetxController implements GetxService {
         //     int.parse(Get.parameters['trnsType'])));
       } else if (Get.parameters['trnsType'] ==
           TrnsType.Institution.index.toString()) {
-        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-            int.parse(Get.parameters['trnsType'])));
+        InstitutionBillCheck();
+        // Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+        //     int.parse(Get.parameters['trnsType'])));
       } else if (Get.parameters['trnsType'] ==
           TrnsType.Insurance.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
@@ -1481,6 +1483,83 @@ class TrnsController extends GetxController implements GetxService {
         EkPayDueCheck();
       }
     }
+  }
+
+  /// Check Institution Bill
+  Future<ResponseModel> InstitutionBillCheck() async {
+    isNextLoading = true;
+    update();
+    billingMonthController.text = DPDCPostPaidBillMonth;
+    Response response = await trnsRepo.InstitutionDueFetch(
+        regNo: recipientPhoneNumberController.text,
+        billDate: noOfMonths.toString(),
+        institutionCode: selectedCompany.code);
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      var processedRes = jsonDecode(response.body["billAmount"]);
+      if (processedRes != '' && processedRes > 0) {
+        amountTextController.text = (response.body["billAmount"]);
+        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else if (response.body["billAmount"].contains("\"\"")) {
+        showMessageDialog(
+            onClose: () => Get.back(),
+            isError: true,
+            bodyContent: Text('invalid_institution_details'.tr,
+                textAlign: TextAlign.center),
+            footerContent: Text(
+              'try_again'.tr,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+            ),
+            footerBgColor: ErrorColor,
+            footerWidgetOnTap: () => Get.back());
+      } else {
+        showMessageDialog(
+            isDismissible: true,
+            isError: false,
+            bodyContent: Column(
+              children: [
+                Text(
+                  'Bill Already Paid!',
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                      color: PrimaryColor),
+                ),
+                Text(
+                  'Student ID: ${recipientPhoneNumberController.text}',
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                ),
+                Text(
+                  'Short Name: ${recipientShortName.text}',
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                ),
+                Text(
+                  'Number of Months: ${noOfMonths.toString()}',
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                ),
+              ],
+            ),
+            bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+            footerBgColor: PrimaryColor,
+            footerContent: Text(
+              'home'.tr,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+            ),
+            onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+            footerWidgetOnTap: () =>
+                Get.offAllNamed(RouteHelper.getDashboardRoute()));
+      }
+    } else {
+      String message = response.body.containsKey('message')
+          ? response.body['message']
+          : 'something_went_wrong'.tr;
+      showModalErrorMessage(message);
+    }
+    isNextLoading = false;
+    update();
+    return responseModel;
   }
 
   Future<ResponseModel> DPDCBillCheck() async {

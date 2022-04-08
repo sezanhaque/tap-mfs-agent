@@ -145,7 +145,8 @@ class TrnsRepo {
       String numberOfMonth,
       String shortName,
       String pin,
-      String institutionCode}) async {
+      String institutionCode,
+      int flow}) async {
     var body = {
       "regNo": regNo,
       "numberOfMonth": numberOfMonth,
@@ -156,6 +157,12 @@ class TrnsRepo {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+
+    String url;
+    if (flow == 1)
+      url = AppConstants.TUITION_PAYMENT;
+    else if (flow == 2) url = AppConstants.MAKE_TUITION_PAYMENT;
+
     return await apiClient.postData(AppConstants.TUITION_PAYMENT, body,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
@@ -337,6 +344,27 @@ class TrnsRepo {
       {},
       headers: {'Content-Type': 'application/json; charset=UTF-8'},
     );
+  }
+
+  Future<Response> InstitutionDueFetch(
+      {String regNo, String billDate, String institutionCode}) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+
+    var body = {
+      "regNo": regNo,
+      "billDate": billDate,
+      "institutionCode": institutionCode
+    };
+
+    return await apiClient
+        .postData(AppConstants.FETCH_TUITION_DETAILS, body, headers: {
+      "msisdn": phonenumber,
+      'Authorization': 'Bearer $token',
+      "requestTime": DateTime.now().toString(),
+      "Content-Type": "application/json"
+    });
   }
 
   Future<Response> DPDCDueFetch(String locationCode, String billMonth,
