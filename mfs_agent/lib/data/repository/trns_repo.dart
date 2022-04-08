@@ -140,6 +140,7 @@ class TrnsRepo {
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
+  /// Submit Institution Payment
   Future<Response> institutionPaymentSubmit(
       {String regNo,
       String numberOfMonth,
@@ -147,24 +148,39 @@ class TrnsRepo {
       String pin,
       String institutionCode,
       int flow}) async {
-    var body = {
-      "regNo": regNo,
-      "numberOfMonth": numberOfMonth,
-      "shortName": shortName,
-      "pin": pin,
-      "institutionCode": institutionCode
-    };
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
-
+    var body;
     String url;
-    if (flow == 1)
-      url = AppConstants.TUITION_PAYMENT;
-    else if (flow == 2) url = AppConstants.MAKE_TUITION_PAYMENT;
 
-    return await apiClient.postData(AppConstants.TUITION_PAYMENT, body,
-        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+    if (flow == 1) {
+      body = {
+        "regNo": regNo,
+        "numberOfMonth": numberOfMonth,
+        "shortName": shortName,
+        "pin": pin,
+        "institutionCode": institutionCode
+      };
+      url = AppConstants.TUITION_PAYMENT;
+    } else if (flow == 2) {
+      body = {
+        "regNo": regNo,
+        "billDate": numberOfMonth,
+        "institutionCode": shortName,
+        "pin": pin,
+        "transactionId": "ba0164db-f3f6-4005-82a4-f4def6fb5483"
+      };
+      url = AppConstants.MAKE_TUITION_PAYMENT;
+    }
+
+    return await apiClient
+        .postData(AppConstants.TUITION_PAYMENT, body, headers: {
+      "msisdn": phonenumber,
+      'Authorization': 'Bearer $token',
+      "requestTime": DateTime.now().toString(),
+      'Content-Type': 'application/json'
+    });
   }
 
   Future<Response> insurancePaymentSubmit(
