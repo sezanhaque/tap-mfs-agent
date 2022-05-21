@@ -1,6 +1,7 @@
 import 'package:agentapp/controller/localization_controller.dart';
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/util/app_constants.dart';
+import 'package:agentapp/util/date_time_util.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +10,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:http/http.dart' as http;
+import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class TrnsRepo {
@@ -138,24 +140,47 @@ class TrnsRepo {
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
+  /// Submit Institution Payment
   Future<Response> institutionPaymentSubmit(
       {String regNo,
       String numberOfMonth,
       String shortName,
       String pin,
-      String institutionCode}) async {
-    var body = {
-      "regNo": regNo,
-      "numberOfMonth": numberOfMonth,
-      "shortName": shortName,
-      "pin": pin,
-      "institutionCode": institutionCode
-    };
+      String institutionCode,
+      int flow}) async {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
-    return await apiClient.postData(AppConstants.TUITION_PAYMENT, body,
-        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+    var body;
+    String url;
+
+    if (flow == 1) {
+      body = {
+        "regNo": regNo,
+        "numberOfMonth": numberOfMonth,
+        "shortName": shortName,
+        "pin": pin,
+        "institutionCode": institutionCode
+      };
+      url = AppConstants.TUITION_PAYMENT;
+    } else if (flow == 2) {
+      body = {
+        "regNo": regNo,
+        "billDate": numberOfMonth,
+        "institutionCode": shortName,
+        "pin": pin,
+        "transactionId": institutionCode
+      };
+      url = AppConstants.MAKE_TUITION_PAYMENT;
+    }
+
+    return await apiClient
+        .postData(AppConstants.TUITION_PAYMENT, body, headers: {
+      "msisdn": phonenumber,
+      'Authorization': 'Bearer $token',
+      "requestTime": DateTime.now().toString(),
+      'Content-Type': 'application/json'
+    });
   }
 
   Future<Response> insurancePaymentSubmit(
@@ -335,6 +360,27 @@ class TrnsRepo {
       {},
       headers: {'Content-Type': 'application/json; charset=UTF-8'},
     );
+  }
+
+  Future<Response> InstitutionDueFetch(
+      {String regNo, String billDate, String institutionCode}) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+
+    var body = {
+      "regNo": regNo,
+      "billDate": billDate,
+      "institutionCode": institutionCode
+    };
+
+    return await apiClient
+        .postData(AppConstants.FETCH_TUITION_DETAILS, body, headers: {
+      "msisdn": phonenumber,
+      'Authorization': 'Bearer $token',
+      "requestTime": DateTime.now().toString(),
+      "Content-Type": "application/json"
+    });
   }
 
   Future<Response> DPDCDueFetch(String locationCode, String billMonth,
@@ -699,5 +745,30 @@ class TrnsRepo {
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
     return await apiClient.postData(AppConstants.EKPAY_PAYMENT, body,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  /// This function is called to get DPDC Post Paid Bill Months
+  List<DropdownMenuItem<String>> getDPDCBillMonths() {
+    List<String> monthList = [];
+    for (int i = -6; i < 6; i++) {
+      var month = DateTime.now().month + i;
+      var year;
+      if (month < 0) {
+        month = 12 + DateTime.now().month + i;
+        year = DateTime.now().year - 1;
+      } else {
+        year = DateTime.now().year;
+      }
+      monthList.add(DateTimeUtil.months[month] + " " + year.toString());
+    }
+
+    return List<DropdownMenuItem<String>>.from(
+        monthList.map((item) => DropdownMenuItem<String>(
+              value: item.toString(),
+              child: Text(
+                item.toString(),
+                style: TextStyle(color: Colors.black),
+              ),
+            )));
   }
 }

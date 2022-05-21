@@ -62,6 +62,9 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         TrnsType.DPDCPostPaid.index)) {
       contents = companyHeaderInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Institution.index)) {
+      contents = companyHeaderInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       contents = companyHeaderInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
@@ -78,6 +81,73 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: contents);
+  }
+
+  Widget InstitutionSummaryInfo(TrnsController controller) {
+    String billingDate =
+        "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
+    return Column(
+      children: [
+        CardWrap(
+          cardWidth: double.maxFinite,
+          color: COLOR_INPUT_TEXT_BACKGROUND,
+          child: Padding(
+            padding: const EdgeInsets.all(15.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Student ID: ${controller.recipientPhoneNumberController.text}',
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
+                  'Short Name: ${controller.recipientShortName.text}',
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
+                  'Number of Months: ${controller.noOfMonths.toString()}',
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+              ],
+            ),
+          ),
+        ),
+        SpaceVerticalMedium(),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            RichText(
+              text: TextSpan(
+                children: <TextSpan>[
+                  TextSpan(
+                      text: 'Bill Status: ',
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: Colors.black)),
+                  TextSpan(
+                      text: 'Unpaid',
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: ErrorColor)),
+                ],
+              ),
+            ),
+            RichText(
+              text: TextSpan(
+                children: <TextSpan>[
+                  TextSpan(
+                      text: 'Due Amount: ',
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: Colors.black)),
+                  TextSpan(
+                      text: "৳ ${controller.amountTextController.text}",
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: ErrorColor)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
   }
 
   Widget DPDCPostPaidSummaryInfo(TrnsController controller) {
@@ -393,6 +463,9 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DPDCPostPaid.index)) {
       contents = DPDCPostPaidSummaryInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Institution.index)) {
+      contents = InstitutionSummaryInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       contents = DESCOPreSummaryInfo(controller);

@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 enum APP_MODE { MOCK, STAGING, PRODUCTION, UAT }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.PRODUCTION;
+  static const APP_MODE app_mode = APP_MODE.STAGING;
   static const String APP_NAME = 'trustaxiatapay Agent';
 
   static String BASE_URL = app_mode == APP_MODE.MOCK
@@ -14,8 +14,8 @@ class AppConstants {
       : app_mode == APP_MODE.STAGING
           ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING"
           : app_mode == APP_MODE.UAT
-               ? "https://api.bdkepler.com/agent_middleware-0.0.2-RELEASE"
-                : "https://api.bdkepler.com/agent_middleware-0.0.1-RELEASE";
+              ? "https://api.bdkepler.com/agent_middleware-0.0.2-RELEASE"
+              : "https://api.bdkepler.com/agent_middleware-0.0.1-RELEASE";
 
   static String TERMS_AND_CONDITIONS_URL = AppConstants
               .languages[Get.find<LocalizationController>().selectedIndex]
@@ -30,6 +30,9 @@ class AppConstants {
       "https://api.bdkepler.com/agent-customer-acquisition-terms-and-conditions-bn.html";
 
   static String APP_DOMAIN = "https://api.bdkepler.com/";
+
+  static String FEES_BILLER_ICON_SOURCE =
+      "https://api.bdkepler.com/images/biller-icon/";
 
   static const String REG_USER_PRESENCE_CHECK_URI =
       "/user_presence?userNumber=";
@@ -127,11 +130,13 @@ class AppConstants {
   static const String SIGN_OUT = "signOut";
 
   //bill apis
-  static const String GET_INSTITUTIONS = "/getInstitution";
+  static const String GET_INSTITUTIONS = "/getInstitution/v2";
   static const String GET_UTILITIES = "/getUtility";
   static const String GET_INSURANCE_COMPANIES = "/getInsurance";
   static const String CASH_IN = "/cash-in";
   static const String TUITION_PAYMENT = "/tuitionPayment";
+  static const String MAKE_TUITION_PAYMENT = "/make_tuition_payment";
+  static const String FETCH_TUITION_DETAILS = "/fetch_tuition_details";
   static const String INSURANCE_PAYMENT = "/insurancePayment";
   static const String B2b_REFUND = "/p2p";
   static const String DPDCBILL_CHECK = "/dpdc_bill";

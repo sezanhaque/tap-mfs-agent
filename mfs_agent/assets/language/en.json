@@ -242,7 +242,7 @@
   "tap_here_balance": "Tap here to check balance",
   "b2b": "B2B",
   "top_up": "Top Up",
-  "merchant_payment": "Merchant Payment",
+  "merchant_payment": "B2B Collection",
   "request_cash": "Request Cash",
   "refund": "Refund",
   "request_emoney": "Request E-Money",
@@ -331,6 +331,7 @@
 
   "invalid_nid_number": "Invalid NID number",
   "invalid_dpdc_details": "Invalid DPDC bill details",
+  "invalid_institution_details": "Invalid Institution bill details",
 
   "WASADE": "Dhaka Wasa",
   "WASAKE": "Khulna Wasa",

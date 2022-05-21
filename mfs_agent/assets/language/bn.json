@@ -267,7 +267,7 @@
   "tap_here_balance": "ব্যালেন্স দেখতে এখানে ট্যাপ করুন",
   "b2b": "বি টু বি",
   "bill_pay": "বিল পে",
-  "merchant_payment": "মার্চেন্ট পেমেন্ট",
+  "merchant_payment": "বি টু বি কালেকশন",
   "request_cash": "রিকুয়েস্ট ক্যাশ",
   "refund": "রিফান্ড",
   "request_emoney": "রিকুয়েস্ট ই-মানি",
@@ -328,6 +328,7 @@
   "types_of_payment": "Types of payment",
   "invalid_nid_number": "এনআইডি নাম্বারটি সঠিক নয়",
   "invalid_dpdc_details": "ডিপিডিসি বিল নাম্বারটি সঠিক নয়",
+  "invalid_institution_details": "প্রতিষ্ঠানের বিল নাম্বারটি সঠিক নয়",
 
   "WASADE": "ঢাকা ওয়াসা",
   "WASAKE": "খুলনা ওয়াসা",
