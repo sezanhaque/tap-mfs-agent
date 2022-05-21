@@ -169,7 +169,7 @@ class TrnsRepo {
         "billDate": numberOfMonth,
         "institutionCode": shortName,
         "pin": pin,
-        "transactionId": "ba0164db-f3f6-4005-82a4-f4def6fb5483"
+        "transactionId": institutionCode
       };
       url = AppConstants.MAKE_TUITION_PAYMENT;
     }

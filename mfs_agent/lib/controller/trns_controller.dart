@@ -1339,7 +1339,12 @@ class TrnsController extends GetxController implements GetxService {
         //     int.parse(Get.parameters['trnsType'])));
       } else if (Get.parameters['trnsType'] ==
           TrnsType.Institution.index.toString()) {
-        InstitutionBillCheck();
+        if (Get.find<TrnsController>().selectedCompany.flow == 1) {
+          Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+              int.parse(Get.parameters['trnsType'])));
+        } else if (Get.find<TrnsController>().selectedCompany.flow == 2) {
+          InstitutionBillCheck();
+        }
         // Get.toNamed(RouteHelper.getTrnsSubmitScreen(
         //     int.parse(Get.parameters['trnsType'])));
       } else if (Get.parameters['trnsType'] ==

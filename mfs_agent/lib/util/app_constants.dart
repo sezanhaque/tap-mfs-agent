@@ -31,6 +31,9 @@ class AppConstants {
 
   static String APP_DOMAIN = "https://api.bdkepler.com/";
 
+  static String FEES_BILLER_ICON_SOURCE =
+      "https://api.bdkepler.com/images/biller-icon/";
+
   static const String REG_USER_PRESENCE_CHECK_URI =
       "/user_presence?userNumber=";
   static const String GENERATE_OTP_URI = "/generate-otp";
