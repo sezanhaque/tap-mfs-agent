@@ -68,7 +68,10 @@ class TrnsSubmitScreen extends StatelessWidget {
             TrnsType.WASADE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index)) {
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       return getEkPaySummary(controller, payload);
     }
   }
@@ -114,7 +117,10 @@ class TrnsSubmitScreen extends StatelessWidget {
             TrnsType.WASADE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index)) {
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       return getTransactionInfoCells(controller, payload);
     } else
       return [SizedBox.shrink()];
@@ -746,7 +752,8 @@ class TrnsSubmitScreen extends StatelessWidget {
               fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
         ),
         Text(
-          "account_number".tr + ": ${controller.customerNumberController.text ?? ""}",
+          "account_number".tr +
+              ": ${controller.customerNumberController.text ?? ""}",
           style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
         ),
       ],
@@ -901,23 +908,28 @@ class TrnsSubmitScreen extends StatelessWidget {
                     fontSize: Dimensions.FONT_SIZE_DEFAULT,
                     color: PrimaryColor),
               ),
-              int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index
-                  ? Text(
-                      '${"customer_online_code".tr + ": " + controller.customerNumberController.text}',
-                      style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                    )
-                  : int.parse(Get.parameters['trnsType']) ==
-                          TrnsType.WZPDCE.index
-                      ? Text(
-                          '${"account_number".tr + ": " + controller.customerNumberController.text}',
-                          style:
-                              TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                        )
-                      : Text(
-                          '${"bill_number".tr + ": " + controller.customerNumberController.text}',
-                          style:
-                              TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                        ),
+              if (int.parse(Get.parameters['trnsType']) ==
+                  TrnsType.BAKHRE.index) ...[
+                Text(
+                  '${"customer_online_code".tr + ": " + controller.customerNumberController.text}',
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                )
+              ] else if ((int.parse(Get.parameters['trnsType']) ==
+                      TrnsType.WZPDCE.index) ||
+                  (int.parse(Get.parameters['trnsType']) ==
+                      TrnsType.JALGE.index) ||
+                  (int.parse(Get.parameters['trnsType']) ==
+                      TrnsType.PASGE.index)) ...[
+                Text(
+                  '${"account_number".tr + ": " + controller.customerNumberController.text}',
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                )
+              ] else ...[
+                Text(
+                  '${"bill_number".tr + ": " + controller.customerNumberController.text}',
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                ),
+              ],
             ],
           ),
 
@@ -1186,7 +1198,6 @@ class TrnsSubmitScreen extends StatelessWidget {
       resetThisPage(controller);
       controller.isLoading = true;
       controller.checkBalanceAndFetchCharges(setLoading: true, screen: this);
-      print("${'Bill Type ' + controller.selectedEkPayBillType}");
     }, builder: (controller) {
       return Scaffold(
         bottomNavigationBar: Padding(
