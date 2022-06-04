@@ -1477,11 +1477,16 @@ class TrnsController extends GetxController implements GetxService {
 
         // Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
         //     int.parse(Get.parameters['trnsType'])));
-      } else if (Get.parameters['trnsType'] ==
+      } 
+      // Ek Pay
+      else if (Get.parameters['trnsType'] ==
               TrnsType.WASADE.index.toString() ||
           Get.parameters['trnsType'] == TrnsType.WASAKE.index.toString() ||
           Get.parameters['trnsType'] == TrnsType.BAKHRE.index.toString() ||
-          Get.parameters['trnsType'] == TrnsType.WZPDCE.index.toString()) {
+          Get.parameters['trnsType'] == TrnsType.WZPDCE.index.toString() ||
+          Get.parameters['trnsType'] == TrnsType.JALGE.index.toString() ||
+          Get.parameters['trnsType'] == TrnsType.PASGE.index.toString() ||
+          Get.parameters['trnsType'] == TrnsType.LNTXE.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
