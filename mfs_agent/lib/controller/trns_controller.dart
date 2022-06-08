@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:ffi';
 
+import 'package:agentapp/controller/statement_controller.dart';
 import 'package:agentapp/data/model/body/dpdc_postpaid_body.dart';
 import 'package:agentapp/data/model/response/nid_service_model.dart';
 import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
@@ -1174,7 +1175,12 @@ class TrnsController extends GetxController implements GetxService {
       Get.back();
       ErrorMessage = '';
       _rebPrepaidReceiptModel = REBPrepaidReceiptModel.fromJson(response.body);
-      generateREBPrepaidPdf(_rebPrepaidReceiptModel);
+      // generateREBPrepaidPdf(_rebPrepaidReceiptModel);
+
+      /// Using Generate PDF Function from Statement Controller
+      Get.find<StatementController>()
+          .generateREBPrepaidPdf(_rebPrepaidReceiptModel);
+
       // Get.toNamed(RouteHelper.getREBPrepaidReceipt(
       //     int.parse(Get.parameters['trnsType'])));
     } else {
@@ -1187,10 +1193,10 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   /// Generate Polli Bidyut Prepaid Receipt PDF
-  generateREBPrepaidPdf(REBPrepaidReceiptModel model) async {
-    pw.Widget pdfcontent = REBPrepaidReceiptPDF(model);
-    generateReceiptPdf(pdfcontent);
-  }
+  // generateREBPrepaidPdf(REBPrepaidReceiptModel model) async {
+  //   pw.Widget pdfcontent = REBPrepaidReceiptPDF(model);
+  //   generateReceiptPdf(pdfcontent);
+  // }
 
   void merchantPaymentSubmit(TrnsSubmitScreen that) async {
     // _isLoading = true;
@@ -1477,10 +1483,9 @@ class TrnsController extends GetxController implements GetxService {
 
         // Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
         //     int.parse(Get.parameters['trnsType'])));
-      } 
+      }
       // Ek Pay
-      else if (Get.parameters['trnsType'] ==
-              TrnsType.WASADE.index.toString() ||
+      else if (Get.parameters['trnsType'] == TrnsType.WASADE.index.toString() ||
           Get.parameters['trnsType'] == TrnsType.WASAKE.index.toString() ||
           Get.parameters['trnsType'] == TrnsType.BAKHRE.index.toString() ||
           Get.parameters['trnsType'] == TrnsType.WZPDCE.index.toString() ||
