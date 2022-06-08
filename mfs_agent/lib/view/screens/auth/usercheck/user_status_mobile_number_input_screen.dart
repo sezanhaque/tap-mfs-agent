@@ -1,8 +1,11 @@
 import 'package:agentapp/controller/user_status_controller.dart';
+import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/app_constants.dart';
+import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/view/commonComponents/confirm_dialog.dart';
+import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
 import 'package:agentapp/view/commonComponents/shadowed_text_field.dart';
@@ -11,11 +14,55 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
+import 'package:mobile_number/mobile_number.dart';
+import 'package:telephony/telephony.dart';
 
 class UserStatusMobileNumberInputScreen extends StatelessWidget {
   UserStatusMobileNumberInputScreen({Key key}) : super(key: key);
+  final telephony = Telephony.instance;
 
   bool isError = false;
+  bool isSimReady = false;
+
+  Future<bool> _initPermissions() async {
+    var hasPhonePermission = await MobileNumber.hasPhonePermission;
+    if (hasPhonePermission) {
+      return true;
+    } else {
+      await MobileNumber.requestPhonePermission;
+      var isPermissionGranted = await MobileNumber.hasPhonePermission;
+      return isPermissionGranted;
+    }
+  }
+
+  void showModalErrorMessage(message) {
+    showMessageDialog(
+        isError: true,
+        bodyContent: Text(message, textAlign: TextAlign.center),
+        footerContent: Text(
+          'try_again'.tr,
+          style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+        ),
+        onClose: () {
+          onModalEscape();
+        },
+        footerBgColor: ErrorColor,
+        footerWidgetOnTap: () {
+          onModalEscape();
+        });
+  }
+
+  Future<bool> onModalEscape() async {
+    bool isCurrentSimReady = (await telephony.simState) == SimState.READY;
+    if (isCurrentSimReady) Get.back();
+    return false;
+  }
+
+  Future<bool> checkSimState() async {
+    bool isCurrentSimReady = (await telephony.simState) == SimState.READY;
+    return isCurrentSimReady;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,8 +71,11 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
       child: Scaffold(
         resizeToAvoidBottomInset: true,
         body: Container(
-          child:
-              GetBuilder<UserStatusController>(builder: (userStatusController) {
+          child: GetBuilder<UserStatusController>(initState: (_) async {
+            if (!await checkSimState()) {
+              showModalErrorMessage("Sim not present or ready!");
+            }
+          }, builder: (userStatusController) {
             return Padding(
               padding: EdgeInsets.only(
                 left: AppLeftPadding,
@@ -129,30 +179,35 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                         ? FooterButton(
                             title: 'next'.tr,
                             onPress: userStatusController.isMobileNumberValid()
-                                ? () {
-                                    userStatusController.checkUserStatus().then(
-                                      (status) async {
-                                        if (status.isSuccess) {
-                                          if (userStatusController
-                                              .shouldGoToRegistration)
-                                            Get.dialog(
-                                              ConfirmDialog(
-                                                  text:
-                                                      'Agent not registered!'),
-                                            );
-                                          //todo remove the line below in the future builds
-                                          //Get.toNamed(RouteHelper.getPinInputForRegRoute());
-                                          else {
-                                            showOperatorSelectorBottomSheet(
-                                              userStatusController,
-                                              null,
-                                            );
+                                ? () async {
+                                    var isPermitted = await _initPermissions();
+                                    if (isPermitted)
+                                      userStatusController
+                                          .checkUserStatus()
+                                          .then(
+                                        (status) async {
+                                          if (status.isSuccess) {
+                                            if (userStatusController
+                                                .shouldGoToRegistration)
+                                              Get.dialog(
+                                                ConfirmDialog(
+                                                    text:
+                                                        'Agent not registered!'),
+                                              );
+                                            //todo remove the line below in the future builds
+                                            //Get.toNamed(RouteHelper.getPinInputForRegRoute());
+                                            else {
+                                              showOperatorSelectorBottomSheet(
+                                                userStatusController,
+                                                null,
+                                              );
+                                            }
+                                          } else {
+                                            showCustomSnackBar(status.message);
                                           }
-                                        } else {
-                                          showCustomSnackBar(status.message);
-                                        }
-                                      },
-                                    );
+                                        },
+                                      );
+                                    else {}
                                   }
                                 : null,
                           )

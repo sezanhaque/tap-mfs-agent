@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
+import 'package:telephony/telephony.dart';
 
 class OtpInputScreen extends StatefulWidget {
   OtpInputScreen({Key key}) : super(key: key);
@@ -28,7 +29,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
   int _start = 20;
   bool isTimeOut = true;
   bool isSuccess = false;
-  // final telephony = Telephony.instance;
+  final telephony = Telephony.instance;
 
   TextEditingController ctrl1 = new TextEditingController();
 
@@ -61,7 +62,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
   void initState() {
     super.initState();
     startTimer();
-    // initPlatformState();
+    initPlatformState();
   }
 
   @override
@@ -71,30 +72,31 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
     _timer.cancel();
   }
 
-  // Future<void> initPlatformState() async {
-  //   // Platform messages may fail, so we use a try/catch PlatformException.
-  //   // If the widget was removed from the tree while the asynchronous platform
-  //   // message was in flight, we want to discard the reply rather than calling
-  //   // setState to update our non-existent appearance.
-  //
-  //   final bool result = await telephony.requestPhoneAndSmsPermissions;
-  //
-  //   if (result != null && result) {
-  //     telephony.listenIncomingSms(
-  //         onNewMessage: onMessage, listenInBackground: false);
-  //   }
-  // }
+  Future<void> initPlatformState() async {
+    // Platform messages may fail, so we use a try/catch PlatformException.
+    // If the widget was removed from the tree while the asynchronous platform
+    // message was in flight, we want to discard the reply rather than calling
+    // setState to update our non-existent appearance.
 
-  // onMessage(SmsMessage message) async {
-  //   try {
-  //     String formatOtp = filterOptCode(message.body);
-  //     ctrl1.text = formatOtp;
-  //   } on Exception catch (_) {
-  //     print('invalid otp');
-  //   }
-  // }
+    final bool result = await telephony.requestSmsPermissions;
+
+    if (result != null && result) {
+      telephony.listenIncomingSms(
+          onNewMessage: onMessage, listenInBackground: false);
+    }
+  }
+
+  onMessage(SmsMessage message) async {
+    try {
+      String formatOtp = filterOptCode(message.body);
+      ctrl1.text = formatOtp;
+    } on Exception catch (_) {
+      print('invalid otp');
+    }
+  }
 
   String filterOptCode(String message) {
+    return message;
     String pattern = "(|^)\\d{6}";
     RegExp regExp = new RegExp(pattern);
     if (regExp.hasMatch(message)) {
@@ -175,6 +177,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                       PinCodeTextField(
                         obscureText: false,
                         appContext: context,
+                        enabled: false,
                         length: 6,
                         // obscureText: signinController.obscurePin.value,
                         animationType: AnimationType.fade,
@@ -185,6 +188,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                           fieldWidth: (SizeConfig.screenWidth - (40 + 150)) / 4,
                           activeColor: Colors.grey.withOpacity(.5),
                           selectedColor: PrimaryColor,
+                          disabledColor: Colors.white,
                           inactiveColor: Colors.grey.withOpacity(.5),
                           inactiveFillColor: Colors.white,
                           activeFillColor: Colors.white,
