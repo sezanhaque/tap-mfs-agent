@@ -96,7 +96,6 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
   }
 
   String filterOptCode(String message) {
-    return message;
     String pattern = "(|^)\\d{6}";
     RegExp regExp = new RegExp(pattern);
     if (regExp.hasMatch(message)) {
