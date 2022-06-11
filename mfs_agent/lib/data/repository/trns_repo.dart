@@ -304,7 +304,8 @@ class TrnsRepo {
   Future<Response> REBPrepaidRetry(
       {String notificationNumber,
       String meterNumber,
-      String amount}) async {
+      String amount,
+      String pin}) async {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
@@ -313,6 +314,7 @@ class TrnsRepo {
       "meterNumber": meterNumber,
       "notificationNumber": notificationNumber,
       "billAmount": amount,
+      "pin": pin
     };
     return await apiClient.postData(AppConstants.REBPrepaidRetry, body,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});

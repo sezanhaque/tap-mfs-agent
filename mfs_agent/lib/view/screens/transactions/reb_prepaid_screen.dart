@@ -98,10 +98,12 @@ class REBPrepaidScreen extends StatelessWidget {
                               TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                         ),
                         onPressed: () {
-                          controller.REBPrepaidRetry(
-                              meterNumber: element.meterNumber,
-                              amount: element.amount,
-                              screen: this);
+                          controller.retryTransaction = true.obs;
+                          controller.sufficientBalanceCheck("REBPR");
+                          // controller.REBPrepaidRetry(
+                          //     meterNumber: element.meterNumber,
+                          //     amount: element.amount,
+                          //     screen: this);
                         },
                         style: ButtonStyle(
                           backgroundColor: MaterialStateColor.resolveWith(

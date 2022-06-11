@@ -51,6 +51,7 @@ class TrnsController extends GetxController implements GetxService {
   List<REBPrepaidServiceModel> _rebServices;
   REBPrepaidReceiptModel _rebPrepaidReceiptModel;
   REBPrepaidReceiptModel get rebPrepaidReceiptModel => rebPrepaidReceiptModel;
+  var retryTransaction = false.obs;
   List<UtilityModel> utilities = [];
   UtilityModel selectedUtility;
   CompanyModel selectedCompany;
@@ -1040,7 +1041,7 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
-  /// Submit for Polli Bidyut PrePaid
+  /// Submit for Polli Bidyut PrePaid "REBPR"
   void REBPrepaidSubmit(TrnsSubmitScreen that) async {
     // Get.to(RouteHelper.getREBPrepaidReceipt());
     // that.getSuccessDialog(this, {'trxId': 'REBPRRYJREOF5PF60752421'});
@@ -1049,11 +1050,23 @@ class TrnsController extends GetxController implements GetxService {
     that.getProcessingDialog(message: "${'making_payment'.tr}");
     update();
     // await checkBalanceAndFetchCharges();
-    Response response = await trnsRepo.REBPrepaidSubmit(
-        notificationNumber: recipientPhoneNumberController.text,
-        meterNumber: customerNumberController.text,
-        amount: amountTextController.text,
-        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+    Response response;
+
+    /// If this is a retry payment
+    if (retryTransaction == true.obs) {
+      retryTransaction = false.obs;
+      response = await trnsRepo.REBPrepaidRetry(
+          notificationNumber: recipientPhoneNumberController.text,
+          meterNumber: customerNumberController.text,
+          amount: amountTextController.text,
+          pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+    } else {
+      response = await trnsRepo.REBPrepaidSubmit(
+          notificationNumber: recipientPhoneNumberController.text,
+          meterNumber: customerNumberController.text,
+          amount: amountTextController.text,
+          pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+    }
 
     if (response.statusCode == 200) {
       var trxId = getTrxID(response.body['message'].toString());
@@ -1115,57 +1128,22 @@ class TrnsController extends GetxController implements GetxService {
     return rebPrepaidServiceList;
   }
 
-  // Retry Polli Bidyut PrePaid
-  Future<void> REBPrepaidRetry(
-      {String meterNumber, String amount, REBPrepaidScreen screen}) async {
-    if (!isLoading) {
-      isLoading = true;
-      update();
-    }
-    customerNumberController.text = meterNumber;
-    recipientPhoneNumberController.text =
-        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
-    amountTextController.text = amount;
-    sufficientBalanceCheckForREBPRRetry('REBPR');
-    _isLoading = false;
-    update();
-  }
-
-  /// Check sufficient balance for Polli Bidyut PrePaid
-  void sufficientBalanceCheckForREBPRRetry(String code) async {
-    isNextLoading = true;
-    update();
-    fetchFeesAndCharges(code).then((response) async {
-      isNextLoading = false;
-      update();
-      if (response.statusCode == 200) {
-        FeesAndChargesModel feesAndCharges =
-            new FeesAndChargesModel.fromJson(response.body);
-        if (feesAndCharges.HasSufficientBalance) {
-          Response response = await trnsRepo.REBPrepaidRetry(
-            notificationNumber: recipientPhoneNumberController.text,
-            meterNumber: customerNumberController.text,
-            amount: amountTextController.text,
-          );
-          print(response);
-        } else {
-          showSnackBar(
-              message: 'Insufficient Funds', type: SnackbarType.Failed.index);
-        }
-      } else {
-        showSnackBar(
-            message: 'Something went wrong. Try later.',
-            type: SnackbarType.Failed.index);
-      }
-    }).catchError((error) {
-      isNextLoading = false;
-      update();
-      showSnackBar(
-          message: 'Something went wrong. Try later.',
-          type: SnackbarType.Failed.index);
-      print(error);
-    });
-  }
+  // ! Retry Polli Bidyut PrePaid ❌
+  // Future<void> REBPrepaidRetry(
+  //     {String meterNumber, String amount, REBPrepaidScreen screen}) async {
+  //   if (!isLoading) {
+  //     isLoading = true;
+  //     update();
+  //   }
+  //   customerNumberController.text = meterNumber;
+  //   recipientPhoneNumberController.text =
+  //       sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+  //   amountTextController.text = amount;
+  //   retryTransaction = true.obs;
+  //   sufficientBalanceCheck("REBPR");
+  //   _isLoading = false;
+  //   update();
+  // }
 
   void sufficientBalanceCheck(String code) {
     isNextLoading = true;
