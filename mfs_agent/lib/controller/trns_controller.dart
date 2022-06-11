@@ -1126,9 +1126,45 @@ class TrnsController extends GetxController implements GetxService {
     recipientPhoneNumberController.text =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
     amountTextController.text = amount;
-    sufficientBalanceCheck('REBPR');
+    sufficientBalanceCheckForREBPRRetry('REBPR');
     _isLoading = false;
     update();
+  }
+
+  /// Check sufficient balance for Polli Bidyut PrePaid
+  void sufficientBalanceCheckForREBPRRetry(String code) async {
+    isNextLoading = true;
+    update();
+    fetchFeesAndCharges(code).then((response) async {
+      isNextLoading = false;
+      update();
+      if (response.statusCode == 200) {
+        FeesAndChargesModel feesAndCharges =
+            new FeesAndChargesModel.fromJson(response.body);
+        if (feesAndCharges.HasSufficientBalance) {
+          Response response = await trnsRepo.REBPrepaidRetry(
+            notificationNumber: recipientPhoneNumberController.text,
+            meterNumber: customerNumberController.text,
+            amount: amountTextController.text,
+          );
+          print(response);
+        } else {
+          showSnackBar(
+              message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+        }
+      } else {
+        showSnackBar(
+            message: 'Something went wrong. Try later.',
+            type: SnackbarType.Failed.index);
+      }
+    }).catchError((error) {
+      isNextLoading = false;
+      update();
+      showSnackBar(
+          message: 'Something went wrong. Try later.',
+          type: SnackbarType.Failed.index);
+      print(error);
+    });
   }
 
   void sufficientBalanceCheck(String code) {

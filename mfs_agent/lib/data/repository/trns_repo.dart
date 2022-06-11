@@ -301,18 +301,20 @@ class TrnsRepo {
   }
 
   /// Retry Polli Bidyut PrePaid
-  Future<Response> REBPrepaidRetry() async {
+  Future<Response> REBPrepaidRetry(
+      {String notificationNumber,
+      String meterNumber,
+      String amount}) async {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
     String toUserNumber = getUserMobile();
-    // var body = {
-    //   "meterNumber": meterNumber,
-    //   "notificationNumber": notificationNumber,
-    //   "billAmount": amount,
-    //   "pin": pin
-    // };
-    return await apiClient.getData(AppConstants.REBPrepaidRetry,
+    var body = {
+      "meterNumber": meterNumber,
+      "notificationNumber": notificationNumber,
+      "billAmount": amount,
+    };
+    return await apiClient.postData(AppConstants.REBPrepaidRetry, body,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
