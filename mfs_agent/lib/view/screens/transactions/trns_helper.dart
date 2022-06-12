@@ -38,7 +38,7 @@ String getTrnsAppBarTitle(
   else if (transactionType == TrnsType.REBPrepaid.index)
     return "REBPrepaid".tr;
   else if (transactionType == TrnsType.MerchantPayment.index)
-    return "merchant_payment".tr;
+    return "b2b_collection".tr;
   return overWriteTitle;
 }
 

@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 enum APP_MODE { MOCK, STAGING, PRODUCTION, UAT }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.PRODUCTION;
+  static const APP_MODE app_mode = APP_MODE.STAGING;
   static const String APP_NAME = 'trustaxiatapay Agent';
 
   static String BASE_URL = app_mode == APP_MODE.MOCK
@@ -14,8 +14,8 @@ class AppConstants {
       : app_mode == APP_MODE.STAGING
           ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING"
           : app_mode == APP_MODE.UAT
-               ? "https://api.bdkepler.com/agent_middleware-0.0.2-RELEASE"
-                : "https://api.bdkepler.com/agent_middleware-0.0.1-RELEASE";
+              ? "https://api.bdkepler.com/agent_middleware-0.0.2-RELEASE"
+              : "https://api.bdkepler.com/agent_middleware-0.0.1-RELEASE";
 
   static String TERMS_AND_CONDITIONS_URL = AppConstants
               .languages[Get.find<LocalizationController>().selectedIndex]

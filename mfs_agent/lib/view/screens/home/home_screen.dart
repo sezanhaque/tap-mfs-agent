@@ -380,7 +380,7 @@ class HomeScreen extends StatelessWidget {
                                   ((SizeConfig.screenWidth - 97) / 2) / 1.2,
                               color: GridColor2,
                               cardBodyImgPath: ImageConstants.merchant_payment,
-                              cardBodyText: 'merchant_payment'.tr,
+                              cardBodyText: 'b2b_collection'.tr,
                             ),
                           ),
                         ],

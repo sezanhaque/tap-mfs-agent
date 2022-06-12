@@ -1108,7 +1108,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             suffixIconPath: ImageConstants.PERSON,
             formControlName: 'notificationNumber',
             ctrl: controller.recipientPhoneNumberController,
-            hintText: "merchant_mobile_number".tr,
+            hintText: "b2b_collection_mobile_number".tr,
             inputFormatters: [
               FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
               // FilteringTextInputFormatter.allow(
@@ -1192,7 +1192,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           SpaceVerticalMedium(),
           Center(
             child: Text(
-              "scan_merchant_qr_code".tr,
+              "scan_b2b_collection_qr_code".tr,
               textAlign: TextAlign.center,
             ),
           ),

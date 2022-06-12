@@ -51,7 +51,6 @@ class TrnsController extends GetxController implements GetxService {
   List<REBPrepaidServiceModel> _rebServices;
   REBPrepaidReceiptModel _rebPrepaidReceiptModel;
   REBPrepaidReceiptModel get rebPrepaidReceiptModel => rebPrepaidReceiptModel;
-  var retryTransaction = false.obs;
   List<UtilityModel> utilities = [];
   UtilityModel selectedUtility;
   CompanyModel selectedCompany;
@@ -1043,30 +1042,13 @@ class TrnsController extends GetxController implements GetxService {
 
   /// Submit for Polli Bidyut PrePaid "REBPR"
   void REBPrepaidSubmit(TrnsSubmitScreen that) async {
-    // Get.to(RouteHelper.getREBPrepaidReceipt());
-    // that.getSuccessDialog(this, {'trxId': 'REBPRRYJREOF5PF60752421'});
-
-    // _isLoading = true;
     that.getProcessingDialog(message: "${'making_payment'.tr}");
     update();
-    // await checkBalanceAndFetchCharges();
-    Response response;
-
-    /// If this is a retry payment
-    if (retryTransaction == true.obs) {
-      retryTransaction = false.obs;
-      response = await trnsRepo.REBPrepaidRetry(
-          notificationNumber: recipientPhoneNumberController.text,
-          meterNumber: customerNumberController.text,
-          amount: amountTextController.text,
-          pin: base64.encode(utf8.encode(that.pinCodeController.text)));
-    } else {
-      response = await trnsRepo.REBPrepaidSubmit(
-          notificationNumber: recipientPhoneNumberController.text,
-          meterNumber: customerNumberController.text,
-          amount: amountTextController.text,
-          pin: base64.encode(utf8.encode(that.pinCodeController.text)));
-    }
+    Response response = await trnsRepo.REBPrepaidSubmit(
+        notificationNumber: recipientPhoneNumberController.text,
+        meterNumber: customerNumberController.text,
+        amount: amountTextController.text,
+        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
     if (response.statusCode == 200) {
       var trxId = getTrxID(response.body['message'].toString());
@@ -1128,22 +1110,28 @@ class TrnsController extends GetxController implements GetxService {
     return rebPrepaidServiceList;
   }
 
-  // ! Retry Polli Bidyut PrePaid ❌
-  // Future<void> REBPrepaidRetry(
-  //     {String meterNumber, String amount, REBPrepaidScreen screen}) async {
-  //   if (!isLoading) {
-  //     isLoading = true;
-  //     update();
-  //   }
-  //   customerNumberController.text = meterNumber;
-  //   recipientPhoneNumberController.text =
-  //       sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
-  //   amountTextController.text = amount;
-  //   retryTransaction = true.obs;
-  //   sufficientBalanceCheck("REBPR");
-  //   _isLoading = false;
-  //   update();
-  // }
+  /// Submit for Polli Bidyut PrePaid "REBPR"
+  void REBPrepaidRetry(REBPrepaidScreen that, String transactionId) async {
+    Response response =
+        await trnsRepo.REBPrepaidRetry(transactionId: transactionId);
+
+    if (response.statusCode == 200) {
+      var payload = response.body['message'].toString().replaceAll(';', '\n');
+      // Get.back();
+      that.getSuccessDialog(this, payload);
+    } else if (response.statusCode == 400) {
+      // Get.back();
+      that.getErrorDialog(this, response.body['message']);
+      ErrorMessage = 'something_went_wrong'.tr;
+    } else {
+      // Get.back();
+      that.getErrorDialog(this, 'something_went_wrong'.tr);
+    }
+
+    _isLoading = false;
+
+    update();
+  }
 
   void sufficientBalanceCheck(String code) {
     isNextLoading = true;
