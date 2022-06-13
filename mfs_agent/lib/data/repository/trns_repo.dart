@@ -291,18 +291,18 @@ class TrnsRepo {
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
 
     // With timeout ⏳
-    return await apiClient.postData(AppConstants.REBPrepaidSumbit, body,
-        headers: {
-          "msisdn": phonenumber,
-          'Authorization': 'Bearer $token'
-        }).timeout(const Duration(seconds: 90), onTimeout: () {
-      return Response(
-          body: jsonEncode({"message": "Request timeout"}), statusCode: 500);
-    });
+    // return await apiClient.postData(AppConstants.REBPrepaidSumbit, body,
+    //     headers: {
+    //       "msisdn": phonenumber,
+    //       'Authorization': 'Bearer $token'
+    //     }).timeout(const Duration(seconds: 90), onTimeout: () {
+    //   return Response(
+    //       body: jsonEncode({"message": "Request timeout"}), statusCode: 500);
+    // });
 
     // Without timeout
-    // return await apiClient.postData(AppConstants.REBPrepaidSumbit, body,
-    //     headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+    return await apiClient.postData(AppConstants.REBPrepaidSumbit, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
   /// Get Polli Bidyut PrePaid Pending List
@@ -321,21 +321,21 @@ class TrnsRepo {
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
 
     // With timeout ⏳
-    return await apiClient.postData(
-        AppConstants.REBPrepaidRetry + transactionId, {}, headers: {
-      "msisdn": phonenumber,
-      'Authorization': 'Bearer $token'
-    }).timeout(const Duration(seconds: 90), onTimeout: () {
-      return Response(
-          body: jsonEncode({"message": "Request timeout"}), statusCode: 500);
-    });
-
-    // Without timeout
     // return await apiClient.postData(
     //     AppConstants.REBPrepaidRetry + transactionId, {}, headers: {
     //   "msisdn": phonenumber,
     //   'Authorization': 'Bearer $token'
+    // }).timeout(const Duration(seconds: 90), onTimeout: () {
+    //   return Response(
+    //       body: jsonEncode({"message": "Request timeout"}), statusCode: 500);
     // });
+
+    // Without timeout
+    return await apiClient.postData(
+        AppConstants.REBPrepaidRetry + transactionId, {}, headers: {
+      "msisdn": phonenumber,
+      'Authorization': 'Bearer $token'
+    });
   }
 
   /// Get Polli Bidyut Prepaid Receipt

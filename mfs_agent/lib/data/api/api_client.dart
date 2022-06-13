@@ -20,7 +20,7 @@ class ApiClient extends GetConnect implements GetxService {
 
   ApiClient({@required this.appBaseUrl, @required this.sharedPreferences}) {
     baseUrl = appBaseUrl;
-    timeout = Duration(seconds: 30);
+    timeout = Duration(seconds: 120);
     token = sharedPreferences.getString(AppConstants.TOKEN);
     print('Token: $token');
     mainHeaders = {
