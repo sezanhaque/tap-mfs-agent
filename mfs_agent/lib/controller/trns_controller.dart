@@ -1112,19 +1112,21 @@ class TrnsController extends GetxController implements GetxService {
 
   /// Submit for Polli Bidyut PrePaid "REBPR"
   void REBPrepaidRetry(REBPrepaidScreen that, String transactionId) async {
+    that.getProcessingDialog(message: "${'making_payment'.tr}");
+    update();
     Response response =
         await trnsRepo.REBPrepaidRetry(transactionId: transactionId);
 
     if (response.statusCode == 200) {
       var payload = response.body['message'].toString().replaceAll(';', '\n');
-      // Get.back();
+      Get.back();
       that.getSuccessDialog(this, payload);
     } else if (response.statusCode == 400) {
-      // Get.back();
+      Get.back();
       that.getErrorDialog(this, response.body['message']);
       ErrorMessage = 'something_went_wrong'.tr;
     } else {
-      // Get.back();
+      Get.back();
       that.getErrorDialog(this, 'something_went_wrong'.tr);
     }
 
