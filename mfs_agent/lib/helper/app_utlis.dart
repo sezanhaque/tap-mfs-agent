@@ -143,7 +143,7 @@ pw.Widget REBPrepaidReceiptPDF(REBPrepaidReceiptModel model) {
               padding: pw.EdgeInsets.only(left: 10),
               alignment: pw.Alignment(-1, 0),
               child: pw.Text(
-                "billing_information".tr,
+                "Billing Information",
                 textAlign: pw.TextAlign.left,
                 style: pw.TextStyle(
                   fontSize: 70,
@@ -186,7 +186,7 @@ pw.Widget REBPrepaidReceiptPDF(REBPrepaidReceiptModel model) {
                       crossAxisAlignment: pw.CrossAxisAlignment.start,
                       children: [
                         pw.Text(
-                          "organization_name".tr,
+                          "Organization Name",
                           style: pw.TextStyle(
                             fontSize: 40,
                             color: PdfColor.fromInt(
@@ -195,7 +195,7 @@ pw.Widget REBPrepaidReceiptPDF(REBPrepaidReceiptModel model) {
                         ),
                         pw.SizedBox(height: 8),
                         pw.Text(
-                          "meter_number".tr,
+                          "Meter Number",
                           style: pw.TextStyle(
                             fontSize: 40,
                             color: PdfColor.fromInt(
@@ -204,7 +204,7 @@ pw.Widget REBPrepaidReceiptPDF(REBPrepaidReceiptModel model) {
                         ),
                         pw.SizedBox(height: 8),
                         pw.Text(
-                          "customer_name".tr,
+                          "Customer Name",
                           style: pw.TextStyle(
                             fontSize: 40,
                             color: PdfColor.fromInt(
@@ -213,7 +213,7 @@ pw.Widget REBPrepaidReceiptPDF(REBPrepaidReceiptModel model) {
                         ),
                         pw.SizedBox(height: 8),
                         pw.Text(
-                          "bill_amount".tr,
+                          "Bill Amount",
                           style: pw.TextStyle(
                             fontSize: 40,
                             color: PdfColor.fromInt(
@@ -282,7 +282,7 @@ pw.Widget REBPrepaidReceiptPDF(REBPrepaidReceiptModel model) {
               padding: pw.EdgeInsets.only(left: 10),
               alignment: pw.Alignment(-1, 0),
               child: pw.Text(
-                "payment_information".tr,
+                "Payment Information",
                 textAlign: pw.TextAlign.left,
                 style: pw.TextStyle(
                   fontSize: 70,
@@ -323,7 +323,7 @@ pw.Widget REBPrepaidReceiptPDF(REBPrepaidReceiptModel model) {
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
                       pw.Text(
-                        "payment_date".tr,
+                        "Payment Date",
                         style: pw.TextStyle(
                           fontSize: 40,
                           color: PdfColor.fromInt(
@@ -332,7 +332,7 @@ pw.Widget REBPrepaidReceiptPDF(REBPrepaidReceiptModel model) {
                       ),
                       pw.SizedBox(height: 8),
                       pw.Text(
-                        "tap_account_number".tr,
+                        "Tap Account",
                         style: pw.TextStyle(
                           fontSize: 40,
                           color: PdfColor.fromInt(
@@ -341,7 +341,7 @@ pw.Widget REBPrepaidReceiptPDF(REBPrepaidReceiptModel model) {
                       ),
                       pw.SizedBox(height: 8),
                       pw.Text(
-                        "transaction_id".tr,
+                        "Transaction ID",
                         style: pw.TextStyle(
                           fontSize: 40,
                           color: PdfColor.fromInt(
@@ -350,7 +350,7 @@ pw.Widget REBPrepaidReceiptPDF(REBPrepaidReceiptModel model) {
                       ),
                       pw.SizedBox(height: 8),
                       pw.Text(
-                        "token".tr,
+                        "Token",
                         style: pw.TextStyle(
                           fontSize: 40,
                           color: PdfColor.fromInt(
@@ -359,7 +359,7 @@ pw.Widget REBPrepaidReceiptPDF(REBPrepaidReceiptModel model) {
                       ),
                       pw.SizedBox(height: 8),
                       pw.Text(
-                        "sequence_number".tr,
+                        "Sequence Number",
                         style: pw.TextStyle(
                           fontSize: 40,
                           color: PdfColor.fromInt(
