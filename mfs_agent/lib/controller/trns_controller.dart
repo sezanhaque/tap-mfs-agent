@@ -255,9 +255,7 @@ class TrnsController extends GetxController implements GetxService {
     //   transactionType = selectedCompany.code;
     // }
     var actions = [trnsRepo.balanceCheck()];
-    if (transactionType == 'DESCO') {
-      actions.add(fetchDESCOFeesAndCharges(transactionType));
-    } else if (transactionType != '') {
+    if (transactionType != '') {
       actions.add(fetchFeesAndCharges(transactionType));
     }
     List<Response> responses = await Future.wait(actions);
@@ -425,15 +423,6 @@ class TrnsController extends GetxController implements GetxService {
         ToUserNumber: recipientPhoneNumberController.text,
         TransactionType: code,
         Amount: amountTextController.text == ''
-            ? null
-            : double.parse(amountTextController.text));
-  }
-
-  Future<Response> fetchDESCOFeesAndCharges(code) {
-    return trnsRepo.fetchDESCOFeesAndCharges(
-        toUserNumber: recipientPhoneNumberController.text,
-        transactionType: code,
-        amount: amountTextController.text == ''
             ? null
             : double.parse(amountTextController.text));
   }

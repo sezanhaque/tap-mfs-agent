@@ -512,26 +512,6 @@ class TrnsRepo {
     return await apiClient.postData(AppConstants.GETFEESANDCHARGES, body,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
-  Future<Response> fetchDESCOFeesAndCharges(
-      {
-      String fromUserNumber = null,
-      String toUserNumber,
-      String transactionType,
-      double amount}) async {
-    String token = sharedPreferences.getString(AppConstants.TOKEN);
-    String phonenumber =
-        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
-
-    var body = {
-      "fromUserNumber": fromUserNumber == null ? phonenumber : fromUserNumber,
-      "toUserNumber": toUserNumber,
-      "transactionType": transactionType,
-      "amount": amount
-    };
-
-    return await apiClient.postData(AppConstants.GET_DESCO_FEES_AND_CHARGES, body,
-        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
-  }
 
   /// Get Merchant info using QR Code
   Future<http.Response> getMerchantInfoFromQRCode(
