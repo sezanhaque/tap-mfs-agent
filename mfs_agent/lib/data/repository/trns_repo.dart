@@ -197,11 +197,12 @@ class TrnsRepo {
   }
 
   Future<Response> descoPostpaidSubmit(
-      {String notificationNumber, String billNumber, String pin}) async {
+      {String notificationNumber, String billNumber, String pin, String transactionId}) async {
     var body = {
       "billNumber": billNumber,
       "notificationNumber": notificationNumber,
-      "pin": pin
+      "pin": pin,
+      "transactionId": transactionId
     };
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
@@ -509,6 +510,26 @@ class TrnsRepo {
     };
 
     return await apiClient.postData(AppConstants.GETFEESANDCHARGES, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+  Future<Response> fetchDESCOFeesAndCharges(
+      {
+      String fromUserNumber = null,
+      String toUserNumber,
+      String transactionType,
+      double amount}) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+
+    var body = {
+      "fromUserNumber": fromUserNumber == null ? phonenumber : fromUserNumber,
+      "toUserNumber": toUserNumber,
+      "transactionType": transactionType,
+      "amount": amount
+    };
+
+    return await apiClient.postData(AppConstants.GET_DESCO_FEES_AND_CHARGES, body,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 

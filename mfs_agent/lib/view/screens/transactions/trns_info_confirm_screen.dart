@@ -150,7 +150,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
   }
 
   Widget DESCOPreSummaryInfo(TrnsController controller) {
-    if (controller.billBreakdown == '') return SizedBox.shrink();
+    if (controller.billBreakdown == null || controller.billBreakdown == '') return SizedBox.shrink();
     List parts = controller.billBreakdown.trim().split(';');
     return Column(
       children: [

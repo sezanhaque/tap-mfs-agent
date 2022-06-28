@@ -135,9 +135,9 @@ class AppConstants {
   static const String INSURANCE_PAYMENT = "/insurancePayment";
   static const String B2b_REFUND = "/p2p";
   static const String DPDCBILL_CHECK = "/dpdc_bill";
-  static const String DESCOPostPaidBILL_CHECK = "/desco_bill";
+  static const String DESCOPostPaidBILL_CHECK = "/desco_postpaid_bill";
   static const String NESCOPostPaidBILL_CHECK = "/nesco_bill";
-  static const String DESCOPostPaidSumbit = "/desco_postpaid";
+  static const String DESCOPostPaidSumbit = "/desco_postpaid_pay";
   static const String DESCOPrePaidSumbit = "/desco_prepaid";
   static const String NESCOPrePaidSumbit = "/nesco_prepaid";
   static const String DPDCPostPaidSumbit = "/dpdc_pay";
@@ -153,6 +153,8 @@ class AppConstants {
   static const String EKPAY_PAYMENT = "/ekpay_payment";
   static const String GETFEESANDCHARGES =
       "/GetFeesAndChargesWithCommissionDetail";
+  static const String GET_DESCO_FEES_AND_CHARGES =
+      "/fee_charge";
   static const String MERCHANT_PAYMENT = "/merchant_payment";
 
   static const String MINI_STATEMENT = "/mini_statement";

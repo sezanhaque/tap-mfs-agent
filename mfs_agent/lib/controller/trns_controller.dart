@@ -255,7 +255,9 @@ class TrnsController extends GetxController implements GetxService {
     //   transactionType = selectedCompany.code;
     // }
     var actions = [trnsRepo.balanceCheck()];
-    if (transactionType != '') {
+    if (transactionType == 'DESCO') {
+      actions.add(fetchDESCOFeesAndCharges(transactionType));
+    } else if (transactionType != '') {
       actions.add(fetchFeesAndCharges(transactionType));
     }
     List<Response> responses = await Future.wait(actions);
@@ -423,6 +425,15 @@ class TrnsController extends GetxController implements GetxService {
         ToUserNumber: recipientPhoneNumberController.text,
         TransactionType: code,
         Amount: amountTextController.text == ''
+            ? null
+            : double.parse(amountTextController.text));
+  }
+
+  Future<Response> fetchDESCOFeesAndCharges(code) {
+    return trnsRepo.fetchDESCOFeesAndCharges(
+        toUserNumber: recipientPhoneNumberController.text,
+        transactionType: code,
+        amount: amountTextController.text == ''
             ? null
             : double.parse(amountTextController.text));
   }
@@ -722,7 +733,9 @@ class TrnsController extends GetxController implements GetxService {
     Response response = await trnsRepo.descoPostpaidSubmit(
         notificationNumber: recipientPhoneNumberController.text,
         billNumber: customerNumberController.text,
-        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+        pin: base64.encode(utf8.encode(that.pinCodeController.text)),
+    transactionId: billTransactionId
+    );
 
     if (response.statusCode == 200) {
       var trxId = getTrxID(response.body['message'].toString());
@@ -1355,7 +1368,8 @@ class TrnsController extends GetxController implements GetxService {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
         DPDCBillCheck();
-      } else if (Get.parameters['trnsType'] ==
+      }
+      else if (Get.parameters['trnsType'] ==
           TrnsType.DESCOPrePaid.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
@@ -1587,6 +1601,8 @@ class TrnsController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       if (double.parse(response.body["billAmount"]) > 0) {
         amountTextController.text = (response.body["billAmount"]);
+        billTransactionId = response.body['transactionId'];
+
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
             int.parse(Get.parameters['trnsType'])));
       } else {
