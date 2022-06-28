@@ -723,6 +723,7 @@ class TrnsController extends GetxController implements GetxService {
         notificationNumber: recipientPhoneNumberController.text,
         billNumber: customerNumberController.text,
         pin: base64.encode(utf8.encode(that.pinCodeController.text)),
+        billAmount: amountTextController.text,
     transactionId: billTransactionId
     );
 

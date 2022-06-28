@@ -197,11 +197,12 @@ class TrnsRepo {
   }
 
   Future<Response> descoPostpaidSubmit(
-      {String notificationNumber, String billNumber, String pin, String transactionId}) async {
+      {String notificationNumber, String billNumber, String pin, String transactionId, billAmount}) async {
     var body = {
       "billNumber": billNumber,
       "notificationNumber": notificationNumber,
       "pin": pin,
+      'billAmount': billAmount,
       "transactionId": transactionId
     };
     String token = sharedPreferences.getString(AppConstants.TOKEN);
