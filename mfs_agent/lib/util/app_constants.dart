@@ -154,6 +154,7 @@ class AppConstants {
   static const String REBPrepaidPendingList = "/reb_pending_list";
   static const String REBPrepaidRetry = "/reb_prepaid_retry?transactionId=";
   static const String REBPrepaidReceipt = "/reb_details?transactionId=";
+  static const String StatementReceipt = "/receipt_get_details";
   static const String EKPAY_BILL = "/ekpay_bill";
   static const String EKPAY_PAYMENT = "/ekpay_payment";
   static const String GETFEESANDCHARGES =
@@ -161,6 +162,7 @@ class AppConstants {
   static const String MERCHANT_PAYMENT = "/merchant_payment";
 
   static const String MINI_STATEMENT = "/mini_statement";
+  static const String GET_RECEIPT_CONFIG_DATA = "/receipt_get_config_data";
 
   static const String FIRST_REG_DONE = "first_reg_done";
 

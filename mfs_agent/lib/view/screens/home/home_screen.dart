@@ -23,10 +23,10 @@ import 'package:pdf/widgets.dart' as pw;
 
 class HomeScreen extends StatelessWidget {
   //bool showBalance = false;
-  generatePdf() async {
-    pw.Widget pdfcontent = pw.Text('content');
-    generateReceiptPdf(pdfcontent);
-  }
+  // generatePdf() async {
+  //   pw.Widget pdfcontent = pw.Text('content');
+  //   generateReceiptPdf(pdfcontent);
+  // }
 
   @override
   Widget build(BuildContext context) {
