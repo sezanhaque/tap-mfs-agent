@@ -55,6 +55,8 @@ class TrnsController extends GetxController implements GetxService {
   List<UtilityModel> utilities = [];
   UtilityModel selectedUtility;
   CompanyModel selectedCompany;
+  String institutionBillMonth = "";
+  Map<String, String> billMonths = {};
   int noOfMonths;
   bool _isLoading = false;
   bool _isNextLoading = false;
@@ -181,6 +183,8 @@ class TrnsController extends GetxController implements GetxService {
     ekPayTransactionId = "";
     ekPayMobileNumberController.text = "";
     DPDCPostPaidBillMonth = "";
+    institutionBillMonth = "";
+    billMonths = {};
     // _rebServices = [];
   }
   //
@@ -1489,7 +1493,7 @@ class TrnsController extends GetxController implements GetxService {
           Get.parameters['trnsType'] == TrnsType.WASAKE.index.toString() ||
           Get.parameters['trnsType'] == TrnsType.BAKHRE.index.toString() ||
           Get.parameters['trnsType'] == TrnsType.WZPDCE.index.toString() ||
-          Get.parameters['trnsType'] == TrnsType.JALGE.index.toString() ||
+          Get.parameters['trnsType'] == TrnsType.JGTDSL.index.toString() ||
           Get.parameters['trnsType'] == TrnsType.PASGE.index.toString() ||
           Get.parameters['trnsType'] == TrnsType.LNTXE.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
@@ -1504,10 +1508,10 @@ class TrnsController extends GetxController implements GetxService {
   Future<ResponseModel> InstitutionBillCheck() async {
     isNextLoading = true;
     update();
-    billingMonthController.text = DPDCPostPaidBillMonth;
+    billingMonthController.text = institutionBillMonth;
     Response response = await trnsRepo.InstitutionDueFetch(
         regNo: recipientPhoneNumberController.text,
-        billDate: noOfMonths.toString(),
+        billDate: institutionBillMonth,
         institutionCode: selectedCompany.code);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
@@ -1546,12 +1550,8 @@ class TrnsController extends GetxController implements GetxService {
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
                 ),
                 Text(
-                  'Short Name: ${recipientShortName.text}',
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                ),
-                Text(
-                  'Number of Months: ${noOfMonths.toString()}',
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                  'bill_month'.tr + ' : ${billMonths[institutionBillMonth]}',
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
               ],
             ),
@@ -1639,7 +1639,7 @@ class TrnsController extends GetxController implements GetxService {
                 ),
                 Text(
                   // 'Bill Month: ${AppConstants.Months[now.month - 1]} ${now.year}',
-                  'Bill Month: ${DPDCPostPaidBillMonth}',
+                  'bill_month'.tr + ': ${billMonths[DPDCPostPaidBillMonth]}',
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
                 ),
               ],
@@ -1803,7 +1803,6 @@ class TrnsController extends GetxController implements GetxService {
 
   void nextPageFromCompanies() {
     isLoading = false;
-    resetCompanyValues();
     Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
         int.parse(Get.parameters['trnsType'])));
   }
@@ -1989,5 +1988,10 @@ class TrnsController extends GetxController implements GetxService {
   /// This function is called to get DPDC Post Paid Bill Months
   List<DropdownMenuItem<String>> getDPDCBillMonths() {
     return trnsRepo.getDPDCBillMonths();
+  }
+
+  /// This function is called to get Bill Months
+  List<DropdownMenuItem<String>> getBillMonths() {
+    return trnsRepo.getBillMonths();
   }
 }

@@ -76,7 +76,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.JGTDSL.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       contents = companyHeaderInfo(controller);
@@ -101,17 +101,28 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Student ID: ${controller.recipientPhoneNumberController.text}',
+                  'student_id'.tr +
+                      ' : ${controller.recipientPhoneNumberController.text}',
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
-                Text(
-                  'Short Name: ${controller.recipientShortName.text}',
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                ),
-                Text(
-                  'Number of Months: ${controller.noOfMonths.toString()}',
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                ),
+                if (controller.selectedCompany.flow == 2) ...[
+                  Text(
+                    'bill_month'.tr +
+                        ' : ${controller.billMonths[controller.institutionBillMonth]}',
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
+                ] else ...[
+                  Text(
+                    'short_name'.tr +
+                        ' : ${controller.recipientShortName.text}',
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
+                  Text(
+                    'number_of_months'.tr +
+                        ' : ${controller.noOfMonths.toString()}',
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
+                ]
               ],
             ),
           ),
@@ -401,7 +412,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
   }
 
   /// Billing Info for Jalalabad Gas Summary
-  List<Widget> JALGESummary(TrnsController controller) {
+  List<Widget> JGTDSLSummary(TrnsController controller) {
     return [
       Text(
         "account_number".tr + ": ${controller.customerNumberController.text}",
@@ -514,8 +525,8 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                     TrnsType.WASAKE.index)
                   ...WASASummary(controller)
                 else if (int.parse(Get.parameters['trnsType']) ==
-                    TrnsType.JALGE.index)
-                  ...JALGESummary(controller)
+                    TrnsType.JGTDSL.index)
+                  ...JGTDSLSummary(controller)
                 else if (int.parse(Get.parameters['trnsType']) ==
                     TrnsType.PASGE.index)
                   ...PASGESummary(controller)
@@ -621,7 +632,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.JGTDSL.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       contents = EkPaySummaryInfo(controller);
@@ -694,7 +705,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
             int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index ||
             int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.JGTDSL.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       sufficientBalanceCheck(TrnsType

@@ -1,4 +1,5 @@
 import 'package:agentapp/controller/localization_controller.dart';
+import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/date_time_util.dart';
@@ -748,27 +749,88 @@ class TrnsRepo {
   }
 
   /// This function is called to get DPDC Post Paid Bill Months
+  /// From previous 6 months to current month to next 6 months
   List<DropdownMenuItem<String>> getDPDCBillMonths() {
-    List<String> monthList = [];
-    for (int i = -6; i < 6; i++) {
+    // List<String> monthList = [];
+    for (int i = -5; i < 7; i++) {
       var month = DateTime.now().month + i;
       var year;
-      if (month < 0) {
+      if (month < 1) {
         month = 12 + DateTime.now().month + i;
         year = DateTime.now().year - 1;
+      } else if (month > 12) {
+        month = month - 12;
+        year = DateTime.now().year + 1;
       } else {
         year = DateTime.now().year;
       }
-      monthList.add(DateTimeUtil.months[month] + " " + year.toString());
+      String monthCode = (month).toString();
+      if (monthCode.length == 1) monthCode = "0" + monthCode;
+      Get.find<TrnsController>().billMonths.addEntries([
+        MapEntry(year.toString() + monthCode,
+            DateTimeUtil.months[month - 1] + " " + year.toString())
+      ]);
+      // monthList.add(DateTimeUtil.months[month - 1] + " " + year.toString());
     }
+    return Map<String, String>.from(Get.find<TrnsController>().billMonths)
+        .entries
+        .map((entry) {
+      return DropdownMenuItem<String>(
+        value: entry.key,
+        child: Text(
+          entry.value.toString(),
+          style: TextStyle(color: Colors.black),
+        ),
+      );
+    }).toList();
 
-    return List<DropdownMenuItem<String>>.from(
-        monthList.map((item) => DropdownMenuItem<String>(
-              value: item.toString(),
-              child: Text(
-                item.toString(),
-                style: TextStyle(color: Colors.black),
-              ),
-            )));
+    // return List<DropdownMenuItem<String>>.from(
+    //     monthList.map((item) => DropdownMenuItem<String>(
+    //           value: item.toString(),
+    //           child: Text(
+    //             item.toString(),
+    //             style: TextStyle(color: Colors.black),
+    //           ),
+    //         )));
+  }
+
+  /// This function is called to get Bill Months
+  /// From previous 6 months to current month to next 6 months
+  List<DropdownMenuItem<String>> getBillMonths() {
+    for (int i = -5; i < 7; i++) {
+      var month = DateTime.now().month + i;
+      var year;
+      if (month < 1) {
+        month = 12 + DateTime.now().month + i;
+        year = DateTime.now().year - 1;
+      } else if (month > 12) {
+        month = month - 12;
+        year = DateTime.now().year + 1;
+      } else {
+        year = DateTime.now().year;
+      }
+      String monthCode = (month).toString();
+
+      if (monthCode.length == 1) monthCode = "0" + monthCode;
+      Get.find<TrnsController>().billMonths.addEntries([
+        MapEntry(monthCode + year.toString(),
+            DateTimeUtil.months[month - 1] + " " + year.toString())
+      ]);
+    }
+    // Get.find<TrnsController>().billMonths.forEach((key, value) {
+    //   print("Key: $key, Value: $value");
+    // });
+
+    return Map<String, String>.from(Get.find<TrnsController>().billMonths)
+        .entries
+        .map((entry) {
+      return DropdownMenuItem<String>(
+        value: entry.key,
+        child: Text(
+          entry.value.toString(),
+          style: TextStyle(color: Colors.black),
+        ),
+      );
+    }).toList();
   }
 }

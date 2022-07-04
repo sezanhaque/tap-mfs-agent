@@ -24,7 +24,7 @@ class CompanyModel {
         ? json['iconSource']
         : AppConstants.FEES_BILLER_ICON_SOURCE + json['iconSource'];
     code = json['code'];
-    flow = random(1, 3);
+    flow = json['flow'];
   }
 
   Map<String, dynamic> toJson() {

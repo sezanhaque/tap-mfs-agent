@@ -19,7 +19,7 @@ List<String> ImplementedBills = [
   "গ্যাস",
   "BAKHRE",
   "WZPDCE",
-  "JALGE",
+  "JGTDSL",
   "PASGE",
   "LNTXE"
 ];
