@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
+import 'package:agentapp/data/model/response/statement_receipt_data_model.dart';
 import 'package:agentapp/data/repository/statement_repo.dart';
 import 'package:agentapp/data/repository/trns_repo.dart';
 import 'package:agentapp/helper/app_utlis.dart';
@@ -15,6 +16,7 @@ class StatementController extends GetxController implements GetxService {
   StatementController({@required this.statementRepo});
   String ErrorMessage = "";
   REBPrepaidReceiptModel _rebPrepaidReceiptModel;
+  StatementReceiptDataModel _statementReceiptDataModel;
   bool _isLoading = false;
   bool get isLoading => _isLoading;
   set isLoading(bool val) {
@@ -27,9 +29,25 @@ class StatementController extends GetxController implements GetxService {
     return statementRepo.getStatementData();
   }
 
+  /// Get the implemented receipt config data
+  Future<Response> getReceiptConfigData() async {
+    return statementRepo.getReceiptConfigData();
+  }
+
+  /// Generate REBPR PDF
   generateREBPrepaidPdf(REBPrepaidReceiptModel model) async {
     pw.Widget pdfcontent = REBPrepaidReceiptPDF(model);
-    generateReceiptPdf(pdfcontent);
+    Map statementDetails = {
+      "code": "REBPR",
+    };
+    generateReceiptPdf(pdfcontent, statementDetails);
+  }
+
+  /// Generate Statement PDF
+  generateStatementPdf(
+      StatementReceiptDataModel model, Map statementDetails) async {
+    pw.Widget pdfcontent = StatementReceiptPDF(model);
+    generateReceiptPdf(pdfcontent, statementDetails);
   }
 
   /// Get Polli Bidyut Prepaid Receipt
@@ -42,6 +60,31 @@ class StatementController extends GetxController implements GetxService {
       ErrorMessage = '';
       _rebPrepaidReceiptModel = REBPrepaidReceiptModel.fromJson(response.body);
       generateREBPrepaidPdf(_rebPrepaidReceiptModel);
+    } else {
+      Get.back();
+      var errorMessage = jsonDecode(response.body['message']);
+      that.getErrorDialog(this, '${errorMessage['message']}');
+    }
+    _isLoading = false;
+    update();
+  }
+
+  /// Get Statement Receipt
+  void StatementReceipt(
+      {StatementPage that, String code, String txCode}) async {
+    that.getProcessingDialog();
+    update();
+    Response response =
+        await statementRepo.StatementReceipt(code: code, txCode: txCode);
+    if (response.statusCode == 200) {
+      Get.back();
+      ErrorMessage = '';
+      _statementReceiptDataModel =
+          StatementReceiptDataModel.fromJson(response.body);
+      Map statementDetails = {
+        "logo": _statementReceiptDataModel.logo,
+      };
+      generateStatementPdf(_statementReceiptDataModel, statementDetails);
     } else {
       Get.back();
       var errorMessage = jsonDecode(response.body['message']);

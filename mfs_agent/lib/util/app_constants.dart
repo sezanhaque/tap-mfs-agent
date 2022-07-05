@@ -31,6 +31,9 @@ class AppConstants {
 
   static String APP_DOMAIN = "https://api.bdkepler.com/";
 
+  static String FEES_BILLER_ICON_SOURCE =
+      "https://api.bdkepler.com/images/biller-icon/";
+
   static const String REG_USER_PRESENCE_CHECK_URI =
       "/user_presence?userNumber=";
   static const String GENERATE_OTP_URI = "/generate-otp";
@@ -127,11 +130,13 @@ class AppConstants {
   static const String SIGN_OUT = "signOut";
 
   //bill apis
-  static const String GET_INSTITUTIONS = "/getInstitution";
+  static const String GET_INSTITUTIONS = "/getInstitution/v2";
   static const String GET_UTILITIES = "/getUtility";
   static const String GET_INSURANCE_COMPANIES = "/getInsurance";
   static const String CASH_IN = "/cash-in";
   static const String TUITION_PAYMENT = "/tuitionPayment";
+  static const String MAKE_TUITION_PAYMENT = "/make_tuition_payment";
+  static const String FETCH_TUITION_DETAILS = "/fetch_tuition_details";
   static const String INSURANCE_PAYMENT = "/insurancePayment";
   static const String B2b_REFUND = "/p2p";
   static const String DPDCBILL_CHECK = "/dpdc_bill";
@@ -149,6 +154,7 @@ class AppConstants {
   static const String REBPrepaidPendingList = "/reb_pending_list";
   static const String REBPrepaidRetry = "/reb_prepaid_retry?transactionId=";
   static const String REBPrepaidReceipt = "/reb_details?transactionId=";
+  static const String StatementReceipt = "/receipt_get_details";
   static const String EKPAY_BILL = "/ekpay_bill";
   static const String EKPAY_PAYMENT = "/ekpay_payment";
   static const String GETFEESANDCHARGES =
@@ -158,6 +164,7 @@ class AppConstants {
   static const String MERCHANT_PAYMENT = "/merchant_payment";
 
   static const String MINI_STATEMENT = "/mini_statement";
+  static const String GET_RECEIPT_CONFIG_DATA = "/receipt_get_config_data";
 
   static const String FIRST_REG_DONE = "first_reg_done";
 

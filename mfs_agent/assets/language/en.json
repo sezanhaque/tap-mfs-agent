@@ -164,6 +164,7 @@
   "transaction_summary": "Transaction Summary",
   "total_transaction": "সর্বমোট \nনিবন্ধন",
   "total_amount": "Total Amount",
+  "total": "Total",
   "net_amount": "Net Amount",
   "reg_info": "Acquisition Details",
   "rest_of_the_reg": "রেজিস্ট্রেশনের বাকি ধাপ",
@@ -244,7 +245,7 @@
   "b2b_collection": "B2B Collection",
   "b2b_collection_mobile_number": "B2B Mobile Number",
   "top_up": "Top Up",
-  "merchant_payment": "Merchant Payment",
+  "merchant_payment": "B2B Collection",
   "request_cash": "Request Cash",
   "refund": "Refund",
   "request_emoney": "Request E-Money",
@@ -294,6 +295,8 @@
   "pending_bills": "Pending Bills",
   "bill_status": "Bill Status",
   "due_amount": "Due Amount",
+  "due_date": "Due Date",
+  "late_fee": "Late Fee",
   "recent_bill": "Recent Bills",
   "meter_number": "Meter Number",
   "meter_no": "Meter No",
@@ -322,6 +325,7 @@
   "payment_date": "Payment Date",
   "tap_account_number": "tap Account",
   "token": "Token",
+  "token_number": "Token",
   "sequence_number": "Sequence Number",
 
   "no_internet": "No Internet!",
@@ -333,6 +337,7 @@
 
   "invalid_nid_number": "Invalid NID number",
   "invalid_dpdc_details": "Invalid DPDC bill details",
+  "invalid_institution_details": "Invalid Institution bill details",
 
   "WASADE": "Dhaka Wasa",
   "WASAKE": "Khulna Wasa",

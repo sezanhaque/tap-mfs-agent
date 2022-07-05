@@ -156,7 +156,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             TrnsType.WASADE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index)) {
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.JGTDSL.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index)) {
       contents = companyHeaderInfo(controller);
     }
     return Row(
@@ -379,30 +381,61 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             hintText: "student_id".tr,
           ),
           SpaceVerticalMedium(),
-          ShadowedTextField(
-            formKey: controller.formKey,
-            //inputFormatters: [BlacklistingTextInputFormatter(RegExp(r'\s'))],
-            isError: controller.checkFieldHasError('recipientShortName'),
-            formControlName: 'recipientShortName',
-            keyboardType: TextInputType.text,
-            validator: (value) {
-              if (value == null || value.trim() == "")
-                return "required".tr;
-              else
-                return null;
-            },
-            ctrl: controller.recipientShortName,
-            hintText: "short_name".tr,
-          ),
-          SpaceVerticalMedium(),
-          ShadowedCounterField(
-            titleText: 'number_of_months'.tr,
-            minValue: 1,
-            value: controller.noOfMonths,
-            onChange: (int value) {
-              controller.noOfMonths = value;
-            },
-          )
+          // If institution flow is 2, then show this field
+          if (controller.selectedCompany.flow == 2) ...[
+            ShadowedDropDownField(
+              value: controller.institutionBillMonth == ''
+                  ? null
+                  : controller.institutionBillMonth,
+              validator: FormBuilderValidators.required(context,
+                  errorText: "required".tr),
+              onChange: (value) {
+                // print(controller.getBillMonths());
+                controller.institutionBillMonth = value;
+
+                if (controller.formKey.currentState
+                    .fields['serviceTypeSelector'].hasError) {
+                  controller.formKey.currentState.fields['serviceTypeSelector']
+                      .reset();
+                  controller.formKey.currentState.fields['serviceTypeSelector']
+                      .didChange(value);
+                  controller.update();
+                }
+              },
+              formControlName: 'serviceTypeSelector',
+              list: controller.getBillMonths(),
+              hintText: 'bill_month'.tr,
+              keyboardType: TextInputType.name,
+            ),
+          ]
+
+          // If institution flow is not 2, then show this field
+          else ...[
+            ShadowedTextField(
+              formKey: controller.formKey,
+              //inputFormatters: [BlacklistingTextInputFormatter(RegExp(r'\s'))],
+              isError: controller.checkFieldHasError('recipientShortName'),
+              formControlName: 'recipientShortName',
+              keyboardType: TextInputType.text,
+              validator: (value) {
+                if (value == null || value.trim() == "")
+                  return "required".tr;
+                else
+                  return null;
+              },
+              ctrl: controller.recipientShortName,
+              hintText: "short_name".tr,
+            ),
+            SpaceVerticalMedium(),
+            ShadowedCounterField(
+              titleText: 'number_of_months'.tr,
+              minValue: 1,
+              value: controller.noOfMonths,
+              onChange: (int value) {
+                controller.noOfMonths = value;
+              },
+            )
+          ]
         ],
       );
   Widget insuranceFormFields(TrnsController controller, context) => Column(
@@ -553,6 +586,30 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             },
             ctrl: controller.locationCodeController,
             hintText: "location_code".tr,
+          ),
+          SpaceVerticalMedium(),
+          ShadowedDropDownField(
+            value: controller.DPDCPostPaidBillMonth == ''
+                ? null
+                : controller.DPDCPostPaidBillMonth,
+            validator: FormBuilderValidators.required(context,
+                errorText: "required".tr),
+            onChange: (value) {
+              controller.DPDCPostPaidBillMonth = value;
+
+              if (controller.formKey.currentState.fields['serviceTypeSelector']
+                  .hasError) {
+                controller.formKey.currentState.fields['serviceTypeSelector']
+                    .reset();
+                controller.formKey.currentState.fields['serviceTypeSelector']
+                    .didChange(value);
+                controller.update();
+              }
+            },
+            formControlName: 'serviceTypeSelector',
+            list: controller.getDPDCBillMonths(),
+            hintText: 'bill_month'.tr,
+            keyboardType: TextInputType.name,
           ),
           SpaceVerticalMedium(),
           LayoutBuilder(
@@ -1207,41 +1264,103 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           SpaceVerticalMedium(),
 
           /// Meter Number Text Field
-          ShadowedTextField(
-            formKey: controller.formKey,
-            keyboardType: TextInputType.text,
-            formControlName: 'meterNumber',
-            ctrl: controller.customerNumberController,
-            hintText: int.parse(Get.parameters['trnsType']) ==
-                    TrnsType.BAKHRE.index
-                ? "customer_online_code".tr
-                : int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index
-                    ? "account_number".tr
-                    : "bill_number".tr,
-            onChange: (val) {
-              controller.customerNumberController.value = TextEditingValue(
-                  text: val,
-                  selection: TextSelection(
-                      baseOffset: val.length, extentOffset: val.length));
-              if (controller
-                  .formKey.currentState.fields['meterNumber'].hasError) {
-                controller.formKey.currentState.fields['meterNumber'].reset();
-                controller.update();
-              }
-            },
-            validator: (value) {
-              if (value == null || value.trim() == "")
-                return "required".tr;
-              else
-                return null;
-            },
-          ),
+          if (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index ||
+              int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index ||
+              int.parse(Get.parameters['trnsType']) == TrnsType.JGTDSL.index ||
+              int.parse(Get.parameters['trnsType']) ==
+                  TrnsType.PASGE.index) ...[
+            ShadowedTextField(
+              formKey: controller.formKey,
+              keyboardType: TextInputType.text,
+              formControlName: 'meterNumber',
+              ctrl: controller.customerNumberController,
+              hintText: "account_number".tr,
+              onChange: (val) {
+                controller.customerNumberController.value = TextEditingValue(
+                    text: val,
+                    selection: TextSelection(
+                        baseOffset: val.length, extentOffset: val.length));
+                if (controller
+                    .formKey.currentState.fields['meterNumber'].hasError) {
+                  controller.formKey.currentState.fields['meterNumber'].reset();
+                  controller.update();
+                }
+              },
+              validator: (value) {
+                if (value == null || value.trim() == "")
+                  return "required".tr;
+                else
+                  return null;
+              },
+            ),
+          ]
+          // Land Tax Token Number input field
+          else if (int.parse(Get.parameters['trnsType']) ==
+              TrnsType.LNTXE.index) ...[
+            ShadowedTextField(
+              formKey: controller.formKey,
+              keyboardType: TextInputType.text,
+              formControlName: 'meterNumber',
+              ctrl: controller.customerNumberController,
+              hintText: "token_number".tr,
+              onChange: (val) {
+                controller.customerNumberController.value = TextEditingValue(
+                    text: val,
+                    selection: TextSelection(
+                        baseOffset: val.length, extentOffset: val.length));
+                if (controller
+                    .formKey.currentState.fields['meterNumber'].hasError) {
+                  controller.formKey.currentState.fields['meterNumber'].reset();
+                  controller.update();
+                }
+              },
+              validator: (value) {
+                if (value == null || value.trim() == "")
+                  return "required".tr;
+                else
+                  return null;
+              },
+            ),
+          ]
+          // Bill Number input field
+          else ...[
+            ShadowedTextField(
+              formKey: controller.formKey,
+              keyboardType: TextInputType.text,
+              formControlName: 'meterNumber',
+              ctrl: controller.customerNumberController,
+              hintText: "bill_number".tr,
+              onChange: (val) {
+                controller.customerNumberController.value = TextEditingValue(
+                    text: val,
+                    selection: TextSelection(
+                        baseOffset: val.length, extentOffset: val.length));
+                if (controller
+                    .formKey.currentState.fields['meterNumber'].hasError) {
+                  controller.formKey.currentState.fields['meterNumber'].reset();
+                  controller.update();
+                }
+              },
+              validator: (value) {
+                if (value == null || value.trim() == "")
+                  return "required".tr;
+                else
+                  return null;
+              },
+            ),
+          ],
+
           SpaceVerticalMedium(),
 
-          /// If TrnsType is Bakhrabad Gas (BAKHRE) then show Mobile Number field
-          /// Mobile Number Text Field
-          if (int.parse(Get.parameters['trnsType']) ==
-              TrnsType.BAKHRE.index) ...[
+          /// If TrnsType is Bakhrabad Gas (BAKHRE) /
+          /// Jalalabad Gas (JGTDSL) / Pacschimanchal Gas (PASGE)
+          /// then show Mobile Number text field
+          if ((int.parse(Get.parameters['trnsType']) ==
+                  TrnsType.BAKHRE.index) ||
+              (int.parse(Get.parameters['trnsType']) ==
+                  TrnsType.JGTDSL.index) ||
+              (int.parse(Get.parameters['trnsType']) ==
+                  TrnsType.PASGE.index)) ...[
             ShadowedTextField(
               formControlName: 'mobileNumberInput',
               maxLength: 11,
@@ -1411,7 +1530,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             TrnsType.WASADE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index)) {
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.JGTDSL.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       return EkPayFormFields(controller, context);
     } else
       SizedBox.shrink();
@@ -1486,6 +1608,15 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           TrnsType.WZPDCE.index) {
         controller.selectedEkPayBillerType = "WZPDCE";
         // controller.customerNumberController.text = "303222065";
+      } else if (int.parse(Get.parameters['trnsType']) ==
+          TrnsType.JGTDSL.index) {
+        controller.selectedEkPayBillerType = "JGTDSL";
+      } else if (int.parse(Get.parameters['trnsType']) ==
+          TrnsType.PASGE.index) {
+        controller.selectedEkPayBillerType = "PASGE";
+      } else if (int.parse(Get.parameters['trnsType']) ==
+          TrnsType.LNTXE.index) {
+        controller.selectedEkPayBillerType = "LNTXE";
       }
     }, builder: (controller) {
       return Scaffold(

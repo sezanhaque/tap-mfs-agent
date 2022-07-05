@@ -62,22 +62,107 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         TrnsType.DPDCPostPaid.index)) {
       contents = companyHeaderInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Institution.index)) {
+      contents = companyHeaderInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       contents = companyHeaderInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPostPaid.index)) {
       contents = companyHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
-            TrnsType.WASADE.index) ||
+    }
+    // Ek Pay
+    else if ((int.parse(Get.parameters['trnsType']) == TrnsType.WASADE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index)) {
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.JGTDSL.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       contents = companyHeaderInfo(controller);
     }
     return Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: contents);
+  }
+
+  Widget InstitutionSummaryInfo(TrnsController controller) {
+    String billingDate =
+        "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
+    return Column(
+      children: [
+        CardWrap(
+          cardWidth: double.maxFinite,
+          color: COLOR_INPUT_TEXT_BACKGROUND,
+          child: Padding(
+            padding: const EdgeInsets.all(15.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'student_id'.tr +
+                      ' : ${controller.recipientPhoneNumberController.text}',
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                if (controller.selectedCompany.flow == 2) ...[
+                  Text(
+                    'bill_month'.tr +
+                        ' : ${controller.billMonths[controller.institutionBillMonth]}',
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
+                ] else ...[
+                  Text(
+                    'short_name'.tr +
+                        ' : ${controller.recipientShortName.text}',
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
+                  Text(
+                    'number_of_months'.tr +
+                        ' : ${controller.noOfMonths.toString()}',
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
+                ]
+              ],
+            ),
+          ),
+        ),
+        SpaceVerticalMedium(),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            RichText(
+              text: TextSpan(
+                children: <TextSpan>[
+                  TextSpan(
+                      text: 'Bill Status: ',
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: Colors.black)),
+                  TextSpan(
+                      text: 'Unpaid',
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: ErrorColor)),
+                ],
+              ),
+            ),
+            RichText(
+              text: TextSpan(
+                children: <TextSpan>[
+                  TextSpan(
+                      text: 'Due Amount: ',
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: Colors.black)),
+                  TextSpan(
+                      text: "৳ ${controller.amountTextController.text}",
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: ErrorColor)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
   }
 
   Widget DPDCPostPaidSummaryInfo(TrnsController controller) {
@@ -254,7 +339,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     );
   }
 
-  /// Extra fields for Bakhrabad Gas (BAKHRE) Summary
+  /// Billing Info for Bakhrabad Gas (BAKHRE) Summary
   List<Widget> BAKHRESummary(TrnsController controller) {
     return [
       Text(
@@ -266,6 +351,156 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         "mobile_number".tr + ": ${controller.ekPayMobileNumberController.text}",
         style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
       ),
+      Text(
+        "bill_number".tr + ": ${controller.customerNumberController.text}",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+      Text(
+        "bill_due".tr + ": ৳${controller.amountTextController.text}",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+      if (controller.ekPayDueDate != null && controller.ekPayDueDate != '')
+        Text(
+          "last_date_of_payment".tr + ": ${controller.ekPayDueDate}",
+          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+        ),
+    ];
+  }
+
+  /// Billing Info for West Zone Post Paid (WZPDCE) Summary
+  List<Widget> WZPDCESummary(TrnsController controller) {
+    return [
+      Text(
+        "account_number".tr + ": ${controller.customerNumberController.text}",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+      Text(
+        "bill_due".tr + ": ৳${controller.amountTextController.text}",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+      if (controller.ekPayDueDate != null && controller.ekPayDueDate != '')
+        Text(
+          "last_date_of_payment".tr + ": ${controller.ekPayDueDate}",
+          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+        ),
+    ];
+  }
+
+  /// Billing Info for Dhaka Washa / Khulna Wasa Summary
+  List<Widget> WASASummary(TrnsController controller) {
+    return [
+      Text(
+        "bill_number".tr + ": ${controller.customerNumberController.text}",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+      (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index)
+          ? Text(
+              "bill_type".tr + ": ${controller.selectedEkPayBillType}",
+              style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+            )
+          : SizedBox.shrink(),
+      Text(
+        "bill_due".tr + ": ৳${controller.amountTextController.text}",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+      if (controller.ekPayDueDate != null && controller.ekPayDueDate != '')
+        Text(
+          "last_date_of_payment".tr + ": ${controller.ekPayDueDate}",
+          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+        ),
+    ];
+  }
+
+  /// Billing Info for Jalalabad Gas Summary
+  List<Widget> JGTDSLSummary(TrnsController controller) {
+    return [
+      Text(
+        "account_number".tr + ": ${controller.customerNumberController.text}",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+      Text(
+        "mobile_number".tr + ": ${controller.ekPayMobileNumberController.text}",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+      Text(
+        "bill_month".tr + ": Feb 2022",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+      Text(
+        "bill_year".tr + ": 2022",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+      Text(
+        "due_date".tr + ": 2022",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+      if (controller.ekPayDueDate != null && controller.ekPayDueDate != '')
+        Text(
+          "last_date_of_payment".tr + ": ${controller.ekPayDueDate}",
+          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+        ),
+      Text(
+        "late_fee".tr + ": ৳100",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+      Text(
+        "total".tr + ": ৳${controller.amountTextController.text}",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+    ];
+  }
+
+  /// Billing Info for Pacschimanchal Gas (PASGE) Summary
+  List<Widget> PASGESummary(TrnsController controller) {
+    return [
+      Text(
+        "account_number".tr + ": ${controller.customerNumberController.text}",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+      Text(
+        "mobile_number".tr + ": ${controller.ekPayMobileNumberController.text}",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+      Text(
+        "bill_month".tr + ": Feb 2022",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+      Text(
+        "bill_year".tr + ": 2022",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+      Text(
+        "due_date".tr + ": 2022",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+      if (controller.ekPayDueDate != null && controller.ekPayDueDate != '')
+        Text(
+          "last_date_of_payment".tr + ": ${controller.ekPayDueDate}",
+          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+        ),
+      Text(
+        "late_fee".tr + ": ৳100",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+      Text(
+        "total".tr + ": ৳${controller.amountTextController.text}",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+    ];
+  }
+
+  /// Billing Info for Land Tax (LNTXE) Summary
+  List<Widget> LNTXESummary(TrnsController controller) {
+    return [
+      Text(
+        "tax_number".tr + ": ${controller.customerNumberController.text}",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+      if (controller.ekPayDueDate != null && controller.ekPayDueDate != '')
+        Text(
+          "last_date_of_payment".tr + ": ${controller.ekPayDueDate}",
+          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+        ),
     ];
   }
 
@@ -284,36 +519,20 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                     TrnsType.BAKHRE.index)
                   ...BAKHRESummary(controller)
                 else if (int.parse(Get.parameters['trnsType']) ==
-                    TrnsType.WZPDCE.index) ...[
-                  Text(
-                    "account_number".tr +
-                        ": ${controller.customerNumberController.text}",
-                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                  ),
-                ] else ...[
-                  Text(
-                    "bill_number".tr +
-                        ": ${controller.customerNumberController.text}",
-                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                  ),
-                ],
-                (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index)
-                    ? Text(
-                        "bill_type".tr +
-                            ": ${controller.selectedEkPayBillType}",
-                        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                      )
-                    : SizedBox.shrink(),
-                Text(
-                  "bill_due".tr + ": ৳${controller.amountTextController.text}",
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                ),
-                if (controller.ekPayDueDate != null &&
-                    controller.ekPayDueDate != '')
-                  Text(
-                    "last_date_of_payment".tr + ": ${controller.ekPayDueDate}",
-                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                  ),
+                    TrnsType.WZPDCE.index)
+                  ...WZPDCESummary(controller)
+                else if (int.parse(Get.parameters['trnsType']) ==
+                    TrnsType.WASAKE.index)
+                  ...WASASummary(controller)
+                else if (int.parse(Get.parameters['trnsType']) ==
+                    TrnsType.JGTDSL.index)
+                  ...JGTDSLSummary(controller)
+                else if (int.parse(Get.parameters['trnsType']) ==
+                    TrnsType.PASGE.index)
+                  ...PASGESummary(controller)
+                else if (int.parse(Get.parameters['trnsType']) ==
+                    TrnsType.LNTXE.index)
+                  ...LNTXESummary(controller)
               ],
             ),
           ),
@@ -394,6 +613,9 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         TrnsType.DPDCPostPaid.index)) {
       contents = DPDCPostPaidSummaryInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Institution.index)) {
+      contents = InstitutionSummaryInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       contents = DESCOPreSummaryInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
@@ -409,7 +631,10 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
             TrnsType.WASADE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index)) {
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.JGTDSL.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       contents = EkPaySummaryInfo(controller);
     }
     return contents;
@@ -479,7 +704,10 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                 TrnsType.WASADE.index ||
             int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index ||
             int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index)) {
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.JGTDSL.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       sufficientBalanceCheck(TrnsType
           .values[int.parse(Get.parameters["trnsType"])]
           .toString()
