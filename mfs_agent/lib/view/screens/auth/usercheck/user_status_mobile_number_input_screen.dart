@@ -1,4 +1,5 @@
 import 'package:agentapp/controller/user_status_controller.dart';
+import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/app_constants.dart';
@@ -135,13 +136,14 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                                         if (status.isSuccess) {
                                           if (userStatusController
                                               .shouldGoToRegistration)
-                                            Get.dialog(
-                                              ConfirmDialog(
-                                                  text:
-                                                      'Agent not registered!'),
-                                            );
-                                          //todo remove the line below in the future builds
-                                          //Get.toNamed(RouteHelper.getPinInputForRegRoute());
+                                            // Get.dialog(
+                                            //   ConfirmDialog(
+                                            //       text:
+                                            //           'Agent not registered!'),
+                                            // );
+                                            //todo remove the line below in the future builds
+                                            Get.toNamed(RouteHelper
+                                                .getPinInputForRegRoute());
                                           else {
                                             showOperatorSelectorBottomSheet(
                                               userStatusController,
