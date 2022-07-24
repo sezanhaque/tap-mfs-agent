@@ -685,6 +685,15 @@ class TrnsRepo {
       };
     }
 
+    /// If Transaction type is Pacschimanchal Gas (PASGE)
+    else if (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) {
+      body = {
+        "billerType": billerType,
+        "billAccountNo": billNo,
+        "billMobileNo": billMobileNo,
+      };
+    }
+
     /// Else Transaction type is Dhaka WASA (WASADE), Khulna WASA (WASAKE)
     else {
       body = {

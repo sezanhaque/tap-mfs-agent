@@ -69,7 +69,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.JGTDSL.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       return getEkPaySummary(controller, payload);
@@ -118,7 +118,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.JGTDSL.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       return getTransactionInfoCells(controller, payload);
@@ -489,7 +489,7 @@ class TrnsSubmitScreen extends StatelessWidget {
               ] else if ((int.parse(Get.parameters['trnsType']) ==
                       TrnsType.WZPDCE.index) ||
                   (int.parse(Get.parameters['trnsType']) ==
-                      TrnsType.JGTDSL.index) ||
+                      TrnsType.JALGE.index) ||
                   (int.parse(Get.parameters['trnsType']) ==
                       TrnsType.PASGE.index)) ...[
                 Text(

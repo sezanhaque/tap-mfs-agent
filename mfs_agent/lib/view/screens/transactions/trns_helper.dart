@@ -18,7 +18,7 @@ enum TrnsType {
   WASADE,
   WASAKE,
   BAKHRE,
-  JGTDSL,
+  JALGE,
   PASGE,
   LNTXE,
   WZPDCE

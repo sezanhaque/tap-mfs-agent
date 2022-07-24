@@ -256,6 +256,9 @@ class TrnsController extends GetxController implements GetxService {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.WZPDCE.index)) {
       transactionType = "WZPDCE";
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.PASGE.index)) {
+      transactionType = "PASGE";
     }
     // else if ((int.parse(Get.parameters['trnsType']) ==
     //     TrnsType.Insurance.index)) {
@@ -635,7 +638,8 @@ class TrnsController extends GetxController implements GetxService {
     } else if (trnsType == TrnsType.WASADE.index ||
         trnsType == TrnsType.WASAKE.index ||
         trnsType == TrnsType.BAKHRE.index ||
-        trnsType == TrnsType.WZPDCE.index) {
+        trnsType == TrnsType.WZPDCE.index ||
+        trnsType == TrnsType.PASGE.index) {
       EkPaySubmit(that);
     }
   }
@@ -1501,7 +1505,7 @@ class TrnsController extends GetxController implements GetxService {
           Get.parameters['trnsType'] == TrnsType.WASAKE.index.toString() ||
           Get.parameters['trnsType'] == TrnsType.BAKHRE.index.toString() ||
           Get.parameters['trnsType'] == TrnsType.WZPDCE.index.toString() ||
-          Get.parameters['trnsType'] == TrnsType.JGTDSL.index.toString() ||
+          Get.parameters['trnsType'] == TrnsType.JALGE.index.toString() ||
           Get.parameters['trnsType'] == TrnsType.PASGE.index.toString() ||
           Get.parameters['trnsType'] == TrnsType.LNTXE.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
