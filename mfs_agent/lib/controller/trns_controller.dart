@@ -639,7 +639,9 @@ class TrnsController extends GetxController implements GetxService {
         trnsType == TrnsType.WASAKE.index ||
         trnsType == TrnsType.BAKHRE.index ||
         trnsType == TrnsType.WZPDCE.index ||
-        trnsType == TrnsType.PASGE.index) {
+        trnsType == TrnsType.PASGE.index ||
+        trnsType == TrnsType.JALGE.index ||
+        trnsType == TrnsType.LNTXE.index) {
       EkPaySubmit(that);
     }
   }

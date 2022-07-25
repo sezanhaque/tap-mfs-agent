@@ -223,7 +223,11 @@ class TrnsRepo {
   }
 
   Future<Response> descoPostpaidSubmit(
-      {String notificationNumber, String billNumber, String pin, String transactionId, billAmount}) async {
+      {String notificationNumber,
+      String billNumber,
+      String pin,
+      String transactionId,
+      billAmount}) async {
     var body = {
       "billNumber": billNumber,
       "notificationNumber": notificationNumber,
@@ -360,10 +364,8 @@ class TrnsRepo {
 
     // Without timeout
     return await apiClient.postData(
-        AppConstants.REBPrepaidRetry + transactionId, {}, headers: {
-      "msisdn": phonenumber,
-      'Authorization': 'Bearer $token'
-    });
+        AppConstants.REBPrepaidRetry + transactionId, {},
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
   /// Get Polli Bidyut Prepaid Receipt
@@ -682,6 +684,15 @@ class TrnsRepo {
       body = {
         "billerType": billerType,
         "billAccountNo": billNo,
+      };
+    }
+
+    /// If Transaction type is Jalalabad Gas (JALGE)
+    else if (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) {
+      body = {
+        "billerType": billerType,
+        "billAccountNo": billNo,
+        "billMobileNo": billMobileNo,
       };
     }
 
