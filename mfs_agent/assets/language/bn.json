@@ -330,7 +330,6 @@
   "tap_account_number": "ট্যাপ অ্যাকাউন্ট",
   "token": "টোকেন",
   "token_number": "টোকেন নম্বর",
-  "tax_number": "ট্যাক্স নম্বর",
   "sequence_number": "সিকুয়েন্স নাম্বার",
   "types_of_payment": "Types of payment",
   "invalid_nid_number": "এনআইডি নাম্বারটি সঠিক নয়",
@@ -342,8 +341,6 @@
   "WASAKE": "খুলনা ওয়াসা",
   "BAKHRE": "বাখরাবাদ গ্যাস",
   "WZPDCE": "ওয়েস্ট জোন পোস্ট পেইড",
-  "PASGE": "পশ্চিমাঞ্চল গ্যাস",
-  "JALGE": "জালালাবাদ গ্যাস",
   "customer_online_code": "গ্রাহক অনলাইন কোড",
   "account_number": "অ্যাকাউন্ট নাম্বার",
 

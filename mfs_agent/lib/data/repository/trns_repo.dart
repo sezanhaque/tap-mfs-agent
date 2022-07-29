@@ -705,6 +705,14 @@ class TrnsRepo {
       };
     }
 
+    /// If Transaction type is Land Tax (LNTXE)
+    else if (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index) {
+      body = {
+        "billerType": billerType,
+        "billAccountNo": billNo,
+      };
+    }
+
     /// Else Transaction type is Dhaka WASA (WASADE), Khulna WASA (WASAKE)
     else {
       body = {

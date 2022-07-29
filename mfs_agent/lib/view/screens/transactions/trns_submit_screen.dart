@@ -622,7 +622,10 @@ class TrnsSubmitScreen extends StatelessWidget {
         Get.parameters['trnsType'] == TrnsType.WASADE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.WASAKE.index.toString() ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index)))
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)))
       descText = '${'bill_paid_successfully'.tr}';
     else if (Get.parameters['trnsType'] ==
         TrnsType.MerchantPayment.index.toString())

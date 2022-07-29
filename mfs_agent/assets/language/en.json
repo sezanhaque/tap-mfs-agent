@@ -326,6 +326,7 @@
   "tap_account_number": "tap Account",
   "token": "Token",
   "token_number": "Token",
+  "tax_number": "Tax Number",
   "sequence_number": "Sequence Number",
 
   "no_internet": "No Internet!",
@@ -344,6 +345,8 @@
   "WASAKE": "Khulna Wasa",
   "BAKHRE": "Bakhrabad Gas",
   "WZPDCE": "West Zone Post Paid",
+  "PASGE": "Pacschimanchal Gas",
+  "JALGE": "Jalalabad Gas",
   "customer_online_code": "Customer Online Code",
   "account_number": "Account Number",
 

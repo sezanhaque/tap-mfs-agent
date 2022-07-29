@@ -250,15 +250,22 @@ class TrnsController extends GetxController implements GetxService {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.WASAKE.index)) {
       transactionType = "WASAKE";
-    } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.BAKHRE.index)) {
+    }
+    // Ek Pay
+    else if ((int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index)) {
       transactionType = "BAKHRE";
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.WZPDCE.index)) {
       transactionType = "WZPDCE";
     } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.JALGE.index)) {
+      transactionType = "JALGE";
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.PASGE.index)) {
       transactionType = "PASGE";
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.LNTXE.index)) {
+      transactionType = "LNTXE";
     }
     // else if ((int.parse(Get.parameters['trnsType']) ==
     //     TrnsType.Insurance.index)) {
@@ -738,8 +745,7 @@ class TrnsController extends GetxController implements GetxService {
         billNumber: customerNumberController.text,
         pin: base64.encode(utf8.encode(that.pinCodeController.text)),
         billAmount: amountTextController.text,
-    transactionId: billTransactionId
-    );
+        transactionId: billTransactionId);
 
     if (response.statusCode == 200) {
       var trxId = getTrxID(response.body['message'].toString());
@@ -1383,8 +1389,7 @@ class TrnsController extends GetxController implements GetxService {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
         DPDCBillCheck();
-      }
-      else if (Get.parameters['trnsType'] ==
+      } else if (Get.parameters['trnsType'] ==
           TrnsType.DESCOPrePaid.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();

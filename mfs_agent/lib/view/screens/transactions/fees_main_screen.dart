@@ -227,7 +227,7 @@ class FeesScreen extends StatelessWidget {
             Get.find<TrnsController>().resetValues();
             Get.find<TrnsController>().selectedCompany = new CompanyModel(
                 code: "LNTXE",
-                description: "Land Tax",
+                description: "LNTXE".tr,
                 iconSource: ImageConstants.LNTXE);
             Get.toNamed(
                 RouteHelper.getTrnsInfoInputScreen(TrnsType.LNTXE.index));
