@@ -172,7 +172,8 @@ class StatementPage extends StatelessWidget {
               height: 30,
             ),
             onPressed: () {
-              controller.StatementReceipt(that: this, code: item.transactionType, txCode: item.txCode);
+              controller.StatementReceipt(
+                  that: this, code: item.transactionType, txCode: item.txCode);
             }),
       );
     } else {
@@ -298,12 +299,16 @@ class StatementPage extends StatelessWidget {
       isLoading = true;
       Response response = await controller.getStatement();
       if (response.statusCode == 200) {
-        Response receiptResponse = await controller.getReceiptConfigData();
-        receiptConfigList = List<ReceiptConfigDataModel>.from(receiptResponse
-            .body
-            .map(((item) => ReceiptConfigDataModel.fromJson(item))));
         statements = List<StatementModel>.from(response.body['statement']
             .map(((item) => new StatementModel.fromJson(item))));
+
+        // Get Receipt Config Data Model
+        Response receiptResponse = await controller.getReceiptConfigData();
+        if (receiptResponse.statusCode == 200) {
+          receiptConfigList = List<ReceiptConfigDataModel>.from(receiptResponse
+              .body
+              .map(((item) => ReceiptConfigDataModel.fromJson(item))));
+        }
       }
       isLoading = false;
       controller.update();
