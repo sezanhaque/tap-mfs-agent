@@ -66,6 +66,7 @@ class TrnsController extends GetxController implements GetxService {
   double chargeAmount = 0;
   double walletBalance = 0;
   TextEditingController searchTextController = TextEditingController(text: "");
+  String customerName = "";
 
   NidServiceModel selectedCorrectionType;
   String selectedPolicyType = null;
@@ -185,6 +186,7 @@ class TrnsController extends GetxController implements GetxService {
     DPDCPostPaidBillMonth = "";
     institutionBillMonth = "";
     billMonths = {};
+    customerName = "";
     // _rebServices = [];
   }
   //
@@ -1913,6 +1915,9 @@ class TrnsController extends GetxController implements GetxService {
         amountTextController.text = (response.body["billAmount"]);
         ekPayTransactionId = (response.body['transactionId']);
         ekPayDueDate = (response.body['dueDate']);
+        response.body['customerName'] != null
+            ? customerName = response.body['customerName']
+            : customerName ='';
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
             int.parse(Get.parameters['trnsType'])));
       } else {
