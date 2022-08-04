@@ -4,6 +4,7 @@ import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
 import 'package:agentapp/util/app_constants.dart';
+import 'package:agentapp/util/date_time_util.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/clonedWidgets/slide_to_confirm.dart';
@@ -137,8 +138,11 @@ class TrnsSubmitScreen extends StatelessWidget {
                     enableCopy: true),
                 SpaceHorizontalMedium(),
                 InfoCell(
-                    title: "time".tr,
-                    text: DateFormat("hh:mm").format(DateTime.now())),
+                    title: "date".tr,
+                    text: DateTimeUtil.getCurrentDateTime(
+                        date: DateTime.now(),
+                        format: DateTimeUtil.DATE_TIME_FORMAT_1)),
+                // text: DateFormat("hh:mm").format(DateTime.now())),
               ],
             )
           : SizedBox.shrink(),
