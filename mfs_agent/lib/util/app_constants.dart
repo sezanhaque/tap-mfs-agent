@@ -140,9 +140,9 @@ class AppConstants {
   static const String INSURANCE_PAYMENT = "/insurancePayment";
   static const String B2b_REFUND = "/p2p";
   static const String DPDCBILL_CHECK = "/dpdc_bill";
-  static const String DESCOPostPaidBILL_CHECK = "/desco_bill";
+  static const String DESCOPostPaidBILL_CHECK = "/desco_postpaid_bill";
   static const String NESCOPostPaidBILL_CHECK = "/nesco_bill";
-  static const String DESCOPostPaidSumbit = "/desco_postpaid";
+  static const String DESCOPostPaidSumbit = "/desco_postpaid_pay";
   static const String DESCOPrePaidSumbit = "/desco_prepaid";
   static const String NESCOPrePaidSumbit = "/nesco_prepaid";
   static const String DPDCPostPaidSumbit = "/dpdc_pay";
@@ -154,13 +154,17 @@ class AppConstants {
   static const String REBPrepaidPendingList = "/reb_pending_list";
   static const String REBPrepaidRetry = "/reb_prepaid_retry?transactionId=";
   static const String REBPrepaidReceipt = "/reb_details?transactionId=";
+  static const String StatementReceipt = "/receipt_get_details";
   static const String EKPAY_BILL = "/ekpay_bill";
   static const String EKPAY_PAYMENT = "/ekpay_payment";
   static const String GETFEESANDCHARGES =
       "/GetFeesAndChargesWithCommissionDetail";
+  static const String GET_DESCO_FEES_AND_CHARGES =
+      "/fee_charge";
   static const String MERCHANT_PAYMENT = "/merchant_payment";
 
   static const String MINI_STATEMENT = "/mini_statement";
+  static const String GET_RECEIPT_CONFIG_DATA = "/receipt_get_config_data";
 
   static const String FIRST_REG_DONE = "first_reg_done";
 

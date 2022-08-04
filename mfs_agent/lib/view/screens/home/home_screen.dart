@@ -23,10 +23,10 @@ import 'package:pdf/widgets.dart' as pw;
 
 class HomeScreen extends StatelessWidget {
   //bool showBalance = false;
-  generatePdf() async {
-    pw.Widget pdfcontent = pw.Text('content');
-    generateReceiptPdf(pdfcontent);
-  }
+  // generatePdf() async {
+  //   pw.Widget pdfcontent = pw.Text('content');
+  //   generateReceiptPdf(pdfcontent);
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -380,7 +380,7 @@ class HomeScreen extends StatelessWidget {
                                   ((SizeConfig.screenWidth - 97) / 2) / 1.2,
                               color: GridColor2,
                               cardBodyImgPath: ImageConstants.merchant_payment,
-                              cardBodyText: 'merchant_payment'.tr,
+                              cardBodyText: 'b2b_collection'.tr,
                             ),
                           ),
                         ],

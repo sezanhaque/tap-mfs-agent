@@ -179,7 +179,7 @@
   "invalid_phone_message": "Enter a valid phone number.",
   "required": "Required",
   "scan_qr_code": "Scan Customer Wallet QR Code",
-  "scan_merchant_qr_code": "Scan Merchant Wallet QR Code",
+  "scan_b2b_collection_qr_code": "Scan B2B Wallet QR Code",
   "or": "or",
   "customer_mobile_number": "Customer Mobile Number",
   "something_went_wrong": "Something Went Wrong",
@@ -242,6 +242,8 @@
   "available_balance_today": "Available balance today",
   "tap_here_balance": "Tap here to check balance",
   "b2b": "B2B",
+  "b2b_collection": "B2B Collection",
+  "b2b_collection_mobile_number": "B2B Mobile Number",
   "top_up": "Top Up",
   "merchant_payment": "B2B Collection",
   "request_cash": "Request Cash",
@@ -273,7 +275,7 @@
   "fees": "Fees",
   "fees_payment": "Fees Payment",
   "transferred_successfully": "transferred successfully.",
-  "bill_paid_successfully": "bill paid successfully.",
+  "bill_paid_successfully": "Bill paid successfully.",
   "bill_already_paid": "Bill Already Paid!",
 
   "refunded_successfully": "refund request collected.",
@@ -324,6 +326,7 @@
   "tap_account_number": "tap Account",
   "token": "Token",
   "token_number": "Token",
+  "tax_number": "Tax Number",
   "sequence_number": "Sequence Number",
 
   "no_internet": "No Internet!",
@@ -337,10 +340,13 @@
   "invalid_dpdc_details": "Invalid DPDC bill details",
   "invalid_institution_details": "Invalid Institution bill details",
 
+  "LNTXE": "Land Tax",
   "WASADE": "Dhaka Wasa",
   "WASAKE": "Khulna Wasa",
   "BAKHRE": "Bakhrabad Gas",
   "WZPDCE": "West Zone Post Paid",
+  "PASGE": "Pacschimanchal Gas",
+  "JALGE": "Jalalabad Gas",
   "customer_online_code": "Customer Online Code",
   "account_number": "Account Number",
 

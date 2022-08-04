@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:agentapp/controller/statement_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
@@ -9,6 +11,7 @@ import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/svg_icon.dart';
+import 'package:agentapp/view/screens/home/receipt_config_data_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -19,6 +22,7 @@ import 'package:intl/intl.dart';
 class StatementPage extends StatelessWidget {
   StatementPage({Key key}) : super(key: key);
   List<StatementModel> statements = [];
+  List<ReceiptConfigDataModel> receiptConfigList = [];
   bool isLoading = false;
 
   bool isSameDate(DateTime other) {
@@ -130,6 +134,53 @@ class StatementPage extends StatelessWidget {
     controller.ErrorMessage = '';
   }
 
+  /// This method is used to check if transaction type is
+  /// implemented on config data from server
+  bool checkReceiptConfigData({String transactionType}) {
+    for (var i = 0; i < receiptConfigList.length; i++) {
+      if (receiptConfigList[i].code == transactionType) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  Widget getPDFDownloadButton(
+      {StatementModel item, StatementController controller}) {
+    if (item.transactionType == "REBPR") {
+      return SizedBox(
+        child: IconButton(
+            padding: EdgeInsets.zero,
+            constraints: BoxConstraints(),
+            icon: SvgIcon(
+              iconpath: ImageConstants.pdf_download,
+              color: PrimaryColor,
+              height: 30,
+            ),
+            onPressed: () {
+              controller.REBPrepaidReceipt(that: this, trxId: item.txCode);
+            }),
+      );
+    } else if (checkReceiptConfigData(transactionType: item.transactionType)) {
+      return SizedBox(
+        child: IconButton(
+            padding: EdgeInsets.zero,
+            constraints: BoxConstraints(),
+            icon: SvgIcon(
+              iconpath: ImageConstants.pdf_download,
+              color: PrimaryColor,
+              height: 30,
+            ),
+            onPressed: () {
+              controller.StatementReceipt(
+                  that: this, code: item.transactionType, txCode: item.txCode);
+            }),
+      );
+    } else {
+      return SizedBox.shrink();
+    }
+  }
+
   Widget ListTile(StatementModel item, StatementController controller) {
     DateTime dateData = DateTime.parse(item.transactionDate);
     String dateText = '';
@@ -144,8 +195,9 @@ class StatementPage extends StatelessWidget {
       userName = item.receiverName +
           (item.receiverNumber != null ? ' (${item.receiverNumber})' : '');
     else
-      userName = item.senderName +
-          (item.senderNumber != null ? ' (${item.senderNumber})' : '');
+      userName = item.senderName != null
+          ? item.senderName
+          : '' + (item.senderNumber != null ? ' (${item.senderNumber})' : '');
     return GestureDetector(
       onTap: () {
         Clipboard.setData(ClipboardData(text: item.txCode));
@@ -205,22 +257,7 @@ class StatementPage extends StatelessWidget {
                 ],
               ),
             ),
-            item.transactionType == "REBPR"
-                ? SizedBox(
-                    child: IconButton(
-                        padding: EdgeInsets.zero,
-                        constraints: BoxConstraints(),
-                        icon: SvgIcon(
-                          iconpath: ImageConstants.pdf_download,
-                          color: PrimaryColor,
-                          height: 30,
-                        ),
-                        onPressed: () {
-                          controller.REBPrepaidReceipt(
-                              that: this, trxId: item.txCode);
-                        }),
-                  )
-                : SizedBox.shrink(),
+            getPDFDownloadButton(item: item, controller: controller),
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -264,6 +301,14 @@ class StatementPage extends StatelessWidget {
       if (response.statusCode == 200) {
         statements = List<StatementModel>.from(response.body['statement']
             .map(((item) => new StatementModel.fromJson(item))));
+
+        // Get Receipt Config Data Model
+        Response receiptResponse = await controller.getReceiptConfigData();
+        if (receiptResponse.statusCode == 200) {
+          receiptConfigList = List<ReceiptConfigDataModel>.from(receiptResponse
+              .body
+              .map(((item) => ReceiptConfigDataModel.fromJson(item))));
+        }
       }
       isLoading = false;
       controller.update();

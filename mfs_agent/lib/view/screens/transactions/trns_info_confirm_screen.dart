@@ -101,17 +101,28 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Student ID: ${controller.recipientPhoneNumberController.text}',
+                  'student_id'.tr +
+                      ' : ${controller.recipientPhoneNumberController.text}',
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
-                Text(
-                  'Short Name: ${controller.recipientShortName.text}',
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                ),
-                Text(
-                  'Number of Months: ${controller.noOfMonths.toString()}',
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                ),
+                if (controller.selectedCompany.flow == 2) ...[
+                  Text(
+                    'bill_month'.tr +
+                        ' : ${controller.billMonths[controller.institutionBillMonth]}',
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
+                ] else ...[
+                  Text(
+                    'short_name'.tr +
+                        ' : ${controller.recipientShortName.text}',
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
+                  Text(
+                    'number_of_months'.tr +
+                        ' : ${controller.noOfMonths.toString()}',
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
+                ]
               ],
             ),
           ),
@@ -224,7 +235,8 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
   }
 
   Widget DESCOPreSummaryInfo(TrnsController controller) {
-    if (controller.billBreakdown == '') return SizedBox.shrink();
+    if (controller.billBreakdown == null || controller.billBreakdown == '')
+      return SizedBox.shrink();
     List parts = controller.billBreakdown.trim().split(';');
     return Column(
       children: [
@@ -411,27 +423,16 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         "mobile_number".tr + ": ${controller.ekPayMobileNumberController.text}",
         style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
       ),
-      Text(
-        "bill_month".tr + ": Feb 2022",
-        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-      ),
-      Text(
-        "bill_year".tr + ": 2022",
-        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-      ),
-      Text(
-        "due_date".tr + ": 2022",
-        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-      ),
-      if (controller.ekPayDueDate != null && controller.ekPayDueDate != '')
+      if (controller.customerName != null && controller.customerName != '')
         Text(
-          "last_date_of_payment".tr + ": ${controller.ekPayDueDate}",
+          "customer_name".tr + ": ${controller.customerName}",
           style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
         ),
-      Text(
-        "late_fee".tr + ": ৳100",
-        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-      ),
+      if (controller.ekPayDueDate != null && controller.ekPayDueDate != '')
+        Text(
+          "due_date".tr + ": ${controller.ekPayDueDate}",
+          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+        ),
       Text(
         "total".tr + ": ৳${controller.amountTextController.text}",
         style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
@@ -450,27 +451,27 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         "mobile_number".tr + ": ${controller.ekPayMobileNumberController.text}",
         style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
       ),
-      Text(
-        "bill_month".tr + ": Feb 2022",
-        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-      ),
-      Text(
-        "bill_year".tr + ": 2022",
-        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-      ),
-      Text(
-        "due_date".tr + ": 2022",
-        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-      ),
+      // Text(
+      //   "bill_month".tr + ": Feb 2022",
+      //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      // ),
+      // Text(
+      //   "bill_year".tr + ": 2022",
+      //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      // ),
+      // Text(
+      //   "due_date".tr + ": 2022",
+      //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      // ),
       if (controller.ekPayDueDate != null && controller.ekPayDueDate != '')
         Text(
           "last_date_of_payment".tr + ": ${controller.ekPayDueDate}",
           style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
         ),
-      Text(
-        "late_fee".tr + ": ৳100",
-        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-      ),
+      // Text(
+      //   "late_fee".tr + ": ৳100",
+      //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      // ),
       Text(
         "total".tr + ": ৳${controller.amountTextController.text}",
         style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
