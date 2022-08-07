@@ -3,7 +3,8 @@ import 'package:intl/intl.dart';
 class DateTimeUtil {
   static const String DATE_FORMAT_1 = 'yyyy-MM-dd';
   static const String DATE_FORMAT_2 = 'yyyy/MM/dd';
-  static const String DATE_TIME_FORMAT_1 = 'yyyy-MM-dd h:mm a';
+  static const String DATE_TIME_FORMAT_1 = 'dd/MM/yyyy h:mm a';
+  static const String DATE_TIME_FORMAT_2 = 'yyyy-MM-dd h:mm a';
   static const String TIME_FORMAT_1 = 'jm';
 
   static String formatDate(String dateStr, String toFormat, String fromFormat) {
@@ -48,13 +49,14 @@ class DateTimeUtil {
     'December'
   ];
 
-  /// * String getCurrentTime
+  /// * String getCurrentDateTime
   /// * param {DateTime} date
-  /// * returns {String} formattedDate
-  static String getCurrentTime({DateTime date}) {
+  /// * param {String} format
+  /// * returns {String} formattedDate Ex: "05/08/2022 12:34 AM"
+  static String getCurrentDateTime({DateTime date, String format}) {
     if (date == null) return "";
     try {
-      final DateFormat formatter = DateFormat(TIME_FORMAT_1);
+      final DateFormat formatter = DateFormat(format);
       String formatted = formatter.format(date);
       return formatted;
     } catch (e) {
