@@ -1,5 +1,7 @@
 import 'dart:io';
-
+import 'package:agentapp/util/app_constants.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:agentapp/data/model/response/deviceInfo.dart';
 import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/statement_receipt_data_model.dart';
 import 'package:agentapp/helper/size_config.dart';
@@ -13,8 +15,10 @@ import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'dart:typed_data';
-
+import 'package:device_info_plus/device_info_plus.dart';
 import 'colors_utils.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:root/root.dart';
 
 generateReceiptPdf(pw.Widget content, Map statementDetails) async {
   final pdf = pw.Document();
@@ -647,3 +651,19 @@ extension StringExtension on String {
     return "${this[0].toUpperCase()}${this.substring(1)}";
   }
 }
+
+Future<DeviceInfo> getDeviceInfo () async {
+  DeviceInfo deviceInfo = new DeviceInfo();
+  final deviceInfoPlugin = DeviceInfoPlugin();
+  AndroidDeviceInfo androidDeviceInfo = await deviceInfoPlugin.androidInfo;
+
+  deviceInfo.deviceUnqId =(await SharedPreferences.getInstance()).getString(AppConstants.DEVICE_ID);
+  deviceInfo.osVersion = androidDeviceInfo.version.release + '(Sdk ' + androidDeviceInfo.version.sdkInt.toString() + ')';
+  deviceInfo.manufacturer = androidDeviceInfo.manufacturer;
+  deviceInfo.modelName = androidDeviceInfo.model;
+  deviceInfo.rootDevice =  (await Root.isRooted()) ==true ? 1 : 0;
+  deviceInfo.firebaseDeviceToken = await FirebaseMessaging.instance.getToken();
+  deviceInfo.osName = 'android';
+ return deviceInfo;
+}
+
