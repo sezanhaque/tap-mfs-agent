@@ -90,6 +90,9 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
     try {
       String formatOtp = filterOptCode(message.body);
       ctrl1.text = formatOtp;
+      UserStatusController userStatusController = Get.find<UserStatusController>();
+      userStatusController.pin.value = formatOtp;
+      onOtpSubmit();
     } on Exception catch (_) {
       print('invalid otp');
     }
@@ -103,7 +106,19 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
     }
     return "";
   }
-
+  void onOtpSubmit(){
+    UserStatusController userStatusController = Get.find<UserStatusController>();
+    userStatusController
+        .validateOtp()
+        .then((status) async {
+      if (status.isSuccess) {
+        Get.toNamed(RouteHelper
+            .getTermsConditionsRoute());
+      } else {
+        showCustomSnackBar(status.message);
+      }
+    });
+  }
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -296,18 +311,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                             title: 'next'.tr,
                             onPress: userStatusController.pin.value != null &&
                                     userStatusController.pin.value.length == 6
-                                ? () {
-                                    userStatusController
-                                        .validateOtp()
-                                        .then((status) async {
-                                      if (status.isSuccess) {
-                                        Get.toNamed(RouteHelper
-                                            .getTermsConditionsRoute());
-                                      } else {
-                                        showCustomSnackBar(status.message);
-                                      }
-                                    });
-                                  }
+                                ? onOtpSubmit
                                 : null,
                           )
                         : Center(child: CircularProgressIndicator()),

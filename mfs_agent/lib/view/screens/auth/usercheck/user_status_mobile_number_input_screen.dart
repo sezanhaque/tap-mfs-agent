@@ -14,7 +14,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
-import 'package:mobile_number/mobile_number.dart';
 import 'package:telephony/telephony.dart';
 
 class UserStatusMobileNumberInputScreen extends StatelessWidget {
@@ -23,17 +22,6 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
 
   bool isError = false;
   bool isSimReady = false;
-
-  Future<bool> _initPermissions() async {
-    var hasPhonePermission = await MobileNumber.hasPhonePermission;
-    if (hasPhonePermission) {
-      return true;
-    } else {
-      await MobileNumber.requestPhonePermission;
-      var isPermissionGranted = await MobileNumber.hasPhonePermission;
-      return isPermissionGranted;
-    }
-  }
 
   void showModalErrorMessage(message) {
     showMessageDialog(
@@ -180,8 +168,6 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                             title: 'next'.tr,
                             onPress: userStatusController.isMobileNumberValid()
                                 ? () async {
-                                    var isPermitted = await _initPermissions();
-                                    if (isPermitted)
                                       userStatusController
                                           .checkUserStatus()
                                           .then(
@@ -207,7 +193,6 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                                           }
                                         },
                                       );
-                                    else {}
                                   }
                                 : null,
                           )

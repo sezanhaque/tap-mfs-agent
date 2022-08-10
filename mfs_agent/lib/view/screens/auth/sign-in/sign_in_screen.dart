@@ -13,7 +13,6 @@ import 'package:agentapp/view/commonComponents/shadowed_text_field.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mobile_number/mobile_number.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class SignInScreen extends StatefulWidget {
@@ -35,17 +34,6 @@ class _SignInScreenState extends State<SignInScreen> {
   void dispose() {
     super.dispose();
     //ctrl1.dispose();
-  }
-
-  Future<bool> _initPermissions() async {
-    var hasPhonePermission = await MobileNumber.hasPhonePermission;
-    if (hasPhonePermission) {
-      return true;
-    } else {
-      await MobileNumber.requestPhonePermission;
-      var isPermissionGranted = await MobileNumber.hasPhonePermission;
-      return isPermissionGranted;
-    }
   }
 
   @override
@@ -76,14 +64,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   child: !Get.find<SignInController>().isLoading
                       ? FooterButton(
                           title: 'sign_in'.tr,
-                          onPress: () async {
-                            signinController.mobileNumber = ctrl0.text;
-                            if (await _initPermissions()) {
-                              final List<SimCard> simCards =
-                                  await MobileNumber.getSimCards;
-                              var test = simCards;
-                            }
-                            return;
+                          onPress: ()  {
                             if (signinController.isInputsValid()) {
                               signinController
                                   .checkUserStatus()
