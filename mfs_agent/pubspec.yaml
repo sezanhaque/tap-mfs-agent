@@ -45,7 +45,6 @@ dependencies:
   open_file: ^3.2.1
   pdf: ^3.6.4
   device_info_plus: ^3.2.4
-  uuid: ^3.0.6
   root: ^2.0.2
 
 dev_dependencies:
