@@ -1,5 +1,6 @@
 import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/repository/sign_in_repo.dart';
+import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -129,5 +130,10 @@ class SignInController extends GetxController implements GetxService {
 
   Future<bool> clearSharedData() async {
     return await signInRepo.clearSharedData();
+  }
+
+  void unBindUser() {
+    sharedPreferences.clear();
+    Get.offAllNamed(RouteHelper.getUserMobileNumberInputRoute());
   }
 }
