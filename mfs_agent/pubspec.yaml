@@ -44,6 +44,8 @@ dependencies:
   webview_flutter: ^2.3.1
   open_file: ^3.2.1
   pdf: ^3.6.4
+  device_info_plus: ^3.2.4
+  root: ^2.0.2
 
 dev_dependencies:
   flutter_test:

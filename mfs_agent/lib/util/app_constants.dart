@@ -103,6 +103,7 @@ class AppConstants {
   static const String SEARCH_HISTORY = 'search_history';
   static const String TOPIC = 'agentapp';
   static const String ZONE_ID = 'zoneId';
+  static const String DEVICE_ID = 'deviceId';
 
   static const String REGISTRATION_SERVICE_NAME = "REGISTRATION";
   static const String REG_IMAGE_TYPE_SELFIE = "selfie-image";
