@@ -168,6 +168,8 @@ class AppConstants {
   static const String FIRST_REG_DONE = "first_reg_done";
   static const String READY_VERSION = "ready_version";
 
+  static const String API_KEY = "d51f9d7e-8b8a-4a4e-8de3-ba980667a75b";
+
   //regex
   static var BD_PHONE_REGEX = RegExp(r'(^(01){1}[3456789]{1}(\d){8})$');
   static List<String> Months = [
