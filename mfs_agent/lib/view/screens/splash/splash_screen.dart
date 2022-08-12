@@ -7,6 +7,7 @@ import 'package:agentapp/util/image_constants.dart';
 import 'package:connectivity/connectivity.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:new_version/new_version.dart';
 
 class SplashScreen extends StatefulWidget {
   @override
@@ -16,6 +17,7 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen> {
   GlobalKey<ScaffoldState> _globalKey = GlobalKey();
   StreamSubscription<ConnectivityResult> _onConnectivityChanged;
+  final newVersion = NewVersion();
 
   @override
   void initState() {
@@ -46,7 +48,6 @@ class _SplashScreenState extends State<SplashScreen> {
     //   _firstTime = false;
     // });
 
-    Get.find<SplashController>().initSharedData();
     _route();
   }
 
@@ -56,19 +57,22 @@ class _SplashScreenState extends State<SplashScreen> {
     super.dispose();
   }
 
-  void _route() {
+  void _route() async {
     /*Get.find<SplashController>().getConfigData().then((isSuccess) {
       if (isSuccess) {*/
-    Timer(Duration(seconds: 5), () async {
-      if (Get.find<SplashController>().shouldGoToLoginScreen()) {
-        //Get.find<SignInController>().updateToken();
-        var mobileNumber = Get.find<SplashController>().getUserMobileNumber();
-        Get.offAllNamed(RouteHelper.getSignInRoute(mobileNumber));
-      } else {
-        Get.find<SplashController>().clearRegDone();
-        // Get.offAllNamed(RouteHelper.getOnBoardingRoute());
-        Get.offAllNamed(RouteHelper.getUserMobileNumberInputRoute());
-        /*if (AppConstants.languages.length > 1 &&
+    final status = await newVersion.getVersionStatus();
+    if (status.localVersion == status.storeVersion) {
+      Get.find<SplashController>().initSharedData();
+      Timer(Duration(seconds: 5), () async {
+        if (Get.find<SplashController>().shouldGoToLoginScreen()) {
+          //Get.find<SignInController>().updateToken();
+          var mobileNumber = Get.find<SplashController>().getUserMobileNumber();
+          Get.offAllNamed(RouteHelper.getSignInRoute(mobileNumber));
+        } else {
+          Get.find<SplashController>().clearRegDone();
+          // Get.offAllNamed(RouteHelper.getOnBoardingRoute());
+          Get.offAllNamed(RouteHelper.getUserMobileNumberInputRoute());
+          /*if (AppConstants.languages.length > 1 &&
                 Get.find<SplashController>().showIntro()) {
               Get.offNamed(RouteHelper.getSignInRoute());
               //Get.offNamed(RouteHelper.getLanguageRoute('splash'));
@@ -76,8 +80,19 @@ class _SplashScreenState extends State<SplashScreen> {
               //when user is new
               Get.offNamed(RouteHelper.getSignInRoute());
             }*/
-      }
-    });
+        }
+      });
+    } else {
+      Get.find<SplashController>().removeSharedData();
+      newVersion.showUpdateDialog(
+        context: context,
+        allowDismissal: false,
+        versionStatus: status,
+        dialogTitle: 'New Version Available',
+        dialogText: 'Please update your app to continue using.',
+        updateButtonText: 'Update Now',
+      );
+    }
     /*}
     });*/
   }
