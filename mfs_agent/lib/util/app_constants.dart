@@ -159,14 +159,15 @@ class AppConstants {
   static const String EKPAY_PAYMENT = "/ekpay_payment";
   static const String GETFEESANDCHARGES =
       "/GetFeesAndChargesWithCommissionDetail";
-  static const String GET_DESCO_FEES_AND_CHARGES =
-      "/fee_charge";
+  static const String GET_DESCO_FEES_AND_CHARGES = "/fee_charge";
   static const String MERCHANT_PAYMENT = "/merchant_payment";
 
   static const String MINI_STATEMENT = "/mini_statement";
   static const String GET_RECEIPT_CONFIG_DATA = "/receipt_get_config_data";
 
   static const String FIRST_REG_DONE = "first_reg_done";
+
+  static const String API_KEY = "d51f9d7e-8b8a-4a4e-8de3-ba980667a75b";
 
   //regex
   static var BD_PHONE_REGEX = RegExp(r'(^(01){1}[3456789]{1}(\d){8})$');

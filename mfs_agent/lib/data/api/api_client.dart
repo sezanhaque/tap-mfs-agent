@@ -43,7 +43,9 @@ class ApiClient extends GetConnect implements GetxService {
       //           'http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT/insurancePayment'));
       //   return newRequest;
       // }
-      return request;
+      var newRequest =
+          request.copyWith(headers: {'Api-Key': AppConstants.API_KEY});
+      return newRequest;
     });
     httpClient.addResponseModifier((request, response) {
       if (response.statusCode == 401) {
