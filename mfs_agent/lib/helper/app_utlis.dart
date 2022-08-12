@@ -1,18 +1,19 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/statement_receipt_data_model.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/image_constants.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
-import 'dart:typed_data';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'colors_utils.dart';
 
@@ -26,12 +27,14 @@ generateReceiptPdf(pw.Widget content, Map statementDetails) async {
   );
 
   var logo;
+
   /// If the Receipt is for REBPR then use the local logo
   if (statementDetails['code'] == "REBPR") {
     logo = pw.MemoryImage(
       (await rootBundle.load(ImageConstants.REB_LOGO)).buffer.asUint8List(),
     );
-  } 
+  }
+
   /// Else get the logo url from response
   else {
     Uint8List bytes =
@@ -646,4 +649,17 @@ extension StringExtension on String {
   String capitalizeFirstLetter() {
     return "${this[0].toUpperCase()}${this.substring(1)}";
   }
+}
+
+Future<String> getReadyVersion() async {
+  final sharedPreferences = await SharedPreferences.getInstance();
+  return sharedPreferences.containsKey(AppConstants.READY_VERSION)
+      ? sharedPreferences.getString(AppConstants.READY_VERSION)
+      : '';
+}
+
+Future<bool> setReadyVersion(versionNumber) async {
+  final sharedPreferences = await SharedPreferences.getInstance();
+  return await sharedPreferences.setString(
+      AppConstants.READY_VERSION, versionNumber);
 }
