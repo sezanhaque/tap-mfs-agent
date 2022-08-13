@@ -29,10 +29,9 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
   int _start = 20;
   bool isTimeOut = true;
   bool isSuccess = false;
-  final telephony = Telephony.instance;
-
+  Telephony telephony = Telephony.instance;
   TextEditingController ctrl1 = new TextEditingController();
-
+  Function messageReceived;
   void startTimer() {
     const oneSec = const Duration(seconds: 1);
     _timer = new Timer.periodic(
@@ -79,22 +78,25 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
     // setState to update our non-existent appearance.
 
     final bool result = await telephony.requestSmsPermissions;
-
+    messageReceived = onMessage;
     if (result != null && result) {
       telephony.listenIncomingSms(
-          onNewMessage: onMessage, listenInBackground: false);
+          onNewMessage: messageReceived, listenInBackground: false);
     }
   }
 
   onMessage(SmsMessage message) async {
-    try {
-      String formatOtp = filterOptCode(message.body);
-      ctrl1.text = formatOtp;
-      UserStatusController userStatusController = Get.find<UserStatusController>();
-      userStatusController.pin.value = formatOtp;
-      onOtpSubmit();
-    } on Exception catch (_) {
-      print('invalid otp');
+    if (messageReceived != null) {
+      try {
+        String formatOtp = filterOptCode(message.body);
+        ctrl1.text = formatOtp;
+        UserStatusController userStatusController =
+            Get.find<UserStatusController>();
+        userStatusController.pin.value = formatOtp;
+        onOtpSubmit();
+      } on Exception catch (_) {
+        print('invalid otp');
+      }
     }
   }
 
@@ -106,19 +108,30 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
     }
     return "";
   }
-  void onOtpSubmit(){
-    UserStatusController userStatusController = Get.find<UserStatusController>();
-    userStatusController
-        .validateOtp()
-        .then((status) async {
+
+  void onOtpSubmit() {
+    UserStatusController userStatusController =
+        Get.find<UserStatusController>();
+    userStatusController.validateOtp().then((status) async {
       if (status.isSuccess) {
-        Get.toNamed(RouteHelper
-            .getTermsConditionsRoute());
+        messageReceived = null;
+
+        Get.toNamed(RouteHelper.getTermsConditionsRoute()).then((value) {
+          messageReceived = onMessage;
+          setState(() {
+            _timer.cancel();
+            isTimeOut = false;
+            _start = 0;
+            isValid = false;
+            isSuccess = false;
+          });
+        });
       } else {
         showCustomSnackBar(status.message);
       }
     });
   }
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
