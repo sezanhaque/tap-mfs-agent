@@ -36,11 +36,6 @@ class SignInRepo {
   }
 
   Future<bool> saveUserToken(String token) async {
-    apiClient.token = token;
-    apiClient.mainHeaders = {
-      'Content-Type': 'application/json; charset=UTF-8',
-      'Authorization': 'Bearer $token'
-    };
     return await sharedPreferences.setString(AppConstants.TOKEN, token);
   }
 

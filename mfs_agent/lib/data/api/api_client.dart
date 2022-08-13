@@ -15,39 +15,20 @@ class ApiClient extends GetConnect implements GetxService {
   final String appBaseUrl;
   final SharedPreferences sharedPreferences;
 
-  String token;
-  Map<String, String> mainHeaders;
-
   ApiClient({@required this.appBaseUrl, @required this.sharedPreferences}) {
     baseUrl = appBaseUrl;
     timeout = Duration(seconds: 120);
-    token = sharedPreferences.getString(AppConstants.TOKEN);
-    print('Token: $token');
-    mainHeaders = {
-      'Content-Type': 'application/json; charset=UTF-8',
-      'Authorization': 'Bearer $token'
-    };
+
     httpClient.addRequestModifier<void>((request) {
-      // if (request.url.toString().contains('nidfeesSubmit')) {
-      //   return request.copyWith(
-      //       url: Uri.parse(
-      //           'http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT/nid_payment'));
-      // } else if (request.url.toString().contains('/tuitionPayment')) {
-      //   var newRequest = request.copyWith(
-      //       url: Uri.parse(
-      //           'http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT/tuitionPayment'));
-      //   return newRequest;
-      // } else if (request.url.toString().contains('/insurancePayment')) {
-      //   var newRequest = request.copyWith(
-      //       url: Uri.parse(
-      //           'http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT/insurancePayment'));
-      //   return newRequest;
-      // }
+      String token = sharedPreferences.getString(AppConstants.TOKEN);
+      if (token != null) {
+        request.headers['Authorization'] = 'Bearer $token';
+      }
+      request.headers['Api-Key'] = AppConstants.API_KEY;
+      request.headers['Content-Type'] = 'application/json; charset=UTF-8';
       return request;
-      var newRequest =
-          request.copyWith(headers: {'Api-Key': AppConstants.API_KEY});
-      return newRequest;
     });
+
     httpClient.addResponseModifier((request, response) {
       if (response.statusCode == 401) {
         UserStatusController controller = Get.find<UserStatusController>();
@@ -73,14 +54,13 @@ class ApiClient extends GetConnect implements GetxService {
         uri,
         contentType: contentType,
         query: query,
-        headers: headers ?? mainHeaders,
+        headers: headers,
         decoder: decoder,
       );
       response = handleResponse(response);
       if (Foundation.kDebugMode) {
-        print('====> GetX Call: $uri\nToken: $token');
         print("====> Query $query");
-        print("====> Header ${headers ?? mainHeaders}");
+        print("====> Header ${headers}");
         print(
             '====> GetX Response: [${response.statusCode}] $uri\n${response.body}');
       }
@@ -101,7 +81,6 @@ class ApiClient extends GetConnect implements GetxService {
   }) async {
     try {
       if (Foundation.kDebugMode) {
-        print('====> GetX Call: $uri\nToken: $token');
         print('====> GetX Body: $body');
       }
       Response response = await post(
@@ -109,7 +88,7 @@ class ApiClient extends GetConnect implements GetxService {
         body,
         query: query,
         contentType: contentType,
-        headers: headers ?? mainHeaders,
+        headers: headers,
         decoder: decoder,
         uploadProgress: uploadProgress,
       );
@@ -135,7 +114,6 @@ class ApiClient extends GetConnect implements GetxService {
   }) async {
     try {
       if (Foundation.kDebugMode) {
-        print('====> GetX Call: $uri\nToken: $token');
         print('====> GetX Body: $body');
       }
       Response response = await put(
@@ -143,7 +121,7 @@ class ApiClient extends GetConnect implements GetxService {
         body,
         query: query,
         contentType: contentType,
-        headers: headers ?? mainHeaders,
+        headers: headers,
         decoder: decoder,
         uploadProgress: uploadProgress,
       );
@@ -166,12 +144,10 @@ class ApiClient extends GetConnect implements GetxService {
     Function(dynamic) decoder,
   }) async {
     try {
-      if (Foundation.kDebugMode) {
-        print('====> GetX Call: $uri\nToken: $token');
-      }
+      if (Foundation.kDebugMode) {}
       Response response = await delete(
         uri,
-        headers: headers ?? mainHeaders,
+        headers: headers,
         contentType: contentType,
         query: query,
         decoder: decoder,
