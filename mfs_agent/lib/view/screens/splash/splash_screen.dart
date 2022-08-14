@@ -66,7 +66,6 @@ class _SplashScreenState extends State<SplashScreen> {
         Get.find<SplashController>().removeSharedData();
         setReadyVersion(status.storeVersion);
       }
-      Get.find<SplashController>().initSharedData();
       _route();
     } else {
       Get.find<SplashController>().removeSharedData();
@@ -82,6 +81,7 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   void _route() async {
+    Get.find<SplashController>().initSharedData();
     Timer(Duration(seconds: 5), () async {
       if (Get.find<SplashController>().shouldGoToLoginScreen()) {
         //Get.find<SignInController>().updateToken();

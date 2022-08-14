@@ -86,7 +86,8 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
   }
 
   onMessage(SmsMessage message) async {
-    if (messageReceived != null) {
+    if (messageReceived != null &&
+        (message.address == 'tap' || message.address == 'tap.')) {
       try {
         String formatOtp = filterOptCode(message.body);
         ctrl1.text = formatOtp;
@@ -322,10 +323,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                     child: !userStatusController.isLoading
                         ? FooterButton(
                             title: 'next'.tr,
-                            onPress: userStatusController.pin.value != null &&
-                                    userStatusController.pin.value.length == 6
-                                ? onOtpSubmit
-                                : null,
+                            onPress: null,
                           )
                         : Center(child: CircularProgressIndicator()),
                   ),
