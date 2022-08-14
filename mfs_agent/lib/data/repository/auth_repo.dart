@@ -136,13 +136,6 @@ class AuthRepo {
   }
 
   Future<bool> saveUserToken(String token) async {
-    apiClient.token = token;
-    apiClient.mainHeaders = token != ''
-        ? {
-            'Content-Type': 'application/json; charset=UTF-8',
-            'Authorization': 'Bearer $token'
-          }
-        : {'Content-Type': 'application/json; charset=UTF-8'};
     return await sharedPreferences.setString(AppConstants.TOKEN, token);
   }
 

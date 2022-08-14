@@ -15,10 +15,13 @@ class UserStatusRepo {
   UserStatusRepo({@required this.apiClient, @required this.sharedPreferences});
 
   Future<Response> checkUserStatus(String phoneNumber) async {
-    return await apiClient.getData(
-      AppConstants.REG_USER_PRESENCE_CHECK_URI + phoneNumber,
-      headers: {'Content-Type': 'application/json; charset=UTF-8'},
-    );
+    // print("Device ID: ${sharedPreferences.getString(AppConstants.DEVICE_ID)}");
+    return await apiClient
+        .postData(AppConstants.REG_USER_PRESENCE_CHECK_URI_V2 + phoneNumber, {
+      'msisdn': phoneNumber,
+    }, headers: {
+      'deviceId': sharedPreferences.getString(AppConstants.DEVICE_ID),
+    });
   }
 
   Future<Response> generateOtp(String deviceType, String phoneNumber) async {
@@ -29,14 +32,29 @@ class UserStatusRepo {
     });
   }
 
-  Future<Response> validateOtp(
-      String otp, String otpReferenceId, String phoneNumber) async {
-    return await apiClient.postData(AppConstants.VALIDATE_OTP_URI, {
+  Future<Response> deviceValidateOtp(String otp, String otpReferenceId,
+      String phoneNumber, String serviceName) async {
+    return await apiClient.postData(AppConstants.DEVICE_VALIDATE_OTP_URI, {
       "otp": otp,
       "otpReferenceId": otpReferenceId,
-      "receiverInfo": phoneNumber
+      "deviceId": sharedPreferences.getString(AppConstants.DEVICE_ID),
+      "walletNumber": "88" + phoneNumber,
+      "serviceName": serviceName,
     });
   }
+
+  Future<bool> saveUserToken(String token) async {
+    return await sharedPreferences.setString(AppConstants.TOKEN, token);
+  }
+
+  // Future<Response> validateOtp(
+  //     String otp, String otpReferenceId, String phoneNumber) async {
+  //   return await apiClient.postData(AppConstants.VALIDATE_OTP_URI, {
+  //     "otp": otp,
+  //     "otpReferenceId": otpReferenceId,
+  //     "receiverInfo": phoneNumber
+  //   });
+  // }
 
   Future<Response> updateToken() async {
     String _deviceToken;

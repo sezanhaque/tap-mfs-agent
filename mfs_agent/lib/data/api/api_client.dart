@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:agentapp/controller/network_controller.dart';
 import 'package:agentapp/controller/user_status_controller.dart';
 import 'package:agentapp/data/model/response/error_response.dart';
+import 'package:agentapp/data/repository/splash_repo.dart';
+import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
@@ -15,38 +17,20 @@ class ApiClient extends GetConnect implements GetxService {
   final String appBaseUrl;
   final SharedPreferences sharedPreferences;
 
-  String token;
-  Map<String, String> mainHeaders;
-
   ApiClient({@required this.appBaseUrl, @required this.sharedPreferences}) {
     baseUrl = appBaseUrl;
     timeout = Duration(seconds: 120);
-    token = sharedPreferences.getString(AppConstants.TOKEN);
-    print('Token: $token');
-    mainHeaders = {
-      'Content-Type': 'application/json; charset=UTF-8',
-      'Authorization': 'Bearer $token'
-    };
-    httpClient.addRequestModifier<void>((request) {
-      // if (request.url.toString().contains('nidfeesSubmit')) {
-      //   return request.copyWith(
-      //       url: Uri.parse(
-      //           'http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT/nid_payment'));
-      // } else if (request.url.toString().contains('/tuitionPayment')) {
-      //   var newRequest = request.copyWith(
-      //       url: Uri.parse(
-      //           'http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT/tuitionPayment'));
-      //   return newRequest;
-      // } else if (request.url.toString().contains('/insurancePayment')) {
-      //   var newRequest = request.copyWith(
-      //       url: Uri.parse(
-      //           'http://103.167.120.20:8080/api_middleware-0.0.1-SNAPSHOT/insurancePayment'));
-      //   return newRequest;
-      // }
 
-      var newRequest = request.copyWith(headers: {'deviceId': sharedPreferences.getString(AppConstants.DEVICE_ID)});
-      return newRequest;
+    httpClient.addRequestModifier<void>((request) {
+      String token = sharedPreferences.getString(AppConstants.TOKEN);
+      if (token != null) {
+        request.headers['Authorization'] = 'Bearer $token';
+      }
+      // request.headers['Api-Key'] = AppConstants.API_KEY;
+      request.headers['Content-Type'] = 'application/json; charset=UTF-8';
+      return request;
     });
+
     httpClient.addResponseModifier((request, response) {
       if (response.statusCode == 401) {
         UserStatusController controller = Get.find<UserStatusController>();
@@ -55,6 +39,14 @@ class ApiClient extends GetConnect implements GetxService {
             title: 'session_expired'.tr,
             message: 'session_expired_due_to_inactivity'.tr,
             type: SnackbarType.Warning.index);
+      }
+      if (response.statusCode == 409) {
+        // UserStatusController controller = Get.find<UserStatusController>();
+        // controller.logout();
+        sharedPreferences.clear();
+        showCustomSnackBar('device_lock'.tr);
+        if (Get.currentRoute != RouteHelper.getUserMobileNumberInputRoute())
+          Get.offAllNamed(RouteHelper.getUserMobileNumberInputRoute());
       }
       return response;
     });
@@ -72,14 +64,13 @@ class ApiClient extends GetConnect implements GetxService {
         uri,
         contentType: contentType,
         query: query,
-        headers: headers ?? mainHeaders,
+        headers: headers,
         decoder: decoder,
       );
       response = handleResponse(response);
       if (Foundation.kDebugMode) {
-        print('====> GetX Call: $uri\nToken: $token');
         print("====> Query $query");
-        print("====> Header ${headers ?? mainHeaders}");
+        print("====> Header ${headers}");
         print(
             '====> GetX Response: [${response.statusCode}] $uri\n${response.body}');
       }
@@ -100,7 +91,6 @@ class ApiClient extends GetConnect implements GetxService {
   }) async {
     try {
       if (Foundation.kDebugMode) {
-        print('====> GetX Call: $uri\nToken: $token');
         print('====> GetX Body: $body');
       }
       Response response = await post(
@@ -108,7 +98,7 @@ class ApiClient extends GetConnect implements GetxService {
         body,
         query: query,
         contentType: contentType,
-        headers: headers ?? mainHeaders,
+        headers: headers,
         decoder: decoder,
         uploadProgress: uploadProgress,
       );
@@ -134,7 +124,6 @@ class ApiClient extends GetConnect implements GetxService {
   }) async {
     try {
       if (Foundation.kDebugMode) {
-        print('====> GetX Call: $uri\nToken: $token');
         print('====> GetX Body: $body');
       }
       Response response = await put(
@@ -142,7 +131,7 @@ class ApiClient extends GetConnect implements GetxService {
         body,
         query: query,
         contentType: contentType,
-        headers: headers ?? mainHeaders,
+        headers: headers,
         decoder: decoder,
         uploadProgress: uploadProgress,
       );
@@ -165,12 +154,10 @@ class ApiClient extends GetConnect implements GetxService {
     Function(dynamic) decoder,
   }) async {
     try {
-      if (Foundation.kDebugMode) {
-        print('====> GetX Call: $uri\nToken: $token');
-      }
+      if (Foundation.kDebugMode) {}
       Response response = await delete(
         uri,
-        headers: headers ?? mainHeaders,
+        headers: headers,
         contentType: contentType,
         query: query,
         decoder: decoder,

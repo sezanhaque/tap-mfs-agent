@@ -9,14 +9,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:uuid/uuid.dart';
+// import 'package:uuid/uuid.dart';
 
 class SplashRepo {
-
   final deviceInfoPlugin = DeviceInfoPlugin();
   ApiClient apiClient;
   final SharedPreferences sharedPreferences;
-  final uuid = Uuid();
+  // final uuid = Uuid();
 
   SplashRepo({@required this.sharedPreferences, @required this.apiClient});
 
@@ -26,7 +25,7 @@ class SplashRepo {
   }
 
   String getUserMobileNumber() {
-        return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
   }
 
   bool shouldGoToLoginScreen() {
@@ -79,7 +78,9 @@ class SplashRepo {
   Future<bool> setDeviceID() async {
     var rng = new Random();
     var secretKey = rng.nextInt(900000) + 100000;
-    final deviceID =(await deviceInfoPlugin.androidInfo as AndroidDeviceInfo).androidId + secretKey.toString();
+    final deviceID =
+        (await deviceInfoPlugin.androidInfo as AndroidDeviceInfo).androidId +
+            secretKey.toString();
     return sharedPreferences.setString(AppConstants.DEVICE_ID, deviceID);
   }
 }

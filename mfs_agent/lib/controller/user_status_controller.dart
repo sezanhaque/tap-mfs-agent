@@ -1,8 +1,10 @@
 import 'package:agentapp/controller/sign_in_controller.dart';
+import 'package:agentapp/data/model/response/check_user.dart';
 import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/repository/user_status_repo.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/util/app_constants.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -29,30 +31,17 @@ class UserStatusController extends GetxController implements GetxService {
   bool shouldGoToRegistration;
   TextEditingController mobileNumberController;
 
-  Future<ResponseModel> checkUserStatus() async {
+  CheckUser checkUser;
+
+  Future<CheckUser> checkUserStatus() async {
     _isLoading = true;
     update();
     Response response =
         await userStatusRepo.checkUserStatus(mobileNumber.value);
-    ResponseModel responseModel;
-    if (response.statusCode == 200) {
-      String userStatus = response.body["userStatus"];
-      String verificationStatus = response.body["verificationStatus"];
-      shouldGoToRegistration =
-          shouldRegisterUser(userStatus, verificationStatus);
-      //saveUserMobileNumber();
-      //saveUserMno();
-      /*userStatusRepo.saveUserToken(response.body["token"]);
-      await userStatusRepo.updateToken();*/
-      responseModel =
-          ResponseModel(true, response?.body["message"] ?? 'Successful');
-    } else {
-      shouldGoToRegistration = true;
-      responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
-    }
+    checkUser = CheckUser.fromJson(response.body);
     _isLoading = false;
     update();
-    return responseModel;
+    return checkUser;
   }
 
   Future<ResponseModel> generateOtp() async {
@@ -76,26 +65,54 @@ class UserStatusController extends GetxController implements GetxService {
     return responseModel;
   }
 
-  Future<ResponseModel> validateOtp() async {
+  Future<ResponseModel> deviceValidateOtp() async {
     _isLoading = true;
     update();
 
-    Response response = await userStatusRepo.validateOtp(
-      pin.value,
-      otpReferenceId,
-      mobileNumber.value,
-    );
+    Response response = await userStatusRepo.deviceValidateOtp(
+        pin.value, otpReferenceId, mobileNumber.value, "Login");
 
     ResponseModel responseModel;
     if (response.statusCode == 200) {
+      userStatusRepo.saveUserToken(response.body["jwt"]);
+
+      Get.find<SignInController>()
+          .saveUserName(response.body["userLoginInfo"]["userName"]);
+      Get.find<SignInController>().saveUserMobileNumber(mobileNumber.value);
+
       responseModel = ResponseModel(true, response?.body["message"] ?? "");
+    } else if (response.statusCode == 410) {
+      showCustomSnackBar(response?.body["message"]);
+      Get.toNamed(RouteHelper.getPinInputRoute());
     } else {
-      responseModel = ResponseModel(false, response?.statusText) ?? "Failed!";
+      responseModel =
+          ResponseModel(false, response?.body["message"]) ?? "Failed!";
     }
     _isLoading = false;
     update();
     return responseModel;
   }
+
+  // Future<ResponseModel> validateOtp() async {
+  //   _isLoading = true;
+  //   update();
+
+  //   Response response = await userStatusRepo.validateOtp(
+  //     pin.value,
+  //     otpReferenceId,
+  //     mobileNumber.value,
+  //   );
+
+  //   ResponseModel responseModel;
+  //   if (response.statusCode == 200) {
+  //     responseModel = ResponseModel(true, response?.body["message"] ?? "");
+  //   } else {
+  //     responseModel = ResponseModel(false, response?.statusText) ?? "Failed!";
+  //   }
+  //   _isLoading = false;
+  //   update();
+  //   return responseModel;
+  // }
 
   Future<void> updateToken() async {
     await userStatusRepo.updateToken();

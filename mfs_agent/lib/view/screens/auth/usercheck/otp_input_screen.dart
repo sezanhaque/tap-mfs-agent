@@ -5,12 +5,18 @@ import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/util/app_constants.dart';
+import 'package:agentapp/util/dimensions.dart';
+import 'package:agentapp/util/image_constants.dart';
+import 'package:agentapp/view/commonComponents/card.dart';
+import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_icon_button.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
@@ -25,36 +31,47 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
   Color borderColor = Color(0xFFC2C2C2);
   bool isValid = false;
   Timer _timer;
-  int _start = 20;
-  bool isTimeOut = true;
+  int start = AppConstants.CHECK_USER_OTP_TIMEOUT;
+  bool isTimeOut = false;
   bool isSuccess = false;
   // final telephony = Telephony.instance;
+  int remainingSeconds = 0;
 
   TextEditingController ctrl1 = new TextEditingController();
 
+  // Start timer
   void startTimer() {
-    const oneSec = const Duration(seconds: 1);
+    if (_timer != null) _timer.cancel();
+    remainingSeconds = start;
     _timer = new Timer.periodic(
-      oneSec,
-      (Timer timer) => {
-        if (mounted)
-          {
-            setState(
-              () {
-                if (_start < 1) {
-                  timer.cancel();
-                  isTimeOut = false;
-                  _start = 0;
-                  isValid = false;
-                  isSuccess = false;
-                } else {
-                  _start = _start - 1;
-                }
-              },
-            )
-          }
+      Duration(seconds: 1),
+      (_) {
+        addTime();
       },
     );
+  }
+
+  // Add time to the timer
+  void addTime() {
+    setState(() {
+      if (start > 0) {
+        start--;
+        remainingSeconds = start;
+      } else {
+        _timer.cancel();
+        isTimeOut = true;
+        getErrorDialog();
+      }
+    });
+  }
+
+  // Get the time remaining
+  String getRemainingTime() {
+    int minutes = (remainingSeconds ~/ 60).toInt();
+    int seconds = remainingSeconds % 60;
+    String minutesString = minutes.toString().padLeft(2, '0');
+    String secondsString = seconds.toString().padLeft(2, '0');
+    return minutesString + ':' + secondsString;
   }
 
   @override
@@ -69,6 +86,76 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
     super.dispose();
     //ctrl1.dispose();
     _timer.cancel();
+  }
+
+  void getErrorDialog() {
+    Get.dialog(
+        WillPopScope(
+          onWillPop: () {
+            // Get.back();
+          },
+          child: AppDialog(
+            // onClose: () {
+            //   Get.back();
+            // },
+            isDismissible: false,
+            padding: EdgeInsets.only(top: 10),
+            child: Container(
+              child: Container(
+                constraints: BoxConstraints(
+                  minHeight: 100,
+                  minWidth: double.infinity,
+                ),
+                child: Container(
+                    // color: Colors.red,
+                    child: Column(
+                  children: [
+                    Container(
+                        // color: Colors.pink,
+                        child: SvgPicture.asset(
+                      ImageConstants.TRNS_ALERT,
+                      height: 125,
+                      fit: BoxFit.fitHeight,
+                    )),
+                    SpaceVerticalMedium(),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Text(
+                        "otp_expired".tr,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    SpaceVerticalMedium(),
+                    GestureDetector(
+                      onTap: () {
+                        Get.back();
+                        ctrl1.clear();
+                        Get.offAllNamed(
+                            RouteHelper.getUserMobileNumberInputRoute());
+                      },
+                      child: CardWrap(
+                        cardWidth: double.maxFinite,
+                        cardHeight: 51,
+                        color: ErrorColor,
+                        child: Container(
+                          child: Center(
+                              child: Text(
+                            "try_again".tr,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                fontSize: Dimensions.FONT_SIZE_LARGE,
+                                color: BtnTextColor),
+                          )),
+                        ),
+                      ),
+                    )
+                  ],
+                )),
+              ),
+            ),
+          ),
+        ),
+        barrierDismissible: false);
   }
 
   // Future<void> initPlatformState() async {
@@ -155,7 +242,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                       CustomIconButton(
                         icon: Icons.arrow_back,
                         onPressed: () {
-                          Get.back();
+                          Get.offAllNamed(RouteHelper.getPinInputRoute());
                         },
                       ),
                       SizedBox(
@@ -222,15 +309,13 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Text(
-                            _start < 10 ? "00:0${_start}" : "00:${_start}",
+                            getRemainingTime(),
                             style: TextStyle(
                               fontSize: 16,
                             ),
                           ),
-                          SizedBox(
-                            width: 10,
-                          ),
-                          _start > 0
+                          SpaceHorizontalSmall(),
+                          start > 0
                               ? SizedBox(
                                   height: 14,
                                   width: 14,
@@ -246,43 +331,43 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                       SizedBox(
                         height: 30,
                       ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Text(
-                            'didnt_receive_otp'.tr,
-                            style: TextStyle(
-                              fontSize: 18,
-                            ),
-                          ),
-                          TitleText(
-                            text: 'resend_otp'.tr,
-                            color: _start > 0
-                                ? PrimaryColor.withOpacity(.5)
-                                : PrimaryColor,
-                            fontSize: 18,
-                            onPress: _start > 0
-                                ? null
-                                : () {
-                                    userStatusController
-                                        .generateOtp()
-                                        .then((status) async {
-                                      if (status.isSuccess) {
-                                        setState(() {
-                                          isTimeOut = true;
-                                          _timer.cancel();
-                                          _start = 20;
-                                        });
-                                        startTimer();
-                                      } else {
-                                        showCustomSnackBar(status.message);
-                                      }
-                                    });
-                                  },
-                          ),
-                        ],
-                      ),
+                      // Row(
+                      //   mainAxisAlignment: MainAxisAlignment.center,
+                      //   crossAxisAlignment: CrossAxisAlignment.center,
+                      //   children: [
+                      //     Text(
+                      //       'didnt_receive_otp'.tr,
+                      //       style: TextStyle(
+                      //         fontSize: 18,
+                      //       ),
+                      //     ),
+                      //     TitleText(
+                      //       text: 'resend_otp'.tr,
+                      //       color: _start > 0
+                      //           ? PrimaryColor.withOpacity(.5)
+                      //           : PrimaryColor,
+                      //       fontSize: 18,
+                      //       onPress: _start > 0
+                      //           ? null
+                      //           : () {
+                      //               userStatusController
+                      //                   .generateOtp()
+                      //                   .then((status) async {
+                      //                 if (status.isSuccess) {
+                      //                   setState(() {
+                      //                     isTimeOut = true;
+                      //                     _timer.cancel();
+                      //                     _start = 20;
+                      //                   });
+                      //                   startTimer();
+                      //                 } else {
+                      //                   showCustomSnackBar(status.message);
+                      //                 }
+                      //               });
+                      //             },
+                      //     ),
+                      //   ],
+                      // ),
                     ],
                   ),
                   Padding(
@@ -295,11 +380,13 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                                     userStatusController.pin.value.length == 6
                                 ? () {
                                     userStatusController
-                                        .validateOtp()
+                                        .deviceValidateOtp()
                                         .then((status) async {
                                       if (status.isSuccess) {
-                                        Get.toNamed(RouteHelper
-                                            .getTermsConditionsRoute());
+                                        // Get.toNamed(RouteHelper
+                                        //     .getTermsConditionsRoute());
+                                        Get.offAllNamed(
+                                            RouteHelper.getDashboardRoute());
                                       } else {
                                         showCustomSnackBar(status.message);
                                       }

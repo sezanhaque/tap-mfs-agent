@@ -3,19 +3,21 @@ import 'package:agentapp/data/model/response/language_model.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:get/get.dart';
 
-enum APP_MODE { MOCK, STAGING, PRODUCTION, UAT }
+enum APP_MODE { MOCK, STAGING, STAGING_02, PRODUCTION, UAT }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.STAGING;
+  static const APP_MODE app_mode = APP_MODE.STAGING_02;
   static const String APP_NAME = 'trustaxiatapay Agent';
 
   static String BASE_URL = app_mode == APP_MODE.MOCK
       ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
       : app_mode == APP_MODE.STAGING
           ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING"
-          : app_mode == APP_MODE.UAT
-              ? "https://api.bdkepler.com/agent_middleware-0.0.2-RELEASE"
-              : "https://api.bdkepler.com/agent_middleware-0.0.1-RELEASE";
+          : app_mode == APP_MODE.STAGING_02
+              ? "https://mwstaging.tadlbd.com/api_middleware-0.0.2-TESTING"
+              : app_mode == APP_MODE.UAT
+                  ? "https://api.bdkepler.com/agent_middleware-0.0.2-RELEASE"
+                  : "https://api.bdkepler.com/agent_middleware-0.0.1-RELEASE";
 
   static String TERMS_AND_CONDITIONS_URL = AppConstants
               .languages[Get.find<LocalizationController>().selectedIndex]
@@ -36,8 +38,11 @@ class AppConstants {
 
   static const String REG_USER_PRESENCE_CHECK_URI =
       "/user_presence?userNumber=";
+  static const String REG_USER_PRESENCE_CHECK_URI_V2 = "/checkUser?msisdn=";
+  static const String CHECK_DEVICE = "/check-device";
   static const String GENERATE_OTP_URI = "/generate-otp";
   static const String VALIDATE_OTP_URI = "/validate-otp";
+  static const String DEVICE_VALIDATE_OTP_URI = "/device-validate-otp";
   static const String LOGIN_URI = '/login';
 
   static const String AGENT_NID_UPLOAD_URI = '/nidUpload';
@@ -160,14 +165,15 @@ class AppConstants {
   static const String EKPAY_PAYMENT = "/ekpay_payment";
   static const String GETFEESANDCHARGES =
       "/GetFeesAndChargesWithCommissionDetail";
-  static const String GET_DESCO_FEES_AND_CHARGES =
-      "/fee_charge";
+  static const String GET_DESCO_FEES_AND_CHARGES = "/fee_charge";
   static const String MERCHANT_PAYMENT = "/merchant_payment";
 
   static const String MINI_STATEMENT = "/mini_statement";
   static const String GET_RECEIPT_CONFIG_DATA = "/receipt_get_config_data";
 
   static const String FIRST_REG_DONE = "first_reg_done";
+
+  static const int CHECK_USER_OTP_TIMEOUT = 180;
 
   //regex
   static var BD_PHONE_REGEX = RegExp(r'(^(01){1}[3456789]{1}(\d){8})$');

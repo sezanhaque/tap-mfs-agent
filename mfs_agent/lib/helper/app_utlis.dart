@@ -30,12 +30,14 @@ generateReceiptPdf(pw.Widget content, Map statementDetails) async {
   );
 
   var logo;
+
   /// If the Receipt is for REBPR then use the local logo
   if (statementDetails['code'] == "REBPR") {
     logo = pw.MemoryImage(
       (await rootBundle.load(ImageConstants.REB_LOGO)).buffer.asUint8List(),
     );
-  } 
+  }
+
   /// Else get the logo url from response
   else {
     Uint8List bytes =
@@ -652,18 +654,21 @@ extension StringExtension on String {
   }
 }
 
-Future<DeviceInfo> getDeviceInfo () async {
+Future<DeviceInfo> getDeviceInfo() async {
   DeviceInfo deviceInfo = new DeviceInfo();
   final deviceInfoPlugin = DeviceInfoPlugin();
   AndroidDeviceInfo androidDeviceInfo = await deviceInfoPlugin.androidInfo;
 
-  deviceInfo.deviceUnqId =(await SharedPreferences.getInstance()).getString(AppConstants.DEVICE_ID);
-  deviceInfo.osVersion = androidDeviceInfo.version.release + '(Sdk ' + androidDeviceInfo.version.sdkInt.toString() + ')';
+  deviceInfo.deviceId =
+      (await SharedPreferences.getInstance()).getString(AppConstants.DEVICE_ID);
+  deviceInfo.osVersion = androidDeviceInfo.version.release +
+      '(Sdk ' +
+      androidDeviceInfo.version.sdkInt.toString() +
+      ')';
   deviceInfo.manufacturer = androidDeviceInfo.manufacturer;
   deviceInfo.modelName = androidDeviceInfo.model;
-  deviceInfo.rootDevice =  (await Root.isRooted()) ==true ? 1 : 0;
+  deviceInfo.rootDevice = (await Root.isRooted()) == true ? 1 : 0;
   deviceInfo.firebaseDeviceToken = await FirebaseMessaging.instance.getToken();
   deviceInfo.osName = 'android';
- return deviceInfo;
+  return deviceInfo;
 }
-

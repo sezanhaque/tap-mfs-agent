@@ -130,26 +130,23 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                             title: 'next'.tr,
                             onPress: userStatusController.isMobileNumberValid()
                                 ? () {
+                                    // Get.offAllNamed(
+                                    //     RouteHelper.getOtpInputRoute());
                                     userStatusController.checkUserStatus().then(
-                                      (status) async {
-                                        if (status.isSuccess) {
-                                          if (userStatusController
-                                              .shouldGoToRegistration)
-                                            Get.dialog(
-                                              ConfirmDialog(
-                                                  text:
-                                                      'Agent not registered!'),
-                                            );
-                                          //todo remove the line below in the future builds
-                                          //Get.toNamed(RouteHelper.getPinInputForRegRoute());
-                                          else {
-                                            showOperatorSelectorBottomSheet(
-                                              userStatusController,
-                                              null,
-                                            );
-                                          }
+                                      (checkUser) async {
+                                        if (checkUser.doesUserExist != null &&
+                                            checkUser.doesUserExist != false) {
+                                          showOperatorSelectorBottomSheet(
+                                            userStatusController,
+                                            null,
+                                          );
                                         } else {
-                                          showCustomSnackBar(status.message);
+                                          showCustomSnackBar(checkUser.message);
+                                          // Get.dialog(
+                                          //   ConfirmDialog(
+                                          //     text: checkUser.message,
+                                          //   ),
+                                          // );
                                         }
                                       },
                                     );

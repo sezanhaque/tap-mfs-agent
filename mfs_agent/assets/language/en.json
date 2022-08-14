@@ -15,6 +15,7 @@
   "select_mobile_operator": "Select Mobile Operator",
   "input_otp_message": "Enter the 6 Digit OTP Sent in your Mobile Number",
   "didnt_receive_otp": "Didn't receive OTP?",
+  "otp_expired": "OTP has expired. Please try again.",
   "resend_otp": "Resend OTP",
   "terms_and_conditions": "Terms & Conditions",
   "i_agree_terms": "I agree to the terms & conditions.",
@@ -277,6 +278,8 @@
   "transferred_successfully": "transferred successfully.",
   "bill_paid_successfully": "Bill paid successfully.",
   "bill_already_paid": "Bill Already Paid!",
+  "lock": "Lock",
+  "device_lock": "Your device has been locked.",
 
   "refunded_successfully": "refund request collected.",
   "tuition_paid_successfully": "Tuition Fees collected successfully",
