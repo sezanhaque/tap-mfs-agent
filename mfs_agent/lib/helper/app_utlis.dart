@@ -663,3 +663,8 @@ Future<bool> setReadyVersion(versionNumber) async {
   return await sharedPreferences.setString(
       AppConstants.READY_VERSION, versionNumber);
 }
+
+Future<bool> clearToken() async {
+  final sharedPreferences = await SharedPreferences.getInstance();
+  return await sharedPreferences.remove(AppConstants.TOKEN);
+}

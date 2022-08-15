@@ -85,6 +85,7 @@ class _SplashScreenState extends State<SplashScreen> {
     Timer(Duration(seconds: 5), () async {
       if (Get.find<SplashController>().shouldGoToLoginScreen()) {
         //Get.find<SignInController>().updateToken();
+        await clearToken();
         var mobileNumber = Get.find<SplashController>().getUserMobileNumber();
         Get.offAllNamed(RouteHelper.getSignInRoute(mobileNumber));
       } else {
