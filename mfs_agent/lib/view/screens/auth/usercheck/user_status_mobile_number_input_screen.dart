@@ -141,7 +141,11 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                                             null,
                                           );
                                         } else {
-                                          showCustomSnackBar(checkUser.message);
+                                          showSnackBar(
+                                              message: checkUser.message,
+                                              type: SnackbarType.Failed.index,
+                                              position: SnackPosition.TOP);
+                                          // showCustomSnackBar(checkUser.message);
                                           // Get.dialog(
                                           //   ConfirmDialog(
                                           //     text: checkUser.message,
