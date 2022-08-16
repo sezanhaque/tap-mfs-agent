@@ -87,7 +87,9 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
 
   onMessage(SmsMessage message) async {
     if (messageReceived != null &&
-        (message.address == 'tap' || message.address == 'tap.')) {
+        (message.address == 'tap' || message.address == 'tap.' ||
+            message.address == '8801969935565' || message.address == '8801552146292')
+    ) {
       try {
         String formatOtp = filterOptCode(message.body);
         ctrl1.text = formatOtp;
