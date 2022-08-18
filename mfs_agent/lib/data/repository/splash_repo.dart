@@ -1,14 +1,9 @@
-import 'dart:io';
-import 'dart:math';
-
 import 'package:agentapp/data/api/api_client.dart';
-import 'package:agentapp/data/model/response/deviceInfo.dart';
-import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/util/app_constants.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:device_info_plus/device_info_plus.dart';
 // import 'package:uuid/uuid.dart';
 
 class SplashRepo {
@@ -76,11 +71,7 @@ class SplashRepo {
   }
 
   Future<bool> setDeviceID() async {
-    var rng = new Random();
-    var secretKey = rng.nextInt(900000) + 100000;
-    final deviceID =
-        (await deviceInfoPlugin.androidInfo as AndroidDeviceInfo).androidId +
-            secretKey.toString();
+    final deviceID = (await deviceInfoPlugin.androidInfo).androidId;
     return sharedPreferences.setString(AppConstants.DEVICE_ID, deviceID);
   }
 }
