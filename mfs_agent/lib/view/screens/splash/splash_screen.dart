@@ -5,7 +5,6 @@ import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
-import 'package:connectivity/connectivity.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:new_version/new_version.dart';
@@ -17,7 +16,6 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   GlobalKey<ScaffoldState> _globalKey = GlobalKey();
-  StreamSubscription<ConnectivityResult> _onConnectivityChanged;
   final newVersion = NewVersion();
 
   @override
@@ -49,7 +47,9 @@ class _SplashScreenState extends State<SplashScreen> {
     //   _firstTime = false;
     // });
 
-    _checkAppVersion();
+    //commentout _checkAppVersion() and uncomment _route() to bypass version checking
+    // _checkAppVersion();
+    _route();
   }
 
   @override
