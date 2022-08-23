@@ -44,7 +44,11 @@ class ApiClient extends GetConnect implements GetxService {
         // UserStatusController controller = Get.find<UserStatusController>();
         // controller.logout();
         sharedPreferences.clear();
-        showCustomSnackBar('device_lock'.tr);
+        showSnackBar(
+            message: response.body["message"],
+            type: SnackbarType.Failed.index,
+            position: SnackPosition.TOP);
+        // showCustomSnackBar('device_lock'.tr);
         if (Get.currentRoute != RouteHelper.getUserMobileNumberInputRoute())
           Get.offAllNamed(RouteHelper.getUserMobileNumberInputRoute());
       }

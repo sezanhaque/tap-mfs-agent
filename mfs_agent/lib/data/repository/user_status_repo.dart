@@ -20,6 +20,7 @@ class UserStatusRepo {
         .postData(AppConstants.REG_USER_PRESENCE_CHECK_URI_V2 + phoneNumber, {
       'msisdn': phoneNumber,
     }, headers: {
+      // 'deviceId': "device1",
       'deviceId': sharedPreferences.getString(AppConstants.DEVICE_ID),
     });
   }
@@ -37,6 +38,7 @@ class UserStatusRepo {
     return await apiClient.postData(AppConstants.DEVICE_VALIDATE_OTP_URI, {
       "otp": otp,
       "otpReferenceId": otpReferenceId,
+      // "deviceId": 'device1',
       "deviceId": sharedPreferences.getString(AppConstants.DEVICE_ID),
       "walletNumber": "88" + phoneNumber,
       "serviceName": serviceName,

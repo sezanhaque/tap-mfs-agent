@@ -82,8 +82,10 @@ class UserStatusController extends GetxController implements GetxService {
 
       responseModel = ResponseModel(true, response?.body["message"] ?? "");
     } else if (response.statusCode == 410) {
-      showCustomSnackBar(response?.body["message"]);
-      Get.toNamed(RouteHelper.getPinInputRoute());
+      // showCustomSnackBar(response?.body["message"]);
+      responseModel =
+          ResponseModel(false, response?.body["message"]) ?? "Failed!";
+      Get.offAllNamed(RouteHelper.getPinInputRoute());
     } else {
       responseModel =
           ResponseModel(false, response?.body["message"]) ?? "Failed!";

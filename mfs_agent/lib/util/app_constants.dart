@@ -14,7 +14,7 @@ class AppConstants {
       : app_mode == APP_MODE.STAGING
           ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING"
           : app_mode == APP_MODE.STAGING_02
-              ? "https://mwstaging.tadlbd.com/api_middleware-0.0.2-TESTING"
+              ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.2-TESTING"
               : app_mode == APP_MODE.UAT
                   ? "https://api.bdkepler.com/agent_middleware-0.0.2-RELEASE"
                   : "https://api.bdkepler.com/agent_middleware-0.0.1-RELEASE";

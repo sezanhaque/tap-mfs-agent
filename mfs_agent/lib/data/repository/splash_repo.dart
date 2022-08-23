@@ -24,6 +24,7 @@ class SplashRepo {
   }
 
   bool shouldGoToLoginScreen() {
+    // sharedPreferences.clear();
     bool isFirstRegDone =
         sharedPreferences.getBool(AppConstants.FIRST_REG_DONE) ?? false;
     return isFirstRegDone ||

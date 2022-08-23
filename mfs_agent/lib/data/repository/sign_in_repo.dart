@@ -60,7 +60,7 @@ class SignInRepo {
   // Check device info
   Future<Response> checkDeviceInfo(String phoneNumber, String pin) async {
     DeviceInfo deviceInfo = await getDeviceInfo();
-    // deviceInfo.deviceId = "device7";
+    // deviceInfo.deviceId = "device1";
     var body = {
       'msisdn': phoneNumber,
       "pin": base64.encode(utf8.encode(pin)),
