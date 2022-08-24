@@ -4,10 +4,8 @@ import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/repository/user_status_repo.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/util/app_constants.dart';
-import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class UserStatusController extends GetxController implements GetxService {
   final UserStatusRepo userStatusRepo;
@@ -72,7 +70,7 @@ class UserStatusController extends GetxController implements GetxService {
     update();
 
     Response response = await userStatusRepo.deviceValidateOtp(
-        otp.value, otpReferenceId, mobileNumber.value, "Login");
+        pin.value, otpReferenceId, mobileNumber.value, "Login");
 
     ResponseModel responseModel;
     if (response.statusCode == 200) {
