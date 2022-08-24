@@ -7,6 +7,7 @@ import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class UserStatusController extends GetxController implements GetxService {
   final UserStatusRepo userStatusRepo;
@@ -17,11 +18,11 @@ class UserStatusController extends GetxController implements GetxService {
 
   bool get isLoading => _isLoading;
 
-  var mobileNumber = "".obs;
+  var mobileNumber = "01912345370".obs;
   var mobileNumberValidationError = "".obs;
   var shouldShowError = false.obs;
 
-  var pin = "".obs;
+  var pin = "1234".obs;
 
   var mno = "";
 
@@ -29,7 +30,8 @@ class UserStatusController extends GetxController implements GetxService {
 
   bool agreedToTerms = false;
   bool shouldGoToRegistration;
-  TextEditingController mobileNumberController;
+  TextEditingController mobileNumberController =
+      TextEditingController(text: "01912345370");
 
   CheckUser checkUser;
 
@@ -74,6 +76,7 @@ class UserStatusController extends GetxController implements GetxService {
 
     ResponseModel responseModel;
     if (response.statusCode == 200) {
+      print("JWT Token: ${response.body["jwt"]}");
       userStatusRepo.saveUserToken(response.body["jwt"]);
 
       Get.find<SignInController>()

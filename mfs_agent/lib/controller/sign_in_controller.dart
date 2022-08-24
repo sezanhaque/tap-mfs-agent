@@ -63,7 +63,7 @@ class SignInController extends GetxController implements GetxService {
       responseModel =
           ResponseModel(true, response?.body["message"] ?? 'Successful');
     } else {
-      responseModel = ResponseModel(false, response?.statusText ?? 'Failed');
+      responseModel = ResponseModel(false, response?.body["message"] ?? 'Failed');
     }
     _isLoading = false;
     update();

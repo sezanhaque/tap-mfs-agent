@@ -30,6 +30,7 @@ class SignInRepo {
       {
         "msisdn": phoneNumber,
         "pin": base64.encode(utf8.encode(pin)),
+        "deviceId": sharedPreferences.getString(AppConstants.DEVICE_ID)
       },
       headers: {
         'Content-Type': 'application/json; charset=UTF-8',

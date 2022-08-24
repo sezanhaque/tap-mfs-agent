@@ -24,7 +24,13 @@ class ApiClient extends GetConnect implements GetxService {
     httpClient.addRequestModifier<void>((request) {
       String token = sharedPreferences.getString(AppConstants.TOKEN);
       if (token != null) {
+        print("Inside intercepter : ${token}");
         request.headers['Authorization'] = 'Bearer $token';
+      }
+      if (sharedPreferences.containsKey(AppConstants.DEVICE_ID)) {
+        print("Inside intercepter Device ID: ${sharedPreferences.get(AppConstants.DEVICE_ID)}");
+        request.headers['deviceId'] =
+            sharedPreferences.get(AppConstants.DEVICE_ID);
       }
       // request.headers['Api-Key'] = AppConstants.API_KEY;
       request.headers['Content-Type'] = 'application/json; charset=UTF-8';
