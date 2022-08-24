@@ -46,7 +46,7 @@ class ApiClient extends GetConnect implements GetxService {
             message: 'session_expired_due_to_inactivity'.tr,
             type: SnackbarType.Warning.index);
       }
-      if (response.statusCode == 409) {
+      if (response.statusCode == 406 || response.statusCode == 409) {
         // UserStatusController controller = Get.find<UserStatusController>();
         // controller.logout();
         sharedPreferences.clear();

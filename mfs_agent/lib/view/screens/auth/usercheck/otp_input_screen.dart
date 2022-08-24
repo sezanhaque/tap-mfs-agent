@@ -292,12 +292,12 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                           //errorAnimationController: errorController,
                           controller: ctrl1,
                           onCompleted: (v) {
-                            print(userStatusController.pin.value);
+                            print(userStatusController.otp.value);
                           },
                           onChanged: (value) {
                             print(value);
                             setState(() {
-                              userStatusController.pin.value = value;
+                              userStatusController.otp.value = value;
                             });
                           },
                           beforeTextPaste: (text) {
@@ -382,8 +382,8 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                       child: !userStatusController.isLoading
                           ? FooterButton(
                               title: 'next'.tr,
-                              onPress: userStatusController.pin.value != null &&
-                                      userStatusController.pin.value.length == 6
+                              onPress: userStatusController.otp.value != null &&
+                                      userStatusController.otp.value.length == 6
                                   ? () {
                                       userStatusController
                                           .deviceValidateOtp()

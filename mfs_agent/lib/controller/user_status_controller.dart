@@ -18,11 +18,12 @@ class UserStatusController extends GetxController implements GetxService {
 
   bool get isLoading => _isLoading;
 
-  var mobileNumber = "01912345370".obs;
+  var mobileNumber = "".obs;
   var mobileNumberValidationError = "".obs;
   var shouldShowError = false.obs;
 
-  var pin = "1234".obs;
+  var pin = "".obs;
+  var otp = "".obs;
 
   var mno = "";
 
@@ -30,8 +31,7 @@ class UserStatusController extends GetxController implements GetxService {
 
   bool agreedToTerms = false;
   bool shouldGoToRegistration;
-  TextEditingController mobileNumberController =
-      TextEditingController(text: "01912345370");
+  TextEditingController mobileNumberController;
 
   CheckUser checkUser;
 
@@ -72,7 +72,7 @@ class UserStatusController extends GetxController implements GetxService {
     update();
 
     Response response = await userStatusRepo.deviceValidateOtp(
-        pin.value, otpReferenceId, mobileNumber.value, "Login");
+        otp.value, otpReferenceId, mobileNumber.value, "Login");
 
     ResponseModel responseModel;
     if (response.statusCode == 200) {
