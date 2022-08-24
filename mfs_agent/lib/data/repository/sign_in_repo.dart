@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:agentapp/data/api/api_client.dart';
+import 'package:agentapp/data/model/response/deviceInfo.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -28,6 +30,7 @@ class SignInRepo {
       {
         "msisdn": phoneNumber,
         "pin": base64.encode(utf8.encode(pin)),
+        "deviceId": sharedPreferences.getString(AppConstants.DEVICE_ID)
       },
       headers: {
         'Content-Type': 'application/json; charset=UTF-8',
@@ -53,5 +56,20 @@ class SignInRepo {
     }
     await sharedPreferences.remove(AppConstants.TOKEN);
     return true;
+  }
+
+  // Check device info
+  Future<Response> checkDeviceInfo(String phoneNumber, String pin) async {
+    DeviceInfo deviceInfo = await getDeviceInfo();
+    // deviceInfo.deviceId = "device1";
+    var body = {
+      'msisdn': phoneNumber,
+      "pin": base64.encode(utf8.encode(pin)),
+      "deviceInfo": deviceInfo.toJson(),
+    };
+    return await apiClient.postData(
+      AppConstants.CHECK_DEVICE,
+      body,
+    );
   }
 }

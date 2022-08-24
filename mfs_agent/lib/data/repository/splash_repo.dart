@@ -1,12 +1,16 @@
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/util/app_constants.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+// import 'package:uuid/uuid.dart';
 
 class SplashRepo {
+  final deviceInfoPlugin = DeviceInfoPlugin();
   ApiClient apiClient;
   final SharedPreferences sharedPreferences;
+  // final uuid = Uuid();
 
   SplashRepo({@required this.sharedPreferences, @required this.apiClient});
 
@@ -20,6 +24,7 @@ class SplashRepo {
   }
 
   bool shouldGoToLoginScreen() {
+    // sharedPreferences.clear();
     bool isFirstRegDone =
         sharedPreferences.getBool(AppConstants.FIRST_REG_DONE) ?? false;
     return isFirstRegDone ||
@@ -31,6 +36,9 @@ class SplashRepo {
   }
 
   Future<bool> initSharedData() {
+    if (!sharedPreferences.containsKey(AppConstants.DEVICE_ID)) {
+      return setDeviceID();
+    }
     if (!sharedPreferences.containsKey(AppConstants.THEME)) {
       return sharedPreferences.setBool(AppConstants.THEME, false);
     }
@@ -61,5 +69,10 @@ class SplashRepo {
 
   Future<bool> removeSharedData() {
     return sharedPreferences.clear();
+  }
+
+  Future<bool> setDeviceID() async {
+    final deviceID = (await deviceInfoPlugin.androidInfo).androidId;
+    return sharedPreferences.setString(AppConstants.DEVICE_ID, deviceID);
   }
 }

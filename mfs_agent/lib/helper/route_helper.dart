@@ -1,4 +1,5 @@
 import 'package:agentapp/view/screens/about/about_screen.dart';
+import 'package:agentapp/view/screens/auth/pin_input_screen.dart';
 import 'package:agentapp/view/screens/auth/registration/reg_circular_success_screen.dart';
 import 'package:agentapp/view/screens/auth/registration/reg_document_camera_screen.dart';
 import 'package:agentapp/view/screens/auth/registration/reg_document_photo_selection_screen.dart';
@@ -69,6 +70,7 @@ class RouteHelper {
   static const String _pinChange = '/pin-change';
   static const String _about = '/about';
   static const String _tapLimit = '/trustaxiatapay-limit';
+  static const String _pinInput = '/pin-input';
 
   static const String _pinInputForRegistration = '/pin-input-for-registration';
   static const String _regSuccessScreen = '/reg-first-step-complete';
@@ -144,6 +146,8 @@ class RouteHelper {
       '$_userStatusMobileNumberInput';
 
   static String getOtpInputRoute() => '$_otpInput';
+
+  static String getPinInputRoute() => '$_pinInput';
 
   static String getTermsConditionsRoute() => '$_termsConditions';
 
@@ -292,6 +296,11 @@ class RouteHelper {
     GetPage(
       name: _otpInput,
       page: () => OtpInputScreen(),
+    ),
+
+    GetPage(
+      name: _pinInput,
+      page: () => PinInputScreen(),
     ),
     GetPage(
       name: _signIn,

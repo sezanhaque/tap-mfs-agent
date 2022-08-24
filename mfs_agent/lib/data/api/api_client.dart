@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:agentapp/controller/network_controller.dart';
 import 'package:agentapp/controller/user_status_controller.dart';
 import 'package:agentapp/data/model/response/error_response.dart';
+import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
@@ -25,6 +26,12 @@ class ApiClient extends GetConnect implements GetxService {
         request.headers['Authorization'] = 'Bearer $token';
       }
       request.headers['Api-Key'] = AppConstants.API_KEY;
+      if (sharedPreferences.containsKey(AppConstants.DEVICE_ID)) {
+        request.headers['deviceId'] =
+            sharedPreferences.get(AppConstants.DEVICE_ID);
+      }
+
+      // request.headers['Api-Key'] = AppConstants.API_KEY;
       request.headers['Content-Type'] = 'application/json; charset=UTF-8';
       return request;
     });
@@ -37,6 +44,18 @@ class ApiClient extends GetConnect implements GetxService {
             title: 'session_expired'.tr,
             message: 'session_expired_due_to_inactivity'.tr,
             type: SnackbarType.Warning.index);
+      }
+      if (response.statusCode == 406 || response.statusCode == 409) {
+        // UserStatusController controller = Get.find<UserStatusController>();
+        // controller.logout();
+        sharedPreferences.clear();
+        showSnackBar(
+            message: response.body["message"],
+            type: SnackbarType.Failed.index,
+            position: SnackPosition.TOP);
+        // showCustomSnackBar('device_lock'.tr);
+        if (Get.currentRoute != RouteHelper.getUserMobileNumberInputRoute())
+          Get.offAllNamed(RouteHelper.getUserMobileNumberInputRoute());
       }
       return response;
     });

@@ -4,7 +4,6 @@ import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
-import 'package:agentapp/view/commonComponents/confirm_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
@@ -167,32 +166,31 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                         ? FooterButton(
                             title: 'next'.tr,
                             onPress: userStatusController.isMobileNumberValid()
-                                ? () async {
-                                      userStatusController
-                                          .checkUserStatus()
-                                          .then(
-                                        (status) async {
-                                          if (status.isSuccess) {
-                                            if (userStatusController
-                                                .shouldGoToRegistration)
-                                              Get.dialog(
-                                                ConfirmDialog(
-                                                    text:
-                                                        'Agent not registered!'),
-                                              );
-                                            //todo remove the line below in the future builds
-                                            //Get.toNamed(RouteHelper.getPinInputForRegRoute());
-                                            else {
-                                              showOperatorSelectorBottomSheet(
-                                                userStatusController,
-                                                null,
-                                              );
-                                            }
-                                          } else {
-                                            showCustomSnackBar(status.message);
-                                          }
-                                        },
-                                      );
+                                ? () {
+                                    // Get.offAllNamed(
+                                    //     RouteHelper.getOtpInputRoute());
+                                    userStatusController.checkUserStatus().then(
+                                      (checkUser) async {
+                                        if (checkUser.doesUserExist != null &&
+                                            checkUser.doesUserExist != false) {
+                                          showOperatorSelectorBottomSheet(
+                                            userStatusController,
+                                            null,
+                                          );
+                                        } else {
+                                          showSnackBar(
+                                              message: checkUser.message,
+                                              type: SnackbarType.Failed.index,
+                                              position: SnackPosition.TOP);
+                                          // showCustomSnackBar(checkUser.message);
+                                          // Get.dialog(
+                                          //   ConfirmDialog(
+                                          //     text: checkUser.message,
+                                          //   ),
+                                          // );
+                                        }
+                                      },
+                                    );
                                   }
                                 : null,
                           )

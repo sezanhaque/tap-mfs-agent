@@ -1,3 +1,4 @@
+import 'package:agentapp/controller/user_status_controller.dart';
 import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/repository/sign_in_repo.dart';
 import 'package:agentapp/helper/route_helper.dart';
@@ -63,7 +64,8 @@ class SignInController extends GetxController implements GetxService {
       responseModel =
           ResponseModel(true, response?.body["message"] ?? 'Successful');
     } else {
-      responseModel = ResponseModel(false, response?.statusText ?? 'Failed');
+      responseModel =
+          ResponseModel(false, response?.body["message"] ?? 'Failed');
     }
     _isLoading = false;
     update();
@@ -135,5 +137,30 @@ class SignInController extends GetxController implements GetxService {
   void unBindUser() {
     sharedPreferences.clear();
     Get.offAllNamed(RouteHelper.getUserMobileNumberInputRoute());
+  }
+
+  // Check device info
+  Future<ResponseModel> checkDeviceInfo() async {
+    _isLoading = true;
+    update();
+    Response response =
+        await signInRepo.checkDeviceInfo(mobileNumber, pin.value);
+
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      var otpReferenceId = response.body["otpReferenceId"];
+
+      if (otpReferenceId != null && otpReferenceId != "") {
+        Get.find<UserStatusController>().otpReferenceId = otpReferenceId;
+      }
+      responseModel =
+          ResponseModel(true, response?.body["message"] ?? 'Successful');
+    } else {
+      responseModel =
+          ResponseModel(false, response?.body["message"] ?? "Failed!");
+    }
+    _isLoading = false;
+    update();
+    return responseModel;
   }
 }

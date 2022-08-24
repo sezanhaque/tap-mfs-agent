@@ -6,15 +6,14 @@ import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/bottom_widget.dart';
-import 'package:agentapp/view/commonComponents/confirm_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_raised_button.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
 import 'package:agentapp/view/commonComponents/shadowed_text_field.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:telephony/telephony.dart';
 
 class SignInScreen extends StatefulWidget {
@@ -38,16 +37,18 @@ class _SignInScreenState extends State<SignInScreen> {
     super.dispose();
     //ctrl1.dispose();
   }
+
   Future<bool> checkSimState() async {
     bool isCurrentSimReady = (await telephony.simState) == SimState.READY;
     return isCurrentSimReady;
   }
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     return SafeArea(
       child: GetBuilder<SignInController>(
-        initState: (_) async{
+        initState: (_) async {
           Get.find<SignInController>().pin = "".obs;
           if (!await checkSimState()) {
             Get.find<SignInController>().unBindUser();
@@ -73,37 +74,39 @@ class _SignInScreenState extends State<SignInScreen> {
                   child: !Get.find<SignInController>().isLoading
                       ? FooterButton(
                           title: 'sign_in'.tr,
-                          onPress: ()  {
-                            if (signinController.isInputsValid()) {
-                              signinController
-                                  .checkUserStatus()
-                                  .then((status) async {
-                                if (status.isSuccess) {
-                                  signinController.login().then((status) async {
-                                    if (status.isSuccess) {
-                                      Get.offAllNamed(
-                                          RouteHelper.getDashboardRoute());
+                          onPress: signinController.isInputsValid()
+                              ? () {
+                                  signinController.mobileNumber = ctrl0.text;
+                                  signinController
+                                      .checkUserStatus()
+                                      .then((checkUser) async {
+                                    if (checkUser.isSuccess) {
+                                      signinController
+                                          .login()
+                                          .then((loginStatus) async {
+                                        if (loginStatus.isSuccess) {
+                                          Get.offAllNamed(
+                                              RouteHelper.getDashboardRoute());
+                                        } else {
+                                          showSnackBar(
+                                              message: loginStatus.message,
+                                              type: SnackbarType.Failed.index,
+                                              position: SnackPosition.TOP);
+                                          //showCustomSnackBar(loginStatus.message);
+                                          // Get.dialog(ConfirmDialog(
+                                          //   text: "login_pin_error_message".tr,
+                                          // ));
+                                        }
+                                      });
                                     } else {
-                                      //showCustomSnackBar(status.message);
-                                      Get.dialog(ConfirmDialog(
-                                        text: "login_pin_error_message".tr,
-                                      ));
+                                      showSnackBar(
+                                          message: checkUser.message,
+                                          type: SnackbarType.Failed.index,
+                                          position: SnackPosition.TOP);
                                     }
                                   });
-                                } else {
-                                  //showCustomSnackBar(status.message);
-                                  Get.dialog(ConfirmDialog(
-                                    text: status.message,
-                                  ));
                                 }
-                              });
-                            } else
-                              // showCustomSnackBar(
-                              //     signinController.errorMessage.value);
-                              Get.dialog(ConfirmDialog(
-                                text: signinController.errorMessage.value,
-                              ));
-                          },
+                              : null,
                         )
                       : Center(child: CircularProgressIndicator()),
                 ),

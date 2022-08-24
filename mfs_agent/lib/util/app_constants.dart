@@ -3,21 +3,22 @@ import 'package:agentapp/data/model/response/language_model.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:get/get.dart';
 
-enum APP_MODE { MOCK, STAGING, PRODUCTION, UAT, UAT2 }
+enum APP_MODE { MOCK, STAGING, STAGING_02, PRODUCTION, UAT }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.UAT2;
+  static const APP_MODE app_mode = APP_MODE.STAGING_02;
+
   static const String APP_NAME = 'trustaxiatapay Agent';
 
   static String BASE_URL = app_mode == APP_MODE.MOCK
       ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
       : app_mode == APP_MODE.STAGING
           ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING"
-          : app_mode == APP_MODE.UAT
-              ? "https://api.bdkepler.com/agent_middleware-0.0.2-RELEASE"
-              : app_mode == APP_MODE.UAT2
-                  ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
-                  :"https://api.bdkepler.com/agent_middleware-0.0.1-RELEASE";
+          : app_mode == APP_MODE.STAGING_02
+              ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.2-TESTING"
+              : app_mode == APP_MODE.UAT
+                  ? "https://api.bdkepler.com/agent_middleware-0.0.2-RELEASE"
+                  : "https://api.bdkepler.com/agent_middleware-0.0.1-RELEASE";
 
   static String TERMS_AND_CONDITIONS_URL = AppConstants
               .languages[Get.find<LocalizationController>().selectedIndex]
@@ -38,8 +39,11 @@ class AppConstants {
 
   static const String REG_USER_PRESENCE_CHECK_URI =
       "/user_presence?userNumber=";
+  static const String REG_USER_PRESENCE_CHECK_URI_V2 = "/checkUser?msisdn=";
+  static const String CHECK_DEVICE = "/check-device";
   static const String GENERATE_OTP_URI = "/generate-otp";
   static const String VALIDATE_OTP_URI = "/validate-otp";
+  static const String DEVICE_VALIDATE_OTP_URI = "/device-validate-otp";
   static const String LOGIN_URI = '/login';
 
   static const String AGENT_NID_UPLOAD_URI = '/nidUpload';
@@ -105,6 +109,7 @@ class AppConstants {
   static const String SEARCH_HISTORY = 'search_history';
   static const String TOPIC = 'agentapp';
   static const String ZONE_ID = 'zoneId';
+  static const String DEVICE_ID = 'deviceId';
 
   static const String REGISTRATION_SERVICE_NAME = "REGISTRATION";
   static const String REG_IMAGE_TYPE_SELFIE = "selfie-image";
@@ -171,6 +176,8 @@ class AppConstants {
   static const String READY_VERSION = "ready_version";
 
   static const String API_KEY = "d51f9d7e-8b8a-4a4e-8de3-ba980667a75b";
+
+  static const int CHECK_USER_OTP_TIMEOUT = 180;
 
   //regex
   static var BD_PHONE_REGEX = RegExp(r'(^(01){1}[3456789]{1}(\d){8})$');

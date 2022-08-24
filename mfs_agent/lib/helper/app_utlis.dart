@@ -1,18 +1,22 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:agentapp/data/model/response/deviceInfo.dart';
 import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/statement_receipt_data_model.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/image_constants.dart';
+import 'package:device_info_plus/device_info_plus.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
+import 'package:root/root.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'colors_utils.dart';
@@ -667,4 +671,23 @@ Future<bool> setReadyVersion(versionNumber) async {
 Future<bool> clearToken() async {
   final sharedPreferences = await SharedPreferences.getInstance();
   return await sharedPreferences.remove(AppConstants.TOKEN);
+}
+
+Future<DeviceInfo> getDeviceInfo() async {
+  DeviceInfo deviceInfo = new DeviceInfo();
+  final deviceInfoPlugin = DeviceInfoPlugin();
+  AndroidDeviceInfo androidDeviceInfo = await deviceInfoPlugin.androidInfo;
+
+  deviceInfo.deviceId =
+      (await SharedPreferences.getInstance()).getString(AppConstants.DEVICE_ID);
+  deviceInfo.osVersion = androidDeviceInfo.version.release +
+      '(Sdk ' +
+      androidDeviceInfo.version.sdkInt.toString() +
+      ')';
+  deviceInfo.manufacturer = androidDeviceInfo.manufacturer;
+  deviceInfo.modelName = androidDeviceInfo.model;
+  deviceInfo.rootDevice = (await Root.isRooted()) == true ? 1 : 0;
+  deviceInfo.firebaseDeviceToken = await FirebaseMessaging.instance.getToken();
+  deviceInfo.osName = 'android';
+  return deviceInfo;
 }
