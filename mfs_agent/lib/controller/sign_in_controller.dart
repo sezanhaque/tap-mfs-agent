@@ -135,7 +135,9 @@ class SignInController extends GetxController implements GetxService {
   }
 
   void unBindUser() {
-    sharedPreferences.clear();
+    // sharedPreferences.clear();
+    sharedPreferences.remove(AppConstants.USER_MOBILE_NUMBER);
+    sharedPreferences.remove(AppConstants.TOKEN);
     Get.offAllNamed(RouteHelper.getUserMobileNumberInputRoute());
   }
 
