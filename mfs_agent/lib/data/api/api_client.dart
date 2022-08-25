@@ -24,11 +24,12 @@ class ApiClient extends GetConnect implements GetxService {
     httpClient.addRequestModifier<void>((request) {
       String token = sharedPreferences.getString(AppConstants.TOKEN);
       if (token != null) {
-        print("Inside intercepter : ${token}");
+        print("Inside interceptor : ${token}");
         request.headers['Authorization'] = 'Bearer $token';
       }
       if (sharedPreferences.containsKey(AppConstants.DEVICE_ID)) {
-        print("Inside intercepter Device ID: ${sharedPreferences.get(AppConstants.DEVICE_ID)}");
+        print(
+            "Inside interceptor Device ID: ${sharedPreferences.get(AppConstants.DEVICE_ID)}");
         request.headers['deviceId'] =
             sharedPreferences.get(AppConstants.DEVICE_ID);
       }
@@ -37,7 +38,7 @@ class ApiClient extends GetConnect implements GetxService {
       return request;
     });
 
-    httpClient.addResponseModifier((request, response) {
+    httpClient.addResponseModifier((request, response) async {
       if (response.statusCode == 401) {
         UserStatusController controller = Get.find<UserStatusController>();
         controller.logout();
@@ -47,16 +48,18 @@ class ApiClient extends GetConnect implements GetxService {
             type: SnackbarType.Warning.index);
       }
       if (response.statusCode == 406 || response.statusCode == 409) {
-        // UserStatusController controller = Get.find<UserStatusController>();
-        // controller.logout();
-        sharedPreferences.clear();
-        showSnackBar(
-            message: response.body["message"],
-            type: SnackbarType.Failed.index,
-            position: SnackPosition.TOP);
-        // showCustomSnackBar('device_lock'.tr);
+        // sharedPreferences.clear();
+        sharedPreferences.remove(AppConstants.USER_MOBILE_NUMBER);
+        sharedPreferences.remove(AppConstants.TOKEN);
         if (Get.currentRoute != RouteHelper.getUserMobileNumberInputRoute())
           Get.offAllNamed(RouteHelper.getUserMobileNumberInputRoute());
+
+        // showSnackBar(
+        //     message: response.body["message"],
+        //     type: SnackbarType.Failed.index,
+        //     position: SnackPosition.TOP);
+        // showCustomSnackBar('device_lock'.tr);
+        showCustomSnackBar(response.body["message"].toString());
       }
       return response;
     });
