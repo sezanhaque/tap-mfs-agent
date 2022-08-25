@@ -54,7 +54,6 @@ class SignInRepo {
     if (!GetPlatform.isWeb) {
       await FirebaseMessaging.instance.unsubscribeFromTopic(AppConstants.TOPIC);
     }
-    await sharedPreferences.remove(AppConstants.USER_MOBILE_NUMBER);
     await sharedPreferences.remove(AppConstants.TOKEN);
     return true;
   }
