@@ -48,7 +48,9 @@ class ApiClient extends GetConnect implements GetxService {
       if (response.statusCode == 406 || response.statusCode == 409) {
         // UserStatusController controller = Get.find<UserStatusController>();
         // controller.logout();
-        sharedPreferences.clear();
+        // sharedPreferences.clear();
+        sharedPreferences.remove(AppConstants.USER_MOBILE_NUMBER);
+        sharedPreferences.remove(AppConstants.TOKEN);
         showSnackBar(
             message: response.body["message"],
             type: SnackbarType.Failed.index,
