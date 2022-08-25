@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 enum APP_MODE { MOCK, STAGING, STAGING_02, PRODUCTION, UAT }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.UAT;
+  static const APP_MODE app_mode = APP_MODE.PRODUCTION;
 
   static const String APP_NAME = 'trustaxiatapay Agent';
 
