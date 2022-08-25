@@ -51,13 +51,16 @@ class ApiClient extends GetConnect implements GetxService {
         // sharedPreferences.clear();
         sharedPreferences.remove(AppConstants.USER_MOBILE_NUMBER);
         sharedPreferences.remove(AppConstants.TOKEN);
+
+        if (Get.currentRoute != RouteHelper.getUserMobileNumberInputRoute()){
+          Get.offAllNamed(RouteHelper.getUserMobileNumberInputRoute());
+        }
+
         showSnackBar(
-            message: response.body["message"],
+            message: response.body["message"].toString(),
             type: SnackbarType.Failed.index,
             position: SnackPosition.TOP);
         // showCustomSnackBar('device_lock'.tr);
-        if (Get.currentRoute != RouteHelper.getUserMobileNumberInputRoute())
-          Get.offAllNamed(RouteHelper.getUserMobileNumberInputRoute());
       }
       return response;
     });
