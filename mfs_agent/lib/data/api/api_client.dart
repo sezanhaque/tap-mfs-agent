@@ -36,7 +36,7 @@ class ApiClient extends GetConnect implements GetxService {
       return request;
     });
 
-    httpClient.addResponseModifier((request, response) async {
+    httpClient.addResponseModifier((request, response) {
       if (response.statusCode == 401) {
         UserStatusController controller = Get.find<UserStatusController>();
         controller.logout();
@@ -49,8 +49,8 @@ class ApiClient extends GetConnect implements GetxService {
         // UserStatusController controller = Get.find<UserStatusController>();
         // controller.logout();
         // sharedPreferences.clear();
-        await sharedPreferences.remove(AppConstants.USER_MOBILE_NUMBER);
-        await sharedPreferences.remove(AppConstants.TOKEN);
+        sharedPreferences.remove(AppConstants.USER_MOBILE_NUMBER);
+        sharedPreferences.remove(AppConstants.TOKEN);
         showSnackBar(
             message: response.body["message"],
             type: SnackbarType.Failed.index,

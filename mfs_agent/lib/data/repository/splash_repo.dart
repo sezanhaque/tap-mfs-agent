@@ -68,7 +68,11 @@ class SplashRepo {
   }
 
   Future<bool> removeSharedData() {
-    return sharedPreferences.clear();
+    Future<bool> result = sharedPreferences.clear();
+
+    setDeviceID();
+
+    return result;
   }
 
   Future<bool> setDeviceID() async {
