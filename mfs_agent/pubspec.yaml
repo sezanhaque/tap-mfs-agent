@@ -45,9 +45,9 @@ dependencies:
   open_file: ^3.2.1
   pdf: ^3.6.4
   telephony: ^0.1.4
-  new_version: ^0.3.1
   device_info_plus: ^3.2.4
   root: ^2.0.2
+  sms_user_consent: ^0.1.0
 
 dev_dependencies:
   flutter_test:

@@ -7,7 +7,6 @@ import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:new_version/new_version.dart';
 
 class SplashScreen extends StatefulWidget {
   @override
@@ -16,12 +15,11 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   GlobalKey<ScaffoldState> _globalKey = GlobalKey();
-  final newVersion = NewVersion();
 
   @override
   void initState() {
     super.initState();
-
+    _route();
     // bool _firstTime = true;
     // _onConnectivityChanged = Connectivity()
     //     .onConnectivityChanged
@@ -46,38 +44,12 @@ class _SplashScreenState extends State<SplashScreen> {
     //   }
     //   _firstTime = false;
     // });
-
-    //commentout _checkAppVersion() and uncomment _route() to bypass version checking
-    // _checkAppVersion();
-    _route();
   }
 
   @override
   void dispose() {
     // _onConnectivityChanged.cancel();
     super.dispose();
-  }
-
-  Future<void> _checkAppVersion() async {
-    final status = await newVersion.getVersionStatus();
-    if (status.localVersion == status.storeVersion) {
-      String readyVersion = await getReadyVersion();
-      if (readyVersion == status.storeVersion) {
-        Get.find<SplashController>().removeSharedData();
-        setReadyVersion(status.storeVersion);
-      }
-      _route();
-    } else {
-      Get.find<SplashController>().removeSharedData();
-      newVersion.showUpdateDialog(
-        context: context,
-        allowDismissal: false,
-        versionStatus: status,
-        dialogTitle: 'New Version Available',
-        dialogText: 'Please update your app to continue using.',
-        updateButtonText: 'Update Now',
-      );
-    }
   }
 
   void _route() async {

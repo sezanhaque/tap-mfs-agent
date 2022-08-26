@@ -17,7 +17,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
-import 'package:telephony/telephony.dart';
+import 'package:sms_user_consent/sms_user_consent.dart';
 
 class OtpInputScreen extends StatefulWidget {
   OtpInputScreen({Key key}) : super(key: key);
@@ -33,9 +33,8 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
   int start = AppConstants.CHECK_USER_OTP_TIMEOUT;
   bool isTimeOut = false;
   bool isSuccess = false;
-  Telephony telephony = Telephony.instance;
+  SmsUserConsent smsUserConsent;
   TextEditingController ctrl1 = new TextEditingController();
-  Function messageReceived;
   int remainingSeconds = 0;
 
   // Start timer
@@ -77,12 +76,13 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
   void initState() {
     super.initState();
     startTimer();
-    initPlatformState();
+    initSmsListeners();
   }
 
   @override
   void dispose() {
     super.dispose();
+    smsUserConsent.dispose();
     //ctrl1.dispose();
     _timer.cancel();
   }
@@ -157,44 +157,39 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
         barrierDismissible: false);
   }
 
-  Future<void> initPlatformState() async {
-    // Platform messages may fail, so we use a try/catch PlatformException.
-    // If the widget was removed from the tree while the asynchronous platform
-    // message was in flight, we want to discard the reply rather than calling
-    // setState to update our non-existent appearance.
-
-    final bool result = await telephony.requestSmsPermissions;
-    messageReceived = onMessage;
-    if (result != null && result) {
-      telephony.listenIncomingSms(
-          onNewMessage: messageReceived, listenInBackground: false);
-    }
+  Future<void> initSmsListeners() async {
+    smsUserConsent = SmsUserConsent(phoneNumberListener: () {
+      print('phoneNumberListener');
+      print(smsUserConsent.receivedSms);
+    }, smsListener: () {
+      onMessage(smsUserConsent.receivedSms);
+    });
+    registerOtpNumbers();
   }
 
-  onMessage(SmsMessage message) async {
-    if (messageReceived != null &&
-        (
-         message.address == 'tap'
-         || message.address == 'tap.'
-         || message.address == '8801969935565'
-         || message.address == '8801552146292'
-         || message.address == '8801321170263'
-         || message.address == '8801969935565'
-         || message.address == '01321-170263'
-         || message.address == '01969-935565'
-         || message.address == '8801321-170263'
-         || message.address == '01969-935565'
-        )) {
-      try {
-        String formatOtp = filterOptCode(message.body);
-        ctrl1.text = formatOtp;
-        UserStatusController userStatusController =
-            Get.find<UserStatusController>();
-        userStatusController.pin.value = formatOtp;
-        onOtpSubmit();
-      } on Exception catch (_) {
-        print('invalid otp');
-      }
+  void registerOtpNumbers() {
+    smsUserConsent.requestSms(senderPhoneNumber: 'tap');
+    smsUserConsent.requestSms(senderPhoneNumber: 'tap.');
+    smsUserConsent.requestSms(senderPhoneNumber: '8801969935565');
+    smsUserConsent.requestSms(senderPhoneNumber: '8801552146292');
+    smsUserConsent.requestSms(senderPhoneNumber: '8801321170263');
+    smsUserConsent.requestSms(senderPhoneNumber: '8801969935565');
+    smsUserConsent.requestSms(senderPhoneNumber: '01321-170263');
+    smsUserConsent.requestSms(senderPhoneNumber: '01969-935565');
+    smsUserConsent.requestSms(senderPhoneNumber: '8801321-170263');
+    smsUserConsent.requestSms(senderPhoneNumber: '01969-935565');
+  }
+
+  onMessage(String message) async {
+    try {
+      String formatOtp = filterOptCode(message);
+      ctrl1.text = formatOtp;
+      UserStatusController userStatusController =
+          Get.find<UserStatusController>();
+      userStatusController.pin.value = formatOtp;
+      onOtpSubmit();
+    } on Exception catch (_) {
+      print('invalid otp');
     }
   }
 
@@ -212,9 +207,10 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
         Get.find<UserStatusController>();
     userStatusController.deviceValidateOtp().then((status) async {
       if (status.isSuccess) {
-        messageReceived = null;
+        smsUserConsent.dispose();
         Get.offAllNamed(RouteHelper.getDashboardRoute());
       } else {
+        registerOtpNumbers();
         showCustomSnackBar(status.message);
       }
     });
@@ -281,6 +277,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                             activeColor: Colors.grey.withOpacity(.5),
                             selectedColor: PrimaryColor,
                             inactiveColor: Colors.grey.withOpacity(.5),
+                            disabledColor: Colors.white,
                             inactiveFillColor: Colors.white,
                             activeFillColor: Colors.white,
                             selectedFillColor: Colors.white,
