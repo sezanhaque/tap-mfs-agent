@@ -170,14 +170,28 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
   void registerOtpNumbers() {
     smsUserConsent.requestSms(senderPhoneNumber: 'tap');
     smsUserConsent.requestSms(senderPhoneNumber: 'tap.');
-    smsUserConsent.requestSms(senderPhoneNumber: '8801969935565');
-    smsUserConsent.requestSms(senderPhoneNumber: '8801552146292');
-    smsUserConsent.requestSms(senderPhoneNumber: '8801321170263');
-    smsUserConsent.requestSms(senderPhoneNumber: '8801969935565');
+
+    smsUserConsent.requestSms(senderPhoneNumber: '01321170263');
     smsUserConsent.requestSms(senderPhoneNumber: '01321-170263');
-    smsUserConsent.requestSms(senderPhoneNumber: '01969-935565');
+    smsUserConsent.requestSms(senderPhoneNumber: '8801321170263');
     smsUserConsent.requestSms(senderPhoneNumber: '8801321-170263');
+    smsUserConsent.requestSms(senderPhoneNumber: '+8801321-170263');
+    smsUserConsent.requestSms(senderPhoneNumber: '+880 1321-170263');
+
+    smsUserConsent.requestSms(senderPhoneNumber: '01552146292');
+    smsUserConsent.requestSms(senderPhoneNumber: '01552-146292');
+    smsUserConsent.requestSms(senderPhoneNumber: '8801552146292');
+    smsUserConsent.requestSms(senderPhoneNumber: '8801552-146292');
+    smsUserConsent.requestSms(senderPhoneNumber: '+8801552-146292');
+    smsUserConsent.requestSms(senderPhoneNumber: '+880 1552-146292');
+
+    smsUserConsent.requestSms(senderPhoneNumber: '01969935565');
     smsUserConsent.requestSms(senderPhoneNumber: '01969-935565');
+    smsUserConsent.requestSms(senderPhoneNumber: '8801969935565');
+    smsUserConsent.requestSms(senderPhoneNumber: '8801969-935565');
+    smsUserConsent.requestSms(senderPhoneNumber: '880 1969-935565');
+    smsUserConsent.requestSms(senderPhoneNumber: '+8801969-935565');
+    smsUserConsent.requestSms(senderPhoneNumber: '+880 1969-935565');
   }
 
   onMessage(String message) async {
