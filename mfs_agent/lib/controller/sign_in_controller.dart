@@ -142,7 +142,7 @@ class SignInController extends GetxController implements GetxService {
   }
 
   // Check device info
-  Future<ResponseModel> checkDeviceInfo() async {
+  Future<Response> checkDeviceInfo() async {
     _isLoading = true;
     update();
     Response response =
@@ -163,6 +163,6 @@ class SignInController extends GetxController implements GetxService {
     }
     _isLoading = false;
     update();
-    return responseModel;
+    return response;
   }
 }

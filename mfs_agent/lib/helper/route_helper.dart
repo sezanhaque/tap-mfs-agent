@@ -145,7 +145,9 @@ class RouteHelper {
   static String getUserMobileNumberInputRoute() =>
       '$_userStatusMobileNumberInput';
 
-  static String getOtpInputRoute() => '$_otpInput';
+  static String getOtpInputRoute() {
+    return '$_otpInput';
+  }
 
   static String getPinInputRoute() => '$_pinInput';
 
@@ -275,7 +277,6 @@ class RouteHelper {
 
   static String getREBPrepaidReceipt(int trnsType) =>
       '$_rebPrepaidReceipt?trnsType=$trnsType';
-      
 
   static List<GetPage> routes = [
     GetPage(

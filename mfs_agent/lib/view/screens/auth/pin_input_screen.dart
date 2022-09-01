@@ -66,19 +66,23 @@ class _PinInputScreenState extends State<PinInputScreen> {
                                     signinController
                                         .checkDeviceInfo()
                                         .then((response) async {
-                                      if (response.isSuccess) {
-                                        // Navigator.of(context).pop();
-                                        // Get.offAllNamed(
-                                        //     RouteHelper.getOtpInputRoute());
-                                        // Get.offAndToNamed(
-                                        //     RouteHelper.getOtpInputRoute());
+                                      if (response.statusCode == 200) {
+                                        bool enableFields = response.body
+                                                .containsKey(
+                                                    "DisableOTPAutoread ")
+                                            ? response
+                                                .body["DisableOTPAutoread "]
+                                            : false;
                                         Get.toNamed(
-                                            RouteHelper.getOtpInputRoute());
+                                            RouteHelper.getOtpInputRoute(),
+                                            parameters: {
+                                              "enableFields":
+                                                  enableFields ? '1' : '0'
+                                            });
                                       } else {
-                                        showCustomSnackBar(response.message);
-                                        // Get.dialog(ConfirmDialog(
-                                        //   text: response.message,
-                                        // ));
+                                        showCustomSnackBar(
+                                            response?.body["message"] ??
+                                                'Failed!');
                                       }
                                     });
                                   }

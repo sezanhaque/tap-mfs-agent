@@ -20,8 +20,6 @@ import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:sms_user_consent/sms_user_consent.dart';
 
 class OtpInputScreen extends StatefulWidget {
-  OtpInputScreen({Key key}) : super(key: key);
-
   @override
   _OtpInputScreenState createState() => _OtpInputScreenState();
 }
@@ -276,7 +274,8 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                           height: 20,
                         ),
                         PinCodeTextField(
-                          enabled: false,
+                          enabled:
+                              int.parse(Get.parameters['enableFields']) == '1',
                           obscureText: false,
                           appContext: context,
                           length: 6,
