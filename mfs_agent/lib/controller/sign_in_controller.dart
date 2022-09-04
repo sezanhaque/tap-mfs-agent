@@ -145,22 +145,18 @@ class SignInController extends GetxController implements GetxService {
   Future<Response> checkDeviceInfo() async {
     _isLoading = true;
     update();
+
     Response response =
         await signInRepo.checkDeviceInfo(mobileNumber, pin.value);
 
-    ResponseModel responseModel;
     if (response.statusCode == 200) {
       var otpReferenceId = response.body["otpReferenceId"];
 
       if (otpReferenceId != null && otpReferenceId != "") {
         Get.find<UserStatusController>().otpReferenceId = otpReferenceId;
       }
-      responseModel =
-          ResponseModel(true, response?.body["message"] ?? 'Successful');
-    } else {
-      responseModel =
-          ResponseModel(false, response?.body["message"] ?? "Failed!");
     }
+
     _isLoading = false;
     update();
     return response;

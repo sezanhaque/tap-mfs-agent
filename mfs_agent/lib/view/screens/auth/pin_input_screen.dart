@@ -67,7 +67,7 @@ class _PinInputScreenState extends State<PinInputScreen> {
                                         .checkDeviceInfo()
                                         .then((response) async {
                                       if (response.statusCode == 200) {
-                                        bool enableFields = response.body
+                                        bool disableOtpAutoread = response.body
                                                 .containsKey(
                                                     "disableOtpAutoread")
                                             ? response
@@ -76,8 +76,8 @@ class _PinInputScreenState extends State<PinInputScreen> {
                                         Get.toNamed(
                                             RouteHelper.getOtpInputRoute(),
                                             parameters: {
-                                              "enableFields":
-                                                  enableFields ? '1' : '0'
+                                              "disableOtpAutoread":
+                                                  disableOtpAutoread ? '1' : '0'
                                             });
                                       } else {
                                         showCustomSnackBar(

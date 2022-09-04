@@ -228,6 +228,12 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
     });
   }
 
+  bool checkFieldsEnabled() {
+    if (Get.parameters.containsKey('disableOtpAutoread'))
+      return Get.parameters['disableOtpAutoread'] == '1';
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -274,8 +280,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                           height: 20,
                         ),
                         PinCodeTextField(
-                          enabled:
-                              int.parse(Get.parameters['enableFields']) == '1',
+                          enabled: checkFieldsEnabled(),
                           obscureText: false,
                           appContext: context,
                           length: 6,
