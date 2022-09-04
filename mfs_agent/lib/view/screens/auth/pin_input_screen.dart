@@ -69,9 +69,9 @@ class _PinInputScreenState extends State<PinInputScreen> {
                                       if (response.statusCode == 200) {
                                         bool enableFields = response.body
                                                 .containsKey(
-                                                    "DisableOTPAutoread ")
+                                                    "disableOtpAutoread")
                                             ? response
-                                                .body["DisableOTPAutoread "]
+                                                .body["disableOtpAutoread"]
                                             : false;
                                         Get.toNamed(
                                             RouteHelper.getOtpInputRoute(),
