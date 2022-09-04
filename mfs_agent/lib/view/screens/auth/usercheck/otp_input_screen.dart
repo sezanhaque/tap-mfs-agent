@@ -228,10 +228,11 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
     });
   }
 
-  bool checkFieldsEnabled() {
+  bool checkFieldsDisabled() {
+    bool disableOtpAutoread = false;
     if (Get.parameters.containsKey('disableOtpAutoread'))
-      return Get.parameters['disableOtpAutoread'] == '1';
-    return false;
+      disableOtpAutoread = Get.parameters['disableOtpAutoread'] == '1';
+    return disableOtpAutoread;
   }
 
   @override
@@ -280,7 +281,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                           height: 20,
                         ),
                         PinCodeTextField(
-                          enabled: checkFieldsEnabled(),
+                          enabled: !checkFieldsDisabled(),
                           obscureText: false,
                           appContext: context,
                           length: 6,
