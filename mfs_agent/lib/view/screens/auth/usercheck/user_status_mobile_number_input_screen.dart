@@ -146,19 +146,6 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-
-                  // Obx(
-                  //   () => userStatusController.shouldShowError.value
-                  //       ? Text(
-                  //           userStatusController
-                  //               .mobileNumberValidationError.value,
-                  //           style: TextStyle(
-                  //               color: ErrorColor,
-                  //               fontWeight: FontWeight.w300,
-                  //               fontSize: 16),
-                  //         )
-                  //       : SizedBox(height: 10),
-                  // ),
                   Padding(
                     padding: EdgeInsets.only(
                         bottom: SizeConfig.screenHeight * FooterTextPadding),

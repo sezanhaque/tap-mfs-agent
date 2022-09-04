@@ -72,7 +72,7 @@ class _PinInputScreenState extends State<PinInputScreen> {
                                                     "disableOtpAutoread")
                                             ? response
                                                 .body["disableOtpAutoread"]
-                                            : false;
+                                            : true;
                                         Get.toNamed(
                                             RouteHelper.getOtpInputRoute(),
                                             parameters: {

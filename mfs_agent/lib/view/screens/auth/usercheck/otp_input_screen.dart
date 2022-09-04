@@ -12,6 +12,7 @@ import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_icon_button.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
+import 'package:agentapp/view/commonComponents/footer_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
@@ -281,7 +282,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                           height: 20,
                         ),
                         PinCodeTextField(
-                          enabled: !checkFieldsDisabled(),
+                          enabled: checkFieldsDisabled(),
                           obscureText: false,
                           appContext: context,
                           length: 6,
@@ -356,6 +357,26 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                           height: 30,
                         ),
                       ],
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(
+                          bottom: SizeConfig.screenHeight * FooterTextPadding),
+                      child: !userStatusController.isLoading
+                          ? checkFieldsDisabled()
+                              ? FooterButton(
+                                  title: 'next'.tr,
+                                  onPress:
+                                      userStatusController.otp.value != null &&
+                                              userStatusController
+                                                      .otp.value.length ==
+                                                  6
+                                          ? () {
+                                              onOtpSubmit();
+                                            }
+                                          : null,
+                                )
+                              : SizedBox()
+                          : Center(child: CircularProgressIndicator()),
                     ),
                   ],
                 ),
