@@ -20,7 +20,6 @@ class UserStatusController extends GetxController implements GetxService {
   var mobileNumberValidationError = "".obs;
   var shouldShowError = false.obs;
 
-  var pin = "".obs;
   var otp = "".obs;
 
   var mno = "";
@@ -70,7 +69,7 @@ class UserStatusController extends GetxController implements GetxService {
     update();
 
     Response response = await userStatusRepo.deviceValidateOtp(
-        pin.value, otpReferenceId, mobileNumber.value, "Login");
+        otp.value, otpReferenceId, mobileNumber.value, "Login");
 
     ResponseModel responseModel;
     if (response.statusCode == 200) {

@@ -199,7 +199,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
       ctrl1.text = formatOtp;
       UserStatusController userStatusController =
           Get.find<UserStatusController>();
-      userStatusController.pin.value = formatOtp;
+      userStatusController.otp.value = formatOtp;
       onOtpSubmit();
     } on Exception catch (_) {
       print('invalid otp');
