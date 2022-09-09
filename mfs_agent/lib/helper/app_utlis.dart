@@ -12,7 +12,7 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
-import 'package:open_file/open_file.dart';
+import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -148,7 +148,7 @@ generateReceiptPdf(pw.Widget content, Map statementDetails) async {
   var dir = await getTemporaryDirectory();
   final file = File("${dir.path}/receipt.pdf");
   await file.writeAsBytes(await pdf.save());
-  OpenFile.open("${dir.path}/receipt.pdf");
+  OpenFilex.open("${dir.path}/receipt.pdf");
 }
 
 /// Get Polli Bidyut Prepaid PDF Widget

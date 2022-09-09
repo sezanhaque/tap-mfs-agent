@@ -42,7 +42,7 @@ dependencies:
   flutter_launcher_icons: ^0.9.2
   intl: ^0.17.0
   webview_flutter: ^2.3.1
-  open_file: ^3.2.1
+  open_filex: ^3.4.0
   pdf: ^3.6.4
   telephony: ^0.1.4
   device_info_plus: ^3.2.4
