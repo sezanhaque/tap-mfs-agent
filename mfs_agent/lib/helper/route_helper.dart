@@ -54,6 +54,8 @@ import 'package:agentapp/view/screens/transactions/trns_info_confirm_screen.dart
 import 'package:agentapp/view/screens/transactions/trns_info_input_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_otp_confirmation_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_submit_screen.dart';
+import 'package:agentapp/view/screens/transactions/trns_waadaa_insure_screen.dart';
+import 'package:agentapp/view/screens/transactions/trns_waadaa_insure_web_view_screen.dart';
 import 'package:get/get.dart';
 
 class RouteHelper {
@@ -132,6 +134,8 @@ class RouteHelper {
   static const String _b2bTypesScreen = '/b2bTypes_screen';
   static const String _rebPrepaid = '/reb-prepaid';
   static const String _rebPrepaidReceipt = '/reb-prepaid-receipt';
+  static const String _waadaaInsureScreen = "/wada-insurance";
+  static const String _waadaaInsureWebViewScreen = "/wada-insurance-web-view";
 
   static String getInitialRoute() => '$_initial';
 
@@ -277,6 +281,12 @@ class RouteHelper {
 
   static String getREBPrepaidReceipt(int trnsType) =>
       '$_rebPrepaidReceipt?trnsType=$trnsType';
+
+  static String getWaadaaInsureScreen(int trnsType) =>
+      '$_waadaaInsureScreen?trnsType=$trnsType';
+
+  static String getWaadaaInsureWebViewScreen(int trnsType) =>
+      '$_waadaaInsureWebViewScreen?trnsType=$trnsType';
 
   static List<GetPage> routes = [
     GetPage(
@@ -525,7 +535,12 @@ class RouteHelper {
     GetPage(
       name: _rebPrepaidReceipt,
       page: () => REBPrepaidReceipt(),
-    )
+    ),
+
+    GetPage(name: _waadaaInsureScreen, page: () => TrnsWaadaaInsureScreen()),
+    GetPage(
+        name: _waadaaInsureWebViewScreen,
+        page: () => TrnsWaadaaInsureScreenWebView())
 
     /*GetPage(
       name: _qrCodeReader,

@@ -36,9 +36,16 @@ class TrnsCompaniesScreen extends StatelessWidget {
       controller.nextPageFromCompanies();
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.Insurance.index) {
+
+      // Manually adding Wada Insurance
+      if (company.code == "WI") {
+        Get.toNamed(RouteHelper.getWaadaaInsureScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else {
+        Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
+            int.parse(Get.parameters['trnsType'])));
+      }
       // showTermsAndConditionDialog(controller);
-      Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
-          int.parse(Get.parameters['trnsType'])));
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.Utilities.index) {
       controller.nextPageFromCompanies();

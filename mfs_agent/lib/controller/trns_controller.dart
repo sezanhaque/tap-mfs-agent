@@ -363,6 +363,12 @@ class TrnsController extends GetxController implements GetxService {
           ? List<CompanyModel>.from(
               response.body.map((e) => CompanyModel.fromJson(e)).toList())
           : [];
+
+      // Manually adding Wada Insurance
+      companies.add(CompanyModel(
+          code: "WI",
+          description: "Waadaa Insure",
+          iconSource: AppConstants.WADA_INSURANCE["ICON"]));
       foundCompanies = companies;
     } else {
       showMessageDialog(
@@ -1917,7 +1923,7 @@ class TrnsController extends GetxController implements GetxService {
         ekPayDueDate = (response.body['dueDate']);
         response.body['customerName'] != null
             ? customerName = response.body['customerName']
-            : customerName ='';
+            : customerName = '';
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
             int.parse(Get.parameters['trnsType'])));
       } else {

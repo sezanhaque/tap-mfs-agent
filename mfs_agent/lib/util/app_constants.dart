@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 enum APP_MODE { MOCK, STAGING, STAGING_02, PRODUCTION, UAT }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.PRODUCTION;
+  static const APP_MODE app_mode = APP_MODE.STAGING_02;
 
   static const String APP_NAME = 'trustaxiatapay Agent';
 
@@ -36,6 +36,12 @@ class AppConstants {
 
   static String FEES_BILLER_ICON_SOURCE =
       "https://api.bdkepler.com/images/biller-icon/";
+
+  // Manually adding Wada Insurance
+  static Map<String, String> WADA_INSURANCE = {
+    "URL": "https://www.waadaa.insure/buy",
+    "ICON": "https://www.waadaa.insure/static/media/waadaa_banner.0c1d8506.jpg"
+  };
 
   static const String REG_USER_PRESENCE_CHECK_URI =
       "/user_presence?userNumber=";
