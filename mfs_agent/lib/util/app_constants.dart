@@ -36,11 +36,13 @@ class AppConstants {
 
   static String FEES_BILLER_ICON_SOURCE =
       "https://api.bdkepler.com/images/biller-icon/";
-
+      
   // Manually adding Wada Insurance
   static Map<String, String> WADA_INSURANCE = {
-    "URL": "https://www.waadaa.insure/buy",
-    "ICON": "https://www.waadaa.insure/static/media/waadaa_banner.0c1d8506.jpg"
+    "ICON": "https://www.waadaa.insure/static/media/waadaa_banner.0c1d8506.jpg",
+    "HEALTH_AND_LIFE_URL": "https://www.waadaa.insure/buy?policy_for=tapagent&pay_method=tap",
+    "POLICY_CLAIM_URL": "https://www.waadaa.insure/claim",
+    "TRACK_CLAIM": "https://www.waadaa.insure/track-claim"
   };
 
   static const String REG_USER_PRESENCE_CHECK_URI =

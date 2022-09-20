@@ -285,8 +285,8 @@ class RouteHelper {
   static String getWaadaaInsureScreen(int trnsType) =>
       '$_waadaaInsureScreen?trnsType=$trnsType';
 
-  static String getWaadaaInsureWebViewScreen(int trnsType) =>
-      '$_waadaaInsureWebViewScreen?trnsType=$trnsType';
+  static String getWaadaaInsureWebViewScreen(int trnsType, String url) =>
+      '$_waadaaInsureWebViewScreen?trnsType=$trnsType&url=$url';
 
   static List<GetPage> routes = [
     GetPage(

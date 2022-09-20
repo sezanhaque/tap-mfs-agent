@@ -3,6 +3,7 @@ import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
@@ -75,61 +76,29 @@ class TrnsWaadaaInsureScreen extends StatelessWidget {
                                 ImageConstants.WALLET, 'health_life'.tr),
                             onTap: () => Get.toNamed(
                                 RouteHelper.getWaadaaInsureWebViewScreen(
-                                    int.parse(Get.parameters['trnsType']))),
+                                    int.parse(Get.parameters['trnsType']), AppConstants.WADA_INSURANCE["HEALTH_AND_LIFE_URL"])),
                             // onTap: () => showCustomSnackBar('Coming Soon'),
                           ),
                           SpaceVerticalMedium(),
                           InkWell(
                             child: TypeCell(
                                 ImageConstants.WALLET, 'policy_claim'.tr),
-                            onTap: () => showMessageDialog(
-                                isError: false,
-                                bodyContent: Column(
-                                  children: [
-                                    Text('not_available'.tr,
-                                        style: RichTextNormaStyle),
-                                    Text('coming_soon'.tr,
-                                        style: RichTextBoldStyle)
-                                  ],
-                                ),
-                                footerContent: Text(
-                                  'back'.tr,
-                                  style: TextStyle(
-                                      fontSize: Dimensions.FONT_SIZE_LARGE,
-                                      color: BtnTextColor),
-                                ),
-                                footerBgColor: PrimaryColor,
-                                bodyIcon: "assets/icons/ic_coming_soon.svg",
-                                footerWidgetOnTap: () {
-                                  Get.back();
-                                }),
+                            onTap: () => Get.toNamed(
+                                RouteHelper.getWaadaaInsureWebViewScreen(
+                                    int.parse(Get.parameters['trnsType']),
+                                    AppConstants.WADA_INSURANCE[
+                                        "POLICY_CLAIM_URL"])),
                             // onTap: () => showCustomSnackBar('Coming Soon'),
                           ),
                           SpaceVerticalMedium(),
                           InkWell(
                             child: TypeCell(
                                 ImageConstants.WALLET, 'track_your_claim'.tr),
-                            onTap: () => showMessageDialog(
-                                isError: false,
-                                bodyContent: Column(
-                                  children: [
-                                    Text('not_available'.tr,
-                                        style: RichTextNormaStyle),
-                                    Text('coming_soon'.tr,
-                                        style: RichTextBoldStyle)
-                                  ],
-                                ),
-                                footerContent: Text(
-                                  'back'.tr,
-                                  style: TextStyle(
-                                      fontSize: Dimensions.FONT_SIZE_LARGE,
-                                      color: BtnTextColor),
-                                ),
-                                footerBgColor: PrimaryColor,
-                                bodyIcon: "assets/icons/ic_coming_soon.svg",
-                                footerWidgetOnTap: () {
-                                  Get.back();
-                                }),
+                            onTap: () => Get.toNamed(
+                                RouteHelper.getWaadaaInsureWebViewScreen(
+                                    int.parse(Get.parameters['trnsType']),
+                                    AppConstants.WADA_INSURANCE[
+                                        "TRACK_CLAIM"])),
                           ),
                         ],
                       ),

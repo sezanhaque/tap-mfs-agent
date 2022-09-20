@@ -61,8 +61,7 @@ class TrnsWaadaaInsureScreenWebView extends StatelessWidget {
                                 // height: SizeConfig.screenHeight * 0.8,
                                 width: SizeConfig.screenWidth,
                                 child: WebView(
-                                  initialUrl:
-                                      AppConstants.WADA_INSURANCE["URL"],
+                                  initialUrl: Get.parameters['url'],
                                   javascriptMode: JavascriptMode.unrestricted,
                                   onWebViewCreated:
                                       (WebViewController webViewController) {
