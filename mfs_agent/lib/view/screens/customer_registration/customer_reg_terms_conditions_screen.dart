@@ -5,11 +5,11 @@ import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/view/commonComponents/bottom_widget.dart';
 import 'package:agentapp/view/commonComponents/custom_icon_button.dart';
+import 'package:agentapp/view/commonComponents/custom_web_view.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:webview_flutter/webview_flutter.dart';
 
 class CustomerRegTermsConditionsScreen extends StatefulWidget {
   CustomerRegTermsConditionsScreen({Key key}) : super(key: key);
@@ -22,7 +22,6 @@ class CustomerRegTermsConditionsScreen extends StatefulWidget {
 class _CustomerRegTermsConditionsScreenState
     extends State<CustomerRegTermsConditionsScreen> {
   Color borderColor = Color(0xFFC2C2C2);
-  WebViewController _webViewController;
 
   @override
   Widget build(BuildContext context) {
@@ -82,23 +81,7 @@ class _CustomerRegTermsConditionsScreenState
                 SizedBox(
                   height: 20,
                 ),
-                Expanded(
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.vertical,
-                    child: Container(
-                      height: SizeConfig.screenHeight * 0.8,
-                      width: SizeConfig.screenWidth,
-                      child: WebView(
-                        initialUrl: onboardingController.getTermsUrl(),
-                        javascriptMode: JavascriptMode.unrestricted,
-                        onWebViewCreated:
-                            (WebViewController webViewController) {
-                          _webViewController = webViewController;
-                        },
-                      ),
-                    ),
-                  ),
-                ),
+                CustomWebView(url: onboardingController.getTermsUrl()),
                 SizedBox(
                   height: 10,
                 ),

@@ -1,4 +1,5 @@
 import 'package:agentapp/view/screens/about/about_screen.dart';
+import 'package:agentapp/view/screens/about/about_web_view_screen.dart';
 import 'package:agentapp/view/screens/auth/pin_input_screen.dart';
 import 'package:agentapp/view/screens/auth/registration/reg_circular_success_screen.dart';
 import 'package:agentapp/view/screens/auth/registration/reg_document_camera_screen.dart';
@@ -71,6 +72,7 @@ class RouteHelper {
   static const String _forgotPin = '/forget-pin';
   static const String _pinChange = '/pin-change';
   static const String _about = '/about';
+  static const String _aboutWebView = '/about-web-view';
   static const String _tapLimit = '/trustaxiatapay-limit';
   static const String _pinInput = '/pin-input';
 
@@ -164,6 +166,7 @@ class RouteHelper {
   static String getTapLimit() => '$_tapLimit';
 
   static String getAbout() => '$_about';
+  static String getAboutWebView() => '$_aboutWebView';
 
   static String getPinInputForRegRoute() => '$_pinInputForRegistration';
 
@@ -446,6 +449,10 @@ class RouteHelper {
     GetPage(
       name: _about,
       page: () => AboutScreen(),
+    ),
+    GetPage(
+      name: _aboutWebView,
+      page: () => AboutWebView(),
     ),
     GetPage(
       name: _tapLimit,

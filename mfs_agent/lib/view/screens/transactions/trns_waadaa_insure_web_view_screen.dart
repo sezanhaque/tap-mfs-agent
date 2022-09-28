@@ -9,16 +9,14 @@ import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_icon_button.dart';
+import 'package:agentapp/view/commonComponents/custom_web_view.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:webview_flutter/webview_flutter.dart';
 
 class TrnsWaadaaInsureScreenWebView extends StatelessWidget {
-  WebViewController _webViewController;
-
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -47,33 +45,14 @@ class TrnsWaadaaInsureScreenWebView extends StatelessWidget {
                       padding: EdgeInsets.only(
                         left: AppLeftPadding,
                         right: AppRightPadding,
-                        // top: 20,
+                        top: 10,
                       ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(
-                            child: SingleChildScrollView(
-                              scrollDirection: Axis.vertical,
-                              child: Container(
-                                height: SizeConfig.screenHeight,
-                                // height: SizeConfig.screenHeight * 0.8,
-                                width: SizeConfig.screenWidth,
-                                child: WebView(
-                                  initialUrl: Get.parameters['url'],
-                                  javascriptMode: JavascriptMode.unrestricted,
-                                  onWebViewCreated:
-                                      (WebViewController webViewController) {
-                                    _webViewController = webViewController;
-                                  },
-                                ),
-                              ),
-                            ),
-                          ),
-                          SizedBox(
-                            height: 10,
-                          ),
+                          CustomWebView(url: Get.parameters['url']),
+                          SpaceVerticalSmall(),
                         ],
                       ),
                     ),

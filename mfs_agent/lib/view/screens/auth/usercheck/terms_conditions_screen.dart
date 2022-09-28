@@ -6,11 +6,11 @@ import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/view/commonComponents/bottom_widget.dart';
 import 'package:agentapp/view/commonComponents/custom_icon_button.dart';
+import 'package:agentapp/view/commonComponents/custom_web_view.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:webview_flutter/webview_flutter.dart';
 
 class TermsConditionsScreen extends StatefulWidget {
   TermsConditionsScreen({Key key}) : super(key: key);
@@ -21,7 +21,6 @@ class TermsConditionsScreen extends StatefulWidget {
 
 class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
   Color borderColor = Color(0xFFC2C2C2);
-  WebViewController _webViewController;
 
   /*void _showConfirmApply(BuildContext context) {
     showDialog<void>(
@@ -106,24 +105,7 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
                 SizedBox(
                   height: 20,
                 ),
-                Expanded(
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.vertical,
-                    child: Container(
-                      height: SizeConfig.screenHeight * 0.8,
-                      width: SizeConfig.screenWidth,
-                      child: WebView(
-                        initialUrl: AppConstants.TERMS_AND_CONDITIONS_URL,
-                        javascriptMode: JavascriptMode.unrestricted,
-                        zoomEnabled: true,
-                        // onWebViewCreated:
-                        //     (WebViewController webViewController) {
-                        //   _webViewController = webViewController;
-                        // },
-                      ),
-                    ),
-                  ),
-                ),
+                CustomWebView(url: AppConstants.TERMS_AND_CONDITIONS_URL),
                 SizedBox(
                   height: 10,
                 ),
