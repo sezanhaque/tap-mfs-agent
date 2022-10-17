@@ -1781,6 +1781,7 @@ class TrnsController extends GetxController implements GetxService {
       if (double.parse(response.body["billAmount"]) > 0) {
         amountTextController.text = (response.body["billAmount"]);
         billTransactionId = response.body['transactionId'];
+        customerName = response.body['customerName'];
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
             int.parse(Get.parameters['trnsType'])));
       } else {

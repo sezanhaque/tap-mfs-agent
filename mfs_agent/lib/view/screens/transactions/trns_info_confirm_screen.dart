@@ -280,6 +280,13 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                ((int.parse(Get.parameters['trnsType']) ==
+                        TrnsType.NESCOPostpaid.index) && controller.customerName != "")
+                    ? Text(
+                        "customer_name".tr + ": ${controller.customerName}",
+                        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                      )
+                    : SizedBox.shrink(),
                 Text(
                   "bill_number".tr +
                       ": ${controller.customerNumberController.text}",
