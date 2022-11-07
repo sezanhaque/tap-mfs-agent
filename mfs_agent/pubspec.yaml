@@ -48,6 +48,7 @@ dependencies:
   device_info_plus: ^3.2.4
   root: ^2.0.2
   sms_user_consent: ^0.1.0
+  webviewx: ^0.2.1
 
 dev_dependencies:
   flutter_test:

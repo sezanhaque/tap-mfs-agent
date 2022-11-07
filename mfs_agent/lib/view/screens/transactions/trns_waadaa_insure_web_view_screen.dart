@@ -10,6 +10,7 @@ import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_icon_button.dart';
 import 'package:agentapp/view/commonComponents/custom_web_view.dart';
+import 'package:agentapp/view/commonComponents/web_viewx_page.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -51,7 +52,8 @@ class TrnsWaadaaInsureScreenWebView extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          CustomWebView(url: Get.parameters['url']),
+                          // CustomWebView(url: Get.parameters['url']),
+                          WebViewXPage(customUrl: Get.parameters['url']),
                           SpaceVerticalSmall(),
                         ],
                       ),
