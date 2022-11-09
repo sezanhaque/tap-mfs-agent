@@ -14,6 +14,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_broadcasts/flutter_broadcasts.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:url_strategy/url_strategy.dart';
@@ -52,7 +53,18 @@ class MyApp extends StatelessWidget {
   final Map<String, Map<String, String>> languages;
   final List<CameraDescription> cameras;
 
-  MyApp({@required this.languages, @required this.cameras});
+  final BroadcastReceiver receiver = BroadcastReceiver(
+    names: <String>["android.intent.action.SIM_STATE_CHANGED"],
+  );
+
+  MyApp({@required this.languages, @required this.cameras}) {
+    receiver.messages.listen(onSimStateChange);
+    receiver.start();
+  }
+
+  void onSimStateChange(data) {
+    print(data);
+  }
 
   @override
   Widget build(BuildContext context) {
