@@ -1,20 +1,11 @@
 import 'package:agentapp/controller/trns_controller.dart';
-import 'package:agentapp/helper/colors_utils.dart';
-import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/util/app_constants.dart';
-import 'package:agentapp/util/dimensions.dart';
-import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
-import 'package:agentapp/view/commonComponents/custom_dialog.dart';
-import 'package:agentapp/view/commonComponents/custom_icon_button.dart';
-import 'package:agentapp/view/commonComponents/custom_web_view.dart';
-import 'package:agentapp/view/commonComponents/web_viewx_page.dart';
+import 'package:agentapp/view/commonComponents/custom_web_viewx.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 class TrnsWaadaaInsureScreenWebView extends StatelessWidget {
@@ -53,7 +44,7 @@ class TrnsWaadaaInsureScreenWebView extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // CustomWebView(url: Get.parameters['url']),
-                          WebViewXPage(customUrl: Get.parameters['url']),
+                          CustomWebViewX(url: Get.parameters['url']),
                           SpaceVerticalSmall(),
                         ],
                       ),
