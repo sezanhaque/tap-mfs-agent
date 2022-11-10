@@ -19,6 +19,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:url_strategy/url_strategy.dart';
 
+import 'controller/splash_controller.dart';
 import 'helper/get_di.dart' as di;
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
@@ -62,8 +63,11 @@ class MyApp extends StatelessWidget {
     receiver.start();
   }
 
-  void onSimStateChange(data) {
-    print(data);
+  void onSimStateChange(event) {
+    if (event.data['ss'] == 'ABSENT') {
+      Get.find<SplashController>().clearRegDone();
+      Get.offAllNamed(RouteHelper.getUserMobileNumberInputRoute());
+    }
   }
 
   @override
