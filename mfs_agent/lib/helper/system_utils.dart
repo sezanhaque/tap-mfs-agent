@@ -4,6 +4,7 @@ List<String> ImplementedBills = [
   'INSTITUTIONS',
   'ELECTRICITY',
   'DPDC',
+  'DPDCPR',
   'DESCO',
   'DESPR',
   'REBPR',
@@ -21,5 +22,6 @@ List<String> ImplementedBills = [
   "WZPDCE",
   "JALGE",
   "PASGE",
-  "LNTXE"
+  "LNTXE",
+  "BPDP"
 ];

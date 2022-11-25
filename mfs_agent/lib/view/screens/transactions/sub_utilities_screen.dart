@@ -5,6 +5,7 @@ import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/system_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/companyModel.dart';
+import 'package:agentapp/models/utilityModel.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/styles.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
@@ -26,7 +27,10 @@ class SubUtilitiesScreen extends StatelessWidget {
             RouteHelper.getTrnsInfoInputScreen(TrnsType.DPDCPostPaid.index));
       } else if (controller.selectedCompany.code == 'DESPR') {
         Get.toNamed(
-            RouteHelper.getTrnsInfoInputScreen(TrnsType.DESCOPrePaid.index));
+            RouteHelper.getTrnsInfoInputScreen(TrnsType.DPDCPrePaid.index));
+      } else if (controller.selectedCompany.code == 'DPDCPR') {
+        Get.toNamed(
+            RouteHelper.getTrnsInfoInputScreen(TrnsType.DPDCPrePaid.index));
       } else if (controller.selectedCompany.code == 'DESCO') {
         Get.toNamed(
             RouteHelper.getTrnsInfoInputScreen(TrnsType.DESCOPostPaid.index));
@@ -54,6 +58,8 @@ class SubUtilitiesScreen extends StatelessWidget {
         Get.toNamed(RouteHelper.getTrnsInfoInputScreen(TrnsType.PASGE.index));
       } else if (controller.selectedCompany.code == 'LNTXE') {
         Get.toNamed(RouteHelper.getTrnsInfoInputScreen(TrnsType.LNTXE.index));
+      } else if (controller.selectedCompany.code == 'BPDP') {
+        Get.toNamed(RouteHelper.getTrnsInfoInputScreen(TrnsType.BPDP.index));
       }
     } else {
       // showCustomSnackBar('Coming Soon');
@@ -87,10 +93,29 @@ class SubUtilitiesScreen extends StatelessWidget {
       child: GetBuilder<TrnsController>(
         initState: (_) {
           TrnsController controller = Get.find<TrnsController>();
+          if (controller.selectedUtility != null &&
+              controller.selectedUtility.itemList.isNotEmpty) {
+            controller.selectedUtility.itemList.removeLast();
+            controller.selectedUtility.itemList.removeLast();
+          }
           controller.selectedUtility = controller.utilities.firstWhere(
               (element) =>
                   element.categoryId ==
                   int.parse(Get.parameters['categoryID']));
+          if (controller.selectedUtility.categoryId == 1) {
+            CompanyModel DPDCPR = new CompanyModel(
+                code: "DPDCPR",
+                iconSource: "https://dpdc.org.bd/images/dpdc.png",
+                description: "DPDC Prepaid");
+
+            CompanyModel BPDP = new CompanyModel(
+                code: "BPDP",
+                iconSource:
+                    "https://ep-bd.com/assets/images/ep-bd-BPDB_Seeks_628_Lakh_Tonnes_More_Diesel_for_New_Plants.jpg",
+                description: "Bangladesh Power Development Board");
+            controller.selectedUtility.itemList.add(DPDCPR);
+            controller.selectedUtility.itemList.add(BPDP);
+          }
         },
         builder: (controller) {
           return Scaffold(

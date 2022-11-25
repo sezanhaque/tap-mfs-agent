@@ -134,6 +134,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         TrnsType.DPDCPostPaid.index)) {
       contents = companyHeaderInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DPDCPrePaid.index)) {
+      contents = companyHeaderInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       contents = companyHeaderInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
@@ -159,7 +162,8 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
+        (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.BPDP.index)) {
       contents = companyHeaderInfo(controller);
     }
     return Row(
@@ -672,6 +676,137 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               : SizedBox.shrink(),
         ],
       );
+
+  // DPDC Prepaid Form Fields
+  Widget DPDCPrePaidFormFields(TrnsController controller, context) => Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SpaceVerticalMedium(),
+
+          /// Meter Number Text Field
+          ShadowedTextField(
+            formKey: controller.formKey,
+            keyboardType: TextInputType.text,
+            formControlName: 'meterNumber',
+            ctrl: controller.customerNumberController,
+            hintText: "meter_no".tr,
+            onChange: (val) {
+              controller.customerNumberController.value = TextEditingValue(
+                  text: val,
+                  selection: TextSelection(
+                      baseOffset: val.length, extentOffset: val.length));
+              if (controller
+                  .formKey.currentState.fields['meterNumber'].hasError) {
+                controller.formKey.currentState.fields['meterNumber'].reset();
+                controller.update();
+              }
+            },
+            validator: (value) {
+              if (value == null || value.trim() == "")
+                return "required".tr;
+              else
+                return null;
+            },
+          ),
+          SpaceVerticalMedium(),
+
+          // Account Number
+          ShadowedTextField(
+            formControlName: 'mobileNumberInput',
+            maxLength: 11,
+            ctrl: controller.ekPayMobileNumberController,
+            hintText: 'account_number'.tr,
+            keyboardType: TextInputType.number,
+            isError: controller.checkFieldHasError('mobileNumberInput'),
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+            ],
+            onChange: (value) {
+              controller.ekPayMobileNumberController.value = TextEditingValue(
+                  text: value,
+                  selection: TextSelection(
+                      baseOffset: value.length, extentOffset: value.length));
+              if (controller
+                  .formKey.currentState.fields['mobileNumberInput'].hasError) {
+                controller.formKey.currentState.fields['mobileNumberInput']
+                    .reset();
+                controller.update();
+              }
+            },
+            validator: (value) {
+              if (value == null || value.trim() == "")
+                return "required".tr;
+              else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                return "invalid_phone_message".tr;
+              else
+                return null;
+            },
+          ),
+          SpaceVerticalMedium(),
+
+          LayoutBuilder(
+            builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
+                Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: BillUserType.values
+                        .map((e) => ShadowedRadioButton(
+                              width: ((lconstraints.maxWidth) / 2) - 12.5,
+                              leadingImagePath: e.index == 0
+                                  ? ImageConstants.USER
+                                  : ImageConstants.USERS,
+                              text: e.toString().split('.')[1],
+                              value: e.index,
+                              groupValue: controller.selectedBillUserType,
+                              onChange: (value) {
+                                controller.updateSelectedBillUserType(value);
+                              },
+                            ))
+                        .toList()),
+          ),
+          SpaceVerticalMedium(),
+          controller.selectedBillUserType == BillUserType.Other.index
+              ?
+
+              /// Notification Type Field
+              ShadowedTextField(
+                  formControlName: 'notificationNumber',
+                  maxLength: 11,
+                  ctrl: controller.recipientPhoneNumberController,
+                  hintText: "notification_number".tr,
+                  keyboardType: TextInputType.number,
+                  isError: controller.checkFieldHasError('notificationNumber'),
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                  ],
+                  onChange: (val) {
+                    controller.recipientPhoneNumberController.value =
+                        TextEditingValue(
+                            text: val,
+                            selection: TextSelection(
+                                baseOffset: val.length,
+                                extentOffset: val.length));
+                    if (controller.formKey.currentState
+                        .fields['notificationNumber'].hasError) {
+                      controller
+                          .formKey.currentState.fields['notificationNumber']
+                          .reset();
+                      controller.update();
+                    }
+                  },
+                  validator: (value) {
+                    if (value == null || value.trim() == "")
+                      return "required".tr;
+                    else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                      return "invalid_phone_message".tr;
+                    else
+                      return null;
+                  },
+                )
+              : SizedBox.shrink(),
+        ],
+      );
+
   Widget DESCOPrePaidFormFields(TrnsController controller, context) => Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1491,6 +1626,136 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         ],
       );
 
+// BPDP Form Fields
+  Widget BPDPFormFields(TrnsController controller, context) => Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SpaceVerticalMedium(),
+
+          /// Meter Number Text Field
+          ShadowedTextField(
+            formKey: controller.formKey,
+            keyboardType: TextInputType.text,
+            formControlName: 'meterNumber',
+            ctrl: controller.customerNumberController,
+            hintText: "meter_no".tr,
+            onChange: (val) {
+              controller.customerNumberController.value = TextEditingValue(
+                  text: val,
+                  selection: TextSelection(
+                      baseOffset: val.length, extentOffset: val.length));
+              if (controller
+                  .formKey.currentState.fields['meterNumber'].hasError) {
+                controller.formKey.currentState.fields['meterNumber'].reset();
+                controller.update();
+              }
+            },
+            validator: (value) {
+              if (value == null || value.trim() == "")
+                return "required".tr;
+              else
+                return null;
+            },
+          ),
+          SpaceVerticalMedium(),
+
+          // Account Number
+          ShadowedTextField(
+            formControlName: 'mobileNumberInput',
+            maxLength: 11,
+            ctrl: controller.ekPayMobileNumberController,
+            hintText: 'account_number'.tr,
+            keyboardType: TextInputType.number,
+            isError: controller.checkFieldHasError('mobileNumberInput'),
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+            ],
+            onChange: (value) {
+              controller.ekPayMobileNumberController.value = TextEditingValue(
+                  text: value,
+                  selection: TextSelection(
+                      baseOffset: value.length, extentOffset: value.length));
+              if (controller
+                  .formKey.currentState.fields['mobileNumberInput'].hasError) {
+                controller.formKey.currentState.fields['mobileNumberInput']
+                    .reset();
+                controller.update();
+              }
+            },
+            validator: (value) {
+              if (value == null || value.trim() == "")
+                return "required".tr;
+              else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                return "invalid_phone_message".tr;
+              else
+                return null;
+            },
+          ),
+          SpaceVerticalMedium(),
+
+          LayoutBuilder(
+            builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
+                Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: BillUserType.values
+                        .map((e) => ShadowedRadioButton(
+                              width: ((lconstraints.maxWidth) / 2) - 12.5,
+                              leadingImagePath: e.index == 0
+                                  ? ImageConstants.USER
+                                  : ImageConstants.USERS,
+                              text: e.toString().split('.')[1],
+                              value: e.index,
+                              groupValue: controller.selectedBillUserType,
+                              onChange: (value) {
+                                controller.updateSelectedBillUserType(value);
+                              },
+                            ))
+                        .toList()),
+          ),
+          SpaceVerticalMedium(),
+          controller.selectedBillUserType == BillUserType.Other.index
+              ?
+
+              /// Notification Type Field
+              ShadowedTextField(
+                  formControlName: 'notificationNumber',
+                  maxLength: 11,
+                  ctrl: controller.recipientPhoneNumberController,
+                  hintText: "notification_number".tr,
+                  keyboardType: TextInputType.number,
+                  isError: controller.checkFieldHasError('notificationNumber'),
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                  ],
+                  onChange: (val) {
+                    controller.recipientPhoneNumberController.value =
+                        TextEditingValue(
+                            text: val,
+                            selection: TextSelection(
+                                baseOffset: val.length,
+                                extentOffset: val.length));
+                    if (controller.formKey.currentState
+                        .fields['notificationNumber'].hasError) {
+                      controller
+                          .formKey.currentState.fields['notificationNumber']
+                          .reset();
+                      controller.update();
+                    }
+                  },
+                  validator: (value) {
+                    if (value == null || value.trim() == "")
+                      return "required".tr;
+                    else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                      return "invalid_phone_message".tr;
+                    else
+                      return null;
+                  },
+                )
+              : SizedBox.shrink(),
+        ],
+      );
+
   Widget getFormFields(controller, context) {
     print("Context: $context");
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
@@ -1507,6 +1772,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DPDCPostPaid.index)) {
       return DPDCPostPaidFormFields(controller, context);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DPDCPrePaid.index)) {
+      return DPDCPrePaidFormFields(controller, context);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       return DESCOPrePaidFormFields(controller, context);
@@ -1535,6 +1803,8 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       return EkPayFormFields(controller, context);
+    } else if ((int.parse(Get.parameters['trnsType']) == TrnsType.BPDP.index)) {
+      return BPDPFormFields(controller, context);
     } else
       SizedBox.shrink();
   }
@@ -1617,6 +1887,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       } else if (int.parse(Get.parameters['trnsType']) ==
           TrnsType.LNTXE.index) {
         controller.selectedEkPayBillerType = "LNTXE";
+      } else if (int.parse(Get.parameters['trnsType']) == TrnsType.BPDP.index) {
+        controller.selectedEkPayBillerType = "BPDP";
+      } else if (int.parse(Get.parameters['trnsType']) ==
+          TrnsType.DPDCPrePaid.index) {
+        controller.selectedEkPayBillerType = "DPDCPR";
       }
     }, builder: (controller) {
       return Scaffold(

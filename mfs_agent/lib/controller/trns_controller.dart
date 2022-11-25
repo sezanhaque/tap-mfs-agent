@@ -223,6 +223,9 @@ class TrnsController extends GetxController implements GetxService {
         TrnsType.DPDCPostPaid.index)) {
       transactionType = 'DPDC';
     } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DPDCPrePaid.index)) {
+      transactionType = 'DPDCPR';
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       transactionType = 'DESPR';
     } else if ((int.parse(Get.parameters['trnsType']) ==
@@ -268,6 +271,8 @@ class TrnsController extends GetxController implements GetxService {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.LNTXE.index)) {
       transactionType = "LNTXE";
+    } else if ((int.parse(Get.parameters['trnsType']) == TrnsType.BPDP.index)) {
+      transactionType = 'BPDP';
     }
     // else if ((int.parse(Get.parameters['trnsType']) ==
     //     TrnsType.Insurance.index)) {
@@ -646,6 +651,8 @@ class TrnsController extends GetxController implements GetxService {
       nescoPrepaidSubmit(that);
     } else if (trnsType == TrnsType.DPDCPostPaid.index) {
       dpdcPostpaidSubmit(that);
+    } else if (trnsType == TrnsType.DPDCPrePaid.index) {
+      MockSubmit(that);
     } else if (trnsType == TrnsType.REBPrepaid.index) {
       REBPrepaidSubmit(that);
     } else if (trnsType == TrnsType.MerchantPayment.index) {
@@ -658,6 +665,8 @@ class TrnsController extends GetxController implements GetxService {
         trnsType == TrnsType.JALGE.index ||
         trnsType == TrnsType.LNTXE.index) {
       EkPaySubmit(that);
+    } else if (trnsType == TrnsType.BPDP.index) {
+      MockSubmit(that);
     }
   }
 
@@ -1102,6 +1111,20 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
+  void MockSubmit(TrnsSubmitScreen that) async {
+    that.getProcessingDialog(message: "${'making_payment'.tr}");
+    update();
+    var trxId = "123456789";
+
+    var payload = {'trxId': trxId};
+    Get.back();
+    that.getMockSuccessDialog(this, payload);
+
+    _isLoading = false;
+
+    update();
+  }
+
   // fetch Polli Bidyut PrePaid Pending List
   Future<List<REBPrepaidServiceModel>> getREBPrepaidPendingList() async {
     if (!isLoading) {
@@ -1398,6 +1421,13 @@ class TrnsController extends GetxController implements GetxService {
         }
         DPDCBillCheck();
       } else if (Get.parameters['trnsType'] ==
+          TrnsType.DPDCPrePaid.index.toString()) {
+        if (selectedBillUserType == BillUserType.Self.index) {
+          recipientPhoneNumberController.text = trnsRepo.getUserMobile();
+        }
+        Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else if (Get.parameters['trnsType'] ==
           TrnsType.DESCOPrePaid.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
@@ -1527,6 +1557,12 @@ class TrnsController extends GetxController implements GetxService {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
         EkPayDueCheck();
+      } else if (Get.parameters['trnsType'] == TrnsType.BPDP.index.toString()) {
+        if (selectedBillUserType == BillUserType.Self.index) {
+          recipientPhoneNumberController.text = trnsRepo.getUserMobile();
+        }
+        Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+            int.parse(Get.parameters['trnsType'])));
       }
     }
   }

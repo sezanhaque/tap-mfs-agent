@@ -42,6 +42,9 @@ class TrnsSubmitScreen extends StatelessWidget {
         TrnsType.DPDCPostPaid.index)) {
       return getDPDCPostPaidSummary(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DPDCPrePaid.index)) {
+      return getDPDCPrePaidSummary(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       return getDESCOPrePaidSummary(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
@@ -74,6 +77,8 @@ class TrnsSubmitScreen extends StatelessWidget {
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       return getEkPaySummary(controller, payload);
+    } else if ((int.parse(Get.parameters['trnsType']) == TrnsType.BPDP.index)) {
+      return getBPDPSummary(controller);
     }
   }
 
@@ -90,6 +95,9 @@ class TrnsSubmitScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DPDCPostPaid.index)) {
       return getTransactionInfoCells(controller, payload);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DPDCPrePaid.index)) {
+      return getMockTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       return getTransactionInfoCells(controller, payload);
@@ -123,6 +131,8 @@ class TrnsSubmitScreen extends StatelessWidget {
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       return getTransactionInfoCells(controller, payload);
+    } else if ((int.parse(Get.parameters['trnsType']) == TrnsType.BPDP.index)) {
+      return getMockTransactionInfoCells(controller, payload);
     } else
       return [SizedBox.shrink()];
   }
@@ -178,6 +188,57 @@ class TrnsSubmitScreen extends StatelessWidget {
             child: Text(
               "new_balance".tr +
                   " ৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}",
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+            ),
+          ),
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> getMockTransactionInfoCells(TrnsController controller, payload) {
+    return [
+      payload != null
+          ? Row(
+              children: [
+                InfoCell(
+                    title: "transaction_number".tr,
+                    text: "${payload['trxId']}",
+                    enableCopy: true),
+                SpaceHorizontalMedium(),
+                InfoCell(
+                    title: "date".tr,
+                    text: DateTimeUtil.getCurrentDateTime(
+                        date: DateTime.now(),
+                        format: DateTimeUtil.DATE_TIME_FORMAT_1)),
+                // text: DateFormat("hh:mm").format(DateTime.now())),
+              ],
+            )
+          : SizedBox.shrink(),
+      Row(
+        children: [
+          InfoCell(title: "amount".tr, text: "৳ 200"),
+          SpaceHorizontalMedium(),
+          InfoCell(title: "instant_commission".tr, text: "৳ 10"),
+        ],
+      ),
+      Row(
+        children: [
+          InfoCell(title: "charge".tr, text: "৳ 2"),
+          SpaceHorizontalMedium(),
+          InfoCell(title: "net_amount".tr, text: "৳ 202"),
+        ],
+      ),
+      SpaceVerticalMedium(),
+      CardWrap(
+        cardWidth: double.maxFinite,
+        color: COLOR_INPUT_TEXT_BACKGROUND,
+        child: Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Center(
+            child: Text(
+              "new_balance".tr + " ৳ 10,000",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
             ),
@@ -285,6 +346,23 @@ class TrnsSubmitScreen extends StatelessWidget {
         ),
         Text(
           "bill_month".tr + ": ${billingDate}",
+          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+        ),
+      ],
+    );
+  }
+
+  Widget getDPDCPrePaidSummary(TrnsController controller) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "To: ${controller.selectedCompany.description}",
+          style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
+        ),
+        Text(
+          "meter_no".tr + ": ${controller.customerNumberController.text ?? ""}",
           style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
         ),
       ],
@@ -561,6 +639,23 @@ class TrnsSubmitScreen extends StatelessWidget {
         ],
       );
 
+  Widget getBPDPSummary(TrnsController controller) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "To: ${controller.selectedCompany.description}",
+          style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
+        ),
+        Text(
+          "meter_no".tr + ": ${controller.customerNumberController.text ?? ""}",
+          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+        ),
+      ],
+    );
+  }
+
   void resetThisPage(TrnsController controller) {
     controller.isLoading = false;
     controller.ErrorMessage = '';
@@ -609,27 +704,27 @@ class TrnsSubmitScreen extends StatelessWidget {
       descText = "${'insurance'.tr} ${'payment_collected_successfully'.tr}";
     else if (Get.parameters['trnsType'] == TrnsType.NIDFees.index.toString())
       descText = "nid_bill_collected_successfully".tr;
-    else if (Get.parameters['trnsType'] ==
-        TrnsType.DPDCPostPaid.index.toString())
-      descText = 'bill_paid_successfully'.tr;
     else if (Get.parameters['trnsType'] == TrnsType.B2BREFUND.index.toString())
       descText = '${'refunded_successfully'.tr}';
     else if (Get.parameters['trnsType'] ==
         TrnsType.Institution.index.toString())
       descText = 'tuition_paid_successfully'.tr;
     else if ((Get.parameters['trnsType'] ==
-            TrnsType.DESCOPrePaid.index.toString() ||
+            TrnsType.DPDCPostPaid.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.DPDCPrePaid.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.DESCOPrePaid.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.DESCOPostPaid.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.NESCOPrepaid.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.NESCOPostpaid.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.REBPrepaid.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.WASADE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.WASAKE.index.toString() ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)))
+        Get.parameters['trnsType'] == TrnsType.BAKHRE.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.WZPDCE.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.JALGE.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.PASGE.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.LNTXE.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.BPDP.index.toString()))
       descText = '${'bill_paid_successfully'.tr}';
     else if (Get.parameters['trnsType'] ==
         TrnsType.MerchantPayment.index.toString())
@@ -657,6 +752,102 @@ class TrnsSubmitScreen extends StatelessWidget {
                   TextSpan(
                       text: "৳ ${controller.amountTextController.text}",
                       style: TextStyle(color: PrimaryColor)),
+                  TextSpan(text: " $descText"),
+                ],
+              ),
+            ),
+            SpaceVerticalMedium(),
+            CardWrap(
+              cardWidth: double.maxFinite,
+              color: COLOR_INPUT_TEXT_BACKGROUND,
+              child: Padding(
+                padding: const EdgeInsets.all(15.0),
+                child: getTransactionSummary(controller, payload),
+              ),
+            ),
+            SpaceVerticalMedium(),
+            ...getTransactionAmountInfoCells(
+                controller: controller, payload: payload),
+          ],
+        ),
+        footerContent: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgPicture.asset(
+              ImageConstants.home_solid,
+              width: 30,
+              color: PrimaryColor,
+            ),
+            Text(
+              'home'.tr,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE, color: PrimaryColor),
+            ),
+            SpaceVerticalSmall()
+          ],
+        ),
+        // footerBgColor: PrimaryColor,
+        footerWidgetOnTap: () => controller.backToHome());
+  }
+
+  void getMockSuccessDialog(TrnsController controller, payload) {
+    String descText = '';
+    successMessage = '';
+    if (payload.containsKey('message')) successMessage = payload['message'];
+
+    if (Get.parameters['trnsType'] == TrnsType.CashIn.index.toString())
+      descText = '${'transferred_successfully'.tr}';
+    else if (Get.parameters['trnsType'] == TrnsType.Insurance.index.toString())
+      descText = "${'insurance'.tr} ${'payment_collected_successfully'.tr}";
+    else if (Get.parameters['trnsType'] == TrnsType.NIDFees.index.toString())
+      descText = "nid_bill_collected_successfully".tr;
+    else if (Get.parameters['trnsType'] == TrnsType.B2BREFUND.index.toString())
+      descText = '${'refunded_successfully'.tr}';
+    else if (Get.parameters['trnsType'] ==
+        TrnsType.Institution.index.toString())
+      descText = 'tuition_paid_successfully'.tr;
+    else if ((Get.parameters['trnsType'] ==
+            TrnsType.DPDCPostPaid.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.DPDCPrePaid.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.DESCOPrePaid.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.DESCOPostPaid.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.NESCOPrepaid.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.NESCOPostpaid.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.REBPrepaid.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.WASADE.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.WASAKE.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.BAKHRE.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.WZPDCE.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.JALGE.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.PASGE.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.LNTXE.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.BPDP.index.toString()))
+      descText = '${'bill_paid_successfully'.tr}';
+    else if (Get.parameters['trnsType'] ==
+        TrnsType.MerchantPayment.index.toString())
+      descText = '${'payment_collected_successfully'.tr}';
+
+    showMessageDialog(
+        onClose: () => controller.backToHome(),
+        isDismissible: false,
+        isError: false,
+        isTrnsactionSuccess: true,
+        bodyContent: Column(
+          children: [
+            Text(
+              "congratulations".tr,
+              style: TextStyle(
+                  color: PrimaryColor,
+                  fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE + 2),
+            ),
+            SpaceVerticalMedium(),
+            RichText(
+              textAlign: TextAlign.center,
+              text: TextSpan(
+                style: TextStyle(color: Colors.black),
+                children: <TextSpan>[
+                  TextSpan(
+                      text: "৳ 200", style: TextStyle(color: PrimaryColor)),
                   TextSpan(text: " $descText"),
                 ],
               ),

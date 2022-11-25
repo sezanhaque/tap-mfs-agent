@@ -187,7 +187,9 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
           ? dsrPhoneNumberController.text
           : destributorPhoneNumberController.text);
     } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.REBPrepaid.index)) {
+            TrnsType.REBPrepaid.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.DPDCPrePaid.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.BPDP.index)) {
       return insuranceHeaderInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {

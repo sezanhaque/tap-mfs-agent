@@ -21,7 +21,9 @@ enum TrnsType {
   JALGE,
   PASGE,
   LNTXE,
-  WZPDCE
+  WZPDCE,
+  BPDP,
+  DPDCPrePaid,
 }
 
 enum BillUserType { Self, Other }
