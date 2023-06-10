@@ -184,6 +184,7 @@
   "customer_reg_second_step_failed_msg": "Due to some technical issues, we were unable to complete the registration process.",
   "uploading_data": "Uploading data",
   "invalid_phone_message": "Enter a valid phone number.",
+  "not_less_than": "%s অক্ষরের বেশি হওয়া উচিত নয়।",
   "required": "Required",
   "scan_qr_code": "গ্রাহকের ওয়ালেটের QR কোড স্ক্যান করুন",
   "scan_b2b_collection_qr_code": "বি টু বি ওয়ালেটের QR কোড স্ক্যান করুন",
@@ -343,6 +344,8 @@
   "invalid_dpdc_details": "ডিপিডিসি বিল নাম্বারটি সঠিক নয়",
   "invalid_institution_details": "প্রতিষ্ঠানের বিল নাম্বারটি সঠিক নয়",
 
+  "BPDB_Prepaid": "বিপিডিবি (প্রিপেইড)",
+  "DPDC_Prepaid": "ডিপিডিসি (প্রিপেইড)",
   "LNTXE": "ভূমি উন্নয়ন কর",
   "WASADE": "ঢাকা ওয়াসা",
   "WASAKE": "খুলনা ওয়াসা",

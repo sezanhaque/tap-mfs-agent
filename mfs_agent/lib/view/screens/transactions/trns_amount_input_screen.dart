@@ -5,6 +5,7 @@ import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/configDataModel.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
+import 'package:agentapp/models/fees_and_commission_model.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/amount_tag.dart';
@@ -189,7 +190,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     } else if ((int.parse(Get.parameters['trnsType']) ==
             TrnsType.REBPrepaid.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.DPDCPrePaid.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.BPDP.index)) {
+        (int.parse(Get.parameters['trnsType']) == TrnsType.BPDBPR.index)) {
       return insuranceHeaderInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {
@@ -304,6 +305,46 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     });
   }
 
+  /// For all of the Services sufficientBalanceCheck function used to check sufficient balance, fees & charges.
+  /// But for BPDB Prepaid for some backend reason we have to get fees & commission separately.
+  /// So, here we are we are getting fees & commission and current balance and then
+  /// checking if total fees is smaller than current balance or not.
+  void BPDBPRSufficientBalanceCheck(String code) async {
+    TrnsController controller = Get.find<TrnsController>();
+    controller.isNextLoading = true;
+    controller.update();
+
+    var actions = [
+      controller.getFeesAndCommission(code),
+      controller.fetchCurrentBalance()
+    ];
+
+    List<Response> responses = await Future.wait(actions);
+
+    if (responses.any((element) => element.statusCode != 200)) {
+      showSnackBar(
+          message: 'Something went wrong. Try later.',
+          type: SnackbarType.Failed.index);
+    } else {
+      controller.setBalanceFromResponse(responses[1]);
+
+      controller.BPDBFeesAndCommission =
+          new FeesAndCommissionModel.fromJson(responses[0].body);
+
+      if (controller.BPDBFeesAndCommission.totalAmount >
+          controller.walletBalance) {
+        showSnackBar(
+            message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+      } else {
+        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+            int.parse(Get.parameters['trnsType'])));
+      }
+    }
+
+    controller.isNextLoading = false;
+    controller.update();
+  }
+
   void checkAmountThreshold(TrnsController controller) {
     controller.isNextLoading = true;
     controller.update();
@@ -376,6 +417,8 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.REBPrepaid.index) {
       sufficientBalanceCheck('REBPR');
+    } else if (int.parse(Get.parameters['trnsType']) == TrnsType.BPDBPR.index) {
+      BPDBPRSufficientBalanceCheck('BPDBPR');
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index) {
       checkInputRange('MPAY');

@@ -254,6 +254,7 @@
   "refund": "Refund",
   "request_emoney": "Request E-Money",
   "trns_confirm_otp_text": "Please enter the 6 digit OTP number sent to your mobile number.",
+  "not_less_than": "Length should not be greater than %s.",
   "today": "Today",
   "nominee_empty_error": "Please enter nominee name!",
   "nominee_relation_empty_error": "Please enter relation with nominee!",
@@ -346,6 +347,8 @@
   "invalid_dpdc_details": "Invalid DPDC bill details",
   "invalid_institution_details": "Invalid Institution bill details",
 
+  "BPDB_Prepaid": "BPDB (Prepaid)",
+  "DPDC_Prepaid": "DPDC (Prepaid)",
   "LNTXE": "Land Tax",
   "WASADE": "Dhaka Wasa",
   "WASAKE": "Khulna Wasa",

@@ -22,7 +22,7 @@ enum TrnsType {
   PASGE,
   LNTXE,
   WZPDCE,
-  BPDP,
+  BPDBPR,
   DPDCPrePaid,
 }
 

@@ -77,8 +77,9 @@ class TrnsSubmitScreen extends StatelessWidget {
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       return getEkPaySummary(controller, payload);
-    } else if ((int.parse(Get.parameters['trnsType']) == TrnsType.BPDP.index)) {
-      return getBPDPSummary(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.BPDBPR.index)) {
+      return getBPDBSummary(controller);
     }
   }
 
@@ -131,8 +132,9 @@ class TrnsSubmitScreen extends StatelessWidget {
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       return getTransactionInfoCells(controller, payload);
-    } else if ((int.parse(Get.parameters['trnsType']) == TrnsType.BPDP.index)) {
-      return getMockTransactionInfoCells(controller, payload);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.BPDBPR.index)) {
+      return getBPDBPRTransactionInfoCells(controller, payload);
     } else
       return [SizedBox.shrink()];
   }
@@ -248,6 +250,67 @@ class TrnsSubmitScreen extends StatelessWidget {
     ];
   }
 
+  List<Widget> getBPDBPRTransactionInfoCells(
+      TrnsController controller, payload) {
+    return [
+      payload != null
+          ? Row(
+              children: [
+                InfoCell(
+                    title: "transaction_number".tr,
+                    text: "${payload['trxId']}",
+                    enableCopy: true),
+                SpaceHorizontalMedium(),
+                InfoCell(
+                    title: "date".tr,
+                    text: DateTimeUtil.getCurrentDateTime(
+                        date: DateTime.now(),
+                        format: DateTimeUtil.DATE_TIME_FORMAT_1)),
+                // text: DateFormat("hh:mm").format(DateTime.now())),
+              ],
+            )
+          : SizedBox.shrink(),
+      Row(
+        children: [
+          InfoCell(
+              title: "amount".tr,
+              text: "৳ ${controller.BPDBFeesAndCommission.amount}"),
+          SpaceHorizontalMedium(),
+          InfoCell(
+              title: "instant_commission".tr,
+              text: "৳ ${controller.BPDBFeesAndCommission.commission}"),
+        ],
+      ),
+      Row(
+        children: [
+          InfoCell(
+              title: "charge".tr,
+              text: "৳ ${controller.BPDBFeesAndCommission.transactionFee}"),
+          SpaceHorizontalMedium(),
+          InfoCell(
+              title: "net_amount".tr,
+              text: "৳ ${controller.BPDBFeesAndCommission.totalAmount}"),
+        ],
+      ),
+      SpaceVerticalMedium(),
+      CardWrap(
+        cardWidth: double.maxFinite,
+        color: COLOR_INPUT_TEXT_BACKGROUND,
+        child: Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Center(
+            child: Text(
+              "new_balance".tr +
+                  " ৳ ${(controller.walletBalance - controller.BPDBFeesAndCommission.totalAmount).toStringAsFixed(2)}",
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+            ),
+          ),
+        ),
+      ),
+    ];
+  }
+
   Widget getNidTransactionSummary(TrnsController controller) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -266,6 +329,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
         ],
       );
+
   Widget getCashInTransactionSummary(TrnsController controller) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -308,6 +372,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           ]
         ],
       );
+
   Widget getInsuranceTransactionSummary(TrnsController controller) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -327,6 +392,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
         ],
       );
+
   Widget getDPDCPostPaidSummary(TrnsController controller) {
     String billingDate =
         "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
@@ -639,7 +705,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         ],
       );
 
-  Widget getBPDPSummary(TrnsController controller) {
+  Widget getBPDBSummary(TrnsController controller) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -724,7 +790,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         Get.parameters['trnsType'] == TrnsType.JALGE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.PASGE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.LNTXE.index.toString() ||
-        Get.parameters['trnsType'] == TrnsType.BPDP.index.toString()))
+        Get.parameters['trnsType'] == TrnsType.BPDBPR.index.toString()))
       descText = '${'bill_paid_successfully'.tr}';
     else if (Get.parameters['trnsType'] ==
         TrnsType.MerchantPayment.index.toString())
@@ -821,7 +887,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         Get.parameters['trnsType'] == TrnsType.JALGE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.PASGE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.LNTXE.index.toString() ||
-        Get.parameters['trnsType'] == TrnsType.BPDP.index.toString()))
+        Get.parameters['trnsType'] == TrnsType.BPDBPR.index.toString()))
       descText = '${'bill_paid_successfully'.tr}';
     else if (Get.parameters['trnsType'] ==
         TrnsType.MerchantPayment.index.toString())

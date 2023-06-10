@@ -41,8 +41,6 @@ class SubUtilitiesScreen extends StatelessWidget {
         Get.toNamed(
             RouteHelper.getTrnsInfoInputScreen(TrnsType.NESCOPostpaid.index));
       } else if (controller.selectedCompany.code == 'REBPR') {
-        // Get.toNamed(
-        //     RouteHelper.getTrnsInfoInputScreen(TrnsType.REBPrepaid.index));
         Get.toNamed(RouteHelper.getREBPrepaidRoute(TrnsType.REBPrepaid.index));
       } else if (controller.selectedCompany.code == 'WASADE') {
         Get.toNamed(RouteHelper.getTrnsInfoInputScreen(TrnsType.WASADE.index));
@@ -58,8 +56,8 @@ class SubUtilitiesScreen extends StatelessWidget {
         Get.toNamed(RouteHelper.getTrnsInfoInputScreen(TrnsType.PASGE.index));
       } else if (controller.selectedCompany.code == 'LNTXE') {
         Get.toNamed(RouteHelper.getTrnsInfoInputScreen(TrnsType.LNTXE.index));
-      } else if (controller.selectedCompany.code == 'BPDP') {
-        Get.toNamed(RouteHelper.getTrnsInfoInputScreen(TrnsType.BPDP.index));
+      } else if (controller.selectedCompany.code == 'BPDBPR') {
+        Get.toNamed(RouteHelper.getTrnsInfoInputScreen(TrnsType.BPDBPR.index));
       }
     } else {
       // showCustomSnackBar('Coming Soon');
@@ -106,15 +104,15 @@ class SubUtilitiesScreen extends StatelessWidget {
             CompanyModel DPDCPR = new CompanyModel(
                 code: "DPDCPR",
                 iconSource: "https://dpdc.org.bd/images/dpdc.png",
-                description: "DPDC Prepaid");
+                description: "DPDC_Prepaid".tr);
 
-            CompanyModel BPDP = new CompanyModel(
-                code: "BPDP",
+            CompanyModel BPDBPR = new CompanyModel(
+                code: "BPDBPR",
                 iconSource:
                     "https://ep-bd.com/assets/images/ep-bd-BPDB_Seeks_628_Lakh_Tonnes_More_Diesel_for_New_Plants.jpg",
-                description: "Bangladesh Power Development Board");
+                description: "BPDB_Prepaid".tr);
             controller.selectedUtility.itemList.add(DPDCPR);
-            controller.selectedUtility.itemList.add(BPDP);
+            controller.selectedUtility.itemList.add(BPDBPR);
           }
         },
         builder: (controller) {

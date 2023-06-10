@@ -163,7 +163,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.BPDP.index)) {
+        (int.parse(Get.parameters['trnsType']) == TrnsType.BPDBPR.index)) {
       contents = companyHeaderInfo(controller);
     }
     return Row(
@@ -286,6 +286,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               : SizedBox.shrink(),
         ],
       );
+
   formFieldOnChange(String value, String formControlName) {
     TrnsController controller = Get.find<TrnsController>();
     if (controller.formKey.currentState.fields[formControlName].hasError) {
@@ -366,6 +367,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           ),
         ],
       );
+
   Widget institutionFormFields(TrnsController controller, context) => Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -443,6 +445,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           ]
         ],
       );
+
   Widget insuranceFormFields(TrnsController controller, context) => Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -560,6 +563,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               : SizedBox.shrink(),
         ],
       );
+
   Widget DPDCPostPaidFormFields(TrnsController controller, context) => Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -572,26 +576,31 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             validator: (value) {
               if (value == null || value.trim() == "")
                 return "required".tr;
+              else if (value.length > 8)
+                return "not_less_than".trArgs(['8']);
               else
                 return null;
             },
             ctrl: controller.customerNumberController,
             hintText: "customer_number".tr,
           ),
-          SpaceVerticalMedium(),
-          ShadowedTextField(
-            formKey: controller.formKey,
-            keyboardType: TextInputType.text,
-            formControlName: 'locationCode',
-            validator: (value) {
-              if (value == null || value.trim() == "")
-                return "required".tr;
-              else
-                return null;
-            },
-            ctrl: controller.locationCodeController,
-            hintText: "location_code".tr,
-          ),
+
+          // Location Code
+          // SpaceVerticalMedium(),
+          // ShadowedTextField(
+          //   formKey: controller.formKey,
+          //   keyboardType: TextInputType.text,
+          //   formControlName: 'locationCode',
+          //   validator: (value) {
+          //     if (value == null || value.trim() == "")
+          //       return "required".tr;
+          //     else
+          //       return null;
+          //   },
+          //   ctrl: controller.locationCodeController,
+          //   hintText: "location_code".tr,
+          // ),
+
           SpaceVerticalMedium(),
           ShadowedDropDownField(
             value: controller.DPDCPostPaidBillMonth == ''
@@ -688,48 +697,17 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           ShadowedTextField(
             formKey: controller.formKey,
             keyboardType: TextInputType.text,
-            formControlName: 'meterNumber',
+            formControlName: 'customerNumber',
             ctrl: controller.customerNumberController,
-            hintText: "meter_no".tr,
+            hintText: "customer_number".tr,
             onChange: (val) {
               controller.customerNumberController.value = TextEditingValue(
                   text: val,
                   selection: TextSelection(
                       baseOffset: val.length, extentOffset: val.length));
               if (controller
-                  .formKey.currentState.fields['meterNumber'].hasError) {
-                controller.formKey.currentState.fields['meterNumber'].reset();
-                controller.update();
-              }
-            },
-            validator: (value) {
-              if (value == null || value.trim() == "")
-                return "required".tr;
-              else
-                return null;
-            },
-          ),
-          SpaceVerticalMedium(),
-
-          // Account Number
-          ShadowedTextField(
-            formControlName: 'mobileNumberInput',
-            maxLength: 11,
-            ctrl: controller.ekPayMobileNumberController,
-            hintText: 'account_number'.tr,
-            keyboardType: TextInputType.number,
-            isError: controller.checkFieldHasError('mobileNumberInput'),
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
-            ],
-            onChange: (value) {
-              controller.ekPayMobileNumberController.value = TextEditingValue(
-                  text: value,
-                  selection: TextSelection(
-                      baseOffset: value.length, extentOffset: value.length));
-              if (controller
-                  .formKey.currentState.fields['mobileNumberInput'].hasError) {
-                controller.formKey.currentState.fields['mobileNumberInput']
+                  .formKey.currentState.fields['customerNumber'].hasError) {
+                controller.formKey.currentState.fields['customerNumber']
                     .reset();
                 controller.update();
               }
@@ -737,13 +715,47 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             validator: (value) {
               if (value == null || value.trim() == "")
                 return "required".tr;
-              else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
-                return "invalid_phone_message".tr;
+              else if (value.length > 15)
+                return "not_less_than".trArgs(["15"]);
               else
                 return null;
             },
           ),
           SpaceVerticalMedium(),
+
+          // Account Number
+          // ShadowedTextField(
+          //   formControlName: 'mobileNumberInput',
+          //   maxLength: 11,
+          //   ctrl: controller.ekPayMobileNumberController,
+          //   hintText: 'account_number'.tr,
+          //   keyboardType: TextInputType.number,
+          //   isError: controller.checkFieldHasError('mobileNumberInput'),
+          //   inputFormatters: [
+          //     FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+          //   ],
+          //   onChange: (value) {
+          //     controller.ekPayMobileNumberController.value = TextEditingValue(
+          //         text: value,
+          //         selection: TextSelection(
+          //             baseOffset: value.length, extentOffset: value.length));
+          //     if (controller
+          //         .formKey.currentState.fields['mobileNumberInput'].hasError) {
+          //       controller.formKey.currentState.fields['mobileNumberInput']
+          //           .reset();
+          //       controller.update();
+          //     }
+          //   },
+          //   validator: (value) {
+          //     if (value == null || value.trim() == "")
+          //       return "required".tr;
+          //     else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+          //       return "invalid_phone_message".tr;
+          //     else
+          //       return null;
+          //   },
+          // ),
+          // SpaceVerticalMedium(),
 
           LayoutBuilder(
             builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
@@ -1041,25 +1053,6 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   hintText: "notification_number".tr,
                 )
               : SizedBox.shrink(),
-        ],
-      );
-
-  Widget REBPrepaidFormFieldsDemo(TrnsController controller, context) => Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          HeaderUnderlined(
-              title: "pending_bills".tr, textColor: COLOR_INPUT_TEXT),
-          SpaceVerticalSmall(),
-          Container(
-            child: Text(
-              "no_recent_bills".tr,
-              textAlign: TextAlign.start,
-              style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_LARGE,
-                  color: COLOR_INPUT_TEXT),
-            ),
-          ),
         ],
       );
 
@@ -1626,8 +1619,8 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         ],
       );
 
-// BPDP Form Fields
-  Widget BPDPFormFields(TrnsController controller, context) => Column(
+// BPDBPR Form Fields
+  Widget BPDBFormFields(TrnsController controller, context) => Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1654,6 +1647,8 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             validator: (value) {
               if (value == null || value.trim() == "")
                 return "required".tr;
+              else if (value.length > 30)
+                return "not_less_than".trArgs(['30']);
               else
                 return null;
             },
@@ -1661,38 +1656,38 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           SpaceVerticalMedium(),
 
           // Account Number
-          ShadowedTextField(
-            formControlName: 'mobileNumberInput',
-            maxLength: 11,
-            ctrl: controller.ekPayMobileNumberController,
-            hintText: 'account_number'.tr,
-            keyboardType: TextInputType.number,
-            isError: controller.checkFieldHasError('mobileNumberInput'),
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
-            ],
-            onChange: (value) {
-              controller.ekPayMobileNumberController.value = TextEditingValue(
-                  text: value,
-                  selection: TextSelection(
-                      baseOffset: value.length, extentOffset: value.length));
-              if (controller
-                  .formKey.currentState.fields['mobileNumberInput'].hasError) {
-                controller.formKey.currentState.fields['mobileNumberInput']
-                    .reset();
-                controller.update();
-              }
-            },
-            validator: (value) {
-              if (value == null || value.trim() == "")
-                return "required".tr;
-              else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
-                return "invalid_phone_message".tr;
-              else
-                return null;
-            },
-          ),
-          SpaceVerticalMedium(),
+          // ShadowedTextField(
+          //   formControlName: 'mobileNumberInput',
+          //   maxLength: 11,
+          //   ctrl: controller.ekPayMobileNumberController,
+          //   hintText: 'account_number'.tr,
+          //   keyboardType: TextInputType.number,
+          //   isError: controller.checkFieldHasError('mobileNumberInput'),
+          //   inputFormatters: [
+          //     FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+          //   ],
+          //   onChange: (value) {
+          //     controller.ekPayMobileNumberController.value = TextEditingValue(
+          //         text: value,
+          //         selection: TextSelection(
+          //             baseOffset: value.length, extentOffset: value.length));
+          //     if (controller
+          //         .formKey.currentState.fields['mobileNumberInput'].hasError) {
+          //       controller.formKey.currentState.fields['mobileNumberInput']
+          //           .reset();
+          //       controller.update();
+          //     }
+          //   },
+          //   validator: (value) {
+          //     if (value == null || value.trim() == "")
+          //       return "required".tr;
+          //     else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+          //       return "invalid_phone_message".tr;
+          //     else
+          //       return null;
+          //   },
+          // ),
+          // SpaceVerticalMedium(),
 
           LayoutBuilder(
             builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
@@ -1790,7 +1785,6 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.REBPrepaid.index)) {
       return REBPrepaidFormFields(controller, context);
-      // return REBPrepaidFormFieldsDemo(controller, context);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {
       return merchantPaymentFormFields(controller, context);
@@ -1803,8 +1797,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       return EkPayFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) == TrnsType.BPDP.index)) {
-      return BPDPFormFields(controller, context);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.BPDBPR.index)) {
+      return BPDBFormFields(controller, context);
     } else
       SizedBox.shrink();
   }
@@ -1887,8 +1882,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       } else if (int.parse(Get.parameters['trnsType']) ==
           TrnsType.LNTXE.index) {
         controller.selectedEkPayBillerType = "LNTXE";
-      } else if (int.parse(Get.parameters['trnsType']) == TrnsType.BPDP.index) {
-        controller.selectedEkPayBillerType = "BPDP";
+      } else if (int.parse(Get.parameters['trnsType']) ==
+          TrnsType.BPDBPR.index) {
+        controller.selectedEkPayBillerType = "BPDBPR";
       } else if (int.parse(Get.parameters['trnsType']) ==
           TrnsType.DPDCPrePaid.index) {
         controller.selectedEkPayBillerType = "DPDCPR";

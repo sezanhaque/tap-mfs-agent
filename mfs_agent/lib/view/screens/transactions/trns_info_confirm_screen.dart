@@ -168,6 +168,8 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
   Widget DPDCPostPaidSummaryInfo(TrnsController controller) {
     String billingDate =
         "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
+    String billingMonth = billingDate.split(" ").first.trim();
+    String billingYear = billingDate.split(" ").last.trim();
     return Column(
       children: [
         CardWrap(
@@ -184,12 +186,30 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
                 Text(
+                  "customer_name".tr + ": ${controller.customerName ?? ""}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
                   "location_code".tr +
                       ": ${controller.locationCodeController.text}",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
+                // Text(
+                //   "bill_month".tr + ": ${billingDate}",
+                //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                // ),
+
                 Text(
-                  "bill_month".tr + ": ${billingDate}",
+                  "bill_month".tr + ": $billingMonth",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
+                  "bill_year".tr + ": $billingYear",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
+                  "last_date_of_payment".tr +
+                      ": ${controller.lastDateOfPayment}",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
               ],
@@ -281,7 +301,8 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 ((int.parse(Get.parameters['trnsType']) ==
-                        TrnsType.NESCOPostpaid.index) && controller.customerName != "")
+                            TrnsType.NESCOPostpaid.index) &&
+                        controller.customerName != "")
                     ? Text(
                         "customer_name".tr + ": ${controller.customerName}",
                         style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
