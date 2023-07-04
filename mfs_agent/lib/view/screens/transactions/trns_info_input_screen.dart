@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
@@ -13,7 +11,6 @@ import 'package:agentapp/view/commonComponents/bottom_widget.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
-import 'package:agentapp/view/commonComponents/header_underlined.dart';
 import 'package:agentapp/view/commonComponents/shadowed_counter.dart';
 import 'package:agentapp/view/commonComponents/shadowed_dropdown_field.dart';
 import 'package:agentapp/view/commonComponents/shadowed_radio_button.dart';
@@ -240,7 +237,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                               leadingImagePath: e.index == 0
                                   ? ImageConstants.USER
                                   : ImageConstants.USERS,
-                              text: e.toString().split('.')[1],
+                              text: "${e.toString().split('.')[1]}".tr,
                               value: e.index,
                               groupValue: controller.selectedBillUserType,
                               onChange: (value) {
@@ -514,7 +511,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                               leadingImagePath: e.index == 0
                                   ? ImageConstants.USER
                                   : ImageConstants.USERS,
-                              text: e.toString().split('.')[1],
+                              text: "${e.toString().split('.')[1]}".tr,
                               value: e.index,
                               groupValue: controller.selectedBillUserType,
                               onChange: (value) {
@@ -570,37 +567,21 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         children: [
           SpaceVerticalMedium(),
           ShadowedTextField(
+            maxLength: 40,
             formKey: controller.formKey,
             keyboardType: TextInputType.text,
             formControlName: 'customerNumber',
             validator: (value) {
               if (value == null || value.trim() == "")
                 return "required".tr;
-              else if (value.length > 8)
-                return "not_less_than".trArgs(['8']);
+              else if (value.length > 40)
+                return "not_greater_than".trArgs(['40']);
               else
                 return null;
             },
             ctrl: controller.customerNumberController,
             hintText: "customer_number".tr,
           ),
-
-          // Location Code
-          // SpaceVerticalMedium(),
-          // ShadowedTextField(
-          //   formKey: controller.formKey,
-          //   keyboardType: TextInputType.text,
-          //   formControlName: 'locationCode',
-          //   validator: (value) {
-          //     if (value == null || value.trim() == "")
-          //       return "required".tr;
-          //     else
-          //       return null;
-          //   },
-          //   ctrl: controller.locationCodeController,
-          //   hintText: "location_code".tr,
-          // ),
-
           SpaceVerticalMedium(),
           ShadowedDropDownField(
             value: controller.DPDCPostPaidBillMonth == ''
@@ -636,7 +617,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                               leadingImagePath: e.index == 0
                                   ? ImageConstants.USER
                                   : ImageConstants.USERS,
-                              text: e.toString().split('.')[1],
+                              text: "${e.toString().split('.')[1]}".tr,
                               value: e.index,
                               groupValue: controller.selectedBillUserType,
                               onChange: (value) {
@@ -716,7 +697,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               if (value == null || value.trim() == "")
                 return "required".tr;
               else if (value.length > 15)
-                return "not_less_than".trArgs(["15"]);
+                return "not_greater_than".trArgs(["15"]);
               else
                 return null;
             },
@@ -767,7 +748,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                               leadingImagePath: e.index == 0
                                   ? ImageConstants.USER
                                   : ImageConstants.USERS,
-                              text: e.toString().split('.')[1],
+                              text: "${e.toString().split('.')[1]}".tr,
                               value: e.index,
                               groupValue: controller.selectedBillUserType,
                               onChange: (value) {
@@ -848,7 +829,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                               leadingImagePath: e.index == 0
                                   ? ImageConstants.USER
                                   : ImageConstants.USERS,
-                              text: e.toString().split('.')[1],
+                              text: "${e.toString().split('.')[1]}".tr,
                               value: e.index,
                               groupValue: controller.selectedBillUserType,
                               onChange: (value) {
@@ -927,7 +908,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                               leadingImagePath: e.index == 0
                                   ? ImageConstants.USER
                                   : ImageConstants.USERS,
-                              text: e.toString().split('.')[1],
+                              text: "${e.toString().split('.')[1]}".tr,
                               value: e.index,
                               groupValue: controller.selectedBillUserType,
                               onChange: (value) {
@@ -1006,7 +987,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                               leadingImagePath: e.index == 0
                                   ? ImageConstants.USER
                                   : ImageConstants.USERS,
-                              text: e.toString().split('.')[1],
+                              text: "${e.toString().split('.')[1]}".tr,
                               value: e.index,
                               groupValue: controller.selectedBillUserType,
                               onChange: (value) {
@@ -1085,7 +1066,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                               leadingImagePath: e.index == 0
                                   ? ImageConstants.USER
                                   : ImageConstants.USERS,
-                              text: e.toString().split('.')[1],
+                              text: "${e.toString().split('.')[1]}".tr,
                               value: e.index,
                               groupValue: controller.selectedBillUserType,
                               onChange: (value) {
@@ -1233,7 +1214,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                         leadingImagePath: e.index == 0
                             ? ImageConstants.USER
                             : ImageConstants.USERS,
-                        text: e.toString().split('.')[1],
+                        text: "${e.toString().split('.')[1]}".tr,
                         value: e.index,
                         groupValue: controller.selectedBillUserType,
                         onChange: (value) {
@@ -1567,7 +1548,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                               leadingImagePath: e.index == 0
                                   ? ImageConstants.USER
                                   : ImageConstants.USERS,
-                              text: e.toString().split('.')[1],
+                              text: "${e.toString().split('.')[1]}".tr,
                               value: e.index,
                               groupValue: controller.selectedBillUserType,
                               onChange: (value) {
@@ -1620,7 +1601,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       );
 
 // BPDBPR Form Fields
-  Widget BPDBFormFields(TrnsController controller, context) => Column(
+  Widget BPDBPRFormFields(TrnsController controller, context) => Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1628,11 +1609,15 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
 
           /// Meter Number Text Field
           ShadowedTextField(
+            maxLength: 40,
             formKey: controller.formKey,
-            keyboardType: TextInputType.text,
+            keyboardType: TextInputType.number,
             formControlName: 'meterNumber',
             ctrl: controller.customerNumberController,
-            hintText: "meter_no".tr,
+            hintText: "meter_number".tr,
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'[0-9]'))
+            ],
             onChange: (val) {
               controller.customerNumberController.value = TextEditingValue(
                   text: val,
@@ -1647,8 +1632,8 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             validator: (value) {
               if (value == null || value.trim() == "")
                 return "required".tr;
-              else if (value.length > 30)
-                return "not_less_than".trArgs(['30']);
+              else if (value.length > 40)
+                return "not_greater_than".trArgs(['40']);
               else
                 return null;
             },
@@ -1699,7 +1684,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                               leadingImagePath: e.index == 0
                                   ? ImageConstants.USER
                                   : ImageConstants.USERS,
-                              text: e.toString().split('.')[1],
+                              text: "${"${e.toString().split('.')[1]}".tr}".tr,
                               value: e.index,
                               groupValue: controller.selectedBillUserType,
                               onChange: (value) {
@@ -1799,7 +1784,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       return EkPayFormFields(controller, context);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.BPDBPR.index)) {
-      return BPDBFormFields(controller, context);
+      return BPDBPRFormFields(controller, context);
     } else
       SizedBox.shrink();
   }

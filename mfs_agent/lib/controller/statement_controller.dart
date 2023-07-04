@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:agentapp/data/model/response/bpdb_prepaid_receipt_model.dart';
+import 'package:agentapp/data/model/response/dpdc_postpaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/statement_receipt_data_model.dart';
 import 'package:agentapp/data/repository/statement_repo.dart';
@@ -48,6 +50,47 @@ class StatementController extends GetxController implements GetxService {
       StatementReceiptDataModel model, Map statementDetails) async {
     pw.Widget pdfcontent = StatementReceiptPDF(model);
     generateReceiptPdf(pdfcontent, statementDetails);
+  }
+
+  /// Generate DPDC Postpaid PDF
+  generateDPDCPostpaidPdf(DPDCPostPaidReceiptModel model) async {
+    pw.Widget pdfcontent = DPDCPostpaidReceiptPDF(model);
+    Map statementDetails = {
+      "code": "DPDCPO",
+    };
+    generateReceiptPdf(pdfcontent, statementDetails);
+  }
+
+  /// Generate BPDBPR PDF
+  generateBPDBPRPdf(BPDBPRReceiptModel model) async {
+    pw.Widget pdfcontent = BPDBPRReceiptPDF(model);
+    Map statementDetails = {
+      "logo": model.logo,
+    };
+    generateReceiptPdf(pdfcontent, statementDetails);
+  }
+
+  /// Get BPDBPR Receipt
+  void BPDBPRReceipt({StatementPage that, String trxId}) async {
+    that.getProcessingDialog();
+    update();
+
+    Response response = await statementRepo.BPDBPRReceipt(trxId: trxId);
+
+    if (response.statusCode == 200) {
+      Get.back();
+      ErrorMessage = '';
+      BPDBPRReceiptModel bpdbprReceiptModel =
+          BPDBPRReceiptModel.fromJson(response.body);
+
+      generateBPDBPRPdf(bpdbprReceiptModel);
+    } else {
+      Get.back();
+      var errorMessage = jsonDecode(response.body['message']);
+      that.getErrorDialog(this, '${errorMessage['message']}');
+    }
+    _isLoading = false;
+    update();
   }
 
   /// Get Polli Bidyut Prepaid Receipt

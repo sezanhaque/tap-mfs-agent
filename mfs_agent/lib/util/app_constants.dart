@@ -172,6 +172,7 @@ class AppConstants {
   static const String NESCOPrePaidSumbit = "/nesco_prepaid";
   static const String DPDCPostPaidSumbit = "/dpdc_pay";
   static const String BPDBPRBillSubmit = "/bpdb_prepaid";
+  static const String BPDBPRReceipt = "/bpdb_details?transactionId=";
   static const String NESCOPrepaidBillCheck = "/nesco_prepaid_bill";
   static const String NESCOPrepaidBillSubmit = "/nesco_prepaid";
   static const String NESCOPostpaidBillCheck = "/nesco_bill";

@@ -25,3 +25,13 @@ List<String> ImplementedBills = [
   "LNTXE",
   "BPDBPR"
 ];
+
+List<String> implementedPDFStatement = [
+  "BPDBPR",
+  "REBPR"
+];
+
+enum statementPDFType {
+  BPDBPR,
+  REBPR
+}

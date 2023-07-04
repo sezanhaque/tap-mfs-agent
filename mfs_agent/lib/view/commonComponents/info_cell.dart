@@ -34,7 +34,18 @@ Widget InfoCell({String title, String text, enableCopy = false}) {
                 : null,
             child: Row(
               children: [
-                Flexible(child: Text(text)),
+                // before it was like this
+                // Flexible(
+                //   child: Text(text),
+                // ),
+
+                // now we added horizontal scroll view
+                Flexible(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Text(text),
+                  ),
+                ),
                 enableCopy
                     ? Padding(
                         padding: const EdgeInsets.only(left: 8),

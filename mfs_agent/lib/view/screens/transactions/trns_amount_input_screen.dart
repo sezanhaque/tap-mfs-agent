@@ -322,6 +322,15 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     List<Response> responses = await Future.wait(actions);
 
     if (responses.any((element) => element.statusCode != 200)) {
+      // String message = "";
+
+      // if (responses[0]?.body['message'] != null ||
+      //     responses[0]?.body['message'] != "")
+      //   message = responses[0]?.body['message'];
+      // else if (responses[1]?.body['message'] != null ||
+      //     responses[0]?.body['message'] != "")
+      //   message = responses[1]?.body['message'];
+
       showSnackBar(
           message: 'Something went wrong. Try later.',
           type: SnackbarType.Failed.index);
@@ -703,13 +712,16 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                                                 ),
                                                 ConstrainedBox(
                                                   constraints: BoxConstraints(
-                                                      minWidth: 10),
+                                                      minWidth: 10,
+                                                      maxWidth: SizeConfig
+                                                              .screenWidth -
+                                                          120),
                                                   child: IntrinsicWidth(
                                                     child: TextField(
                                                       // autofocus: true,
                                                       focusNode:
                                                           amountFocusNode,
-                                                      maxLength: 7,
+                                                      maxLength: 40,
                                                       inputFormatters: [
                                                         FilteringTextInputFormatter
                                                             .allow(RegExp(

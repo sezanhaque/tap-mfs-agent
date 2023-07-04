@@ -40,7 +40,7 @@ class TrnsSubmitScreen extends StatelessWidget {
       return getInsuranceTransactionSummary(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DPDCPostPaid.index)) {
-      return getDPDCPostPaidSummary(controller);
+      return getDPDCPostPaidSummary(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DPDCPrePaid.index)) {
       return getDPDCPrePaidSummary(controller);
@@ -79,7 +79,7 @@ class TrnsSubmitScreen extends StatelessWidget {
       return getEkPaySummary(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.BPDBPR.index)) {
-      return getBPDBSummary(controller);
+      return getBPDBSummary(controller, payload);
     }
   }
 
@@ -278,7 +278,8 @@ class TrnsSubmitScreen extends StatelessWidget {
           SpaceHorizontalMedium(),
           InfoCell(
               title: "instant_commission".tr,
-              text: "৳ ${controller.BPDBFeesAndCommission.commission}"),
+              text:
+                  "৳ ${controller.BPDBFeesAndCommission.commission.toStringAsFixed(2)}"),
         ],
       ),
       Row(
@@ -393,27 +394,68 @@ class TrnsSubmitScreen extends StatelessWidget {
         ],
       );
 
-  Widget getDPDCPostPaidSummary(TrnsController controller) {
+  Widget getDPDCPostPaidSummary(TrnsController controller, payload) {
     String billingDate =
         "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Text(
-          "To: ${controller.selectedCompany.description}",
-          style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "To: ${controller.selectedCompany.description}",
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
+            ),
+            Text(
+              "customer_number".tr +
+                  ": ${controller.customerNumberController.text ?? ""}",
+              style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+            ),
+            Text(
+              "bill_month".tr + ": ${billingDate}",
+              style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+            ),
+          ],
         ),
-        Text(
-          "customer_number".tr +
-              ": ${controller.customerNumberController.text ?? ""}",
-          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-        ),
-        Text(
-          "bill_month".tr + ": ${billingDate}",
-          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-        ),
+
+        /// Button
+        payload != null && payload.containsKey('trxId')
+            ? Container(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    ElevatedButton(
+                      child: Text(
+                        'download_receipt'.tr.toUpperCase(),
+                        style: TextStyle(
+                            fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
+                      ),
+                      onPressed: () {
+                        controller.DPDCPostpaidReceipt(
+                            that: this, trxId: payload['trxId']);
+                      },
+                      style: ButtonStyle(
+                        padding: MaterialStateProperty.all(
+                            EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
+                        backgroundColor: MaterialStateColor.resolveWith(
+                            (states) => PrimaryColor),
+                        shape:
+                            MaterialStateProperty.all<RoundedRectangleBorder>(
+                          RoundedRectangleBorder(
+                            borderRadius: BorderRadiusSmall,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            : SizedBox.shrink(),
       ],
     );
   }
@@ -705,19 +747,61 @@ class TrnsSubmitScreen extends StatelessWidget {
         ],
       );
 
-  Widget getBPDBSummary(TrnsController controller) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+  Widget getBPDBSummary(TrnsController controller, payload) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Text(
-          "To: ${controller.selectedCompany.description}",
-          style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "To: ${controller.selectedCompany.description}",
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
+            ),
+            Text(
+              "meter_no".tr +
+                  ": ${controller.customerNumberController.text ?? ""}",
+              style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+            ),
+          ],
         ),
-        Text(
-          "meter_no".tr + ": ${controller.customerNumberController.text ?? ""}",
-          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-        ),
+
+        /// Button
+        payload != null && payload.containsKey('trxId')
+            ? Container(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    ElevatedButton(
+                      child: Text(
+                        'download_receipt'.tr.toUpperCase(),
+                        style: TextStyle(
+                            fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
+                      ),
+                      onPressed: () {
+                        controller.BPDBPRReceipt(
+                            that: this, trxId: payload['trxId']);
+                      },
+                      style: ButtonStyle(
+                        padding: MaterialStateProperty.all(
+                            EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
+                        backgroundColor: MaterialStateColor.resolveWith(
+                            (states) => PrimaryColor),
+                        shape:
+                            MaterialStateProperty.all<RoundedRectangleBorder>(
+                          RoundedRectangleBorder(
+                            borderRadius: BorderRadiusSmall,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            : SizedBox.shrink(),
       ],
     );
   }

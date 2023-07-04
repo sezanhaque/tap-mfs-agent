@@ -4,6 +4,8 @@ import 'dart:ffi';
 
 import 'package:agentapp/controller/statement_controller.dart';
 import 'package:agentapp/data/model/body/dpdc_postpaid_body.dart';
+import 'package:agentapp/data/model/response/bpdb_prepaid_receipt_model.dart';
+import 'package:agentapp/data/model/response/dpdc_postpaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/nid_service_model.dart';
 import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/reb_prepaid_service_model.dart';
@@ -1293,6 +1295,77 @@ class TrnsController extends GetxController implements GetxService {
     }
     _isLoading = false;
     update();
+  }
+
+  /// Get DPDC Postpaid Receipt
+  void DPDCPostpaidReceipt({TrnsSubmitScreen that, String trxId}) async {
+    // that.getProcessingDialog();
+    // update();
+    DPDCPostPaidReceiptModel dpdcPostPaidReceiptModel =
+        DPDCPostPaidReceiptModel(
+            organizationName: "DPDC Postpaid",
+            customerNumber: "70172341738908",
+            locationCode: "B6",
+            billNumber: "988983",
+            billMonthYear: "Jan-2023",
+            customerName: "Rafsan Ameen",
+            billAmount: "300.00",
+            serviceCharge: "10.00",
+            totalPaidAmount: "310.00",
+            paymentDate: "Thu, Dec 30, 19:45:31",
+            tapAccountNumber: "01780000000",
+            transactionId: "GHVSHJSB78212");
+
+    /// Using Generate PDF Function from Statement Controller
+    Get.find<StatementController>()
+        .generateDPDCPostpaidPdf(dpdcPostPaidReceiptModel);
+    // _isLoading = false;
+    // update();
+  }
+
+  /// Get BPDBPR Receipt
+  void BPDBPRReceipt({TrnsSubmitScreen that, String trxId}) async {
+    that.getProcessingDialog();
+    update();
+    
+    Response response = await trnsRepo.BPDBPRReceipt(trxId: trxId);
+    if (response.statusCode == 200) {
+      Get.back();
+      ErrorMessage = '';
+      BPDBPRReceiptModel bpdbprReceiptModel =
+          BPDBPRReceiptModel.fromJson(response.body);
+
+      /// Using Generate PDF Function from Statement Controller
+      Get.find<StatementController>().generateBPDBPRPdf(bpdbprReceiptModel);
+    } else {
+      Get.back();
+      var errorMessage = jsonDecode(response.body['message']);
+      that.getErrorDialog(this, '${errorMessage['message']}');
+    }
+    _isLoading = false;
+    update();
+    // BPDBPRReceiptModel bpdbprReceiptModel = BPDBPRReceiptModel(
+    //     organizationName: "BPDB Prepaid",
+    //     rechargeAmount: "1000",
+    //     customerName: "Afif Rahman",
+    //     vendingAmount: "1000.0",
+    //     energyCost: "781.41",
+    //     totalCharge: "218.59",
+    //     demandCharge: "140",
+    //     meterRent: "40",
+    //     vat: "47.62",
+    //     rebate: "-9.03",
+    //     billAmount: "1000",
+    //     serviceCharge: "10",
+    //     totalPaidAmount: "1010.00",
+    //     paymentDate: "Thu, Dec 30, 19:45:31",
+    //     tapAccountNumber: "01780000000",
+    //     transactionId: "GHVSHJSB78212",
+    //     token: "9898-9898-9898-9898-9898",
+    //     sequenceNumber: "22");
+
+    /// Using Generate PDF Function from Statement Controller
+    // Get.find<StatementController>().generateBPDBPRPdf(bpdbprReceiptModel);
   }
 
   /// Generate Polli Bidyut Prepaid Receipt PDF

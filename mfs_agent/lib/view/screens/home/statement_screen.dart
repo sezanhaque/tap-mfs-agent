@@ -1,7 +1,9 @@
 import 'dart:ffi';
 
 import 'package:agentapp/controller/statement_controller.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
+import 'package:agentapp/helper/system_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/statement_model.dart';
 import 'package:agentapp/util/dimensions.dart';
@@ -145,9 +147,24 @@ class StatementPage extends StatelessWidget {
     return false;
   }
 
+  /// Determine what should do on PDF Button pressed in Statement Widget
+  /// Here we are checking if statement transactionType is equal to our
+  /// enum 'statementPDFType' and we are converting enum to string to compare it
+  void onPDFDownloadButtonPressed(
+      {StatementModel item, StatementController controller}) {
+    if (item.transactionType == enumToString(enumValue: statementPDFType.BPDBPR)) {
+      controller.BPDBPRReceipt(that: this, trxId: item.txCode);
+    } else if (item.transactionType == enumToString(enumValue: statementPDFType.REBPR)) {
+      controller.REBPrepaidReceipt(that: this, trxId: item.txCode);
+    }
+  }
+
+  /// Widget to get PDF Download button for statement screen
   Widget getPDFDownloadButton(
       {StatementModel item, StatementController controller}) {
-    if (item.transactionType == "REBPR") {
+    /// Check if the transactionType is in implementedPDFStatement
+    /// is so then there will be the PDF Download button
+    if (implementedPDFStatement.contains(item.transactionType)) {
       return SizedBox(
         child: IconButton(
             padding: EdgeInsets.zero,
@@ -158,7 +175,7 @@ class StatementPage extends StatelessWidget {
               height: 30,
             ),
             onPressed: () {
-              controller.REBPrepaidReceipt(that: this, trxId: item.txCode);
+              onPDFDownloadButtonPressed(item: item, controller: controller);
             }),
       );
     } else if (checkReceiptConfigData(transactionType: item.transactionType)) {

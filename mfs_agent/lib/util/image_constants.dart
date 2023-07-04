@@ -65,7 +65,8 @@ class ImageConstants {
   static const INSTITUTION = "assets/icons/tap_institution.svg";
   static const PASSPORT = "assets/icons/tap_passport.svg";
   static const DONATION = "assets/icons/tap_donation.svg";
-  static const LNTXE = "https://mwstaging.tadlbd.com/images/biller-icon/ic_bhumi.png";
+  static const LNTXE =
+      "https://mwstaging.tadlbd.com/images/biller-icon/ic_bhumi.png";
   static const TRNS_ALERT = "assets/icons/tap_trns_alert.svg";
   static const COPY = "assets/icons/ic_copy.svg";
   static const INSURANCE = "assets/icons/tap_insurance.svg";
@@ -86,4 +87,6 @@ class ImageConstants {
   static const FOOTER_PDF_PNG = "assets/icons/footerimage.png";
   static const TAP_LOGO = "assets/image/tap_logo_old.png";
   static const REB_LOGO = "assets/image/reb_logo.png";
+  static const BPDB_LOGO = "assets/image/bpdp_logo.png";
+  static const DPDC_LOGO = "assets/image/dpdc_logo.png";
 }
