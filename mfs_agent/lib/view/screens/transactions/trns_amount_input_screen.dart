@@ -330,6 +330,8 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
       // else if (responses[1]?.body['message'] != null ||
       //     responses[0]?.body['message'] != "")
       //   message = responses[1]?.body['message'];
+      // else
+      //   message = 'Something went wrong. Try later.';
 
       showSnackBar(
           message: 'Something went wrong. Try later.',
