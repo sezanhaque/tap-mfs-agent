@@ -1640,40 +1640,6 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           ),
           SpaceVerticalMedium(),
 
-          // Account Number
-          // ShadowedTextField(
-          //   formControlName: 'mobileNumberInput',
-          //   maxLength: 11,
-          //   ctrl: controller.ekPayMobileNumberController,
-          //   hintText: 'account_number'.tr,
-          //   keyboardType: TextInputType.number,
-          //   isError: controller.checkFieldHasError('mobileNumberInput'),
-          //   inputFormatters: [
-          //     FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
-          //   ],
-          //   onChange: (value) {
-          //     controller.ekPayMobileNumberController.value = TextEditingValue(
-          //         text: value,
-          //         selection: TextSelection(
-          //             baseOffset: value.length, extentOffset: value.length));
-          //     if (controller
-          //         .formKey.currentState.fields['mobileNumberInput'].hasError) {
-          //       controller.formKey.currentState.fields['mobileNumberInput']
-          //           .reset();
-          //       controller.update();
-          //     }
-          //   },
-          //   validator: (value) {
-          //     if (value == null || value.trim() == "")
-          //       return "required".tr;
-          //     else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
-          //       return "invalid_phone_message".tr;
-          //     else
-          //       return null;
-          //   },
-          // ),
-          // SpaceVerticalMedium(),
-
           LayoutBuilder(
             builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
                 Row(
@@ -1684,7 +1650,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                               leadingImagePath: e.index == 0
                                   ? ImageConstants.USER
                                   : ImageConstants.USERS,
-                              text: "${"${e.toString().split('.')[1]}".tr}".tr,
+                              text: "${e.toString().split('.')[1]}".tr,
                               value: e.index,
                               groupValue: controller.selectedBillUserType,
                               onChange: (value) {
