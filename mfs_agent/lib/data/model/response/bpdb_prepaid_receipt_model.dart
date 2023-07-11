@@ -1,5 +1,6 @@
 class BPDBPRReceiptModel {
   String organizationName;
+  String meterNumber;
   String rechargeAmount;
   String customerName;
   String vendingAmount;
@@ -21,6 +22,7 @@ class BPDBPRReceiptModel {
 
   BPDBPRReceiptModel(
       {this.organizationName,
+      this.meterNumber,
       this.rechargeAmount,
       this.customerName,
       this.vendingAmount,
@@ -42,6 +44,7 @@ class BPDBPRReceiptModel {
 
   BPDBPRReceiptModel.fromJson(Map<String, dynamic> json) {
     organizationName = json['organizationName'];
+    meterNumber = json['meterNumber'];
     rechargeAmount = json['billAmount'];
     customerName = json['customerName'];
     vendingAmount = json['vendingAmount'];

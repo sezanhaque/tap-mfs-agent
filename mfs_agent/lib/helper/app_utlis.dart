@@ -1090,6 +1090,15 @@ pw.Widget BPDBPRReceiptPDF(BPDBPRReceiptModel model) {
                         ),
                         pw.SizedBox(height: 8),
                         pw.Text(
+                          "Meter Number",
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(
+                                REBPrepaidReceiptHeaderTextColor),
+                          ),
+                        ),
+                        pw.SizedBox(height: 8),
+                        pw.Text(
                           "Recharge Amount",
                           style: pw.TextStyle(
                             fontSize: 40,
@@ -1121,6 +1130,14 @@ pw.Widget BPDBPRReceiptPDF(BPDBPRReceiptModel model) {
                         children: [
                           pw.Text(
                             model.organizationName,
+                            style: pw.TextStyle(
+                              fontSize: 40,
+                              color: PdfColor.fromInt(SubTextColor.value),
+                            ),
+                          ),
+                          pw.SizedBox(height: 8),
+                          pw.Text(
+                            model.meterNumber,
                             style: pw.TextStyle(
                               fontSize: 40,
                               color: PdfColor.fromInt(SubTextColor.value),

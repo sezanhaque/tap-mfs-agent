@@ -17,7 +17,7 @@ class FeesAndCommissionModel {
     transactionFee = _parseValue(json['transactionFee']);
     transactionType = json['transactionType'];
     typeCode = json['typeCode'];
-    commission = double.parse(json['commission']);
+    commission = json['commission'];
     amount = _parseValue(json['amount']);
     totalAmount = transactionFee + amount;
   }
