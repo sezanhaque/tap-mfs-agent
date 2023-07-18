@@ -27,7 +27,7 @@ List<String> ImplementedBills = [
 ];
 
 List<String> implementedPDFStatement = [
-  "BPDBPR",
+  "BPDB Prepaid",
   "REBPR"
 ];
 

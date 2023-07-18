@@ -152,7 +152,7 @@ class StatementPage extends StatelessWidget {
   /// enum 'statementPDFType' and we are converting enum to string to compare it
   void onPDFDownloadButtonPressed(
       {StatementModel item, StatementController controller}) {
-    if (item.transactionType == enumToString(enumValue: statementPDFType.BPDBPR)) {
+    if (item.transactionType == "BPDB Prepaid") {
       controller.BPDBPRReceipt(that: this, trxId: item.txCode);
     } else if (item.transactionType == enumToString(enumValue: statementPDFType.REBPR)) {
       controller.REBPrepaidReceipt(that: this, trxId: item.txCode);

@@ -9,7 +9,7 @@ class ImageConstants {
 
   static const String logo_grameen = 'assets/image/grameen.png';
   static const String logo_banglalink = 'assets/image/banglalink.png';
-  static const String logo_airtel = 'assets/image/airtel.png';
+  static const String logo_airtel = 'assets/image/Airtel-product-of-robi-logo-cropped.png';
   static const String logo_robi = 'assets/image/robi.png';
   static const String logo_teletalk = 'assets/image/teletalk.png';
 
