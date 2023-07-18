@@ -165,7 +165,7 @@ class TrnsSubmitScreen extends StatelessWidget {
               text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: "instant_commission".tr,
+              title: "commission".tr,
               text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
         ],
       ),
@@ -277,7 +277,7 @@ class TrnsSubmitScreen extends StatelessWidget {
               text: "৳ ${controller.BPDBFeesAndCommission.amount}"),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: "instant_commission".tr,
+              title: "commission".tr,
               text:
                   "৳ ${controller.BPDBFeesAndCommission.commission.toStringAsFixed(2)}"),
         ],
