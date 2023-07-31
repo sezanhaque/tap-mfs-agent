@@ -1757,45 +1757,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
 
   void onNextTap() {
     TrnsController controller = Get.find<TrnsController>();
-    if (controller.formKey.currentState.fields['nidNumber'].isValid &&
-        controller.formKey.currentState.fields['serviceTypeSelector'].isValid) {
-      if (controller.selectedBillUserType == BillUserType.Self.index) {
-        controller.recipientPhoneNumberController.text =
-            controller.trnsRepo.getUserMobile();
-      }
-      fetchNidCharges();
-    } else {
       controller.gotoNextScreen();
-    }
-  }
-
-  void fetchNidCharges() {
-    TrnsController controller = Get.find<TrnsController>();
-    controller.isNextLoading = true;
-    controller.update();
-    controller.getNidCharges().then((response) {
-      if (response.body['Amount'] == null) {
-        controller.isNextLoading = false;
-        controller.update();
-        showMessageDialog(
-            onClose: () => Get.back(),
-            isError: true,
-            bodyContent:
-                Text('invalid_nid_number'.tr, textAlign: TextAlign.center),
-            footerContent: Text(
-              'try_again'.tr,
-              style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-            ),
-            footerBgColor: ErrorColor,
-            footerWidgetOnTap: () => Get.back());
-      } else {
-        controller.isNextLoading = false;
-        controller.update();
-        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType'])));
-      }
-    });
   }
 
   @override
