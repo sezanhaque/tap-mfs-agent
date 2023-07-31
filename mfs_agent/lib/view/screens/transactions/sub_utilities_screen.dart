@@ -27,7 +27,9 @@ class SubUtilitiesScreen extends StatelessWidget {
             RouteHelper.getTrnsInfoInputScreen(TrnsType.DPDCPostPaid.index));
       } else if (controller.selectedCompany.code == 'DESPR') {
         Get.toNamed(
-            RouteHelper.getTrnsInfoInputScreen(TrnsType.DPDCPrePaid.index));
+            RouteHelper.getTrnsInfoInputScreen(TrnsType.DESCOPrePaid.index));
+        // Get.toNamed(
+        //     RouteHelper.getTrnsInfoInputScreen(TrnsType.DPDCPrePaid.index));
       } else if (controller.selectedCompany.code == 'DPDCPR') {
         Get.toNamed(
             RouteHelper.getTrnsInfoInputScreen(TrnsType.DPDCPrePaid.index));
