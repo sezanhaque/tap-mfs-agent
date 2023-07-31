@@ -178,7 +178,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             formControlName: 'nidNumber',
             validator: (value) {
               if (value == null || value.trim() == "")
-                return "Required";
+                return "required".tr;
               else
                 return null;
             },
@@ -1757,7 +1757,8 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
 
   void onNextTap() {
     TrnsController controller = Get.find<TrnsController>();
-    if (Get.parameters['trnsType'] == TrnsType.NIDFees.index.toString()) {
+    if (controller.formKey.currentState.fields['nidNumber'].isValid &&
+        controller.formKey.currentState.fields['serviceTypeSelector'].isValid) {
       if (controller.selectedBillUserType == BillUserType.Self.index) {
         controller.recipientPhoneNumberController.text =
             controller.trnsRepo.getUserMobile();

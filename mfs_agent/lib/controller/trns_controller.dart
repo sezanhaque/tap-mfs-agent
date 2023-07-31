@@ -181,6 +181,7 @@ class TrnsController extends GetxController implements GetxService {
     billingMonthController.text = '';
     amountTextController.text = '';
     nidNumberTextController.text = '';
+    selectedCorrectionType = null;
     customerNumberController.text = '';
     locationCodeController.text = '';
     merchantNameController.text = '';
