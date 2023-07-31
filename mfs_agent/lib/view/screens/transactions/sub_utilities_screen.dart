@@ -103,17 +103,17 @@ class SubUtilitiesScreen extends StatelessWidget {
                   element.categoryId ==
                   int.parse(Get.parameters['categoryID']));
           if (controller.selectedUtility.categoryId == 1) {
-            CompanyModel DPDCPR = new CompanyModel(
-                code: "DPDCPR",
-                iconSource: "https://dpdc.org.bd/images/dpdc.png",
-                description: "DPDC_Prepaid".tr);
+            // CompanyModel DPDCPR = new CompanyModel(
+            //     code: "DPDCPR",
+            //     iconSource: "https://dpdc.org.bd/images/dpdc.png",
+            //     description: "DPDC_Prepaid".tr);
 
             CompanyModel BPDBPR = new CompanyModel(
                 code: "BPDBPR",
                 iconSource:
                     "https://ep-bd.com/assets/images/ep-bd-BPDB_Seeks_628_Lakh_Tonnes_More_Diesel_for_New_Plants.jpg",
                 description: "BPDB_Prepaid".tr);
-            controller.selectedUtility.itemList.add(DPDCPR);
+            // controller.selectedUtility.itemList.add(DPDCPR);
             controller.selectedUtility.itemList.add(BPDBPR);
           }
         },

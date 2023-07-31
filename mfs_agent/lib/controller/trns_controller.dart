@@ -380,10 +380,10 @@ class TrnsController extends GetxController implements GetxService {
           : [];
 
       // Manually adding Wada Insurance
-      companies.add(CompanyModel(
-          code: "WI",
-          description: "Waadaa Insure",
-          iconSource: AppConstants.WADA_INSURANCE["ICON"]));
+      // companies.add(CompanyModel(
+      //     code: "WI",
+      //     description: "Waadaa Insure",
+      //     iconSource: AppConstants.WADA_INSURANCE["ICON"]));
       foundCompanies = companies;
     } else {
       showMessageDialog(
