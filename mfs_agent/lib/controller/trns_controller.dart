@@ -1433,8 +1433,10 @@ class TrnsController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       Get.back();
       ErrorMessage = '';
+      var trxId = response.body['message'].toString().split('TxID:')[1].trim();
+      var payload = {'trxId': trxId, 'message': response.body['message']};
       // await checkBalanceAndFetchCharges();
-      that.getSuccessDialog(this, {'message': response.body['message']});
+      that.getSuccessDialog(this, payload);
     } else if (response.statusCode == 400) {
       Get.back();
       that.getErrorDialog(this, response.body['message']);
@@ -2139,6 +2141,7 @@ class TrnsController extends GetxController implements GetxService {
   Future<ResponseModel> EkPayDueCheck() async {
     isNextLoading = true;
     update();
+    print(selectedEkPayBillType);
     Response response = await trnsRepo.EkPayDueCheck(
         billNo: customerNumberController.text,
         billerType: selectedEkPayBillerType.toString(),

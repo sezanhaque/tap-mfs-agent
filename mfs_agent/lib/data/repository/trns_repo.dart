@@ -797,7 +797,8 @@ class TrnsRepo {
       body = {
         "billerType": billerType,
         "billNo": billNo,
-        "billType": billType,
+        "billType": "UNIFIED",
+        // "billType": billType,
       };
     }
 

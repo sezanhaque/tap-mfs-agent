@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 enum APP_MODE { MOCK, STAGING, STAGING_02, PRODUCTION, UAT }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.STAGING;
+  static const APP_MODE app_mode = APP_MODE.PRODUCTION;
 
   static const String APP_NAME = 'trustaxiatapay Agent';
 
@@ -46,7 +46,7 @@ class AppConstants {
     "TRACK_CLAIM": "https://www.waadaa.insure/track-claim"
   };
 
-  static const String ABOUT_LINK = "https://trustaxiatapay.com/aboutus.php";
+  static const String ABOUT_LINK = "https://trustaxiatapay.com/about-us/";
   static const String VISIT_WEB_SITE_LINK = "https://trustaxiatapay.com";
   static String PRIVACY_POLICY_LINK = AppConstants
               .languages[Get.find<LocalizationController>().selectedIndex]
