@@ -428,15 +428,15 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
             )
           : SizedBox.shrink(),
-      Text(
-        "bill_due".tr + ": ৳${controller.amountTextController.text}",
-        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-      ),
-      if (controller.ekPayDueDate != null && controller.ekPayDueDate != '')
-        Text(
-          "last_date_of_payment".tr + ": ${controller.ekPayDueDate}",
-          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-        ),
+      // Text(
+      //   "bill_due".tr + ": ৳${controller.amountTextController.text}",
+      //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      // ),
+      // if (controller.ekPayDueDate != null && controller.ekPayDueDate != '')
+      //   Text(
+      //     "last_date_of_payment".tr + ": ${controller.ekPayDueDate}",
+      //     style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      //   ),
     ];
   }
 
@@ -539,6 +539,9 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                 else if (int.parse(Get.parameters['trnsType']) ==
                     TrnsType.WZPDCE.index)
                   ...WZPDCESummary(controller)
+                else if (int.parse(Get.parameters['trnsType']) ==
+                    TrnsType.WASADE.index)
+                  ...WASASummary(controller)
                 else if (int.parse(Get.parameters['trnsType']) ==
                     TrnsType.WASAKE.index)
                   ...WASASummary(controller)
@@ -653,6 +656,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
+          print(int.parse(Get.parameters['trnsType']));
       contents = EkPaySummaryInfo(controller);
     }
     return contents;
