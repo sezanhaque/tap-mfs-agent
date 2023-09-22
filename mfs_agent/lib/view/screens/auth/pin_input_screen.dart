@@ -210,25 +210,32 @@ class _PinInputScreenState extends State<PinInputScreen> {
                             ),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Icon(
-                                  Icons.phone,
-                                  color: PrimaryColor,
-                                  size: 16,
+                                Container(
+                                  padding: EdgeInsets.symmetric(
+                                      vertical: 5, horizontal: 0),
+                                  child: Icon(
+                                    Icons.phone,
+                                    color: PrimaryColor,
+                                    size: 16,
+                                  ),
                                 ),
                                 SizedBox(
                                   width: 5,
                                 ),
-                                TitleText(
-                                  text: 'forgot_pin_call_customer_care'.tr,
-                                  color: SubTextColor,
-                                  fontSize: 16,
-                                  onPress: () {
-                                    //Navigator.pushNamed(context, '/forget-pin');
-                                    Get.toNamed(
-                                        RouteHelper.getForgotPinRoute());
-                                  },
+                                Flexible(
+                                  child: TitleText(
+                                    textAlign: TextAlign.center,
+                                    text: 'forgot_pin_call_customer_care'.tr,
+                                    color: SubTextColor,
+                                    fontSize: 16,
+                                    onPress: () {
+                                      //Navigator.pushNamed(context, '/forget-pin');
+                                      Get.toNamed(
+                                          RouteHelper.getForgotPinRoute());
+                                    },
+                                  ),
                                 ),
                               ],
                             ),
