@@ -309,6 +309,7 @@
   "recent_bill": "Recent Bills",
   "meter_number": "Meter Number",
   "meter_no": "Meter No",
+  "meter_type": "Meter Type",
   "bill_month": "Bill Month",
   "bill_year": "Bill Year",
   "postpaid_billing_information": "Postpaid Billing Information",
@@ -319,6 +320,7 @@
   "institution_bill": "Institution Bill",
   "electric_bill": "Electricity Bill",
   "nid_bill_collected_successfully": "NID Service related bill collected successfully",
+  "tariffProgram": "Tariff Program",
 
   "payment_collected_successfully": "payment collected successfully",
   "enter_your_pin_correctly": "Kindly enter your correct PIN",

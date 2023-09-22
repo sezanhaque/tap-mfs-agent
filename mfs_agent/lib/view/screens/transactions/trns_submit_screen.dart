@@ -312,6 +312,68 @@ class TrnsSubmitScreen extends StatelessWidget {
     ];
   }
 
+  List<Widget> getDPDCPrepaidTransactionInfoCells(
+      TrnsController controller, payload) {
+    return [
+      payload != null
+          ? Row(
+              children: [
+                InfoCell(
+                    title: "transaction_number".tr,
+                    text: "${payload['trxId']}",
+                    enableCopy: true),
+                SpaceHorizontalMedium(),
+                InfoCell(
+                    title: "date".tr,
+                    text: DateTimeUtil.getCurrentDateTime(
+                        date: DateTime.now(),
+                        format: DateTimeUtil.DATE_TIME_FORMAT_1)),
+                // text: DateFormat("hh:mm").format(DateTime.now())),
+              ],
+            )
+          : SizedBox.shrink(),
+      Row(
+        children: [
+          InfoCell(
+              title: "amount".tr,
+              text: "৳ ${controller.BPDBFeesAndCommission.amount}"),
+          SpaceHorizontalMedium(),
+          InfoCell(
+              title: "commission".tr,
+              text:
+                  "৳ ${controller.BPDBFeesAndCommission.commission.toStringAsFixed(2)}"),
+        ],
+      ),
+      Row(
+        children: [
+          InfoCell(
+              title: "charge".tr,
+              text: "৳ ${controller.BPDBFeesAndCommission.transactionFee}"),
+          SpaceHorizontalMedium(),
+          InfoCell(
+              title: "net_amount".tr,
+              text: "৳ ${controller.BPDBFeesAndCommission.totalAmount}"),
+        ],
+      ),
+      SpaceVerticalMedium(),
+      CardWrap(
+        cardWidth: double.maxFinite,
+        color: COLOR_INPUT_TEXT_BACKGROUND,
+        child: Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Center(
+            child: Text(
+              "new_balance".tr +
+                  " ৳ ${(controller.walletBalance - controller.BPDBFeesAndCommission.totalAmount).toStringAsFixed(2)}",
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+            ),
+          ),
+        ),
+      ),
+    ];
+  }
+
   Widget getNidTransactionSummary(TrnsController controller) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

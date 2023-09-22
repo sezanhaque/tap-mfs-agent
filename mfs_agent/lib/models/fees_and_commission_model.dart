@@ -19,7 +19,7 @@ class FeesAndCommissionModel {
     typeCode = json['typeCode'];
     commission = json['commission'];
     amount = _parseValue(json['amount']);
-    totalAmount = transactionFee + amount;
+    totalAmount = transactionFee + amount - commission;
   }
 
   Map<String, dynamic> toJson() {

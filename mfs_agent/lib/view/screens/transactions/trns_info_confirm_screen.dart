@@ -62,6 +62,9 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         TrnsType.DPDCPostPaid.index)) {
       contents = companyHeaderInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DPDCPrePaid.index)) {
+      contents = companyHeaderInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.Institution.index)) {
       contents = companyHeaderInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
@@ -250,6 +253,48 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
             ),
           ],
         ),
+      ],
+    );
+  }
+
+  Widget DPDCPrePaidSummaryInfo(TrnsController controller) {
+    return Column(
+      children: [
+        CardWrap(
+          cardWidth: double.maxFinite,
+          color: COLOR_INPUT_TEXT_BACKGROUND,
+          child: Padding(
+            padding: const EdgeInsets.all(15.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "customer_number".tr +
+                      ": ${controller.customerNumberController.text ?? ""}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
+                  "customer_name".tr +
+                      ": ${controller.dpdcFetchModal.customerName ?? ""}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
+                  "tariffProgram".tr +
+                      ": ${controller.dpdcFetchModal.tariffProgram}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
+                  "meter_number".tr + ": ${controller.dpdcFetchModal.meterNo}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
+                  "meter_type".tr + ": ${controller.dpdcFetchModal.meterType}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+              ],
+            ),
+          ),
+        )
       ],
     );
   }
@@ -634,6 +679,9 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         TrnsType.DPDCPostPaid.index)) {
       contents = DPDCPostPaidSummaryInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DPDCPrePaid.index)) {
+      contents = DPDCPrePaidSummaryInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.Institution.index)) {
       contents = InstitutionSummaryInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
@@ -656,7 +704,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
-          print(int.parse(Get.parameters['trnsType']));
+      print(int.parse(Get.parameters['trnsType']));
       contents = EkPaySummaryInfo(controller);
     }
     return contents;

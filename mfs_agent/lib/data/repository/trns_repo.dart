@@ -307,6 +307,18 @@ class TrnsRepo {
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
+  Future<Response> dpdcPrepaidFetch({String customerNo, String amount}) async {
+    var body = {"customerNo": customerNo, "amount": amount};
+    // var body = {"customerNo": "20230611", "amount": "100"};
+
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+
+    return await apiClient.postData(AppConstants.DPDCPrepaidFetch, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
   /// Polli Bidyut PrePaid Submit
   Future<Response> REBPrepaidSubmit(
       {String notificationNumber,

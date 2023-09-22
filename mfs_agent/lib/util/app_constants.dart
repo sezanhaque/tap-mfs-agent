@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 enum APP_MODE { MOCK, STAGING, STAGING_02, PRODUCTION, UAT }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.PRODUCTION;
+  static const APP_MODE app_mode = APP_MODE.STAGING;
 
   static const String APP_NAME = 'trustaxiatapay Agent';
 
@@ -171,6 +171,8 @@ class AppConstants {
   static const String DESCOPrePaidSumbit = "/desco_prepaid";
   static const String NESCOPrePaidSumbit = "/nesco_prepaid";
   static const String DPDCPostPaidSumbit = "/dpdc_pay";
+  static const String DPDCPrepaidFetch = "/dpdc_prepaid_bill";
+  static const String DPDCPrepaidSubmit = "/dpdc_prepaid_pay";
   static const String BPDBPRBillSubmit = "/bpdb_prepaid";
   static const String BPDBPRReceipt = "/bpdb_details?transactionId=";
   static const String NESCOPrepaidBillCheck = "/nesco_prepaid_bill";

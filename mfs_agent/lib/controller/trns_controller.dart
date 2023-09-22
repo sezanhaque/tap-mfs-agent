@@ -16,6 +16,7 @@ import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/companyModel.dart';
+import 'package:agentapp/models/dpdc_fetch_model.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
 import 'package:agentapp/models/fees_and_commission_model.dart';
 import 'package:agentapp/models/merchant_model.dart';
@@ -83,6 +84,7 @@ class TrnsController extends GetxController implements GetxService {
   String DPDCPostPaidBillMonth = '';
   String DPDCPostPaidtrxId = '';
   FeesAndCommissionModel BPDBFeesAndCommission = new FeesAndCommissionModel();
+  DPDCFetchModal dpdcFetchModal = new DPDCFetchModal();
   String lastDateOfPayment = "";
   TextEditingController recipientPhoneNumberController =
       new TextEditingController(text: "");
@@ -199,6 +201,7 @@ class TrnsController extends GetxController implements GetxService {
     DPDCPostPaidtrxId = "";
     lastDateOfPayment = "";
     BPDBFeesAndCommission = null;
+    dpdcFetchModal = null;
     // _rebServices = [];
   }
   //
@@ -1038,6 +1041,12 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
+  Future<Response> dpdcPrepaidFetch() async {
+    return trnsRepo.dpdcPrepaidFetch(
+        customerNo: customerNumberController.text,
+        amount: amountTextController.text);
+  }
+
   void b2bRefundSubmit(TrnsSubmitScreen that) async {
     // _isLoading = true;
     that.getProcessingDialog();
@@ -1328,7 +1337,7 @@ class TrnsController extends GetxController implements GetxService {
   void BPDBPRReceipt({TrnsSubmitScreen that, String trxId}) async {
     that.getProcessingDialog();
     update();
-    
+
     Response response = await trnsRepo.BPDBPRReceipt(trxId: trxId);
     if (response.statusCode == 200) {
       Get.back();
@@ -1712,12 +1721,18 @@ class TrnsController extends GetxController implements GetxService {
     controller.getNidCharges().then((response) {
       if (response.body['Amount'] == null) {
         controller.isNextLoading = false;
+        String message = '';
+        if(response.body['message'] != null){
+          message = response.body['message'];
+        } else {
+          message = 'invalid_nid_number'.tr;
+        }
         controller.update();
         showMessageDialog(
             onClose: () => Get.back(),
             isError: true,
             bodyContent:
-                Text('invalid_nid_number'.tr, textAlign: TextAlign.center),
+                Text(message, textAlign: TextAlign.center),
             footerContent: Text(
               'try_again'.tr,
               style: TextStyle(

@@ -1288,7 +1288,7 @@ pw.Widget BPDBPRReceiptPDF(BPDBPRReceiptModel model) {
                       crossAxisAlignment: pw.CrossAxisAlignment.start,
                       children: [
                         pw.Text(
-                          "BDT " + model.vendingAmount,
+                          model.vendingAmount,
                           style: pw.TextStyle(
                             fontSize: 40,
                             color: PdfColor.fromInt(SubTextColor.value),
@@ -1296,7 +1296,7 @@ pw.Widget BPDBPRReceiptPDF(BPDBPRReceiptModel model) {
                         ),
                         pw.SizedBox(height: 8),
                         pw.Text(
-                          "BDT " + model.energyCost,
+                          model.energyCost,
                           style: pw.TextStyle(
                             fontSize: 40,
                             color: PdfColor.fromInt(SubTextColor.value),
@@ -1304,7 +1304,7 @@ pw.Widget BPDBPRReceiptPDF(BPDBPRReceiptModel model) {
                         ),
                         pw.SizedBox(height: 8),
                         pw.Text(
-                          "BDT " + model.totalCharge,
+                          model.totalCharge,
                           style: pw.TextStyle(
                             fontSize: 40,
                             color: PdfColor.fromInt(SubTextColor.value),
@@ -1312,7 +1312,7 @@ pw.Widget BPDBPRReceiptPDF(BPDBPRReceiptModel model) {
                         ),
                         pw.SizedBox(height: 8),
                         pw.Text(
-                          "BDT " + model.demandCharge,
+                          model.demandCharge,
                           style: pw.TextStyle(
                             fontSize: 40,
                             color: PdfColor.fromInt(SubTextColor.value),
@@ -1320,7 +1320,7 @@ pw.Widget BPDBPRReceiptPDF(BPDBPRReceiptModel model) {
                         ),
                         pw.SizedBox(height: 8),
                         pw.Text(
-                          "BDT " + model.meterRent,
+                          model.meterRent,
                           style: pw.TextStyle(
                             fontSize: 40,
                             color: PdfColor.fromInt(SubTextColor.value),
@@ -1328,7 +1328,7 @@ pw.Widget BPDBPRReceiptPDF(BPDBPRReceiptModel model) {
                         ),
                         pw.SizedBox(height: 8),
                         pw.Text(
-                          "BDT " + model.vat,
+                          model.vat,
                           style: pw.TextStyle(
                             fontSize: 40,
                             color: PdfColor.fromInt(SubTextColor.value),
@@ -1336,7 +1336,7 @@ pw.Widget BPDBPRReceiptPDF(BPDBPRReceiptModel model) {
                         ),
                         pw.SizedBox(height: 8),
                         pw.Text(
-                          "BDT " + model.rebate,
+                          model.rebate,
                           style: pw.TextStyle(
                             fontSize: 40,
                             color: PdfColor.fromInt(SubTextColor.value),

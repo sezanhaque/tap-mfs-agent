@@ -4,6 +4,7 @@ import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/configDataModel.dart';
+import 'package:agentapp/models/dpdc_fetch_model.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
 import 'package:agentapp/models/fees_and_commission_model.dart';
 import 'package:agentapp/util/dimensions.dart';
@@ -356,6 +357,51 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     controller.update();
   }
 
+  void DPDCPrepaidFetch() async {
+    TrnsController controller = Get.find<TrnsController>();
+    controller.isNextLoading = true;
+    controller.update();
+
+    var actions = [
+      controller.dpdcPrepaidFetch(),
+      controller.fetchCurrentBalance()
+    ];
+
+    List<Response> responses = await Future.wait(actions);
+
+    if (responses.any((element) => element.statusCode != 200)) {
+      String message = "";
+
+      if (responses[0]?.body['message'] != null ||
+          responses[0]?.body['message'] != "")
+        message = responses[0]?.body['message'];
+      else if (responses[1]?.body['message'] != null ||
+          responses[0]?.body['message'] != "")
+        message = responses[1]?.body['message'];
+      else
+        message = 'Something went wrong. Try later.';
+
+      showSnackBar(message: message, type: SnackbarType.Failed.index);
+    } else {
+      controller.setBalanceFromResponse(responses[1]);
+
+      controller.dpdcFetchModal =
+          new DPDCFetchModal.fromJson(responses[0].body);
+
+      if (double.parse(controller.amountTextController.text) >
+          controller.walletBalance) {
+        showSnackBar(
+            message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+      } else {
+        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType'])));
+      }
+    }
+
+    controller.isNextLoading = false;
+    controller.update();
+  }
+
   void checkAmountThreshold(TrnsController controller) {
     controller.isNextLoading = true;
     controller.update();
@@ -430,6 +476,9 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
       sufficientBalanceCheck('REBPR');
     } else if (int.parse(Get.parameters['trnsType']) == TrnsType.BPDBPR.index) {
       BPDBPRSufficientBalanceCheck('BPDBPR');
+    } else if (int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DPDCPrePaid.index) {
+      DPDCPrepaidFetch();
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index) {
       checkInputRange('MPAY');
