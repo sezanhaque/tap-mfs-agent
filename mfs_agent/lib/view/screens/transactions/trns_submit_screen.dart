@@ -95,7 +95,7 @@ class TrnsSubmitScreen extends StatelessWidget {
       return getTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DPDCPostPaid.index)) {
-      return getTransactionInfoCells(controller, payload);
+      return getDPDCPostPaidTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DPDCPrePaid.index)) {
       return getMockTransactionInfoCells(controller, payload);
@@ -241,6 +241,67 @@ class TrnsSubmitScreen extends StatelessWidget {
           child: Center(
             child: Text(
               "new_balance".tr + " ৳ 10,000",
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+            ),
+          ),
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> getDPDCPostPaidTransactionInfoCells(
+      TrnsController controller, payload) {
+    return [
+      payload != null
+          ? Row(
+              children: [
+                InfoCell(
+                    title: "transaction_number".tr,
+                    text: "${payload['trxId']}",
+                    enableCopy: true),
+                SpaceHorizontalMedium(),
+                InfoCell(
+                    title: "date".tr,
+                    text: DateTimeUtil.getCurrentDateTime(
+                        date: DateTime.now(),
+                        format: DateTimeUtil.DATE_TIME_FORMAT_1)),
+              ],
+            )
+          : SizedBox.shrink(),
+      Row(
+        children: [
+          InfoCell(
+              title: "amount".tr,
+              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
+          SpaceHorizontalMedium(),
+          InfoCell(
+              title: "commission".tr,
+              text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
+        ],
+      ),
+      Row(
+        children: [
+          InfoCell(
+              title: "charge".tr,
+              text:
+                  "৳ ${(feesAndCharges.Amount + feesAndCharges.ChargeAmount - feesAndCharges.CommissionAmount).toStringAsFixed(2)}"),
+          SpaceHorizontalMedium(),
+          InfoCell(
+              title: "net_amount".tr,
+              text: "৳ ${feesAndCharges.TotalPayable.toStringAsFixed(2)}"),
+        ],
+      ),
+      SpaceVerticalMedium(),
+      CardWrap(
+        cardWidth: double.maxFinite,
+        color: COLOR_INPUT_TEXT_BACKGROUND,
+        child: Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Center(
+            child: Text(
+              "new_balance".tr +
+                  " ৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
             ),
