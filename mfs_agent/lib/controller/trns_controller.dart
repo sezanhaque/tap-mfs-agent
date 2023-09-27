@@ -1309,28 +1309,25 @@ class TrnsController extends GetxController implements GetxService {
 
   /// Get DPDC Postpaid Receipt
   void DPDCPostpaidReceipt({TrnsSubmitScreen that, String trxId}) async {
-    // that.getProcessingDialog();
-    // update();
-    DPDCPostPaidReceiptModel dpdcPostPaidReceiptModel =
-        DPDCPostPaidReceiptModel(
-            organizationName: "DPDC Postpaid",
-            customerNumber: "70172341738908",
-            locationCode: "B6",
-            billNumber: "988983",
-            billMonthYear: "Jan-2023",
-            customerName: "Rafsan Ameen",
-            billAmount: "300.00",
-            serviceCharge: "10.00",
-            totalPaidAmount: "310.00",
-            paymentDate: "Thu, Dec 30, 19:45:31",
-            tapAccountNumber: "01780000000",
-            transactionId: "GHVSHJSB78212");
+    that.getProcessingDialog();
+    update();
 
-    /// Using Generate PDF Function from Statement Controller
-    Get.find<StatementController>()
-        .generateDPDCPostpaidPdf(dpdcPostPaidReceiptModel);
-    // _isLoading = false;
-    // update();
+    Response response = await trnsRepo.DPDCPostPaidReceipt(trxId: trxId);
+    if (response.statusCode == 200) {
+      Get.back();
+      ErrorMessage = '';
+      DPDCPostPaidReceiptModel dpdcPostPaidReceiptModel = DPDCPostPaidReceiptModel.fromJson(response.body);
+
+      /// Using Generate PDF Function from Statement Controller
+      Get.find<StatementController>().generateDPDCPostpaidPdf(dpdcPostPaidReceiptModel);
+    } else {
+      Get.back();
+      var errorMessage = jsonDecode(response.body['message']);
+      that.getErrorDialog(this, '${errorMessage['message']}');
+    }
+
+    _isLoading = false;
+    update();
   }
 
   /// Get BPDBPR Receipt
@@ -2115,6 +2112,8 @@ class TrnsController extends GetxController implements GetxService {
       if (modiffied.contains(".")) {
         print(modiffied.split(".").first.trim());
         return modiffied.split(".").first.trim();
+      } else if (modiffied.contains(" ")) {
+        return modiffied.split(" ").first.trim();
       }
       return modiffied;
     } else if (message.contains("TxId:")) {

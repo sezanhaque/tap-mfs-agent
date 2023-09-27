@@ -569,7 +569,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           ShadowedTextField(
             maxLength: 40,
             formKey: controller.formKey,
-            keyboardType: TextInputType.text,
+            keyboardType: TextInputType.number,
             formControlName: 'customerNumber',
             validator: (value) {
               if (value == null || value.trim() == "")

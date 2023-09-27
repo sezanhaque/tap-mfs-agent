@@ -821,7 +821,7 @@ pw.Widget DPDCPostpaidReceiptPDF(DPDCPostPaidReceiptModel model) {
                           ),
                           pw.SizedBox(height: 8),
                           pw.Text(
-                            model.billMonthYear,
+                            model.billMonth,
                             style: pw.TextStyle(
                               fontSize: 40,
                               color: PdfColor.fromInt(SubTextColor.value),
@@ -837,7 +837,7 @@ pw.Widget DPDCPostpaidReceiptPDF(DPDCPostPaidReceiptModel model) {
                           ),
                           pw.SizedBox(height: 8),
                           pw.Text(
-                            "BDT " + model.billAmount,
+                            model.billAmount,
                             style: pw.TextStyle(
                               fontSize: 40,
                               color: PdfColor.fromInt(SubTextColor.value),
@@ -963,7 +963,7 @@ pw.Widget DPDCPostpaidReceiptPDF(DPDCPostPaidReceiptModel model) {
                       crossAxisAlignment: pw.CrossAxisAlignment.start,
                       children: [
                         pw.Text(
-                          "BDT " + model.billAmount,
+                          model.billAmount,
                           style: pw.TextStyle(
                             fontSize: 40,
                             color: PdfColor.fromInt(SubTextColor.value),
@@ -971,7 +971,7 @@ pw.Widget DPDCPostpaidReceiptPDF(DPDCPostPaidReceiptModel model) {
                         ),
                         pw.SizedBox(height: 8),
                         pw.Text(
-                          "BDT " + model.serviceCharge,
+                          model.serviceCharge,
                           style: pw.TextStyle(
                             fontSize: 40,
                             color: PdfColor.fromInt(SubTextColor.value),
@@ -979,7 +979,7 @@ pw.Widget DPDCPostpaidReceiptPDF(DPDCPostPaidReceiptModel model) {
                         ),
                         pw.SizedBox(height: 8),
                         pw.Text(
-                          "BDT " + model.totalPaidAmount,
+                          model.totalPaidAmount,
                           style: pw.TextStyle(
                             fontSize: 40,
                             color: PdfColor.fromInt(SubTextColor.value),
@@ -995,7 +995,7 @@ pw.Widget DPDCPostpaidReceiptPDF(DPDCPostPaidReceiptModel model) {
                         ),
                         pw.SizedBox(height: 8),
                         pw.Text(
-                          model.tapAccountNumber,
+                          model.tapAccount,
                           style: pw.TextStyle(
                             fontSize: 40,
                             color: PdfColor.fromInt(SubTextColor.value),

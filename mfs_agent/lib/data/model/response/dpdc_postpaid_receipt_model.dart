@@ -3,13 +3,13 @@ class DPDCPostPaidReceiptModel {
   String customerNumber;
   String locationCode;
   String billNumber;
-  String billMonthYear;
+  String billMonth;
   String customerName;
   String billAmount;
   String serviceCharge;
   String totalPaidAmount;
   String paymentDate;
-  String tapAccountNumber;
+  String tapAccount;
   String transactionId;
 
   DPDCPostPaidReceiptModel({
@@ -17,28 +17,28 @@ class DPDCPostPaidReceiptModel {
     this.customerNumber,
     this.locationCode,
     this.billNumber,
-    this.billMonthYear,
+    this.billMonth,
     this.customerName,
     this.billAmount,
     this.serviceCharge,
     this.totalPaidAmount,
     this.paymentDate,
-    this.tapAccountNumber,
+    this.tapAccount,
     this.transactionId,
   });
 
   DPDCPostPaidReceiptModel.fromJson(Map<String, dynamic> json) {
-    organizationName = json['organizationName'];
+    organizationName = json['orgName'];
     customerNumber = json['customerNumber'];
     locationCode = json['locationCode'];
     billNumber = json['billNumber'] ?? '';
-    billMonthYear = json['billMonthYear'];
+    billMonth = json['billMonth'];
     customerName = json['customerName'];
     billAmount = json['billAmount'];
     serviceCharge = json['serviceCharge'];
     totalPaidAmount = json['totalPaidAmount'];
     paymentDate = json['paymentDate'];
-    tapAccountNumber = json['tapAccountNumber'];
+    tapAccount = json['tapAccount'];
     transactionId = json['transactionId'];
   }
 }

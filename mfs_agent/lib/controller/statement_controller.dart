@@ -112,6 +112,30 @@ class StatementController extends GetxController implements GetxService {
     update();
   }
 
+  /// Get DPDC Postpaid Receipt
+  void DPDCPostpaidReceipt({StatementPage that, String trxId}) async {
+    that.getProcessingDialog();
+    update();
+
+    Response response = await statementRepo.DPDCPostPaidReceipt(trxId: trxId);
+    if (response.statusCode == 200) {
+      Get.back();
+      ErrorMessage = '';
+      DPDCPostPaidReceiptModel dpdcPostPaidReceiptModel =
+          DPDCPostPaidReceiptModel.fromJson(response.body);
+
+      /// Using Generate PDF Function from Statement Controller
+      generateDPDCPostpaidPdf(dpdcPostPaidReceiptModel);
+    } else {
+      Get.back();
+      var errorMessage = jsonDecode(response.body['message']);
+      that.getErrorDialog(this, '${errorMessage['message']}');
+    }
+
+    _isLoading = false;
+    update();
+  }
+
   /// Get Statement Receipt
   void StatementReceipt(
       {StatementPage that, String code, String txCode}) async {

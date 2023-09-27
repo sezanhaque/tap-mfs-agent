@@ -138,7 +138,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               text: TextSpan(
                 children: <TextSpan>[
                   TextSpan(
-                      text: 'Bill Status: ',
+                      text: "${'bill_status'.tr}: ",
                       style: TextStyle(
                           fontWeight: FontWeight.bold, color: Colors.black)),
                   TextSpan(
@@ -152,7 +152,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               text: TextSpan(
                 children: <TextSpan>[
                   TextSpan(
-                      text: 'Due Amount: ',
+                      text: "${'due_amount'.tr}: ",
                       style: TextStyle(
                           fontWeight: FontWeight.bold, color: Colors.black)),
                   TextSpan(
@@ -211,7 +211,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
                 Text(
-                  "last_date_of_payment".tr +
+                  "last_date_of_payment_2".tr +
                       ": ${controller.lastDateOfPayment}",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
@@ -227,7 +227,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               text: TextSpan(
                 children: <TextSpan>[
                   TextSpan(
-                      text: 'Bill Status: ',
+                      text: "${'bill_status'.tr}: ",
                       style: TextStyle(
                           fontWeight: FontWeight.bold, color: Colors.black)),
                   TextSpan(
@@ -241,7 +241,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               text: TextSpan(
                 children: <TextSpan>[
                   TextSpan(
-                      text: 'Due Amount: ',
+                      text: "${'due_amount_2'.tr}: ",
                       style: TextStyle(
                           fontWeight: FontWeight.bold, color: Colors.black)),
                   TextSpan(
@@ -383,7 +383,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               text: TextSpan(
                 children: <TextSpan>[
                   TextSpan(
-                      text: 'Bill Status: ',
+                      text: "${'bill_status'.tr}: ",
                       style: TextStyle(
                           fontWeight: FontWeight.bold, color: Colors.black)),
                   TextSpan(
@@ -397,7 +397,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               text: TextSpan(
                 children: <TextSpan>[
                   TextSpan(
-                      text: 'Due Amount: ',
+                      text: "${'due_amount'.tr}: ",
                       style: TextStyle(
                           fontWeight: FontWeight.bold, color: Colors.black)),
                   TextSpan(

@@ -257,7 +257,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           ? Row(
               children: [
                 InfoCell(
-                    title: "transaction_number".tr,
+                    title: "transaction_number_dpdc_postpaid".tr,
                     text: "${payload['trxId']}",
                     enableCopy: true),
                 SpaceHorizontalMedium(),
@@ -288,7 +288,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                   "৳ ${(feesAndCharges.Amount + feesAndCharges.ChargeAmount - feesAndCharges.CommissionAmount).toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: "net_amount".tr,
+              title: "total_amount".tr,
               text: "৳ ${feesAndCharges.TotalPayable.toStringAsFixed(2)}"),
         ],
       ),
@@ -525,24 +525,40 @@ class TrnsSubmitScreen extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              "To: ${controller.selectedCompany.description}",
-              style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
-            ),
-            Text(
-              "customer_number".tr +
-                  ": ${controller.customerNumberController.text ?? ""}",
-              style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-            ),
-            Text(
-              "bill_month".tr + ": ${billingDate}",
-              style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-            ),
-          ],
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "To: ${controller.selectedCompany.description}",
+                style: TextStyle(
+                    fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
+              ),
+              Row(children: [
+                Flexible(
+                  child: Text(
+                    "customer_number".tr +
+                        ": ${controller.customerNumberController.text ?? ""}",
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
+                ),
+              ]),
+              Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      "customer_name".tr + ": ${controller.customerName ?? ""}",
+                      style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                    ),
+                  ),
+                ],
+              ),
+              // Text(
+              //   "bill_month".tr + ": ${billingDate}",
+              //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+              // ),
+            ],
+          ),
         ),
 
         /// Button
