@@ -84,6 +84,7 @@ class TrnsController extends GetxController implements GetxService {
   String DPDCPostPaidBillMonth = '';
   String DPDCPostPaidtrxId = '';
   FeesAndCommissionModel BPDBFeesAndCommission = new FeesAndCommissionModel();
+  FeesAndCommissionModel feesAndCommissionModel = new FeesAndCommissionModel();
   DPDCFetchModal dpdcFetchModal = new DPDCFetchModal();
   String lastDateOfPayment = "";
   TextEditingController recipientPhoneNumberController =
@@ -201,6 +202,7 @@ class TrnsController extends GetxController implements GetxService {
     DPDCPostPaidtrxId = "";
     lastDateOfPayment = "";
     BPDBFeesAndCommission = null;
+    feesAndCommissionModel = null;
     dpdcFetchModal = null;
     // _rebServices = [];
   }
@@ -234,10 +236,12 @@ class TrnsController extends GetxController implements GetxService {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.NIDFees.index)) {
       transactionType = 'NID';
-    } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.DPDCPostPaid.index)) {
-      transactionType = 'DPDC';
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } 
+    // else if ((int.parse(Get.parameters['trnsType']) ==
+    //     TrnsType.DPDCPostPaid.index)) {
+    //   transactionType = 'DPDC';
+    // }
+     else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DPDCPrePaid.index)) {
       transactionType = 'DPDCPR';
     } else if ((int.parse(Get.parameters['trnsType']) ==
@@ -477,6 +481,52 @@ class TrnsController extends GetxController implements GetxService {
         Amount: amountTextController.text == ''
             ? null
             : double.parse(amountTextController.text));
+  }
+
+  /// For all of the Services sufficientBalanceCheck function used to check sufficient balance, fees & charges.
+  /// But for BPDB Prepaid, DPDC Postpaid for some backend reason we have to get fees & commission separately.
+  /// So, here we are we are getting fees & commission and current balance and then
+  /// checking if total fees is smaller than current balance or not.
+  void getFeesAndCommision(String code) async {
+    isNextLoading = true;
+    update();
+
+    var actions = [getFeesAndCommission(code), fetchCurrentBalance()];
+
+    List<Response> responses = await Future.wait(actions);
+
+    if (responses.any((element) => element.statusCode != 200)) {
+      // String message = "";
+
+      // if (responses[0]?.body['message'] != null ||
+      //     responses[0]?.body['message'] != "")
+      //   message = responses[0]?.body['message'];
+      // else if (responses[1]?.body['message'] != null ||
+      //     responses[0]?.body['message'] != "")
+      //   message = responses[1]?.body['message'];
+      // else
+      //   message = 'Something went wrong. Try later.';
+      
+      showSnackBar(
+          message: 'Something went wrong. Try later.',
+          type: SnackbarType.Failed.index);
+    } else {
+      setBalanceFromResponse(responses[1]);
+
+      feesAndCommissionModel =
+          new FeesAndCommissionModel.fromJson(responses[0].body);
+
+      if (feesAndCommissionModel.totalAmount > walletBalance) {
+        showSnackBar(
+            message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+      } else {
+        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+            int.parse(Get.parameters['trnsType'])));
+      }
+    }
+
+    isNextLoading = false;
+    update();
   }
 
   Future<Response> checkUserType(String number) {
@@ -1316,10 +1366,12 @@ class TrnsController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       Get.back();
       ErrorMessage = '';
-      DPDCPostPaidReceiptModel dpdcPostPaidReceiptModel = DPDCPostPaidReceiptModel.fromJson(response.body);
+      DPDCPostPaidReceiptModel dpdcPostPaidReceiptModel =
+          DPDCPostPaidReceiptModel.fromJson(response.body);
 
       /// Using Generate PDF Function from Statement Controller
-      Get.find<StatementController>().generateDPDCPostpaidPdf(dpdcPostPaidReceiptModel);
+      Get.find<StatementController>()
+          .generateDPDCPostpaidPdf(dpdcPostPaidReceiptModel);
     } else {
       Get.back();
       var errorMessage = jsonDecode(response.body['message']);
@@ -1719,7 +1771,7 @@ class TrnsController extends GetxController implements GetxService {
       if (response.body['Amount'] == null) {
         controller.isNextLoading = false;
         String message = '';
-        if(response.body['message'] != null){
+        if (response.body['message'] != null) {
           message = response.body['message'];
         } else {
           message = 'invalid_nid_number'.tr;
@@ -1728,8 +1780,7 @@ class TrnsController extends GetxController implements GetxService {
         showMessageDialog(
             onClose: () => Get.back(),
             isError: true,
-            bodyContent:
-                Text(message, textAlign: TextAlign.center),
+            bodyContent: Text(message, textAlign: TextAlign.center),
             footerContent: Text(
               'try_again'.tr,
               style: TextStyle(

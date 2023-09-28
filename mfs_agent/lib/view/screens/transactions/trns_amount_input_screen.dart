@@ -306,57 +306,6 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     });
   }
 
-  /// For all of the Services sufficientBalanceCheck function used to check sufficient balance, fees & charges.
-  /// But for BPDB Prepaid for some backend reason we have to get fees & commission separately.
-  /// So, here we are we are getting fees & commission and current balance and then
-  /// checking if total fees is smaller than current balance or not.
-  void BPDBPRSufficientBalanceCheck(String code) async {
-    TrnsController controller = Get.find<TrnsController>();
-    controller.isNextLoading = true;
-    controller.update();
-
-    var actions = [
-      controller.getFeesAndCommission(code),
-      controller.fetchCurrentBalance()
-    ];
-
-    List<Response> responses = await Future.wait(actions);
-
-    if (responses.any((element) => element.statusCode != 200)) {
-      // String message = "";
-
-      // if (responses[0]?.body['message'] != null ||
-      //     responses[0]?.body['message'] != "")
-      //   message = responses[0]?.body['message'];
-      // else if (responses[1]?.body['message'] != null ||
-      //     responses[0]?.body['message'] != "")
-      //   message = responses[1]?.body['message'];
-      // else
-      //   message = 'Something went wrong. Try later.';
-
-      showSnackBar(
-          message: 'Something went wrong. Try later.',
-          type: SnackbarType.Failed.index);
-    } else {
-      controller.setBalanceFromResponse(responses[1]);
-
-      controller.BPDBFeesAndCommission =
-          new FeesAndCommissionModel.fromJson(responses[0].body);
-
-      if (controller.BPDBFeesAndCommission.totalAmount >
-          controller.walletBalance) {
-        showSnackBar(
-            message: 'Insufficient Funds', type: SnackbarType.Failed.index);
-      } else {
-        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-            int.parse(Get.parameters['trnsType'])));
-      }
-    }
-
-    controller.isNextLoading = false;
-    controller.update();
-  }
-
   void DPDCPrepaidFetch() async {
     TrnsController controller = Get.find<TrnsController>();
     controller.isNextLoading = true;
@@ -475,7 +424,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
         TrnsType.REBPrepaid.index) {
       sufficientBalanceCheck('REBPR');
     } else if (int.parse(Get.parameters['trnsType']) == TrnsType.BPDBPR.index) {
-      BPDBPRSufficientBalanceCheck('BPDBPR');
+      controller.getFeesAndCommision('BPDBPR');
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.DPDCPrePaid.index) {
       DPDCPrepaidFetch();

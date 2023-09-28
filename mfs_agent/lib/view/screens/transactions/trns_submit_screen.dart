@@ -273,11 +273,11 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           InfoCell(
               title: "amount".tr,
-              text: "৳ ${feesAndCharges.Amount.toStringAsFixed(2)}"),
+              text: "৳ ${controller.feesAndCommissionModel.amount.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
           InfoCell(
               title: "commission".tr,
-              text: "৳ ${feesAndCharges.CommissionAmount.toStringAsFixed(2)}"),
+              text: "৳ ${controller.feesAndCommissionModel.commission.toStringAsFixed(2)}"),
         ],
       ),
       Row(
@@ -285,11 +285,11 @@ class TrnsSubmitScreen extends StatelessWidget {
           InfoCell(
               title: "charge".tr,
               text:
-                  "৳ ${(feesAndCharges.Amount + feesAndCharges.ChargeAmount - feesAndCharges.CommissionAmount).toStringAsFixed(2)}"),
+                  "৳ ${controller.feesAndCommissionModel.transactionFee.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: "total_amount".tr,
-              text: "৳ ${feesAndCharges.TotalPayable.toStringAsFixed(2)}"),
+              title: "total_amount_2".tr,
+              text: "৳ ${controller.feesAndCommissionModel.totalAmount.toStringAsFixed(2)}"),
         ],
       ),
       SpaceVerticalMedium(),
@@ -300,8 +300,10 @@ class TrnsSubmitScreen extends StatelessWidget {
           padding: const EdgeInsets.all(15.0),
           child: Center(
             child: Text(
+              // "new_balance".tr +
+              //     " ৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}",
               "new_balance".tr +
-                  " ৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}",
+                  " ৳ ${(controller.walletBalance - controller.feesAndCommissionModel.totalAmount).toStringAsFixed(2)}",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
             ),
@@ -335,23 +337,23 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           InfoCell(
               title: "amount".tr,
-              text: "৳ ${controller.BPDBFeesAndCommission.amount}"),
+              text: "৳ ${controller.feesAndCommissionModel.amount}"),
           SpaceHorizontalMedium(),
           InfoCell(
               title: "commission".tr,
               text:
-                  "৳ ${controller.BPDBFeesAndCommission.commission.toStringAsFixed(2)}"),
+                  "৳ ${controller.feesAndCommissionModel.commission.toStringAsFixed(2)}"),
         ],
       ),
       Row(
         children: [
           InfoCell(
               title: "charge".tr,
-              text: "৳ ${controller.BPDBFeesAndCommission.transactionFee}"),
+              text: "৳ ${controller.feesAndCommissionModel.transactionFee}"),
           SpaceHorizontalMedium(),
           InfoCell(
               title: "net_amount".tr,
-              text: "৳ ${controller.BPDBFeesAndCommission.totalAmount}"),
+              text: "৳ ${controller.feesAndCommissionModel.totalAmount}"),
         ],
       ),
       SpaceVerticalMedium(),
@@ -363,7 +365,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           child: Center(
             child: Text(
               "new_balance".tr +
-                  " ৳ ${(controller.walletBalance - controller.BPDBFeesAndCommission.totalAmount).toStringAsFixed(2)}",
+                  " ৳ ${(controller.walletBalance - controller.feesAndCommissionModel.totalAmount).toStringAsFixed(2)}",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
             ),
