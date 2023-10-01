@@ -158,7 +158,7 @@ class StatementPage extends StatelessWidget {
     } else if (item.transactionType ==
         enumToString(enumValue: statementPDFType.REBPR)) {
       controller.REBPrepaidReceipt(that: this, trxId: item.txCode);
-    } else if (item.transactionType == "DPDC") {
+    } else if (item.transactionType == "DPDC Postpaid") {
       controller.DPDCPostpaidReceipt(that: this, trxId: item.txCode);
     }
   }

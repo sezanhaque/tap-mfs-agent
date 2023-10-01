@@ -27,14 +27,13 @@ List<String> ImplementedBills = [
 ];
 
 List<String> implementedPDFStatement = [
-  "DPDC",
+  "DPDC Postpaid",
   "BPDB Prepaid",
   "BPDBPR",
   "REBPR"
 ];
 
 enum statementPDFType {
-  DPDC,
   BPDBPR,
   REBPR
 }
