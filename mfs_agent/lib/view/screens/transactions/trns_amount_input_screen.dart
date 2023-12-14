@@ -424,7 +424,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
         TrnsType.REBPrepaid.index) {
       sufficientBalanceCheck('REBPR');
     } else if (int.parse(Get.parameters['trnsType']) == TrnsType.BPDBPR.index) {
-      controller.getFeesAndCommision('BPDBPR');
+      controller.getFeesAndCommision('BPDBPR', '8801622873320');
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.DPDCPrePaid.index) {
       DPDCPrepaidFetch();

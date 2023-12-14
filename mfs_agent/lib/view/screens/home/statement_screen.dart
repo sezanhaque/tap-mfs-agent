@@ -155,8 +155,7 @@ class StatementPage extends StatelessWidget {
     if (item.transactionType == "BPDB Prepaid" ||
         item.transactionType == "BPDBPR") {
       controller.BPDBPRReceipt(that: this, trxId: item.txCode);
-    } else if (item.transactionType ==
-        enumToString(enumValue: statementPDFType.REBPR)) {
+    } else if (item.transactionType == "Palli Bidyut Prepaid") {
       controller.REBPrepaidReceipt(that: this, trxId: item.txCode);
     } else if (item.transactionType == "DPDC Postpaid") {
       controller.DPDCPostpaidReceipt(that: this, trxId: item.txCode);

@@ -487,7 +487,7 @@ class TrnsController extends GetxController implements GetxService {
   /// But for BPDB Prepaid, DPDC Postpaid for some backend reason we have to get fees & commission separately.
   /// So, here we are we are getting fees & commission and current balance and then
   /// checking if total fees is smaller than current balance or not.
-  void getFeesAndCommision(String code) async {
+  void getFeesAndCommision(String code, String ToUserNumber) async {
     isNextLoading = true;
     update();
 

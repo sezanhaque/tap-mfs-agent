@@ -766,7 +766,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
       sufficientBalanceCheck('DESPR');
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DPDCPostPaid.index)) {
-          controller.getFeesAndCommision("DPDCPO");
+          controller.getFeesAndCommision("DPDCPO", "8801622873320");
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.NIDFees.index)) {
       sufficientBalanceCheck('NID');
