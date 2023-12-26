@@ -83,7 +83,11 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       contents = companyHeaderInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.REBPostpaid.index)) {
+      contents = companyHeaderInfo(controller);
     }
+
     return Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -671,6 +675,83 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     );
   }
 
+  Widget REBPostPaidSummaryInfo(TrnsController controller) {
+    // String billingDate =
+    //     "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
+    String billingMonth =
+        controller.rebpostpaidfetchmodal.date.split("/").elementAt(1).trim();
+    String billingYear =
+        controller.rebpostpaidfetchmodal.date.split("/").last.trim();
+
+    return Column(
+      children: [
+        CardWrap(
+          cardWidth: double.maxFinite,
+          color: COLOR_INPUT_TEXT_BACKGROUND,
+          child: Padding(
+            padding: const EdgeInsets.all(15.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "sms_account_number".tr +
+                      ": ${controller.customerNumberController.text ?? ""}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
+                  "bill_month".tr + ": ${billingMonth ?? ""}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
+                  "bill_year".tr + ": ${billingYear ?? ""}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
+                  "due_date".tr + ": ${controller.rebpostpaidfetchmodal.date}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+              ],
+            ),
+          ),
+        ),
+        SpaceVerticalMedium(),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            RichText(
+              text: TextSpan(
+                children: <TextSpan>[
+                  TextSpan(
+                      text: "${'bill_status'.tr}: ",
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: Colors.black)),
+                  TextSpan(
+                      text: 'Unpaid',
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: ErrorColor)),
+                ],
+              ),
+            ),
+            RichText(
+              text: TextSpan(
+                children: <TextSpan>[
+                  TextSpan(
+                      text: "${'due_amount_2'.tr}: ",
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: Colors.black)),
+                  TextSpan(
+                      text: "৳ ${controller.rebpostpaidfetchmodal.billAmount}",
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: ErrorColor)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
   Widget getSummaryInfo(controller) {
     Widget contents = SizedBox.shrink();
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
@@ -706,6 +787,9 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       print(int.parse(Get.parameters['trnsType']));
       contents = EkPaySummaryInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.REBPostpaid.index)) {
+      contents = REBPostPaidSummaryInfo(controller);
     }
     return contents;
   }
@@ -723,6 +807,8 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     } else if (type == TrnsType.NESCOPrepaid.index) {
       return "prepaid_billing_breakdown".tr;
     } else if (type == TrnsType.NESCOPostpaid.index) {
+      return "postpaid_billing_information".tr;
+    } else if (type == TrnsType.REBPostpaid.index) {
       return "postpaid_billing_information".tr;
     }
     return "billing_information".tr;
@@ -766,7 +852,15 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
       sufficientBalanceCheck('DESPR');
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DPDCPostPaid.index)) {
-          controller.getFeesAndCommision("DPDCPO");
+      controller.getFeesAndCommision("DPDCPO", "8801622873320");
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.DPDCPrePaid.index)) {
+      controller.getFeesAndCommision("DPDCPR", "8801300000000");
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.REBPostpaid.index)) {
+      controller.amountTextController.text =
+          controller.rebpostpaidfetchmodal.billAmount;
+      controller.getFeesAndCommision("REBPOPayment", "8801300000000");
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.NIDFees.index)) {
       sufficientBalanceCheck('NID');

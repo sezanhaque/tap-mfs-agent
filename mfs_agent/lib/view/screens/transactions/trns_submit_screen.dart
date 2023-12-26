@@ -43,7 +43,7 @@ class TrnsSubmitScreen extends StatelessWidget {
       return getDPDCPostPaidSummary(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DPDCPrePaid.index)) {
-      return getDPDCPrePaidSummary(controller);
+      return getDPDCPrePaidSummary(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       return getDESCOPrePaidSummary(controller);
@@ -56,6 +56,9 @@ class TrnsSubmitScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.REBPrepaid.index)) {
       return getREBPrepaidSummary(controller, payload);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.REBPostpaid.index)) {
+      return getREBPPostPaidSummary(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {
       return getMerchantPaymentTransactionSummary(controller);
@@ -98,7 +101,7 @@ class TrnsSubmitScreen extends StatelessWidget {
       return getDPDCPostPaidTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DPDCPrePaid.index)) {
-      return getMockTransactionInfoCells(controller, payload);
+      return getDPDCPrepaidTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       return getTransactionInfoCells(controller, payload);
@@ -114,6 +117,9 @@ class TrnsSubmitScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.REBPrepaid.index)) {
       return getTransactionInfoCells(controller, payload);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.REBPostpaid.index)) {
+      return getREBPostpaidTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {
       return getTransactionInfoCells(controller, payload);
@@ -273,11 +279,13 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           InfoCell(
               title: "amount".tr,
-              text: "৳ ${controller.feesAndCommissionModel.amount.toStringAsFixed(2)}"),
+              text:
+                  "৳ ${controller.feesAndCommissionModel.amount.toStringAsFixed(2)}"),
           SpaceHorizontalMedium(),
           InfoCell(
               title: "commission".tr,
-              text: "৳ ${controller.feesAndCommissionModel.commission.toStringAsFixed(2)}"),
+              text:
+                  "৳ ${controller.feesAndCommissionModel.commission.toStringAsFixed(2)}"),
         ],
       ),
       Row(
@@ -289,7 +297,8 @@ class TrnsSubmitScreen extends StatelessWidget {
           SpaceHorizontalMedium(),
           InfoCell(
               title: "total_amount_2".tr,
-              text: "৳ ${controller.feesAndCommissionModel.totalAmount.toStringAsFixed(2)}"),
+              text:
+                  "৳ ${controller.feesAndCommissionModel.totalAmount.toStringAsFixed(2)}"),
         ],
       ),
       SpaceVerticalMedium(),
@@ -399,23 +408,23 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           InfoCell(
               title: "amount".tr,
-              text: "৳ ${controller.BPDBFeesAndCommission.amount}"),
+              text: "৳ ${controller.feesAndCommissionModel.amount}"),
           SpaceHorizontalMedium(),
           InfoCell(
               title: "commission".tr,
               text:
-                  "৳ ${controller.BPDBFeesAndCommission.commission.toStringAsFixed(2)}"),
+                  "৳ ${controller.feesAndCommissionModel.commission.toStringAsFixed(2)}"),
         ],
       ),
       Row(
         children: [
           InfoCell(
               title: "charge".tr,
-              text: "৳ ${controller.BPDBFeesAndCommission.transactionFee}"),
+              text: "৳ ${controller.feesAndCommissionModel.transactionFee}"),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: "net_amount".tr,
-              text: "৳ ${controller.BPDBFeesAndCommission.totalAmount}"),
+              title: "total_amount".tr,
+              text: "৳ ${controller.feesAndCommissionModel.totalAmount}"),
         ],
       ),
       SpaceVerticalMedium(),
@@ -427,7 +436,69 @@ class TrnsSubmitScreen extends StatelessWidget {
           child: Center(
             child: Text(
               "new_balance".tr +
-                  " ৳ ${(controller.walletBalance - controller.BPDBFeesAndCommission.totalAmount).toStringAsFixed(2)}",
+                  " ৳ ${(controller.walletBalance - controller.feesAndCommissionModel.totalAmount).toStringAsFixed(2)}",
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+            ),
+          ),
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> getREBPostpaidTransactionInfoCells(
+      TrnsController controller, payload) {
+    return [
+      payload != null
+          ? Row(
+              children: [
+                InfoCell(
+                    title: "transaction_number".tr,
+                    text: "${payload['trxId']}",
+                    enableCopy: true),
+                SpaceHorizontalMedium(),
+                InfoCell(
+                    title: "date".tr,
+                    text: DateTimeUtil.getCurrentDateTime(
+                        date: DateTime.now(),
+                        format: DateTimeUtil.DATE_TIME_FORMAT_1)),
+                // text: DateFormat("hh:mm").format(DateTime.now())),
+              ],
+            )
+          : SizedBox.shrink(),
+      Row(
+        children: [
+          InfoCell(
+              title: "amount".tr,
+              text: "৳ ${controller.feesAndCommissionModel.amount}"),
+          SpaceHorizontalMedium(),
+          InfoCell(
+              title: "commission".tr,
+              text:
+                  "৳ ${controller.feesAndCommissionModel.commission.toStringAsFixed(2)}"),
+        ],
+      ),
+      Row(
+        children: [
+          InfoCell(
+              title: "charge".tr,
+              text: "৳ ${controller.feesAndCommissionModel.transactionFee}"),
+          SpaceHorizontalMedium(),
+          InfoCell(
+              title: "net_amount".tr,
+              text: "৳ ${controller.feesAndCommissionModel.totalAmount}"),
+        ],
+      ),
+      SpaceVerticalMedium(),
+      CardWrap(
+        cardWidth: double.maxFinite,
+        color: COLOR_INPUT_TEXT_BACKGROUND,
+        child: Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Center(
+            child: Text(
+              "new_balance".tr +
+                  " ৳ ${(controller.walletBalance - controller.feesAndCommissionModel.totalAmount).toStringAsFixed(2)}",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
             ),
@@ -601,7 +672,7 @@ class TrnsSubmitScreen extends StatelessWidget {
     );
   }
 
-  Widget getDPDCPrePaidSummary(TrnsController controller) {
+  Widget getDPDCPrePaidSummary(TrnsController controller, payload) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -611,9 +682,45 @@ class TrnsSubmitScreen extends StatelessWidget {
               fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
         ),
         Text(
-          "meter_no".tr + ": ${controller.customerNumberController.text ?? ""}",
+          "customer_number".tr +
+              ": ${controller.customerNumberController.text ?? ""}",
           style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
         ),
+
+        /// Button
+        payload != null && payload.containsKey('trxId')
+            ? Container(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    ElevatedButton(
+                      child: Text(
+                        'download_receipt'.tr.toUpperCase(),
+                        style: TextStyle(
+                            fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
+                      ),
+                      onPressed: () {
+                        controller.DPDCPrepaidReceipt(
+                            that: this, trxId: payload['trxId']);
+                      },
+                      style: ButtonStyle(
+                        padding: MaterialStateProperty.all(
+                            EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
+                        backgroundColor: MaterialStateColor.resolveWith(
+                            (states) => PrimaryColor),
+                        shape:
+                            MaterialStateProperty.all<RoundedRectangleBorder>(
+                          RoundedRectangleBorder(
+                            borderRadius: BorderRadiusSmall,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            : SizedBox.shrink(),
       ],
     );
   }
@@ -764,6 +871,73 @@ class TrnsSubmitScreen extends StatelessWidget {
                           // controller.REBPrepaidReceipt(
                           //     that: this, trxId: 'REBPRPC32SJJDQI88690252');
                           // generatePdf();
+                        },
+                        style: ButtonStyle(
+                          padding: MaterialStateProperty.all(
+                              EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
+                          backgroundColor: MaterialStateColor.resolveWith(
+                              (states) => PrimaryColor),
+                          shape:
+                              MaterialStateProperty.all<RoundedRectangleBorder>(
+                            RoundedRectangleBorder(
+                              borderRadius: BorderRadiusSmall,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              : SizedBox.shrink(),
+        ]);
+  }
+
+  /// Get Polli Bidyut Post Paid Transaction Summary
+  Widget getREBPPostPaidSummary(TrnsController controller, payload) {
+    // if (payload != null && payload.containsKey('trxId'))
+    //   print("Summary payload: ${payload['trxId']}");
+    return Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          /// Details
+          Flexible(
+            flex: 1,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "to".tr + ": " + "REBPostpaid".tr,
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                      color: PrimaryColor),
+                ),
+                Text(
+                  "sms_account_number".tr +
+                      ": ${controller.customerNumberController.text}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                ),
+              ],
+            ),
+          ),
+
+          /// Button
+          payload != null && payload.containsKey('trxId')
+              ? Container(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      ElevatedButton(
+                        child: Text(
+                          'download_receipt'.tr.toUpperCase(),
+                          style: TextStyle(
+                              fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
+                        ),
+                        onPressed: () {
+                          controller.REBPostpaidReceipt(
+                              that: this, trxId: payload['trxId']);
                         },
                         style: ButtonStyle(
                           padding: MaterialStateProperty.all(

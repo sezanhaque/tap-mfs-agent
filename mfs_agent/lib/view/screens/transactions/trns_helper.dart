@@ -11,6 +11,7 @@ enum TrnsType {
   DESCOPrePaid,
   DESCOPostPaid,
   REBPrepaid,
+  REBPostpaid,
   B2BREFUND,
   MerchantPayment,
   NESCOPrepaid,

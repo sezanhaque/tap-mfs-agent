@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 enum APP_MODE { MOCK, STAGING, STAGING_02, PRODUCTION, UAT }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.PRODUCTION;
+  static const APP_MODE app_mode = APP_MODE.STAGING;
 
   static const String APP_NAME = 'trustaxiatapay Agent';
 
@@ -171,7 +171,8 @@ class AppConstants {
   static const String DESCOPrePaidSumbit = "/desco_prepaid";
   static const String NESCOPrePaidSumbit = "/nesco_prepaid";
   static const String DPDCPostPaidSumbit = "/dpdc_pay";
-  static const String DPDCPostPaidReceipt = "/dpdc_postpaid_details?transactionId=";
+  static const String DPDCPostPaidReceipt =
+      "/dpdc_postpaid_details?transactionId=";
   static const String DPDCPrepaidFetch = "/dpdc_prepaid_bill";
   static const String DPDCPrepaidSubmit = "/dpdc_prepaid_pay";
   static const String BPDBPRBillSubmit = "/bpdb_prepaid";
@@ -184,6 +185,9 @@ class AppConstants {
   static const String REBPrepaidPendingList = "/reb_pending_list";
   static const String REBPrepaidRetry = "/reb_prepaid_retry?transactionId=";
   static const String REBPrepaidReceipt = "/reb_details?transactionId=";
+  static const String REBPostpaidBill = "/reb_bill";
+  static const String REBPostpaidSubmit = "/reb_postpaid";
+  static const String REBPostpaidReceipt = "/rebpo_details?transactionId=";
   static const String StatementReceipt = "/receipt_get_details";
   static const String EKPAY_BILL = "/ekpay_bill";
   static const String EKPAY_PAYMENT = "/ekpay_payment";

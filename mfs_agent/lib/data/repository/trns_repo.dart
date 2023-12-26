@@ -307,7 +307,7 @@ class TrnsRepo {
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
-  Future<Response> dpdcPrepaidFetch({String customerNo, String amount}) async {
+  Future<Response> DPDCPrePaidFetch({String customerNo, String amount}) async {
     var body = {"customerNo": customerNo, "amount": amount};
     // var body = {"customerNo": "20230611", "amount": "100"};
 
@@ -316,6 +316,28 @@ class TrnsRepo {
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
 
     return await apiClient.postData(AppConstants.DPDCPrepaidFetch, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  Future<Response> DPDCPrePaidSubmit(
+      {String customerNo,
+      String billAmount,
+      String notificationNumber,
+      String transactionId,
+      String pin}) async {
+    var body = {
+      "customerNo": customerNo,
+      "billAmount": billAmount,
+      "notificationNumber": notificationNumber,
+      "billType": "DPDC",
+      "transactionId": transactionId,
+      "pin": pin
+    };
+
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.postData(AppConstants.DPDCPrepaidSubmit, body,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
@@ -607,8 +629,9 @@ class TrnsRepo {
     FromUserNumber = FromUserNumber == null ? phonenumber : FromUserNumber;
 
     var body = {
-      "FromUserNumber": 8801550703243,
-      "ToUserNumber": 8801622873320,
+      "FromUserNumber": "88" + phonenumber,
+      "ToUserNumber": ToUserNumber,
+      // "ToUserNumber": 8801622873320,
       "transactionType": TransactionType,
       "amount": Amount
     };
@@ -985,5 +1008,47 @@ class TrnsRepo {
         ),
       );
     }).toList();
+  }
+
+  // Fetch REB Postpaid Bill details
+  Future<Response> fetchREBPostpaidBill(
+      {String billerId, String notificationNumber}) async {
+    var body = {'billerId': billerId, "notificationNumber": notificationNumber};
+
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+
+    return await apiClient.postData(AppConstants.REBPostpaidBill, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  // Submit REB Postpaid
+  Future<Response> REBPostpaidSubmit(
+      {String billerId,
+      String transactionId,
+      String notificationNumber,
+      String pin}) async {
+    var body = {
+      "billerId": billerId,
+      "transactionId": transactionId,
+      "notificationNumber": notificationNumber,
+      "pin": pin
+    };
+
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.postData(AppConstants.REBPostpaidSubmit, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  /// Get REB Postpaid Receipt
+  Future<Response> REBPostpaidReceipt({String trxId}) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.getData(AppConstants.REBPostpaidReceipt + trxId,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 }

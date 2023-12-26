@@ -7,6 +7,7 @@ import 'package:agentapp/data/model/body/dpdc_postpaid_body.dart';
 import 'package:agentapp/data/model/response/bpdb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/dpdc_postpaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/nid_service_model.dart';
+import 'package:agentapp/data/model/response/reb_postpaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/reb_prepaid_service_model.dart';
 import 'package:agentapp/data/model/response/response_model.dart';
@@ -20,6 +21,7 @@ import 'package:agentapp/models/dpdc_fetch_model.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
 import 'package:agentapp/models/fees_and_commission_model.dart';
 import 'package:agentapp/models/merchant_model.dart';
+import 'package:agentapp/models/reb_postpaid_fetch_model.dart';
 import 'package:agentapp/models/utilityModel.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
@@ -56,6 +58,8 @@ class TrnsController extends GetxController implements GetxService {
   List<REBPrepaidServiceModel> _rebServices;
   REBPrepaidReceiptModel _rebPrepaidReceiptModel;
   REBPrepaidReceiptModel get rebPrepaidReceiptModel => rebPrepaidReceiptModel;
+  REBPOSTPAIDFETCHMODAL rebpostpaidfetchmodal;
+  REBPostpaidReceiptModel _rebPostpaidReceiptModel;
   List<UtilityModel> utilities = [];
   UtilityModel selectedUtility;
   CompanyModel selectedCompany;
@@ -204,6 +208,8 @@ class TrnsController extends GetxController implements GetxService {
     BPDBFeesAndCommission = null;
     feesAndCommissionModel = null;
     dpdcFetchModal = null;
+    rebpostpaidfetchmodal = null;
+    _rebPostpaidReceiptModel = null;
     // _rebServices = [];
   }
   //
@@ -236,12 +242,12 @@ class TrnsController extends GetxController implements GetxService {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.NIDFees.index)) {
       transactionType = 'NID';
-    } 
+    }
     // else if ((int.parse(Get.parameters['trnsType']) ==
     //     TrnsType.DPDCPostPaid.index)) {
     //   transactionType = 'DPDC';
     // }
-     else if ((int.parse(Get.parameters['trnsType']) ==
+    else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DPDCPrePaid.index)) {
       transactionType = 'DPDCPR';
     } else if ((int.parse(Get.parameters['trnsType']) ==
@@ -474,9 +480,11 @@ class TrnsController extends GetxController implements GetxService {
             : double.parse(amountTextController.text));
   }
 
-  Future<Response> getFeesAndCommission(code) {
+  Future<Response> getFeesAndCommission(String code, String ToUserNumber) {
     return trnsRepo.getFeesAndCommission(
-        ToUserNumber: recipientPhoneNumberController.text,
+        ToUserNumber: ToUserNumber.isEmpty
+            ? recipientPhoneNumberController.text
+            : ToUserNumber,
         TransactionType: code,
         Amount: amountTextController.text == ''
             ? null
@@ -487,11 +495,14 @@ class TrnsController extends GetxController implements GetxService {
   /// But for BPDB Prepaid, DPDC Postpaid for some backend reason we have to get fees & commission separately.
   /// So, here we are we are getting fees & commission and current balance and then
   /// checking if total fees is smaller than current balance or not.
-  void getFeesAndCommision(String code) async {
+  void getFeesAndCommision(String code, String ToUserNumber) async {
     isNextLoading = true;
     update();
 
-    var actions = [getFeesAndCommission(code), fetchCurrentBalance()];
+    var actions = [
+      getFeesAndCommission(code, ToUserNumber),
+      fetchCurrentBalance()
+    ];
 
     List<Response> responses = await Future.wait(actions);
 
@@ -506,7 +517,7 @@ class TrnsController extends GetxController implements GetxService {
       //   message = responses[1]?.body['message'];
       // else
       //   message = 'Something went wrong. Try later.';
-      
+
       showSnackBar(
           message: 'Something went wrong. Try later.',
           type: SnackbarType.Failed.index);
@@ -514,7 +525,7 @@ class TrnsController extends GetxController implements GetxService {
       setBalanceFromResponse(responses[1]);
 
       feesAndCommissionModel =
-          new FeesAndCommissionModel.fromJson(responses[0].body);
+          new FeesAndCommissionModel.fromJson(jsonDecode(responses[0].body));
 
       if (feesAndCommissionModel.totalAmount > walletBalance) {
         showSnackBar(
@@ -724,7 +735,7 @@ class TrnsController extends GetxController implements GetxService {
     } else if (trnsType == TrnsType.DPDCPostPaid.index) {
       dpdcPostpaidSubmit(that);
     } else if (trnsType == TrnsType.DPDCPrePaid.index) {
-      MockSubmit(that);
+      DPDCPrePaidSubmit(that);
     } else if (trnsType == TrnsType.REBPrepaid.index) {
       REBPrepaidSubmit(that);
     } else if (trnsType == TrnsType.MerchantPayment.index) {
@@ -739,6 +750,8 @@ class TrnsController extends GetxController implements GetxService {
       EkPaySubmit(that);
     } else if (trnsType == TrnsType.BPDBPR.index) {
       BPDBPRSubmit(that);
+    } else if (trnsType == TrnsType.REBPostpaid.index) {
+      REBPostpaidSubmit(that);
     }
   }
 
@@ -1091,10 +1104,43 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
-  Future<Response> dpdcPrepaidFetch() async {
-    return trnsRepo.dpdcPrepaidFetch(
+  Future<Response> DPDCPrePaidFetch() async {
+    return trnsRepo.DPDCPrePaidFetch(
         customerNo: customerNumberController.text,
         amount: amountTextController.text);
+  }
+
+  void DPDCPrePaidSubmit(TrnsSubmitScreen that) async {
+    // _isLoading = true;
+    that.getProcessingDialog();
+    update();
+
+    Response response = await trnsRepo.DPDCPrePaidSubmit(
+        customerNo: customerNumberController.text,
+        billAmount: amountTextController.text,
+        notificationNumber: recipientPhoneNumberController.text,
+        transactionId: dpdcFetchModal.transactionId,
+        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+
+    if (response.statusCode == 200) {
+      var trxId = getTrxID(response.body['message'].toString());
+
+      var payload = {'trxId': trxId, 'charge': 0};
+      Get.back();
+      that.getSuccessDialog(this, payload);
+      // showSuccessDialogWithoutInfo(desc, this);
+    } else if (response.statusCode == 400) {
+      Get.back();
+      that.getErrorDialog(this, response.body['message']);
+      // ErrorMessage = 'something_went_wrong'.tr;
+    } else {
+      Get.back();
+      that.getErrorDialog(this, 'something_went_wrong'.tr);
+    }
+
+    _isLoading = false;
+
+    update();
   }
 
   void b2bRefundSubmit(TrnsSubmitScreen that) async {
@@ -1433,6 +1479,29 @@ class TrnsController extends GetxController implements GetxService {
   //   generateReceiptPdf(pdfcontent);
   // }
 
+  /// Get DPDC Prepaid Receipt
+  void DPDCPrepaidReceipt({TrnsSubmitScreen that, String trxId}) async {
+    that.getProcessingDialog();
+    update();
+
+    // Response response = await trnsRepo.BPDBPRReceipt(trxId: trxId);
+    // if (response.statusCode == 200) {
+    //   Get.back();
+    //   ErrorMessage = '';
+    //   BPDBPRReceiptModel bpdbprReceiptModel =
+    //       BPDBPRReceiptModel.fromJson(response.body);
+
+    //   /// Using Generate PDF Function from Statement Controller
+    //   Get.find<StatementController>().generateBPDBPRPdf(bpdbprReceiptModel);
+    // } else {
+    //   Get.back();
+    //   var errorMessage = jsonDecode(response.body['message']);
+    //   that.getErrorDialog(this, '${errorMessage['message']}');
+    // }
+    _isLoading = false;
+    update();
+  }
+
   void merchantPaymentSubmit(TrnsSubmitScreen that) async {
     // _isLoading = true;
     that.getProcessingDialog();
@@ -1653,6 +1722,20 @@ class TrnsController extends GetxController implements GetxService {
             int.parse(Get.parameters['trnsType'])));
         // Get.toNamed(RouteHelper.getREBPrepaidRoute(
         //     int.parse(Get.parameters['trnsType'])));
+      }
+      // REB Postpaid Bill Fetch
+      else if (Get.parameters['trnsType'] ==
+          TrnsType.REBPostpaid.index.toString()) {
+        if (selectedBillUserType == BillUserType.Self.index) {
+          recipientPhoneNumberController.text = trnsRepo.getUserMobile();
+        }
+
+        fetchREBPostpaidBill(billerId: customerNumberController.text);
+
+        // to try demo data
+        // fetchREBPostpaidBill(billerId: customerNumberController.text).then(
+        //     (value) => Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+        //         int.parse(Get.parameters['trnsType']))));
       } else if (Get.parameters['trnsType'] ==
           TrnsType.MerchantPayment.index.toString()) {
         isNextLoading = true;
@@ -2327,5 +2410,131 @@ class TrnsController extends GetxController implements GetxService {
 
   Future<void> fetchBPDBBill() async {
     print(trnsRepo.fetchBPDBBill());
+  }
+
+  // Fetch REB Postpaid Bill details
+  Future<Response> fetchREBPostpaidBill({String billerId}) async {
+    isNextLoading = true;
+    update();
+
+    Response response = await trnsRepo.fetchREBPostpaidBill(
+        billerId: billerId,
+        notificationNumber: "88" + recipientPhoneNumberController.text);
+
+    if (response.statusCode != 200) {
+      String message = response.body.containsKey('message')
+          ? response.body['message']
+          : 'something_went_wrong'.tr;
+      showModalErrorMessage(message);
+    } else if (response.statusCode == 200) {
+      rebpostpaidfetchmodal = new REBPOSTPAIDFETCHMODAL.fromJson(response.body);
+
+      if (rebpostpaidfetchmodal.responseType == "success") {
+        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType'])));
+
+        // print("REB Post paid bill: ${rebpostpaidfetchmodal.billAmount}");
+        // print("REB Post paid payload: ${rebpostpaidfetchmodal.payload}");
+        // print("REB Post paid date: ${rebpostpaidfetchmodal.date}");
+      } else if (rebpostpaidfetchmodal.responseType == "info") {
+        showMessageDialog(
+            isDismissible: true,
+            isError: false,
+            bodyContent: Column(
+              children: [
+                Text(
+                  'bill_already_paid'.tr,
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                      color: PrimaryColor),
+                )
+              ],
+            ),
+            bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+            footerBgColor: PrimaryColor,
+            footerContent: Text(
+              'home'.tr,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+            ),
+            onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+            footerWidgetOnTap: () =>
+                Get.offAllNamed(RouteHelper.getDashboardRoute()));
+      } else if (rebpostpaidfetchmodal.responseType == "error") {
+        showModalErrorMessage(rebpostpaidfetchmodal.responseMessage);
+      }
+      print("REB Post paid response: ${rebpostpaidfetchmodal.responseMessage}");
+    }
+    isNextLoading = false;
+    update();
+
+    return response;
+  }
+
+  // Submit REB Postpaid
+
+  void REBPostpaidSubmit(TrnsSubmitScreen that) async {
+    // _isLoading = true;
+    that.getProcessingDialog();
+    update();
+
+    Response response = await trnsRepo.REBPostpaidSubmit(
+        billerId: rebpostpaidfetchmodal.billerCode,
+        transactionId: rebpostpaidfetchmodal.transactionId,
+        notificationNumber: "88" + recipientPhoneNumberController.text,
+        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+
+    if (response.statusCode == 200) {
+      print("REB Postpaid Submit: ${response.body}");
+
+      if (response.body['responseType'] == 'error') {
+        Get.back();
+        that.getErrorDialog(this, response.body['responseMessage']);
+      } else if (response.body['responseType'] == 'success') {
+        var trxId = response.body['transactionId'].toString();
+
+        var payload = {'trxId': trxId, 'charge': 0};
+        Get.back();
+        that.getSuccessDialog(this, payload);
+      }
+    } else if (response.statusCode == 400) {
+      Get.back();
+      that.getErrorDialog(
+          this,
+          response.body.containsKey('message')
+              ? response.body['message']
+              : 'something_went_wrong'.tr);
+    } else {
+      Get.back();
+      that.getErrorDialog(this, 'something_went_wrong'.tr);
+    }
+
+    _isLoading = false;
+
+    update();
+  }
+
+  /// Get REB Postpaid Receipt
+  void REBPostpaidReceipt({TrnsSubmitScreen that, String trxId}) async {
+    that.getProcessingDialog();
+    update();
+
+    Response response = await trnsRepo.REBPostpaidReceipt(trxId: trxId);
+    if (response.statusCode == 200) {
+      Get.back();
+      ErrorMessage = '';
+      _rebPostpaidReceiptModel =
+          REBPostpaidReceiptModel.fromJson(response.body);
+
+      /// Using Generate PDF Function from Statement Controller
+      Get.find<StatementController>()
+          .generateREBPostpaidPdf(_rebPostpaidReceiptModel);
+    } else {
+      Get.back();
+      var errorMessage = jsonDecode(response.body['message']);
+      that.getErrorDialog(this, '${errorMessage['message']}');
+    }
+    _isLoading = false;
+    update();
   }
 }
