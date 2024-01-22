@@ -1,4 +1,5 @@
 import 'package:agentapp/controller/trns_controller.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
@@ -23,6 +24,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class TrnsPayInfoInputScreen extends StatelessWidget {
   List<Widget> nidHeaderInfo() => [
@@ -349,9 +351,19 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             height: 163,
             child: GestureDetector(
                 onTap: () async {
-                  controller.recipientPhoneNumberController.text =
-                      await Get.to(QrReaderScreen());
-                  controller.update();
+                  final cameraPermission = Permission.camera;
+                  var scanQR = () async {
+                    controller.recipientPhoneNumberController.text =
+                        await Get.to(QrReaderScreen());
+                    controller.update();
+                  };
+
+                  if (await cameraPermission.status.isDenied ||
+                      await cameraPermission.status.isPermanentlyDenied) {
+                    getCameraDisclosure(onAccept: scanQR);
+                  } else {
+                    scanQR();
+                  }
                 },
                 child: SvgPicture.asset(
                   ImageConstants.scan_qr,
@@ -1404,37 +1416,74 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                 onTap: () async {
                   controller.recipientPhoneNumberController.text = "";
                   controller.merchantNameController.text = "";
+                  final cameraPermission = Permission.camera;
 
-                  await Get.to(QrReaderScreen()).then((link) async {
-                    print("Link: $link");
-                    if (link.contains(AppConstants.APP_DOMAIN)) {
-                      await controller
-                          .fetchMerchant(link: link)
-                          .then((isFetched) {
-                        if (isFetched) {
-                          Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-                              int.parse(Get.parameters['trnsType'])));
+                  if (await cameraPermission.status.isDenied ||
+                      await cameraPermission.status.isPermanentlyDenied) {
+                    getCameraDisclosure(onAccept: () async {
+                      await Get.to(QrReaderScreen()).then((link) async {
+                        print("Link: $link");
+                        if (link.contains(AppConstants.APP_DOMAIN)) {
+                          await controller
+                              .fetchMerchant(link: link)
+                              .then((isFetched) {
+                            if (isFetched) {
+                              Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+                                  int.parse(Get.parameters['trnsType'])));
+                            }
+                          });
+                        } else {
+                          showMessageDialog(
+                              isError: true,
+                              isDismissible: true,
+                              onClose: () {},
+                              bodyContent: Text("Please scan a valid QR code",
+                                  textAlign: TextAlign.center),
+                              footerContent: Text(
+                                'back'.tr,
+                                style: TextStyle(
+                                    fontSize: Dimensions.FONT_SIZE_LARGE,
+                                    color: BtnTextColor),
+                              ),
+                              footerBgColor: ErrorColor,
+                              footerWidgetOnTap: () {
+                                Get.back();
+                              });
                         }
                       });
-                    } else {
-                      showMessageDialog(
-                          isError: true,
-                          isDismissible: true,
-                          onClose: () {},
-                          bodyContent: Text("Please scan a valid QR code",
-                              textAlign: TextAlign.center),
-                          footerContent: Text(
-                            'back'.tr,
-                            style: TextStyle(
-                                fontSize: Dimensions.FONT_SIZE_LARGE,
-                                color: BtnTextColor),
-                          ),
-                          footerBgColor: ErrorColor,
-                          footerWidgetOnTap: () {
-                            Get.back();
-                          });
-                    }
-                  });
+                    });
+                  } else {
+                    await Get.to(QrReaderScreen()).then((link) async {
+                      print("Link: $link");
+                      if (link.contains(AppConstants.APP_DOMAIN)) {
+                        await controller
+                            .fetchMerchant(link: link)
+                            .then((isFetched) {
+                          if (isFetched) {
+                            Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+                                int.parse(Get.parameters['trnsType'])));
+                          }
+                        });
+                      } else {
+                        showMessageDialog(
+                            isError: true,
+                            isDismissible: true,
+                            onClose: () {},
+                            bodyContent: Text("Please scan a valid QR code",
+                                textAlign: TextAlign.center),
+                            footerContent: Text(
+                              'back'.tr,
+                              style: TextStyle(
+                                  fontSize: Dimensions.FONT_SIZE_LARGE,
+                                  color: BtnTextColor),
+                            ),
+                            footerBgColor: ErrorColor,
+                            footerWidgetOnTap: () {
+                              Get.back();
+                            });
+                      }
+                    });
+                  }
                 },
                 child: SvgPicture.asset(
                   ImageConstants.scan_qr,
