@@ -49,6 +49,7 @@ dependencies:
   root: ^2.0.2
   sms_user_consent: ^0.1.0
   flutter_broadcasts: ^0.3.0
+  permission_handler: ^9.0.2
 
 dev_dependencies:
   flutter_test:

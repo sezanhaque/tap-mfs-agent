@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:agentapp/controller/registration_controller.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
@@ -16,6 +17,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:image/image.dart' as img;
+import 'package:permission_handler/permission_handler.dart';
 
 class RegNidCameraScreen extends StatefulWidget {
   RegNidCameraScreen({Key key, this.imageType}) : super(key: key);
@@ -204,8 +206,20 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
                                 () => regController.isCameraInProcess.value
                                     ? CircularProgressIndicator()
                                     : GestureDetector(
-                                        onTap: () {
-                                          captureImage(regController);
+                                        onTap: () async {
+                                          final cameraPermission =
+                                              Permission.camera;
+
+                                          if (await cameraPermission
+                                                  .status.isDenied ||
+                                              await cameraPermission
+                                                  .status.isPermanentlyDenied) {
+                                            getCameraDisclosure(
+                                                onAccept: captureImage(
+                                                    regController));
+                                          } else {
+                                            captureImage(regController);
+                                          }
                                         },
                                         child: Container(
                                           height:

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:agentapp/controller/registration_controller.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
@@ -18,6 +19,7 @@ import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:image/image.dart' as img;
 import 'package:image/image.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class RegSelfieCameraScreen extends StatefulWidget {
   RegSelfieCameraScreen({Key key}) : super(key: key);
@@ -162,8 +164,20 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
                               () => regController.isCameraInProcess.value
                                   ? CircularProgressIndicator()
                                   : GestureDetector(
-                                      onTap: () {
-                                        captureImage(regController);
+                                      onTap: () async {
+                                        final cameraPermission =
+                                            Permission.camera;
+
+                                        if (await cameraPermission
+                                                .status.isDenied ||
+                                            await cameraPermission
+                                                .status.isPermanentlyDenied) {
+                                          getCameraDisclosure(
+                                              onAccept:
+                                                  captureImage(regController));
+                                        } else {
+                                          captureImage(regController);
+                                        }
                                       },
                                       child: Container(
                                         height:

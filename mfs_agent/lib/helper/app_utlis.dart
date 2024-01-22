@@ -10,11 +10,15 @@ import 'package:agentapp/data/model/response/statement_receipt_data_model.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/app_constants.dart';
+import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
+import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
@@ -22,6 +26,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:root/root.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'colors_utils.dart';
 
@@ -1958,4 +1963,139 @@ String enumToString<T>({T enumValue}) {
     return enumValue.toString().split('.').last;
   else
     return '';
+}
+
+/// Generate a disclosure pop-up
+void getCameraDisclosure({var onAccept}) {
+  Get.dialog(
+      WillPopScope(
+        onWillPop: () {},
+        child: AppDialog(
+          isDismissible: false,
+          child: (Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "It is important that you understand what information app collets and uses.",
+              ),
+              SpaceVerticalSmall(),
+              Text(
+                "Camera:",
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              Text(
+                "App uses camera to scan QR Code and take photo of NID / Selfie.",
+              ),
+              SpaceVerticalSmall(),
+              Text(
+                "Important: Please be assure that app does not collect or share any of your personal or sensitive data.",
+                textAlign: TextAlign.left,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+              MyCheckBox(
+                listTileCheckBox: false,
+                onAccept: onAccept,
+              ),
+            ],
+          )),
+        ),
+      ),
+      barrierDismissible: false);
+}
+
+class MyCheckBox extends StatefulWidget {
+  MyCheckBox({Key key, this.listTileCheckBox, this.onAccept}) : super(key: key);
+
+  //To access this variable we use widget. in state class below
+  bool listTileCheckBox;
+  var onAccept;
+
+  @override
+  State<MyCheckBox> createState() => _MyCheckBoxState();
+}
+
+/// Launch URL
+void launchURL({String url}) async =>
+    await canLaunch(url) ? await launch(url) : throw 'Could not launch $url';
+
+class _MyCheckBoxState extends State<MyCheckBox> {
+  @override
+  bool isTermsChecked = false;
+  Widget build(BuildContext context) {
+    return Align(
+      //Use Align so that our Container does not get all width as it happens in ListView
+      alignment: Alignment.centerLeft,
+      child: Column(
+        children: [
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Checkbox(
+                checkColor: Colors.white,
+                value: widget.listTileCheckBox,
+                onChanged: (val) {
+                  setState(() => widget.listTileCheckBox = val);
+                },
+              ),
+              SpaceVerticalSmall(),
+              Flexible(
+                child: Text(
+                    "By Continuing you agree to our Privacy Policy and Terms of service."),
+              ),
+            ],
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              ElevatedButton(
+                child: Text(
+                  "Decline",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
+                ),
+                onPressed: () {
+                  Get.back();
+                },
+                style: ButtonStyle(
+                  padding: MaterialStateProperty.all(
+                      EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
+                  backgroundColor:
+                      MaterialStateColor.resolveWith((states) => RadiusColor),
+                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                    RoundedRectangleBorder(
+                      borderRadius: BorderRadiusSmall,
+                    ),
+                  ),
+                ),
+              ),
+              SpaceHorizontalSmall(),
+              ElevatedButton(
+                child: Text(
+                  "Accept",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
+                ),
+                onPressed: widget.listTileCheckBox
+                    ? () {
+                        widget.onAccept();
+                      }
+                    : null,
+                style: ButtonStyle(
+                  padding: MaterialStateProperty.all(
+                      EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
+                  backgroundColor:
+                      MaterialStateColor.resolveWith((states) => PrimaryColor),
+                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                    RoundedRectangleBorder(
+                      borderRadius: BorderRadiusSmall,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          )
+        ],
+      ),
+    );
+  }
 }
