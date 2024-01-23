@@ -3,7 +3,7 @@ import 'package:agentapp/data/model/response/language_model.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:get/get.dart';
 
-enum APP_MODE { MOCK, STAGING, STAGING_02, PRODUCTION, UAT }
+enum APP_MODE { MOCK, STAGING, STAGING_01, PRODUCTION, UAT }
 
 class AppConstants {
   static const APP_MODE app_mode = APP_MODE.STAGING;
@@ -13,9 +13,9 @@ class AppConstants {
   static String BASE_URL = app_mode == APP_MODE.MOCK
       ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
       : app_mode == APP_MODE.STAGING
-          ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING"
-          : app_mode == APP_MODE.STAGING_02
-              ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.2-TESTING"
+          ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.4-TESTING"
+          : app_mode == APP_MODE.STAGING_01
+              ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING"
               : app_mode == APP_MODE.UAT
                   ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
                   : "https://api.bdkepler.com/agent_middleware-0.0.4-RELEASE";
@@ -175,6 +175,7 @@ class AppConstants {
       "/dpdc_postpaid_details?transactionId=";
   static const String DPDCPrepaidFetch = "/dpdc_prepaid_bill";
   static const String DPDCPrepaidSubmit = "/dpdc_prepaid_pay";
+  static const String DPDCPrepaidReceipt = "/dpdcpr_details?transactionId=";
   static const String BPDBPRBillSubmit = "/bpdb_prepaid";
   static const String BPDBPRReceipt = "/bpdb_details?transactionId=";
   static const String NESCOPrepaidBillCheck = "/nesco_prepaid_bill";

@@ -70,6 +70,15 @@ class StatementRepo {
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
+  /// Get DPDC Prepaid Receipt
+  Future<Response> DPDCPrepaidReceipt({String trxId}) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.getData(AppConstants.DPDCPrepaidReceipt + trxId,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
   /// Get Statement Receipt
   Future<Response> StatementReceipt({String code, String txCode}) async {
     String token = sharedPreferences.getString(AppConstants.TOKEN);

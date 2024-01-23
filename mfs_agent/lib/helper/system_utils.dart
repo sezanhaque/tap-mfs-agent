@@ -29,6 +29,7 @@ List<String> ImplementedBills = [
 
 List<String> implementedPDFStatement = [
   "DPDC Postpaid",
+  "DPDC Prepaid",
   "BPDB Prepaid",
   "BPDBPR",
   "Palli Bidyut Prepaid",

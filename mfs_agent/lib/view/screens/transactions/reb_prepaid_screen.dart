@@ -78,7 +78,7 @@ class REBPrepaidScreen extends StatelessWidget {
                       style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                     ),
                     Text(
-                      "${element.transactionId}",
+                      "${element.grossAmount}",
                       style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                     ),
                     Text(
@@ -101,8 +101,7 @@ class REBPrepaidScreen extends StatelessWidget {
                               TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                         ),
                         onPressed: () {
-                          controller.REBPrepaidRetry(
-                              this, element.transactionId);
+                          controller.REBPrepaidRetry(this, element.grossAmount);
                         },
                         style: ButtonStyle(
                           backgroundColor: MaterialStateColor.resolveWith(
