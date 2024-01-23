@@ -2498,7 +2498,7 @@ String enumToString<T>({T enumValue}) {
 }
 
 /// Generate a disclosure pop-up
-void getCameraDisclosure({var onAccept}) {
+void getCameraDisclosure({var onAccept, int onDecline = 1}) {
   Get.dialog(
       WillPopScope(
         onWillPop: () {},
@@ -2529,6 +2529,7 @@ void getCameraDisclosure({var onAccept}) {
               MyCheckBox(
                 listTileCheckBox: false,
                 onAccept: onAccept,
+                onDecline: onDecline,
               ),
             ],
           )),
@@ -2538,11 +2539,13 @@ void getCameraDisclosure({var onAccept}) {
 }
 
 class MyCheckBox extends StatefulWidget {
-  MyCheckBox({Key key, this.listTileCheckBox, this.onAccept}) : super(key: key);
+  MyCheckBox({Key key, this.listTileCheckBox, this.onAccept, this.onDecline})
+      : super(key: key);
 
   //To access this variable we use widget. in state class below
   bool listTileCheckBox;
   var onAccept;
+  int onDecline;
 
   @override
   State<MyCheckBox> createState() => _MyCheckBoxState();
@@ -2587,7 +2590,7 @@ class _MyCheckBoxState extends State<MyCheckBox> {
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
                 ),
                 onPressed: () {
-                  Get.back();
+                  Get.close(widget.onDecline);
                 },
                 style: ButtonStyle(
                   padding: MaterialStateProperty.all(

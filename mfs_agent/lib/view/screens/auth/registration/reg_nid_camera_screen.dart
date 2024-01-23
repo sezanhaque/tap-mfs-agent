@@ -52,9 +52,28 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
 
   @override
   void initState() {
-    widget.cameras = Get.find<RegistrationController>().cameras;
-    initializeCamera(selectedCamera);
-    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await checkCameraPermission().then((_) {
+        super.initState();
+      });
+    });
+  }
+
+  Future<void> checkCameraPermission() async {
+    final cameraPermission = Permission.camera;
+
+    if (await cameraPermission.status.isDenied ||
+        await cameraPermission.status.isPermanentlyDenied) {
+      getCameraDisclosure(
+          onAccept: () {
+            widget.cameras = Get.find<RegistrationController>().cameras;
+            initializeCamera(selectedCamera);
+          },
+          onDecline: 2);
+    } else {
+      widget.cameras = Get.find<RegistrationController>().cameras;
+      initializeCamera(selectedCamera);
+    }
   }
 
   @override
@@ -207,19 +226,7 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
                                     ? CircularProgressIndicator()
                                     : GestureDetector(
                                         onTap: () async {
-                                          final cameraPermission =
-                                              Permission.camera;
-
-                                          if (await cameraPermission
-                                                  .status.isDenied ||
-                                              await cameraPermission
-                                                  .status.isPermanentlyDenied) {
-                                            getCameraDisclosure(
-                                                onAccept: captureImage(
-                                                    regController));
-                                          } else {
-                                            captureImage(regController);
-                                          }
+                                          captureImage(regController);
                                         },
                                         child: Container(
                                           height:
