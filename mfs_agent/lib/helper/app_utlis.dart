@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:agentapp/data/model/response/bpdb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/deviceInfo.dart';
 import 'package:agentapp/data/model/response/dpdc_postpaid_receipt_model.dart';
+import 'package:agentapp/data/model/response/dpdc_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/reb_postpaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/statement_receipt_data_model.dart';
@@ -50,7 +51,8 @@ generateReceiptPdf(pw.Widget content, Map statementDetails) async {
     logo = pw.MemoryImage(
       (await rootBundle.load(ImageConstants.REB_LOGO)).buffer.asUint8List(),
     );
-  } else if (statementDetails['code'] == "DPDCPO") {
+  } else if (statementDetails['code'] == "DPDCPO" ||
+      statementDetails['code'] == "DPDCPR") {
     logo = pw.MemoryImage(
       (await rootBundle.load(ImageConstants.DPDC_LOGO)).buffer.asUint8List(),
     );
@@ -1378,6 +1380,536 @@ pw.Widget DPDCPostpaidReceiptPDF(DPDCPostPaidReceiptModel model) {
   );
 }
 
+/// Get DPDC Prepaid PDF Widget
+pw.Widget DPDCPrepaidReceiptPDF(DPDCPrePaidReceiptModel model) {
+  return pw.Padding(
+    padding: pw.EdgeInsets.only(
+        left: AppLeftPadding, right: AppRightPadding, top: 50),
+    child: pw.Column(
+      mainAxisAlignment: pw.MainAxisAlignment.start,
+      crossAxisAlignment: pw.CrossAxisAlignment.start,
+      children: [
+        /// Billing Information
+        pw.Column(
+          children: [
+            pw.Container(
+              padding: pw.EdgeInsets.only(left: 10),
+              alignment: pw.Alignment(-1, 0),
+              child: pw.Text(
+                "Billing Information",
+                textAlign: pw.TextAlign.left,
+                style: pw.TextStyle(
+                  fontSize: 70,
+                  color: PdfColor.fromInt(COLOR_INPUT_TEXT.value),
+                ),
+              ),
+            ),
+            pw.SizedBox(height: 30),
+            pw.Container(
+              height: 2,
+              color: PdfColor.fromInt(SubTextColor.value),
+            ),
+          ],
+        ),
+        pw.SizedBox(height: 40),
+        pw.Container(
+          width: (SizeConfig.screenWidth * 5),
+          decoration: pw.BoxDecoration(
+            color: PdfColor.fromInt(COLOR_INPUT_TEXT_BACKGROUND.value),
+            border: pw.Border.all(
+              width: 1,
+              color: PdfColor.fromInt(TextFieldBorderColor.value),
+            ),
+            borderRadius: pw.BorderRadius.circular(40),
+          ),
+          child: pw.Padding(
+            padding: const pw.EdgeInsets.only(
+                top: 30.0, bottom: 30.0, left: 30.0, right: 30.0),
+            child: pw.Row(
+              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: pw.CrossAxisAlignment.center,
+              children: [
+                /// Details
+                pw.Expanded(
+                  flex: 50,
+                  child: pw.Container(
+                    // color: Colors.red,
+                    child: pw.Column(
+                      mainAxisAlignment: pw.MainAxisAlignment.center,
+                      crossAxisAlignment: pw.CrossAxisAlignment.start,
+                      children: [
+                        pw.Text(
+                          "Organization Name",
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(
+                                REBPrepaidReceiptHeaderTextColor),
+                          ),
+                        ),
+                        pw.SizedBox(height: 8),
+                        pw.Text(
+                          "Customer No",
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(
+                                REBPrepaidReceiptHeaderTextColor),
+                          ),
+                        ),
+                        pw.SizedBox(height: 8),
+                        pw.Text(
+                          "Meter Number",
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(
+                                REBPrepaidReceiptHeaderTextColor),
+                          ),
+                        ),
+                        pw.SizedBox(height: 8),
+                        pw.Text(
+                          "Customer Name",
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(
+                                REBPrepaidReceiptHeaderTextColor),
+                          ),
+                        ),
+                        pw.SizedBox(height: 8),
+                        pw.Text(
+                          "Total Bill Amount",
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(
+                                REBPrepaidReceiptHeaderTextColor),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                pw.Expanded(
+                    flex: 50,
+                    child: pw.Container(
+                      // color: Colors.blue,
+                      child: pw.Column(
+                        mainAxisAlignment: pw.MainAxisAlignment.center,
+                        crossAxisAlignment: pw.CrossAxisAlignment.start,
+                        children: [
+                          pw.Text(
+                            model.organizationName,
+                            style: pw.TextStyle(
+                              fontSize: 40,
+                              color: PdfColor.fromInt(SubTextColor.value),
+                            ),
+                          ),
+                          pw.SizedBox(height: 8),
+                          pw.Text(
+                            model.customerNo,
+                            style: pw.TextStyle(
+                              fontSize: 40,
+                              color: PdfColor.fromInt(SubTextColor.value),
+                            ),
+                          ),
+                          pw.SizedBox(height: 8),
+                          pw.Text(
+                            model.meterNumber,
+                            style: pw.TextStyle(
+                              fontSize: 40,
+                              color: PdfColor.fromInt(SubTextColor.value),
+                            ),
+                          ),
+                          pw.SizedBox(height: 8),
+                          pw.Text(
+                            model.customerName,
+                            style: pw.TextStyle(
+                              fontSize: 40,
+                              color: PdfColor.fromInt(SubTextColor.value),
+                            ),
+                          ),
+                          pw.SizedBox(height: 8),
+                          pw.Text(
+                            model.totalBillAmount,
+                            style: pw.TextStyle(
+                              fontSize: 40,
+                              color: PdfColor.fromInt(SubTextColor.value),
+                            ),
+                          ),
+                        ],
+                      ),
+                    )),
+              ],
+            ),
+          ),
+        ),
+
+        /// Electricity Cost Breakdown
+        pw.SizedBox(height: 70),
+        pw.Column(
+          children: [
+            pw.Container(
+              padding: pw.EdgeInsets.only(left: 10),
+              alignment: pw.Alignment(-1, 0),
+              child: pw.Text(
+                "Electricity Cost Breakdown",
+                textAlign: pw.TextAlign.left,
+                style: pw.TextStyle(
+                  fontSize: 70,
+                  color: PdfColor.fromInt(COLOR_INPUT_TEXT.value),
+                ),
+              ),
+            ),
+            pw.SizedBox(height: 30),
+            pw.Container(
+              height: 2,
+              color: PdfColor.fromInt(SubTextColor.value),
+            ),
+          ],
+        ),
+        pw.SizedBox(height: 40),
+        pw.Container(
+          width: (SizeConfig.screenWidth * 5),
+          decoration: pw.BoxDecoration(
+            color: PdfColor.fromInt(COLOR_INPUT_TEXT_BACKGROUND.value),
+            border: pw.Border.all(
+              width: 1,
+              color: PdfColor.fromInt(TextFieldBorderColor.value),
+            ),
+            borderRadius: pw.BorderRadius.circular(40),
+          ),
+          child: pw.Padding(
+            padding: const pw.EdgeInsets.only(
+                top: 30.0, bottom: 30.0, left: 30.0, right: 30.0),
+            child: pw.Row(
+              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: pw.CrossAxisAlignment.center,
+              children: [
+                /// Details
+                pw.Expanded(
+                  flex: 50,
+                  child: pw.Column(
+                    mainAxisAlignment: pw.MainAxisAlignment.center,
+                    crossAxisAlignment: pw.CrossAxisAlignment.start,
+                    children: [
+                      pw.Text(
+                        "Energy Cost",
+                        style: pw.TextStyle(
+                          fontSize: 40,
+                          color: PdfColor.fromInt(
+                              REBPrepaidReceiptHeaderTextColor),
+                        ),
+                      ),
+                      pw.SizedBox(height: 8),
+                      pw.Text(
+                        "Demand Charge",
+                        style: pw.TextStyle(
+                          fontSize: 40,
+                          color: PdfColor.fromInt(
+                              REBPrepaidReceiptHeaderTextColor),
+                        ),
+                      ),
+                      pw.SizedBox(height: 8),
+                      pw.Text(
+                        "Meter Rent",
+                        style: pw.TextStyle(
+                          fontSize: 40,
+                          color: PdfColor.fromInt(
+                              REBPrepaidReceiptHeaderTextColor),
+                        ),
+                      ),
+                      pw.SizedBox(height: 8),
+                      pw.Text(
+                        "Rebate (1%)",
+                        style: pw.TextStyle(
+                          fontSize: 40,
+                          color: PdfColor.fromInt(
+                              REBPrepaidReceiptHeaderTextColor),
+                        ),
+                      ),
+                      pw.SizedBox(height: 8),
+                      pw.Text(
+                        "VAT (4%)",
+                        style: pw.TextStyle(
+                          fontSize: 40,
+                          color: PdfColor.fromInt(
+                              REBPrepaidReceiptHeaderTextColor),
+                        ),
+                      ),
+                      pw.SizedBox(height: 8),
+                      pw.Text(
+                        "Paid Debt.",
+                        style: pw.TextStyle(
+                          fontSize: 40,
+                          color: PdfColor.fromInt(
+                              REBPrepaidReceiptHeaderTextColor),
+                        ),
+                      ),
+                      pw.SizedBox(height: 8),
+                      pw.Text(
+                        "Gross Amount",
+                        style: pw.TextStyle(
+                          fontSize: 40,
+                          color: PdfColor.fromInt(
+                              REBPrepaidReceiptHeaderTextColor),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                pw.Expanded(
+                    flex: 50,
+                    child: pw.Column(
+                      mainAxisAlignment: pw.MainAxisAlignment.center,
+                      crossAxisAlignment: pw.CrossAxisAlignment.start,
+                      children: [
+                        pw.Text(
+                          model.energyCost,
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(SubTextColor.value),
+                          ),
+                        ),
+                        pw.SizedBox(height: 8),
+                        pw.Text(
+                          model.demandCharge,
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(SubTextColor.value),
+                          ),
+                        ),
+                        pw.SizedBox(height: 8),
+                        pw.Text(
+                          model.meterRent,
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(SubTextColor.value),
+                          ),
+                        ),
+                        pw.SizedBox(height: 8),
+                        pw.Text(
+                          model.rebate,
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(SubTextColor.value),
+                          ),
+                        ),
+                        pw.SizedBox(height: 8),
+                        pw.Text(
+                          model.vat,
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(SubTextColor.value),
+                          ),
+                        ),
+                        pw.SizedBox(height: 8),
+                        pw.Text(
+                          model.paidDebt,
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(SubTextColor.value),
+                          ),
+                        ),
+                        pw.SizedBox(height: 8),
+                        pw.Text(
+                          model.grossAmount,
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(SubTextColor.value),
+                          ),
+                        ),
+                      ],
+                    )),
+              ],
+            ),
+          ),
+        ),
+
+        /// Payment Details
+        pw.SizedBox(height: 70),
+        pw.Column(
+          children: [
+            pw.Container(
+              padding: pw.EdgeInsets.only(left: 10),
+              alignment: pw.Alignment(-1, 0),
+              child: pw.Text(
+                "Payment Information",
+                textAlign: pw.TextAlign.left,
+                style: pw.TextStyle(
+                  fontSize: 70,
+                  color: PdfColor.fromInt(COLOR_INPUT_TEXT.value),
+                ),
+              ),
+            ),
+            pw.SizedBox(height: 30),
+            pw.Container(
+              height: 2,
+              color: PdfColor.fromInt(SubTextColor.value),
+            ),
+          ],
+        ),
+        pw.SizedBox(height: 40),
+        pw.Container(
+          width: (SizeConfig.screenWidth * 5),
+          decoration: pw.BoxDecoration(
+            color: PdfColor.fromInt(COLOR_INPUT_TEXT_BACKGROUND.value),
+            border: pw.Border.all(
+              width: 1,
+              color: PdfColor.fromInt(TextFieldBorderColor.value),
+            ),
+            borderRadius: pw.BorderRadius.circular(40),
+          ),
+          child: pw.Padding(
+            padding: const pw.EdgeInsets.only(
+                top: 30.0, bottom: 30.0, left: 30.0, right: 30.0),
+            child: pw.Row(
+              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: pw.CrossAxisAlignment.center,
+              children: [
+                /// Details
+                pw.Expanded(
+                  flex: 50,
+                  child: pw.Column(
+                    mainAxisAlignment: pw.MainAxisAlignment.center,
+                    crossAxisAlignment: pw.CrossAxisAlignment.start,
+                    children: [
+                      pw.Text(
+                        "Paid Amount",
+                        style: pw.TextStyle(
+                          fontSize: 40,
+                          color: PdfColor.fromInt(
+                              REBPrepaidReceiptHeaderTextColor),
+                        ),
+                      ),
+                      pw.SizedBox(height: 8),
+                      pw.Text(
+                        "Service Charge",
+                        style: pw.TextStyle(
+                          fontSize: 40,
+                          color: PdfColor.fromInt(
+                              REBPrepaidReceiptHeaderTextColor),
+                        ),
+                      ),
+                      pw.SizedBox(height: 8),
+                      pw.Text(
+                        "Payment Date",
+                        style: pw.TextStyle(
+                          fontSize: 40,
+                          color: PdfColor.fromInt(
+                              REBPrepaidReceiptHeaderTextColor),
+                        ),
+                      ),
+                      pw.SizedBox(height: 8),
+                      pw.Text(
+                        "tap Account",
+                        style: pw.TextStyle(
+                          fontSize: 40,
+                          color: PdfColor.fromInt(
+                              REBPrepaidReceiptHeaderTextColor),
+                        ),
+                      ),
+                      pw.SizedBox(height: 8),
+                      pw.Text(
+                        "Transaction ID",
+                        style: pw.TextStyle(
+                          fontSize: 40,
+                          color: PdfColor.fromInt(
+                              REBPrepaidReceiptHeaderTextColor),
+                        ),
+                      ),
+                      pw.SizedBox(height: 8),
+                      pw.Text(
+                        "Token Number",
+                        style: pw.TextStyle(
+                          fontSize: 40,
+                          color: PdfColor.fromInt(
+                              REBPrepaidReceiptHeaderTextColor),
+                        ),
+                      ),
+                      pw.SizedBox(height: 8),
+                      pw.Text(
+                        "Sequence Number",
+                        style: pw.TextStyle(
+                          fontSize: 40,
+                          color: PdfColor.fromInt(
+                              REBPrepaidReceiptHeaderTextColor),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                pw.Expanded(
+                    flex: 50,
+                    child: pw.Column(
+                      mainAxisAlignment: pw.MainAxisAlignment.center,
+                      crossAxisAlignment: pw.CrossAxisAlignment.start,
+                      children: [
+                        pw.Text(
+                          model.paidAmount,
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(SubTextColor.value),
+                          ),
+                        ),
+                        pw.SizedBox(height: 8),
+                        pw.Text(
+                          model.serviceCharge,
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(SubTextColor.value),
+                          ),
+                        ),
+                        pw.SizedBox(height: 8),
+                        pw.Text(
+                          model.paymentDate,
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(SubTextColor.value),
+                          ),
+                        ),
+                        pw.SizedBox(height: 8),
+                        pw.Text(
+                          model.tapAccountNumber,
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(SubTextColor.value),
+                          ),
+                        ),
+                        pw.SizedBox(height: 8),
+                        pw.Text(
+                          model.transactionId,
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(SubTextColor.value),
+                          ),
+                        ),
+                        pw.SizedBox(height: 8),
+                        pw.Text(
+                          model.token,
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(SubTextColor.value),
+                          ),
+                        ),
+                        pw.SizedBox(height: 8),
+                        pw.Text(
+                          model.sequenceNumber,
+                          style: pw.TextStyle(
+                            fontSize: 40,
+                            color: PdfColor.fromInt(SubTextColor.value),
+                          ),
+                        ),
+                      ],
+                    )),
+              ],
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
 /// Get BPDB Prepaid PDF Widget
 pw.Widget BPDBPRReceiptPDF(BPDBPRReceiptModel model) {
   bool tokenContainsComma = model.token.contains(",");
@@ -1966,7 +2498,7 @@ String enumToString<T>({T enumValue}) {
 }
 
 /// Generate a disclosure pop-up
-void getCameraDisclosure({var onAccept}) {
+void getCameraDisclosure({var onAccept, int onDecline = 1}) {
   Get.dialog(
       WillPopScope(
         onWillPop: () {},
@@ -1997,6 +2529,7 @@ void getCameraDisclosure({var onAccept}) {
               MyCheckBox(
                 listTileCheckBox: false,
                 onAccept: onAccept,
+                onDecline: onDecline,
               ),
             ],
           )),
@@ -2006,11 +2539,13 @@ void getCameraDisclosure({var onAccept}) {
 }
 
 class MyCheckBox extends StatefulWidget {
-  MyCheckBox({Key key, this.listTileCheckBox, this.onAccept}) : super(key: key);
+  MyCheckBox({Key key, this.listTileCheckBox, this.onAccept, this.onDecline})
+      : super(key: key);
 
   //To access this variable we use widget. in state class below
   bool listTileCheckBox;
   var onAccept;
+  int onDecline;
 
   @override
   State<MyCheckBox> createState() => _MyCheckBoxState();
@@ -2055,7 +2590,7 @@ class _MyCheckBoxState extends State<MyCheckBox> {
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
                 ),
                 onPressed: () {
-                  Get.back();
+                  Get.close(widget.onDecline);
                 },
                 style: ButtonStyle(
                   padding: MaterialStateProperty.all(

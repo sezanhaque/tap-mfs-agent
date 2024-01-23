@@ -673,18 +673,28 @@ class TrnsSubmitScreen extends StatelessWidget {
   }
 
   Widget getDPDCPrePaidSummary(TrnsController controller, payload) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Text(
-          "To: ${controller.selectedCompany.description}",
-          style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
-        ),
-        Text(
-          "customer_number".tr +
-              ": ${controller.customerNumberController.text ?? ""}",
-          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+        Flexible(
+          flex: 1,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "To: ${controller.selectedCompany.description}",
+                style: TextStyle(
+                    fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
+              ),
+              Text(
+                "customer_no".tr +
+                    ": ${controller.customerNumberController.text ?? ""}",
+                style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+              ),
+            ],
+          ),
         ),
 
         /// Button

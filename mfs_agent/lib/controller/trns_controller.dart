@@ -6,6 +6,7 @@ import 'package:agentapp/controller/statement_controller.dart';
 import 'package:agentapp/data/model/body/dpdc_postpaid_body.dart';
 import 'package:agentapp/data/model/response/bpdb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/dpdc_postpaid_receipt_model.dart';
+import 'package:agentapp/data/model/response/dpdc_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/nid_service_model.dart';
 import 'package:agentapp/data/model/response/reb_postpaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
@@ -1484,20 +1485,23 @@ class TrnsController extends GetxController implements GetxService {
     that.getProcessingDialog();
     update();
 
-    // Response response = await trnsRepo.BPDBPRReceipt(trxId: trxId);
-    // if (response.statusCode == 200) {
-    //   Get.back();
-    //   ErrorMessage = '';
-    //   BPDBPRReceiptModel bpdbprReceiptModel =
-    //       BPDBPRReceiptModel.fromJson(response.body);
+    Response response = await trnsRepo.DPDCPrepaidReceipt(trxId: trxId);
+    // print("Response Status Code: ${response.statusCode}");
+    if (response.statusCode == 200) {
+      Get.back();
+      ErrorMessage = '';
 
-    //   /// Using Generate PDF Function from Statement Controller
-    //   Get.find<StatementController>().generateBPDBPRPdf(bpdbprReceiptModel);
-    // } else {
-    //   Get.back();
-    //   var errorMessage = jsonDecode(response.body['message']);
-    //   that.getErrorDialog(this, '${errorMessage['message']}');
-    // }
+      DPDCPrePaidReceiptModel dpdcPrePaidReceiptModel =
+          DPDCPrePaidReceiptModel.fromJson(response.body);
+
+      /// Using Generate PDF Function from Statement Controller
+      Get.find<StatementController>()
+          .generateDPDCPrepaidPdf(dpdcPrePaidReceiptModel);
+    } else {
+      Get.back();
+      var errorMessage = jsonDecode(response.body['message']);
+      that.getErrorDialog(this, '${errorMessage['message']}');
+    }
     _isLoading = false;
     update();
   }

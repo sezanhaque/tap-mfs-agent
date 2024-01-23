@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:agentapp/data/model/response/bpdb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/dpdc_postpaid_receipt_model.dart';
+import 'package:agentapp/data/model/response/dpdc_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/reb_postpaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/statement_receipt_data_model.dart';
@@ -145,6 +146,38 @@ class StatementController extends GetxController implements GetxService {
 
     _isLoading = false;
     update();
+  }
+
+  /// Get DPDC Prepaid Receipt
+  void DPDCPrepaidReceipt({StatementPage that, String trxId}) async {
+    that.getProcessingDialog();
+    update();
+
+    Response response = await statementRepo.DPDCPrepaidReceipt(trxId: trxId);
+    if (response.statusCode == 200) {
+      Get.back();
+      ErrorMessage = '';
+      
+      DPDCPrePaidReceiptModel dpdcPrePaidReceiptModel =
+          DPDCPrePaidReceiptModel.fromJson(response.body);
+
+      generateDPDCPrepaidPdf(dpdcPrePaidReceiptModel);
+    } else {
+      Get.back();
+      var errorMessage = jsonDecode(response.body['message']);
+      that.getErrorDialog(this, '${errorMessage['message']}');
+    }
+    _isLoading = false;
+    update();
+  }
+
+  /// Generate DPDC Prepaid PDF
+  generateDPDCPrepaidPdf(DPDCPrePaidReceiptModel model) async {
+    pw.Widget pdfcontent = DPDCPrepaidReceiptPDF(model);
+    Map statementDetails = {
+      "code": "DPDCPR",
+    };
+    generateReceiptPdf(pdfcontent, statementDetails);
   }
 
   /// Get REB Postpaid Receipt

@@ -237,6 +237,7 @@
   "customer_number": "Customer Number",
   "consumer_number": "Consumer Number",
   "customer_name": "Customer Name",
+  "customer_no": "Customer No",
   "location_code": "Location Code",
   "fee": "Fee",
   "last_date_of_payment": "Last Date of Payment",

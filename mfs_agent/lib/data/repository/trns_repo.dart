@@ -1051,4 +1051,13 @@ class TrnsRepo {
     return await apiClient.getData(AppConstants.REBPostpaidReceipt + trxId,
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
+
+  /// Get DPDC Prepaid Receipt
+  Future<Response> DPDCPrepaidReceipt({String trxId}) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+    return await apiClient.getData(AppConstants.DPDCPrepaidReceipt + trxId,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
 }

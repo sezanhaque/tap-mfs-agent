@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:agentapp/controller/customer_onboarding_controller.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
@@ -13,6 +14,7 @@ import 'package:agentapp/view/commonComponents/footer_button.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class CustomerRegOtpInputScreen extends StatefulWidget {
@@ -256,7 +258,43 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
     );
   }
 
-  void goToRoute(CustomerOnboardingController controller) {
+  void goToRoute(CustomerOnboardingController controller) async {
+    // final cameraPermission = Permission.camera;
+
+    // Check if the customer is exists without KYC
+    // if (controller.customerFlag == CustomerStatus.ExistingWithoutKyc) {
+    //   // Check if the app has camera access permission
+    //   if (await cameraPermission.status.isDenied ||
+    //       await cameraPermission.status.isPermanentlyDenied) {
+    //     getCameraDisclosure(onAccept: () {
+    //       Get.toNamed(
+    //         RouteHelper.getCustomerRegNidCameraRoute(
+    //             AppConstants.REG_IMAGE_TYPE_NID_FRONT),
+    //       );
+    //     });
+    //   } else {
+    //     Get.toNamed(
+    //       RouteHelper.getCustomerRegNidCameraRoute(
+    //           AppConstants.REG_IMAGE_TYPE_NID_FRONT),
+    //     );
+    //   }
+    // }
+    // // If the user is a new user
+    // else if (controller.customerFlag == CustomerStatus.NewUser) {
+    //   if (await cameraPermission.status.isDenied ||
+    //       await cameraPermission.status.isPermanentlyDenied) {
+    //     getCameraDisclosure(onAccept: () {
+    //       Get.toNamed(
+    //         RouteHelper.getCustomerRegTermsRoute(),
+    //       );
+    //     });
+    //   } else {
+    //     Get.toNamed(
+    //       RouteHelper.getCustomerRegTermsRoute(),
+    //     );
+    //   }
+    // }
+
     switch (controller.customerFlag) {
       case CustomerStatus.ExistingWithoutKyc:
         Get.toNamed(

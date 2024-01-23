@@ -51,9 +51,28 @@ class _CustomerRegPhotoCameraScreenState
 
   @override
   void initState() {
-    widget.cameras = Get.find<CustomerOnboardingController>().cameras;
-    initializeCamera(selectedCamera);
-    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await checkCameraPermission().then((_) {
+        super.initState();
+      });
+    });
+  }
+
+  Future<void> checkCameraPermission() async {
+    final cameraPermission = Permission.camera;
+
+    if (await cameraPermission.status.isDenied ||
+        await cameraPermission.status.isPermanentlyDenied) {
+      getCameraDisclosure(
+          onAccept: () {
+            widget.cameras = Get.find<CustomerOnboardingController>().cameras;
+            initializeCamera(selectedCamera);
+          },
+          onDecline: 2);
+    } else {
+      widget.cameras = Get.find<CustomerOnboardingController>().cameras;
+      initializeCamera(selectedCamera);
+    }
   }
 
   @override
@@ -169,19 +188,7 @@ class _CustomerRegPhotoCameraScreenState
                                     ? CircularProgressIndicator()
                                     : GestureDetector(
                                         onTap: () async {
-                                          final cameraPermission =
-                                              Permission.camera;
-
-                                          if (await cameraPermission
-                                                  .status.isDenied ||
-                                              await cameraPermission
-                                                  .status.isPermanentlyDenied) {
-                                            getCameraDisclosure(
-                                                onAccept: captureImage(
-                                                    onboardController));
-                                          } else {
-                                            captureImage(onboardController);
-                                          }
+                                          captureImage(onboardController);
                                         },
                                         child: Container(
                                           height:
