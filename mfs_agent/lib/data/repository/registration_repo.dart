@@ -96,6 +96,8 @@ class RegistrationRepo {
     //adding params
     request.fields['isNewRegistration'] = 'true';
     request.fields['msisdn'] = userPhoneNumber;
+    request.fields['purpose'] = 'None';
+    request.fields['additional_information'] = 'None';
 
     // send
     var response = await request.send();

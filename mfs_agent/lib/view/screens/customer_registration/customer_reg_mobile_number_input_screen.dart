@@ -144,11 +144,12 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                                                   footerBgColor: PrimaryColor,
                                                   bodyIcon:
                                                       "assets/icons/ic_alert.svg",
-                                                  footerWidgetOnTap: () =>
-                                                      showOperatorSelectorBottomSheet(
-                                                        null,
-                                                        onboardController,
-                                                      ));
+                                                  footerWidgetOnTap: () => {
+                                                        showOperatorSelectorBottomSheet(
+                                                          null,
+                                                          onboardController,
+                                                        )
+                                                      });
                                               break;
                                             case CustomerStatus.NewUser:
                                               showOperatorSelectorBottomSheet(

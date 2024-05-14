@@ -32,7 +32,10 @@ class ApiClient extends GetConnect implements GetxService {
       }
 
       // request.headers['Api-Key'] = AppConstants.API_KEY;
-      request.headers['Content-Type'] = 'application/json; charset=UTF-8';
+      // if (!request.headers.containsKey('Content-Type')) {
+      //   request.headers['Content-Type'] = 'application/json; charset=UTF-8';
+      // }
+      print("Request header content type: ${request.headers['Content-Type']}");
       return request;
     });
 
@@ -52,7 +55,7 @@ class ApiClient extends GetConnect implements GetxService {
         sharedPreferences.remove(AppConstants.USER_MOBILE_NUMBER);
         sharedPreferences.remove(AppConstants.TOKEN);
 
-        if (Get.currentRoute != RouteHelper.getUserMobileNumberInputRoute()){
+        if (Get.currentRoute != RouteHelper.getUserMobileNumberInputRoute()) {
           Get.offAllNamed(RouteHelper.getUserMobileNumberInputRoute());
         }
 

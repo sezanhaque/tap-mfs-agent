@@ -237,6 +237,7 @@
   "customer_number": "Customer Number",
   "consumer_number": "Consumer Number",
   "customer_name": "Customer Name",
+  "customer_no": "Customer No",
   "location_code": "Location Code",
   "fee": "Fee",
   "last_date_of_payment": "Last Date of Payment",
@@ -312,6 +313,7 @@
   "late_fee": "Late Fee",
   "recent_bill": "Recent Bills",
   "meter_number": "Meter Number",
+  "sms_account_number": "SMS Account Number",
   "meter_no": "Meter No",
   "meter_type": "Meter Type",
   "bill_month": "Bill Month",
@@ -331,6 +333,7 @@
   "select_your_option": "Select the option you need from below",
 
   "REBPrepaid": "Polli Bidyut (Prepaid)",
+  "REBPostpaid": "Polli Bidyut (Postpaid)",
   "making_payment": "Making Payment...",
   "processing": "Processing...",
   "download_receipt": "Download Receipt",
@@ -370,6 +373,7 @@
   "track_your_claim": "Track Your Claim",
   "customer_online_code": "Customer Online Code",
   "account_number": "Account Number",
+  "account_name": "Account Name",
 
-  "version": "Version 1.0.15, Build 15"
+  "version": "Version 1.0.23, Build 23"
 }

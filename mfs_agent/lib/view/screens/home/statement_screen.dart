@@ -157,8 +157,12 @@ class StatementPage extends StatelessWidget {
       controller.BPDBPRReceipt(that: this, trxId: item.txCode);
     } else if (item.transactionType == "Palli Bidyut Prepaid") {
       controller.REBPrepaidReceipt(that: this, trxId: item.txCode);
+    } else if (item.transactionType == "Palli Bidyut Postpaid") {
+      controller.REBPostpaidReceipt(that: this, trxId: item.txCode);
     } else if (item.transactionType == "DPDC Postpaid") {
       controller.DPDCPostpaidReceipt(that: this, trxId: item.txCode);
+    } else if (item.transactionType == "DPDC Prepaid") {
+      controller.DPDCPrepaidReceipt(that: this, trxId: item.txCode);
     }
   }
 

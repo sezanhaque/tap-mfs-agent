@@ -3,7 +3,7 @@ import 'package:agentapp/data/model/response/language_model.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:get/get.dart';
 
-enum APP_MODE { MOCK, STAGING, STAGING_02, PRODUCTION, UAT }
+enum APP_MODE { MOCK, STAGING, STAGING_01, PRODUCTION, UAT }
 
 class AppConstants {
   static const APP_MODE app_mode = APP_MODE.PRODUCTION;
@@ -13,12 +13,12 @@ class AppConstants {
   static String BASE_URL = app_mode == APP_MODE.MOCK
       ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
       : app_mode == APP_MODE.STAGING
-          ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING"
-          : app_mode == APP_MODE.STAGING_02
-              ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.2-TESTING"
+          ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.4-TESTING"
+          : app_mode == APP_MODE.STAGING_01
+              ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING"
               : app_mode == APP_MODE.UAT
                   ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
-                  : "https://api.bdkepler.com/agent_middleware-0.0.4-RELEASE";
+                  : "https://api.bdkepler.com/agent_middleware-0.0.5-RELEASE";
 
   static String TERMS_AND_CONDITIONS_URL = AppConstants
               .languages[Get.find<LocalizationController>().selectedIndex]
@@ -78,7 +78,7 @@ class AppConstants {
   static const String CUSTOMER_REG_CHECK_URI =
       "/GetUserRegistrationStatus?userNumber=";
   static const String CUSTOMER_NID_UPLOAD_URI = '/nidUpload';
-  static const String CUSTOMER_PHOTO_UPLOAD_URI = '/ekyc_verify';
+  static const String CUSTOMER_PHOTO_UPLOAD_URI = '/kycRegistration';
   static const String CUSTOMER_REGISTRATION_URI = '/user_basic_registration';
 
   static const String NID_SERVICES_LIST = '/nid_services';
@@ -171,9 +171,11 @@ class AppConstants {
   static const String DESCOPrePaidSumbit = "/desco_prepaid";
   static const String NESCOPrePaidSumbit = "/nesco_prepaid";
   static const String DPDCPostPaidSumbit = "/dpdc_pay";
-  static const String DPDCPostPaidReceipt = "/dpdc_postpaid_details?transactionId=";
+  static const String DPDCPostPaidReceipt =
+      "/dpdc_postpaid_details?transactionId=";
   static const String DPDCPrepaidFetch = "/dpdc_prepaid_bill";
   static const String DPDCPrepaidSubmit = "/dpdc_prepaid_pay";
+  static const String DPDCPrepaidReceipt = "/dpdcpr_details?transactionId=";
   static const String BPDBPRBillSubmit = "/bpdb_prepaid";
   static const String BPDBPRReceipt = "/bpdb_details?transactionId=";
   static const String NESCOPrepaidBillCheck = "/nesco_prepaid_bill";
@@ -184,6 +186,9 @@ class AppConstants {
   static const String REBPrepaidPendingList = "/reb_pending_list";
   static const String REBPrepaidRetry = "/reb_prepaid_retry?transactionId=";
   static const String REBPrepaidReceipt = "/reb_details?transactionId=";
+  static const String REBPostpaidBill = "/reb_bill";
+  static const String REBPostpaidSubmit = "/reb_postpaid";
+  static const String REBPostpaidReceipt = "/rebpo_details?transactionId=";
   static const String StatementReceipt = "/receipt_get_details";
   static const String EKPAY_BILL = "/ekpay_bill";
   static const String EKPAY_PAYMENT = "/ekpay_payment";

@@ -1,4 +1,5 @@
 import 'package:agentapp/controller/trns_controller.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
@@ -23,6 +24,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class TrnsPayInfoInputScreen extends StatelessWidget {
   List<Widget> nidHeaderInfo() => [
@@ -149,6 +151,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         TrnsType.REBPrepaid.index)) {
       contents = companyHeaderInfo(controller);
       // contents = PalliBidyutHeaderInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.REBPostpaid.index)) {
+      contents = companyHeaderInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {
       contents = merchantPaymentHeaderInfo();
@@ -346,9 +351,19 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             height: 163,
             child: GestureDetector(
                 onTap: () async {
-                  controller.recipientPhoneNumberController.text =
-                      await Get.to(QrReaderScreen());
-                  controller.update();
+                  final cameraPermission = Permission.camera;
+                  var scanQR = () async {
+                    controller.recipientPhoneNumberController.text =
+                        await Get.to(QrReaderScreen());
+                    controller.update();
+                  };
+
+                  if (await cameraPermission.status.isDenied ||
+                      await cameraPermission.status.isPermanentlyDenied) {
+                    getCameraDisclosure(onAccept: scanQR);
+                  } else {
+                    scanQR();
+                  }
                 },
                 child: SvgPicture.asset(
                   ImageConstants.scan_qr,
@@ -1037,6 +1052,88 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         ],
       );
 
+  Widget REBPostpaidFormFields(TrnsController controller, context) => Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SpaceVerticalMedium(),
+          ShadowedTextField(
+            maxLength: 40,
+            formKey: controller.formKey,
+            keyboardType: TextInputType.number,
+            formControlName: 'customerNumber',
+            validator: (value) {
+              if (value == null || value.trim() == "")
+                return "required".tr;
+              else if (value.length > 40)
+                return "not_greater_than".trArgs(['40']);
+              else
+                return null;
+            },
+            ctrl: controller.customerNumberController,
+            hintText: "sms_account_number".tr,
+          ),
+          SpaceVerticalMedium(),
+          LayoutBuilder(
+            builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
+                Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: BillUserType.values
+                        .map((e) => ShadowedRadioButton(
+                              width: ((lconstraints.maxWidth) / 2) - 12.5,
+                              leadingImagePath: e.index == 0
+                                  ? ImageConstants.USER
+                                  : ImageConstants.USERS,
+                              text: "${e.toString().split('.')[1]}".tr,
+                              value: e.index,
+                              groupValue: controller.selectedBillUserType,
+                              onChange: (value) {
+                                controller.updateSelectedBillUserType(value);
+                              },
+                            ))
+                        .toList()),
+          ),
+          SpaceVerticalMedium(),
+          controller.selectedBillUserType == BillUserType.Other.index
+              ?
+              // SizedBox.shrink()
+              ShadowedTextField(
+                  isError: controller.checkFieldHasError('notificationNumber'),
+                  formControlName: 'notificationNumber',
+                  maxLength: 11,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                  ],
+                  onChange: (val) {
+                    controller.recipientPhoneNumberController.value =
+                        TextEditingValue(
+                            text: val,
+                            selection: TextSelection(
+                                baseOffset: val.length,
+                                extentOffset: val.length));
+                    if (controller.formKey.currentState
+                        .fields['notificationNumber'].hasError) {
+                      controller
+                          .formKey.currentState.fields['notificationNumber']
+                          .reset();
+                      controller.update();
+                    }
+                  },
+                  validator: (value) {
+                    if (value == null || value.trim() == "")
+                      return "required".tr;
+                    else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                      return "invalid_phone_message".tr;
+                    else
+                      return null;
+                  },
+                  ctrl: controller.recipientPhoneNumberController,
+                  hintText: "notification_number".tr,
+                )
+              : SizedBox.shrink(),
+        ],
+      );
+
   Widget NESCOPrePaidFormFields(TrnsController controller, context) => Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1319,37 +1416,74 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                 onTap: () async {
                   controller.recipientPhoneNumberController.text = "";
                   controller.merchantNameController.text = "";
+                  final cameraPermission = Permission.camera;
 
-                  await Get.to(QrReaderScreen()).then((link) async {
-                    print("Link: $link");
-                    if (link.contains(AppConstants.APP_DOMAIN)) {
-                      await controller
-                          .fetchMerchant(link: link)
-                          .then((isFetched) {
-                        if (isFetched) {
-                          Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-                              int.parse(Get.parameters['trnsType'])));
+                  if (await cameraPermission.status.isDenied ||
+                      await cameraPermission.status.isPermanentlyDenied) {
+                    getCameraDisclosure(onAccept: () async {
+                      await Get.to(QrReaderScreen()).then((link) async {
+                        print("Link: $link");
+                        if (link.contains(AppConstants.APP_DOMAIN)) {
+                          await controller
+                              .fetchMerchant(link: link)
+                              .then((isFetched) {
+                            if (isFetched) {
+                              Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+                                  int.parse(Get.parameters['trnsType'])));
+                            }
+                          });
+                        } else {
+                          showMessageDialog(
+                              isError: true,
+                              isDismissible: true,
+                              onClose: () {},
+                              bodyContent: Text("Please scan a valid QR code",
+                                  textAlign: TextAlign.center),
+                              footerContent: Text(
+                                'back'.tr,
+                                style: TextStyle(
+                                    fontSize: Dimensions.FONT_SIZE_LARGE,
+                                    color: BtnTextColor),
+                              ),
+                              footerBgColor: ErrorColor,
+                              footerWidgetOnTap: () {
+                                Get.back();
+                              });
                         }
                       });
-                    } else {
-                      showMessageDialog(
-                          isError: true,
-                          isDismissible: true,
-                          onClose: () {},
-                          bodyContent: Text("Please scan a valid QR code",
-                              textAlign: TextAlign.center),
-                          footerContent: Text(
-                            'back'.tr,
-                            style: TextStyle(
-                                fontSize: Dimensions.FONT_SIZE_LARGE,
-                                color: BtnTextColor),
-                          ),
-                          footerBgColor: ErrorColor,
-                          footerWidgetOnTap: () {
-                            Get.back();
-                          });
-                    }
-                  });
+                    });
+                  } else {
+                    await Get.to(QrReaderScreen()).then((link) async {
+                      print("Link: $link");
+                      if (link.contains(AppConstants.APP_DOMAIN)) {
+                        await controller
+                            .fetchMerchant(link: link)
+                            .then((isFetched) {
+                          if (isFetched) {
+                            Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+                                int.parse(Get.parameters['trnsType'])));
+                          }
+                        });
+                      } else {
+                        showMessageDialog(
+                            isError: true,
+                            isDismissible: true,
+                            onClose: () {},
+                            bodyContent: Text("Please scan a valid QR code",
+                                textAlign: TextAlign.center),
+                            footerContent: Text(
+                              'back'.tr,
+                              style: TextStyle(
+                                  fontSize: Dimensions.FONT_SIZE_LARGE,
+                                  color: BtnTextColor),
+                            ),
+                            footerBgColor: ErrorColor,
+                            footerWidgetOnTap: () {
+                              Get.back();
+                            });
+                      }
+                    });
+                  }
                 },
                 child: SvgPicture.asset(
                   ImageConstants.scan_qr,
@@ -1737,6 +1871,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         TrnsType.REBPrepaid.index)) {
       return REBPrepaidFormFields(controller, context);
     } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.REBPostpaid.index)) {
+      return REBPostpaidFormFields(controller, context);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.MerchantPayment.index)) {
       return merchantPaymentFormFields(controller, context);
     } else if ((int.parse(Get.parameters['trnsType']) ==
@@ -1757,7 +1894,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
 
   void onNextTap() {
     TrnsController controller = Get.find<TrnsController>();
-      controller.gotoNextScreen();
+    controller.gotoNextScreen();
   }
 
   @override

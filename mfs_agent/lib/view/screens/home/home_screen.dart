@@ -5,6 +5,7 @@ import 'package:agentapp/helper/route_controller.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
@@ -257,6 +258,11 @@ class HomeScreen extends StatelessWidget {
                               Get.toNamed(
                                 RouteHelper.getCustomerRegMobileNumberRoute(),
                               );
+                              // Get.offNamed(
+                              //   RouteHelper.getCustomerRegNidCameraRoute(
+                              //     AppConstants.REG_IMAGE_TYPE_NID_FRONT,
+                              //   ),
+                              // );
                             },
                             child: GridCardUnit(
                               cardWidth: (SizeConfig.screenWidth - 97) / 2,

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:agentapp/controller/customer_onboarding_controller.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/util/app_constants.dart';
@@ -14,6 +15,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:image/image.dart' as img;
+import 'package:permission_handler/permission_handler.dart';
 
 class CustomerRegPhotoCameraScreen extends StatefulWidget {
   CustomerRegPhotoCameraScreen({Key key}) : super(key: key);
@@ -37,14 +39,56 @@ class _CustomerRegPhotoCameraScreenState
   int _initialHeight = 700;
 
   initializeCamera(int cameraIndex) async {
-    _controller = CameraController(
-      widget.cameras[cameraIndex],
-      ResolutionPreset.veryHigh,
-      enableAudio: false,
-    );
-    // _controller.setFlashMode(FlashMode.off);
+    final cameraPermission = Permission.camera;
 
-    _initializeControllerFuture = _controller.initialize();
+    if (await cameraPermission.status.isDenied ||
+        await cameraPermission.status.isPermanentlyDenied) {
+      getCameraDisclosure(onAccept: () {
+        _controller = CameraController(
+          widget.cameras[cameraIndex],
+          ResolutionPreset.veryHigh,
+          enableAudio: false,
+        );
+
+        _initializeControllerFuture = _controller.initialize();
+        setState(() {
+          Get.find<CustomerOnboardingController>().isCameraInProcess.value =
+              false;
+        });
+        Get.back();
+      }, onDecline: () {
+        /// if user decline the prompt disclosure then
+        /// make the camera shutter button into loading state
+        /// so that user can not press the button.
+        setState(() {
+          Get.find<CustomerOnboardingController>().isCameraInProcess.value =
+              true;
+        });
+        Get.back();
+        Get.back();
+      });
+    } else {
+      _controller = CameraController(
+        widget.cameras[cameraIndex],
+        ResolutionPreset.veryHigh,
+        enableAudio: false,
+      );
+
+      _initializeControllerFuture = _controller.initialize();
+      setState(() {
+        Get.find<CustomerOnboardingController>().isCameraInProcess.value =
+            false;
+      });
+    }
+
+    // _controller = CameraController(
+    //   widget.cameras[cameraIndex],
+    //   ResolutionPreset.veryHigh,
+    //   enableAudio: false,
+    // );
+    // // _controller.setFlashMode(FlashMode.off);
+
+    // _initializeControllerFuture = _controller.initialize();
   }
 
   @override
@@ -52,11 +96,40 @@ class _CustomerRegPhotoCameraScreenState
     widget.cameras = Get.find<CustomerOnboardingController>().cameras;
     initializeCamera(selectedCamera);
     super.initState();
+
+    // WidgetsBinding.instance.addPostFrameCallback((_) async {
+    //   await checkCameraPermission().then((_) {
+    //     super.initState();
+    //   });
+    // });
+  }
+
+  Future<void> checkCameraPermission() async {
+    final cameraPermission = Permission.camera;
+
+    if (await cameraPermission.status.isDenied ||
+        await cameraPermission.status.isPermanentlyDenied) {
+      getCameraDisclosure(
+          onAccept: () {
+            widget.cameras = Get.find<CustomerOnboardingController>().cameras;
+            initializeCamera(selectedCamera);
+          },
+          onDecline: 2);
+    } else {
+      widget.cameras = Get.find<CustomerOnboardingController>().cameras;
+      initializeCamera(selectedCamera);
+    }
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    if (_controller != null) {
+      _controller.dispose();
+    }
+
+    /// make the camera shutter button progress into false state
+    /// so that if we comeback to the screen we can start it again.
+    Get.find<CustomerOnboardingController>().isCameraInProcess.value = false;
     super.dispose();
   }
 
@@ -166,7 +239,7 @@ class _CustomerRegPhotoCameraScreenState
                                 () => onboardController.isCameraInProcess.value
                                     ? CircularProgressIndicator()
                                     : GestureDetector(
-                                        onTap: () {
+                                        onTap: () async {
                                           captureImage(onboardController);
                                         },
                                         child: Container(
@@ -190,9 +263,12 @@ class _CustomerRegPhotoCameraScreenState
                               SizedBox(
                                 height: 10,
                               ),
-                              TitleText(
-                                text: 'tap_to_take_photo'.tr,
-                                color: Colors.white,
+                              Flexible(
+                                flex: 1,
+                                child: TitleText(
+                                  text: 'tap_to_take_photo'.tr,
+                                  color: Colors.white,
+                                ),
                               ),
                             ],
                           ),

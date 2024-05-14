@@ -244,7 +244,8 @@
   "passport_fee": "পাসপোর্ট ফি পেমেন্ট",
   "donation": "ডোনেশন",
   "customer_number": "গ্রাহকের নাম্বার",
-  "consumer_number": "গ্রাহক নাম্বার",
+  "customer_no": "Customer No",
+  "consumer_number": "গ্রাহক নং",
   "location_code": "লোকেশন কোড",
   "bill_month": "বিল মাস",
   "bill_year": "বিল বছর",
@@ -334,6 +335,8 @@
   "nid_name_bangla": "নাম (বাংলা)",
 
   "REBPrepaid": "পল্লীবিদ্যুৎ (প্রিপেইড)",
+  "REBPostpaid": "পল্লীবিদ্যুৎ (পোস্ট পেইড)",
+  "sms_account_number": "এসএমএস অ্যাকাউন্ট নাম্বার",
   "making_payment": "পেমেন্ট করা হচ্ছে...",
   "processing": "প্রক্রিয়াধীন...",
   "download_receipt": "ডাউনলোড রিসিপ্ট",
@@ -367,6 +370,7 @@
   "track_your_claim": "আপনার ক্লেইম ট্রাক করুন",
   "customer_online_code": "গ্রাহক অনলাইন কোড",
   "account_number": "অ্যাকাউন্ট নাম্বার",
+  "account_name": "অ্যাকাউন্ট নাম",
 
-  "version": "ভার্সন ১.০.১৫, বিল্ড ১৫"
+  "version": "ভার্সন ১.০.২৩, বিল্ড ২৩"
 }

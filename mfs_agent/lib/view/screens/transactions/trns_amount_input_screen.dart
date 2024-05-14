@@ -312,7 +312,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     controller.update();
 
     var actions = [
-      controller.dpdcPrepaidFetch(),
+      controller.DPDCPrePaidFetch(),
       controller.fetchCurrentBalance()
     ];
 

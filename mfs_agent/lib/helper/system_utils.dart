@@ -8,6 +8,7 @@ List<String> ImplementedBills = [
   'DESCO',
   'DESPR',
   'REBPR',
+  'REBPO',
   'B2BREFUND',
   "বিদ্যুৎ",
   "NESCO",
@@ -28,12 +29,11 @@ List<String> ImplementedBills = [
 
 List<String> implementedPDFStatement = [
   "DPDC Postpaid",
+  "DPDC Prepaid",
   "BPDB Prepaid",
   "BPDBPR",
-  "Palli Bidyut Prepaid"
+  "Palli Bidyut Prepaid",
+  "Palli Bidyut Postpaid"
 ];
 
-enum statementPDFType {
-  BPDBPR,
-  REBPR
-}
+enum statementPDFType { BPDBPR, REBPR }

@@ -3,6 +3,8 @@ import 'dart:convert';
 
 import 'package:agentapp/data/model/response/bpdb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/dpdc_postpaid_receipt_model.dart';
+import 'package:agentapp/data/model/response/dpdc_prepaid_receipt_model.dart';
+import 'package:agentapp/data/model/response/reb_postpaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/statement_receipt_data_model.dart';
 import 'package:agentapp/data/repository/statement_repo.dart';
@@ -18,6 +20,7 @@ class StatementController extends GetxController implements GetxService {
   StatementController({@required this.statementRepo});
   String ErrorMessage = "";
   REBPrepaidReceiptModel _rebPrepaidReceiptModel;
+  REBPostpaidReceiptModel _rebPostpaidReceiptModel;
   StatementReceiptDataModel _statementReceiptDataModel;
   bool _isLoading = false;
   bool get isLoading => _isLoading;
@@ -41,6 +44,15 @@ class StatementController extends GetxController implements GetxService {
     pw.Widget pdfcontent = REBPrepaidReceiptPDF(model);
     Map statementDetails = {
       "code": "REBPR",
+    };
+    generateReceiptPdf(pdfcontent, statementDetails);
+  }
+
+  /// Generate REB Postpaid PDF
+  generateREBPostpaidPdf(REBPostpaidReceiptModel model) async {
+    pw.Widget pdfcontent = REBPostpaidReceiptPDF(model);
+    Map statementDetails = {
+      "code": "Palli Bidyut Postpaid",
     };
     generateReceiptPdf(pdfcontent, statementDetails);
   }
@@ -132,6 +144,62 @@ class StatementController extends GetxController implements GetxService {
       that.getErrorDialog(this, '${errorMessage['message']}');
     }
 
+    _isLoading = false;
+    update();
+  }
+
+  /// Get DPDC Prepaid Receipt
+  void DPDCPrepaidReceipt({StatementPage that, String trxId}) async {
+    that.getProcessingDialog();
+    update();
+
+    Response response = await statementRepo.DPDCPrepaidReceipt(trxId: trxId);
+    if (response.statusCode == 200) {
+      Get.back();
+      ErrorMessage = '';
+      
+      DPDCPrePaidReceiptModel dpdcPrePaidReceiptModel =
+          DPDCPrePaidReceiptModel.fromJson(response.body);
+
+      generateDPDCPrepaidPdf(dpdcPrePaidReceiptModel);
+    } else {
+      Get.back();
+      var errorMessage = jsonDecode(response.body['message']);
+      that.getErrorDialog(this, '${errorMessage['message']}');
+    }
+    _isLoading = false;
+    update();
+  }
+
+  /// Generate DPDC Prepaid PDF
+  generateDPDCPrepaidPdf(DPDCPrePaidReceiptModel model) async {
+    pw.Widget pdfcontent = DPDCPrepaidReceiptPDF(model);
+    Map statementDetails = {
+      "code": "DPDCPR",
+    };
+    generateReceiptPdf(pdfcontent, statementDetails);
+  }
+
+  /// Get REB Postpaid Receipt
+  void REBPostpaidReceipt({StatementPage that, String trxId}) async {
+    that.getProcessingDialog();
+    update();
+
+    Response response = await statementRepo.REBPostpaidReceipt(trxId: trxId);
+    if (response.statusCode == 200) {
+      Get.back();
+      ErrorMessage = '';
+      _rebPostpaidReceiptModel =
+          REBPostpaidReceiptModel.fromJson(response.body);
+
+      /// Using Generate PDF Function from Statement Controller
+      Get.find<StatementController>()
+          .generateREBPostpaidPdf(_rebPostpaidReceiptModel);
+    } else {
+      Get.back();
+      var errorMessage = jsonDecode(response.body['message']);
+      that.getErrorDialog(this, '${errorMessage['message']}');
+    }
     _isLoading = false;
     update();
   }
