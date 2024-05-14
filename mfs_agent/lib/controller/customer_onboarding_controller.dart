@@ -221,12 +221,50 @@ class CustomerOnboardingController extends GetxController
     return _isSuccess;
   }
 
+  // Future<bool> uploadCustomerPhotoWithData() async {
+  //   _isLoading = true;
+  //   update();
+
+  //   http.StreamedResponse response =
+  //       await repository.uploadCustomerPhotoWithData(
+  //     nidInfoModel,
+  //     customerImageFile,
+  //     getUserToken(),
+  //     getAgentMobileNumber(),
+  //     customerMobileNumber.value,
+  //     nominee,
+  //     nomineeRelation,
+  //   );
+
+  //   _isLoading = false;
+
+  //   bool _isSuccess;
+  //   Map map = jsonDecode(await response.stream.bytesToString());
+  //   print("document response after decode => " + map.toString());
+
+  //   try {
+  //     apiResponseMessage = map["message"];
+  //   } catch (e) {
+  //     print(e);
+  //   }
+
+  //   if (response.statusCode == 200) {
+  //     _isSuccess = true;
+  //   } else {
+  //     ApiChecker.checkApi(Response(
+  //         statusCode: response.statusCode,
+  //         statusText: '${response.statusCode} ${response.reasonPhrase}'));
+  //     _isSuccess = false;
+  //   }
+  //   update();
+  //   return _isSuccess;
+  // }
+
   Future<bool> uploadCustomerPhotoWithData() async {
     _isLoading = true;
     update();
 
-    http.StreamedResponse response =
-        await repository.uploadCustomerPhotoWithData(
+    Response response = await repository.uploadCustomerPhotoWithData(
       nidInfoModel,
       customerImageFile,
       getUserToken(),
@@ -239,21 +277,22 @@ class CustomerOnboardingController extends GetxController
     _isLoading = false;
 
     bool _isSuccess;
-    Map map = jsonDecode(await response.stream.bytesToString());
-    print("document response after decode => " + map.toString());
+    // Map map = jsonDecode(await response.stream.bytesToString());
+    // print("document response after decode => " + map.toString());
+    ResponseModel responseModel;
 
-    try {
-      apiResponseMessage = map["message"];
-    } catch (e) {
-      print(e);
-    }
+    // try {
+    //   apiResponseMessage = map["message"];
+    // } catch (e) {
+    //   print(e);
+    // }
 
     if (response.statusCode == 200) {
       _isSuccess = true;
     } else {
       ApiChecker.checkApi(Response(
           statusCode: response.statusCode,
-          statusText: '${response.statusCode} ${response.reasonPhrase}'));
+          statusText: '${response.statusCode}'));
       _isSuccess = false;
     }
     update();

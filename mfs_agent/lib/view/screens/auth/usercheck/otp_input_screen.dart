@@ -284,7 +284,8 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                           height: 20,
                         ),
                         PinCodeTextField(
-                          enabled: checkFieldsDisabled(),
+                          // enabled: checkFieldsDisabled(),
+                          enabled: true,
                           obscureText: false,
                           appContext: context,
                           length: 6,

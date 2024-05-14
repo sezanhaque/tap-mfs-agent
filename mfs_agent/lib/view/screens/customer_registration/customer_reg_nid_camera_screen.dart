@@ -41,28 +41,93 @@ class _CustomerRegNidCameraScreenState
   int _initialHeight = 950;
 
   initializeCamera(int cameraIndex) async {
-    _controller = CameraController(
-      widget.cameras[cameraIndex],
-      ResolutionPreset.veryHigh,
-      enableAudio: false,
-    );
+    final cameraPermission = Permission.camera;
 
-    // _controller.setFlashMode(FlashMode.off);
+    if (await cameraPermission.status.isDenied ||
+        await cameraPermission.status.isPermanentlyDenied) {
+      getCameraDisclosure(onAccept: () {
+        _controller = CameraController(
+          widget.cameras[cameraIndex],
+          ResolutionPreset.veryHigh,
+          enableAudio: false,
+        );
 
-    _initializeControllerFuture = _controller.initialize();
+        _initializeControllerFuture = _controller.initialize();
+        setState(() {
+          Get.find<CustomerOnboardingController>().isCameraInProcess.value =
+              false;
+        });
+        Get.back();
+      }, onDecline: () {
+        /// if user decline the prompt disclosure then
+        /// make the camera shutter button into loading state
+        /// so that user can not press the button.
+        setState(() {
+          Get.find<CustomerOnboardingController>().isCameraInProcess.value =
+              true;
+        });
+        Get.back();
+        Get.back();
+      });
+    } else {
+      _controller = CameraController(
+        widget.cameras[cameraIndex],
+        ResolutionPreset.veryHigh,
+        enableAudio: false,
+      );
+
+      _initializeControllerFuture = _controller.initialize();
+      setState(() {
+        Get.find<CustomerOnboardingController>().isCameraInProcess.value =
+            false;
+      });
+    }
+    // _controller = CameraController(
+    //   widget.cameras[cameraIndex],
+    //   ResolutionPreset.veryHigh,
+    //   enableAudio: false,
+    // );
+
+    // // _controller.setFlashMode(FlashMode.off);
+
+    // _initializeControllerFuture = _controller.initialize();
   }
 
   @override
   void initState() {
-    // widget.cameras = Get.find<CustomerOnboardingController>().cameras;
-    // initializeCamera(selectedCamera);
+    widget.cameras = Get.find<CustomerOnboardingController>().cameras;
+    initializeCamera(selectedCamera);
+    super.initState();
 
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await checkCameraPermission().then((_) {
-        super.initState();
-      });
-    });
+    // Get.find<CustomerOnboardingController>().isCameraInProcess.value = false;
+
+    // Future(checkCameraPermission);
+    // Future.delayed(Duration.zero, () => checkCameraPermission());
+
+    // WidgetsBinding.instance.addPostFrameCallback((_) async {
+    //   await checkCameraPermission().then((_) {
+    //     super.initState();
+    //   });
+    // });
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   checkCameraPermission();
+    // });
   }
+
+  // Future<void> checkCameraPermission() async {
+  //   final cameraPermission = Permission.camera;
+
+  //   if (await cameraPermission.status.isDenied ||
+  //       await cameraPermission.status.isPermanentlyDenied) {
+  //     getCameraDisclosure(
+  //         onAccept: () {
+  //           Get.back();
+  //         },
+  //         onDecline: 2);
+  //   } else {
+  //     Get.back();
+  //   }
+  // }
 
   Future<void> checkCameraPermission() async {
     final cameraPermission = Permission.camera;
@@ -71,19 +136,31 @@ class _CustomerRegNidCameraScreenState
         await cameraPermission.status.isPermanentlyDenied) {
       getCameraDisclosure(
           onAccept: () {
-            widget.cameras = Get.find<CustomerOnboardingController>().cameras;
-            initializeCamera(selectedCamera);
+            // widget.cameras = Get.find<CustomerOnboardingController>().cameras;
+            // initializeCamera(selectedCamera);
+            // Get.find<CustomerOnboardingController>().isCameraInProcess.value =
+            //     false;
+            Get.close(2);
           },
           onDecline: 2);
     } else {
-      widget.cameras = Get.find<CustomerOnboardingController>().cameras;
-      initializeCamera(selectedCamera);
+      // widget.cameras = Get.find<CustomerOnboardingController>().cameras;
+      // initializeCamera(selectedCamera);
+      // Get.find<CustomerOnboardingController>().isCameraInProcess.value = false;
+      // Get.close(2);
+
     }
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    if (_controller != null) {
+      _controller.dispose();
+    }
+
+    /// make the camera shutter button progress into false state
+    /// so that if we comeback to the screen we can start it again.
+    Get.find<CustomerOnboardingController>().isCameraInProcess.value = false;
     super.dispose();
   }
 
@@ -271,9 +348,12 @@ class _CustomerRegNidCameraScreenState
                               SizedBox(
                                 height: 10,
                               ),
-                              TitleText(
-                                text: 'tap_to_take_photo'.tr,
-                                color: Colors.white,
+                              Flexible(
+                                flex: 1,
+                                child: TitleText(
+                                  text: 'tap_to_take_photo'.tr,
+                                  color: Colors.white,
+                                ),
                               ),
                             ],
                           ),
@@ -386,14 +466,20 @@ class _CustomerRegNidCameraScreenState
 
   void onBackPressed(CustomerOnboardingController controller) {
     if (AppConstants.REG_IMAGE_TYPE_NID_FRONT == widget.imageType) {
-      controller.resetData();
-      Get.close(2);
+      // controller.resetData();
+      // Get.close(2);
+      Get.offNamed(
+        RouteHelper.getDashboardRoute(),
+      );
+      // Get.offNamed(
+      //   RouteHelper.getCustomerRegOtherInfoRoute(),
+      // );
     } else if (AppConstants.REG_IMAGE_TYPE_NID_BACK == widget.imageType) {
-      /*Get.offNamed(
+      Get.offNamed(
         RouteHelper.getCustomerRegNidCameraRoute(
           AppConstants.REG_IMAGE_TYPE_NID_FRONT,
         ),
-      );*/
+      );
     }
   }
 }

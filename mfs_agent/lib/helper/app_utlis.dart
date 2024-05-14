@@ -2498,7 +2498,7 @@ String enumToString<T>({T enumValue}) {
 }
 
 /// Generate a disclosure pop-up
-void getCameraDisclosure({var onAccept, int onDecline = 1}) {
+void getCameraDisclosure({var onAccept, var onDecline}) {
   Get.dialog(
       WillPopScope(
         onWillPop: () {},
@@ -2508,23 +2508,36 @@ void getCameraDisclosure({var onAccept, int onDecline = 1}) {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "It is important that you understand what information app collets and uses.",
+                "TAP uses your device's camera for two purposes:",
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               SpaceVerticalSmall(),
               Text(
-                "Camera:",
+                "1. Scanning QR codes:",
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
                 ),
               ),
               Text(
-                "App uses camera to scan QR Code and take photo of NID / Selfie.",
+                "TAP uses the camera to scan QR codes for smooth operation. No images are stored or transmitted.",
               ),
               SpaceVerticalSmall(),
               Text(
-                "Important: Please be assure that app does not collect or share any of your personal or sensitive data.",
-                textAlign: TextAlign.left,
-                style: const TextStyle(fontWeight: FontWeight.bold),
+                "2. NID verification:",
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              Text(
+                "The camera captures NID or selfie images for user identity verification, ensuring security. Your privacy is protected, and images are not shared with any third parties.",
+              ),
+              SpaceVerticalSmall(),
+              Text(
+                "We do not collect, transmits, share images or use the camera for any other purposes. Please grant camera permission to proceed.",
+                // textAlign: TextAlign.left,
+                // style: const TextStyle(fontWeight: FontWeight.bold),
               ),
               MyCheckBox(
                 listTileCheckBox: false,
@@ -2545,7 +2558,7 @@ class MyCheckBox extends StatefulWidget {
   //To access this variable we use widget. in state class below
   bool listTileCheckBox;
   var onAccept;
-  int onDecline;
+  var onDecline;
 
   @override
   State<MyCheckBox> createState() => _MyCheckBoxState();
@@ -2559,6 +2572,12 @@ class _MyCheckBoxState extends State<MyCheckBox> {
   @override
   bool isTermsChecked = false;
   Widget build(BuildContext context) {
+    if (widget.onDecline == null) {
+      widget.onDecline = () {
+        // Get.close(2);
+        Get.back();
+      };
+    }
     return Align(
       //Use Align so that our Container does not get all width as it happens in ListView
       alignment: Alignment.centerLeft,
@@ -2590,7 +2609,8 @@ class _MyCheckBoxState extends State<MyCheckBox> {
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
                 ),
                 onPressed: () {
-                  Get.close(widget.onDecline);
+                  // Get.close(widget.onDecline);
+                  widget.onDecline();
                 },
                 style: ButtonStyle(
                   padding: MaterialStateProperty.all(

@@ -100,6 +100,7 @@ class SubUtilitiesScreen extends StatelessWidget {
               controller.selectedUtility.itemList.isNotEmpty) {
             controller.selectedUtility.itemList.removeLast();
             controller.selectedUtility.itemList.removeLast();
+            controller.selectedUtility.itemList.removeLast();
           }
           controller.selectedUtility = controller.utilities.firstWhere(
               (element) =>

@@ -44,23 +44,66 @@ class _RegDocumentCameraScreenState extends State<RegDocumentCameraScreen> {
   final int _initialHeight = 1080;
 
   initializeCamera(int cameraIndex) async {
-    _controller = CameraController(
-      widget.cameras[cameraIndex],
-      ResolutionPreset.veryHigh,
-      enableAudio: false,
-    );
-    // _controller.setFlashMode(FlashMode.off);
+    final cameraPermission = Permission.camera;
 
-    _initializeControllerFuture = _controller.initialize();
+    if (await cameraPermission.status.isDenied ||
+        await cameraPermission.status.isPermanentlyDenied) {
+      getCameraDisclosure(onAccept: () {
+        _controller = CameraController(
+          widget.cameras[cameraIndex],
+          ResolutionPreset.veryHigh,
+          enableAudio: false,
+        );
+
+        _initializeControllerFuture = _controller.initialize();
+        setState(() {
+          Get.find<RegistrationController>().isCameraInProcess.value = false;
+        });
+        Get.back();
+      }, onDecline: () {
+        /// if user decline the prompt disclosure then
+        /// make the camera shutter button into loading state
+        /// so that user can not press the button.
+        setState(() {
+          Get.find<RegistrationController>().isCameraInProcess.value = true;
+        });
+        Get.back();
+        Get.back();
+      });
+    } else {
+      _controller = CameraController(
+        widget.cameras[cameraIndex],
+        ResolutionPreset.veryHigh,
+        enableAudio: false,
+      );
+
+      _initializeControllerFuture = _controller.initialize();
+      setState(() {
+        Get.find<RegistrationController>().isCameraInProcess.value = false;
+      });
+    }
+
+    // _controller = CameraController(
+    //   widget.cameras[cameraIndex],
+    //   ResolutionPreset.veryHigh,
+    //   enableAudio: false,
+    // );
+    // // _controller.setFlashMode(FlashMode.off);
+
+    // _initializeControllerFuture = _controller.initialize();
   }
 
   @override
   void initState() {
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await checkCameraPermission().then((_) {
-        super.initState();
-      });
-    });
+    widget.cameras = Get.find<RegistrationController>().cameras;
+    initializeCamera(selectedCamera);
+    super.initState();
+
+    // WidgetsBinding.instance.addPostFrameCallback((_) async {
+    //   await checkCameraPermission().then((_) {
+    //     super.initState();
+    //   });
+    // });
   }
 
   Future<void> checkCameraPermission() async {
@@ -82,7 +125,13 @@ class _RegDocumentCameraScreenState extends State<RegDocumentCameraScreen> {
 
   @override
   void dispose() {
-    _controller.dispose();
+    if (_controller != null) {
+      _controller.dispose();
+    }
+
+    /// make the camera shutter button progress into false state
+    /// so that if we comeback to the screen we can start it again.
+    Get.find<RegistrationController>().isCameraInProcess.value = false;
     super.dispose();
   }
 
@@ -188,7 +237,7 @@ class _RegDocumentCameraScreenState extends State<RegDocumentCameraScreen> {
                                   ? CircularProgressIndicator()
                                   : GestureDetector(
                                       onTap: () async {
-                                          captureImage(regController);
+                                        captureImage(regController);
                                       },
                                       child: Container(
                                         height:
@@ -210,9 +259,12 @@ class _RegDocumentCameraScreenState extends State<RegDocumentCameraScreen> {
                             SizedBox(
                               height: 10,
                             ),
-                            TitleText(
-                              text: 'tap_to_take_photo'.tr,
-                              color: Colors.white,
+                            Flexible(
+                              flex: 1,
+                              child: TitleText(
+                                text: 'tap_to_take_photo'.tr,
+                                color: Colors.white,
+                              ),
                             ),
                           ],
                         ),

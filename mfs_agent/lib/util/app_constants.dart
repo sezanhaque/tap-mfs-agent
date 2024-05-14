@@ -18,7 +18,7 @@ class AppConstants {
               ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING"
               : app_mode == APP_MODE.UAT
                   ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
-                  : "https://api.bdkepler.com/agent_middleware-0.0.4-RELEASE";
+                  : "https://api.bdkepler.com/agent_middleware-0.0.5-RELEASE";
 
   static String TERMS_AND_CONDITIONS_URL = AppConstants
               .languages[Get.find<LocalizationController>().selectedIndex]
@@ -78,7 +78,7 @@ class AppConstants {
   static const String CUSTOMER_REG_CHECK_URI =
       "/GetUserRegistrationStatus?userNumber=";
   static const String CUSTOMER_NID_UPLOAD_URI = '/nidUpload';
-  static const String CUSTOMER_PHOTO_UPLOAD_URI = '/ekyc_verify';
+  static const String CUSTOMER_PHOTO_UPLOAD_URI = '/kycRegistration';
   static const String CUSTOMER_REGISTRATION_URI = '/user_basic_registration';
 
   static const String NID_SERVICES_LIST = '/nid_services';
