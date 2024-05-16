@@ -18,7 +18,7 @@ class AppConstants {
               ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING"
               : app_mode == APP_MODE.UAT
                   ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
-                  : "https://api.bdkepler.com/agent_middleware-0.0.5-RELEASE";
+                  : "https://api.bdkepler.com/agent_middleware-0.0.6-RELEASE";
 
   static String TERMS_AND_CONDITIONS_URL = AppConstants
               .languages[Get.find<LocalizationController>().selectedIndex]
@@ -176,6 +176,7 @@ class AppConstants {
   static const String DPDCPrepaidFetch = "/dpdc_prepaid_bill";
   static const String DPDCPrepaidSubmit = "/dpdc_prepaid_pay";
   static const String DPDCPrepaidReceipt = "/dpdcpr_details?transactionId=";
+  static const String BPDBPRFetch = "/bpdb_prepaid_fetch";
   static const String BPDBPRBillSubmit = "/bpdb_prepaid";
   static const String BPDBPRReceipt = "/bpdb_details?transactionId=";
   static const String NESCOPrepaidBillCheck = "/nesco_prepaid_bill";

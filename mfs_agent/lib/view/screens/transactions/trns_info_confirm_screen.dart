@@ -86,6 +86,9 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.REBPostpaid.index)) {
       contents = companyHeaderInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.BPDBPR.index)) {
+      contents = companyHeaderInfo(controller);
     }
 
     return Row(
@@ -752,6 +755,40 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     );
   }
 
+  Widget BPDBPRSummaryInfo(TrnsController controller) {
+    return Column(
+      children: [
+        CardWrap(
+          cardWidth: double.maxFinite,
+          color: COLOR_INPUT_TEXT_BACKGROUND,
+          child: Padding(
+            padding: const EdgeInsets.all(15.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "customer_name".tr +
+                      ": ${controller.bpdbprFetchModel.customerName ?? ""}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
+                  "meter_number".tr +
+                      ": ${controller.customerNumberController.text ?? ""}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
+                  "bill_amount".tr +
+                      ": ${controller.bpdbprFetchModel.billAmount ?? ""}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget getSummaryInfo(controller) {
     Widget contents = SizedBox.shrink();
     if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
@@ -790,6 +827,9 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.REBPostpaid.index)) {
       contents = REBPostPaidSummaryInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.BPDBPR.index)) {
+      contents = BPDBPRSummaryInfo(controller);
     }
     return contents;
   }
@@ -877,6 +917,11 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
           .toString()
           .split('.')
           .last);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.BPDBPR.index)) {
+      // controller.getFeesAndCommision('BPDBPR', '8801622873320');
+      Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+          int.parse(Get.parameters['trnsType'])));
     } else {
       Get.toNamed(RouteHelper.getTrnsSubmitScreen(
           int.parse(Get.parameters['trnsType'])));

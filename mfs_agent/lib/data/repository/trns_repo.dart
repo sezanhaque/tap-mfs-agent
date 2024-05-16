@@ -710,7 +710,8 @@ class TrnsRepo {
           notificationNumber == "" ? phonenumber : notificationNumber,
       "meterNumber": meterNumber,
       "billAmount": billAmount,
-      "pin": pin
+      "pin": pin,
+      "key4": "45755E879D264F0292A091DB9D984354"
       // "pin": "MTIzNA=="
     };
 
@@ -722,20 +723,17 @@ class TrnsRepo {
     });
   }
 
-  Future<Response> fetchBPDBBill() async {
+  Future<Response> fetchBPDBBill({String meterNumber,String billAmount}) async {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
 
     var body = {
-      "notificationNumber": phonenumber,
-      "meterNumber": "22887766",
-      "billAmount": "100",
-      "pin": "MTIzNA=="
+      "meterNumber": meterNumber,
+      "billAmount": billAmount,
     };
 
-    return await apiClient
-        .postData(AppConstants.BPDBPRBillSubmit, body, headers: {
+    return await apiClient.postData(AppConstants.BPDBPRFetch, body, headers: {
       "msisdn": "8801550703243",
       "requestTime": "1684148120787",
       'Authorization': 'Bearer $token'
@@ -792,8 +790,16 @@ class TrnsRepo {
     billType == "Meter" ? billType = "M" : billType = "";
     var body = {};
 
+    if (int.parse(Get.parameters['trnsType']) == TrnsType.BPDBPR.index) {
+      body = {
+        // "billerType": billerType,
+        "meterNumber": "010210787278",
+        "billAmount": "50",
+      };
+    }
+
     /// If Transaction type is Bakhrabad Gas (BAKHRE)
-    if (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) {
+    else if (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) {
       body = {
         "billerType": billerType,
         "billAccountNo": billNo,

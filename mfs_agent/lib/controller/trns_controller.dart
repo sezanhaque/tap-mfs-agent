@@ -17,6 +17,7 @@ import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/models/bpdb_prepaid_fetch_model.dart';
 import 'package:agentapp/models/companyModel.dart';
 import 'package:agentapp/models/dpdc_fetch_model.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
@@ -60,6 +61,7 @@ class TrnsController extends GetxController implements GetxService {
   REBPrepaidReceiptModel _rebPrepaidReceiptModel;
   REBPrepaidReceiptModel get rebPrepaidReceiptModel => rebPrepaidReceiptModel;
   REBPOSTPAIDFETCHMODAL rebpostpaidfetchmodal;
+  BPDBPRFetchModel bpdbprFetchModel;
   REBPostpaidReceiptModel _rebPostpaidReceiptModel;
   List<UtilityModel> utilities = [];
   UtilityModel selectedUtility;
@@ -210,6 +212,7 @@ class TrnsController extends GetxController implements GetxService {
     feesAndCommissionModel = null;
     dpdcFetchModal = null;
     rebpostpaidfetchmodal = null;
+    bpdbprFetchModel = null;
     _rebPostpaidReceiptModel = null;
     // _rebServices = [];
   }
@@ -534,6 +537,42 @@ class TrnsController extends GetxController implements GetxService {
       } else {
         Get.toNamed(RouteHelper.getTrnsSubmitScreen(
             int.parse(Get.parameters['trnsType'])));
+      }
+    }
+
+    isNextLoading = false;
+    update();
+  }
+
+  /// Get Fees And Comission for BPDB
+  void getFeesAndCommissionForBPDB(String code, String ToUserNumber) async {
+    isNextLoading = true;
+    update();
+
+    var actions = [
+      getFeesAndCommission(code, ToUserNumber),
+      fetchCurrentBalance()
+    ];
+
+    List<Response> responses = await Future.wait(actions);
+
+    if (responses.any((element) => element.statusCode != 200)) {
+      showSnackBar(
+          message: 'Something went wrong. Try later.',
+          type: SnackbarType.Failed.index);
+    } else {
+      setBalanceFromResponse(responses[1]);
+
+      feesAndCommissionModel =
+          new FeesAndCommissionModel.fromJson(jsonDecode(responses[0].body));
+
+      if (feesAndCommissionModel.totalAmount > walletBalance) {
+        showSnackBar(
+            message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+      } else {
+        fetchBPDBBill(
+            meterNumber: customerNumberController.text,
+            billAmount: amountTextController.text);
       }
     }
 
@@ -1816,13 +1855,15 @@ class TrnsController extends GetxController implements GetxService {
         //     int.parse(Get.parameters['trnsType'])));
       }
       // Ek Pay
-      else if (Get.parameters['trnsType'] == TrnsType.WASADE.index.toString() ||
-          Get.parameters['trnsType'] == TrnsType.WASAKE.index.toString() ||
-          Get.parameters['trnsType'] == TrnsType.BAKHRE.index.toString() ||
-          Get.parameters['trnsType'] == TrnsType.WZPDCE.index.toString() ||
-          Get.parameters['trnsType'] == TrnsType.JALGE.index.toString() ||
-          Get.parameters['trnsType'] == TrnsType.PASGE.index.toString() ||
-          Get.parameters['trnsType'] == TrnsType.LNTXE.index.toString()) {
+      else if (
+          // Get.parameters['trnsType'] == TrnsType.BPDBPR.index.toString() ||
+          Get.parameters['trnsType'] == TrnsType.WASADE.index.toString() ||
+              Get.parameters['trnsType'] == TrnsType.WASAKE.index.toString() ||
+              Get.parameters['trnsType'] == TrnsType.BAKHRE.index.toString() ||
+              Get.parameters['trnsType'] == TrnsType.WZPDCE.index.toString() ||
+              Get.parameters['trnsType'] == TrnsType.JALGE.index.toString() ||
+              Get.parameters['trnsType'] == TrnsType.PASGE.index.toString() ||
+              Get.parameters['trnsType'] == TrnsType.LNTXE.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
@@ -1832,6 +1873,7 @@ class TrnsController extends GetxController implements GetxService {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
+        // fetchBPDBBill();
         Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
             int.parse(Get.parameters['trnsType'])));
       } else if (Get.parameters['trnsType'] ==
@@ -2412,8 +2454,57 @@ class TrnsController extends GetxController implements GetxService {
     return trnsRepo.getBillMonths();
   }
 
-  Future<void> fetchBPDBBill() async {
-    print(trnsRepo.fetchBPDBBill());
+  /// Fetch BPDB Prepaid Bill
+  Future<void> fetchBPDBBill({String meterNumber, String billAmount}) async {
+    isNextLoading = true;
+    update();
+
+    Response response = await trnsRepo.fetchBPDBBill(
+        meterNumber: meterNumber, billAmount: billAmount);
+
+    if (response.statusCode != 200) {
+      String message = response.body.containsKey('message')
+          ? response.body['message']
+          : 'something_went_wrong'.tr;
+      showModalErrorMessage(message);
+    } else if (response.statusCode == 200) {
+      bpdbprFetchModel = new BPDBPRFetchModel.fromJson(response.body);
+
+      if (bpdbprFetchModel.responseType == "success") {
+        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType'])));
+      } else if (bpdbprFetchModel.responseType == "info") {
+        showMessageDialog(
+            isDismissible: true,
+            isError: false,
+            bodyContent: Column(
+              children: [
+                Text(
+                  'bill_already_paid'.tr,
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                      color: PrimaryColor),
+                )
+              ],
+            ),
+            bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+            footerBgColor: PrimaryColor,
+            footerContent: Text(
+              'home'.tr,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+            ),
+            onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+            footerWidgetOnTap: () =>
+                Get.offAllNamed(RouteHelper.getDashboardRoute()));
+      } else if (bpdbprFetchModel.responseType == "error") {
+        showModalErrorMessage(bpdbprFetchModel.responseMessage);
+      }
+    }
+    isNextLoading = false;
+    update();
+
+    return response;
   }
 
   // Fetch REB Postpaid Bill details
