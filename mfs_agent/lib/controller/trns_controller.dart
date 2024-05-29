@@ -545,34 +545,98 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   /// Get Fees And Comission for BPDB
-  void getFeesAndCommissionForBPDB(String code, String ToUserNumber) async {
+  // void getFeesAndCommissionForBPDB(String code, String ToUserNumber) async {
+  //   isNextLoading = true;
+  //   update();
+
+  //   var actions = [
+  //     getFeesAndCommission(code, ToUserNumber),
+  //     fetchCurrentBalance()
+  //   ];
+
+  //   List<Response> responses = await Future.wait(actions);
+
+  //   if (responses.any((element) => element.statusCode != 200)) {
+  //     showSnackBar(
+  //         message: 'Something went wrong. Try later.',
+  //         type: SnackbarType.Failed.index);
+  //   } else {
+  //     setBalanceFromResponse(responses[1]);
+
+  //     feesAndCommissionModel =
+  //         new FeesAndCommissionModel.fromJson(jsonDecode(responses[0].body));
+
+  //     if (feesAndCommissionModel.totalAmount > walletBalance) {
+  //       showSnackBar(
+  //           message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+  //     } else {
+  //       fetchBPDBBill(
+  //           meterNumber: customerNumberController.text,
+  //           billAmount: amountTextController.text);
+  //     }
+  //   }
+
+  //   isNextLoading = false;
+  //   update();
+  // }
+
+  Future<void> getFeesAndCommissionForBPDB(
+      String code, String ToUserNumber) async {
     isNextLoading = true;
     update();
 
-    var actions = [
-      getFeesAndCommission(code, ToUserNumber),
-      fetchCurrentBalance()
-    ];
+    Response responseCommission =
+        await getFeesAndCommission(code, ToUserNumber);
 
-    List<Response> responses = await Future.wait(actions);
+    feesAndCommissionModel = new FeesAndCommissionModel.fromJson(
+        jsonDecode(responseCommission.body));
 
-    if (responses.any((element) => element.statusCode != 200)) {
+    if (feesAndCommissionModel.totalAmount > walletBalance) {
       showSnackBar(
-          message: 'Something went wrong. Try later.',
-          type: SnackbarType.Failed.index);
+          message: 'Insufficient Funds', type: SnackbarType.Failed.index);
     } else {
-      setBalanceFromResponse(responses[1]);
+      Response response = await trnsRepo.fetchBPDBBill(
+          meterNumber: customerNumberController.text,
+          billAmount: amountTextController.text);
 
-      feesAndCommissionModel =
-          new FeesAndCommissionModel.fromJson(jsonDecode(responses[0].body));
+      if (response.statusCode != 200) {
+        String message = response.body.containsKey('message')
+            ? response.body['message']
+            : 'something_went_wrong'.tr;
+        showModalErrorMessage(message);
+      } else if (response.statusCode == 200) {
+        bpdbprFetchModel = new BPDBPRFetchModel.fromJson(response.body);
 
-      if (feesAndCommissionModel.totalAmount > walletBalance) {
-        showSnackBar(
-            message: 'Insufficient Funds', type: SnackbarType.Failed.index);
-      } else {
-        fetchBPDBBill(
-            meterNumber: customerNumberController.text,
-            billAmount: amountTextController.text);
+        if (bpdbprFetchModel.responseType == "success") {
+          Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+              int.parse(Get.parameters['trnsType'])));
+        } else if (bpdbprFetchModel.responseType == "info") {
+          showMessageDialog(
+              isDismissible: true,
+              isError: false,
+              bodyContent: Column(
+                children: [
+                  Text(
+                    'bill_already_paid'.tr,
+                    style: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                        color: PrimaryColor),
+                  )
+                ],
+              ),
+              bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+              footerBgColor: PrimaryColor,
+              footerContent: Text(
+                'home'.tr,
+                style: TextStyle(
+                    fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+              ),
+              onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+              footerWidgetOnTap: () =>
+                  Get.offAllNamed(RouteHelper.getDashboardRoute()));
+        } else if (bpdbprFetchModel.responseType == "error") {
+          showModalErrorMessage(bpdbprFetchModel.responseMessage);
+        }
       }
     }
 
@@ -2455,57 +2519,57 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   /// Fetch BPDB Prepaid Bill
-  Future<void> fetchBPDBBill({String meterNumber, String billAmount}) async {
-    isNextLoading = true;
-    update();
+  // Future<void> fetchBPDBBill({String meterNumber, String billAmount}) async {
+  //   isNextLoading = true;
+  //   update();
 
-    Response response = await trnsRepo.fetchBPDBBill(
-        meterNumber: meterNumber, billAmount: billAmount);
+  //   Response response = await trnsRepo.fetchBPDBBill(
+  //       meterNumber: meterNumber, billAmount: billAmount);
 
-    if (response.statusCode != 200) {
-      String message = response.body.containsKey('message')
-          ? response.body['message']
-          : 'something_went_wrong'.tr;
-      showModalErrorMessage(message);
-    } else if (response.statusCode == 200) {
-      bpdbprFetchModel = new BPDBPRFetchModel.fromJson(response.body);
+  //   if (response.statusCode != 200) {
+  //     String message = response.body.containsKey('message')
+  //         ? response.body['message']
+  //         : 'something_went_wrong'.tr;
+  //     showModalErrorMessage(message);
+  //   } else if (response.statusCode == 200) {
+  //     bpdbprFetchModel = new BPDBPRFetchModel.fromJson(response.body);
 
-      if (bpdbprFetchModel.responseType == "success") {
-        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType'])));
-      } else if (bpdbprFetchModel.responseType == "info") {
-        showMessageDialog(
-            isDismissible: true,
-            isError: false,
-            bodyContent: Column(
-              children: [
-                Text(
-                  'bill_already_paid'.tr,
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-                      color: PrimaryColor),
-                )
-              ],
-            ),
-            bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
-            footerBgColor: PrimaryColor,
-            footerContent: Text(
-              'home'.tr,
-              style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-            ),
-            onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
-            footerWidgetOnTap: () =>
-                Get.offAllNamed(RouteHelper.getDashboardRoute()));
-      } else if (bpdbprFetchModel.responseType == "error") {
-        showModalErrorMessage(bpdbprFetchModel.responseMessage);
-      }
-    }
-    isNextLoading = false;
-    update();
+  //     if (bpdbprFetchModel.responseType == "success") {
+  //       Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+  //           int.parse(Get.parameters['trnsType'])));
+  //     } else if (bpdbprFetchModel.responseType == "info") {
+  //       showMessageDialog(
+  //           isDismissible: true,
+  //           isError: false,
+  //           bodyContent: Column(
+  //             children: [
+  //               Text(
+  //                 'bill_already_paid'.tr,
+  //                 style: TextStyle(
+  //                     fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+  //                     color: PrimaryColor),
+  //               )
+  //             ],
+  //           ),
+  //           bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+  //           footerBgColor: PrimaryColor,
+  //           footerContent: Text(
+  //             'home'.tr,
+  //             style: TextStyle(
+  //                 fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+  //           ),
+  //           onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+  //           footerWidgetOnTap: () =>
+  //               Get.offAllNamed(RouteHelper.getDashboardRoute()));
+  //     } else if (bpdbprFetchModel.responseType == "error") {
+  //       showModalErrorMessage(bpdbprFetchModel.responseMessage);
+  //     }
+  //   }
+  //   isNextLoading = false;
+  //   update();
 
-    return response;
-  }
+  //   return response;
+  // }
 
   // Fetch REB Postpaid Bill details
   Future<Response> fetchREBPostpaidBill({String billerId}) async {
