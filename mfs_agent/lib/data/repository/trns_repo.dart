@@ -700,6 +700,7 @@ class TrnsRepo {
       {String meterNumber,
       String billAmount,
       String notificationNumber,
+      String transactionId,
       String pin}) async {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
@@ -711,8 +712,7 @@ class TrnsRepo {
       "meterNumber": meterNumber,
       "billAmount": billAmount,
       "pin": pin,
-      "key4": "45755E879D264F0292A091DB9D984354"
-      // "pin": "MTIzNA=="
+      "key4": transactionId
     };
 
     return await apiClient

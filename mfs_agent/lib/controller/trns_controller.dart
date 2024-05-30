@@ -585,60 +585,79 @@ class TrnsController extends GetxController implements GetxService {
     isNextLoading = true;
     update();
 
-    Response responseCommission =
-        await getFeesAndCommission(code, ToUserNumber);
-
-    feesAndCommissionModel = new FeesAndCommissionModel.fromJson(
-        jsonDecode(responseCommission.body));
-
-    if (feesAndCommissionModel.totalAmount > walletBalance) {
-      showSnackBar(
-          message: 'Insufficient Funds', type: SnackbarType.Failed.index);
-    } else {
-      Response response = await trnsRepo.fetchBPDBBill(
-          meterNumber: customerNumberController.text,
-          billAmount: amountTextController.text);
-
+    await getFeesAndCommission(code, ToUserNumber).then((response) async {
       if (response.statusCode != 200) {
-        String message = response.body.containsKey('message')
-            ? response.body['message']
-            : 'something_went_wrong'.tr;
-        showModalErrorMessage(message);
-      } else if (response.statusCode == 200) {
-        bpdbprFetchModel = new BPDBPRFetchModel.fromJson(response.body);
+        showSnackBar(
+            message: response?.body['message']
+                ? response?.body['message']
+                : 'something_went_wrong'.tr,
+            type: SnackbarType.Failed.index);
+      } else {
+        feesAndCommissionModel =
+            new FeesAndCommissionModel.fromJson(jsonDecode(response.body));
 
-        if (bpdbprFetchModel.responseType == "success") {
-          Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-              int.parse(Get.parameters['trnsType'])));
-        } else if (bpdbprFetchModel.responseType == "info") {
-          showMessageDialog(
-              isDismissible: true,
-              isError: false,
-              bodyContent: Column(
-                children: [
-                  Text(
-                    'bill_already_paid'.tr,
-                    style: TextStyle(
-                        fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-                        color: PrimaryColor),
-                  )
-                ],
-              ),
-              bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
-              footerBgColor: PrimaryColor,
-              footerContent: Text(
-                'home'.tr,
-                style: TextStyle(
-                    fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-              ),
-              onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
-              footerWidgetOnTap: () =>
-                  Get.offAllNamed(RouteHelper.getDashboardRoute()));
-        } else if (bpdbprFetchModel.responseType == "error") {
-          showModalErrorMessage(bpdbprFetchModel.responseMessage);
+        if (feesAndCommissionModel.totalAmount > walletBalance) {
+          showSnackBar(
+              message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+        } else {
+          await trnsRepo
+              .fetchBPDBBill(
+                  meterNumber: customerNumberController.text,
+                  billAmount: amountTextController.text)
+              .then((response) {
+            if (response.statusCode != 200) {
+              String message = response.body.containsKey('message')
+                  ? response.body['message']
+                  : 'something_went_wrong'.tr;
+              showModalErrorMessage(message);
+            } else if (response.statusCode == 200) {
+              bpdbprFetchModel = new BPDBPRFetchModel.fromJson(response.body);
+
+              if (bpdbprFetchModel.responseType == "success") {
+                Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+                    int.parse(Get.parameters['trnsType'])));
+              } else if (bpdbprFetchModel.responseType == "info") {
+                showMessageDialog(
+                    isDismissible: true,
+                    isError: false,
+                    bodyContent: Column(
+                      children: [
+                        Text(
+                          'bill_already_paid'.tr,
+                          style: TextStyle(
+                              fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                              color: PrimaryColor),
+                        )
+                      ],
+                    ),
+                    bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+                    footerBgColor: PrimaryColor,
+                    footerContent: Text(
+                      'home'.tr,
+                      style: TextStyle(
+                          fontSize: Dimensions.FONT_SIZE_LARGE,
+                          color: BtnTextColor),
+                    ),
+                    onClose: () =>
+                        Get.offAllNamed(RouteHelper.getDashboardRoute()),
+                    footerWidgetOnTap: () =>
+                        Get.offAllNamed(RouteHelper.getDashboardRoute()));
+              } else if (bpdbprFetchModel.responseType == "error") {
+                showModalErrorMessage(bpdbprFetchModel.responseMessage);
+              }
+            }
+          }).catchError((error) {
+            showModalErrorMessage('something_went_wrong'.tr);
+            print(error);
+          });
         }
       }
-    }
+    }).catchError((error) {
+      showSnackBar(
+          message: 'Something went wrong. Try later.',
+          type: SnackbarType.Failed.index);
+      print(error);
+    });
 
     isNextLoading = false;
     update();
@@ -1349,6 +1368,7 @@ class TrnsController extends GetxController implements GetxService {
         meterNumber: customerNumberController.text,
         billAmount: amountTextController.text,
         notificationNumber: recipientPhoneNumberController.text,
+        transactionId: bpdbprFetchModel.transactionId,
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
     if (response.statusCode == 200) {
