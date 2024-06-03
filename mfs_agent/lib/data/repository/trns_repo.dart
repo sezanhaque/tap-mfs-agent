@@ -629,7 +629,7 @@ class TrnsRepo {
     FromUserNumber = FromUserNumber == null ? phonenumber : FromUserNumber;
 
     var body = {
-      "FromUserNumber": phonenumber,
+      "FromUserNumber": "88" + phonenumber,
       "ToUserNumber": ToUserNumber,
       // "ToUserNumber": 8801622873320,
       "transactionType": TransactionType,
@@ -723,7 +723,8 @@ class TrnsRepo {
     });
   }
 
-  Future<Response> fetchBPDBBill({String meterNumber,String billAmount}) async {
+  Future<Response> fetchBPDBBill(
+      {String meterNumber, String billAmount}) async {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
@@ -790,16 +791,8 @@ class TrnsRepo {
     billType == "Meter" ? billType = "M" : billType = "";
     var body = {};
 
-    if (int.parse(Get.parameters['trnsType']) == TrnsType.BPDBPR.index) {
-      body = {
-        // "billerType": billerType,
-        "meterNumber": "010210787278",
-        "billAmount": "50",
-      };
-    }
-
     /// If Transaction type is Bakhrabad Gas (BAKHRE)
-    else if (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) {
+    if (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) {
       body = {
         "billerType": billerType,
         "billAccountNo": billNo,
