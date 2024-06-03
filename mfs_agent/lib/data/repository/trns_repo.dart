@@ -629,7 +629,7 @@ class TrnsRepo {
     FromUserNumber = FromUserNumber == null ? phonenumber : FromUserNumber;
 
     var body = {
-      "FromUserNumber": "88" + phonenumber,
+      "FromUserNumber": phonenumber,
       "ToUserNumber": ToUserNumber,
       // "ToUserNumber": 8801622873320,
       "transactionType": TransactionType,
@@ -734,8 +734,8 @@ class TrnsRepo {
     };
 
     return await apiClient.postData(AppConstants.BPDBPRFetch, body, headers: {
-      "msisdn": "8801550703243",
-      "requestTime": "1684148120787",
+      "msisdn": phonenumber,
+      "requestTime": DateTime.now().toString(),
       'Authorization': 'Bearer $token'
     });
   }

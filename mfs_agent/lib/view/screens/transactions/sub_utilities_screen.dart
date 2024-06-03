@@ -116,7 +116,7 @@ class SubUtilitiesScreen extends StatelessWidget {
             CompanyModel BPDBPR = new CompanyModel(
                 code: "BPDBPR",
                 iconSource:
-                    "https://ep-bd.com/assets/images/ep-bd-BPDB_Seeks_628_Lakh_Tonnes_More_Diesel_for_New_Plants.jpg",
+                    "https://api.bdkepler.com/images/biller-icon/BPDB.jpg",
                 description: "BPDB_Prepaid".tr);
 
             CompanyModel REBPostpaid = new CompanyModel(
