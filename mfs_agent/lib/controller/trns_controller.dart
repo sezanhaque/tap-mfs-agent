@@ -544,42 +544,6 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
-  /// Get Fees And Comission for BPDB
-  // void getFeesAndCommissionForBPDB(String code, String ToUserNumber) async {
-  //   isNextLoading = true;
-  //   update();
-
-  //   var actions = [
-  //     getFeesAndCommission(code, ToUserNumber),
-  //     fetchCurrentBalance()
-  //   ];
-
-  //   List<Response> responses = await Future.wait(actions);
-
-  //   if (responses.any((element) => element.statusCode != 200)) {
-  //     showSnackBar(
-  //         message: 'Something went wrong. Try later.',
-  //         type: SnackbarType.Failed.index);
-  //   } else {
-  //     setBalanceFromResponse(responses[1]);
-
-  //     feesAndCommissionModel =
-  //         new FeesAndCommissionModel.fromJson(jsonDecode(responses[0].body));
-
-  //     if (feesAndCommissionModel.totalAmount > walletBalance) {
-  //       showSnackBar(
-  //           message: 'Insufficient Funds', type: SnackbarType.Failed.index);
-  //     } else {
-  //       fetchBPDBBill(
-  //           meterNumber: customerNumberController.text,
-  //           billAmount: amountTextController.text);
-  //     }
-  //   }
-
-  //   isNextLoading = false;
-  //   update();
-  // }
-
   Future<void> getFeesAndCommissionForBPDB(
       String code, String ToUserNumber) async {
     isNextLoading = true;
@@ -603,7 +567,8 @@ class TrnsController extends GetxController implements GetxService {
           await trnsRepo
               .fetchBPDBBill(
                   meterNumber: customerNumberController.text,
-                  billAmount: amountTextController.text)
+                  billAmount: amountTextController.text,
+                  notificationNumber: recipientPhoneNumberController.text)
               .then((response) {
             if (response.statusCode != 200) {
               String message = response.body.containsKey('message')

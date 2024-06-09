@@ -724,7 +724,7 @@ class TrnsRepo {
   }
 
   Future<Response> fetchBPDBBill(
-      {String meterNumber, String billAmount}) async {
+      {String meterNumber, String billAmount, String notificationNumber}) async {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
@@ -732,6 +732,7 @@ class TrnsRepo {
     var body = {
       "meterNumber": meterNumber,
       "billAmount": billAmount,
+      "notificationNumber": notificationNumber.isEmpty ? phonenumber : notificationNumber,
     };
 
     return await apiClient.postData(AppConstants.BPDBPRFetch, body, headers: {
