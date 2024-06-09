@@ -1922,7 +1922,6 @@ class TrnsController extends GetxController implements GetxService {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
-        // fetchBPDBBill();
         Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
             int.parse(Get.parameters['trnsType'])));
       } else if (Get.parameters['trnsType'] ==
@@ -2502,59 +2501,6 @@ class TrnsController extends GetxController implements GetxService {
   List<DropdownMenuItem<String>> getBillMonths() {
     return trnsRepo.getBillMonths();
   }
-
-  /// Fetch BPDB Prepaid Bill
-  // Future<void> fetchBPDBBill({String meterNumber, String billAmount}) async {
-  //   isNextLoading = true;
-  //   update();
-
-  //   Response response = await trnsRepo.fetchBPDBBill(
-  //       meterNumber: meterNumber, billAmount: billAmount);
-
-  //   if (response.statusCode != 200) {
-  //     String message = response.body.containsKey('message')
-  //         ? response.body['message']
-  //         : 'something_went_wrong'.tr;
-  //     showModalErrorMessage(message);
-  //   } else if (response.statusCode == 200) {
-  //     bpdbprFetchModel = new BPDBPRFetchModel.fromJson(response.body);
-
-  //     if (bpdbprFetchModel.responseType == "success") {
-  //       Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-  //           int.parse(Get.parameters['trnsType'])));
-  //     } else if (bpdbprFetchModel.responseType == "info") {
-  //       showMessageDialog(
-  //           isDismissible: true,
-  //           isError: false,
-  //           bodyContent: Column(
-  //             children: [
-  //               Text(
-  //                 'bill_already_paid'.tr,
-  //                 style: TextStyle(
-  //                     fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-  //                     color: PrimaryColor),
-  //               )
-  //             ],
-  //           ),
-  //           bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
-  //           footerBgColor: PrimaryColor,
-  //           footerContent: Text(
-  //             'home'.tr,
-  //             style: TextStyle(
-  //                 fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-  //           ),
-  //           onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
-  //           footerWidgetOnTap: () =>
-  //               Get.offAllNamed(RouteHelper.getDashboardRoute()));
-  //     } else if (bpdbprFetchModel.responseType == "error") {
-  //       showModalErrorMessage(bpdbprFetchModel.responseMessage);
-  //     }
-  //   }
-  //   isNextLoading = false;
-  //   update();
-
-  //   return response;
-  // }
 
   // Fetch REB Postpaid Bill details
   Future<Response> fetchREBPostpaidBill({String billerId}) async {
