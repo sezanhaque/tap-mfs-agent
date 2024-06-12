@@ -43,25 +43,25 @@ class BPDBPRReceiptModel {
       this.logo});
 
   BPDBPRReceiptModel.fromJson(Map<String, dynamic> json) {
-    organizationName = json['organizationName'];
-    meterNumber = json['meterNumber'];
-    rechargeAmount = json['billAmount'];
-    customerName = json['customerName'];
-    vendingAmount = json['vendingAmount'];
-    energyCost = json['energyCost'];
-    totalCharge = json['totalCharge'];
-    demandCharge = json['demandCharge'];
-    meterRent = json['meterRent'];
-    vat = json['vat'];
-    rebate = json['rebate'];
-    billAmount = json['billAmount'];
-    serviceCharge = json['serviceCharge'];
-    totalPaidAmount = json['paidAmount'];
-    paymentDate = json['paymentDate'];
-    tapAccountNumber = json['tapAccountNumber'];
-    transactionId = json['transactionId'];
-    token = json['token'];
-    sequenceNumber = json['sequenceNumber'];
-    logo = json['logo'];
+    organizationName = json['organizationName'] ?? "N/A";
+    meterNumber = json['meterNumber'] ?? "N/A";
+    rechargeAmount = json['billAmount'] ?? "N/A";
+    customerName = json['customerName'] ?? "N/A";
+    vendingAmount = json['vendingAmount'] ?? "N/A";
+    energyCost = json['energyCost'] ?? "N/A";
+    totalCharge = json['totalCharge'] ?? "N/A";
+    demandCharge = json['demandCharge'] ?? "N/A";
+    meterRent = json['meterRent'] ?? "N/A";
+    vat = json['vat'] ?? "N/A";
+    rebate = json['rebate'] ?? "N/A";
+    billAmount = json['billAmount'] ?? "N/A";
+    serviceCharge = json['serviceCharge'] ?? "N/A";
+    totalPaidAmount = json['paidAmount'] ?? "N/A";
+    paymentDate = json['paymentDate'] ?? "N/A";
+    tapAccountNumber = json['tapAccountNumber'] ?? "N/A";
+    transactionId = json['transactionId'] ?? "N/A";
+    token = json['token'] ?? "N/A";
+    sequenceNumber = json['sequenceNumber'] ?? "N/A";
+    logo = json['logo'] ?? "N/A";
   }
 }

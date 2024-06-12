@@ -6,14 +6,14 @@ import 'package:get/get.dart';
 enum APP_MODE { MOCK, STAGING, STAGING_01, PRODUCTION, UAT }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.PRODUCTION;
+  static const APP_MODE app_mode = APP_MODE.STAGING;
 
   static const String APP_NAME = 'trustaxiatapay Agent';
 
   static String BASE_URL = app_mode == APP_MODE.MOCK
       ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
       : app_mode == APP_MODE.STAGING
-          ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.4-TESTING"
+          ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.6-TESTING"
           : app_mode == APP_MODE.STAGING_01
               ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING"
               : app_mode == APP_MODE.UAT
