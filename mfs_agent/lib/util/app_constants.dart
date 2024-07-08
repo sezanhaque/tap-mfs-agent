@@ -3,7 +3,7 @@ import 'package:agentapp/data/model/response/language_model.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:get/get.dart';
 
-enum APP_MODE { MOCK, STAGING, STAGING_01, PRODUCTION, UAT }
+enum APP_MODE { MOCK, STAGING, PRODUCTION, UAT }
 
 class AppConstants {
   static const APP_MODE app_mode = APP_MODE.STAGING;
@@ -14,8 +14,6 @@ class AppConstants {
       ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
       : app_mode == APP_MODE.STAGING
           ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.6-TESTING"
-          : app_mode == APP_MODE.STAGING_01
-              ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-TESTING"
               : app_mode == APP_MODE.UAT
                   ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
                   : "https://api.bdkepler.com/agent_middleware-0.0.6-RELEASE";
@@ -152,10 +150,10 @@ class AppConstants {
   static const String CUST_REG_NID_STEP = "cust_reg_nid";
   static const String CUST_REG_PHOTO_STEP = "cust_reg_photo";
 
-  static const String SIGN_OUT = "signOut";
+  static const String SIGN_OUT = "/signOut";
 
   //bill apis
-  static const String GET_INSTITUTIONS = "/getInstitution/v2";
+  static const String GET_INSTITUTIONS = "/getInstitution";
   static const String GET_UTILITIES = "/getUtility";
   static const String GET_INSURANCE_COMPANIES = "/getInsurance";
   static const String CASH_IN = "/cash-in";

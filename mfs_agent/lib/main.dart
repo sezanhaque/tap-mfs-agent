@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:agentapp/controller/customer_onboarding_controller.dart';
 import 'package:agentapp/controller/localization_controller.dart';
 import 'package:agentapp/controller/network_controller.dart';
+import 'package:agentapp/controller/network_service_controller.dart';
 import 'package:agentapp/controller/registration_controller.dart';
 import 'package:agentapp/controller/theme_controller.dart';
 import 'package:agentapp/helper/notification_helper.dart';
@@ -47,6 +48,10 @@ Future<void> main() async {
     }
   } catch (e) {}
 
+  Future.delayed(const Duration(seconds: 15), () {
+    Get.put(NetworkServiceController(), permanent: true);
+  });
+
   runApp(MyApp(languages: _languages, cameras: cameras));
 }
 
@@ -82,7 +87,7 @@ class MyApp extends StatelessWidget {
       builder: (themeController) {
         return GetBuilder<LocalizationController>(
           initState: (_) {
-            Get.find<InternetController>().initialize();
+            // Get.find<InternetController>().initialize();
           },
           builder: (localizeController) {
             return GetMaterialApp(

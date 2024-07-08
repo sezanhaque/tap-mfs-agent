@@ -104,8 +104,8 @@ Future<Map<String, Map<String, String>>> init() async {
         repository: Get.find(),
         sharedPreferences: Get.find(),
       ));
-  Get.lazyPut(() => InternetController(
-      connectivity: new Connectivity(), sharedPreferences: Get.find()));
+  // Get.lazyPut(() => InternetController(
+  //     connectivity: new Connectivity(), sharedPreferences: Get.find()));
 
   // Retrieving localized data
   Map<String, Map<String, String>> _languages = Map();

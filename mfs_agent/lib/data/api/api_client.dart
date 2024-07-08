@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:agentapp/controller/network_controller.dart';
+import 'package:agentapp/controller/network_service_controller.dart';
 import 'package:agentapp/controller/user_status_controller.dart';
 import 'package:agentapp/data/model/response/error_response.dart';
 import 'package:agentapp/helper/route_helper.dart';
@@ -208,8 +209,11 @@ class ApiClient extends GetConnect implements GetxService {
             statusText: _response.body['message']);
       }
     } else if (_response.hasError && _response.body == null) {
-      Get.find<InternetController>().isOnline = false;
-      Get.find<InternetController>().recheckInternet();
+      // Get.find<InternetController>().isOnline = false;
+      // Get.find<InternetController>().recheckInternet();
+
+      Get.find<NetworkServiceController>().updateInternetConnection();
+      
       _response = Response(
           statusCode: 0,
           statusText:
