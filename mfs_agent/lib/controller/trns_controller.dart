@@ -17,11 +17,14 @@ import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/models/Institute_Payment_Summary_Model.dart';
+import 'package:agentapp/models/Institute_Preview_Payment_Model.dart';
 import 'package:agentapp/models/bpdb_prepaid_fetch_model.dart';
 import 'package:agentapp/models/companyModel.dart';
 import 'package:agentapp/models/dpdc_fetch_model.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
 import 'package:agentapp/models/fees_and_commission_model.dart';
+import 'package:agentapp/models/institution_model.dart';
 import 'package:agentapp/models/merchant_model.dart';
 import 'package:agentapp/models/reb_postpaid_fetch_model.dart';
 import 'package:agentapp/models/utilityModel.dart';
@@ -66,6 +69,10 @@ class TrnsController extends GetxController implements GetxService {
   List<UtilityModel> utilities = [];
   UtilityModel selectedUtility;
   CompanyModel selectedCompany;
+
+  InstitutePreviewPaymentModel institutePreviewPaymentModel;
+  InstitutePaymentSummaryModel institutePaymentSummaryModel;
+
   String institutionBillMonth = "";
   Map<String, String> billMonths = {};
   int noOfMonths;
@@ -214,6 +221,8 @@ class TrnsController extends GetxController implements GetxService {
     rebpostpaidfetchmodal = null;
     bpdbprFetchModel = null;
     _rebPostpaidReceiptModel = null;
+    institutePreviewPaymentModel = null;
+    institutePaymentSummaryModel = null;
     // _rebServices = [];
   }
   //
@@ -324,7 +333,22 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
-  fetchCompanies(int trnsType) {
+  /// Setting static Adamjee College
+  List<CompanyModel> getDemoInstitution() {
+    Map<String, dynamic> result = jsonDecode("""{
+        "id": 143,
+        "code": "ACC",
+        "name": "Adamjee Cantonment College",
+        "logo": "https://api.bdkepler.com/images/biller-icon/ACC.png",
+        "flow": 2
+      }""");
+
+    companies = [InstitutionModel.fromJson(result)];
+    foundCompanies = companies;
+    return foundCompanies;
+  }
+
+  Future fetchCompanies(int trnsType) async {
     if (trnsType == TrnsType.Institution.index) {
       return fetchInstitutions();
     } else if (trnsType == TrnsType.Insurance.index) {
@@ -349,16 +373,16 @@ class TrnsController extends GetxController implements GetxService {
     return utilities;
   }
 
-  Future<List<CompanyModel>> fetchInstitutions() async {
+  Future<List<InstitutionModel>> fetchInstitutions() async {
     if (!isLoading) {
       isLoading = true;
       update();
     }
-    Response response = await trnsRepo.getBillInstitutions();
+    Response response = await trnsRepo.getInstitutionList();
     if (response.statusCode == 200) {
       companies = response.body != null
-          ? List<CompanyModel>.from(
-              response.body.map((e) => CompanyModel.fromJson(e)).toList())
+          ? List<InstitutionModel>.from(
+              response.body.map((e) => InstitutionModel.fromJson(e)).toList())
           : [];
       foundCompanies = companies;
     } else {
@@ -382,6 +406,209 @@ class TrnsController extends GetxController implements GetxService {
     isLoading = false;
     update();
     return foundCompanies;
+  }
+
+  /// Get Institution Preview Payment Information
+  Future<void> fetchInstitutionPreviewPayment() async {
+    if (!isLoading) {
+      isLoading = true;
+      update();
+    }
+
+    trnsRepo
+        .getInstitutionPreviewPayment(
+            code: selectedCompany.code,
+            billNumber: customerNumberController.text,
+            notificationNumber: recipientPhoneNumberController.text)
+        .then((Response response) {
+      if (response.statusCode == 200) {
+        institutePreviewPaymentModel =
+            new InstitutePreviewPaymentModel.fromJson(response.body);
+
+        // institutePaymentSummaryModel =
+        //     new InstitutePaymentSummaryModel(
+        //       transactionId: institutePreviewPaymentModel.response.transactionId,
+        //       billAmount: institutePreviewPaymentModel.billAmount,
+        //       accountNumber: institutePreviewPaymentModel.payload("accountNumber") ?
+        //     );
+
+        if (institutePreviewPaymentModel.response.responseType.toLowerCase() ==
+            ResponseType.success.get()) {
+          Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+              int.parse(Get.parameters['trnsType'])));
+        } else if (institutePreviewPaymentModel.response.responseType
+                .toLowerCase() ==
+            ResponseType.info.get()) {
+          showMessageDialog(
+              isDismissible: true,
+              isError: false,
+              bodyContent: Column(
+                children: [
+                  Text(
+                    'bill_already_paid'.tr,
+                    style: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                        color: PrimaryColor),
+                  )
+                ],
+              ),
+              bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+              footerBgColor: PrimaryColor,
+              footerContent: Text(
+                'home'.tr,
+                style: TextStyle(
+                    fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+              ),
+              onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+              footerWidgetOnTap: () =>
+                  Get.offAllNamed(RouteHelper.getDashboardRoute()));
+        } else if (institutePreviewPaymentModel.response.responseType ==
+            ResponseType.error.get()) {
+          showModalErrorMessage(
+              institutePreviewPaymentModel.response.responseMessage);
+        }
+      } else {
+        showMessageDialog(
+            isError: true,
+            isDismissible: true,
+            onClose: () {},
+            bodyContent: Text(
+                response.body.containsKey('message')
+                    ? response.body['message']
+                    : 'something_went_wrong'.tr,
+                textAlign: TextAlign.center),
+            footerContent: Text(
+              'back'.tr,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+            ),
+            footerBgColor: ErrorColor,
+            footerWidgetOnTap: () {
+              Get.back();
+              Get.back();
+            });
+      }
+    }).catchError((error) {
+      showModalErrorMessage('something_went_wrong'.tr);
+      print(error);
+    });
+
+    isLoading = false;
+    update();
+  }
+
+  /// Function to Initialize Institute Payment
+  ///
+  /// Here we are fetching Institute Payment Charge & Current Balance.
+  ///
+  /// Then checking if we can make the payment or not.
+  Future<Response> initializeInstitutePayment({String code}) async {
+    if (!isLoading) {
+      isLoading = true;
+      update();
+    }
+
+    var actions = [getInstituteFeeCharge(code: code), fetchCurrentBalance()];
+
+    List<Response> responses = await Future.wait(actions);
+
+    if (responses.any((element) => element.statusCode != 200)) {
+      showSnackBar(
+          message: getMessagesFromListResponse(responses),
+          type: SnackbarType.Failed.index);
+    } else {
+      setBalanceFromResponse(responses[1]);
+
+      institutePreviewPaymentModel.chargeAmount =
+          responses[0].body["chargeAmount"];
+
+      institutePreviewPaymentModel.totalAmount =
+          double.parse(institutePreviewPaymentModel.billAmount) +
+              double.parse(institutePreviewPaymentModel.chargeAmount);
+
+      if (institutePreviewPaymentModel.totalAmount > walletBalance) {
+        showSnackBar(
+            message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+      } else {
+        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+            int.parse(Get.parameters['trnsType'])));
+      }
+    }
+
+    isLoading = false;
+    update();
+  }
+
+  /// Get Institute Fee Charge.
+  Future<Response> getInstituteFeeCharge({String code}) async {
+    return trnsRepo.getInstitutionFeeCharge(
+        toUserNumber: recipientPhoneNumberController.text,
+        transactionType: code,
+        amount: double.parse(institutePreviewPaymentModel.billAmount));
+  }
+
+  /// Function to submit Dynamic Institute Payment
+  void dynamicInstitutionFeeSubmit(TrnsSubmitScreen that) async {
+    // _isLoading = true;
+    that.getProcessingDialog();
+    update();
+
+    await trnsRepo
+        .dynamicInstitutionPaymentSubmit(
+            amount: institutePreviewPaymentModel.billAmount,
+            transactionId: institutePreviewPaymentModel.response.transactionId,
+            pin: base64.encode(utf8.encode(that.pinCodeController.text)))
+        .then((Response response) async {
+      if (response.statusCode == 200) {
+        var payload = {
+          'trxId': response.body['transactionId'] != null
+              ? response.body['transactionId']
+              : getTrxID(response.body['message'].toString()),
+          'charge': institutePreviewPaymentModel.chargeAmount,
+          'message': response.body['message']
+        };
+
+        await fetchBalance();
+        Get.back();
+        that.getSuccessDialog(this, payload);
+      } else if (response.statusCode == 400) {
+        Get.back();
+        that.getErrorDialog(this, response.body['message']);
+      } else {
+        Get.back();
+        that.getErrorDialog(this, 'something_went_wrong'.tr);
+      }
+    }).catchError((onError) {
+      Get.back();
+      that.getErrorDialog(this, 'something_went_wrong'.tr);
+    });
+
+    _isLoading = false;
+    update();
+  }
+
+  /// get Response Message from list of responses
+  /// If we find any message from a list then return
+  /// the first message
+  String getMessagesFromListResponse(List<Response> responses,
+      {String key = 'message'}) {
+    responses.forEach((response) {
+      if (response.body[key] != null || response.body[key] != "")
+        return response.body[key];
+      else if (response.body[key] != null || response.body[key] != "")
+        return response.body[key];
+      else
+        return 'something_went_wrong'.tr;
+    });
+
+    return 'something_went_wrong'.tr;
+  }
+
+  /// get Response Message from response
+  String getMessagesFromResponse(Response response, {String key = 'message'}) {
+    return (response.body[key] != null && response.body[key] != "")
+        ? response.body[key]
+        : 'something_went_wrong'.tr;
   }
 
   Future<List<CompanyModel>> fetchInsuranceCompanies() async {
@@ -807,7 +1034,8 @@ class TrnsController extends GetxController implements GetxService {
     } else if (trnsType == TrnsType.CashIn.index) {
       cashinSubmit(that);
     } else if (trnsType == TrnsType.Institution.index) {
-      institutionFeeSubmit(that);
+      // institutionFeeSubmit(that);
+      dynamicInstitutionFeeSubmit(that);
     } else if (trnsType == TrnsType.Insurance.index) {
       insuranceFeeSubmit(that);
     } else if (trnsType == TrnsType.B2BREFUND.index) {
@@ -1747,7 +1975,8 @@ class TrnsController extends GetxController implements GetxService {
           Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
               int.parse(Get.parameters['trnsType'])));
         } else if (Get.find<TrnsController>().selectedCompany.flow == 2) {
-          InstitutionBillCheck();
+          // InstitutionBillCheck();
+          fetchInstitutionPreviewPayment();
         }
         // Get.toNamed(RouteHelper.getTrnsSubmitScreen(
         //     int.parse(Get.parameters['trnsType'])));

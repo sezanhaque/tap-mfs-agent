@@ -97,7 +97,8 @@ class SubUtilitiesScreen extends StatelessWidget {
         initState: (_) {
           TrnsController controller = Get.find<TrnsController>();
           if (controller.selectedUtility != null &&
-              controller.selectedUtility.itemList.isNotEmpty) {
+              controller.selectedUtility.itemList.isNotEmpty &&
+              controller.selectedUtility.categoryId == 1) {
             controller.selectedUtility.itemList.removeLast();
             controller.selectedUtility.itemList.removeLast();
             controller.selectedUtility.itemList.removeLast();

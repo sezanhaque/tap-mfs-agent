@@ -175,6 +175,90 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     );
   }
 
+  List<Widget> generateDynamicWidgets(List<dynamic> payload) {
+    return payload
+        .where((item) => item.key != "hasCustomAmount")
+        .map<Widget>((item) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8.0),
+        child: Row(
+          children: [
+            Expanded(
+              flex: 1,
+              child: Text(
+                item.label,
+                style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Text(
+                ": " + item.value,
+                style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+              ),
+            ),
+          ],
+        ),
+      );
+    }).toList();
+  }
+
+  /// Function to populate dynamic widget from api response
+  Widget DynamicInstitutionSummaryInfo(TrnsController controller) {
+    return Column(
+      children: [
+        CardWrap(
+          cardWidth: double.maxFinite,
+          color: COLOR_INPUT_TEXT_BACKGROUND,
+          child: Padding(
+            padding: const EdgeInsets.all(15.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: generateDynamicWidgets(
+                  controller.institutePreviewPaymentModel.payload),
+              // Generate from here
+            ),
+          ),
+        ),
+        SpaceVerticalMedium(),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            RichText(
+              text: TextSpan(
+                children: <TextSpan>[
+                  TextSpan(
+                      text: "${'bill_status'.tr}: ",
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: Colors.black)),
+                  TextSpan(
+                      text: 'Unpaid',
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: ErrorColor)),
+                ],
+              ),
+            ),
+            RichText(
+              text: TextSpan(
+                children: <TextSpan>[
+                  TextSpan(
+                      text: "${'due_amount'.tr}: ",
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: Colors.black)),
+                  TextSpan(
+                      text:
+                          "৳ ${controller.institutePreviewPaymentModel.billAmount}",
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: ErrorColor)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
   Widget DPDCPostPaidSummaryInfo(TrnsController controller) {
     String billingDate =
         "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
@@ -801,7 +885,8 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
       contents = DPDCPrePaidSummaryInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.Institution.index)) {
-      contents = InstitutionSummaryInfo(controller);
+      // contents = InstitutionSummaryInfo(controller);
+      contents = DynamicInstitutionSummaryInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       contents = DESCOPreSummaryInfo(controller);
@@ -922,6 +1007,10 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
       // controller.getFeesAndCommision('BPDBPR', '8801622873320');
       Get.toNamed(RouteHelper.getTrnsSubmitScreen(
           int.parse(Get.parameters['trnsType'])));
+    } else if (int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Institution.index) {
+      await controller.initializeInstitutePayment(
+          code: controller.selectedCompany.code);
     } else {
       Get.toNamed(RouteHelper.getTrnsSubmitScreen(
           int.parse(Get.parameters['trnsType'])));

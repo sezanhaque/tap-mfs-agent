@@ -2,6 +2,8 @@ import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/models/Institute_Preview_Payment_Model.dart';
+import 'package:agentapp/models/dynamic_response_payload.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/date_time_util.dart';
@@ -34,7 +36,8 @@ class TrnsSubmitScreen extends StatelessWidget {
       return getCashInTransactionSummary(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.Institution.index)) {
-      return getInstitutionTransactionSummary(controller);
+      // return getInstitutionTransactionSummary(controller);
+      return getInstitutionDynamicTransactionSummary(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.Insurance.index)) {
       return getInsuranceTransactionSummary(controller);
@@ -113,7 +116,8 @@ class TrnsSubmitScreen extends StatelessWidget {
       return getTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.Institution.index)) {
-      return [Text(successMessage)];
+      // return [Text(successMessage)];
+      return getDynamicInstitutionTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.REBPrepaid.index)) {
       return getTransactionInfoCells(controller, payload);
@@ -569,6 +573,183 @@ class TrnsSubmitScreen extends StatelessWidget {
           ]
         ],
       );
+
+  List<Widget> generateDynamicWidgets(List<dynamic> payload) {
+    return payload
+        .where((item) => item.label != "Can input custom amount")
+        .map<Widget>((item) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            item.label + ": ",
+            style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+          ),
+          Text(
+            item.value,
+            style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+          ),
+          SpaceVerticalMedium(),
+        ],
+      );
+    }).toList();
+  }
+
+  /// Function to check if a key exists in the dynamic response payload
+  Object keyExistsInPayload({List<Payload> payload, String key}) {
+    payload.forEach((element) {
+      if (element.key == key)
+        return {
+          "result": true,
+          "key": key,
+          "label": element.label,
+          "value": element.value
+        };
+    });
+
+    return {
+      "result": true,
+    };
+  }
+
+  List<Widget> institutionTextDynamicTransactionSummary(
+      TrnsController controller) {
+    return [
+      Text(
+        "To: ${controller.selectedCompany.description}",
+        style: TextStyle(
+            fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
+      ),
+      Text(
+        "Biller Number: ${controller.customerNumberController.text}",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+      // if (keyExistsInPayload(
+      //     payload: controller.institutePreviewPaymentModel.payload,
+      //     key: "billNumber")) ...[
+      //   Text(
+      //     "meter_no".tr +
+      //         ": ${controller.institutePreviewPaymentModel.payload[0].key ?? ""}",
+      //     style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      //   ),
+      // ]
+    ];
+  }
+
+  Widget getInstitutionDynamicTransactionSummary(
+      TrnsController controller, payload) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Expanded(
+          flex: 1,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: institutionTextDynamicTransactionSummary(controller),
+          ),
+        ),
+
+        /// Download Receipt Button
+        // payload != null && payload.containsKey('trxId')
+        //     ? Expanded(
+        //         flex: 1,
+        //         child: Container(
+        //           child: Column(
+        //             mainAxisAlignment: MainAxisAlignment.center,
+        //             crossAxisAlignment: CrossAxisAlignment.center,
+        //             children: [
+        //               ElevatedButton(
+        //                 child: Text(
+        //                   'download_receipt'.tr.toUpperCase(),
+        //                   style: TextStyle(
+        //                       fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
+        //                 ),
+        //                 onPressed: () {
+        //                   controller.BPDBPRReceipt(
+        //                       that: this, trxId: payload['trxId']);
+        //                 },
+        //                 style: ButtonStyle(
+        //                   padding: MaterialStateProperty.all(
+        //                       EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
+        //                   backgroundColor: MaterialStateColor.resolveWith(
+        //                       (states) => PrimaryColor),
+        //                   shape:
+        //                       MaterialStateProperty.all<RoundedRectangleBorder>(
+        //                     RoundedRectangleBorder(
+        //                       borderRadius: BorderRadiusSmall,
+        //                     ),
+        //                   ),
+        //                 ),
+        //               ),
+        //             ],
+        //           ),
+        //         ),
+        //       )
+        //     : SizedBox.shrink(),
+      ],
+    );
+  }
+
+  List<Widget> getDynamicInstitutionTransactionInfoCells(
+      TrnsController controller, payload) {
+    return [
+      payload != null
+          ? Row(
+              children: [
+                InfoCell(
+                    title: "transaction_id".tr,
+                    text: "${payload['trxId']}",
+                    enableCopy: true),
+                SpaceHorizontalMedium(),
+                InfoCell(
+                    title: "date".tr,
+                    text: DateTimeUtil.getCurrentDateTime(
+                        date: DateTime.now(),
+                        format: DateTimeUtil.DATE_TIME_FORMAT_1)),
+              ],
+            )
+          : SizedBox.shrink(),
+      Row(
+        children: [
+          InfoCell(
+              title: "amount".tr,
+              text: "৳ ${controller.institutePreviewPaymentModel.billAmount}"),
+          SpaceHorizontalMedium(),
+          InfoCell(title: "commission".tr, text: "৳ 0.00"),
+        ],
+      ),
+      Row(
+        children: [
+          InfoCell(
+              title: "charge".tr,
+              text:
+                  "৳ ${controller.institutePreviewPaymentModel.chargeAmount}"),
+          SpaceHorizontalMedium(),
+          InfoCell(
+              title: "total_amount_2".tr,
+              text:
+                  "৳ ${controller.institutePreviewPaymentModel.totalAmount.toStringAsFixed(2)}"),
+        ],
+      ),
+      SpaceVerticalMedium(),
+      CardWrap(
+        cardWidth: double.maxFinite,
+        color: COLOR_INPUT_TEXT_BACKGROUND,
+        child: Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Center(
+            child: Text(
+              "new_balance".tr +
+                  " ৳ ${(controller.walletBalance - controller.institutePreviewPaymentModel.totalAmount).toStringAsFixed(2)}",
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+            ),
+          ),
+        ),
+      ),
+    ];
+  }
 
   Widget getInsuranceTransactionSummary(TrnsController controller) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,

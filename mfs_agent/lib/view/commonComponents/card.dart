@@ -174,16 +174,25 @@ class CardBody extends StatelessWidget {
                               child: ClipOval(
                               child: SizedBox.fromSize(
                                 size: Size.fromRadius(50),
-                                child: Image.network(
+                                child:
+                                    // FadeInImage.assetNetwork(
+                                    //     fit: BoxFit.contain,
+                                    //     placeholder: 'assets/image/tap_logo.jpeg',
+                                    //     image: imgPath)
+                                    Image.network(
                                   imgPath,
                                   fit: BoxFit.contain,
+                                  loadingBuilder:
+                                      (context, child, loadingProgress) {
+                                    if (loadingProgress == null) return child;
+                                    return Center(
+                                        child: CircularProgressIndicator());
+                                  },
                                   errorBuilder: (BuildContext context,
                                       Object exception, StackTrace stackTrace) {
-                                    return Text(
-                                      'Logo',
-                                      style: TextStyle(
-                                          fontSize: Dimensions.FONT_SIZE_SMALL),
-                                    );
+                                    return Image.asset(
+                                        'assets/image/tap_logo.jpeg',
+                                        fit: BoxFit.cover);
                                   },
                                 ),
                               ),

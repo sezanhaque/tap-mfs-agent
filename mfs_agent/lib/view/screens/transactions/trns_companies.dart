@@ -36,7 +36,6 @@ class TrnsCompaniesScreen extends StatelessWidget {
       controller.nextPageFromCompanies();
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.Insurance.index) {
-
       // Manually adding Wada Insurance
       if (company.code == "WI") {
         Get.toNamed(RouteHelper.getWaadaaInsureScreen(
@@ -206,6 +205,46 @@ class TrnsCompaniesScreen extends StatelessWidget {
     }
   }
 
+  ListView getStaticListView(TrnsController controller) {
+    return ListView.builder(
+        shrinkWrap: true,
+        physics: NeverScrollableScrollPhysics(),
+        itemCount: controller.getChunks(controller.foundCompanies).length,
+        itemBuilder: (BuildContext context, int index) {
+          var companyChunks = controller.getChunks(controller.foundCompanies);
+          return Column(
+            children: [
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: List<Widget>.from(
+                      companyChunks[index].map((CompanyModel company) {
+                    return company == null
+                        ? Container(
+                            width: (SizeConfig.screenWidth - 60) / 3,
+                            height: (SizeConfig.screenWidth - 60) / 3.6,
+                          )
+                        : GestureDetector(
+                            onTap: () {
+                              companyOnTap(company, controller);
+                            },
+                            child: GridCardUnit(
+                              cardWidth: (SizeConfig.screenWidth - 60) / 3,
+                              cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
+                              color: GridColor5,
+                              cardBodyImgPath:
+                                  // ImageConstants.scan_qr,
+                                  company.iconSource,
+                              cardFooterText: company.description,
+                            ),
+                          );
+                  }).toList())),
+              SpaceVerticalMedium()
+            ],
+          );
+        });
+  }
+
   int getTrnsTypeTitle() {
     if (Get.parameters.containsKey('trnsType')) {
       return int.parse(Get.parameters['trnsType']);
@@ -218,12 +257,22 @@ class TrnsCompaniesScreen extends StatelessWidget {
     SizeConfig().init(context);
     return SafeArea(
       child: GetBuilder<TrnsController>(
-        initState: (_) {
-          Get.find<TrnsController>().resetValues();
-          Get.find<TrnsController>().isLoading = true;
-          Get.find<TrnsController>()
-              .fetchCompanies(int.parse(Get.parameters['trnsType']));
-          Get.find<TrnsController>().searchTextController.text = "";
+        initState: (_) async {
+          TrnsController controller = Get.find<TrnsController>();
+
+          controller.resetValues();
+
+          /// Setting static Adamjee College
+          if (int.parse(Get.parameters['trnsType']) ==
+              TrnsType.Institution.index) {
+            controller.getDemoInstitution();
+          } else {
+            controller.isLoading = true;
+            await controller
+                .fetchCompanies(int.parse(Get.parameters['trnsType']));
+          }
+
+          controller.searchTextController.text = "";
         },
         builder: (controller) {
           return Scaffold(

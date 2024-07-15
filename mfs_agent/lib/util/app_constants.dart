@@ -13,7 +13,7 @@ class AppConstants {
   static String BASE_URL = app_mode == APP_MODE.MOCK
       ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
       : app_mode == APP_MODE.STAGING
-          ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.6-TESTING"
+          ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.7-TESTING"
               : app_mode == APP_MODE.UAT
                   ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
                   : "https://api.bdkepler.com/agent_middleware-0.0.6-RELEASE";
@@ -152,8 +152,14 @@ class AppConstants {
 
   static const String SIGN_OUT = "/signOut";
 
-  //bill apis
+  /// Institute Payment Apis
   static const String GET_INSTITUTIONS = "/getInstitution";
+  static const String GET_INSTITUTION_LIST = "/institute/institution-list";
+  static const String GET_INSTITUTION_PREVIEW_PAYMENT = "/institute/preview-payment";
+  static const String GET_INSTITUTION_FEE_CHARGE = '/fee_charge';
+  static const String SUBMIT_INSTITUTE_PAYMENT = '/institute/payment';
+
+  //bill apis
   static const String GET_UTILITIES = "/getUtility";
   static const String GET_INSURANCE_COMPANIES = "/getInsurance";
   static const String CASH_IN = "/cash-in";
