@@ -75,7 +75,6 @@
   "camera_shop_instruction": "Take a picture of your shop with the shop name visible",
   "enter_customer_wallet_number": "Enter Customer Number",
   "searched_result": "Searched Result",
-  "search_institution_name": "Search Institution Name",
   "customer_mobile_number_error_msg": "Correctly enter customer's 11-digit number",
   "customer_registration_invalid_number": "Please provide new number or valid customer number.",
   "customer_registered_without_ekyc": "This number is already registered as customer, but e-KYC has not been completed.",
@@ -212,8 +211,6 @@
   "nid_empty_error": "Please enter NID number!",
   "occupation_empty_error": "Please enter occupation!",
   "mobile_number_hint": "01XXXXXXXXX",
-  "institution_name_hint": "Type here school name / code",
-  "all_institutions": "All Institutions",
   "all_companies": "All Companies",
   "all_organizations": "All Organizations",
   "shop_name_error": "Enter shop name!",
@@ -323,7 +320,6 @@
   "bill_due": "Bill Due",
   "no_recent_bills": "No recent bills found",
   "no_recent_pending_bills": "No recent pending bills found",
-  "institution_bill": "Institution Bill",
   "electric_bill": "Electricity Bill",
   "nid_bill_collected_successfully": "NID Service related bill collected successfully",
   "tariffProgram": "Tariff Program",
@@ -356,7 +352,6 @@
 
   "invalid_nid_number": "Invalid NID number",
   "invalid_dpdc_details": "Invalid DPDC bill details",
-  "invalid_institution_details": "Invalid Institution bill details",
 
   "BPDB_Prepaid": "BPDB Prepaid",
   "DPDC_Prepaid": "DPDC (Prepaid)",
@@ -375,6 +370,13 @@
   "account_number": "Account Number",
   "account_name": "Account Name",
   "retry": "Retry",
+  "data_not_found": "Data not found",
 
-"version": "Version 1.0.28, Build 28"
+  "all_institutions": "All Institutions",
+  "institution_bill": "Institution Bill",
+  "search_institution_name": "Search Institution Name",
+  "institution_name_hint": "Type here school name / code",
+  "invalid_institution_details": "Invalid Institution bill details",
+
+  "version": "Version 1.0.28, Build 28"
 }

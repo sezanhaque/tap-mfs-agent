@@ -75,7 +75,6 @@
   "camera_shop_instruction": "Take a picture of your shop with the shop name visible",
   "enter_customer_wallet_number": "গ্রাহকের ওয়ালেট নাম্বার দিন",
   "searched_result": "অনুসন্ধান ফলাফল",
-  "search_institution_name": "প্রতিষ্ঠানের নাম অনুসন্ধান করুন",
   "customer_mobile_number_error_msg": "গ্রাহকের ১১ ডিজিটের নাম্বার সঠিকভাবে দিন",
   "customer_registration_invalid_number": "Please provide new number or valid customer number.",
   "customer_registered_without_ekyc": "এই নম্বরটি ইতিমধ্যেই গ্রাহক হিসাবে নিবন্ধিত, কিন্তু ই-কেওয়াইসি সম্পূর্ণ হয়নি",
@@ -195,7 +194,6 @@
   "customer_mobile_number": "Customer Mobile Number",
   "something_went_wrong": "Something Went Wrong",
   "user_not_found": "User not found",
-  "institution_bill": "প্রাতিষ্ঠানিক বিল",
   "cash_in": "ক্যাশ ইন",
   "to": "To",
   "student_id": "Student ID",
@@ -219,10 +217,8 @@
   "nid_empty_error": "Please enter NID number!",
   "occupation_empty_error": "Please enter occupation!",
   "mobile_number_hint": "01XXXXXXXXX",
-  "institution_name_hint": "স্কুলের নাম / কোড লিখুন",
   "insurance_name_hint": "বীমা কোম্পানির নাম লিখুন",
   "electric_bill": "Electric Bill",
-  "all_institutions": "সকল প্রতিষ্ঠান",
   "all_companies": "All Companies",
   "all_organizations": "All Organizations",
   "shop_name_error": "Enter shop name!",
@@ -353,7 +349,6 @@
   "types_of_payment": "Types of payment",
   "invalid_nid_number": "এনআইডি নাম্বারটি সঠিক নয়",
   "invalid_dpdc_details": "ডিপিডিসি বিল নাম্বারটি সঠিক নয়",
-  "invalid_institution_details": "প্রতিষ্ঠানের বিল নাম্বারটি সঠিক নয়",
 
   "BPDB_Prepaid": "বিপিডিবি প্রিপেইড",
   "DPDC_Prepaid": "ডিপিডিসি (প্রিপেইড)",
@@ -372,6 +367,13 @@
   "account_number": "অ্যাকাউন্ট নাম্বার",
   "account_name": "অ্যাকাউন্ট নাম",
   "retry": "আবার চেষ্টা করুন",
+  "data_not_found": "তথ্য পাওয়া যায়নি।",
+
+  "institution_bill": "প্রাতিষ্ঠানিক বিল",
+  "institution_name_hint": "স্কুলের নাম / কোড লিখুন",
+  "all_institutions": "সকল প্রতিষ্ঠান",
+  "invalid_institution_details": "প্রতিষ্ঠানের বিল নাম্বারটি সঠিক নয়",
+  "search_institution_name": "প্রতিষ্ঠানের নাম অনুসন্ধান করুন",
 
   "version": "ভার্সন ১.০.২৮, বিল্ড ২৮"
 }

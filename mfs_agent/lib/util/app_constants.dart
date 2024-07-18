@@ -152,9 +152,10 @@ class AppConstants {
 
   static const String SIGN_OUT = "/signOut";
 
-  /// Institute Payment Apis
+  /// Institute Bill Payment Apis
   static const String GET_INSTITUTIONS = "/getInstitution";
   static const String GET_INSTITUTION_LIST = "/institute/institution-list";
+  static const String INSTITUTION_CONFIG_DATA = "/institute/config-data";
   static const String GET_INSTITUTION_PREVIEW_PAYMENT = "/institute/preview-payment";
   static const String GET_INSTITUTION_FEE_CHARGE = '/fee_charge';
   static const String SUBMIT_INSTITUTE_PAYMENT = '/institute/payment';

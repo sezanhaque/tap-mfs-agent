@@ -50,6 +50,7 @@ dependencies:
   sms_user_consent: ^0.1.0
   flutter_broadcasts: ^0.3.0
   permission_handler: ^9.0.2
+  cached_network_image: ^3.2.0
 
 dev_dependencies:
   flutter_test:

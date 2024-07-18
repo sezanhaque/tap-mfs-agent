@@ -150,9 +150,11 @@ class FeesScreen extends StatelessWidget {
       GestureDetector(
         onTap: () {
           if (ImplementedBills.contains('INSTITUTIONS')) {
-            Get.find<TrnsController>().resetValues();
-            Get.toNamed(
-                RouteHelper.getTrnsCompaniesScreen(TrnsType.Institution.index));
+            // Get.find<TrnsController>().resetValues();
+            // Get.toNamed(
+            //     RouteHelper.getTrnsCompaniesScreen(TrnsType.Institution.index));
+
+            Get.toNamed(RouteHelper.getTrnsInstituteListScreen());
           } else {
             // showCustomSnackBar('Coming Soon');
             showMessageDialog(

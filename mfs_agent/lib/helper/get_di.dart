@@ -4,6 +4,7 @@ import 'package:agentapp/controller/about_controller.dart';
 import 'package:agentapp/controller/auth_controller.dart';
 import 'package:agentapp/controller/customer_onboarding_controller.dart';
 import 'package:agentapp/controller/home_controller.dart';
+import 'package:agentapp/controller/institute_controller.dart';
 import 'package:agentapp/controller/localization_controller.dart';
 import 'package:agentapp/controller/network_controller.dart';
 import 'package:agentapp/controller/notification_controller.dart';
@@ -22,6 +23,7 @@ import 'package:agentapp/data/model/response/language_model.dart';
 import 'package:agentapp/data/repository/auth_repo.dart';
 import 'package:agentapp/data/repository/customer_onboarding_repo.dart';
 import 'package:agentapp/data/repository/home_repo.dart';
+import 'package:agentapp/data/repository/institute_repo.dart';
 import 'package:agentapp/data/repository/language_repo.dart';
 import 'package:agentapp/data/repository/menu_repo.dart';
 import 'package:agentapp/data/repository/notification_repo.dart';
@@ -91,8 +93,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => OrderController(orderRepo: Get.find()));
   Get.lazyPut(() =>
       TrnsController(sharedPreferences: Get.find(), trnsRepo: Get.find()));
-  Get.lazyPut(() =>
-      StatementController(statementRepo: Get.find()));
+  Get.lazyPut(() => StatementController(statementRepo: Get.find()));
 
   Get.lazyPut(() => PinChangeController(
         sharedPreferences: Get.find(),
@@ -104,6 +105,16 @@ Future<Map<String, Map<String, String>>> init() async {
         repository: Get.find(),
         sharedPreferences: Get.find(),
       ));
+
+  /// _____ Institute Bill Payment: Start _____
+
+  Get.lazyPut(() =>
+      InstituteRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
+  Get.lazyPut(() => InstituteController(
+      instituteRepo: Get.find<InstituteRepo>(), sharedPreferences: Get.find()));
+
+  /// _____ Institute Bill Payment: End _____
+
   // Get.lazyPut(() => InternetController(
   //     connectivity: new Connectivity(), sharedPreferences: Get.find()));
 

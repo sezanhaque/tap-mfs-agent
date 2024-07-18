@@ -53,6 +53,7 @@ import 'package:agentapp/view/screens/transactions/trns_companies.dart';
 import 'package:agentapp/view/screens/transactions/trns_company_terms.dart';
 import 'package:agentapp/view/screens/transactions/trns_info_confirm_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_info_input_screen.dart';
+import 'package:agentapp/view/screens/transactions/trns_institute_list_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_otp_confirmation_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_submit_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_waadaa_insure_screen.dart';
@@ -138,6 +139,12 @@ class RouteHelper {
   static const String _rebPrepaidReceipt = '/reb-prepaid-receipt';
   static const String _waadaaInsureScreen = "/wada-insurance";
   static const String _waadaaInsureWebViewScreen = "/wada-insurance-web-view";
+
+  /// _____ Institution Bill Payment: Start _____
+
+  static const String _trnsInstituteListScreen = '/trns_institute_list_screen';
+
+  /// _____ Institution Bill Payment: End _____
 
   static String getInitialRoute() => '$_initial';
 
@@ -290,6 +297,12 @@ class RouteHelper {
 
   static String getWaadaaInsureWebViewScreen(int trnsType, String url) =>
       '$_waadaaInsureWebViewScreen?trnsType=$trnsType&url=$url';
+
+  /// _____ Institute Bill Payment: Start _____
+
+  static String getTrnsInstituteListScreen() => _trnsInstituteListScreen;
+
+  /// _____ Institute Bill Payment: End _____
 
   static List<GetPage> routes = [
     GetPage(
@@ -547,7 +560,14 @@ class RouteHelper {
     GetPage(name: _waadaaInsureScreen, page: () => TrnsWaadaaInsureScreen()),
     GetPage(
         name: _waadaaInsureWebViewScreen,
-        page: () => TrnsWaadaaInsureScreenWebView())
+        page: () => TrnsWaadaaInsureScreenWebView()),
+
+    /// _____ Institute Bill Payment: Start _____
+
+    GetPage(
+        name: _trnsInstituteListScreen, page: () => TrnsInstituteListScreen()),
+
+    /// _____ Institute Bill Payment: End _____
 
     /*GetPage(
       name: _qrCodeReader,
