@@ -53,7 +53,9 @@ import 'package:agentapp/view/screens/transactions/trns_companies.dart';
 import 'package:agentapp/view/screens/transactions/trns_company_terms.dart';
 import 'package:agentapp/view/screens/transactions/trns_info_confirm_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_info_input_screen.dart';
-import 'package:agentapp/view/screens/transactions/trns_institute_list_screen.dart';
+import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute_config_data_screen.dart';
+import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute_dynamic_input_screen.dart';
+import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute_list_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_otp_confirmation_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_submit_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_waadaa_insure_screen.dart';
@@ -143,6 +145,10 @@ class RouteHelper {
   /// _____ Institution Bill Payment: Start _____
 
   static const String _trnsInstituteListScreen = '/trns_institute_list_screen';
+  static const String _trnsInstituteConfigDataScreen =
+      '/trns_institute_config_data_screen';
+  static const String _trnsInstituteDynamicInputScreen =
+      '/trns_institute_dynamic_input_screen';
 
   /// _____ Institution Bill Payment: End _____
 
@@ -301,6 +307,10 @@ class RouteHelper {
   /// _____ Institute Bill Payment: Start _____
 
   static String getTrnsInstituteListScreen() => _trnsInstituteListScreen;
+  static String getTrnsInstituteConfigDataScreen() =>
+      _trnsInstituteConfigDataScreen;
+  static String getTrnsInstituteDynamicInputScreen() =>
+      _trnsInstituteDynamicInputScreen;
 
   /// _____ Institute Bill Payment: End _____
 
@@ -566,6 +576,14 @@ class RouteHelper {
 
     GetPage(
         name: _trnsInstituteListScreen, page: () => TrnsInstituteListScreen()),
+
+    GetPage(
+        name: _trnsInstituteConfigDataScreen,
+        page: () => TrnsInstituteConfigDataScreen()),
+
+    GetPage(
+        name: _trnsInstituteDynamicInputScreen,
+        page: () => TrnsInstituteDynamicInputScreen()),
 
     /// _____ Institute Bill Payment: End _____
 

@@ -7,6 +7,7 @@ import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/companyModel.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
+import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
@@ -110,22 +111,26 @@ class TrnsInstituteListScreen extends StatelessWidget {
                                 ),
                                 child: ListTile(
                                   leading: CachedNetworkImage(
-                                    width: 45,
-                                    height: 45,
+                                    width: Dimensions.LOGO_WIDTH,
+                                    height: Dimensions.LOGO_HEIGHT,
                                     imageUrl: institute.logo,
                                     placeholder: (context, url) =>
                                         CircularProgressIndicator(),
                                     errorWidget: (context, url, error) =>
-                                        Icon(Icons.error),
-                                    // Image.asset('assets/image/tap_logo.jpeg',
-                                    //     fit: BoxFit.cover),
+                                        // Icon(Icons.error),
+                                        Image.asset(ImageConstants.TAP_LOGO,
+                                            fit: BoxFit.contain),
                                   ),
                                   title: Text(institute.name),
                                   subtitle: Text(institute.code),
                                   trailing: Icon(Icons.arrow_forward,
                                       color: Colors.green),
                                   onTap: () {
-                                    // Handle institute selection
+                                    controller
+                                        .fetchInstitutionConfigData(institute);
+
+                                    Get.toNamed(RouteHelper
+                                        .getTrnsInstituteConfigDataScreen());
                                   },
                                 ),
                               );

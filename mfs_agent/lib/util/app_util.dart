@@ -36,3 +36,8 @@ extension StringExtensions on String {
   /// If the string is Null / Empty
   bool isNullOrEmpty() => this == null || this == '';
 }
+
+/// Converts a regex pattern string to a Flutter RegExp object.
+RegExp convertToFlutterRegExp(String pattern) {
+  return RegExp(pattern);
+}

@@ -16,7 +16,7 @@ class AppConstants {
           ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.7-TESTING"
               : app_mode == APP_MODE.UAT
                   ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
-                  : "https://api.bdkepler.com/agent_middleware-0.0.6-RELEASE";
+                  : "https://api.bdkepler.com/agent_middleware-0.0.7-RELEASE";
 
   static String TERMS_AND_CONDITIONS_URL = AppConstants
               .languages[Get.find<LocalizationController>().selectedIndex]

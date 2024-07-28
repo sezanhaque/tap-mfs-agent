@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/dimensions.dart';
+import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -190,9 +191,8 @@ class CardBody extends StatelessWidget {
                                   },
                                   errorBuilder: (BuildContext context,
                                       Object exception, StackTrace stackTrace) {
-                                    return Image.asset(
-                                        'assets/image/tap_logo.jpeg',
-                                        fit: BoxFit.cover);
+                                    return Image.asset(ImageConstants.TAP_LOGO,
+                                        fit: BoxFit.contain);
                                   },
                                 ),
                               ),

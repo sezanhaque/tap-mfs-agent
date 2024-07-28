@@ -30,7 +30,7 @@ class InstituteRepo {
     var body = {"instituteId": instituteId};
 
     return await apiClient.postData(
-      AppConstants.GET_INSTITUTION_PREVIEW_PAYMENT,
+      AppConstants.INSTITUTION_CONFIG_DATA,
       body,
       headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'},
     );
