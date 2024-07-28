@@ -21,7 +21,7 @@ class InstituteController extends GetxController implements GetxService {
 
   var institutes = <InstituteModel>[].obs;
   var filteredInstitutes = <InstituteModel>[].obs;
-  var isLoading = true.obs;
+  var isLoading = false.obs;
   TextEditingController searchTextController = TextEditingController(text: "");
 
   InstituteModel selectedInstitute = new InstituteModel();
@@ -67,6 +67,8 @@ class InstituteController extends GetxController implements GetxService {
     return dynamicInputFieldValues[fieldName];
   }
 
+  List<FieldList> fieldList = [];
+
   /// _____ Dynamic Input: End _____
 
   @override
@@ -78,7 +80,7 @@ class InstituteController extends GetxController implements GetxService {
   void resetValues() {
     // institutes = <InstituteModel>[].obs;
     // filteredInstitutes = <InstituteModel>[].obs;
-    // searchTextController.text = "";
+    searchTextController.text = "";
     // selectedInstitute = null;
 
     // instituteConfigDataModel = <InstituteConfigDataModel>[].obs;

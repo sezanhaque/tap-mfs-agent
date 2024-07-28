@@ -1,3 +1,4 @@
+import 'package:agentapp/controller/form_controller.dart';
 import 'package:agentapp/controller/institute_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
@@ -67,6 +68,8 @@ class TrnsInstituteDynamicInputScreen extends StatelessWidget {
     );
   }
 
+  void onNextTap() {}
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -74,11 +77,11 @@ class TrnsInstituteDynamicInputScreen extends StatelessWidget {
       child: GetBuilder<InstituteController>(
         initState: (_) async {
           feeTypeName = argumentData[0]['feeTypeName'];
-          fieldList = argumentData[1]['fieldList'];
+          controller.fieldList = argumentData[1]['fieldList'];
           // Sort the fieldList by sequence
-          fieldList.sort((a, b) => a.sequence.compareTo(b.sequence));
+          controller.fieldList.sort((a, b) => a.sequence.compareTo(b.sequence));
 
-          controller.initializeFieldValues(fieldList);
+          controller.initializeFieldValues(controller.fieldList);
 
           controller.selectedBillUserType = BillUserType.Self.index;
         },
@@ -100,17 +103,19 @@ class TrnsInstituteDynamicInputScreen extends StatelessWidget {
                     child: Obx(() {
                       if (controller.isLoading.value) {
                         return Center(child: CircularProgressIndicator());
-                      } else if (fieldList.isEmpty) {
+                      } else if (controller.fieldList.isEmpty) {
                         return Center(child: Text("data_not_found".tr));
                       } else {
-                        return ListView.builder(
-                          shrinkWrap: true,
-                          physics: AlwaysScrollableScrollPhysics(),
-                          itemCount: fieldList.length,
-                          itemBuilder: (context, index) {
-                            return FieldWidget(field: fieldList[index]);
-                          },
-                        );
+                        return DynamicForm();
+                        // return ListView.builder(
+                        //   shrinkWrap: true,
+                        //   physics: AlwaysScrollableScrollPhysics(),
+                        //   itemCount: controller.fieldList.length,
+                        //   itemBuilder: (context, index) {
+                        //     return FieldWidget(
+                        //         field: controller.fieldList[index]);
+                        //   },
+                        // );
                       }
                     }),
                   ),
@@ -120,7 +125,7 @@ class TrnsInstituteDynamicInputScreen extends StatelessWidget {
             floatingActionButton: FloatingActionButton(
               onPressed: () {
                 // You can access the field values here
-                print(controller.dynamicInputFieldValues);
+                // print(controller.dynamicInputFieldValues);
               },
               child: Icon(Icons.save),
             ),
@@ -137,8 +142,9 @@ class TrnsInstituteDynamicInputScreen extends StatelessWidget {
                         )
                       : FooterButton(
                           title: 'next'.tr,
-                          // onPress: controller.isLoading ? null : () => onNextTap()
-                        ),
+                          onPress: controller.isLoading.value == false
+                              ? null
+                              : () => onNextTap()),
                 ),
               ],
             ),
@@ -383,5 +389,268 @@ class FieldWidget extends StatelessWidget {
       default:
         return Container();
     }
+  }
+}
+
+class CustomTextInput extends StatelessWidget {
+  final String label;
+  final String hint;
+  final bool enabled;
+  final bool autoFocus;
+  final TextEditingController controller;
+  final TextInputType keyboardType;
+  final FocusNode focusNode;
+  final Function onChange;
+  final Function validator;
+  List<TextInputFormatter> inputFormatters;
+
+  CustomTextInput(
+      {this.label,
+      this.hint,
+      this.enabled,
+      this.autoFocus = false,
+      this.controller,
+      this.keyboardType,
+      this.focusNode,
+      this.onChange,
+      this.validator,
+      this.inputFormatters});
+
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      controller: controller,
+      focusNode: focusNode,
+      keyboardType: keyboardType,
+      cursorColor: Colors.black,
+      style: TextFieldTextStyle,
+      autofocus: autoFocus,
+      enabled: enabled,
+      onChanged: onChange,
+      validator: validator,
+      decoration: InputDecoration(
+        // labelText: label,
+        hintText: hint,
+        filled: true,
+        fillColor: Colors.white,
+        border: TextFieldInputBorder(),
+        contentPadding: EdgeInsets.symmetric(
+            vertical: DropdownVerticalPadding,
+            horizontal: TextfieldHorizontalPadding),
+        enabledBorder: TextFieldInputBorder(),
+        focusedBorder: TextFieldInputBorder(),
+        focusedErrorBorder: TextFieldInputBorder(color: ErrorColor),
+        errorBorder: TextFieldInputBorder(color: ErrorColor),
+      ),
+    );
+  }
+}
+
+class CustomDropdownInput extends StatelessWidget {
+  final String label;
+  final String hint;
+  final List<DropdownMenuItem<String>> list;
+  final String selectedValue;
+  final Function(String) onChanged;
+  final bool required;
+
+  CustomDropdownInput({
+    this.label,
+    this.hint,
+    this.list,
+    this.selectedValue,
+    this.onChanged,
+    this.required = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      child: InputDecorator(
+        decoration: InputDecoration(
+          labelText: label,
+          hintText: hint,
+          border: OutlineInputBorder(),
+        ),
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton<String>(
+            value: selectedValue,
+            isDense: true,
+            onChanged: onChanged,
+            items: list,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class DynamicForm extends StatelessWidget {
+  FormController formController = Get.put(FormController());
+  InstituteController controller = Get.find<InstituteController>();
+
+  /// Function to get Text input type
+  TextInputType _getInputType(String type) {
+    switch (type) {
+      case 'text':
+        return TextInputType.text;
+      case 'multiline':
+        return TextInputType.multiline;
+      case 'number':
+        return TextInputType.number;
+      case 'phone':
+        return TextInputType.phone;
+      case 'datetime':
+        return TextInputType.datetime;
+      case 'email':
+        return TextInputType.emailAddress;
+      case 'url':
+        return TextInputType.url;
+      default:
+        return TextInputType.text;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    List<Widget> formFields = [];
+
+    for (var field in formController.fieldList) {
+      if (field.type == 'text') {
+        formFields.add(
+          Column(
+            children: [
+              CustomTextInput(
+                // label: field.label,
+                hint: field.label,
+                controller: formController.controllers[field.name],
+                focusNode: formController.focusNodes[field.name],
+                keyboardType: _getInputType(field.type),
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(
+                      convertToFlutterRegExp(field.regex)),
+                ],
+                validator: (value) {
+                  if (field.required && (value == null || value.trim() == "")) {
+                    return "required".tr;
+                  }
+                  return null;
+                },
+                onChange: (value) {
+                  formController.selectedValues[field.name] = value;
+                  print(formController.selectedValues[field.name]);
+                },
+              ),
+              SpaceVerticalMedium()
+            ],
+          ),
+        );
+      } else if (field.type == 'select') {
+        final currentValue = controller.getFieldValue(field.name);
+        final dropdownItems = field.options?.map((option) {
+          return DropdownMenuItem<String>(
+            value: option.value.toString(),
+            child: Text(
+              option.name.toString(),
+              style: TextStyle(color: Colors.black),
+            ),
+          );
+        })?.toList();
+
+        TextEditingController _controller = TextEditingController();
+        formFields.add(ShadowedDropDownField(
+          ctrl: _controller,
+          formControlName: field.name.toString(),
+          list: dropdownItems,
+          hintText: field.label,
+          value:
+              dropdownItems?.any((item) => item.value == currentValue) == true
+                  ? currentValue
+                  : null,
+          validator: (value) {
+            if (field.required) {
+              FormBuilderValidators.required(context, errorText: "required".tr);
+            }
+          },
+          onChange: (value) {
+            formController.selectedValues[field.name] = value;
+            print(formController.selectedValues[field.name]);
+          },
+        )
+            //   CustomDropdownInput(
+            //   label: field.label,
+            //   hint: field.hint,
+            //   list: dropdownItems,
+            //   selectedValue: formController.selectedValues[field.name],
+            //   onChanged: (value) {
+            //     formController.selectedValues[field.name] = value;
+            //   },
+            //   required: field.required,
+            // )
+            );
+      } else if (field.type == "noficationWidget") {
+        formFields.add(Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8.0),
+          child: Column(
+            children: [
+              SpaceVerticalMedium(),
+              LayoutBuilder(
+                builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
+                    Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: BillUserType.values
+                            .map((e) => ShadowedRadioButton(
+                                  width: ((lconstraints.maxWidth) / 2) - 12.5,
+                                  leadingImagePath: e.index == 0
+                                      ? ImageConstants.USER
+                                      : ImageConstants.USERS,
+                                  text: "${e.toString().split('.')[1]}".tr,
+                                  value: e.index,
+                                  groupValue: controller.selectedBillUserType,
+                                  onChange: (value) {
+                                    controller
+                                        .updateSelectedBillUserType(value);
+                                  },
+                                ))
+                            .toList()),
+              ),
+              SpaceVerticalMedium(),
+              controller.selectedBillUserType == BillUserType.Other.index
+                  ? CustomTextInput(
+                      label: field.label,
+                      hint: field.label,
+                      controller: formController.controllers[field.name],
+                      focusNode: formController.focusNodes[field.name],
+                      keyboardType: _getInputType(field.type),
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                      ],
+                      validator: (value) {
+                        if (field.required &&
+                            (value == null || value.trim() == ""))
+                          return "required".tr;
+                        else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                          return "invalid_phone_message".tr;
+                        else
+                          return null;
+                      },
+                      onChange: (value) {
+                        formController.selectedValues[field.name] = value;
+                        print(formController.selectedValues[field.name]);
+                      },
+                    )
+                  : SizedBox.shrink(),
+            ],
+          ),
+        ));
+      }
+    }
+
+    return SingleChildScrollView(
+      child: Column(
+        children: formFields,
+      ),
+    );
   }
 }
