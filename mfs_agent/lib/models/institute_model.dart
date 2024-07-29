@@ -9,11 +9,11 @@ class InstituteModel {
 
   factory InstituteModel.fromJson(Map<String, dynamic> json) {
     return InstituteModel(
-      id: json['id'] ?? "",
+      id: json['id'] ?? null,
       code: json['code'] ?? "",
       name: json['name'] ?? "",
       logo: json['logo'] ?? "",
-      flow: json['flow'] ?? "",
+      flow: json['flow'] ?? null,
     );
   }
 

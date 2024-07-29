@@ -34,7 +34,7 @@ class InstituteController extends GetxController implements GetxService {
   // List<InstituteModel> listOfInstitute = [];
 
   /// _____ Dynamic Input: Start _____
-  // GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
+  GlobalKey<FormBuilderState> formBuilderKey = GlobalKey<FormBuilderState>();
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   TextEditingController billNumberController = TextEditingController();
   TextEditingController recipientPhoneNumberController =
@@ -43,6 +43,8 @@ class InstituteController extends GetxController implements GetxService {
 
   /// Map to store field values
   var dynamicInputFieldValues = <String, dynamic>{}.obs;
+
+  Map<String, String> selectedValues = {};
 
   /// Initialize field values based on fieldList
   void initializeFieldValues(List<FieldList> fieldList) {
@@ -68,6 +70,16 @@ class InstituteController extends GetxController implements GetxService {
   }
 
   List<FieldList> fieldList = [];
+
+  bool checkFieldHasError(formControlName) {
+    if (formBuilderKey.currentState != null &&
+        formBuilderKey.currentState.fields != null &&
+        formBuilderKey.currentState.fields.containsKey(formControlName)) {
+      return formBuilderKey?.currentState?.fields[formControlName]?.hasError;
+    }
+    print('here');
+    return false;
+  }
 
   /// _____ Dynamic Input: End _____
 

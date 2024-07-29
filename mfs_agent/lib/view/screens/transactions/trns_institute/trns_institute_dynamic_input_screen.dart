@@ -68,7 +68,20 @@ class TrnsInstituteDynamicInputScreen extends StatelessWidget {
     );
   }
 
-  void onNextTap() {}
+  void onNextTap() {
+    // if (controller.formBuilderKey.currentState.validate()) {
+    //   print("controller: ${controller.dynamicInputFieldValues}");
+    // }
+    FormController formController = Get.find<FormController>();
+    // if (formController.formKey.currentState?.validate() ?? false) {
+    //   // Handle form submission
+    //   Get.snackbar('Success', 'Form is valid and submitted');
+    // } else {
+    //   Get.snackbar('Error', 'Please fill all required fields');
+    // }
+    formController.formKey.currentState?.validate();
+    print("controller: ${controller.dynamicInputFieldValues}");
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -142,9 +155,11 @@ class TrnsInstituteDynamicInputScreen extends StatelessWidget {
                         )
                       : FooterButton(
                           title: 'next'.tr,
-                          onPress: controller.isLoading.value == false
-                              ? null
-                              : () => onNextTap()),
+                          onPress: onNextTap,
+                          // onPress: controller.isLoading.value == false
+                          //     ? null
+                          //     : () => onNextTap()
+                        ),
                 ),
               ],
             ),
@@ -395,8 +410,10 @@ class FieldWidget extends StatelessWidget {
 class CustomTextInput extends StatelessWidget {
   final String label;
   final String hint;
+  final String formControlName;
   final bool enabled;
   final bool autoFocus;
+  final int maxLength;
   final TextEditingController controller;
   final TextInputType keyboardType;
   final FocusNode focusNode;
@@ -407,8 +424,10 @@ class CustomTextInput extends StatelessWidget {
   CustomTextInput(
       {this.label,
       this.hint,
-      this.enabled,
+      this.formControlName = "",
+      this.enabled = true,
       this.autoFocus = false,
+      this.maxLength,
       this.controller,
       this.keyboardType,
       this.focusNode,
@@ -418,14 +437,17 @@ class CustomTextInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextFormField(
+    return FormBuilderTextField(
       controller: controller,
       focusNode: focusNode,
+      name: formControlName,
+      maxLength: maxLength,
       keyboardType: keyboardType,
       cursorColor: Colors.black,
       style: TextFieldTextStyle,
       autofocus: autoFocus,
       enabled: enabled,
+      readOnly: !enabled,
       onChanged: onChange,
       validator: validator,
       decoration: InputDecoration(
@@ -443,6 +465,32 @@ class CustomTextInput extends StatelessWidget {
         errorBorder: TextFieldInputBorder(color: ErrorColor),
       ),
     );
+    // return TextFormField(
+    //   controller: controller,
+    //   focusNode: focusNode,
+    //   maxLength: maxLength,
+    //   keyboardType: keyboardType,
+    //   cursorColor: Colors.black,
+    //   style: TextFieldTextStyle,
+    //   autofocus: autoFocus,
+    //   enabled: enabled,
+    //   onChanged: onChange,
+    //   validator: validator,
+    //   decoration: InputDecoration(
+    //     // labelText: label,
+    //     hintText: hint,
+    //     filled: true,
+    //     fillColor: Colors.white,
+    //     border: TextFieldInputBorder(),
+    //     contentPadding: EdgeInsets.symmetric(
+    //         vertical: DropdownVerticalPadding,
+    //         horizontal: TextfieldHorizontalPadding),
+    //     enabledBorder: TextFieldInputBorder(),
+    //     focusedBorder: TextFieldInputBorder(),
+    //     focusedErrorBorder: TextFieldInputBorder(color: ErrorColor),
+    //     errorBorder: TextFieldInputBorder(color: ErrorColor),
+    //   ),
+    // );
   }
 }
 
@@ -517,31 +565,79 @@ class DynamicForm extends StatelessWidget {
     List<Widget> formFields = [];
 
     for (var field in formController.fieldList) {
+      Key key = Key(field.name);
+
       if (field.type == 'text') {
         formFields.add(
           Column(
             children: [
-              CustomTextInput(
-                // label: field.label,
-                hint: field.label,
-                controller: formController.controllers[field.name],
+              ShadowedTextField(
+                hintText: field.label,
+                formKey: formController.formKey,
+                formControlName: field.name,
+                isError: formController.checkFieldHasError(field.name),
+                ctrl: formController.controllers[field.name],
                 focusNode: formController.focusNodes[field.name],
-                keyboardType: _getInputType(field.type),
+                keyboardType: _getInputType(field.dataType),
                 inputFormatters: [
                   FilteringTextInputFormatter.allow(
                       convertToFlutterRegExp(field.regex)),
                 ],
-                validator: (value) {
-                  if (field.required && (value == null || value.trim() == "")) {
-                    return "required".tr;
-                  }
-                  return null;
-                },
+                validator: FormBuilderValidators.compose([
+                  if (field.required)
+                    FormBuilderValidators.required(context,
+                        errorText: "required".tr),
+                  FormBuilderValidators.match(context, field.regex ?? ''),
+                ]),
+                // (value) {
+                //   if (field.required && (value == null || value.trim() == "")) {
+                //     return "required".tr;
+                //   }
+                //   return null;
+                // },
                 onChange: (value) {
+                  formController.controllers[field.name].value =
+                      TextEditingValue(
+                          text: value,
+                          selection: TextSelection(
+                              baseOffset: value.length,
+                              extentOffset: value.length));
+
+                  controller.updateFieldValue(field.name, value);
                   formController.selectedValues[field.name] = value;
-                  print(formController.selectedValues[field.name]);
+
+                  if (formController
+                      .formKey.currentState.fields[field.name].hasError) {
+                    formController.formKey.currentState.fields[field.name]
+                        .reset();
+
+                    // formController.formKey.currentState.fields[field.name]
+                    //     .validate();
+                    formController.update();
+                  }
                 },
               ),
+              // CustomTextInput(
+              //   // label: field.label,
+              //   hint: field.label,
+              //   controller: formController.controllers[field.name],
+              //   focusNode: formController.focusNodes[field.name],
+              //   keyboardType: _getInputType(field.type),
+              //   inputFormatters: [
+              //     FilteringTextInputFormatter.allow(
+              //         convertToFlutterRegExp(field.regex)),
+              //   ],
+              //   validator: (value) {
+              //     if (field.required && (value == null || value.trim() == "")) {
+              //       return "required".tr;
+              //     }
+              //     return null;
+              //   },
+              //   onChange: (value) {
+              //     formController.selectedValues[field.name] = value;
+              //     print(formController.selectedValues[field.name]);
+              //   },
+              // ),
               SpaceVerticalMedium()
             ],
           ),
@@ -558,24 +654,39 @@ class DynamicForm extends StatelessWidget {
           );
         })?.toList();
 
-        TextEditingController _controller = TextEditingController();
+        // TextEditingController _controller = TextEditingController();
         formFields.add(ShadowedDropDownField(
-          ctrl: _controller,
-          formControlName: field.name.toString(),
-          list: dropdownItems,
           hintText: field.label,
+          formControlName: field.name,
+          isError: formController.checkFieldHasError(field.name),
+          ctrl: formController.controllers[field.name],
+          list: dropdownItems,
           value:
               dropdownItems?.any((item) => item.value == currentValue) == true
                   ? currentValue
                   : null,
-          validator: (value) {
-            if (field.required) {
-              FormBuilderValidators.required(context, errorText: "required".tr);
-            }
-          },
+          validator: field.required
+              ? FormBuilderValidators.required(context,
+                  errorText: "required".tr)
+              : null,
+          // (value) {
+          //   if (field.required && (value == null || value.trim() == "")) {
+          //     return "required".tr;
+          //   }
+          //   return null;
+          // },
           onChange: (value) {
+            controller.updateFieldValue(field.name, value);
             formController.selectedValues[field.name] = value;
             print(formController.selectedValues[field.name]);
+
+            if (formController
+                .formKey.currentState.fields[field.name].hasError) {
+              // formController.formKey.currentState.fields[field.name].reset();
+
+              formController.formKey.currentState.fields[field.name].validate();
+              formController.update();
+            }
           },
         )
             //   CustomDropdownInput(
@@ -617,12 +728,15 @@ class DynamicForm extends StatelessWidget {
               ),
               SpaceVerticalMedium(),
               controller.selectedBillUserType == BillUserType.Other.index
-                  ? CustomTextInput(
-                      label: field.label,
-                      hint: field.label,
-                      controller: formController.controllers[field.name],
+                  ? ShadowedTextField(
+                      hintText: field.label,
+                      formKey: formController.formKey,
+                      formControlName: field.name,
+                      isError: formController.checkFieldHasError(field.name),
+                      ctrl: formController.controllers[field.name],
                       focusNode: formController.focusNodes[field.name],
-                      keyboardType: _getInputType(field.type),
+                      maxLength: 11,
+                      keyboardType: TextInputType.number,
                       inputFormatters: [
                         FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
                       ],
@@ -630,16 +744,59 @@ class DynamicForm extends StatelessWidget {
                         if (field.required &&
                             (value == null || value.trim() == ""))
                           return "required".tr;
-                        else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                        else if (!AppConstants.BD_PHONE_REGEX
+                            .hasMatch(value ?? ""))
                           return "invalid_phone_message".tr;
                         else
                           return null;
                       },
                       onChange: (value) {
+                        formController.controllers[field.name].value =
+                            TextEditingValue(
+                                text: value,
+                                selection: TextSelection(
+                                    baseOffset: value.length,
+                                    extentOffset: value.length));
+
+                        controller.updateFieldValue(field.name, value);
                         formController.selectedValues[field.name] = value;
-                        print(formController.selectedValues[field.name]);
+
+                        if (formController
+                            .formKey.currentState.fields[field.name].hasError) {
+                          formController.formKey.currentState.fields[field.name]
+                              .reset();
+
+                          // formController.formKey.currentState.fields[field.name]
+                          //     .validate();
+                          formController.update();
+                        }
                       },
                     )
+                  // CustomTextInput(
+                  //     label: field.label,
+                  //     hint: field.label,
+                  //     controller: formController.controllers[field.name],
+                  //     focusNode: formController.focusNodes[field.name],
+                  //     maxLength: 11,
+                  //     keyboardType: TextInputType.phone,
+                  //     // keyboardType: _getInputType(field.type),
+                  //     inputFormatters: [
+                  //       FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                  //     ],
+                  //     validator: (value) {
+                  //       if (field.required &&
+                  //           (value == null || value.trim() == ""))
+                  //         return "required".tr;
+                  //       else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                  //         return "invalid_phone_message".tr;
+                  //       else
+                  //         return null;
+                  //     },
+                  //     onChange: (value) {
+                  //       formController.selectedValues[field.name] = value;
+                  //       print(formController.selectedValues[field.name]);
+                  //     },
+                  //   )
                   : SizedBox.shrink(),
             ],
           ),
@@ -648,8 +805,12 @@ class DynamicForm extends StatelessWidget {
     }
 
     return SingleChildScrollView(
-      child: Column(
-        children: formFields,
+      child: FormBuilder(
+        key: formController.formKey,
+        autovalidateMode: AutovalidateMode.disabled,
+        child: Column(
+          children: formFields,
+        ),
       ),
     );
   }

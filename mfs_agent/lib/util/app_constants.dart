@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 enum APP_MODE { MOCK, STAGING, PRODUCTION, UAT }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.STAGING;
+  static const APP_MODE app_mode = APP_MODE.PRODUCTION;
 
   static const String APP_NAME = 'trustaxiatapay Agent';
 
@@ -14,9 +14,9 @@ class AppConstants {
       ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
       : app_mode == APP_MODE.STAGING
           ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.7-TESTING"
-              : app_mode == APP_MODE.UAT
-                  ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
-                  : "https://api.bdkepler.com/agent_middleware-0.0.7-RELEASE";
+          : app_mode == APP_MODE.UAT
+              ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
+              : "https://api.bdkepler.com/agent_middleware-0.0.7-RELEASE";
 
   static String TERMS_AND_CONDITIONS_URL = AppConstants
               .languages[Get.find<LocalizationController>().selectedIndex]
@@ -156,7 +156,8 @@ class AppConstants {
   static const String GET_INSTITUTIONS = "/getInstitution";
   static const String GET_INSTITUTION_LIST = "/institute/institution-list";
   static const String INSTITUTION_CONFIG_DATA = "/institute/config-data";
-  static const String GET_INSTITUTION_PREVIEW_PAYMENT = "/institute/preview-payment";
+  static const String GET_INSTITUTION_PREVIEW_PAYMENT =
+      "/institute/preview-payment";
   static const String GET_INSTITUTION_FEE_CHARGE = '/fee_charge';
   static const String SUBMIT_INSTITUTE_PAYMENT = '/institute/payment';
 
