@@ -377,6 +377,8 @@
   "search_institution_name": "Search Institution Name",
   "institution_name_hint": "Type here school name / code",
   "invalid_institution_details": "Invalid Institution bill details",
+  "minimum_balance_needed": "Minimum balance needed",
+  "charge_processing_error": "Charge processing error!",
 
   "version": "Version 1.0.28, Build 28"
 }

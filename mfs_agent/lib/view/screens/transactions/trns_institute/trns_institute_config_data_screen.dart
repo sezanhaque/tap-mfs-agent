@@ -65,7 +65,6 @@ class TrnsInstituteConfigDataScreen extends StatelessWidget {
             onTap: () {
               Get.toNamed(RouteHelper.getTrnsInstituteDynamicInputScreen(),
                   arguments: [
-                    {"feeTypeName": dataModel.feeTypeName},
                     {"fieldList": dataModel.fieldList}
                   ]);
             },

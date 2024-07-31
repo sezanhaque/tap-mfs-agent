@@ -374,6 +374,8 @@
   "all_institutions": "সকল প্রতিষ্ঠান",
   "invalid_institution_details": "প্রতিষ্ঠানের বিল নাম্বারটি সঠিক নয়",
   "search_institution_name": "প্রতিষ্ঠানের নাম অনুসন্ধান করুন",
+  "minimum_balance_needed": "ন্যূনতম ব্যালেন্স প্রয়োজন",
+  "charge_processing_error": "চার্জ প্রক্রিয়াকরণ ব্যর্থ হয়েছে!",
 
   "version": "ভার্সন ১.০.২৮, বিল্ড ২৮"
 }

@@ -36,36 +36,14 @@ class InstituteRepo {
     );
   }
 
-  /// Function to get Institution Preview Payment
-  Future<Response> getInstitutionPreviewPayment(
-      {String code,
-      String billNumber,
-      String key1,
-      String notificationNumber}) async {
+  /// Function to get Institution Preview Payment.
+  Future<Response> fetchInstitutionPreviewPayment(
+      {String code, Map<String, dynamic> fields}) async {
     String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phoneNumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
 
-    // var body = {
-    //   "accountNumber": phoneNumber,
-    //   "code": code,
-    //   "fields": {
-    //     "billNumber": double.parse(billNumber),
-    //     "key1": key1,
-    //     "notificationNumber": notificationNumber != "" ? notificationNumber : phoneNumber
-    //   }
-    // };
-
-    var body = {
-      "accountNumber": phoneNumber,
-      "code": "AMCCTG",
-      "fields": {
-        "billNumber": 402,
-        "key1": "07_092024",
-        "notificationNumber":
-            notificationNumber != "" ? notificationNumber : phoneNumber
-      }
-    };
+    var body = {"accountNumber": phoneNumber, "code": code, "fields": fields};
 
     return await apiClient.postData(
       AppConstants.GET_INSTITUTION_PREVIEW_PAYMENT,

@@ -54,6 +54,7 @@ import 'package:agentapp/view/screens/transactions/trns_company_terms.dart';
 import 'package:agentapp/view/screens/transactions/trns_info_confirm_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_info_input_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute_config_data_screen.dart';
+import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute_confirm_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute_dynamic_input_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute_list_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_otp_confirmation_screen.dart';
@@ -149,6 +150,8 @@ class RouteHelper {
       '/trns_institute_config_data_screen';
   static const String _trnsInstituteDynamicInputScreen =
       '/trns_institute_dynamic_input_screen';
+  static const String _trnsInstituteConfirmScreen =
+      '/trns_institute_confirm_screen';
 
   /// _____ Institution Bill Payment: End _____
 
@@ -311,6 +314,7 @@ class RouteHelper {
       _trnsInstituteConfigDataScreen;
   static String getTrnsInstituteDynamicInputScreen() =>
       _trnsInstituteDynamicInputScreen;
+  static String getTrnsInstituteConfirmScreen() => _trnsInstituteConfirmScreen;
 
   /// _____ Institute Bill Payment: End _____
 
@@ -584,6 +588,10 @@ class RouteHelper {
     GetPage(
         name: _trnsInstituteDynamicInputScreen,
         page: () => TrnsInstituteDynamicInputScreen()),
+
+    GetPage(
+        name: _trnsInstituteConfirmScreen,
+        page: () => TrnsInstituteConfirmScreen()),
 
     /// _____ Institute Bill Payment: End _____
 

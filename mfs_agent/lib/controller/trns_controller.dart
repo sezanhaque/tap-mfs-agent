@@ -408,148 +408,122 @@ class TrnsController extends GetxController implements GetxService {
     return foundCompanies;
   }
 
-  /// Get Institution Preview Payment Information
-  Future<void> fetchInstitutionPreviewPayment() async {
+  /// Function to decide what should according to institution flow.
+  ///
+  /// If isCustomAmount is true then we will redirect user to Amount Input Screen.
+  ///
+  /// Else we will fetch current balance, sufficient balance and
+  /// then redirect user to submit screen.
+  ///
+  /// It will be called for all flow 1, 2, 3 type of institution.
+  Future<void> instituteFlowDirection({String code}) async {
     if (!isLoading) {
       isLoading = true;
       update();
     }
 
-    trnsRepo
-        .getInstitutionPreviewPayment(
-            code: selectedCompany.code,
-            billNumber: customerNumberController.text,
-            notificationNumber: recipientPhoneNumberController.text)
-        .then((Response response) {
+    /// For flow 3 where isCustomAmount is true
+    /// so, user can input custom bill amount
+    /// then go to amount input screen
+    if (institutePreviewPaymentModel.isCustomAmount) {
+      Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+          int.parse(Get.parameters['trnsType'])));
+    }
+
+    /// Else fetch current balance for flow 1, 2
+    /// where bill amount is fixed from api response.
+    else {
+      Response response = await fetchCurrentBalance();
+
       if (response.statusCode == 200) {
-        institutePreviewPaymentModel =
-            new InstitutePreviewPaymentModel.fromJson(response.body);
+        setBalanceFromResponse(response);
 
-        // institutePaymentSummaryModel =
-        //     new InstitutePaymentSummaryModel(
-        //       transactionId: institutePreviewPaymentModel.response.transactionId,
-        //       billAmount: institutePreviewPaymentModel.billAmount,
-        //       accountNumber: institutePreviewPaymentModel.payload("accountNumber") ?
-        //     );
-
-        if (institutePreviewPaymentModel.response.responseType.toLowerCase() ==
-            ResponseType.success.get()) {
-          Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
+        /// Check if user has sufficient balance
+        if (institutePreviewPaymentModel.totalAmount > walletBalance) {
+          showSnackBar(
+              message: 'minimum_balance_needed'.tr +
+                  ' ৳${institutePreviewPaymentModel.totalAmount}.',
+              type: SnackbarType.Failed.index);
+        } else {
+          Get.toNamed(RouteHelper.getTrnsSubmitScreen(
               int.parse(Get.parameters['trnsType'])));
-        } else if (institutePreviewPaymentModel.response.responseType
-                .toLowerCase() ==
-            ResponseType.info.get()) {
-          showMessageDialog(
-              isDismissible: true,
-              isError: false,
-              bodyContent: Column(
-                children: [
-                  Text(
-                    'bill_already_paid'.tr,
-                    style: TextStyle(
-                        fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-                        color: PrimaryColor),
-                  )
-                ],
-              ),
-              bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
-              footerBgColor: PrimaryColor,
-              footerContent: Text(
-                'home'.tr,
-                style: TextStyle(
-                    fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-              ),
-              onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
-              footerWidgetOnTap: () =>
-                  Get.offAllNamed(RouteHelper.getDashboardRoute()));
-        } else if (institutePreviewPaymentModel.response.responseType ==
-            ResponseType.error.get()) {
-          showModalErrorMessage(
-              institutePreviewPaymentModel.response.responseMessage);
         }
       } else {
-        showMessageDialog(
-            isError: true,
-            isDismissible: true,
-            onClose: () {},
-            bodyContent: Text(
-                response.body.containsKey('message')
-                    ? response.body['message']
-                    : 'something_went_wrong'.tr,
-                textAlign: TextAlign.center),
-            footerContent: Text(
-              'back'.tr,
-              style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-            ),
-            footerBgColor: ErrorColor,
-            footerWidgetOnTap: () {
-              Get.back();
-              Get.back();
-            });
+        showSnackBar(
+            message: getResponseMessage(response),
+            type: SnackbarType.Failed.index);
       }
-    }).catchError((error) {
-      showModalErrorMessage('something_went_wrong'.tr);
-      print(error);
-    });
+    }
 
     isLoading = false;
     update();
   }
 
-  /// Function to Initialize Institute Payment
-  ///
-  /// Here we are fetching Institute Payment Charge & Current Balance.
-  ///
-  /// Then checking if we can make the payment or not.
-  Future<Response> initializeInstitutePayment({String code}) async {
+  /// Fetch Institution Fees & Charges for custom amount input.
+  Future<void> fetchInstitutionFeesForAmountInput({String code}) async {
     if (!isLoading) {
       isLoading = true;
       update();
     }
 
-    var actions = [getInstituteFeeCharge(code: code), fetchCurrentBalance()];
+    Response response = await fetchInstituteFee(code: code);
 
-    List<Response> responses = await Future.wait(actions);
-
-    if (responses.any((element) => element.statusCode != 200)) {
-      showSnackBar(
-          message: getMessagesFromListResponse(responses),
-          type: SnackbarType.Failed.index);
-    } else {
-      setBalanceFromResponse(responses[1]);
-
-      institutePreviewPaymentModel.chargeAmount =
-          responses[0].body["chargeAmount"];
+    if (response.statusCode == 200) {
+      institutePreviewPaymentModel.chargeAmount = response.body["chargeAmount"];
 
       institutePreviewPaymentModel.totalAmount =
-          double.parse(institutePreviewPaymentModel.billAmount) +
+          double.parse(amountTextController.text) +
               double.parse(institutePreviewPaymentModel.chargeAmount);
 
       if (institutePreviewPaymentModel.totalAmount > walletBalance) {
         showSnackBar(
-            message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+            message: 'minimum_balance_needed'.tr +
+                ' ৳${institutePreviewPaymentModel.totalAmount}.',
+            type: SnackbarType.Failed.index);
       } else {
         Get.toNamed(RouteHelper.getTrnsSubmitScreen(
             int.parse(Get.parameters['trnsType'])));
       }
+    } else {
+      showSnackBar(
+          message: (response?.body['message'] != null &&
+                  response?.body['message'] != "")
+              ? response.body['message']
+              : "charge_processing_error".tr,
+          type: SnackbarType.Failed.index);
     }
 
     isLoading = false;
     update();
   }
 
-  /// Get Institute Fee Charge.
-  Future<Response> getInstituteFeeCharge({String code}) async {
-    return trnsRepo.getInstitutionFeeCharge(
+  /// Fetch Institute Fee & Charge.
+  Future<Response> fetchInstituteFee({String code}) async {
+    Response response = await trnsRepo.getInstitutionFeeCharge(
         toUserNumber: recipientPhoneNumberController.text,
         transactionType: code,
         amount: double.parse(institutePreviewPaymentModel.billAmount));
+
+    if (response.statusCode == 200 &&
+        (response?.body["chargeAmount"] != null ||
+            response?.body["chargeAmount"] != "")) {
+      return new Response(
+          body: {"chargeAmount": response?.body["chargeAmount"]},
+          statusText: "success",
+          statusCode: 200);
+    }
+
+    String message =
+        (response?.body['message'] != null && response?.body['message'] != "")
+            ? response.body['message']
+            : "charge_processing_error".tr;
+
+    return new Response(
+        body: {"message": message}, statusText: "failed", statusCode: 400);
   }
 
-  /// Function to submit Dynamic Institute Payment
+  /// Function to submit Dynamic Institute Payment.
   void dynamicInstitutionFeeSubmit(TrnsSubmitScreen that) async {
-    // _isLoading = true;
     that.getProcessingDialog();
     update();
 
@@ -1968,17 +1942,6 @@ class TrnsController extends GetxController implements GetxService {
         });
         // checkUserStatus();
         // Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-        //     int.parse(Get.parameters['trnsType'])));
-      } else if (Get.parameters['trnsType'] ==
-          TrnsType.Institution.index.toString()) {
-        if (Get.find<TrnsController>().selectedCompany.flow == 1) {
-          Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-              int.parse(Get.parameters['trnsType'])));
-        } else if (Get.find<TrnsController>().selectedCompany.flow == 2) {
-          // InstitutionBillCheck();
-          fetchInstitutionPreviewPayment();
-        }
-        // Get.toNamed(RouteHelper.getTrnsSubmitScreen(
         //     int.parse(Get.parameters['trnsType'])));
       } else if (Get.parameters['trnsType'] ==
           TrnsType.Insurance.index.toString()) {

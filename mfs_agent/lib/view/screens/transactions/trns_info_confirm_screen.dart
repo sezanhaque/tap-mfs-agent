@@ -3,6 +3,7 @@ import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/models/dynamic_response_payload.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
@@ -175,7 +176,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     );
   }
 
-  List<Widget> generateDynamicWidgets(List<dynamic> payload) {
+  List<Widget> generateDynamicWidgets(List<Payload> payload) {
     return payload
         .where((item) => item.key != "hasCustomAmount")
         .map<Widget>((item) {
@@ -1009,7 +1010,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
           int.parse(Get.parameters['trnsType'])));
     } else if (int.parse(Get.parameters['trnsType']) ==
         TrnsType.Institution.index) {
-      await controller.initializeInstitutePayment(
+      await controller.instituteFlowDirection(
           code: controller.selectedCompany.code);
     } else {
       Get.toNamed(RouteHelper.getTrnsSubmitScreen(
@@ -1027,6 +1028,14 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
       controller.isLoading = false;
       controller.update();
     });
+  }
+
+  /// Set footer button text.
+  String setFooterButtonText() {
+    if (int.parse(Get.parameters['trnsType']) == TrnsType.Institution.index) {
+      return "next".tr;
+    }
+    return 'pay_bill'.tr;
   }
 
   bool isUiReady = true;
@@ -1067,7 +1076,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                       ),
                     )
                   : FooterButton(
-                      title: 'pay_bill'.tr,
+                      title: setFooterButtonText(),
                       onPress: controller.isLoading ? null : () => onNext()),
             ),
           ],

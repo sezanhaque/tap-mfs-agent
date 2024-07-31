@@ -574,9 +574,9 @@ class TrnsSubmitScreen extends StatelessWidget {
         ],
       );
 
-  List<Widget> generateDynamicWidgets(List<dynamic> payload) {
+  List<Widget> generateDynamicWidgets(List<Payload> payload) {
     return payload
-        .where((item) => item.label != "Can input custom amount")
+        .where((item) => item.key != "hasCustomAmount")
         .map<Widget>((item) {
       return Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -621,7 +621,7 @@ class TrnsSubmitScreen extends StatelessWidget {
             fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
       ),
       Text(
-        "Biller Number: ${controller.customerNumberController.text}",
+        "Biller Number: ${controller.recipientPhoneNumberController.text}",
         style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
       ),
       // if (keyExistsInPayload(
