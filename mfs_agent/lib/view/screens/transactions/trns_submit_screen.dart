@@ -693,6 +693,15 @@ class TrnsSubmitScreen extends StatelessWidget {
 
   List<Widget> getDynamicInstitutionTransactionInfoCells(
       TrnsController controller, payload) {
+    String billAmount = controller.institutePreviewPaymentModel.isCustomAmount
+        ? controller.amountTextController.text
+        : controller.institutePreviewPaymentModel.billAmount;
+
+    String newBalance = payload != null
+        ? controller.walletBalance.toStringAsFixed(2)
+        : (controller.walletBalance -
+                controller.institutePreviewPaymentModel.totalAmount)
+            .toStringAsFixed(2);
     return [
       payload != null
           ? Row(
@@ -712,9 +721,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           : SizedBox.shrink(),
       Row(
         children: [
-          InfoCell(
-              title: "amount".tr,
-              text: "৳ ${controller.institutePreviewPaymentModel.billAmount}"),
+          InfoCell(title: "amount".tr, text: "৳ $billAmount"),
           SpaceHorizontalMedium(),
           InfoCell(title: "commission".tr, text: "৳ 0.00"),
         ],
@@ -741,7 +748,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           child: Center(
             child: Text(
               "new_balance".tr +
-                  " ৳ ${(controller.walletBalance - controller.institutePreviewPaymentModel.totalAmount).toStringAsFixed(2)}",
+                  " ৳ $newBalance",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
             ),

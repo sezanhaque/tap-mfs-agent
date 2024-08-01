@@ -1,4 +1,4 @@
-import 'package:agentapp/controller/form_controller.dart';
+import 'package:agentapp/controller/dynamic_form_controller.dart';
 import 'package:agentapp/controller/institute_controller.dart';
 import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/helper/app_utlis.dart';
@@ -68,7 +68,7 @@ class TrnsInstituteDynamicInputScreen extends StatelessWidget {
   }
 
   void onNextTap() {
-    if (Get.find<FormController>().formKey.currentState.validate()) {
+    if (Get.find<DynamicFormController>().formKey.currentState.validate()) {
       controller.fetchInstitutionPreviewPayment();
     }
   }
@@ -164,8 +164,8 @@ class DynamicForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final FormController formController =
-        Get.put(FormController(fieldList: controller.fieldList));
+    final DynamicFormController formController =
+        Get.put(DynamicFormController(fieldList: controller.fieldList));
     List<Widget> formFields = [];
 
     for (var field in formController.fieldList) {

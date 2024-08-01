@@ -20,7 +20,21 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class InstituteController extends GetxController implements GetxService {
+/// Institute Controller for Dynamic Institution Transaction.
+///
+/// In this app, every transaction is maintained from "trnsController".
+///
+/// But we are splitting few steps for Dynamic Institution Transaction from "trnsController":
+/// * Fetch Institution List.
+/// * Fetch Institution Config Data.
+/// * Fetch Institution Preview Payment Data (This data will be transferred to "trnsController").
+///
+/// After fetching Preview Payment Data we will again use "trnsController" for remaining tasks.
+///
+/// Currently we are doing this because everything else is already written in "trnsController".
+///
+/// So we are reusing the same flow again and again.
+class InstituteController extends GetxController {
   final InstituteRepo instituteRepo;
   final SharedPreferences sharedPreferences;
 
@@ -32,27 +46,24 @@ class InstituteController extends GetxController implements GetxService {
   var isLoading = false.obs;
   TextEditingController searchTextController = TextEditingController(text: "");
 
+  TrnsController trnsController = Get.find<TrnsController>();
+
   InstituteModel selectedInstitute;
 
-  // var instituteConfigDataModel = <InstituteConfigDataModel>[].obs;
   List<InstituteConfigDataModel> instituteConfigDataModel = [];
-
-  // InstitutePreviewPaymentModel institutePreviewPaymentModel;
-  // InstitutePaymentSummaryModel institutePaymentSummaryModel;
 
   /// _____ Dynamic Input: Start _____
 
   int selectedBillUserType = BillUserType.Self.index;
 
   /// Map to store field values
-  // var dynamicInputFieldValues = <String, dynamic>{}.obs;
   Map<String, dynamic> dynamicInputFieldValues = {};
 
   /// Initialize field values based on fieldList
   void initializeFieldValues(List<FieldList> fieldList) {
-    for (var field in fieldList) {
+    fieldList.forEach((field) {
       dynamicInputFieldValues[field.name] = '';
-    }
+    });
   }
 
   /// Function to update field values
@@ -80,12 +91,13 @@ class InstituteController extends GetxController implements GetxService {
     super.onInit();
   }
 
-  /// Reset the values of Institute controller.
-  void resetValues() {
-    searchTextController.text = "";
-    selectedBillUserType = BillUserType.Self.index;
-    institutePreviewPaymentModel = null;
-    dynamicInputFieldValues = {};
+  @override
+  void onClose() {
+    trnsController.institutePreviewPaymentModel = null;
+    trnsController.selectedCompany = null;
+    trnsController.recipientPhoneNumberController.text = "";
+
+    super.onClose();
   }
 
   /// Function to fetch Institution List.
@@ -188,8 +200,6 @@ class InstituteController extends GetxController implements GetxService {
           /// As the Institute payment is dynamic, we separated the
           /// dynamic part into instituteController and instituteRepo.
 
-          TrnsController trnsController = Get.find<TrnsController>();
-
           trnsController.institutePreviewPaymentModel =
               institutePreviewPaymentModel;
 
@@ -205,6 +215,8 @@ class InstituteController extends GetxController implements GetxService {
           /// then fetch the fees & charges for that bill amount.
           ///
           /// For flow 1, 2 where isCustomAmount is false
+          ///
+          /// For flow 3 isCustomAmount is true
           if (!trnsController.institutePreviewPaymentModel.isCustomAmount) {
             Response instituteFee = await trnsController.fetchInstituteFee(
                 code: selectedInstitute.code);

@@ -1,4 +1,6 @@
 import 'package:agentapp/controller/institute_controller.dart';
+import 'package:agentapp/data/api/api_client.dart';
+import 'package:agentapp/data/repository/institute_repo.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
@@ -15,6 +17,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class TrnsInstituteListScreen extends StatelessWidget {
   // final InstituteController controller = Get.find<InstituteController>();
@@ -56,11 +59,19 @@ class TrnsInstituteListScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
+
+    Get.lazyPut<InstituteRepo>(() => InstituteRepo(
+        apiClient: Get.find<ApiClient>(),
+        sharedPreferences: Get.find<SharedPreferences>()));
+
+    Get.lazyPut<InstituteController>(() => InstituteController(
+        instituteRepo: Get.find<InstituteRepo>(),
+        sharedPreferences: Get.find<SharedPreferences>()));
+
     return SafeArea(
       child: GetBuilder<InstituteController>(
         initState: (_) async {
           InstituteController controller = Get.find<InstituteController>();
-          controller.resetValues();
           controller.fetchInstitutes();
         },
         builder: (controller) {

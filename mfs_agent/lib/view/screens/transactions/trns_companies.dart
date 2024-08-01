@@ -262,15 +262,9 @@ class TrnsCompaniesScreen extends StatelessWidget {
 
           controller.resetValues();
 
-          /// Setting static Adamjee College
-          if (int.parse(Get.parameters['trnsType']) ==
-              TrnsType.Institution.index) {
-            controller.getDemoInstitution();
-          } else {
-            controller.isLoading = true;
-            await controller
-                .fetchCompanies(int.parse(Get.parameters['trnsType']));
-          }
+          controller.isLoading = true;
+          await controller
+              .fetchCompanies(int.parse(Get.parameters['trnsType']));
 
           controller.searchTextController.text = "";
         },

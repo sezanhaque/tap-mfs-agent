@@ -106,18 +106,6 @@ Future<Map<String, Map<String, String>>> init() async {
         sharedPreferences: Get.find(),
       ));
 
-  /// _____ Institute Bill Payment: Start _____
-
-  Get.lazyPut(() =>
-      InstituteRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
-  Get.lazyPut(() => InstituteController(
-      instituteRepo: Get.find<InstituteRepo>(), sharedPreferences: Get.find()));
-
-  /// _____ Institute Bill Payment: End _____
-
-  // Get.lazyPut(() => InternetController(
-  //     connectivity: new Connectivity(), sharedPreferences: Get.find()));
-
   // Retrieving localized data
   Map<String, Map<String, String>> _languages = Map();
 

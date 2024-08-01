@@ -2663,6 +2663,28 @@ String getResponseMessage(Response response,
   return message;
 }
 
+/// Get Response message from 3rd party service.
+///
+/// {
+///   "response": {
+///     "responseCode": "101",
+///     "responseType": "ERROR",
+///     "responseMessage": "Internal processing error, Unable to process at this moment. Please try after sometime."
+///   }
+/// }
+String getResponseMessageFrom3rdParty(Response response,
+    {List<String> keys = const ['message', 'error']}) {
+  String message = 'something_went_wrong'.tr;
+
+  if (response?.body['response'] != null &&
+      response?.body['response']['responseMessage'] != null &&
+      response?.body['response']['responseMessage'] != "") {
+    message = response?.body['response']['responseMessage'];
+  }
+
+  return message;
+}
+
 bool isNullEmptyOrFalse(var o) => o == null || false == o || "" == o;
 
 /// Extension on Object to check

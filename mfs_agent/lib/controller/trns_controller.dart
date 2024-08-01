@@ -333,25 +333,8 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
-  /// Setting static Adamjee College
-  List<CompanyModel> getDemoInstitution() {
-    Map<String, dynamic> result = jsonDecode("""{
-        "id": 143,
-        "code": "ACC",
-        "name": "Adamjee Cantonment College",
-        "logo": "https://api.bdkepler.com/images/biller-icon/ACC.png",
-        "flow": 2
-      }""");
-
-    companies = [InstitutionModel.fromJson(result)];
-    foundCompanies = companies;
-    return foundCompanies;
-  }
-
   Future fetchCompanies(int trnsType) async {
-    if (trnsType == TrnsType.Institution.index) {
-      return fetchInstitutions();
-    } else if (trnsType == TrnsType.Insurance.index) {
+    if (trnsType == TrnsType.Insurance.index) {
       return fetchInsuranceCompanies();
     } else if (trnsType == TrnsType.Utilities.index) {
       return fetchUtilities();
@@ -371,41 +354,6 @@ class TrnsController extends GetxController implements GetxService {
     isLoading = false;
     update();
     return utilities;
-  }
-
-  Future<List<InstitutionModel>> fetchInstitutions() async {
-    if (!isLoading) {
-      isLoading = true;
-      update();
-    }
-    Response response = await trnsRepo.getInstitutionList();
-    if (response.statusCode == 200) {
-      companies = response.body != null
-          ? List<InstitutionModel>.from(
-              response.body.map((e) => InstitutionModel.fromJson(e)).toList())
-          : [];
-      foundCompanies = companies;
-    } else {
-      showMessageDialog(
-          isError: true,
-          isDismissible: true,
-          onClose: () {},
-          bodyContent:
-              Text(response.body['message'], textAlign: TextAlign.center),
-          footerContent: Text(
-            'back'.tr,
-            style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-          ),
-          footerBgColor: ErrorColor,
-          footerWidgetOnTap: () {
-            Get.back();
-            Get.back();
-          });
-    }
-    isLoading = false;
-    update();
-    return foundCompanies;
   }
 
   /// Function to decide what should according to institution flow.
@@ -499,10 +447,14 @@ class TrnsController extends GetxController implements GetxService {
 
   /// Fetch Institute Fee & Charge.
   Future<Response> fetchInstituteFee({String code}) async {
+    String billAmount = institutePreviewPaymentModel.isCustomAmount
+        ? amountTextController.text
+        : institutePreviewPaymentModel.billAmount;
+
     Response response = await trnsRepo.getInstitutionFeeCharge(
         toUserNumber: recipientPhoneNumberController.text,
         transactionType: code,
-        amount: double.parse(institutePreviewPaymentModel.billAmount));
+        amount: double.parse(billAmount));
 
     if (response.statusCode == 200 &&
         (response?.body["chargeAmount"] != null ||
@@ -529,7 +481,9 @@ class TrnsController extends GetxController implements GetxService {
 
     await trnsRepo
         .dynamicInstitutionPaymentSubmit(
-            amount: institutePreviewPaymentModel.billAmount,
+            amount: institutePreviewPaymentModel.isCustomAmount
+                ? amountTextController.text
+                : institutePreviewPaymentModel.billAmount,
             transactionId: institutePreviewPaymentModel.response.transactionId,
             pin: base64.encode(utf8.encode(that.pinCodeController.text)))
         .then((Response response) async {
