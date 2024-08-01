@@ -1,10 +1,15 @@
 import 'dart:ffi';
+import 'dart:io';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:agentapp/controller/statement_controller.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/system_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/models/receipt_details/billing_data_model.dart';
+import 'package:agentapp/models/receipt_details/receipt_details_response_data_model.dart';
 import 'package:agentapp/models/statement_model.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
@@ -16,16 +21,22 @@ import 'package:agentapp/view/commonComponents/svg_icon.dart';
 import 'package:agentapp/view/screens/home/receipt_config_data_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:provider/provider.dart';
+// import 'package:screenshot/screenshot.dart';
 
 class StatementPage extends StatelessWidget {
   StatementPage({Key key}) : super(key: key);
   List<StatementModel> statements = [];
   List<ReceiptConfigDataModel> receiptConfigList = [];
   bool isLoading = false;
+  final GlobalKey globalKey = GlobalKey();
+  GlobalKey _globalKey = GlobalKey();
 
   bool isSameDate(DateTime other) {
     var currentDate = DateTime.now();
@@ -150,7 +161,7 @@ class StatementPage extends StatelessWidget {
   /// Determine what should do on PDF Button pressed in Statement Widget
   /// Here we are checking if statement transactionType is equal to our
   /// enum 'statementPDFType' and we are converting enum to string to compare it
-  void onPDFDownloadButtonPressed(
+  void onPDFDownloadButtonPressed(BuildContext context,
       {StatementModel item, StatementController controller}) {
     if (item.transactionType == "BPDB Prepaid" ||
         item.transactionType == "BPDBPR") {
@@ -163,11 +174,14 @@ class StatementPage extends StatelessWidget {
       controller.DPDCPostpaidReceipt(that: this, trxId: item.txCode);
     } else if (item.transactionType == "DPDC Prepaid") {
       controller.DPDCPrepaidReceipt(that: this, trxId: item.txCode);
+    } else if (item.transactionType == "Bill Pay") {
+      controller.ReceiptDetails(context, globalKey,
+          that: this, trxId: item.txCode);
     }
   }
 
   /// Widget to get PDF Download button for statement screen
-  Widget getPDFDownloadButton(
+  Widget getPDFDownloadButton(BuildContext context,
       {StatementModel item, StatementController controller}) {
     /// Check if the transactionType is in implementedPDFStatement
     /// is so then there will be the PDF Download button
@@ -182,7 +196,8 @@ class StatementPage extends StatelessWidget {
               height: 30,
             ),
             onPressed: () {
-              onPDFDownloadButtonPressed(item: item, controller: controller);
+              onPDFDownloadButtonPressed(context,
+                  item: item, controller: controller);
             }),
       );
     } else if (checkReceiptConfigData(transactionType: item.transactionType)) {
@@ -205,7 +220,8 @@ class StatementPage extends StatelessWidget {
     }
   }
 
-  Widget ListTile(StatementModel item, StatementController controller) {
+  Widget ListTile(StatementModel item, StatementController controller,
+      BuildContext context) {
     DateTime dateData = DateTime.parse(item.transactionDate);
     String dateText = '';
     String timeText = DateFormat.jm().format(dateData);
@@ -281,7 +297,7 @@ class StatementPage extends StatelessWidget {
                 ],
               ),
             ),
-            getPDFDownloadButton(item: item, controller: controller),
+            getPDFDownloadButton(context, item: item, controller: controller),
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -317,6 +333,7 @@ class StatementPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     return SafeArea(
         child: GetBuilder<StatementController>(initState: (_) async {
       StatementController controller = Get.find<StatementController>();
@@ -351,12 +368,181 @@ class StatementPage extends StatelessWidget {
               )
             : SingleChildScrollView(
                 child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                    ...statements.map((item) => ListTile(item, controller))
-                  ])),
+                children: [
+                  RepaintBoundary(
+                    key: _globalKey,
+                    // controller: controller.screenshotController,
+                    child: BillingInfoWidget(),
+                    // Column(
+                    //     mainAxisAlignment: MainAxisAlignment.start,
+                    //     crossAxisAlignment: CrossAxisAlignment.start,
+                    //     children: [
+                    //       ...statements
+                    //           .map((item) => ListTile(item, controller, context))
+                    //     ]),
+                  ),
+                  SizedBox(height: 20),
+                  ElevatedButton(
+                    onPressed: () async {
+                      try {
+                        await _generateImage(context);
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                          content: Text('Image generated successfully!'),
+                        ));
+                      } catch (e) {
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                          content: Text('Failed to generate image: $e'),
+                        ));
+                      }
+                    },
+                    child: Text('Generate Image'),
+                  ),
+                ],
+              )),
       );
     }));
+  }
+
+  Future<void> _generateImage(BuildContext context) async {
+    RenderRepaintBoundary boundary =
+        _globalKey.currentContext.findRenderObject() as RenderRepaintBoundary;
+    ui.Image image = await boundary.toImage();
+    ByteData byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+    Uint8List pngBytes = byteData.buffer.asUint8List();
+
+    // You can now save the image as a file or do whatever you need with the image data
+    // For example, saving to a file:
+    final String dir = (await getApplicationDocumentsDirectory()).path;
+    final String fullPath = '$dir/screenshot.png';
+    File file = File(fullPath);
+    await file.writeAsBytes(pngBytes);
+
+    return showDialog(
+      useSafeArea: false,
+      context: context,
+      builder: (context) => Scaffold(
+        appBar: AppBar(
+          title: Text("Captured widget screenshot"),
+        ),
+        body: Center(child: Image.memory(pngBytes)),
+      ),
+    );
+  }
+}
+
+class BillingInfoWidget extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    List<BillingDataModel> billingData = [];
+    
+    Map<String, dynamic> demoResponse = {
+      "responseCode": "000",
+      "responseType": "SUCCESS",
+      "responseMessage": "SUCCESS",
+      "billingData": [
+        {
+          "billDetails": [
+            {"label": "Bill Amount", "value": "1470.0"},
+            {"label": "Service Charge", "value": "14.7"},
+            {"label": "Total Paid Amount", "value": "1484.7"},
+            {"label": "Payment Date", "value": "2024-06-24 16:17:41"},
+            {"label": "tap Account", "value": "8801711227180"},
+            {"label": "Transaction ID", "value": "SPOWA02LR5TFLE"}
+          ],
+          "title": "Payment Information"
+        },
+        {
+          "billDetails": [
+            {
+              "label": "Organization Name",
+              "value": "Bangladesh Navy School & College, Chittagong"
+            },
+            {"label": "Student ID", "value": "BDSFAJO643"},
+            {"label": "Bill Month-Year", "value": "Jul-3924"},
+            {"label": "Bill Amount", "value": "1470.0"}
+          ],
+          "title": "Billing Information"
+        }
+      ],
+      "logo": "BNSCC.jpg"
+    };
+
+    ReceiptDetailsResponseDataModel responseDataModel =
+        ReceiptDetailsResponseDataModel.fromJson(demoResponse);
+
+    billingData = responseDataModel.billingData;
+
+    return Column(
+      children: billingData.map((billingData) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              billingData.title,
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            ...billingData.billDetails.map((detail) {
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(detail.label),
+                  Text(detail.value),
+                ],
+              );
+            }).toList(),
+            SizedBox(height: 10),
+          ],
+        );
+      }).toList(),
+    );
+  }
+}
+
+class BillingDataProvider with ChangeNotifier {
+  List<BillingDataModel> billingData = [];
+  bool isLoaded = false;
+
+  BillingDataProvider() {
+    _fetchData();
+  }
+
+  Map<String, dynamic> demoResponse = {
+    "responseCode": "000",
+    "responseType": "SUCCESS",
+    "responseMessage": "SUCCESS",
+    "billingData": [
+      {
+        "billDetails": [
+          {"label": "Bill Amount", "value": "1470.0"},
+          {"label": "Service Charge", "value": "14.7"},
+          {"label": "Total Paid Amount", "value": "1484.7"},
+          {"label": "Payment Date", "value": "2024-06-24 16:17:41"},
+          {"label": "tap Account", "value": "8801711227180"},
+          {"label": "Transaction ID", "value": "SPOWA02LR5TFLE"}
+        ],
+        "title": "Payment Information"
+      },
+      {
+        "billDetails": [
+          {
+            "label": "Organization Name",
+            "value": "Bangladesh Navy School & College, Chittagong"
+          },
+          {"label": "Student ID", "value": "BDSFAJO643"},
+          {"label": "Bill Month-Year", "value": "Jul-3924"},
+          {"label": "Bill Amount", "value": "1470.0"}
+        ],
+        "title": "Billing Information"
+      }
+    ],
+    "logo": "BNSCC.jpg"
+  };
+
+  Future<void> _fetchData() async {
+    ReceiptDetailsResponseDataModel responseDataModel =
+        ReceiptDetailsResponseDataModel.fromJson(demoResponse);
+
+    billingData = responseDataModel.billingData;
+    notifyListeners();
   }
 }

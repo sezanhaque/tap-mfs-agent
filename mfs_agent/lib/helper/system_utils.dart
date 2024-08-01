@@ -1,3 +1,5 @@
+import 'package:agentapp/helper/app_utlis.dart';
+
 List<String> ImplementedBills = [
   'NID',
   'INSURANCE',
@@ -33,7 +35,12 @@ List<String> implementedPDFStatement = [
   "BPDB Prepaid",
   "BPDBPR",
   "Palli Bidyut Prepaid",
-  "Palli Bidyut Postpaid"
+  "Palli Bidyut Postpaid",
+  "Bill Pay",
 ];
 
-enum statementPDFType { BPDBPR, REBPR }
+enum statementPDFType { BPDBPR, REBPR, REBPO, DPDCPR, DPDCPO }
+
+// List<Map<String, String>> receipt = [
+//   {enumToString(value: statementPDFType.DPDCPO): "DPDC Postpaid"},
+// ];

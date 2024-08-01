@@ -1,5 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:agentapp/data/model/response/bpdb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/dpdc_postpaid_receipt_model.dart';
@@ -10,10 +13,15 @@ import 'package:agentapp/data/model/response/statement_receipt_data_model.dart';
 import 'package:agentapp/data/repository/statement_repo.dart';
 import 'package:agentapp/data/repository/trns_repo.dart';
 import 'package:agentapp/helper/app_utlis.dart';
+import 'package:agentapp/models/receipt_details/receipt_details_response_data_model.dart';
 import 'package:agentapp/view/screens/home/statement_screen.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:pdf/widgets.dart' as pw;
+// import 'package:screenshot/screenshot.dart';
 
 class StatementController extends GetxController implements GetxService {
   final StatementRepo statementRepo;
@@ -29,6 +37,9 @@ class StatementController extends GetxController implements GetxService {
       _isLoading = val;
     }
   }
+
+  //Create an instance of ScreenshotController
+  // ScreenshotController screenshotController = ScreenshotController();
 
   Future<Response> getStatement() async {
     return statementRepo.getStatementData();
@@ -157,7 +168,7 @@ class StatementController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       Get.back();
       ErrorMessage = '';
-      
+
       DPDCPrePaidReceiptModel dpdcPrePaidReceiptModel =
           DPDCPrePaidReceiptModel.fromJson(response.body);
 
@@ -227,5 +238,117 @@ class StatementController extends GetxController implements GetxService {
     }
     _isLoading = false;
     update();
+  }
+
+  Map<String, dynamic> demoResponse = {
+    "responseCode": "000",
+    "responseType": "SUCCESS",
+    "responseMessage": "SUCCESS",
+    "billingData": [
+      {
+        "billDetails": [
+          {"label": "Bill Amount", "value": "1470.0"},
+          {"label": "Service Charge", "value": "14.7"},
+          {"label": "Total Paid Amount", "value": "1484.7"},
+          {"label": "Payment Date", "value": "2024-06-24 16:17:41"},
+          {"label": "tap Account", "value": "8801711227180"},
+          {"label": "Transaction ID", "value": "SPOWA02LR5TFLE"}
+        ],
+        "title": "Payment Information"
+      },
+      {
+        "billDetails": [
+          {
+            "label": "Organization Name",
+            "value": "Bangladesh Navy School & College, Chittagong"
+          },
+          {"label": "Student ID", "value": "BDSFAJO643"},
+          {"label": "Bill Month-Year", "value": "Jul-3924"},
+          {"label": "Bill Amount", "value": "1470.0"}
+        ],
+        "title": "Billing Information"
+      }
+    ],
+    "logo": "BNSCC.jpg"
+  };
+
+  /// Get Receipt Details
+  void ReceiptDetails(BuildContext context, globalKey,
+      {StatementPage that, String trxId}) async {
+    // that.getProcessingDialog();
+    // update();
+
+    ReceiptDetailsResponseDataModel responseDataModel =
+        ReceiptDetailsResponseDataModel.fromJson(demoResponse);
+
+    // screenshotController
+    //     .capture(delay: Duration(milliseconds: 10))
+    //     .then((capturedImage) async {
+    //   ShowCapturedWidget(context, capturedImage);
+    // }).catchError((onError) {
+    //   print(onError);
+    // });
+
+    Uint8List pngBytes = await captureWidget(globalKey);
+    final String dir = (await getApplicationDocumentsDirectory()).path;
+    final String fullPath = '$dir/screenshot.png';
+    File file = File(fullPath);
+    await file.writeAsBytes(pngBytes);
+
+    print(
+        "Receipt data: ${responseDataModel.billingData[0].billDetails[0].value}");
+
+    // _isLoading = false;
+    // update();
+  }
+
+  Future<dynamic> ShowCapturedWidget(
+      BuildContext context, Uint8List capturedImage) {
+    return showDialog(
+      useSafeArea: false,
+      context: context,
+      builder: (context) => Scaffold(
+        appBar: AppBar(
+          title: Text("Captured widget screenshot"),
+        ),
+        body: Center(child: Image.memory(capturedImage)),
+      ),
+    );
+  }
+
+  Future<Uint8List> captureWidget(globalKey) async {
+    final RenderRepaintBoundary boundary =
+        globalKey.currentContext.findRenderObject();
+
+    final ui.Image image = await boundary.toImage();
+
+    final ByteData byteData =
+        await image.toByteData(format: ui.ImageByteFormat.png);
+
+    final Uint8List pngBytes = byteData.buffer.asUint8List();
+
+    return pngBytes;
+  }
+
+  // _saved(File image) async {
+  //   // final result = await ImageGallerySaver.save(image.readAsBytesSync());
+  //   print("File Saved to Gallery");
+  // }
+
+  Future<void> _generateImage() async {
+    GlobalKey _globalKey = GlobalKey();
+
+    RenderRepaintBoundary boundary =
+        _globalKey.currentContext.findRenderObject() as RenderRepaintBoundary;
+    ui.Image image = await boundary.toImage();
+    ByteData byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+    Uint8List pngBytes = byteData.buffer.asUint8List();
+
+    // You can now save the image as a file or do whatever you need with the image data
+    // For example, saving to a file:
+    final String dir = (await getApplicationDocumentsDirectory()).path;
+    final String fullPath = '$dir/screenshot.png';
+    File file = File(fullPath);
+    await file.writeAsBytes(pngBytes);
   }
 }
