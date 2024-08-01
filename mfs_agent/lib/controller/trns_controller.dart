@@ -17,14 +17,12 @@ import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/models/Institute_Payment_Summary_Model.dart';
-import 'package:agentapp/models/Institute_Preview_Payment_Model.dart';
+import 'package:agentapp/models/institute/Institute_Preview_Payment_Model.dart';
 import 'package:agentapp/models/bpdb_prepaid_fetch_model.dart';
 import 'package:agentapp/models/companyModel.dart';
 import 'package:agentapp/models/dpdc_fetch_model.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
 import 'package:agentapp/models/fees_and_commission_model.dart';
-import 'package:agentapp/models/institution_model.dart';
 import 'package:agentapp/models/merchant_model.dart';
 import 'package:agentapp/models/reb_postpaid_fetch_model.dart';
 import 'package:agentapp/models/utilityModel.dart';
@@ -71,7 +69,6 @@ class TrnsController extends GetxController implements GetxService {
   CompanyModel selectedCompany;
 
   InstitutePreviewPaymentModel institutePreviewPaymentModel;
-  InstitutePaymentSummaryModel institutePaymentSummaryModel;
 
   String institutionBillMonth = "";
   Map<String, String> billMonths = {};
@@ -222,7 +219,6 @@ class TrnsController extends GetxController implements GetxService {
     bpdbprFetchModel = null;
     _rebPostpaidReceiptModel = null;
     institutePreviewPaymentModel = null;
-    institutePaymentSummaryModel = null;
     // _rebServices = [];
   }
   //

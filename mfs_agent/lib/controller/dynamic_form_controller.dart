@@ -1,6 +1,5 @@
-import 'package:agentapp/controller/institute_controller.dart';
 import 'package:agentapp/helper/app_utlis.dart';
-import 'package:agentapp/models/institute_config_data_model.dart';
+import 'package:agentapp/models/institute/institute_config_data_model.dart';
 import 'package:agentapp/util/app_enums.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';

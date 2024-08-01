@@ -2,7 +2,7 @@ import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/models/Institute_Preview_Payment_Model.dart';
+import 'package:agentapp/models/institute/Institute_Preview_Payment_Model.dart';
 import 'package:agentapp/models/dynamic_response_payload.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
 import 'package:agentapp/util/app_constants.dart';

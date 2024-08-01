@@ -1,23 +1,17 @@
 import 'package:agentapp/controller/institute_controller.dart';
-import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
-import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/dynamic_response_payload.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
-import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
-import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/bottom_widget.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
-import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 class TrnsInstituteConfirmScreen extends StatelessWidget {

@@ -1,11 +1,10 @@
 import 'package:agentapp/controller/dynamic_form_controller.dart';
 import 'package:agentapp/controller/institute_controller.dart';
-import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/models/institute_config_data_model.dart';
+import 'package:agentapp/models/institute/institute_config_data_model.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/app_enums.dart';
 import 'package:agentapp/util/dimensions.dart';
