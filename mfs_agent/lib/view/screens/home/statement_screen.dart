@@ -24,10 +24,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:gallery_saver/gallery_saver.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:screenshot/screenshot.dart';
+import 'package:share_plus/share_plus.dart';
 // import 'package:screenshot/screenshot.dart';
 
 class StatementPage extends StatelessWidget {
@@ -37,6 +42,7 @@ class StatementPage extends StatelessWidget {
   bool isLoading = false;
   final GlobalKey globalKey = GlobalKey();
   GlobalKey _globalKey = GlobalKey();
+  ScreenshotController screenshotController = ScreenshotController();
 
   bool isSameDate(DateTime other) {
     var currentDate = DateTime.now();
@@ -333,100 +339,227 @@ class StatementPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return SafeArea(
-        child: GetBuilder<StatementController>(initState: (_) async {
-      StatementController controller = Get.find<StatementController>();
-      isLoading = true;
-      Response response = await controller.getStatement();
-      if (response.statusCode == 200) {
-        statements = List<StatementModel>.from(response.body['statement']
-            .map(((item) => new StatementModel.fromJson(item))));
+        child: GetBuilder<StatementController>(
+      initState: (_) async {
+        StatementController controller = Get.find<StatementController>();
+        isLoading = true;
+        Response response = await controller.getStatement();
+        if (response.statusCode == 200) {
+          statements = List<StatementModel>.from(response.body['statement']
+              .map(((item) => new StatementModel.fromJson(item))));
 
-        // Get Receipt Config Data Model
-        Response receiptResponse = await controller.getReceiptConfigData();
-        if (receiptResponse.statusCode == 200) {
-          receiptConfigList = List<ReceiptConfigDataModel>.from(receiptResponse
-              .body
-              .map(((item) => ReceiptConfigDataModel.fromJson(item))));
+          // Get Receipt Config Data Model
+          Response receiptResponse = await controller.getReceiptConfigData();
+          if (receiptResponse.statusCode == 200) {
+            receiptConfigList = List<ReceiptConfigDataModel>.from(
+                receiptResponse.body
+                    .map(((item) => ReceiptConfigDataModel.fromJson(item))));
+          }
         }
-      }
-      isLoading = false;
-      controller.update();
-    }, builder: (controller) {
-      return Scaffold(
-        appBar: CustomAppBar(
-          title: 'statement'.tr,
-          showLeadingIcon: false,
-          actionButtons: [],
-        ),
-        body: isLoading
-            ? Container(
-                child: Center(
-                  child: CircularProgressIndicator(),
-                ),
-              )
-            : SingleChildScrollView(
-                child: Column(
-                children: [
-                  RepaintBoundary(
-                    key: _globalKey,
-                    // controller: controller.screenshotController,
-                    child: BillingInfoWidget(),
-                    // Column(
-                    //     mainAxisAlignment: MainAxisAlignment.start,
-                    //     crossAxisAlignment: CrossAxisAlignment.start,
-                    //     children: [
-                    //       ...statements
-                    //           .map((item) => ListTile(item, controller, context))
-                    //     ]),
-                  ),
-                  SizedBox(height: 20),
-                  ElevatedButton(
-                    onPressed: () async {
-                      try {
-                        await _generateImage(context);
-                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                          content: Text('Image generated successfully!'),
-                        ));
-                      } catch (e) {
-                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                          content: Text('Failed to generate image: $e'),
-                        ));
+        isLoading = false;
+        controller.update();
+      },
+      builder: (controller) {
+        return Scaffold(
+          appBar: CustomAppBar(
+            title: 'statement'.tr,
+            showLeadingIcon: false,
+            actionButtons: [],
+          ),
+          body: SingleChildScrollView(
+            child: Column(
+              children: [
+                ElevatedButton(
+                  onPressed: () async {
+                    // final directory = (await getApplicationDocumentsDirectory())
+                    //     .path; //from path_provide package
+
+                    // final directory = (await getExternalStorageDirectories(
+                    //     type: StorageDirectory
+                    //         .pictures)); //from path_provide package
+                    // String fileName =
+                    //     DateTime.now().microsecondsSinceEpoch.toString();
+                    // // String path = '${directory}';
+                    // String path = '${directory[0].path}';
+
+                    // screenshotController.captureAndSave(
+                    //     path, //set path where screenshot will be saved
+                    //     fileName: fileName);
+
+                    await screenshotController
+                        .capture(
+                            pixelRatio: 3.0,
+                            delay: const Duration(milliseconds: 10))
+                        .then((Uint8List image) async {
+                      if (image != null) {
+                        // final directory =
+                        //     await getApplicationDocumentsDirectory();
+                        String fileName =
+                            DateTime.now().microsecondsSinceEpoch.toString();
+                        // final imagePath =
+                        //     await File('${directory.path}/$fileName').create();
+                        // await imagePath.writeAsBytes(image);
+
+                        // screenshotController.captureAndSave(imagePath.path,
+                        //     fileName: fileName);
+
+                        /// Share Plugin
+                        // await Share.shareXFiles([XFile(imagePath.path)]);
+
+                        final directory =
+                            await getApplicationDocumentsDirectory();
+                        final imagePath =
+                            '${directory.path}/${DateTime.now().millisecond}.png';
+                        final imageFile = File(imagePath);
+                        await imageFile.writeAsBytes(image);
+
+                        await GallerySaver.saveImage(imageFile.path)
+                            .then((bool success) async {
+                          OpenFilex.open(imageFile.path);
+                          // await Share.shareXFiles([XFile(imageFile.path)]);
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                            content:
+                                Text('Image saved to gallery successfully!'),
+                          ));
+                        });
                       }
-                    },
-                    child: Text('Generate Image'),
-                  ),
-                ],
-              )),
-      );
-    }));
+                    });
+
+                    // final image = await screenshotController.capture();
+                    // if (image != null) {
+                    //   String fileName =
+                    //       DateTime.now().microsecondsSinceEpoch.toString();
+                    //   final directory = await getApplicationDocumentsDirectory();
+                    //   final imagePath = '${directory.path}/$fileName';
+                    //   final imageFile = File(imagePath);
+                    //   await imageFile.writeAsBytes(image);
+
+                    //   // screenshotController.captureAndSave(imagePath,
+                    //   //     fileName: fileName);
+
+                    //   await GallerySaver.saveImage(imageFile.path)
+                    //       .then((bool success) {
+                    //     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                    //       content: Text('Image saved to gallery successfully!'),
+                    //     ));
+                    //   });
+
+                    //   showDialog(
+                    //     useSafeArea: false,
+                    //     context: context,
+                    //     builder: (context) => Scaffold(
+                    //       appBar: AppBar(
+                    //         title: Text("Captured widget screenshot"),
+                    //       ),
+                    //       body: Center(child: Image.memory(image)),
+                    //     ),
+                    //   );
+                    // }
+                  },
+                  child: Text('Capture Image'),
+                ),
+                Screenshot(
+                  controller: screenshotController,
+                  child: BillingInfoWidget(),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    )
+
+        // isLoading
+        //     ? Container(
+        //         child: Center(
+        //           child: CircularProgressIndicator(),
+        //         ),
+        //       )
+        //     : SingleChildScrollView(
+        //         child: Column(
+        //         children: [
+        //           RepaintBoundary(
+        //             key: _globalKey,
+        //             // controller: controller.screenshotController,
+        //             child: BillingInfoWidget(),
+        //             // Column(
+        //             //     mainAxisAlignment: MainAxisAlignment.start,
+        //             //     crossAxisAlignment: CrossAxisAlignment.start,
+        //             //     children: [
+        //             //       ...statements
+        //             //           .map((item) => ListTile(item, controller, context))
+        //             //     ]),
+        //           ),
+        //           SizedBox(height: 20),
+        //           ElevatedButton(
+        //             onPressed: () async {
+        //               try {
+        //                 await _generateImage(context);
+        //                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        //                   content: Text('Image generated successfully!'),
+        //                 ));
+        //               } catch (e) {
+        //                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        //                   content: Text('Failed to generate image: $e'),
+        //                 ));
+        //               }
+        //             },
+        //             child: Text('Generate Image'),
+        //           ),
+        //         ],
+        //       )),
+        );
+    // }));
   }
 
   Future<void> _generateImage(BuildContext context) async {
-    RenderRepaintBoundary boundary =
-        _globalKey.currentContext.findRenderObject() as RenderRepaintBoundary;
-    ui.Image image = await boundary.toImage();
-    ByteData byteData = await image.toByteData(format: ui.ImageByteFormat.png);
-    Uint8List pngBytes = byteData.buffer.asUint8List();
+    try {
+      //extract bytes
+      final RenderRepaintBoundary boundary =
+          _globalKey.currentContext.findRenderObject();
+      final ui.Image image = await boundary.toImage(pixelRatio: 3.0);
+      final ByteData byteData =
+          await image.toByteData(format: ui.ImageByteFormat.png);
+      final Uint8List pngBytes = byteData.buffer.asUint8List();
 
-    // You can now save the image as a file or do whatever you need with the image data
-    // For example, saving to a file:
-    final String dir = (await getApplicationDocumentsDirectory()).path;
-    final String fullPath = '$dir/screenshot.png';
-    File file = File(fullPath);
-    await file.writeAsBytes(pngBytes);
+      //create file
+      final String dir = (await getApplicationDocumentsDirectory()).path;
+      final String fullPath = '$dir/${DateTime.now().millisecond}.png';
+      File capturedFile = File(fullPath);
+      await capturedFile.writeAsBytes(pngBytes);
+      print(capturedFile.path);
 
-    return showDialog(
-      useSafeArea: false,
-      context: context,
-      builder: (context) => Scaffold(
-        appBar: AppBar(
-          title: Text("Captured widget screenshot"),
-        ),
-        body: Center(child: Image.memory(pngBytes)),
-      ),
-    );
+      await GallerySaver.saveImage(capturedFile.path).then((value) {
+        print(value);
+      });
+    } catch (e) {
+      print(e);
+    }
+
+    // RenderRepaintBoundary boundary =
+    //     _globalKey.currentContext.findRenderObject() as RenderRepaintBoundary;
+    // ui.Image image = await boundary.toImage(pixelRatio: 3.0);
+    // ByteData byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+    // Uint8List pngBytes = byteData.buffer.asUint8List();
+
+    // // You can now save the image as a file or do whatever you need with the image data
+    // // For example, saving to a file:
+    // final String dir = (await getApplicationDocumentsDirectory()).path;
+    // final String fullPath = '$dir/screenshot.png';
+    // File file = File(fullPath);
+    // await file.writeAsBytes(pngBytes);
+
+    // return showDialog(
+    //   useSafeArea: false,
+    //   context: context,
+    //   builder: (context) => Scaffold(
+    //     appBar: AppBar(
+    //       title: Text("Captured widget screenshot"),
+    //     ),
+    //     body: Center(child: Image.memory(pngBytes)),
+    //   ),
+    // );
   }
 }
 
@@ -434,7 +567,7 @@ class BillingInfoWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     List<BillingDataModel> billingData = [];
-    
+
     Map<String, dynamic> demoResponse = {
       "responseCode": "000",
       "responseType": "SUCCESS",
@@ -472,28 +605,31 @@ class BillingInfoWidget extends StatelessWidget {
 
     billingData = responseDataModel.billingData;
 
-    return Column(
-      children: billingData.map((billingData) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              billingData.title,
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            ...billingData.billDetails.map((detail) {
-              return Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(detail.label),
-                  Text(detail.value),
-                ],
-              );
-            }).toList(),
-            SizedBox(height: 10),
-          ],
-        );
-      }).toList(),
+    return Container(
+      color: Colors.white,
+      child: Column(
+        children: billingData.map((billingData) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                billingData.title,
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              ...billingData.billDetails.map((detail) {
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(detail.label),
+                    Text(detail.value),
+                  ],
+                );
+              }).toList(),
+              SizedBox(height: 10),
+            ],
+          );
+        }).toList(),
+      ),
     );
   }
 }
