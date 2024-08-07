@@ -18,9 +18,11 @@ import 'package:agentapp/view/screens/home/statement_screen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:gallery_saver/gallery_saver.dart';
 import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/widgets.dart' as pw;
+import 'package:screenshot/screenshot.dart';
 // import 'package:screenshot/screenshot.dart';
 
 class StatementController extends GetxController implements GetxService {
@@ -272,6 +274,8 @@ class StatementController extends GetxController implements GetxService {
     "logo": "BNSCC.jpg"
   };
 
+  ScreenshotController screenshotController = ScreenshotController();
+
   /// Get Receipt Details
   void ReceiptDetails(BuildContext context, globalKey,
       {StatementPage that, String trxId}) async {
@@ -289,11 +293,40 @@ class StatementController extends GetxController implements GetxService {
     //   print(onError);
     // });
 
-    Uint8List pngBytes = await captureWidget(globalKey);
-    final String dir = (await getApplicationDocumentsDirectory()).path;
-    final String fullPath = '$dir/screenshot.png';
-    File file = File(fullPath);
-    await file.writeAsBytes(pngBytes);
+    // Uint8List pngBytes = await captureWidget(globalKey);
+    // final String dir = (await getApplicationDocumentsDirectory()).path;
+    // final String fullPath = '$dir/screenshot.png';
+    // File file = File(fullPath);
+    // await file.writeAsBytes(pngBytes);
+
+    final image = await screenshotController.capture();
+    if (image != null) {
+      String fileName = DateTime.now().microsecondsSinceEpoch.toString();
+      final directory = await getApplicationDocumentsDirectory();
+      final imagePath = '${directory.path}/$fileName';
+      final imageFile = File(imagePath);
+      await imageFile.writeAsBytes(image);
+
+      // screenshotController.captureAndSave(imagePath,
+      //     fileName: fileName);
+
+      await GallerySaver.saveImage(imageFile.path).then((bool success) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text('Image saved to gallery successfully!'),
+        ));
+      });
+
+      showDialog(
+        useSafeArea: false,
+        context: context,
+        builder: (context) => Scaffold(
+          appBar: AppBar(
+            title: Text("Captured widget screenshot"),
+          ),
+          body: Center(child: Image.memory(image)),
+        ),
+      );
+    }
 
     print(
         "Receipt data: ${responseDataModel.billingData[0].billDetails[0].value}");
