@@ -1,129 +1,216 @@
-import 'dart:io';
-import 'dart:typed_data';
 import 'dart:ui';
 
+import 'package:agentapp/controller/receipt_details_controller.dart';
+import 'package:agentapp/data/api/api_client.dart';
+import 'package:agentapp/data/repository/receipt_details_repo.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/receipt_details/bill_details_model.dart';
 import 'package:agentapp/models/receipt_details/billing_data_model.dart';
-import 'package:agentapp/models/receipt_details/receipt_details_response_data_model.dart';
+import 'package:agentapp/services/image_service.dart';
+import 'package:agentapp/util/app_enums.dart';
 import 'package:agentapp/util/image_constants.dart';
-import 'package:agentapp/view/commonComponents/footer_button.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:gallery_saver/gallery_saver.dart';
-import 'package:open_filex/open_filex.dart';
-import 'package:path_provider/path_provider.dart';
+import 'package:get/get.dart';
 import 'package:screenshot/screenshot.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ReceiptDetailsScreen extends StatelessWidget {
   final ScreenshotController screenshotController = ScreenshotController();
   final GlobalKey _globalKey = GlobalKey();
 
-  Map<String, dynamic> demoResponse = {
-    "responseCode": "000",
-    "responseType": "SUCCESS",
-    "responseMessage": "SUCCESS",
-    "billingData": [
-      {
-        "billDetails": [
-          {
-            "label": "Organization Name",
-            "value": "Bangladesh Navy School & College, Chittagong"
-          },
-          {"label": "Student ID", "value": "BDSFAJO643"},
-          {"label": "Bill Month-Year", "value": "Jul-3924"},
-          {"label": "Bill Amount", "value": "1470.0"}
-        ],
-        "title": "Billing Information"
-      },
-      {
-        "billDetails": [
-          {"label": "Bill Amount", "value": "1470.0"},
-          {"label": "Service Charge", "value": "14.7"},
-          {"label": "Total Paid Amount", "value": "1484.7"},
-          {"label": "Payment Date", "value": "2024-06-24 16:17:41"},
-          {"label": "tap Account", "value": "8801711227180"},
-          {"label": "Transaction ID", "value": "SPOWA02LR5TFLE"}
-        ],
-        "title": "Payment Information"
-      },
-    ],
-    "logo": "BNSCC.jpg"
-  };
-  ReceiptDetailsResponseDataModel responseDataModel;
+  String transactionId;
+  String transactionType;
+  String fileName;
+  dynamic argumentData = Get.arguments;
 
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    responseDataModel = ReceiptDetailsResponseDataModel.fromJson(demoResponse);
 
-    return Scaffold(
-      // appBar: AppBar(
-      //   title: Text('Money Receipt'),
-      //   actions: [
-      //     IconButton(
-      //       icon: Icon(Icons.camera_alt),
-      //       onPressed: () async {
-      //         await captureFullScrollView(context);
-      //       },
-      //     ),
-      //   ],
-      // ),
-      floatingActionButton: FloatingActionButton(
-        child: Icon(Icons.download),
-        onPressed: () => captureFullScrollView(context),
-      ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            RepaintBoundary(
-              key: _globalKey,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildHeader(context),
-                    SpaceVerticalMedium(),
-                    _buildInformationSection(),
-                    Image.asset(
-                      ImageConstants.FOOTER_PDF_PNG,
-                      alignment: Alignment(-1, -1),
-                      fit: BoxFit.fitWidth,
-                      width: MediaQuery.of(context).size.width * 0.65,
+    Get.lazyPut<ReceiptDetailsRepo>(() => ReceiptDetailsRepo(
+        apiClient: Get.find<ApiClient>(),
+        sharedPreferences: Get.find<SharedPreferences>()));
+
+    Get.lazyPut<ReceiptDetailsController>(() => ReceiptDetailsController(
+        receiptDetailsRepo: Get.find<ReceiptDetailsRepo>(),
+        sharedPreferences: Get.find<SharedPreferences>()));
+
+    return SafeArea(
+      child: GetBuilder<ReceiptDetailsController>(initState: (_) async {
+        ReceiptDetailsController controller =
+            Get.find<ReceiptDetailsController>();
+
+        transactionId = argumentData[0]["transactionId"];
+        transactionType = argumentData[1]["transactionType"];
+        fileName = 'TAP Receipt $transactionType $transactionId.png';
+
+        controller.getReceiptData(
+            transactionId: transactionId, transactionType: transactionType);
+      }, builder: (controller) {
+        return Scaffold(
+          body: Obx(() {
+            if (controller.isLoading.value) {
+              return Center(child: CircularProgressIndicator());
+            } else if (controller.receiptDetailsResponseDataModel == null) {
+              return Center(child: Text("data_not_found".tr));
+            } else {
+              return Stack(
+                children: [
+                  Align(
+                    alignment: Alignment.center,
+                    child: Container(
+                      margin: const EdgeInsets.only(
+                          top: 50, bottom: 20, left: 20, right: 20),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadiusMedium,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black12,
+                            blurRadius: 50.0,
+                            spreadRadius: 100.0,
+                          ),
+                        ],
+                      ),
+                      child: Column(
+                        children: [
+                          Expanded(
+                            child: SingleChildScrollView(
+                              child: Column(
+                                children: [
+                                  RepaintBoundary(
+                                    key: _globalKey,
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                      ),
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          _buildHeader(context, controller),
+                                          SpaceVerticalMedium(),
+                                          _buildInformationSection(controller),
+                                          Image.asset(
+                                            ImageConstants.FOOTER_PDF_PNG,
+                                            alignment: Alignment(-1, -1),
+                                            fit: BoxFit.fitWidth,
+                                            width:
+                                                SizeConfig.screenWidth * 0.65,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                _buildIconButton(
+                                  context,
+                                  icon: Icons.download,
+                                  label: 'download'.tr,
+                                  onPressed: () async {
+                                    await generateImage(
+                                        context: context,
+                                        key: _globalKey,
+                                        fileName: fileName,
+                                        option: RECEIPT_DOWNLOAD_OPTION
+                                            .DOWNLOAD.index);
+                                  },
+                                ),
+                                Container(
+                                  height: 40,
+                                  child:
+                                      VerticalDivider(color: HeaderFrontColor),
+                                ),
+                                _buildIconButton(
+                                  context,
+                                  icon: Icons.share,
+                                  label: 'share'.tr,
+                                  onPressed: () async {
+                                    await generateImage(
+                                        context: context,
+                                        key: _globalKey,
+                                        fileName: fileName,
+                                        option: RECEIPT_DOWNLOAD_OPTION
+                                            .SHARE.index);
+                                  },
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ],
-                ),
-              ),
-            ),
-            // SpaceVerticalMedium(),
-            // Padding(
-            //   padding:
-            //       const EdgeInsets.symmetric(vertical: 10.0, horizontal: 10.0),
-            //   child: Row(
-            //     children: [
-            //       Expanded(
-            //           child: FooterButton(
-            //         title: "Download",
-            //         onPress: () => captureFullScrollView(context),
-            //       )),
-            //     ],
-            //   ),
-            // ),
-          ],
+                  ),
+                  Positioned(
+                    top: SizeConfig.screenHeight * 0.02,
+                    right: SizeConfig.screenWidth * 0.04,
+                    child: GestureDetector(
+                      onTap: () => Get.back(),
+                      child: Row(
+                        children: [
+                          Text(
+                            "Close",
+                            style: TextStyle(color: HeaderFrontColor),
+                          ),
+                          Icon(
+                            Icons.close,
+                            size: 25.0,
+                            color: HeaderFrontColor,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            }
+          }),
+        );
+      }),
+    );
+  }
+
+  /// Build a custom button only for this screen.
+  Widget _buildIconButton(BuildContext context,
+      {@required IconData icon,
+      @required String label,
+      @required VoidCallback onPressed}) {
+    return TextButton.icon(
+      onPressed: onPressed,
+      icon: Icon(icon, size: 24),
+      label: Text(label),
+      style: TextButton.styleFrom(
+        padding: EdgeInsets.symmetric(vertical: 12.0, horizontal: 16.0),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(50),
+        ),
+        primary: HeaderFrontColor,
+        textStyle: TextStyle(
+          fontSize: 16,
         ),
       ),
     );
   }
 
-  Widget _buildHeader(BuildContext context) {
+  /// Build Header of the Design.
+  Widget _buildHeader(
+      BuildContext context, ReceiptDetailsController controller) {
     return Container(
-      color: Color(0xffe8f3eb), // Light green background
+      color: HeaderBackgroundColor, // Light green background
       child: Column(
         children: [
           Padding(
@@ -133,31 +220,40 @@ class ReceiptDetailsScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 /// TAP Logo
-                Image.asset(ImageConstants.TAP_LOGO,
-                    fit: BoxFit.contain,
-                    width: MediaQuery.of(context).size.width * 0.12),
+                Image.asset(
+                  ImageConstants.TAP_LOGO,
+                  width: SizeConfig.screenWidth * 0.14,
+                  height: SizeConfig.screenWidth * 0.14,
+                  fit: BoxFit.contain,
+                ),
 
                 /// Vertical Line between logos
                 Padding(
                   padding: const EdgeInsets.only(left: 15, right: 15),
                   child: Container(
-                    width: 2,
-                    height: 50,
-                    color: Color(0xff186537),
+                    width: 1,
+                    height: SizeConfig.screenWidth * 0.14,
+                    color: HeaderFrontColor,
                   ),
                 ),
 
                 /// Service Logo
-                Image.asset(ImageConstants.TAP_LOGO,
-                    fit: BoxFit.contain,
-                    width: MediaQuery.of(context).size.width * 0.12),
+                CachedNetworkImage(
+                  width: SizeConfig.screenWidth * 0.14,
+                  height: SizeConfig.screenWidth * 0.14,
+                  fit: BoxFit.contain,
+                  imageUrl: controller.receiptDetailsResponseDataModel.logo,
+                  placeholder: (context, url) => CircularProgressIndicator(),
+                  errorWidget: (context, url, error) =>
+                      Image.asset(ImageConstants.TAP_LOGO, fit: BoxFit.contain),
+                ),
                 Spacer(),
                 Text(
                   'Money Receipt',
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xff186537),
+                    color: HeaderFrontColor,
                   ),
                 ),
               ],
@@ -165,23 +261,25 @@ class ReceiptDetailsScreen extends StatelessWidget {
           ),
           Container(
             height: 4,
-            color: Color(0xff05b23e), // Deep green horizontal line
+            color: HeaderHorizontalLine, // Deep green horizontal line
           ),
         ],
       ),
     );
   }
 
-  Widget _buildInformationSection() {
+  /// Build Information Section dynamically.
+  Widget _buildInformationSection(ReceiptDetailsController controller) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: responseDataModel.billingData
+      children: controller.receiptDetailsResponseDataModel.billingData
           .map<Widget>((BillingDataModel billingDataModel) {
         return Column(
           children: [
             Column(
               children: [
+                /// Title
                 Padding(
                   padding: const EdgeInsets.only(left: 15),
                   child: Container(
@@ -197,6 +295,8 @@ class ReceiptDetailsScreen extends StatelessWidget {
                   ),
                 ),
                 SpaceVerticalSmall(),
+
+                /// Horizontal Line
                 Padding(
                   padding: const EdgeInsets.only(left: 15, right: 15),
                   child: Container(
@@ -210,18 +310,17 @@ class ReceiptDetailsScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(10.0),
               child: Container(
-                // width: (SizeConfig.screenWidth * 5),
+                width: SizeConfig.screenWidth * 5,
                 decoration: BoxDecoration(
                   color: COLOR_INPUT_TEXT_BACKGROUND,
                   border: Border.all(
                     width: 1,
                     color: TextFieldBorderColor,
                   ),
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadiusMedium,
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.only(
-                      top: 15.0, bottom: 15.0, left: 15.0, right: 15.0),
+                  padding: const EdgeInsets.all(15.0),
                   child: Column(
                     children: billingDataModel.billDetails
                         .map<Widget>((BillDetailsModel billDetailsModel) {
@@ -243,74 +342,12 @@ class ReceiptDetailsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildPaymentInformation() {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.start,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(left: 15),
-              child: Container(
-                alignment: Alignment(-1, 0),
-                child: Text(
-                  "Payment Information",
-                  textAlign: TextAlign.left,
-                  style: TextStyle(
-                    fontSize: 18,
-                    color: COLOR_INPUT_TEXT,
-                  ),
-                ),
-              ),
-            ),
-            SpaceVerticalSmall(),
-            Padding(
-              padding: const EdgeInsets.only(left: 15, right: 15),
-              child: Container(
-                height: 1,
-                color: SubTextColor,
-              ),
-            ),
-          ],
-        ),
-        SpaceVerticalSmall(),
-        Padding(
-          padding: const EdgeInsets.all(10.0),
-          child: Container(
-            // width: (SizeConfig.screenWidth * 5),
-            decoration: BoxDecoration(
-              color: COLOR_INPUT_TEXT_BACKGROUND,
-              border: Border.all(
-                width: 1,
-                color: TextFieldBorderColor,
-              ),
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.only(
-                  top: 15.0, bottom: 15.0, left: 15.0, right: 15.0),
-              child: Column(
-                children: [
-                  _buildInfoRow('Paid Amount', ': BDT 2790'),
-                  _buildInfoRow('Payment Date', ': August 04, 2024'),
-                  _buildInfoRow('Tap Account', ': 01972378707'),
-                  _buildInfoRow('Transaction ID', ': DESPROWWTKHLKGU'),
-                  _buildInfoRow('Service Charge', ': 0'),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
+  /// Build Label, Value Row Widget dynamically.
   Widget _buildInfoRow(String label, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4.0),
       child: Row(
-        // mainAxisAlignment: MainAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
@@ -318,7 +355,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
             child: Text(
               label,
               style: TextStyle(
-                color: Color(0xff186537),
+                color: HeaderFrontColor,
               ),
             ),
           ),
@@ -338,41 +375,5 @@ class ReceiptDetailsScreen extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  Future<void> captureFullScrollView(BuildContext context) async {
-    await Future.delayed(Duration(milliseconds: 100));
-    try {
-      RenderRepaintBoundary boundary = _globalKey.currentContext
-          ?.findRenderObject() as RenderRepaintBoundary;
-      if (boundary != null) {
-        var image = await boundary.toImage(pixelRatio: 3.0);
-        ByteData byteData = await image.toByteData(format: ImageByteFormat.png);
-        if (byteData != null) {
-          final buffer = byteData.buffer.asUint8List();
-          final directory = (await getApplicationDocumentsDirectory()).path;
-          final fileName = DateTime.now().millisecond.toString();
-          final filePath = '$directory/Receipt $fileName.png';
-          final file = File(filePath);
-          await file.writeAsBytes(buffer);
-          await GallerySaver.saveImage(file.path).then((value) {
-            print(file.path);
-            OpenFilex.open(file.path);
-          });
-          // ScaffoldMessenger.of(context).showSnackBar(
-          //     SnackBar(content: Text('Screenshot saved to $filePath')));
-        } else {
-          ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('Failed to capture screenshot')));
-        }
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Failed to capture screenshot')));
-      }
-    } catch (e) {
-      print(e);
-      ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error capturing screenshot: $e')));
-    }
   }
 }

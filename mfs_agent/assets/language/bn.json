@@ -335,6 +335,8 @@
   "sms_account_number": "এসএমএস অ্যাকাউন্ট নাম্বার",
   "making_payment": "পেমেন্ট করা হচ্ছে...",
   "processing": "প্রক্রিয়াধীন...",
+  "share": "শেয়ার",
+  "download": "ডাউনলোড",
   "download_receipt": "ডাউনলোড রিসিপ্ট",
   "billing_information": "বিলিং তথ্য",
   "payment_information": "পেমেন্ট তথ্য",
@@ -376,6 +378,8 @@
   "search_institution_name": "প্রতিষ্ঠানের নাম অনুসন্ধান করুন",
   "minimum_balance_needed": "ন্যূনতম ব্যালেন্স প্রয়োজন",
   "charge_processing_error": "চার্জ প্রক্রিয়াকরণ ব্যর্থ হয়েছে!",
+  "failed_to_capture_screenshot": "স্ক্রিনশট ক্যাপচার করতে ব্যর্থ হয়েছে।",
+  "failed_to_save_screenshot": "স্ক্রিনশট সংরক্ষণ করতে ব্যর্থ হয়েছে।",
 
   "version": "ভার্সন ১.০.২৮, বিল্ড ২৮"
 }

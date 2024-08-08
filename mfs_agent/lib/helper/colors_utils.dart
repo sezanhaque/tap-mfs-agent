@@ -42,5 +42,13 @@ const COLOR_INPUT_TEXT = Color(0xff3C3C3C);
 const Color Blue500 = Color(0xff03B0EA);
 const Color Yellow400 = Color(0xffFCA23C);
 
-const int REBPrepaidReceiptHeaderColor = 15135466; 
-const int REBPrepaidReceiptHeaderTextColor = 28205; 
+const int REBPrepaidReceiptHeaderColor = 15135466;
+const int REBPrepaidReceiptHeaderTextColor = 28205;
+
+/// Receipt Details: Start
+
+const Color HeaderBackgroundColor = Color(0xffe8f3eb);
+const Color HeaderFrontColor = Color(0xff186537);
+const Color HeaderHorizontalLine = Color(0xff05b23e);
+
+/// Receipt Details: End

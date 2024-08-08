@@ -13,7 +13,7 @@ class AppConstants {
   static String BASE_URL = app_mode == APP_MODE.MOCK
       ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
       : app_mode == APP_MODE.STAGING
-          ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.7-TESTING"
+          ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.8-TESTING"
           : app_mode == APP_MODE.UAT
               ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
               : "https://api.bdkepler.com/agent_middleware-0.0.7-RELEASE";
@@ -208,12 +208,15 @@ class AppConstants {
   static const String MINI_STATEMENT = "/mini_statement";
   static const String GET_RECEIPT_CONFIG_DATA = "/receipt_get_config_data";
 
+  static const String Get_RECEIPT_DOWNLOAD_DATA = "/receipt_download?";
+
   static const String FIRST_REG_DONE = "first_reg_done";
   static const String READY_VERSION = "ready_version";
 
   static const String API_KEY = "d51f9d7e-8b8a-4a4e-8de3-ba980667a75b";
 
   static const int CHECK_USER_OTP_TIMEOUT = 180;
+  static const String RECEIPT_IMAGE_ALBUM_NAME = "TAP";
 
   //regex
   static var BD_PHONE_REGEX = RegExp(r'(^(01){1}[3456789]{1}(\d){8})$');

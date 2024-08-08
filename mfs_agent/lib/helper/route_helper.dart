@@ -35,6 +35,7 @@ import 'package:agentapp/view/screens/customer_registration/customer_reg_terms_c
 import 'package:agentapp/view/screens/dashboard/dashboard_screen.dart';
 import 'package:agentapp/view/screens/home/notification.dart';
 import 'package:agentapp/view/screens/home/qrcode_screen.dart';
+import 'package:agentapp/view/screens/home/receipt_details_screen.dart';
 import 'package:agentapp/view/screens/pin_change/pin_change_screen.dart';
 import 'package:agentapp/view/screens/registration/forget_pin.dart';
 import 'package:agentapp/view/screens/registration/info_extract.dart';
@@ -154,6 +155,10 @@ class RouteHelper {
       '/trns_institute_confirm_screen';
 
   /// _____ Institution Bill Payment: End _____
+
+  static const String _receiptDetails = '/receipt_details';
+
+  static String getReceiptDetailsRoute() => _receiptDetails;
 
   static String getInitialRoute() => '$_initial';
 
@@ -594,6 +599,8 @@ class RouteHelper {
         page: () => TrnsInstituteConfirmScreen()),
 
     /// _____ Institute Bill Payment: End _____
+
+    GetPage(name: _receiptDetails, page: () => ReceiptDetailsScreen()),
 
     /*GetPage(
       name: _qrCodeReader,

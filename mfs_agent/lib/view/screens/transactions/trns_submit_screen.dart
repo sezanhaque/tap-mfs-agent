@@ -1,8 +1,8 @@
 import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
+import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/models/institute/Institute_Preview_Payment_Model.dart';
 import 'package:agentapp/models/dynamic_response_payload.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
 import 'package:agentapp/util/app_constants.dart';
@@ -20,7 +20,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class TrnsSubmitScreen extends StatelessWidget {
@@ -651,42 +650,45 @@ class TrnsSubmitScreen extends StatelessWidget {
         ),
 
         /// Download Receipt Button
-        // payload != null && payload.containsKey('trxId')
-        //     ? Expanded(
-        //         flex: 1,
-        //         child: Container(
-        //           child: Column(
-        //             mainAxisAlignment: MainAxisAlignment.center,
-        //             crossAxisAlignment: CrossAxisAlignment.center,
-        //             children: [
-        //               ElevatedButton(
-        //                 child: Text(
-        //                   'download_receipt'.tr.toUpperCase(),
-        //                   style: TextStyle(
-        //                       fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
-        //                 ),
-        //                 onPressed: () {
-        //                   controller.BPDBPRReceipt(
-        //                       that: this, trxId: payload['trxId']);
-        //                 },
-        //                 style: ButtonStyle(
-        //                   padding: MaterialStateProperty.all(
-        //                       EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
-        //                   backgroundColor: MaterialStateColor.resolveWith(
-        //                       (states) => PrimaryColor),
-        //                   shape:
-        //                       MaterialStateProperty.all<RoundedRectangleBorder>(
-        //                     RoundedRectangleBorder(
-        //                       borderRadius: BorderRadiusSmall,
-        //                     ),
-        //                   ),
-        //                 ),
-        //               ),
-        //             ],
-        //           ),
-        //         ),
-        //       )
-        //     : SizedBox.shrink(),
+        payload != null && payload.containsKey('trxId')
+            ? Expanded(
+                flex: 1,
+                child: Container(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      ElevatedButton(
+                        child: Text(
+                          'download_receipt'.tr.toUpperCase(),
+                          style: TextStyle(
+                              fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
+                        ),
+                        onPressed: () {
+                          Get.toNamed(RouteHelper.getReceiptDetailsRoute(),
+                              arguments: [
+                                {"transactionId": payload['trxId']},
+                                {"transactionType": "SchoolPayment"}
+                              ]);
+                        },
+                        style: ButtonStyle(
+                          padding: MaterialStateProperty.all(
+                              EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
+                          backgroundColor: MaterialStateColor.resolveWith(
+                              (states) => PrimaryColor),
+                          shape:
+                              MaterialStateProperty.all<RoundedRectangleBorder>(
+                            RoundedRectangleBorder(
+                              borderRadius: BorderRadiusSmall,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+            : SizedBox.shrink(),
       ],
     );
   }
@@ -747,8 +749,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           padding: const EdgeInsets.all(15.0),
           child: Center(
             child: Text(
-              "new_balance".tr +
-                  " ৳ $newBalance",
+              "new_balance".tr + " ৳ $newBalance",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
             ),

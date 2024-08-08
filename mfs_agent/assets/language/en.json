@@ -332,6 +332,8 @@
   "REBPostpaid": "Polli Bidyut (Postpaid)",
   "making_payment": "Making Payment...",
   "processing": "Processing...",
+  "share": "Share",
+  "download": "Download",
   "download_receipt": "Download Receipt",
   "billing_information": "Billing Information",
   "payment_information": "Payment Information",
@@ -371,6 +373,8 @@
   "account_name": "Account Name",
   "retry": "Retry",
   "data_not_found": "Data not found",
+  "failed_to_capture_screenshot": "Failed to capture screenshot.",
+  "failed_to_save_screenshot": "Failed to save screenshot.",
 
   "all_institutions": "All Institutions",
   "institution_bill": "Institution Bill",
