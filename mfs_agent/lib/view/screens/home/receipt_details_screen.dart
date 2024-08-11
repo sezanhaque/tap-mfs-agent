@@ -15,11 +15,9 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
-import 'package:screenshot/screenshot.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ReceiptDetailsScreen extends StatelessWidget {
-  final ScreenshotController screenshotController = ScreenshotController();
   final GlobalKey _globalKey = GlobalKey();
 
   String transactionId;
@@ -122,7 +120,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
                                   icon: Icons.download,
                                   label: 'download'.tr,
                                   onPressed: () async {
-                                    await generateImage(
+                                    await ImageService.generateImage(
                                         context: context,
                                         key: _globalKey,
                                         fileName: fileName,
@@ -140,7 +138,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
                                   icon: Icons.share,
                                   label: 'share'.tr,
                                   onPressed: () async {
-                                    await generateImage(
+                                    await ImageService.generateImage(
                                         context: context,
                                         key: _globalKey,
                                         fileName: fileName,

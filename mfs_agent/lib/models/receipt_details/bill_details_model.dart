@@ -4,15 +4,10 @@ class BillDetailsModel {
 
   BillDetailsModel({this.label, this.value});
 
-  // BillDetailsModel.fromJson(Map<String, dynamic> json) {
-  //   label = json['label'];
-  //   value = json['value'];
-  // }
-  
   factory BillDetailsModel.fromJson(Map<String, dynamic> json) {
     return BillDetailsModel(
-      label: json['label'],
-      value: json['value'],
+      label: json['label'] as String,
+      value: json['value'] as String,
     );
   }
 

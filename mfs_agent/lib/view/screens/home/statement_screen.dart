@@ -6,6 +6,7 @@ import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/system_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/statement_model.dart';
+import 'package:agentapp/services/receipt_service.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
@@ -168,7 +169,7 @@ class StatementPage extends StatelessWidget {
     } else if (item.transactionType == "Bill Pay") {
       Get.toNamed(RouteHelper.getReceiptDetailsRoute(), arguments: [
         {"transactionId": item.txCode},
-        {"transactionType": "SchoolPayment"}
+        {"transactionType": ReceiptService.getServiceCode(ServiceType.SchoolPayment)}
       ]);
     }
   }

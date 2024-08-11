@@ -6,14 +6,6 @@ class BillingDataModel {
 
   BillingDataModel({this.billDetails, this.title});
 
-  // BillingDataModel.fromJson(Map<String, dynamic> json) {
-  //   billDetails = json['billDetails'] == null
-  //       ? []
-  //       : List<BillDetailsModel>.from(
-  //           json['billDetails'].map((BillDetailsModel x) => x.toJson())).toList();
-  //   title = json['title'];
-  // }
-
   factory BillingDataModel.fromJson(Map<String, dynamic> json) {
     var list = json['billDetails'] as List;
 
