@@ -115,36 +115,44 @@ class ReceiptDetailsScreen extends StatelessWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                               children: [
-                                _buildIconButton(
-                                  context,
-                                  icon: Icons.download,
-                                  label: 'download'.tr,
-                                  onPressed: () async {
-                                    await ImageService.generateImage(
-                                        context: context,
-                                        key: _globalKey,
-                                        fileName: fileName,
-                                        option: RECEIPT_DOWNLOAD_OPTION
-                                            .DOWNLOAD.index);
-                                  },
+                                Expanded(
+                                  flex: 4,
+                                  child: _buildIconButton(
+                                    context,
+                                    icon: Icons.download,
+                                    label: 'download'.tr,
+                                    onPressed: () async {
+                                      await ImageService.generateImage(
+                                          context: context,
+                                          key: _globalKey,
+                                          fileName: fileName,
+                                          option: RECEIPT_DOWNLOAD_OPTION
+                                              .DOWNLOAD.index);
+                                    },
+                                  ),
                                 ),
-                                Container(
-                                  height: 40,
-                                  child:
-                                      VerticalDivider(color: HeaderFrontColor),
+                                Expanded(
+                                  child: Container(
+                                    height: 40,
+                                    child: VerticalDivider(
+                                        color: HeaderFrontColor),
+                                  ),
                                 ),
-                                _buildIconButton(
-                                  context,
-                                  icon: Icons.share,
-                                  label: 'share'.tr,
-                                  onPressed: () async {
-                                    await ImageService.generateImage(
-                                        context: context,
-                                        key: _globalKey,
-                                        fileName: fileName,
-                                        option: RECEIPT_DOWNLOAD_OPTION
-                                            .SHARE.index);
-                                  },
+                                Expanded(
+                                  flex: 4,
+                                  child: _buildIconButton(
+                                    context,
+                                    icon: Icons.share,
+                                    label: 'share'.tr,
+                                    onPressed: () async {
+                                      await ImageService.generateImage(
+                                          context: context,
+                                          key: _globalKey,
+                                          fileName: fileName,
+                                          option: RECEIPT_DOWNLOAD_OPTION
+                                              .SHARE.index);
+                                    },
+                                  ),
                                 ),
                               ],
                             ),
