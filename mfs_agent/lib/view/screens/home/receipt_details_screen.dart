@@ -1,3 +1,5 @@
+import 'dart:io';
+import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:agentapp/controller/receipt_details_controller.dart';
@@ -10,11 +12,14 @@ import 'package:agentapp/models/receipt_details/bill_details_model.dart';
 import 'package:agentapp/models/receipt_details/billing_data_model.dart';
 import 'package:agentapp/services/image_service.dart';
 import 'package:agentapp/util/app_enums.dart';
+import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
+import 'package:screenshot/screenshot.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ReceiptDetailsScreen extends StatelessWidget {
@@ -24,6 +29,9 @@ class ReceiptDetailsScreen extends StatelessWidget {
   String transactionType;
   String fileName;
   dynamic argumentData = Get.arguments;
+
+  var isDownloading = false.obs;
+  var isSharing = false.obs;
 
   @override
   Widget build(BuildContext context) {
@@ -78,36 +86,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
                         children: [
                           Expanded(
                             child: SingleChildScrollView(
-                              child: Column(
-                                children: [
-                                  RepaintBoundary(
-                                    key: _globalKey,
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        color: Colors.white,
-                                      ),
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          _buildHeader(context, controller),
-                                          SpaceVerticalMedium(),
-                                          _buildInformationSection(controller),
-                                          Image.asset(
-                                            ImageConstants.FOOTER_PDF_PNG,
-                                            alignment: Alignment(-1, -1),
-                                            fit: BoxFit.fitWidth,
-                                            width:
-                                                SizeConfig.screenWidth * 0.65,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
+                              child: _receiptImageWidget(context, controller),
                             ),
                           ),
                           Padding(
@@ -117,41 +96,64 @@ class ReceiptDetailsScreen extends StatelessWidget {
                               children: [
                                 Expanded(
                                   flex: 4,
-                                  child: _buildIconButton(
-                                    context,
-                                    icon: Icons.download,
-                                    label: 'download'.tr,
-                                    onPressed: () async {
-                                      await ImageService.generateImage(
-                                          context: context,
-                                          key: _globalKey,
-                                          fileName: fileName,
-                                          option: RECEIPT_DOWNLOAD_OPTION
-                                              .DOWNLOAD.index);
-                                    },
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: _buildIconButton(
+                                      context,
+                                      icon: Icons.download,
+                                      label: 'Download',
+                                      isLoading: isDownloading,
+                                      onPressed: () async {
+                                        isDownloading.value = true;
+                                        try {
+                                          await ImageService
+                                              .generateImageFromWidget(
+                                                  context: context,
+                                                  fileName: fileName,
+                                                  widget: _receiptImageWidget(
+                                                      context, controller),
+                                                  option:
+                                                      RECEIPT_DOWNLOAD_OPTION
+                                                          .DOWNLOAD.index);
+                                        } finally {
+                                          isDownloading.value = false;
+                                        }
+                                      },
+                                    ),
                                   ),
                                 ),
-                                Expanded(
-                                  child: Container(
-                                    height: 40,
-                                    child: VerticalDivider(
-                                        color: HeaderFrontColor),
-                                  ),
+                                Container(
+                                  height: 40,
+                                  child:
+                                      VerticalDivider(color: HeaderFrontColor),
                                 ),
                                 Expanded(
                                   flex: 4,
-                                  child: _buildIconButton(
-                                    context,
-                                    icon: Icons.share,
-                                    label: 'share'.tr,
-                                    onPressed: () async {
-                                      await ImageService.generateImage(
-                                          context: context,
-                                          key: _globalKey,
-                                          fileName: fileName,
-                                          option: RECEIPT_DOWNLOAD_OPTION
-                                              .SHARE.index);
-                                    },
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: _buildIconButton(
+                                      context,
+                                      icon: Icons.share,
+                                      label: 'Share',
+                                      isLoading: isSharing,
+                                      onPressed: () async {
+                                        isSharing.value = true;
+
+                                        try {
+                                          await ImageService
+                                              .generateImageFromWidget(
+                                                  context: context,
+                                                  fileName: fileName,
+                                                  widget: _receiptImageWidget(
+                                                      context, controller),
+                                                  option:
+                                                      RECEIPT_DOWNLOAD_OPTION
+                                                          .SHARE.index);
+                                        } finally {
+                                          isSharing.value = false;
+                                        }
+                                      },
+                                    ),
                                   ),
                                 ),
                               ],
@@ -190,26 +192,66 @@ class ReceiptDetailsScreen extends StatelessWidget {
     );
   }
 
+  /// Widget to generate Image view for image generation.
+  Widget _receiptImageWidget(
+      BuildContext context, ReceiptDetailsController controller) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _buildHeader(context, controller),
+          SpaceVerticalMedium(),
+          _buildInformationSection(controller),
+          Flexible(
+            fit: FlexFit.loose,
+            child: Image.asset(
+              ImageConstants.FOOTER_PDF_PNG,
+              alignment: Alignment(-1, -1),
+              fit: BoxFit.fitWidth,
+              width: SizeConfig.screenWidth * 0.65,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   /// Build a custom button only for this screen.
   Widget _buildIconButton(BuildContext context,
       {@required IconData icon,
       @required String label,
-      @required VoidCallback onPressed}) {
-    return TextButton.icon(
-      onPressed: onPressed,
-      icon: Icon(icon, size: 24),
-      label: Text(label),
-      style: TextButton.styleFrom(
-        padding: EdgeInsets.symmetric(vertical: 12.0, horizontal: 16.0),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(50),
-        ),
-        primary: HeaderFrontColor,
-        textStyle: TextStyle(
-          fontSize: 16,
-        ),
-      ),
-    );
+      @required VoidCallback onPressed,
+      @required RxBool isLoading}) {
+    return Obx(() => TextButton.icon(
+          onPressed: isLoading.value ? null : onPressed,
+          icon: isLoading.value
+              ? SizedBox(
+                  height: 24,
+                  width: 24,
+                  child: CircularProgressIndicator(
+                    color: HeaderFrontColor,
+                    strokeWidth: 2.0,
+                  ),
+                )
+              : Icon(icon, size: 24),
+          label: Text(
+            label,
+          ),
+          style: TextButton.styleFrom(
+            padding: EdgeInsets.symmetric(vertical: 12.0, horizontal: 16.0),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(50),
+            ),
+            primary: HeaderFrontColor,
+            textStyle: TextStyle(
+              fontSize: 16,
+            ),
+          ),
+        ));
   }
 
   /// Build Header of the Design.
@@ -353,7 +395,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4.0),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
@@ -361,8 +403,8 @@ class ReceiptDetailsScreen extends StatelessWidget {
             child: Text(
               label,
               style: TextStyle(
-                color: HeaderFrontColor,
-              ),
+                  color: HeaderFrontColor,
+                  fontSize: Dimensions.FONT_SIZE_SMALL),
             ),
           ),
           Expanded(
@@ -370,10 +412,18 @@ class ReceiptDetailsScreen extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(": "),
+                Text(
+                  ": ",
+                  style: TextStyle(
+                      color: SubTextColor,
+                      fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
                 Expanded(
                     child: Text(
                   value,
+                  style: TextStyle(
+                      color: SubTextColor,
+                      fontSize: Dimensions.FONT_SIZE_SMALL),
                 ))
               ],
             ),

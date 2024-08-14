@@ -166,10 +166,10 @@ class StatementPage extends StatelessWidget {
       controller.DPDCPostpaidReceipt(that: this, trxId: item.txCode);
     } else if (item.transactionType == "DPDC Prepaid") {
       controller.DPDCPrepaidReceipt(that: this, trxId: item.txCode);
-    } else if (item.transactionType == "Bill Pay") {
+    } else if (ReceiptService.isServiceValueImplemented(item.transactionType)) {
       Get.toNamed(RouteHelper.getReceiptDetailsRoute(), arguments: [
         {"transactionId": item.txCode},
-        {"transactionType": ReceiptService.getServiceCode(ServiceType.SchoolPayment)}
+        {"transactionType": item.transactionType}
       ]);
     }
   }

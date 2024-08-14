@@ -1210,42 +1210,45 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
 
           /// Button
-          // payload != null && payload.containsKey('trxId')
-          //     ? Container(
-          //         child: Column(
-          //           mainAxisAlignment: MainAxisAlignment.center,
-          //           crossAxisAlignment: CrossAxisAlignment.center,
-          //           children: [
-          //             ElevatedButton(
-          //               child: Text(
-          //                 'download_receipt'.tr.toUpperCase(),
-          //                 style: TextStyle(
-          //                     fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
-          //               ),
-          //               onPressed: () {
-          //                 controller.REBPrepaidReceipt(
-          //                     that: this, trxId: payload['trxId']);
-          //                 // controller.REBPrepaidReceipt(
-          //                 //     that: this, trxId: 'REBPRPC32SJJDQI88690252');
-          //                 // generatePdf();
-          //               },
-          //               style: ButtonStyle(
-          //                 padding: MaterialStateProperty.all(
-          //                     EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
-          //                 backgroundColor: MaterialStateColor.resolveWith(
-          //                     (states) => PrimaryColor),
-          //                 shape:
-          //                     MaterialStateProperty.all<RoundedRectangleBorder>(
-          //                   RoundedRectangleBorder(
-          //                     borderRadius: BorderRadiusSmall,
-          //                   ),
-          //                 ),
-          //               ),
-          //             ),
-          //           ],
-          //         ),
-          //       )
-          //     : SizedBox.shrink(),
+          payload != null && payload.containsKey('trxId')
+              ? Container(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      ElevatedButton(
+                        child: Text(
+                          'download_receipt'.tr.toUpperCase(),
+                          style: TextStyle(
+                              fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
+                        ),
+                        onPressed: () {
+                          Get.toNamed(RouteHelper.getReceiptDetailsRoute(),
+                              arguments: [
+                                {"transactionId": payload['trxId']},
+                                {
+                                  "transactionType":
+                                      controller.selectedEkPayBillerType
+                                }
+                              ]);
+                        },
+                        style: ButtonStyle(
+                          padding: MaterialStateProperty.all(
+                              EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
+                          backgroundColor: MaterialStateColor.resolveWith(
+                              (states) => PrimaryColor),
+                          shape:
+                              MaterialStateProperty.all<RoundedRectangleBorder>(
+                            RoundedRectangleBorder(
+                              borderRadius: BorderRadiusSmall,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              : SizedBox.shrink(),
         ]);
   }
 
