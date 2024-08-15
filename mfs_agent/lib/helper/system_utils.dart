@@ -35,8 +35,7 @@ List<String> implementedPDFStatement = [
   "BPDB Prepaid",
   "BPDBPR",
   "Palli Bidyut Prepaid",
-  "Palli Bidyut Postpaid",
-  "Bill Pay",
+  "Palli Bidyut Postpaid"
 ];
 
 enum statementPDFType { BPDBPR, REBPR, REBPO, DPDCPR, DPDCPO }

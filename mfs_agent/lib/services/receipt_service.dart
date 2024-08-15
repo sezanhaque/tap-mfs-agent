@@ -29,7 +29,7 @@ extension ParseToString on ServiceType {
 class ReceiptService {
   /// Map of services with enum as the key and String service code as the value.
   static final Map<ServiceType, String> _services = {
-    ServiceType.SchoolPayment: "SchoolPayment",
+    ServiceType.SchoolPayment: "School Payment",
 
     // EkPay Service: Start
 

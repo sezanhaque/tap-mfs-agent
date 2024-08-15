@@ -166,16 +166,11 @@ class StatementPage extends StatelessWidget {
       controller.DPDCPostpaidReceipt(that: this, trxId: item.txCode);
     } else if (item.transactionType == "DPDC Prepaid") {
       controller.DPDCPrepaidReceipt(that: this, trxId: item.txCode);
-    } else if (ReceiptService.isServiceValueImplemented(item.transactionType)) {
-      Get.toNamed(RouteHelper.getReceiptDetailsRoute(), arguments: [
-        {"transactionId": item.txCode},
-        {"transactionType": item.transactionType}
-      ]);
     }
   }
 
-  /// Widget to get PDF Download button for statement screen
-  Widget getPDFDownloadButton(
+  /// Widget to get Download button for statement screen
+  Widget getDownloadButton(
       {StatementModel item, StatementController controller}) {
     /// Check if the transactionType is in implementedPDFStatement
     /// is so then there will be the PDF Download button
@@ -206,6 +201,27 @@ class StatementPage extends StatelessWidget {
             onPressed: () {
               controller.StatementReceipt(
                   that: this, code: item.transactionType, txCode: item.txCode);
+            }),
+      );
+    }
+
+    /// For Dynamic Receipt
+    /// Check if transactionType is in Receipt Service
+    else if (ReceiptService.isServiceValueImplemented(item.transactionType)) {
+      return SizedBox(
+        child: IconButton(
+            padding: EdgeInsets.zero,
+            constraints: BoxConstraints(),
+            icon: SvgIcon(
+              iconpath: ImageConstants.pdf_download,
+              color: PrimaryColor,
+              height: 30,
+            ),
+            onPressed: () {
+              Get.toNamed(RouteHelper.getReceiptDetailsRoute(), arguments: [
+                {"transactionId": item.txCode},
+                {"transactionType": item.transactionType}
+              ]);
             }),
       );
     } else {
@@ -289,7 +305,7 @@ class StatementPage extends StatelessWidget {
                 ],
               ),
             ),
-            getPDFDownloadButton(item: item, controller: controller),
+            getDownloadButton(item: item, controller: controller),
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
