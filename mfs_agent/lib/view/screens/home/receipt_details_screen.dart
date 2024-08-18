@@ -30,8 +30,14 @@ class ReceiptDetailsScreen extends StatelessWidget {
   String fileName;
   dynamic argumentData = Get.arguments;
 
+  ScrollController _scrollController = ScrollController();
+
   var isDownloading = false.obs;
   var isSharing = false.obs;
+
+  // Enable or disable download & share button
+  var isDownloadButtonEnabled = true.obs;
+  var isShareButtonEnabled = true.obs;
 
   @override
   Widget build(BuildContext context) {
@@ -86,6 +92,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
                         children: [
                           Expanded(
                             child: SingleChildScrollView(
+                              controller: _scrollController,
                               child: _receiptImageWidget(context, controller),
                             ),
                           ),
@@ -103,8 +110,11 @@ class ReceiptDetailsScreen extends StatelessWidget {
                                       icon: Icons.download,
                                       label: 'Download',
                                       isLoading: isDownloading,
+                                      isEnabled: isDownloadButtonEnabled,
                                       onPressed: () async {
                                         isDownloading.value = true;
+                                        isShareButtonEnabled.value = false;
+
                                         try {
                                           await ImageService
                                               .generateImageFromWidget(
@@ -114,9 +124,12 @@ class ReceiptDetailsScreen extends StatelessWidget {
                                                       context, controller),
                                                   option:
                                                       RECEIPT_DOWNLOAD_OPTION
-                                                          .DOWNLOAD.index);
+                                                          .DOWNLOAD.index,
+                                                  scrollController:
+                                                      _scrollController);
                                         } finally {
                                           isDownloading.value = false;
+                                          isShareButtonEnabled.value = true;
                                         }
                                       },
                                     ),
@@ -136,8 +149,10 @@ class ReceiptDetailsScreen extends StatelessWidget {
                                       icon: Icons.share,
                                       label: 'Share',
                                       isLoading: isSharing,
+                                      isEnabled: isShareButtonEnabled,
                                       onPressed: () async {
                                         isSharing.value = true;
+                                        isDownloadButtonEnabled.value = false;
 
                                         try {
                                           await ImageService
@@ -148,9 +163,12 @@ class ReceiptDetailsScreen extends StatelessWidget {
                                                       context, controller),
                                                   option:
                                                       RECEIPT_DOWNLOAD_OPTION
-                                                          .SHARE.index);
+                                                          .SHARE.index,
+                                                  scrollController:
+                                                      _scrollController);
                                         } finally {
                                           isSharing.value = false;
+                                          isDownloadButtonEnabled.value = true;
                                         }
                                       },
                                     ),
@@ -172,12 +190,12 @@ class ReceiptDetailsScreen extends StatelessWidget {
                         children: [
                           Text(
                             "Close",
-                            style: TextStyle(color: HeaderFrontColor),
+                            style: TextStyle(color: PrimaryColor),
                           ),
                           Icon(
                             Icons.close,
                             size: 25.0,
-                            color: HeaderFrontColor,
+                            color: PrimaryColor,
                           ),
                         ],
                       ),
@@ -225,15 +243,16 @@ class ReceiptDetailsScreen extends StatelessWidget {
       {@required IconData icon,
       @required String label,
       @required VoidCallback onPressed,
-      @required RxBool isLoading}) {
+      @required RxBool isLoading,
+      @required RxBool isEnabled}) {
     return Obx(() => TextButton.icon(
-          onPressed: isLoading.value ? null : onPressed,
+          onPressed: isLoading.value || !isEnabled.value ? null : onPressed,
           icon: isLoading.value
               ? SizedBox(
                   height: 24,
                   width: 24,
                   child: CircularProgressIndicator(
-                    color: HeaderFrontColor,
+                    color: PrimaryColor,
                     strokeWidth: 2.0,
                   ),
                 )
@@ -246,10 +265,8 @@ class ReceiptDetailsScreen extends StatelessWidget {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(50),
             ),
-            primary: HeaderFrontColor,
-            textStyle: TextStyle(
-              fontSize: 16,
-            ),
+            primary: PrimaryColor,
+            textStyle: TextStyle(fontSize: 16, color: PrimaryColor),
           ),
         ));
   }

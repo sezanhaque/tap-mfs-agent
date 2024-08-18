@@ -81,19 +81,30 @@ class ImageService {
   /// Capture Widget using Screenshot Package and then generate an image from that widget.
   ///
   /// It will generate image without rendering the widget.
-  static Future<void> generateImageFromWidget(
-      {@required BuildContext context,
-      @required Widget widget,
-      @required String fileName,
-      @required int option,
-      double pixelRatio = 6}) async {
+  static Future<void> generateImageFromWidget({
+    @required BuildContext context,
+    @required Widget widget,
+    @required String fileName,
+    @required int option,
+    @required ScrollController scrollController,
+    double pixelRatio = 6,
+    double targetWidth = 400,
+  }) async {
     ScreenshotController screenshotController = ScreenshotController();
+
+    // Ensure the scrollable widget is laid out before calculating dimensions
+    await Future.delayed(Duration(milliseconds: 100));
+
+    // Calculate the total height of the scrollable content
+    double totalHeight = scrollController.position.maxScrollExtent +
+        scrollController.position.viewportDimension;
 
     // Capture the widget offscreen
     final Uint8List imageBytes = await screenshotController.captureFromWidget(
       widget,
       context: context,
       pixelRatio: pixelRatio,
+      targetSize: Size(targetWidth, totalHeight),
     );
 
     // if image capture successfully

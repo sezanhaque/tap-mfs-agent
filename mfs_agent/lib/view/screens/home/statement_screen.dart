@@ -11,7 +11,9 @@ import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
+import 'package:agentapp/view/commonComponents/custom_button.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
+import 'package:agentapp/view/commonComponents/custom_raised_button.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/svg_icon.dart';
 import 'package:agentapp/view/screens/home/receipt_config_data_model.dart';
@@ -180,7 +182,7 @@ class StatementPage extends StatelessWidget {
             padding: EdgeInsets.zero,
             constraints: BoxConstraints(),
             icon: SvgIcon(
-              iconpath: ImageConstants.pdf_download,
+              iconpath: ImageConstants.download,
               color: PrimaryColor,
               height: 30,
             ),
@@ -194,7 +196,7 @@ class StatementPage extends StatelessWidget {
             padding: EdgeInsets.zero,
             constraints: BoxConstraints(),
             icon: SvgIcon(
-              iconpath: ImageConstants.pdf_download,
+              iconpath: ImageConstants.download,
               color: PrimaryColor,
               height: 30,
             ),
@@ -213,7 +215,7 @@ class StatementPage extends StatelessWidget {
             padding: EdgeInsets.zero,
             constraints: BoxConstraints(),
             icon: SvgIcon(
-              iconpath: ImageConstants.pdf_download,
+              iconpath: ImageConstants.download,
               color: PrimaryColor,
               height: 30,
             ),
@@ -305,7 +307,6 @@ class StatementPage extends StatelessWidget {
                 ],
               ),
             ),
-            getDownloadButton(item: item, controller: controller),
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -331,6 +332,7 @@ class StatementPage extends StatelessWidget {
                       color: SubTextColor),
                   textAlign: TextAlign.end,
                 ),
+                getDownloadButton(item: item, controller: controller),
               ],
             ),
           ],
