@@ -5,6 +5,7 @@ import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/dynamic_response_payload.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
+import 'package:agentapp/services/receipt_service.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/date_time_util.dart';
 import 'package:agentapp/util/dimensions.dart';
@@ -66,19 +67,17 @@ class TrnsSubmitScreen extends StatelessWidget {
       return getMerchantPaymentTransactionSummary(controller);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.NESCOPrepaid.index)) {
-      return getNESCOPrePaidSummary(controller);
+      return getNESCOPrePaidSummary(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.NESCOPostpaid.index)) {
-      return getNESCOPostPaidSummary(controller);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
-        TrnsType.NESCOPostpaid.index)) {
-      return getNESCOPostPaidSummary(controller);
+      return getNESCOPostPaidSummary(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']) ==
             TrnsType.WASADE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.KGDCL.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       return getEkPaySummary(controller, payload);
@@ -138,6 +137,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.KGDCL.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       return getTransactionInfoCells(controller, payload);
@@ -668,7 +668,11 @@ class TrnsSubmitScreen extends StatelessWidget {
                           Get.toNamed(RouteHelper.getReceiptDetailsRoute(),
                               arguments: [
                                 {"transactionId": payload['trxId']},
-                                {"transactionType": "SchoolPayment"}
+                                {
+                                  "transactionType":
+                                      ReceiptService.getServiceCode(
+                                          ServiceType.School_Payment)
+                                }
                               ]);
                         },
                         style: ButtonStyle(
@@ -969,44 +973,144 @@ class TrnsSubmitScreen extends StatelessWidget {
     );
   }
 
-  Widget getNESCOPrePaidSummary(TrnsController controller) {
-    // String billingDate =
-    //     "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
+  Widget getNESCOPrePaidSummary(TrnsController controller, dynamic payload) {
+    return Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          /// Details
+          Expanded(
+            flex: 1,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "to".tr + ": " + "NESCO_Prepaid".tr,
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                      color: PrimaryColor),
+                ),
+                Text(
+                  "meter_no".tr +
+                      ": ${controller.customerNumberController.text ?? ""}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+              ],
+            ),
+          ),
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          "To: NESCO (Prepaid)",
-          style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
-        ),
-        Text(
-          "meter_no".tr + ": ${controller.customerNumberController.text ?? ""}",
-          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-        ),
-      ],
-    );
+          /// Button
+          payload != null && payload.containsKey('trxId')
+              ? Container(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      ElevatedButton(
+                        child: Text(
+                          'download_receipt'.tr.toUpperCase(),
+                          style: TextStyle(
+                              fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
+                        ),
+                        onPressed: () {
+                          Get.toNamed(RouteHelper.getReceiptDetailsRoute(),
+                              arguments: [
+                                {"transactionId": payload['trxId']},
+                                {
+                                  "transactionType":
+                                      ReceiptService.getServiceCode(
+                                          ServiceType.NESCO_PREPAID)
+                                }
+                              ]);
+                        },
+                        style: ButtonStyle(
+                          padding: MaterialStateProperty.all(
+                              EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
+                          backgroundColor: MaterialStateColor.resolveWith(
+                              (states) => PrimaryColor),
+                          shape:
+                              MaterialStateProperty.all<RoundedRectangleBorder>(
+                            RoundedRectangleBorder(
+                              borderRadius: BorderRadiusSmall,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              : SizedBox.shrink(),
+        ]);
   }
 
-  Widget getNESCOPostPaidSummary(TrnsController controller) {
-    // String billingDate =
-    //     "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
+  Widget getNESCOPostPaidSummary(TrnsController controller, dynamic payload) {
+    return Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          /// Details
+          Expanded(
+            flex: 1,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "to".tr + ": " + "NESCO_Postpaid".tr,
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                      color: PrimaryColor),
+                ),
+                Text(
+                  "meter_no".tr +
+                      ": ${controller.customerNumberController.text ?? ""}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+              ],
+            ),
+          ),
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          "To: NESCO (Postpaid)",
-          style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
-        ),
-        Text(
-          "bill_number".tr + ": ${controller.customerNumberController.text}",
-          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-        ),
-      ],
-    );
+          /// Button
+          payload != null && payload.containsKey('trxId')
+              ? Container(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      ElevatedButton(
+                        child: Text(
+                          'download_receipt'.tr.toUpperCase(),
+                          style: TextStyle(
+                              fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
+                        ),
+                        onPressed: () {
+                          Get.toNamed(RouteHelper.getReceiptDetailsRoute(),
+                              arguments: [
+                                {"transactionId": payload['trxId']},
+                                {
+                                  "transactionType":
+                                      ReceiptService.getServiceCode(
+                                          ServiceType.NESCO_POSTPAID)
+                                }
+                              ]);
+                        },
+                        style: ButtonStyle(
+                          padding: MaterialStateProperty.all(
+                              EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
+                          backgroundColor: MaterialStateColor.resolveWith(
+                              (states) => PrimaryColor),
+                          shape:
+                              MaterialStateProperty.all<RoundedRectangleBorder>(
+                            RoundedRectangleBorder(
+                              borderRadius: BorderRadiusSmall,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              : SizedBox.shrink(),
+        ]);
   }
 
   Widget getB2bRefundSummary(TrnsController controller) {
@@ -1194,6 +1298,8 @@ class TrnsSubmitScreen extends StatelessWidget {
                       TrnsType.WZPDCE.index) ||
                   (int.parse(Get.parameters['trnsType']) ==
                       TrnsType.JALGE.index) ||
+                  (int.parse(Get.parameters['trnsType']) ==
+                      TrnsType.KGDCL.index) ||
                   (int.parse(Get.parameters['trnsType']) ==
                       TrnsType.PASGE.index)) ...[
                 Text(
@@ -1389,6 +1495,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         Get.parameters['trnsType'] == TrnsType.BAKHRE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.WZPDCE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.JALGE.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.KGDCL.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.PASGE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.LNTXE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.BPDBPR.index.toString()))
@@ -1486,6 +1593,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         Get.parameters['trnsType'] == TrnsType.BAKHRE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.WZPDCE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.JALGE.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.KGDCL.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.PASGE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.LNTXE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.BPDBPR.index.toString()))

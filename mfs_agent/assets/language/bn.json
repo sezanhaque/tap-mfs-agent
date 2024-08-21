@@ -351,7 +351,9 @@
   "types_of_payment": "Types of payment",
   "invalid_nid_number": "এনআইডি নাম্বারটি সঠিক নয়",
   "invalid_dpdc_details": "ডিপিডিসি বিল নাম্বারটি সঠিক নয়",
-
+  
+  "NESCO_Prepaid": "নেসকো প্রি-পেইড",
+  "NESCO_Postpaid": "নেসকো পোস্ট পেইড",
   "BPDB_Prepaid": "বিপিডিবি প্রিপেইড",
   "DPDC_Prepaid": "ডিপিডিসি (প্রিপেইড)",
   "LNTXE": "ভূমি উন্নয়ন কর",
@@ -361,6 +363,7 @@
   "WZPDCE": "ওয়েস্ট জোন পোস্ট পেইড",
   "PASGE": "পশ্চিমাঞ্চল গ্যাস",
   "JALGE": "জালালাবাদ গ্যাস",
+  "KGDCL": "কর্ণফুলী গ্যাস",
   "WI": "ওয়াদা ইনসিওর",
   "health_life": "স্বাস্থ্য ও জীবন",
   "policy_claim": "পলিসি ক্লেইম",

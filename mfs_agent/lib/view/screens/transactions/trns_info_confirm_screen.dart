@@ -81,6 +81,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.KGDCL.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       contents = companyHeaderInfo(controller);
@@ -176,32 +177,13 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     );
   }
 
+  /// Generate Dynamic Billing Info List from api payload.
   List<Widget> generateDynamicWidgets(List<Payload> payload) {
     return payload
         .where((item) => item.key != "hasCustomAmount")
-        .map<Widget>((item) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8.0),
-        child: Row(
-          children: [
-            Expanded(
-              flex: 1,
-              child: Text(
-                item.label,
-                style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-              ),
-            ),
-            Expanded(
-              flex: 1,
-              child: Text(
-                ": " + item.value,
-                style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-              ),
-            ),
-          ],
-        ),
-      );
-    }).toList();
+        .map<Widget>(
+            (item) => billingInfoList(key: item.label, value: item.value))
+        .toList();
   }
 
   /// Function to populate dynamic widget from api response
@@ -605,6 +587,67 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     ];
   }
 
+  /// Widget to render Billing Info of a transaction using key, value pair.
+  ///
+  /// Ex: Account Number : 123456
+  ///
+  /// Here, Account Number is the key, 123456 is the value.
+  Widget billingInfoList({@required String key, @required String value}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            flex: 1,
+            child: Text(
+              key ?? "",
+              style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+            ),
+          ),
+          Expanded(
+            flex: 1,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  ": ",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Expanded(
+                    child: Text(
+                  value ?? "",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ))
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Billing Info for Karnaphuli Gas Summary.
+  List<Widget> KGDCLSummary(TrnsController controller) {
+    return [
+      billingInfoList(
+          key: "account_number".tr,
+          value: controller.customerNumberController.text),
+      billingInfoList(
+          key: "mobile_number".tr,
+          value: controller.ekPayMobileNumberController.text),
+      if (controller.customerName != null && controller.customerName != '')
+        billingInfoList(
+            key: "customer_name".tr, value: controller.customerName),
+      if (controller.ekPayDueDate != null && controller.ekPayDueDate != '')
+        billingInfoList(key: "due_date".tr, value: controller.ekPayDueDate),
+      billingInfoList(
+          key: "total".tr, value: controller.amountTextController.text),
+    ];
+  }
+
   /// Billing Info for Pacschimanchal Gas (PASGE) Summary
   List<Widget> PASGESummary(TrnsController controller) {
     return [
@@ -685,6 +728,9 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                 else if (int.parse(Get.parameters['trnsType']) ==
                     TrnsType.JALGE.index)
                   ...JALGESummary(controller)
+                else if (int.parse(Get.parameters['trnsType']) ==
+                    TrnsType.KGDCL.index)
+                  ...KGDCLSummary(controller)
                 else if (int.parse(Get.parameters['trnsType']) ==
                     TrnsType.PASGE.index)
                   ...PASGESummary(controller)
@@ -906,6 +952,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.KGDCL.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       print(int.parse(Get.parameters['trnsType']));
@@ -995,6 +1042,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
             int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index ||
             int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {

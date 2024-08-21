@@ -1,12 +1,12 @@
 enum ServiceType {
-  SchoolPayment,
+  School_Payment,
 
   // EkPay Service: Start
 
-  DhakaWASA,
-  KhulnaWASA,
+  DHAKA_WASA,
+  KHULNA_WASA,
   BAKHRE,
-  WestZonePostpaid,
+  WEST_ZONE_POSTPAID,
   PASGE,
   LNTXE,
   JALGE,
@@ -16,6 +16,12 @@ enum ServiceType {
   NSDA,
 
   // EkPay Service: End
+
+  // NESCO Electricity Bill: Start
+  NESCO_PREPAID,
+  NESCO_POSTPAID,
+  NESWS
+  // NESCO Electricity Bill: End
 }
 
 extension ParseToString on ServiceType {
@@ -29,14 +35,14 @@ extension ParseToString on ServiceType {
 class ReceiptService {
   /// Map of services with enum as the key and String service code as the value.
   static final Map<ServiceType, String> _services = {
-    ServiceType.SchoolPayment: "School Payment",
+    ServiceType.School_Payment: "Bill Pay",
 
     // EkPay Service: Start
 
-    ServiceType.DhakaWASA: "Dhaka WASA",
-    ServiceType.KhulnaWASA: "Khulna WASA",
+    ServiceType.DHAKA_WASA: "Dhaka WASA",
+    ServiceType.KHULNA_WASA: "Khulna WASA",
     ServiceType.BAKHRE: "BAKHRE",
-    ServiceType.WestZonePostpaid: "West Zone Postpaid",
+    ServiceType.WEST_ZONE_POSTPAID: "West Zone Postpaid",
     ServiceType.PASGE: "PASGE",
     ServiceType.LNTXE: "LNTXE",
     ServiceType.JALGE: "JALGE",
@@ -46,6 +52,14 @@ class ReceiptService {
     ServiceType.NSDA: "NSDA",
 
     // EkPay Service: End
+
+    // NESCO Electricity Bill: Start
+
+    ServiceType.NESCO_PREPAID: "NESPR",
+    ServiceType.NESCO_POSTPAID: "NESCO",
+    ServiceType.NESWS: "NESWS",
+
+    // NESCO Electricity Bill: End
   };
 
   /// Method to check if a service Key is implemented.

@@ -861,7 +861,8 @@ class TrnsRepo {
     }
 
     /// If Transaction type is Jalalabad Gas (JALGE)
-    else if (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) {
+    else if (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index ||
+        int.parse(Get.parameters['trnsType']) == TrnsType.KGDCL.index) {
       body = {
         "billerType": billerType,
         "billAccountNo": billNo,

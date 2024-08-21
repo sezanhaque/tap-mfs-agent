@@ -163,6 +163,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.KGDCL.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.BPDBPR.index)) {
@@ -458,7 +459,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           //     },
           //   )
           // ],
-          
+
           /// Commented these codes for temporary use of ACC School Payment: End
 
           SpaceVerticalMedium(),
@@ -1575,6 +1576,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           if (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index ||
               int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index ||
               int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index ||
+              int.parse(Get.parameters['trnsType']) == TrnsType.KGDCL.index ||
               int.parse(Get.parameters['trnsType']) ==
                   TrnsType.PASGE.index) ...[
             ShadowedTextField(
@@ -1660,12 +1662,18 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
 
           SpaceVerticalMedium(),
 
-          /// If TrnsType is Bakhrabad Gas (BAKHRE) /
-          /// Jalalabad Gas (JALGE) / Pacschimanchal Gas (PASGE)
+          /// If TrnsType is 
+          /// 
+          /// Bakhrabad Gas (BAKHRE) /
+          /// Jalalabad Gas (JALGE) /
+          /// Pacschimanchal Gas (PASGE) / 
+          /// Karnaphuli Gas (KGDCL)
+          /// 
           /// then show Mobile Number text field
           if ((int.parse(Get.parameters['trnsType']) ==
                   TrnsType.BAKHRE.index) ||
               (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
+              (int.parse(Get.parameters['trnsType']) == TrnsType.KGDCL.index) ||
               (int.parse(Get.parameters['trnsType']) ==
                   TrnsType.PASGE.index)) ...[
             ShadowedTextField(
@@ -1703,7 +1711,12 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           ] else
             SizedBox.shrink(),
 
-          /// If TrnsType is West Zone Post Paid (WZPDCE) / Bakhrabad Gas (BAKHRE) then show Bill Type field
+          /// If TrnsType is 
+          /// 
+          /// West Zone Post Paid (WZPDCE) / 
+          /// Bakhrabad Gas (BAKHRE) 
+          /// 
+          /// then show Bill Type field
           if (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index ||
               int.parse(Get.parameters['trnsType']) ==
                   TrnsType.BAKHRE.index) ...[
@@ -1731,8 +1744,12 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           ] else
             SizedBox.shrink(),
 
-          /// If TrnsType is Khulna WASA (WASAKE) / Bakhrabad Gas (BAKHRE) then create a medium space
-          /// Bill Type / Meter Type Field
+          /// If TrnsType is 
+          /// 
+          /// Khulna WASA (WASAKE) / 
+          /// Bakhrabad Gas (BAKHRE) 
+          /// 
+          /// then create a medium space Bill Type / Meter Type Field
           if (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index ||
               int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index)
             SpaceVerticalMedium(),
@@ -1946,6 +1963,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.KGDCL.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       return EkPayFormFields(controller, context);
@@ -1997,6 +2015,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       } else if (int.parse(Get.parameters['trnsType']) ==
           TrnsType.LNTXE.index) {
         controller.selectedEkPayBillerType = "LNTXE";
+      } else if (int.parse(Get.parameters['trnsType']) ==
+          TrnsType.KGDCL.index) {
+        controller.selectedEkPayBillerType = "KGDCL";
       } else if (int.parse(Get.parameters['trnsType']) ==
           TrnsType.BPDBPR.index) {
         controller.selectedEkPayBillerType = "BPDBPR";

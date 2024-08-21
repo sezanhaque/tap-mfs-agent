@@ -26,7 +26,8 @@ List<String> ImplementedBills = [
   "JALGE",
   "PASGE",
   "LNTXE",
-  "BPDBPR"
+  "BPDBPR",
+  "KGDCL"
 ];
 
 List<String> implementedPDFStatement = [

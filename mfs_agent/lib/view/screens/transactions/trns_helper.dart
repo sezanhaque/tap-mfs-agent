@@ -25,6 +25,7 @@ enum TrnsType {
   WZPDCE,
   BPDBPR,
   DPDCPrePaid,
+  KGDCL
 }
 
 enum BillUserType { Self, Other }
