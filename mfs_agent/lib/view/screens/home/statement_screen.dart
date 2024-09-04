@@ -13,6 +13,7 @@ import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/custom_button.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
+import 'package:agentapp/view/commonComponents/custom_download_button.dart';
 import 'package:agentapp/view/commonComponents/custom_raised_button.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/svg_icon.dart';
@@ -177,55 +178,31 @@ class StatementPage extends StatelessWidget {
     /// Check if the transactionType is in implementedPDFStatement
     /// is so then there will be the PDF Download button
     if (implementedPDFStatement.contains(item.transactionType)) {
-      return SizedBox(
-        child: IconButton(
-            padding: EdgeInsets.zero,
-            constraints: BoxConstraints(),
-            icon: SvgIcon(
-              iconpath: ImageConstants.download,
-              color: PrimaryColor,
-              height: 30,
-            ),
-            onPressed: () {
-              onPDFDownloadButtonPressed(item: item, controller: controller);
-            }),
-      );
+      return CustomDownloadButton(
+          text: 'download_receipt'.tr.toUpperCase(),
+          onPressed: () {
+            onPDFDownloadButtonPressed(item: item, controller: controller);
+          });
     } else if (checkReceiptConfigData(transactionType: item.transactionType)) {
-      return SizedBox(
-        child: IconButton(
-            padding: EdgeInsets.zero,
-            constraints: BoxConstraints(),
-            icon: SvgIcon(
-              iconpath: ImageConstants.download,
-              color: PrimaryColor,
-              height: 30,
-            ),
-            onPressed: () {
-              controller.StatementReceipt(
-                  that: this, code: item.transactionType, txCode: item.txCode);
-            }),
-      );
+      return CustomDownloadButton(
+          text: 'download_receipt'.tr.toUpperCase(),
+          onPressed: () {
+            controller.StatementReceipt(
+                that: this, code: item.transactionType, txCode: item.txCode);
+          });
     }
 
     /// For Dynamic Receipt
     /// Check if transactionType is in Receipt Service
     else if (ReceiptService.isServiceValueImplemented(item.transactionType)) {
-      return SizedBox(
-        child: IconButton(
-            padding: EdgeInsets.zero,
-            constraints: BoxConstraints(),
-            icon: SvgIcon(
-              iconpath: ImageConstants.download,
-              color: PrimaryColor,
-              height: 30,
-            ),
-            onPressed: () {
-              Get.toNamed(RouteHelper.getReceiptDetailsRoute(), arguments: [
-                {"transactionId": item.txCode},
-                {"transactionType": item.transactionType}
-              ]);
-            }),
-      );
+      return CustomDownloadButton(
+          text: 'download_receipt'.tr.toUpperCase(),
+          onPressed: () {
+            Get.toNamed(RouteHelper.getReceiptDetailsRoute(), arguments: [
+              {"transactionId": item.txCode},
+              {"transactionType": item.transactionType}
+            ]);
+          });
     } else {
       return SizedBox.shrink();
     }
@@ -332,6 +309,7 @@ class StatementPage extends StatelessWidget {
                       color: SubTextColor),
                   textAlign: TextAlign.end,
                 ),
+                SpaceCustoom(5.0, 0.0),
                 getDownloadButton(item: item, controller: controller),
               ],
             ),
