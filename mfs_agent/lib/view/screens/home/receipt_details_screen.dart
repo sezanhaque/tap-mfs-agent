@@ -1,5 +1,3 @@
-import 'dart:io';
-import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:agentapp/controller/receipt_details_controller.dart';
@@ -14,12 +12,10 @@ import 'package:agentapp/services/image_service.dart';
 import 'package:agentapp/util/app_enums.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
-import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
-import 'package:screenshot/screenshot.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ReceiptDetailsScreen extends StatelessWidget {

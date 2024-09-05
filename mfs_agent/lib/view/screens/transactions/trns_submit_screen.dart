@@ -15,7 +15,6 @@ import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_download_button.dart';
-import 'package:agentapp/view/commonComponents/custom_raised_button.dart';
 import 'package:agentapp/view/commonComponents/info_cell.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/cupertino.dart';
@@ -625,15 +624,6 @@ class TrnsSubmitScreen extends StatelessWidget {
         "Biller Number: ${controller.recipientPhoneNumberController.text}",
         style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
       ),
-      // if (keyExistsInPayload(
-      //     payload: controller.institutePreviewPaymentModel.payload,
-      //     key: "billNumber")) ...[
-      //   Text(
-      //     "meter_no".tr +
-      //         ": ${controller.institutePreviewPaymentModel.payload[0].key ?? ""}",
-      //     style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-      //   ),
-      // ]
     ];
   }
 
@@ -645,54 +635,30 @@ class TrnsSubmitScreen extends StatelessWidget {
       children: [
         Expanded(
           flex: 1,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: institutionTextDynamicTransactionSummary(controller),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: institutionTextDynamicTransactionSummary(controller),
+            ),
           ),
         ),
 
         /// Download Receipt Button
         payload != null && payload.containsKey('trxId')
-            ? Expanded(
-                flex: 1,
-                child: Container(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      ElevatedButton(
-                        child: Text(
-                          'download_receipt'.tr.toUpperCase(),
-                          style: TextStyle(
-                              fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
-                        ),
-                        onPressed: () {
-                          Get.toNamed(RouteHelper.getReceiptDetailsRoute(),
-                              arguments: [
-                                {"transactionId": payload['trxId']},
-                                {
-                                  "transactionType":
-                                      ReceiptService.getServiceCode(
-                                          ServiceType.School_Payment)
-                                }
-                              ]);
-                        },
-                        style: ButtonStyle(
-                          padding: MaterialStateProperty.all(
-                              EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
-                          backgroundColor: MaterialStateColor.resolveWith(
-                              (states) => PrimaryColor),
-                          shape:
-                              MaterialStateProperty.all<RoundedRectangleBorder>(
-                            RoundedRectangleBorder(
-                              borderRadius: BorderRadiusSmall,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+            ? CustomDownloadButton(
+                text: 'download_receipt'.tr.toUpperCase(),
+                onPressed: () {
+                  Get.toNamed(RouteHelper.getReceiptDetailsRoute(),
+                      arguments: [
+                        {"transactionId": payload['trxId']},
+                        {
+                          "transactionType": ReceiptService.getServiceCode(
+                              ServiceType.School_Payment)
+                        }
+                      ],
+                      preventDuplicates: false);
+                },
               )
             : SizedBox.shrink(),
       ],
@@ -963,7 +929,8 @@ class TrnsSubmitScreen extends StatelessWidget {
                             "transactionType": ReceiptService.getServiceCode(
                                 ServiceType.NESCO_PREPAID)
                           }
-                        ]);
+                        ],
+                        preventDuplicates: false);
                   },
                 )
               : SizedBox.shrink(),
@@ -1011,7 +978,8 @@ class TrnsSubmitScreen extends StatelessWidget {
                             "transactionType": ReceiptService.getServiceCode(
                                 ServiceType.NESCO_POSTPAID)
                           }
-                        ]);
+                        ],
+                        preventDuplicates: false);
                   },
                 )
               : SizedBox.shrink(),
@@ -1183,18 +1151,19 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
         ),
         SpaceHorizontalSmall(),
-        // payload != null && payload.containsKey('trxId')
-        //     ?
-        CustomDownloadButton(
-          text: 'download_receipt'.tr.toUpperCase(),
-          onPressed: () {
-            Get.toNamed(RouteHelper.getReceiptDetailsRoute(), arguments: [
-              {"transactionId": payload['trxId']},
-              {"transactionType": controller.selectedEkPayBillerType}
-            ]);
-          },
-        )
-        // : SizedBox.shrink(),
+        payload != null && payload.containsKey('trxId')
+            ? CustomDownloadButton(
+                text: 'download_receipt'.tr.toUpperCase(),
+                onPressed: () {
+                  Get.toNamed(RouteHelper.getReceiptDetailsRoute(),
+                      arguments: [
+                        {"transactionId": payload['trxId']},
+                        {"transactionType": controller.selectedEkPayBillerType}
+                      ],
+                      preventDuplicates: false);
+                },
+              )
+            : SizedBox.shrink(),
       ],
     );
   }
