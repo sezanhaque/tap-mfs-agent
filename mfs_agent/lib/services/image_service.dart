@@ -72,8 +72,7 @@ class ImageService {
     }
 
     showSnackBar(
-        message: 'failed_to_capture_screenshot'.tr,
-        type: SnackbarType.Failed.index);
+        message: 'failed_to_capture_image'.tr, type: SnackbarType.Failed.index);
 
     return "";
   }
@@ -128,7 +127,7 @@ class ImageService {
       }
     } else {
       showSnackBar(
-          message: 'failed_to_capture_screenshot'.tr,
+          message: 'failed_to_capture_image'.tr,
           type: SnackbarType.Failed.index);
     }
   }
@@ -155,7 +154,7 @@ class ImageService {
         OpenFilex.open(filePath);
       }).catchError((onError) {
         showSnackBar(
-            message: 'failed_to_save_screenshot'.tr,
+            message: 'failed_to_save_image'.tr,
             type: SnackbarType.Failed.index);
       });
     }

@@ -351,7 +351,7 @@
   "types_of_payment": "Types of payment",
   "invalid_nid_number": "এনআইডি নাম্বারটি সঠিক নয়",
   "invalid_dpdc_details": "ডিপিডিসি বিল নাম্বারটি সঠিক নয়",
-  
+
   "NESCO_Prepaid": "নেসকো প্রি-পেইড",
   "NESCO_Postpaid": "নেসকো পোস্ট পেইড",
   "BPDB_Prepaid": "বিপিডিবি প্রিপেইড",
@@ -381,8 +381,8 @@
   "search_institution_name": "প্রতিষ্ঠানের নাম অনুসন্ধান করুন",
   "minimum_balance_needed": "ন্যূনতম ব্যালেন্স প্রয়োজন",
   "charge_processing_error": "চার্জ প্রক্রিয়াকরণ ব্যর্থ হয়েছে!",
-  "failed_to_capture_screenshot": "স্ক্রিনশট ক্যাপচার করতে ব্যর্থ হয়েছে।",
-  "failed_to_save_screenshot": "স্ক্রিনশট সংরক্ষণ করতে ব্যর্থ হয়েছে।",
+  "failed_to_capture_image": "ইমেজ ক্যাপচার করতে ব্যর্থ হয়েছে।",
+  "failed_to_save_image": "ইমেজ সংরক্ষণ করতে ব্যর্থ হয়েছে।",
   "failed_to_create_file": "ফাইল তৈরি করতে ব্যর্থ হয়েছে।",
 
   "version": "ভার্সন ১.০.২৮, বিল্ড ২৮"

@@ -376,8 +376,8 @@
   "account_name": "Account Name",
   "retry": "Retry",
   "data_not_found": "Data not found",
-  "failed_to_capture_screenshot": "Failed to capture screenshot.",
-  "failed_to_save_screenshot": "Failed to save screenshot.",
+  "failed_to_capture_image": "Failed to capture image.",
+  "failed_to_save_image": "Failed to save image.",
   "failed_to_create_file": "Failed to create file.",
 
   "all_institutions": "All Institutions",
