@@ -241,7 +241,7 @@ class CustomerRegImagePreviewScreen extends StatelessWidget {
         controller.apiResponseMessage = "";
       }
     } else if (AppConstants.REG_IMAGE_TYPE_CUSTOMER == imageType) {
-      bool _isSuccess = await controller.uploadCustomerPhotoWithData();
+      bool _isSuccess = await controller.submitCustomerKycReg();
       if (_isSuccess) {
         Get.offNamed(RouteHelper.getCustomerRegSecondStepCompleteRoute());
       } else {

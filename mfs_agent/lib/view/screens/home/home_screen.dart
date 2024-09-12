@@ -1,11 +1,9 @@
 import 'package:agentapp/controller/home_controller.dart';
-import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_controller.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
@@ -14,21 +12,8 @@ import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:pdf/widgets.dart' as pw;
-// class HomeScreen extends StatefulWidget {
-//   const HomeScreen({Key key}) : super(key: key);
-
-//   @override
-//   _HomeScreenState createState() => _HomeScreenState();
-// }
 
 class HomeScreen extends StatelessWidget {
-  //bool showBalance = false;
-  // generatePdf() async {
-  //   pw.Widget pdfcontent = pw.Text('content');
-  //   generateReceiptPdf(pdfcontent);
-  // }
-
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -56,17 +41,6 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
               actions: <Widget>[
-                // IconButton(
-                //   padding: EdgeInsets.zero,
-                //   icon: Icon(
-                //     Icons.notifications_none,
-                //     color: PrimaryColor,
-                //   ),
-                //   onPressed: () {
-                //     Get.toNamed(RouteHelper.getNotificationRoute());
-                //     //Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
-                //   },
-                // ),
                 IconButton(
                   padding: EdgeInsets.zero,
                   icon: Icon(
@@ -148,14 +122,6 @@ class HomeScreen extends StatelessWidget {
                                     fontHeight: 1,
                                     color: SubTextColor,
                                   )),
-                              // TitleText(
-                              //   text: homeController.showBalance.value
-                              //       ? 'আজকের উত্তোলনযোগ্য ব্যালেন্স'
-                              //       : 'ব্যালেন্স চেক করতে এখানে ট্যাপ করুন',
-                              //   fontSize: 14,
-                              //   fontHeight: 1,
-                              //   color: SubTextColor,
-                              // ),
                             ],
                           ),
                         ),
@@ -185,67 +151,6 @@ class HomeScreen extends StatelessWidget {
                       color: SubTextColor,
                     ),
                     SpaceCustoom(20.0, 0.0),
-                    // GridRow(
-                    //   text1: 'customer_registration'.tr,
-                    //   text2: 'cash_in'.tr,
-                    //   color1: GridColor1,
-                    //   color2: GridColor2,
-                    //   path1: ImageConstants.customer_reg,
-                    //   path2: ImageConstants.cashin,
-                    //   onTap1: () {
-                    //     Get.toNamed(
-                    //       RouteHelper.getCustomerRegMobileNumberRoute(),
-                    //     );
-                    //   },
-                    //   onTap2: () {
-                    //     Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
-                    //         TrnsType.CashIn.index));
-                    //   },
-                    // ),
-                    // SizedBox(
-                    //   height: 20,
-                    // ),
-                    // GridRow(
-                    //   text1: 'b2b'.tr,
-                    //   text2: 'bill_pay'.tr,
-                    //   color1: GridColor3,
-                    //   color2: GridColor4,
-                    //   path1: ImageConstants.b2b,
-                    //   path2: ImageConstants.bill_pay,
-                    //   onTap1: () {
-                    //     Get.toNamed(RouteHelper.getB2bTypesScreen());
-                    //   },
-                    //   onTap2: () {
-                    //     Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
-                    //   },
-                    //   // onTap2: () {
-                    //   //   showMessageDialog(
-                    //   //       isError: false,
-                    //   //       bodyContent: Column(
-                    //   //         children: [
-                    //   //           Text(
-                    //   //             'not_available'.tr,
-                    //   //           ),
-                    //   //           Text('coming_soon'.tr, style: robotoMedium)
-                    //   //         ],
-                    //   //       ),
-                    //   //       footerContent: Text(
-                    //   //         'back'.tr,
-                    //   //         style: TextStyle(
-                    //   //             fontSize: Dimensions.FONT_SIZE_LARGE,
-                    //   //             color: BtnTextColor),
-                    //   //       ),
-                    //   //       footerBgColor: PrimaryColor,
-                    //   //       bodyIcon: "assets/icons/ic_coming_soon.svg",
-                    //   //       footerWidgetOnTap: () {
-                    //   //         Get.back();
-                    //   //       });
-                    //   // },
-                    // ),
-                    // SizedBox(
-                    //   height: 20,
-                    // ),
-
                     Padding(
                       padding: EdgeInsets.only(
                           left: HomeLeftPadding, right: HomeRightPadding),
@@ -258,11 +163,6 @@ class HomeScreen extends StatelessWidget {
                               Get.toNamed(
                                 RouteHelper.getCustomerRegMobileNumberRoute(),
                               );
-                              // Get.offNamed(
-                              //   RouteHelper.getCustomerRegNidCameraRoute(
-                              //     AppConstants.REG_IMAGE_TYPE_NID_FRONT,
-                              //   ),
-                              // );
                             },
                             child: GridCardUnit(
                               cardWidth: (SizeConfig.screenWidth - 97) / 2,
@@ -330,9 +230,7 @@ class HomeScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-
                     SpaceVerticalMedium(),
-
                     Padding(
                       padding: EdgeInsets.only(
                           left: HomeLeftPadding, right: HomeRightPadding),
@@ -358,27 +256,6 @@ class HomeScreen extends StatelessWidget {
                             onTap: () {
                               Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
                                   TrnsType.MerchantPayment.index));
-                              // showMessageDialog(
-                              //     isError: false,
-                              //     bodyContent: Column(
-                              //       children: [
-                              //         Text('not_available'.tr,
-                              //             style: RichTextNormaStyle),
-                              //         Text('coming_soon'.tr,
-                              //             style: RichTextBoldStyle)
-                              //       ],
-                              //     ),
-                              //     footerContent: Text(
-                              //       'back'.tr,
-                              //       style: TextStyle(
-                              //           fontSize: Dimensions.FONT_SIZE_LARGE,
-                              //           color: BtnTextColor),
-                              //     ),
-                              //     footerBgColor: PrimaryColor,
-                              //     bodyIcon: "assets/icons/ic_coming_soon.svg",
-                              //     footerWidgetOnTap: () {
-                              //       Get.back();
-                              //     });
                             },
                             child: GridCardUnit(
                               cardWidth: (SizeConfig.screenWidth - 97) / 2,
@@ -392,44 +269,6 @@ class HomeScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-
-                    // Container(
-                    //   height: .2,
-                    //   color: SubTextColor,
-                    // ),
-                    // SizedBox(
-                    //   height: 20,
-                    // ),
-                    // Row(
-                    //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    //   crossAxisAlignment: CrossAxisAlignment.start,
-                    //   children: [
-                    //     SmallerGridUnit(
-                    //       text: 'ফান্ড ট্রান্সফার',
-                    //       color: GridColor5,
-                    //       path: ImageConstants.fundtransfer,
-                    //       onTap: () {
-                    //         //todo add click listener
-                    //       },
-                    //     ),
-                    //     SmallerGridUnit(
-                    //       text: 'টপ আপ',
-                    //       color: GridColor6,
-                    //       path: ImageConstants.topup,
-                    //       onTap: () {
-                    //         //todo add click listener
-                    //       },
-                    //     ),
-                    //     SmallerGridUnit(
-                    //       text: 'অ্যাড মানি',
-                    //       color: GridColor7,
-                    //       path: ImageConstants.add_money,
-                    //       onTap: () {
-                    //         //todo add click listener
-                    //       },
-                    //     ),
-                    //],
-                    //),
                   ],
                 ),
               ),

@@ -1,4 +1,5 @@
 import 'package:agentapp/controller/customer_onboarding_controller.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
@@ -59,7 +60,7 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                           hintText: 'first_name'.tr,
                           inputFormatters: <TextInputFormatter>[
                             FilteringTextInputFormatter.allow(
-                                RegExp(r'[a-zA-Z.]')),
+                                RegExp(nameRegexPattern)),
                           ],
                           keyboardType: TextInputType.name,
                           onChange: (value) {
@@ -73,7 +74,7 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                           hintText: 'last_name'.tr,
                           inputFormatters: <TextInputFormatter>[
                             FilteringTextInputFormatter.allow(
-                                RegExp(r'[a-zA-Z.]')),
+                                RegExp(nameRegexPattern)),
                           ],
                           keyboardType: TextInputType.name,
                           onChange: (value) {

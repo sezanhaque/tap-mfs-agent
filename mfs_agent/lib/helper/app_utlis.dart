@@ -2711,6 +2711,13 @@ RegExp convertToFlutterRegExp(String pattern) {
   return RegExp(pattern);
 }
 
+/// Name Regex Pattern.
+/// 
+/// It will allow word, letters, spaces, Period(.)
+/// 
+/// Ex: Mr. John Doe
+String nameRegexPattern = r'^[a-zA-Z .]+$';
+
 /// Function to convert an enum value to string.
 ///
 /// Ex: FIELD_TYPES.text will return 'text'.
