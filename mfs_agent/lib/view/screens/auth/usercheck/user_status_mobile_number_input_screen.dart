@@ -59,9 +59,9 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
         resizeToAvoidBottomInset: true,
         body: Container(
           child: GetBuilder<UserStatusController>(initState: (_) async {
-            if (!await checkSimState()) {
-              showModalErrorMessage("Sim not present or ready!");
-            }
+            // if (!await checkSimState()) {
+            //   showModalErrorMessage("Sim not present or ready!");
+            // }
           }, builder: (userStatusController) {
             return Padding(
               padding: EdgeInsets.only(

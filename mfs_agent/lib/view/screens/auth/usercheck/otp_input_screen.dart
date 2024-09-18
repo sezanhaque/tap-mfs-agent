@@ -365,20 +365,30 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                       padding: EdgeInsets.only(
                           bottom: SizeConfig.screenHeight * FooterTextPadding),
                       child: !userStatusController.isLoading
-                          ? checkFieldsDisabled()
-                              ? FooterButton(
-                                  title: 'next'.tr,
-                                  onPress:
-                                      userStatusController.otp.value != null &&
-                                              userStatusController
-                                                      .otp.value.length ==
-                                                  6
-                                          ? () {
-                                              onOtpSubmit();
-                                            }
-                                          : null,
-                                )
-                              : SizedBox()
+                          ?
+                          // checkFieldsDisabled()
+                          //     ? FooterButton(
+                          //         title: 'next'.tr,
+                          //         onPress:
+                          //             userStatusController.otp.value != null &&
+                          //                     userStatusController
+                          //                             .otp.value.length ==
+                          //                         6
+                          //                 ? () {
+                          //                     onOtpSubmit();
+                          //                   }
+                          //                 : null,
+                          //       )
+                          //     : SizedBox()
+                          FooterButton(
+                              title: 'next'.tr,
+                              onPress: userStatusController.otp.value != null &&
+                                      userStatusController.otp.value.length == 6
+                                  ? () {
+                                      onOtpSubmit();
+                                    }
+                                  : null,
+                            )
                           : Center(child: CircularProgressIndicator()),
                     ),
                   ],
