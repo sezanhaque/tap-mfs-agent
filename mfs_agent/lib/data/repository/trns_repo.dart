@@ -557,6 +557,7 @@ class TrnsRepo {
     );
   }
 
+  /// This function is deprecated for api endpoint
   Future<Response> getBillInstitutions() async {
     String? token = sharedPreferences.getString(AppConstants.TOKEN);
     String phoneNumber =
@@ -565,6 +566,52 @@ class TrnsRepo {
       AppConstants.GET_INSTITUTIONS,
       headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'},
     );
+  }
+
+  /// Get Institute Fee Charge.
+  Future<Response> getInstitutionFeeCharge(
+      {String toUserNumber, String transactionType, double amount}) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+
+    var body = {
+      "fromUserNumber": phonenumber,
+      "toUserNumber": toUserNumber,
+      "transactionType": transactionType,
+      "amount": amount
+    };
+
+    print(body);
+
+    return await apiClient.postData(
+        AppConstants.GET_INSTITUTION_FEE_CHARGE, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
+  /// Submit Dynamic Institution Payment
+  Future<Response> dynamicInstitutionPaymentSubmit({
+    String amount,
+    String transactionId,
+    String pin,
+  }) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+
+    var body = {
+      "amount": amount,
+      "transactionId": transactionId,
+      "pin": pin,
+    };
+
+    return await apiClient
+        .postData(AppConstants.SUBMIT_INSTITUTE_PAYMENT, body, headers: {
+      "msisdn": phonenumber,
+      'Authorization': 'Bearer $token',
+      "requestTime": DateTime.now().toString(),
+      'Content-Type': 'application/json'
+    });
   }
 
   Future<Response> getUtilities() async {
@@ -721,15 +768,18 @@ class TrnsRepo {
   }
 
   Future<Response> fetchBPDBBill(
-      {String? meterNumber, String? billAmount, required String notificationNumber}) async {
-    String? token = sharedPreferences.getString(AppConstants.TOKEN);
+      {String meterNumber,
+      String billAmount,
+      String notificationNumber}) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!;
 
     var body = {
       "meterNumber": meterNumber,
       "billAmount": billAmount,
-      "notificationNumber": notificationNumber.isEmpty ? phonenumber : notificationNumber,
+      "notificationNumber":
+          notificationNumber.isEmpty ? phonenumber : notificationNumber,
     };
 
     return await apiClient.postData(AppConstants.BPDBPRFetch, body, headers: {
@@ -808,7 +858,8 @@ class TrnsRepo {
     }
 
     /// If Transaction type is Jalalabad Gas (JALGE)
-    else if (int.parse(Get.parameters['trnsType']!) == TrnsType.JALGE.index) {
+    else if (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index ||
+        int.parse(Get.parameters['trnsType']) == TrnsType.KGDCL.index) {
       body = {
         "billerType": billerType,
         "billAccountNo": billNo,

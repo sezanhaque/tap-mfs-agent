@@ -15,6 +15,7 @@ import 'package:agentapp/data/repository/trns_repo.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/models/institute/Institute_Preview_Payment_Model.dart';
 import 'package:agentapp/models/bpdb_prepaid_fetch_model.dart';
 import 'package:agentapp/models/companyModel.dart';
 import 'package:agentapp/models/dpdc_fetch_model.dart';
@@ -61,8 +62,11 @@ class TrnsController extends GetxController implements GetxService {
   BPDBPRFetchModel? bpdbprFetchModel;
   REBPostpaidReceiptModel? _rebPostpaidReceiptModel;
   List<UtilityModel> utilities = [];
-  UtilityModel? selectedUtility;
-  CompanyModel? selectedCompany;
+  UtilityModel selectedUtility;
+  CompanyModel selectedCompany;
+
+  InstitutePreviewPaymentModel institutePreviewPaymentModel;
+
   String institutionBillMonth = "";
   Map<String, String> billMonths = {};
   int? noOfMonths;
@@ -236,6 +240,7 @@ class TrnsController extends GetxController implements GetxService {
     rebpostpaidfetchmodal = null;
     bpdbprFetchModel = null;
     _rebPostpaidReceiptModel = null;
+    institutePreviewPaymentModel = null;
     // _rebServices = [];
   }
   //
@@ -316,7 +321,10 @@ class TrnsController extends GetxController implements GetxService {
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.JALGE.index)) {
       transactionType = "JALGE";
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.KGDCL.index)) {
+      transactionType = "KGDCL";
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.PASGE.index)) {
       transactionType = "PASGE";
     } else if ((int.parse(Get.parameters['trnsType']!) ==
@@ -346,10 +354,8 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
-  fetchCompanies(int trnsType) {
-    if (trnsType == TrnsType.Institution.index) {
-      return fetchInstitutions();
-    } else if (trnsType == TrnsType.Insurance.index) {
+  Future fetchCompanies(int trnsType) async {
+    if (trnsType == TrnsType.Insurance.index) {
       return fetchInsuranceCompanies();
     } else if (trnsType == TrnsType.Utilities.index) {
       return fetchUtilities();
@@ -371,39 +377,187 @@ class TrnsController extends GetxController implements GetxService {
     return utilities;
   }
 
-  Future<List<CompanyModel>> fetchInstitutions() async {
+  /// Function to decide what should according to institution flow.
+  ///
+  /// If isCustomAmount is true then we will redirect user to Amount Input Screen.
+  ///
+  /// Else we will fetch current balance, sufficient balance and
+  /// then redirect user to submit screen.
+  ///
+  /// It will be called for all flow 1, 2, 3 type of institution.
+  Future<void> instituteFlowDirection({String code}) async {
     if (!isLoading) {
       isLoading = true;
       update();
     }
-    Response response = await trnsRepo.getBillInstitutions();
-    if (response.statusCode == 200) {
-      companies = response.body != null
-          ? List<CompanyModel>.from(
-              response.body.map((e) => CompanyModel.fromJson(e)).toList())
-          : [];
-      foundCompanies = companies;
-    } else {
-      showMessageDialog(
-          isError: true,
-          isDismissible: true,
-          onClose: () {},
-          bodyContent:
-              Text(response.body['message'], textAlign: TextAlign.center),
-          footerContent: Text(
-            'back'.tr,
-            style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-          ),
-          footerBgColor: ErrorColor,
-          footerWidgetOnTap: () {
-            Get.back();
-            Get.back();
-          });
+
+    /// For flow 3 where isCustomAmount is true
+    /// so, user can input custom bill amount
+    /// then go to amount input screen
+    if (institutePreviewPaymentModel.isCustomAmount) {
+      Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+          int.parse(Get.parameters['trnsType'])));
     }
+
+    /// Else fetch current balance for flow 1, 2
+    /// where bill amount is fixed from api response.
+    else {
+      Response response = await fetchCurrentBalance();
+
+      if (response.statusCode == 200) {
+        setBalanceFromResponse(response);
+
+        /// Check if user has sufficient balance
+        if (institutePreviewPaymentModel.totalAmount > walletBalance) {
+          showSnackBar(
+              message: 'minimum_balance_needed'.tr +
+                  ' ৳${institutePreviewPaymentModel.totalAmount}.',
+              type: SnackbarType.Failed.index);
+        } else {
+          Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+              int.parse(Get.parameters['trnsType'])));
+        }
+      } else {
+        showSnackBar(
+            message: getResponseMessage(response),
+            type: SnackbarType.Failed.index);
+      }
+    }
+
     isLoading = false;
     update();
-    return foundCompanies;
+  }
+
+  /// Fetch Institution Fees & Charges for custom amount input.
+  Future<void> fetchInstitutionFeesForAmountInput({String code}) async {
+    if (!isLoading) {
+      isLoading = true;
+      update();
+    }
+
+    Response response = await fetchInstituteFee(code: code);
+
+    if (response.statusCode == 200) {
+      institutePreviewPaymentModel.chargeAmount = response.body["chargeAmount"];
+
+      institutePreviewPaymentModel.totalAmount =
+          double.parse(amountTextController.text) +
+              double.parse(institutePreviewPaymentModel.chargeAmount);
+
+      if (institutePreviewPaymentModel.totalAmount > walletBalance) {
+        showSnackBar(
+            message: 'minimum_balance_needed'.tr +
+                ' ৳${institutePreviewPaymentModel.totalAmount}.',
+            type: SnackbarType.Failed.index);
+      } else {
+        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+            int.parse(Get.parameters['trnsType'])));
+      }
+    } else {
+      showSnackBar(
+          message: (response?.body['message'] != null &&
+                  response?.body['message'] != "")
+              ? response.body['message']
+              : "charge_processing_error".tr,
+          type: SnackbarType.Failed.index);
+    }
+
+    isLoading = false;
+    update();
+  }
+
+  /// Fetch Institute Fee & Charge.
+  Future<Response> fetchInstituteFee({String code}) async {
+    String billAmount = institutePreviewPaymentModel.isCustomAmount
+        ? amountTextController.text
+        : institutePreviewPaymentModel.billAmount;
+
+    Response response = await trnsRepo.getInstitutionFeeCharge(
+        toUserNumber: recipientPhoneNumberController.text,
+        transactionType: code,
+        amount: double.parse(billAmount));
+
+    if (response.statusCode == 200 &&
+        (response?.body["chargeAmount"] != null ||
+            response?.body["chargeAmount"] != "")) {
+      return new Response(
+          body: {"chargeAmount": response?.body["chargeAmount"]},
+          statusText: "success",
+          statusCode: 200);
+    }
+
+    String message =
+        (response?.body['message'] != null && response?.body['message'] != "")
+            ? response.body['message']
+            : "charge_processing_error".tr;
+
+    return new Response(
+        body: {"message": message}, statusText: "failed", statusCode: 400);
+  }
+
+  /// Function to submit Dynamic Institute Payment.
+  void dynamicInstitutionFeeSubmit(TrnsSubmitScreen that) async {
+    that.getProcessingDialog();
+    update();
+
+    await trnsRepo
+        .dynamicInstitutionPaymentSubmit(
+            amount: institutePreviewPaymentModel.isCustomAmount
+                ? amountTextController.text
+                : institutePreviewPaymentModel.billAmount,
+            transactionId: institutePreviewPaymentModel.response.transactionId,
+            pin: base64.encode(utf8.encode(that.pinCodeController.text)))
+        .then((Response response) async {
+      if (response.statusCode == 200) {
+        var payload = {
+          'trxId': response.body['transactionId'] != null
+              ? response.body['transactionId']
+              : getTrxID(response.body['message'].toString()),
+          'charge': institutePreviewPaymentModel.chargeAmount,
+          'message': response.body['message']
+        };
+
+        await fetchBalance();
+        Get.back();
+        that.getSuccessDialog(this, payload);
+      } else if (response.statusCode == 400) {
+        Get.back();
+        that.getErrorDialog(this, response.body['message']);
+      } else {
+        Get.back();
+        that.getErrorDialog(this, 'something_went_wrong'.tr);
+      }
+    }).catchError((onError) {
+      Get.back();
+      that.getErrorDialog(this, 'something_went_wrong'.tr);
+    });
+
+    _isLoading = false;
+    update();
+  }
+
+  /// get Response Message from list of responses
+  /// If we find any message from a list then return
+  /// the first message
+  String getMessagesFromListResponse(List<Response> responses,
+      {String key = 'message'}) {
+    responses.forEach((response) {
+      if (response.body[key] != null || response.body[key] != "")
+        return response.body[key];
+      else if (response.body[key] != null || response.body[key] != "")
+        return response.body[key];
+      else
+        return 'something_went_wrong'.tr;
+    });
+
+    return 'something_went_wrong'.tr;
+  }
+
+  /// get Response Message from response
+  String getMessagesFromResponse(Response response, {String key = 'message'}) {
+    return (response.body[key] != null && response.body[key] != "")
+        ? response.body[key]
+        : 'something_went_wrong'.tr;
   }
 
   Future<List<CompanyModel>> fetchInsuranceCompanies() async {
@@ -829,7 +983,8 @@ class TrnsController extends GetxController implements GetxService {
     } else if (trnsType == TrnsType.CashIn.index) {
       cashinSubmit(that);
     } else if (trnsType == TrnsType.Institution.index) {
-      institutionFeeSubmit(that);
+      // institutionFeeSubmit(that);
+      dynamicInstitutionFeeSubmit(that);
     } else if (trnsType == TrnsType.Insurance.index) {
       insuranceFeeSubmit(that);
     } else if (trnsType == TrnsType.B2BREFUND.index) {
@@ -856,6 +1011,7 @@ class TrnsController extends GetxController implements GetxService {
         trnsType == TrnsType.WZPDCE.index ||
         trnsType == TrnsType.PASGE.index ||
         trnsType == TrnsType.JALGE.index ||
+        trnsType == TrnsType.KGDCL.index ||
         trnsType == TrnsType.LNTXE.index) {
       EkPaySubmit(that);
     } else if (trnsType == TrnsType.BPDBPR.index) {
@@ -1768,16 +1924,6 @@ class TrnsController extends GetxController implements GetxService {
         // Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
         //     int.parse(Get.parameters['trnsType'])));
       } else if (Get.parameters['trnsType'] ==
-          TrnsType.Institution.index.toString()) {
-        if (Get.find<TrnsController>().selectedCompany!.flow == 1) {
-          Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-              int.parse(Get.parameters['trnsType']!)));
-        } else if (Get.find<TrnsController>().selectedCompany!.flow == 2) {
-          InstitutionBillCheck();
-        }
-        // Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-        //     int.parse(Get.parameters['trnsType'])));
-      } else if (Get.parameters['trnsType'] ==
           TrnsType.Insurance.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
@@ -1931,12 +2077,12 @@ class TrnsController extends GetxController implements GetxService {
       }
       // Ek Pay
       else if (
-          // Get.parameters['trnsType'] == TrnsType.BPDBPR.index.toString() ||
           Get.parameters['trnsType'] == TrnsType.WASADE.index.toString() ||
               Get.parameters['trnsType'] == TrnsType.WASAKE.index.toString() ||
               Get.parameters['trnsType'] == TrnsType.BAKHRE.index.toString() ||
               Get.parameters['trnsType'] == TrnsType.WZPDCE.index.toString() ||
               Get.parameters['trnsType'] == TrnsType.JALGE.index.toString() ||
+              Get.parameters['trnsType'] == TrnsType.KGDCL.index.toString() ||
               Get.parameters['trnsType'] == TrnsType.PASGE.index.toString() ||
               Get.parameters['trnsType'] == TrnsType.LNTXE.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {

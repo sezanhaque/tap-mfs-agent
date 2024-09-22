@@ -1,8 +1,11 @@
 import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
+import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/models/dynamic_response_payload.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
+import 'package:agentapp/services/receipt_service.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/date_time_util.dart';
 import 'package:agentapp/util/dimensions.dart';
@@ -11,6 +14,7 @@ import 'package:agentapp/view/clonedWidgets/slide_to_confirm.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
+import 'package:agentapp/view/commonComponents/custom_download_button.dart';
 import 'package:agentapp/view/commonComponents/info_cell.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/cupertino.dart';
@@ -18,7 +22,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class TrnsSubmitScreen extends StatelessWidget {
@@ -34,8 +37,9 @@ class TrnsSubmitScreen extends StatelessWidget {
       return getCashInTransactionSummary(controller);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.Institution.index)) {
-      return getInstitutionTransactionSummary(controller);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+      // return getInstitutionTransactionSummary(controller);
+      return getInstitutionDynamicTransactionSummary(controller, payload);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.Insurance.index)) {
       return getInsuranceTransactionSummary(controller);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
@@ -64,21 +68,19 @@ class TrnsSubmitScreen extends StatelessWidget {
       return getMerchantPaymentTransactionSummary(controller);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.NESCOPrepaid.index)) {
-      return getNESCOPrePaidSummary(controller);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+      return getNESCOPrePaidSummary(controller, payload);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.NESCOPostpaid.index)) {
-      return getNESCOPostPaidSummary(controller);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
-        TrnsType.NESCOPostpaid.index)) {
-      return getNESCOPostPaidSummary(controller);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+      return getNESCOPostPaidSummary(controller, payload);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
             TrnsType.WASADE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.WASAKE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.WZPDCE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.JALGE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.PASGE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.LNTXE.index)) {
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.KGDCL.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       return getEkPaySummary(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.BPDBPR.index)) {
@@ -114,8 +116,9 @@ class TrnsSubmitScreen extends StatelessWidget {
       return getTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.Institution.index)) {
-      return [Text(successMessage!)];
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+      // return [Text(successMessage)];
+      return getDynamicInstitutionTransactionInfoCells(controller, payload);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.REBPrepaid.index)) {
       return getTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
@@ -132,12 +135,13 @@ class TrnsSubmitScreen extends StatelessWidget {
       return getTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
             TrnsType.WASADE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.WASAKE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.WZPDCE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.JALGE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.PASGE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.LNTXE.index)) {
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.KGDCL.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       return getTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.BPDBPR.index)) {
@@ -571,6 +575,163 @@ class TrnsSubmitScreen extends StatelessWidget {
         ],
       );
 
+  List<Widget> generateDynamicWidgets(List<Payload> payload) {
+    return payload
+        .where((item) => item.key != "hasCustomAmount")
+        .map<Widget>((item) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            item.label + ": ",
+            style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+          ),
+          Text(
+            item.value,
+            style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+          ),
+          SpaceVerticalMedium(),
+        ],
+      );
+    }).toList();
+  }
+
+  /// Function to check if a key exists in the dynamic response payload
+  Object keyExistsInPayload({List<Payload> payload, String key}) {
+    payload.forEach((element) {
+      if (element.key == key)
+        return {
+          "result": true,
+          "key": key,
+          "label": element.label,
+          "value": element.value
+        };
+    });
+
+    return {
+      "result": true,
+    };
+  }
+
+  List<Widget> institutionTextDynamicTransactionSummary(
+      TrnsController controller) {
+    return [
+      Text(
+        "To: ${controller.selectedCompany.description}",
+        style: TextStyle(
+            fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
+      ),
+      Text(
+        "Biller Number: ${controller.recipientPhoneNumberController.text}",
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+      ),
+    ];
+  }
+
+  Widget getInstitutionDynamicTransactionSummary(
+      TrnsController controller, payload) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Expanded(
+          flex: 1,
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: institutionTextDynamicTransactionSummary(controller),
+            ),
+          ),
+        ),
+
+        /// Download Receipt Button
+        payload != null && payload.containsKey('trxId')
+            ? CustomDownloadButton(
+                text: 'download_receipt'.tr.toUpperCase(),
+                onPressed: () {
+                  Get.toNamed(RouteHelper.getReceiptDetailsRoute(),
+                      arguments: [
+                        {"transactionId": payload['trxId']},
+                        {
+                          "transactionType": ReceiptService.getServiceCode(
+                              ServiceType.School_Payment)
+                        }
+                      ],
+                      preventDuplicates: false);
+                },
+              )
+            : SizedBox.shrink(),
+      ],
+    );
+  }
+
+  List<Widget> getDynamicInstitutionTransactionInfoCells(
+      TrnsController controller, payload) {
+    String billAmount = controller.institutePreviewPaymentModel.isCustomAmount
+        ? controller.amountTextController.text
+        : controller.institutePreviewPaymentModel.billAmount;
+
+    String newBalance = payload != null
+        ? controller.walletBalance.toStringAsFixed(2)
+        : (controller.walletBalance -
+                controller.institutePreviewPaymentModel.totalAmount)
+            .toStringAsFixed(2);
+    return [
+      payload != null
+          ? Row(
+              children: [
+                InfoCell(
+                    title: "transaction_id".tr,
+                    text: "${payload['trxId']}",
+                    enableCopy: true),
+                SpaceHorizontalMedium(),
+                InfoCell(
+                    title: "date".tr,
+                    text: DateTimeUtil.getCurrentDateTime(
+                        date: DateTime.now(),
+                        format: DateTimeUtil.DATE_TIME_FORMAT_1)),
+              ],
+            )
+          : SizedBox.shrink(),
+      Row(
+        children: [
+          InfoCell(title: "amount".tr, text: "৳ $billAmount"),
+          SpaceHorizontalMedium(),
+          InfoCell(title: "commission".tr, text: "৳ 0.00"),
+        ],
+      ),
+      Row(
+        children: [
+          InfoCell(
+              title: "charge".tr,
+              text:
+                  "৳ ${controller.institutePreviewPaymentModel.chargeAmount}"),
+          SpaceHorizontalMedium(),
+          InfoCell(
+              title: "total_amount_2".tr,
+              text:
+                  "৳ ${controller.institutePreviewPaymentModel.totalAmount.toStringAsFixed(2)}"),
+        ],
+      ),
+      SpaceVerticalMedium(),
+      CardWrap(
+        cardWidth: double.maxFinite,
+        color: COLOR_INPUT_TEXT_BACKGROUND,
+        child: Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Center(
+            child: Text(
+              "new_balance".tr + " ৳ $newBalance",
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+            ),
+          ),
+        ),
+      ),
+    ];
+  }
+
   Widget getInsuranceTransactionSummary(TrnsController controller) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -600,72 +761,40 @@ class TrnsSubmitScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "To: ${controller.selectedCompany!.description}",
-                style: TextStyle(
-                    fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
-              ),
-              Row(children: [
-                Flexible(
-                  child: Text(
-                    "customer_number".tr +
-                        ": ${controller.customerNumberController.text}",
-                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                  ),
+          flex: 1,
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "To: ${controller.selectedCompany.description}",
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                      color: PrimaryColor),
                 ),
-              ]),
-              Row(
-                children: [
-                  Flexible(
-                    child: Text(
-                      "customer_name".tr + ": ${controller.customerName ?? ""}",
-                      style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                    ),
-                  ),
-                ],
-              ),
-              // Text(
-              //   "bill_month".tr + ": ${billingDate}",
-              //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-              // ),
-            ],
+                Text(
+                  "customer_number".tr +
+                      ": ${controller.customerNumberController.text ?? ""}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Text(
+                  "customer_name".tr + ": ${controller.customerName ?? ""}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+              ],
+            ),
           ),
         ),
 
         /// Button
         payload != null && payload.containsKey('trxId')
-            ? Container(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    ElevatedButton(
-                      child: Text(
-                        'download_receipt'.tr.toUpperCase(),
-                        style: TextStyle(
-                            fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
-                      ),
-                      onPressed: () {
-                        controller.DPDCPostpaidReceipt(
-                            that: this, trxId: payload['trxId']);
-                      },
-                      style: ButtonStyle(
-                        padding: WidgetStateProperty.all(
-                            EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
-                        backgroundColor: WidgetStateColor.resolveWith(
-                            (states) => PrimaryColor),
-                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                          RoundedRectangleBorder(
-                            borderRadius: BorderRadiusSmall,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+            ? CustomDownloadButton(
+                text: 'download_receipt'.tr.toUpperCase(),
+                onPressed: () {
+                  controller.DPDCPostpaidReceipt(
+                      that: this, trxId: payload['trxId']);
+                },
               )
             : SizedBox.shrink(),
       ],
@@ -677,57 +806,38 @@ class TrnsSubmitScreen extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Flexible(
+        Expanded(
           flex: 1,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "To: ${controller.selectedCompany!.description}",
-                style: TextStyle(
-                    fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
-              ),
-              Text(
-                "customer_no".tr +
-                    ": ${controller.customerNumberController.text}",
-                style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-              ),
-            ],
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "To: ${controller.selectedCompany.description}",
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                      color: PrimaryColor),
+                ),
+                Text(
+                  "customer_no".tr +
+                      ": ${controller.customerNumberController.text ?? ""}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+              ],
+            ),
           ),
         ),
 
         /// Button
         payload != null && payload.containsKey('trxId')
-            ? Container(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    ElevatedButton(
-                      child: Text(
-                        'download_receipt'.tr.toUpperCase(),
-                        style: TextStyle(
-                            fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
-                      ),
-                      onPressed: () {
-                        controller.DPDCPrepaidReceipt(
-                            that: this, trxId: payload['trxId']);
-                      },
-                      style: ButtonStyle(
-                        padding: WidgetStateProperty.all(
-                            EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
-                        backgroundColor: WidgetStateColor.resolveWith(
-                            (states) => PrimaryColor),
-                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                          RoundedRectangleBorder(
-                            borderRadius: BorderRadiusSmall,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+            ? CustomDownloadButton(
+                text: 'download_receipt'.tr.toUpperCase(),
+                onPressed: () {
+                  controller.DPDCPrepaidReceipt(
+                      that: this, trxId: payload['trxId']);
+                },
               )
             : SizedBox.shrink(),
       ],
@@ -778,44 +888,102 @@ class TrnsSubmitScreen extends StatelessWidget {
     );
   }
 
-  Widget getNESCOPrePaidSummary(TrnsController controller) {
-    // String billingDate =
-    //     "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
+  Widget getNESCOPrePaidSummary(TrnsController controller, dynamic payload) {
+    return Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          /// Details
+          Expanded(
+            flex: 1,
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "to".tr + ": " + "NESCO_Prepaid".tr,
+                    style: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                        color: PrimaryColor),
+                  ),
+                  Text(
+                    "meter_no".tr +
+                        ": ${controller.customerNumberController.text ?? ""}",
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
+                ],
+              ),
+            ),
+          ),
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          "To: NESCO (Prepaid)",
-          style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
-        ),
-        Text(
-          "meter_no".tr + ": ${controller.customerNumberController.text}",
-          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-        ),
-      ],
-    );
+          /// Button
+          payload != null && payload.containsKey('trxId')
+              ? CustomDownloadButton(
+                  text: 'download_receipt'.tr.toUpperCase(),
+                  onPressed: () {
+                    Get.toNamed(RouteHelper.getReceiptDetailsRoute(),
+                        arguments: [
+                          {"transactionId": payload['trxId']},
+                          {
+                            "transactionType": ReceiptService.getServiceCode(
+                                ServiceType.NESCO_PREPAID)
+                          }
+                        ],
+                        preventDuplicates: false);
+                  },
+                )
+              : SizedBox.shrink(),
+        ]);
   }
 
-  Widget getNESCOPostPaidSummary(TrnsController controller) {
-    // String billingDate =
-    //     "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
+  Widget getNESCOPostPaidSummary(TrnsController controller, dynamic payload) {
+    return Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          /// Details
+          Expanded(
+            flex: 1,
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "to".tr + ": " + "NESCO_Postpaid".tr,
+                    style: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                        color: PrimaryColor),
+                  ),
+                  Text(
+                    "meter_no".tr +
+                        ": ${controller.customerNumberController.text ?? ""}",
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
+                ],
+              ),
+            ),
+          ),
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          "To: NESCO (Postpaid)",
-          style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
-        ),
-        Text(
-          "bill_number".tr + ": ${controller.customerNumberController.text}",
-          style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-        ),
-      ],
-    );
+          /// Button
+          payload != null && payload.containsKey('trxId')
+              ? CustomDownloadButton(
+                  text: 'download_receipt'.tr.toUpperCase(),
+                  onPressed: () {
+                    Get.toNamed(RouteHelper.getReceiptDetailsRoute(),
+                        arguments: [
+                          {"transactionId": payload['trxId']},
+                          {
+                            "transactionType": ReceiptService.getServiceCode(
+                                ServiceType.NESCO_POSTPAID)
+                          }
+                        ],
+                        preventDuplicates: false);
+                  },
+                )
+              : SizedBox.shrink(),
+        ]);
   }
 
   Widget getB2bRefundSummary(TrnsController controller) {
@@ -843,58 +1011,38 @@ class TrnsSubmitScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           /// Details
-          Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "to".tr + ": " + "REBPrepaid".tr,
-                style: TextStyle(
-                    fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                    color: PrimaryColor),
+          Expanded(
+            flex: 1,
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "to".tr + ": " + "REBPrepaid".tr,
+                    style: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                        color: PrimaryColor),
+                  ),
+                  Text(
+                    "meter_no".tr +
+                        ": ${controller.customerNumberController.text}",
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                  ),
+                ],
               ),
-              Text(
-                "meter_no".tr + ": ${controller.customerNumberController.text}",
-                style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-              ),
-            ],
+            ),
           ),
 
           /// Button
           payload != null && payload.containsKey('trxId')
-              ? Container(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      ElevatedButton(
-                        child: Text(
-                          'download_receipt'.tr.toUpperCase(),
-                          style: TextStyle(
-                              fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
-                        ),
-                        onPressed: () {
-                          controller.REBPrepaidReceipt(
-                              that: this, trxId: payload['trxId']);
-                          // controller.REBPrepaidReceipt(
-                          //     that: this, trxId: 'REBPRPC32SJJDQI88690252');
-                          // generatePdf();
-                        },
-                        style: ButtonStyle(
-                          padding: WidgetStateProperty.all(
-                              EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
-                          backgroundColor: WidgetStateColor.resolveWith(
-                              (states) => PrimaryColor),
-                          shape:
-                              WidgetStateProperty.all<RoundedRectangleBorder>(
-                            RoundedRectangleBorder(
-                              borderRadius: BorderRadiusSmall,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+              ? CustomDownloadButton(
+                  text: 'download_receipt'.tr.toUpperCase(),
+                  onPressed: () {
+                    controller.REBPrepaidReceipt(
+                        that: this, trxId: payload['trxId']);
+                  },
                 )
               : SizedBox.shrink(),
         ]);
@@ -909,59 +1057,38 @@ class TrnsSubmitScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           /// Details
-          Flexible(
+          Expanded(
             flex: 1,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "to".tr + ": " + "REBPostpaid".tr,
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                      color: PrimaryColor),
-                ),
-                Text(
-                  "sms_account_number".tr +
-                      ": ${controller.customerNumberController.text}",
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                ),
-              ],
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "to".tr + ": " + "REBPostpaid".tr,
+                    style: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                        color: PrimaryColor),
+                  ),
+                  Text(
+                    "sms_account_number".tr +
+                        ": ${controller.customerNumberController.text}",
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                  ),
+                ],
+              ),
             ),
           ),
 
           /// Button
           payload != null && payload.containsKey('trxId')
-              ? Container(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      ElevatedButton(
-                        child: Text(
-                          'download_receipt'.tr.toUpperCase(),
-                          style: TextStyle(
-                              fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
-                        ),
-                        onPressed: () {
-                          controller.REBPostpaidReceipt(
-                              that: this, trxId: payload['trxId']);
-                        },
-                        style: ButtonStyle(
-                          padding: WidgetStateProperty.all(
-                              EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
-                          backgroundColor: WidgetStateColor.resolveWith(
-                              (states) => PrimaryColor),
-                          shape:
-                              WidgetStateProperty.all<RoundedRectangleBorder>(
-                            RoundedRectangleBorder(
-                              borderRadius: BorderRadiusSmall,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+              ? CustomDownloadButton(
+                  text: 'download_receipt'.tr.toUpperCase(),
+                  onPressed: () {
+                    controller.REBPostpaidReceipt(
+                        that: this, trxId: payload['trxId']);
+                  },
                 )
               : SizedBox.shrink(),
         ]);
@@ -969,93 +1096,76 @@ class TrnsSubmitScreen extends StatelessWidget {
 
   /// Get Ek Pay Transaction Summary
   Widget getEkPaySummary(TrnsController controller, payload) {
-    // if (payload != null && payload.containsKey('trxId'))
-    //   print("Summary payload: ${payload['trxId']}");
     return Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          /// Details
-          Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "to".tr +
-                    ": " +
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        // Flexible Column containing the texts with 50% width
+        Expanded(
+          flex: 1,
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "to".tr +
+                      ": " +
 
-                    /// Get the Trns Type parameter from route and match with the the TrnsType enum
-                    /// Ex: if the route contains 'WASADE' then the TrnsType will be 'Trnstype.WASADE'
-                    /// Then we split the string and get the last word which is 'WASADE'
-                    '${TrnsType.values[int.parse(Get.parameters["trnsType"]!)].toString().split('.').last}'
-                        .tr,
-                style: TextStyle(
-                    fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                    color: PrimaryColor),
-              ),
-              if (int.parse(Get.parameters['trnsType']!) ==
-                  TrnsType.BAKHRE.index) ...[
-                Text(
-                  '${"customer_online_code".tr + ": " + controller.customerNumberController.text}',
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                )
-              ] else if ((int.parse(Get.parameters['trnsType']!) ==
-                      TrnsType.WZPDCE.index) ||
-                  (int.parse(Get.parameters['trnsType']!) ==
-                      TrnsType.JALGE.index) ||
-                  (int.parse(Get.parameters['trnsType']!) ==
-                      TrnsType.PASGE.index)) ...[
-                Text(
-                  '${"account_number".tr + ": " + controller.customerNumberController.text}',
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                )
-              ] else ...[
-                Text(
-                  '${"bill_number".tr + ": " + controller.customerNumberController.text}',
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                      /// Get the Trns Type parameter from route and match with the the TrnsType enum
+                      /// Ex: if the route contains 'WASADE' then the TrnsType will be 'Trnstype.WASADE'
+                      /// Then we split the string and get the last word which is 'WASADE'
+                      '${TrnsType.values[int.parse(Get.parameters["trnsType"])].toString().split('.').last}'
+                          .tr,
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                      color: PrimaryColor),
                 ),
+                if (int.parse(Get.parameters['trnsType']) ==
+                    TrnsType.BAKHRE.index) ...[
+                  Text(
+                    '${"customer_online_code".tr + ": " + controller.customerNumberController.text}',
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                  )
+                ] else if ((int.parse(Get.parameters['trnsType']) ==
+                        TrnsType.WZPDCE.index) ||
+                    (int.parse(Get.parameters['trnsType']) ==
+                        TrnsType.JALGE.index) ||
+                    (int.parse(Get.parameters['trnsType']) ==
+                        TrnsType.KGDCL.index) ||
+                    (int.parse(Get.parameters['trnsType']) ==
+                        TrnsType.PASGE.index)) ...[
+                  Text(
+                    '${"account_number".tr + ": " + controller.customerNumberController.text}',
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                  )
+                ] else ...[
+                  Text(
+                    '${"bill_number".tr + ": " + controller.customerNumberController.text}',
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
-
-          /// Button
-          // payload != null && payload.containsKey('trxId')
-          //     ? Container(
-          //         child: Column(
-          //           mainAxisAlignment: MainAxisAlignment.center,
-          //           crossAxisAlignment: CrossAxisAlignment.center,
-          //           children: [
-          //             ElevatedButton(
-          //               child: Text(
-          //                 'download_receipt'.tr.toUpperCase(),
-          //                 style: TextStyle(
-          //                     fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
-          //               ),
-          //               onPressed: () {
-          //                 controller.REBPrepaidReceipt(
-          //                     that: this, trxId: payload['trxId']);
-          //                 // controller.REBPrepaidReceipt(
-          //                 //     that: this, trxId: 'REBPRPC32SJJDQI88690252');
-          //                 // generatePdf();
-          //               },
-          //               style: ButtonStyle(
-          //                 padding: MaterialStateProperty.all(
-          //                     EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
-          //                 backgroundColor: MaterialStateColor.resolveWith(
-          //                     (states) => PrimaryColor),
-          //                 shape:
-          //                     MaterialStateProperty.all<RoundedRectangleBorder>(
-          //                   RoundedRectangleBorder(
-          //                     borderRadius: BorderRadiusSmall,
-          //                   ),
-          //                 ),
-          //               ),
-          //             ),
-          //           ],
-          //         ),
-          //       )
-          //     : SizedBox.shrink(),
-        ]);
+        ),
+        SpaceHorizontalSmall(),
+        payload != null && payload.containsKey('trxId')
+            ? CustomDownloadButton(
+                text: 'download_receipt'.tr.toUpperCase(),
+                onPressed: () {
+                  Get.toNamed(RouteHelper.getReceiptDetailsRoute(),
+                      arguments: [
+                        {"transactionId": payload['trxId']},
+                        {"transactionType": controller.selectedEkPayBillerType}
+                      ],
+                      preventDuplicates: false);
+                },
+              )
+            : SizedBox.shrink(),
+      ],
+    );
   }
 
   Widget getMerchantPaymentTransactionSummary(TrnsController controller) =>
@@ -1075,52 +1185,36 @@ class TrnsSubmitScreen extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              "To: ${controller.selectedCompany!.description}",
-              style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
+        Expanded(
+          flex: 1,
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "To: ${controller.selectedCompany.description}",
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                      color: PrimaryColor),
+                ),
+                Text(
+                  "meter_no".tr +
+                      ": ${controller.customerNumberController.text ?? ""}",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+              ],
             ),
-            Text(
-              "meter_no".tr + ": ${controller.customerNumberController.text}",
-              style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-            ),
-          ],
+          ),
         ),
 
         /// Button
         payload != null && payload.containsKey('trxId')
-            ? Container(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    ElevatedButton(
-                      child: Text(
-                        'download_receipt'.tr.toUpperCase(),
-                        style: TextStyle(
-                            fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
-                      ),
-                      onPressed: () {
-                        controller.BPDBPRReceipt(
-                            that: this, trxId: payload['trxId']);
-                      },
-                      style: ButtonStyle(
-                        padding: WidgetStateProperty.all(
-                            EdgeInsets.symmetric(vertical: 8, horizontal: 8)),
-                        backgroundColor: WidgetStateColor.resolveWith(
-                            (states) => PrimaryColor),
-                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                          RoundedRectangleBorder(
-                            borderRadius: BorderRadiusSmall,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+            ? CustomDownloadButton(
+                text: 'download_receipt'.tr.toUpperCase(),
+                onPressed: () {
+                  controller.BPDBPRReceipt(that: this, trxId: payload['trxId']);
+                },
               )
             : SizedBox.shrink(),
       ],
@@ -1197,6 +1291,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         Get.parameters['trnsType'] == TrnsType.BAKHRE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.WZPDCE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.JALGE.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.KGDCL.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.PASGE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.LNTXE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.BPDBPR.index.toString()))
@@ -1294,6 +1389,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         Get.parameters['trnsType'] == TrnsType.BAKHRE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.WZPDCE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.JALGE.index.toString() ||
+        Get.parameters['trnsType'] == TrnsType.KGDCL.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.PASGE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.LNTXE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.BPDBPR.index.toString()))

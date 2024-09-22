@@ -169,13 +169,14 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       contents = merchantPaymentHeaderInfo();
     } else if ((int.parse(Get.parameters['trnsType']!) ==
             TrnsType.WASADE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.WASAKE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.WZPDCE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.JALGE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.PASGE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.LNTXE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.BPDBPR.index)) {
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.KGDCL.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.BPDBPR.index)) {
       contents = companyHeaderInfo(controller);
     }
     return Row(
@@ -434,67 +435,129 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               else
                 return null;
             },
-            ctrl: controller.recipientPhoneNumberController,
+            ctrl: controller.customerNumberController,
             hintText: "student_id".tr,
           ),
+
+          /// Commented these codes for temporary use of ACC School Payment: Start
+
+          // SpaceVerticalMedium(),
+          // // If institution flow is 2, then show this field
+          // if (controller.selectedCompany.flow == 2) ...[
+          //   ShadowedDropDownField(
+          //     value: controller.institutionBillMonth == ''
+          //         ? null
+          //         : controller.institutionBillMonth,
+          //     validator: FormBuilderValidators.required(context,
+          //         errorText: "required".tr),
+          //     onChange: (value) {
+          //       // print(controller.getBillMonths());
+          //       controller.institutionBillMonth = value;
+
+          //       if (controller.formKey.currentState
+          //           .fields['serviceTypeSelector'].hasError) {
+          //         controller.formKey.currentState.fields['serviceTypeSelector']
+          //             .reset();
+          //         controller.formKey.currentState.fields['serviceTypeSelector']
+          //             .didChange(value);
+          //         controller.update();
+          //       }
+          //     },
+          //     formControlName: 'serviceTypeSelector',
+          //     list: controller.getBillMonths(),
+          //     hintText: 'bill_month'.tr,
+          //     keyboardType: TextInputType.name,
+          //   ),
+          // ]
+
+          // // If institution flow is not 2, then show this field
+          // else ...[
+          //   ShadowedTextField(
+          //     formKey: controller.formKey,
+          //     //inputFormatters: [BlacklistingTextInputFormatter(RegExp(r'\s'))],
+          //     isError: controller.checkFieldHasError('recipientShortName'),
+          //     formControlName: 'recipientShortName',
+          //     keyboardType: TextInputType.text,
+          //     validator: (value) {
+          //       if (value == null || value.trim() == "")
+          //         return "required".tr;
+          //       else
+          //         return null;
+          //     },
+          //     ctrl: controller.recipientShortName,
+          //     hintText: "short_name".tr,
+          //   ),
+          //   SpaceVerticalMedium(),
+          //   ShadowedCounterField(
+          //     titleText: 'number_of_months'.tr,
+          //     minValue: 1,
+          //     value: controller.noOfMonths,
+          //     onChange: (int value) {
+          //       controller.noOfMonths = value;
+          //     },
+          //   )
+          // ],
+
+          /// Commented these codes for temporary use of ACC School Payment: End
+
           SpaceVerticalMedium(),
-          // If institution flow is 2, then show this field
-          if (controller.selectedCompany!.flow == 2) ...[
-            ShadowedDropDownField(
-              value: controller.institutionBillMonth == ''
-                  ? null
-                  : controller.institutionBillMonth,
-              validator:
-                  FormBuilderValidators.required(errorText: "required".tr),
-              onChange: (value) {
-                // print(controller.getBillMonths());
-                controller.institutionBillMonth = value;
-
-                if (controller.formKey.currentState!
-                    .fields['serviceTypeSelector']!.hasError) {
-                  controller
-                      .formKey.currentState!.fields['serviceTypeSelector']!
-                      .reset();
-                  controller
-                      .formKey.currentState!.fields['serviceTypeSelector']!
-                      .didChange(value);
-                  controller.update();
-                }
-              },
-              formControlName: 'serviceTypeSelector',
-              list: controller.getBillMonths(),
-              hintText: 'bill_month'.tr,
-              keyboardType: TextInputType.name,
-            ),
-          ]
-
-          // If institution flow is not 2, then show this field
-          else ...[
-            ShadowedTextField(
-              formKey: controller.formKey,
-              //inputFormatters: [BlacklistingTextInputFormatter(RegExp(r'\s'))],
-              isError: controller.checkFieldHasError('recipientShortName'),
-              formControlName: 'recipientShortName',
-              keyboardType: TextInputType.text,
-              validator: (value) {
-                if (value == null || value.trim() == "")
-                  return "required".tr;
-                else
-                  return null;
-              },
-              ctrl: controller.recipientShortName,
-              hintText: "short_name".tr,
-            ),
-            SpaceVerticalMedium(),
-            ShadowedCounterField(
-              titleText: 'number_of_months'.tr,
-              minValue: 1,
-              value: controller.noOfMonths,
-              onChange: (int value) {
-                controller.noOfMonths = value;
-              },
-            )
-          ]
+          LayoutBuilder(
+            builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
+                Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: BillUserType.values
+                        .map((e) => ShadowedRadioButton(
+                              width: ((lconstraints.maxWidth) / 2) - 12.5,
+                              leadingImagePath: e.index == 0
+                                  ? ImageConstants.USER
+                                  : ImageConstants.USERS,
+                              text: "${e.toString().split('.')[1]}".tr,
+                              value: e.index,
+                              groupValue: controller.selectedBillUserType,
+                              onChange: (value) {
+                                controller.updateSelectedBillUserType(value);
+                              },
+                            ))
+                        .toList()),
+          ),
+          SpaceVerticalMedium(),
+          controller.selectedBillUserType == BillUserType.Other.index
+              ?
+              // SizedBox.shrink()
+              ShadowedTextField(
+                  isError: controller.checkFieldHasError('notificationNumber'),
+                  formControlName: 'notificationNumber',
+                  maxLength: 11,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                  ],
+                  onChange: (val) {
+                    controller.recipientPhoneNumberController.value =
+                        TextEditingValue(
+                            text: val,
+                            selection: TextSelection(
+                                baseOffset: val.length,
+                                extentOffset: val.length));
+                    if (controller.formKey.currentState
+                        .fields['notificationNumber'].hasError) {
+                      controller
+                          .formKey.currentState.fields['notificationNumber']
+                          .reset();
+                      controller.update();
+                    }
+                  },
+                  validator: (value) {
+                    if (value == null || value.trim() == "")
+                      return "required".tr;
+                    else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                      return "invalid_phone_message".tr;
+                    else
+                      return null;
+                  },
+                  ctrl: controller.recipientPhoneNumberController,
+                  hintText: "notification_number".tr,
+                )
+              : SizedBox.shrink(),
         ],
       );
 
@@ -1548,10 +1611,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           SpaceVerticalMedium(),
 
           /// Meter Number Text Field
-          if (int.parse(Get.parameters['trnsType']!) == TrnsType.WZPDCE.index ||
-              int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index ||
-              int.parse(Get.parameters['trnsType']!) == TrnsType.JALGE.index ||
-              int.parse(Get.parameters['trnsType']!) ==
+          if (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index ||
+              int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index ||
+              int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index ||
+              int.parse(Get.parameters['trnsType']) == TrnsType.KGDCL.index ||
+              int.parse(Get.parameters['trnsType']) ==
                   TrnsType.PASGE.index) ...[
             ShadowedTextField(
               formKey: controller.formKey,
@@ -1639,14 +1703,19 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
 
           SpaceVerticalMedium(),
 
-          /// If TrnsType is Bakhrabad Gas (BAKHRE) /
-          /// Jalalabad Gas (JALGE) / Pacschimanchal Gas (PASGE)
+          /// If TrnsType is 
+          /// 
+          /// Bakhrabad Gas (BAKHRE) /
+          /// Jalalabad Gas (JALGE) /
+          /// Pacschimanchal Gas (PASGE) / 
+          /// Karnaphuli Gas (KGDCL)
+          /// 
           /// then show Mobile Number text field
           if ((int.parse(Get.parameters['trnsType']!) ==
                   TrnsType.BAKHRE.index) ||
-              (int.parse(Get.parameters['trnsType']!) ==
-                  TrnsType.JALGE.index) ||
-              (int.parse(Get.parameters['trnsType']!) ==
+              (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
+              (int.parse(Get.parameters['trnsType']) == TrnsType.KGDCL.index) ||
+              (int.parse(Get.parameters['trnsType']) ==
                   TrnsType.PASGE.index)) ...[
             ShadowedTextField(
               formControlName: 'mobileNumberInput',
@@ -1683,9 +1752,14 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           ] else
             SizedBox.shrink(),
 
-          /// If TrnsType is West Zone Post Paid (WZPDCE) / Bakhrabad Gas (BAKHRE) then show Bill Type field
-          if (int.parse(Get.parameters['trnsType']!) == TrnsType.WASAKE.index ||
-              int.parse(Get.parameters['trnsType']!) ==
+          /// If TrnsType is 
+          /// 
+          /// West Zone Post Paid (WZPDCE) / 
+          /// Bakhrabad Gas (BAKHRE) 
+          /// 
+          /// then show Bill Type field
+          if (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index ||
+              int.parse(Get.parameters['trnsType']) ==
                   TrnsType.BAKHRE.index) ...[
             ShadowedDropDownField(
               isError: controller.checkFieldHasError('billTypeSelector'),
@@ -1711,10 +1785,14 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           ] else
             SizedBox.shrink(),
 
-          /// If TrnsType is Khulna WASA (WASAKE) / Bakhrabad Gas (BAKHRE) then create a medium space
-          /// Bill Type / Meter Type Field
-          if (int.parse(Get.parameters['trnsType']!) == TrnsType.WASAKE.index ||
-              int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index)
+          /// If TrnsType is 
+          /// 
+          /// Khulna WASA (WASAKE) / 
+          /// Bakhrabad Gas (BAKHRE) 
+          /// 
+          /// then create a medium space Bill Type / Meter Type Field
+          if (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index ||
+              int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index)
             SpaceVerticalMedium(),
           LayoutBuilder(
             builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
@@ -1922,12 +2000,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       return merchantPaymentFormFields(controller, context);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
             TrnsType.WASADE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.WASAKE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.WZPDCE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.JALGE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.PASGE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.LNTXE.index)) {
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.KGDCL.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       return EkPayFormFields(controller, context);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.BPDBPR.index)) {
@@ -1977,7 +2056,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       } else if (int.parse(Get.parameters['trnsType']!) ==
           TrnsType.LNTXE.index) {
         controller.selectedEkPayBillerType = "LNTXE";
-      } else if (int.parse(Get.parameters['trnsType']!) ==
+      } else if (int.parse(Get.parameters['trnsType']) ==
+          TrnsType.KGDCL.index) {
+        controller.selectedEkPayBillerType = "KGDCL";
+      } else if (int.parse(Get.parameters['trnsType']) ==
           TrnsType.BPDBPR.index) {
         controller.selectedEkPayBillerType = "BPDBPR";
       } else if (int.parse(Get.parameters['trnsType']!) ==

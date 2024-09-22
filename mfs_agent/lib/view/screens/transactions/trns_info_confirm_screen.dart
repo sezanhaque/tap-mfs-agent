@@ -3,6 +3,7 @@ import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/models/dynamic_response_payload.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
@@ -74,13 +75,14 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
       contents = companyHeaderInfo(controller);
     }
     // Ek Pay
-    else if ((int.parse(Get.parameters['trnsType']!) == TrnsType.WASADE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.WASAKE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.WZPDCE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.JALGE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.PASGE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.LNTXE.index)) {
+    else if ((int.parse(Get.parameters['trnsType']) == TrnsType.WASADE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.KGDCL.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       contents = companyHeaderInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.REBPostpaid.index)) {
@@ -163,6 +165,71 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                           fontWeight: FontWeight.bold, color: Colors.black)),
                   TextSpan(
                       text: "৳ ${controller.amountTextController.text}",
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: ErrorColor)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  /// Generate Dynamic Billing Info List from api payload.
+  List<Widget> generateDynamicWidgets(List<Payload> payload) {
+    return payload
+        .where((item) => item.key != "hasCustomAmount")
+        .map<Widget>(
+            (item) => billingInfoList(key: item.label, value: item.value))
+        .toList();
+  }
+
+  /// Function to populate dynamic widget from api response
+  Widget DynamicInstitutionSummaryInfo(TrnsController controller) {
+    return Column(
+      children: [
+        CardWrap(
+          cardWidth: double.maxFinite,
+          color: COLOR_INPUT_TEXT_BACKGROUND,
+          child: Padding(
+            padding: const EdgeInsets.all(15.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: generateDynamicWidgets(
+                  controller.institutePreviewPaymentModel.payload),
+              // Generate from here
+            ),
+          ),
+        ),
+        SpaceVerticalMedium(),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            RichText(
+              text: TextSpan(
+                children: <TextSpan>[
+                  TextSpan(
+                      text: "${'bill_status'.tr}: ",
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: Colors.black)),
+                  TextSpan(
+                      text: 'Unpaid',
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: ErrorColor)),
+                ],
+              ),
+            ),
+            RichText(
+              text: TextSpan(
+                children: <TextSpan>[
+                  TextSpan(
+                      text: "${'due_amount'.tr}: ",
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: Colors.black)),
+                  TextSpan(
+                      text:
+                          "৳ ${controller.institutePreviewPaymentModel.billAmount}",
                       style: TextStyle(
                           fontWeight: FontWeight.bold, color: ErrorColor)),
                 ],
@@ -519,6 +586,67 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     ];
   }
 
+  /// Widget to render Billing Info of a transaction using key, value pair.
+  ///
+  /// Ex: Account Number : 123456
+  ///
+  /// Here, Account Number is the key, 123456 is the value.
+  Widget billingInfoList({@required String key, @required String value}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            flex: 1,
+            child: Text(
+              key ?? "",
+              style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+            ),
+          ),
+          Expanded(
+            flex: 1,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  ": ",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ),
+                Expanded(
+                    child: Text(
+                  value ?? "",
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                ))
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Billing Info for Karnaphuli Gas Summary.
+  List<Widget> KGDCLSummary(TrnsController controller) {
+    return [
+      billingInfoList(
+          key: "account_number".tr,
+          value: controller.customerNumberController.text),
+      billingInfoList(
+          key: "mobile_number".tr,
+          value: controller.ekPayMobileNumberController.text),
+      if (controller.customerName != null && controller.customerName != '')
+        billingInfoList(
+            key: "customer_name".tr, value: controller.customerName),
+      if (controller.ekPayDueDate != null && controller.ekPayDueDate != '')
+        billingInfoList(key: "due_date".tr, value: controller.ekPayDueDate),
+      billingInfoList(
+          key: "total".tr, value: controller.amountTextController.text),
+    ];
+  }
+
   /// Billing Info for Pacschimanchal Gas (PASGE) Summary
   List<Widget> PASGESummary(TrnsController controller) {
     return [
@@ -599,7 +727,10 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                 else if (int.parse(Get.parameters['trnsType']!) ==
                     TrnsType.JALGE.index)
                   ...JALGESummary(controller)
-                else if (int.parse(Get.parameters['trnsType']!) ==
+                else if (int.parse(Get.parameters['trnsType']) ==
+                    TrnsType.KGDCL.index)
+                  ...KGDCLSummary(controller)
+                else if (int.parse(Get.parameters['trnsType']) ==
                     TrnsType.PASGE.index)
                   ...PASGESummary(controller)
                 else if (int.parse(Get.parameters['trnsType']!) ==
@@ -800,8 +931,9 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
       contents = DPDCPrePaidSummaryInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.Institution.index)) {
-      contents = InstitutionSummaryInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+      // contents = InstitutionSummaryInfo(controller);
+      contents = DynamicInstitutionSummaryInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
         TrnsType.DESCOPrePaid.index)) {
       contents = DESCOPreSummaryInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
@@ -815,13 +947,14 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
       contents = DESCOPostPaidSummaryInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
             TrnsType.WASADE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.WASAKE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.WZPDCE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.JALGE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.PASGE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.LNTXE.index)) {
-      print(int.parse(Get.parameters['trnsType']!));
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.KGDCL.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
+      print(int.parse(Get.parameters['trnsType']));
       contents = EkPaySummaryInfo(controller);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.REBPostpaid.index)) {
@@ -905,12 +1038,13 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
       sufficientBalanceCheck('NID');
     } else if ((int.parse(Get.parameters['trnsType']!) ==
                 TrnsType.WASADE.index ||
-            int.parse(Get.parameters['trnsType']!) == TrnsType.WASAKE.index ||
-            int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.WZPDCE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.JALGE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.PASGE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.LNTXE.index)) {
+            int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index ||
+            int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.KGDCL.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
+        (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
       sufficientBalanceCheck(TrnsType
           .values[int.parse(Get.parameters["trnsType"]!)]
           .toString()
@@ -920,7 +1054,11 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         TrnsType.BPDBPR.index)) {
       // controller.getFeesAndCommision('BPDBPR', '8801622873320');
       Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-          int.parse(Get.parameters['trnsType']!)));
+          int.parse(Get.parameters['trnsType'])));
+    } else if (int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Institution.index) {
+      await controller.instituteFlowDirection(
+          code: controller.selectedCompany.code);
     } else {
       Get.toNamed(RouteHelper.getTrnsSubmitScreen(
           int.parse(Get.parameters['trnsType']!)));
@@ -937,6 +1075,14 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
       controller.isLoading = false;
       controller.update();
     });
+  }
+
+  /// Set footer button text.
+  String setFooterButtonText() {
+    if (int.parse(Get.parameters['trnsType']) == TrnsType.Institution.index) {
+      return "next".tr;
+    }
+    return 'pay_bill'.tr;
   }
 
   bool isUiReady = true;
@@ -977,7 +1123,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                       ),
                     )
                   : FooterButton(
-                      title: 'pay_bill'.tr,
+                      title: setFooterButtonText(),
                       onPress: controller.isLoading ? null : () => onNext()),
             ),
           ],

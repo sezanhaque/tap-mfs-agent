@@ -48,10 +48,11 @@ dependencies:
   device_info_plus: ^10.1.2
   root: ^2.0.4
   sms_user_consent: ^0.1.0
-  flutter_broadcasts: ^0.4.0
-  permission_handler: ^11.3.1
-  form_builder_validators: ^11.0.0
-  video_player: ^2.9.1
+  flutter_broadcasts: ^0.3.0
+  permission_handler: ^9.0.2
+  cached_network_image: ^3.2.0
+  share_plus: ^4.5.3
+  screenshot: ^1.1.0
 
 dev_dependencies:
   flutter_test:

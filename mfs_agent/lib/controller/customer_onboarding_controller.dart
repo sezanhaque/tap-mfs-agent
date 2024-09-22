@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:agentapp/data/api/api_checker.dart';
 import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/repository/customer_onboarding_repo.dart';
+import 'package:agentapp/models/kyc_registration_response_model.dart';
 import 'package:agentapp/models/nid_info_model.dart';
 import 'package:agentapp/models/reg_other_info_model.dart';
 import 'package:agentapp/util/app_constants.dart';
@@ -221,79 +222,43 @@ class CustomerOnboardingController extends GetxController
     return _isSuccess;
   }
 
-  // Future<bool> uploadCustomerPhotoWithData() async {
-  //   _isLoading = true;
-  //   update();
-
-  //   http.StreamedResponse response =
-  //       await repository.uploadCustomerPhotoWithData(
-  //     nidInfoModel,
-  //     customerImageFile,
-  //     getUserToken(),
-  //     getAgentMobileNumber(),
-  //     customerMobileNumber.value,
-  //     nominee,
-  //     nomineeRelation,
-  //   );
-
-  //   _isLoading = false;
-
-  //   bool _isSuccess;
-  //   Map map = jsonDecode(await response.stream.bytesToString());
-  //   print("document response after decode => " + map.toString());
-
-  //   try {
-  //     apiResponseMessage = map["message"];
-  //   } catch (e) {
-  //     print(e);
-  //   }
-
-  //   if (response.statusCode == 200) {
-  //     _isSuccess = true;
-  //   } else {
-  //     ApiChecker.checkApi(Response(
-  //         statusCode: response.statusCode,
-  //         statusText: '${response.statusCode} ${response.reasonPhrase}'));
-  //     _isSuccess = false;
-  //   }
-  //   update();
-  //   return _isSuccess;
-  // }
-
-  Future<bool> uploadCustomerPhotoWithData() async {
+  /// Function to Submit Customer KYC Registration.
+  ///
+  /// returns [http.StreamedResponse]
+  Future<bool> submitCustomerKycReg() async {
     _isLoading = true;
     update();
 
-    Response response = await repository.uploadCustomerPhotoWithData(
+    http.StreamedResponse response = await repository.submitCustomerKycReg(
       nidInfoModel,
-      customerImageFile!,
-      getUserToken(),
-      getAgentMobileNumber(),
+      customerImageFile,
       customerMobileNumber.value,
       nominee,
       nomineeRelation,
     );
 
     _isLoading = false;
-
     bool _isSuccess;
-    // Map map = jsonDecode(await response.stream.bytesToString());
-    // print("document response after decode => " + map.toString());
-
-    // try {
-    //   apiResponseMessage = map["message"];
-    // } catch (e) {
-    //   print(e);
-    // }
 
     if (response.statusCode == 200) {
       _isSuccess = true;
+
+      String responseByteToString = await response.stream.bytesToString();
+      Map<String, dynamic> decodeResponse = json.decode(responseByteToString);
+
+      KycRegistrationResponseModel responseModel =
+          new KycRegistrationResponseModel.fromJson(decodeResponse);
+
+      print(responseModel.message);
     } else {
       ApiChecker.checkApi(Response(
           statusCode: response.statusCode,
           statusText: '${response.statusCode}'));
       _isSuccess = false;
+
+      print(response.reasonPhrase);
     }
+
     update();
     return _isSuccess;
   }

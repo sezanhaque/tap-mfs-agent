@@ -216,9 +216,10 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
       return merchantPaymentHeaderInfo(controller!);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.NESCOPrepaid.index)) {
-      return insuranceHeaderInfo(controller!);
-    } else {
-      return baseHeaderInfo(controller!, "");
+      return insuranceHeaderInfo(controller);
+    } else if ((int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Institution.index)) {
+      return insuranceHeaderInfo(controller);
     }
   }
 
@@ -453,6 +454,9 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     } else if (int.parse(Get.parameters['trnsType']!) ==
         TrnsType.MerchantPayment.index) {
       checkInputRange('MPAY');
+    } else if (int.parse(Get.parameters['trnsType']) ==
+        TrnsType.Institution.index) {
+      controller.fetchInstitutionFeesForAmountInput(code: controller.selectedCompany.code);
     } else {
       Get.toNamed(RouteHelper.getTrnsSubmitScreen(
           int.parse(Get.parameters['trnsType']!)));

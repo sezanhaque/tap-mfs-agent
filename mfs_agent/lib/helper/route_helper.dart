@@ -35,6 +35,7 @@ import 'package:agentapp/view/screens/customer_registration/customer_reg_terms_c
 import 'package:agentapp/view/screens/dashboard/dashboard_screen.dart';
 import 'package:agentapp/view/screens/home/notification.dart';
 import 'package:agentapp/view/screens/home/qrcode_screen.dart';
+import 'package:agentapp/view/screens/home/receipt_details_screen.dart';
 import 'package:agentapp/view/screens/pin_change/pin_change_screen.dart';
 import 'package:agentapp/view/screens/registration/forget_pin.dart';
 import 'package:agentapp/view/screens/registration/info_extract.dart';
@@ -53,6 +54,10 @@ import 'package:agentapp/view/screens/transactions/trns_companies.dart';
 import 'package:agentapp/view/screens/transactions/trns_company_terms.dart';
 import 'package:agentapp/view/screens/transactions/trns_info_confirm_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_info_input_screen.dart';
+import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute_config_data_screen.dart';
+import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute_confirm_screen.dart';
+import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute_dynamic_input_screen.dart';
+import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute_list_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_otp_confirmation_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_submit_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_waadaa_insure_screen.dart';
@@ -138,6 +143,22 @@ class RouteHelper {
   static const String _rebPrepaidReceipt = '/reb-prepaid-receipt';
   static const String _waadaaInsureScreen = "/wada-insurance";
   static const String _waadaaInsureWebViewScreen = "/wada-insurance-web-view";
+
+  /// _____ Institution Bill Payment: Start _____
+
+  static const String _trnsInstituteListScreen = '/trns_institute_list_screen';
+  static const String _trnsInstituteConfigDataScreen =
+      '/trns_institute_config_data_screen';
+  static const String _trnsInstituteDynamicInputScreen =
+      '/trns_institute_dynamic_input_screen';
+  static const String _trnsInstituteConfirmScreen =
+      '/trns_institute_confirm_screen';
+
+  /// _____ Institution Bill Payment: End _____
+
+  static const String _receiptDetails = '/receipt_details';
+
+  static String getReceiptDetailsRoute() => _receiptDetails;
 
   static String getInitialRoute() => '$_initial';
 
@@ -290,6 +311,17 @@ class RouteHelper {
 
   static String getWaadaaInsureWebViewScreen(int trnsType, String? url) =>
       '$_waadaaInsureWebViewScreen?trnsType=$trnsType&url=$url';
+
+  /// _____ Institute Bill Payment: Start _____
+
+  static String getTrnsInstituteListScreen() => _trnsInstituteListScreen;
+  static String getTrnsInstituteConfigDataScreen() =>
+      _trnsInstituteConfigDataScreen;
+  static String getTrnsInstituteDynamicInputScreen() =>
+      _trnsInstituteDynamicInputScreen;
+  static String getTrnsInstituteConfirmScreen() => _trnsInstituteConfirmScreen;
+
+  /// _____ Institute Bill Payment: End _____
 
   static List<GetPage> routes = [
     GetPage(
@@ -547,7 +579,28 @@ class RouteHelper {
     GetPage(name: _waadaaInsureScreen, page: () => TrnsWaadaaInsureScreen()),
     GetPage(
         name: _waadaaInsureWebViewScreen,
-        page: () => TrnsWaadaaInsureScreenWebView())
+        page: () => TrnsWaadaaInsureScreenWebView()),
+
+    /// _____ Institute Bill Payment: Start _____
+
+    GetPage(
+        name: _trnsInstituteListScreen, page: () => TrnsInstituteListScreen()),
+
+    GetPage(
+        name: _trnsInstituteConfigDataScreen,
+        page: () => TrnsInstituteConfigDataScreen()),
+
+    GetPage(
+        name: _trnsInstituteDynamicInputScreen,
+        page: () => TrnsInstituteDynamicInputScreen()),
+
+    GetPage(
+        name: _trnsInstituteConfirmScreen,
+        page: () => TrnsInstituteConfirmScreen()),
+
+    /// _____ Institute Bill Payment: End _____
+
+    GetPage(name: _receiptDetails, page: () => ReceiptDetailsScreen()),
 
     /*GetPage(
       name: _qrCodeReader,

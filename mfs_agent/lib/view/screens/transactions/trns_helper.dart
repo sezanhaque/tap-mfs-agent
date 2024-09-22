@@ -24,6 +24,7 @@ enum TrnsType {
   WZPDCE,
   BPDBPR,
   DPDCPrePaid,
+  KGDCL
 }
 
 enum BillUserType { Self, Other }
@@ -52,4 +53,12 @@ String getTrnsFeeType(int transactionType) {
     return "NID";
   else if (transactionType == TrnsType.CashIn.index) return "DP";
   return "";
+}
+
+enum ResponseType { success, info, error }
+
+extension ParseToString on ResponseType {
+  String get() {
+    return this.toString().split('.').last;
+  }
 }

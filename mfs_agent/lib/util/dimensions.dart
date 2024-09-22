@@ -14,4 +14,8 @@ class Dimensions {
   static const double PADDING_SIZE_DEFAULT = 15.0;
   static const double PADDING_SIZE_LARGE = 20.0;
   static const double PADDING_SIZE_EXTRA_LARGE = 25.0;
+
+  // Logo
+  static const double LOGO_WIDTH = 45;
+  static const double LOGO_HEIGHT = 45;
 }

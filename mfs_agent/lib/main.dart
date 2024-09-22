@@ -49,7 +49,7 @@ Future<void> main() async {
   } catch (e) {}
 
   Future.delayed(const Duration(seconds: 15), () {
-    Get.put(NetworkServiceController(), permanent: true);
+    Get.put(NetworkServiceController());
   });
 
   runApp(MyApp(languages: _languages, cameras: cameras));

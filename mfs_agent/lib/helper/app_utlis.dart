@@ -28,6 +28,7 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:root/root.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:get/get_connect/http/src/response/response.dart';
 
 import 'colors_utils.dart';
 
@@ -2658,4 +2659,86 @@ class _MyCheckBoxState extends State<MyCheckBox> {
       ),
     );
   }
+}
+
+/// Function to get message from api response.
+///
+/// It will check if the response body has a
+/// key value or it will return default error message.
+String getResponseMessage(Response response,
+    {List<String> keys = const ['message', 'error']}) {
+  String message = 'something_went_wrong'.tr;
+
+  keys.forEach((String key) {
+    if (response.body[key] != null && response.body[key] != "")
+      message = response.body[key];
+  });
+
+  return message;
+}
+
+/// Get Response message from 3rd party service.
+///
+/// {
+///   "response": {
+///     "responseCode": "101",
+///     "responseType": "ERROR",
+///     "responseMessage": "Internal processing error, Unable to process at this moment. Please try after sometime."
+///   }
+/// }
+String getResponseMessageFrom3rdParty(Response response,
+    {List<String> keys = const ['message', 'error']}) {
+  String message = 'something_went_wrong'.tr;
+
+  if (response?.body['response'] != null &&
+      response?.body['response']['responseMessage'] != null &&
+      response?.body['response']['responseMessage'] != "") {
+    message = response?.body['response']['responseMessage'];
+  }
+
+  return message;
+}
+
+bool isNullEmptyOrFalse(var o) => o == null || false == o || "" == o;
+
+/// Extension on Object to check
+extension Extension on Object {
+  /// If the object is Null / Empty
+  bool isNullOrEmpty() => this == null || this == '';
+
+  /// If the object is Null / Empty / False
+  bool isNullEmptyOrFalse() => this == null || this == '' || !this;
+
+  /// If the object is Null / Empty / Zero / False
+  bool isNullEmptyZeroOrFalse() =>
+      this == null || this == '' || !this || this == 0;
+}
+
+/// Extension on Object to check
+extension StringExtensions on String {
+  /// If the string is Null / Empty
+  bool isNullOrEmpty() => this == null || this == '';
+}
+
+/// Converts a regex pattern string to a Flutter RegExp object.
+RegExp convertToFlutterRegExp(String pattern) {
+  return RegExp(pattern);
+}
+
+/// Name Regex Pattern.
+/// 
+/// It will allow word, letters, spaces, Period(.)
+/// 
+/// Ex: Mr. John Doe
+String nameRegexPattern = r'^[a-zA-Z .]+$';
+
+/// Function to convert an enum value to string.
+///
+/// Ex: FIELD_TYPES.text will return 'text'.
+String enumToString<T>({@required T value}) {
+  String result = value.toString();
+  if (result.isNotEmpty)
+    return value.toString().split('.').last;
+  else
+    return '';
 }

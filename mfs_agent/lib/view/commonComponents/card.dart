@@ -2,6 +2,7 @@
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/dimensions.dart';
+import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -175,6 +176,12 @@ class CardBody extends StatelessWidget {
                                 child: Image.network(
                                   imgPath!,
                                   fit: BoxFit.contain,
+                                  loadingBuilder:
+                                      (context, child, loadingProgress) {
+                                    if (loadingProgress == null) return child;
+                                    return Center(
+                                        child: CircularProgressIndicator());
+                                  },
                                   errorBuilder: (BuildContext context,
                                       Object exception, StackTrace? stackTrace) {
                                     return Text(

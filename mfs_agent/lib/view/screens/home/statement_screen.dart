@@ -1,21 +1,30 @@
+import 'dart:ui';
+
 import 'package:agentapp/controller/statement_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
+import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/system_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/statement_model.dart';
+import 'package:agentapp/services/receipt_service.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
+import 'package:agentapp/view/commonComponents/custom_button.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
+import 'package:agentapp/view/commonComponents/custom_download_button.dart';
+import 'package:agentapp/view/commonComponents/custom_raised_button.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/svg_icon.dart';
 import 'package:agentapp/view/screens/home/receipt_config_data_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+// import 'package:screenshot/screenshot.dart';
 
 class StatementPage extends StatelessWidget {
   StatementPage({Key? key}) : super(key: key);
@@ -175,34 +184,31 @@ class StatementPage extends StatelessWidget {
     /// Check if the transactionType is in implementedPDFStatement
     /// is so then there will be the PDF Download button
     if (implementedPDFStatement.contains(item.transactionType)) {
-      return SizedBox(
-        child: IconButton(
-            padding: EdgeInsets.zero,
-            constraints: BoxConstraints(),
-            icon: SvgIcon(
-              iconpath: ImageConstants.pdf_download,
-              color: PrimaryColor,
-              height: 30,
-            ),
-            onPressed: () {
-              onPDFDownloadButtonPressed(item: item, controller: controller);
-            }),
-      );
+      return CustomDownloadButton(
+          text: 'download_receipt'.tr.toUpperCase(),
+          onPressed: () {
+            onPDFDownloadButtonPressed(item: item, controller: controller);
+          });
     } else if (checkReceiptConfigData(transactionType: item.transactionType)) {
-      return SizedBox(
-        child: IconButton(
-            padding: EdgeInsets.zero,
-            constraints: BoxConstraints(),
-            icon: SvgIcon(
-              iconpath: ImageConstants.pdf_download,
-              color: PrimaryColor,
-              height: 30,
-            ),
-            onPressed: () {
-              controller!.StatementReceipt(
-                  that: this, code: item.transactionType, txCode: item.txCode);
-            }),
-      );
+      return CustomDownloadButton(
+          text: 'download_receipt'.tr.toUpperCase(),
+          onPressed: () {
+            controller.StatementReceipt(
+                that: this, code: item.transactionType, txCode: item.txCode);
+          });
+    }
+
+    /// For Dynamic Receipt
+    /// Check if transactionType is in Receipt Service
+    else if (ReceiptService.isServiceValueImplemented(item.transactionType)) {
+      return CustomDownloadButton(
+          text: 'download_receipt'.tr.toUpperCase(),
+          onPressed: () {
+            Get.toNamed(RouteHelper.getReceiptDetailsRoute(), arguments: [
+              {"transactionId": item.txCode},
+              {"transactionType": item.transactionType}
+            ]);
+          });
     } else {
       return SizedBox.shrink();
     }
@@ -284,7 +290,6 @@ class StatementPage extends StatelessWidget {
                 ],
               ),
             ),
-            getPDFDownloadButton(item: item, controller: controller),
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -310,6 +315,8 @@ class StatementPage extends StatelessWidget {
                       color: SubTextColor),
                   textAlign: TextAlign.end,
                 ),
+                SpaceCustoom(5.0, 0.0),
+                getDownloadButton(item: item, controller: controller),
               ],
             ),
           ],

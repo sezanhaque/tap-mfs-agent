@@ -152,8 +152,16 @@ class AppConstants {
 
   static const String SIGN_OUT = "/signOut";
 
-  //bill apis
+  /// Institute Bill Payment Apis
   static const String GET_INSTITUTIONS = "/getInstitution";
+  static const String GET_INSTITUTION_LIST = "/institute/institution-list";
+  static const String INSTITUTION_CONFIG_DATA = "/institute/config-data";
+  static const String GET_INSTITUTION_PREVIEW_PAYMENT =
+      "/institute/preview-payment";
+  static const String GET_INSTITUTION_FEE_CHARGE = '/fee_charge';
+  static const String SUBMIT_INSTITUTE_PAYMENT = '/institute/payment';
+
+  //bill apis
   static const String GET_UTILITIES = "/getUtility";
   static const String GET_INSURANCE_COMPANIES = "/getInsurance";
   static const String CASH_IN = "/cash-in";
@@ -200,12 +208,15 @@ class AppConstants {
   static const String MINI_STATEMENT = "/mini_statement";
   static const String GET_RECEIPT_CONFIG_DATA = "/receipt_get_config_data";
 
+  static const String Get_RECEIPT_DOWNLOAD_DATA = "/receipt_download?";
+
   static const String FIRST_REG_DONE = "first_reg_done";
   static const String READY_VERSION = "ready_version";
 
   static const String API_KEY = "d51f9d7e-8b8a-4a4e-8de3-ba980667a75b";
 
   static const int CHECK_USER_OTP_TIMEOUT = 180;
+  static const String RECEIPT_IMAGE_ALBUM_NAME = "TAP";
 
   //regex
   static var BD_PHONE_REGEX = RegExp(r'(^(01){1}[3456789]{1}(\d){8})$');

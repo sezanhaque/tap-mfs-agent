@@ -9,7 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 /// Network Service Controller to check if the device is connected to internet
-class NetworkServiceController extends GetxController {
+class NetworkServiceController extends GetxController implements GetxService {
+
   /// If the device is connected to internet or not
   bool isConnected = false;
 
