@@ -1,18 +1,18 @@
 class ConfigModel {
-  String businessName;
-  String logo;
-  String address;
-  String phone;
-  String email;
-  BaseUrls baseUrls;
-  String currencySymbol;
-  bool orderDeliveryVerification;
-  String cashOnDelivery;
-  String termsAndConditions;
-  String privacyPolicy;
-  String aboutUs;
-  double perKmShippingCharge;
-  double minimumShippingCharge;
+  String? businessName;
+  String? logo;
+  String? address;
+  String? phone;
+  String? email;
+  BaseUrls? baseUrls;
+  String? currencySymbol;
+  bool? orderDeliveryVerification;
+  String? cashOnDelivery;
+  String? termsAndConditions;
+  String? privacyPolicy;
+  String? aboutUs;
+  double? perKmShippingCharge;
+  double? minimumShippingCharge;
 
   ConfigModel(
       {this.businessName,
@@ -57,7 +57,7 @@ class ConfigModel {
     data['phone'] = this.phone;
     data['email'] = this.email;
     if (this.baseUrls != null) {
-      data['base_urls'] = this.baseUrls.toJson();
+      data['base_urls'] = this.baseUrls!.toJson();
     }
     data['currency_symbol'] = this.currencySymbol;
     data['order_delivery_verification'] = this.orderDeliveryVerification;
@@ -72,17 +72,17 @@ class ConfigModel {
 }
 
 class BaseUrls {
-  String productImageUrl;
-  String customerImageUrl;
-  String bannerImageUrl;
-  String categoryImageUrl;
-  String reviewImageUrl;
-  String notificationImageUrl;
-  String restaurantImageUrl;
-  String deliveryManImageUrl;
-  String chatImageUrl;
-  String campaignImageUrl;
-  String businessLogoUrl;
+  String? productImageUrl;
+  String? customerImageUrl;
+  String? bannerImageUrl;
+  String? categoryImageUrl;
+  String? reviewImageUrl;
+  String? notificationImageUrl;
+  String? restaurantImageUrl;
+  String? deliveryManImageUrl;
+  String? chatImageUrl;
+  String? campaignImageUrl;
+  String? businessLogoUrl;
 
   BaseUrls(
       {this.productImageUrl,

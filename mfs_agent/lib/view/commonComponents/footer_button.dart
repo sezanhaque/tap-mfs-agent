@@ -4,20 +4,20 @@ import 'package:agentapp/helper/ui_utils.dart';
 import 'package:flutter/material.dart';
 
 class FooterButton extends StatelessWidget {
-  final String title;
+  final String? title;
   final double fontSize;
   final FontWeight fontWeight;
   final Color color;
-  final Color borderColor;
+  final Color? borderColor;
   final Color textColor;
   final Color disableColor;
-  final Color splashColor;
+  final Color? splashColor;
   final double borderRadious;
-  final Function onPress;
+  final Function? onPress;
 
   const FooterButton(
-      {Key key,
-      @required this.title,
+      {Key? key,
+      required this.title,
       this.fontSize = BtnFontSize,
       this.fontWeight = FontWeight.w400,
       this.color = PrimaryColor,
@@ -34,7 +34,7 @@ class FooterButton extends StatelessWidget {
     SizeConfig().init(context);
     return MaterialButton(
         splashColor: splashColor,
-        height: SizeConfig.screenHeight * BtnHeight,
+        height: SizeConfig.screenHeight! * BtnHeight,
         minWidth: double.infinity,
         disabledColor: BtnDisableColor,
         disabledTextColor: textColor,
@@ -43,14 +43,14 @@ class FooterButton extends StatelessWidget {
         shape: RoundedRectangleBorder(
           side: borderColor != null
               ? BorderSide(
-                  color: borderColor, width: 1, style: BorderStyle.solid)
+                  color: borderColor!, width: 1, style: BorderStyle.solid)
               : BorderSide.none,
           borderRadius: BorderRadius.circular(borderRadious),
         ),
         child: Text(
-          title,
+          title!,
           style: TextStyle(fontSize: fontSize, fontWeight: fontWeight),
         ),
-        onPressed: onPress);
+        onPressed: onPress as void Function()?);
   }
 }

@@ -1,8 +1,8 @@
 class REBPrepaidServiceModel {
-  String transactionId;
-  String transactionDate;
-  String meterNumber;
-  String amount;
+  String? transactionId;
+  String? transactionDate;
+  String? meterNumber;
+  String? amount;
 
   REBPrepaidServiceModel(
       {this.transactionDate,

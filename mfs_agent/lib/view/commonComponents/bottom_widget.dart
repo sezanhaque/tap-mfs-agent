@@ -12,7 +12,7 @@ class BottomWidget extends StatelessWidget {
   final List<Widget> children;
 
   const BottomWidget(
-      {Key key,
+      {Key? key,
       this.leftPadding = AppLeftPadding,
       this.rightPadding = AppRightPadding,
       this.topPadding = 0,

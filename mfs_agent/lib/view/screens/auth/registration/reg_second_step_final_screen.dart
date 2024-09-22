@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class RegSecondStepFinalScreen extends StatelessWidget {
-  RegSecondStepFinalScreen({Key key}) : super(key: key);
+  RegSecondStepFinalScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +26,7 @@ class RegSecondStepFinalScreen extends StatelessWidget {
                       Padding(
                         padding: EdgeInsets.only(
                             bottom:
-                                SizeConfig.screenHeight * FooterTextPadding),
+                                SizeConfig.screenHeight! * FooterTextPadding),
                         child: FooterButton(
                           title: 'complete_registration'.tr,
                           onPress: () {
@@ -40,7 +40,7 @@ class RegSecondStepFinalScreen extends StatelessWidget {
                       Padding(
                         padding: EdgeInsets.only(
                             bottom:
-                                SizeConfig.screenHeight * FooterTextPadding),
+                                SizeConfig.screenHeight! * FooterTextPadding),
                         child: FooterButton(
                           title: 'sign_in'.tr,
                           onPress: () {

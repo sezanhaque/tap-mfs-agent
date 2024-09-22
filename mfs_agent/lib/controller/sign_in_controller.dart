@@ -3,7 +3,6 @@ import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/repository/sign_in_repo.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/util/app_constants.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -12,15 +11,15 @@ class SignInController extends GetxController implements GetxService {
   final SharedPreferences sharedPreferences;
 
   SignInController({
-    @required this.signInRepo,
-    @required this.sharedPreferences,
+    required this.signInRepo,
+    required this.sharedPreferences,
   });
 
   bool _isLoading = false;
 
   bool get isLoading => _isLoading;
 
-  var mobileNumber = "";
+  String? mobileNumber = "";
   var errorMessage = "".obs;
   var pin = "".obs;
   var shouldShowError = false.obs;
@@ -30,19 +29,19 @@ class SignInController extends GetxController implements GetxService {
   Future<ResponseModel> checkUserStatus() async {
     _isLoading = true;
     update();
-    Response response = await signInRepo.checkUserStatus(mobileNumber);
+    Response response = await signInRepo.checkUserStatus(mobileNumber!);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      String userStatus = response.body["userStatus"];
-      String verificationStatus = response.body["verificationStatus"];
+      String? userStatus = response.body["userStatus"];
+      String? verificationStatus = response.body["verificationStatus"];
 
       if (shouldAllowLogin(userStatus, verificationStatus))
         responseModel =
-            ResponseModel(true, response?.body["message"] ?? 'Successful');
+            ResponseModel(true, response.body["message"] ?? 'Successful');
       else
         responseModel = ResponseModel(
             false,
-            response?.body["message"] ??
+            response.body["message"] ??
                 'No Agent Found!' /*'Agent not verified. Please contact customer care.'*/);
     } else {
       responseModel = ResponseModel(false, response.statusText ?? "Failed!");
@@ -62,31 +61,31 @@ class SignInController extends GetxController implements GetxService {
       saveUserName(response.body["userLoginInfo"]["userName"]);
       saveUserMobileNumber(mobileNumber);
       responseModel =
-          ResponseModel(true, response?.body["message"] ?? 'Successful');
+          ResponseModel(true, response.body["message"] ?? 'Successful');
     } else {
       responseModel =
-          ResponseModel(false, response?.body["message"] ?? 'Failed');
+          ResponseModel(false, response.body["message"] ?? 'Failed');
     }
     _isLoading = false;
     update();
     return responseModel;
   }
 
-  String getUserMobileNumber() {
+  String? getUserMobileNumber() {
     return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
   }
 
-  Future<void> saveUserMobileNumber(String phoneNumber) async {
-    String newPhoneNumber;
+  Future<bool> saveUserMobileNumber(String? phoneNumber) async {
+    String? newPhoneNumber;
     if (phoneNumber == null || phoneNumber.isEmpty)
       newPhoneNumber = mobileNumber;
     else
       newPhoneNumber = phoneNumber;
     return await sharedPreferences.setString(
-        AppConstants.USER_MOBILE_NUMBER, newPhoneNumber);
+        AppConstants.USER_MOBILE_NUMBER, newPhoneNumber!);
   }
 
-  Future<void> saveUserName(String userName) async {
+  Future<bool> saveUserName(String userName) async {
     return await sharedPreferences.setString(
         AppConstants.AGENT_USER_NAME, userName);
   }
@@ -101,11 +100,11 @@ class SignInController extends GetxController implements GetxService {
       shouldShowError.value = true;
       return false;
     } else if ( //mobileNumber.length != 11 ||
-        !regExp.hasMatch(mobileNumber)) {
+        !regExp.hasMatch(mobileNumber!)) {
       errorMessage.value = 'mobile_number_error_msg'.tr;
       shouldShowError.value = true;
       return false;
-    } else if (pin.value == null || pin.value.length != 4) {
+    } else if (pin.value.length != 4) {
       errorMessage.value = 'pin_error_msg'.tr;
       return false;
     }
@@ -122,7 +121,7 @@ class SignInController extends GetxController implements GetxService {
     return signInRepo.getUserToken();
   }
 
-  bool shouldAllowLogin(String userStatus, String verificationStatus) {
+  bool shouldAllowLogin(String? userStatus, String? verificationStatus) {
     return userStatus ==
             AppConstants
                 .USER_STATUS_PRESENT /* &&

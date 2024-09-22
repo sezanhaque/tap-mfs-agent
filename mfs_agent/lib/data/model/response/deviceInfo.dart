@@ -1,13 +1,13 @@
 class DeviceInfo {
-  String deviceId;
-  String osName;
-  String osVersion;
-  String manufacturer;
-  String osFirmWireBuild;
-  String modelName;
-  String firebaseDeviceToken;
-  int rootDevice;
-  String deviceInfoSignature;
+  String? deviceId;
+  String? osName;
+  String? osVersion;
+  String? manufacturer;
+  String? osFirmWireBuild;
+  String? modelName;
+  String? firebaseDeviceToken;
+  int? rootDevice;
+  String? deviceInfoSignature;
 
   DeviceInfo(
       {this.deviceId,

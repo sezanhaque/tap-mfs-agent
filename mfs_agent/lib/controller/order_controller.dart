@@ -4,23 +4,22 @@ import 'package:agentapp/data/model/response/order_details_model.dart';
 import 'package:agentapp/data/model/response/order_model.dart';
 import 'package:agentapp/data/repository/order_repo.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class OrderController extends GetxController implements GetxService {
   final OrderRepo orderRepo;
-  OrderController({@required this.orderRepo});
+  OrderController({required this.orderRepo});
 
-  List<OrderModel> _allOrderList;
-  List<OrderModel> _currentOrderList;
-  List<OrderModel> _latestOrderList;
-  List<OrderDetailsModel> _orderDetailsModel;
+  List<OrderModel>? _allOrderList;
+  List<OrderModel>? _currentOrderList;
+  List<OrderModel>? _latestOrderList;
+  List<OrderDetailsModel>? _orderDetailsModel;
   bool _isLoading = false;
 
-  List<OrderModel> get allOrderList => _allOrderList;
-  List<OrderModel> get currentOrderList => _currentOrderList;
-  List<OrderModel> get latestOrderList => _latestOrderList;
-  List<OrderDetailsModel> get orderDetailsModel => _orderDetailsModel;
+  List<OrderModel>? get allOrderList => _allOrderList;
+  List<OrderModel>? get currentOrderList => _currentOrderList;
+  List<OrderModel>? get latestOrderList => _latestOrderList;
+  List<OrderDetailsModel>? get orderDetailsModel => _orderDetailsModel;
   bool get isLoading => _isLoading;
 
   Future<void> getAllOrders() async {
@@ -28,7 +27,7 @@ class OrderController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       _allOrderList = [];
       response.body
-          .forEach((order) => _allOrderList.add(OrderModel.fromJson(order)));
+          .forEach((order) => _allOrderList!.add(OrderModel.fromJson(order)));
     } else {
       ApiChecker.checkApi(response);
     }
@@ -40,7 +39,7 @@ class OrderController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       _currentOrderList = [];
       response.body.forEach(
-          (order) => _currentOrderList.add(OrderModel.fromJson(order)));
+          (order) => _currentOrderList!.add(OrderModel.fromJson(order)));
     } else {
       ApiChecker.checkApi(response);
     }
@@ -52,7 +51,7 @@ class OrderController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       _latestOrderList = [];
       response.body
-          .forEach((order) => _latestOrderList.add(OrderModel.fromJson(order)));
+          .forEach((order) => _latestOrderList!.add(OrderModel.fromJson(order)));
     } else {
       ApiChecker.checkApi(response);
     }
@@ -63,11 +62,11 @@ class OrderController extends GetxController implements GetxService {
     _isLoading = true;
     update();
     UpdateStatusBody _updateStatusBody =
-        UpdateStatusBody(orderId: _currentOrderList[index].id, status: status);
+        UpdateStatusBody(orderId: _currentOrderList![index].id, status: status);
     Response response = await orderRepo.updateOrderStatus(_updateStatusBody);
     Get.back();
     if (response.statusCode == 200) {
-      _currentOrderList[index].orderStatus = status;
+      _currentOrderList![index].orderStatus = status;
       showCustomSnackBar(response.body['message'], isError: false);
     } else {
       ApiChecker.checkApi(response);
@@ -82,7 +81,7 @@ class OrderController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       _orderDetailsModel = [];
       response.body.forEach((orderDetails) =>
-          _orderDetailsModel.add(OrderDetailsModel.fromJson(orderDetails)));
+          _orderDetailsModel!.add(OrderDetailsModel.fromJson(orderDetails)));
     } else {
       ApiChecker.checkApi(response);
     }

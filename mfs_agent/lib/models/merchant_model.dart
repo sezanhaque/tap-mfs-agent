@@ -1,8 +1,8 @@
 class MerchantModel {
-  int id;
-  int accountNumber;
-  String accountType;
-  String accountName;
+  int? id;
+  int? accountNumber;
+  String? accountType;
+  String? accountName;
   MerchantModel({this.id, this.accountNumber, this.accountType, this.accountName});
 
   MerchantModel.fromJson(Map<String, dynamic> json) {

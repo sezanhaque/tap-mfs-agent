@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class UserOnBoardingScreen extends StatefulWidget {
-  const UserOnBoardingScreen({Key key}) : super(key: key);
+  const UserOnBoardingScreen({Key? key}) : super(key: key);
 
   @override
   _UserOnBoardingScreenState createState() => _UserOnBoardingScreenState();
@@ -24,7 +24,7 @@ class _UserOnBoardingScreenState extends State<UserOnBoardingScreen> {
 
     int _current = 0;
 
-    Container buildDot({int index}) {
+    Container buildDot({int? index}) {
       return Container(
         margin: EdgeInsets.only(right: 5),
         height: 8,
@@ -216,30 +216,35 @@ class _UserOnBoardingScreenState extends State<UserOnBoardingScreen> {
               right: 20,
             ),
             child: Container(
-              padding: EdgeInsets.symmetric(vertical: 30),
-              width: double.infinity,
-              child: RaisedButton(
-                elevation: 2,
-                onPressed: () {
-                  Get.toNamed(RouteHelper.getUserMobileNumberInputRoute());
-                },
-                padding: EdgeInsets.all(15),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(5),
-                ),
-                color: Colors.white,
-                child: Ink(
-                  child: Text(
-                    "text_start".tr,
-                    style: TextStyle(
-                      color: Color(0xff00b446),
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                padding: EdgeInsets.symmetric(vertical: 30),
+                width: double.infinity,
+                child: ElevatedButton(
+                  style: ButtonStyle(
+                    elevation: WidgetStateProperty.all<double>(2),
+                    padding: WidgetStateProperty.all<EdgeInsets>(
+                        EdgeInsets.all(15)),
+                    backgroundColor:
+                        WidgetStateProperty.all<Color>(Colors.white),
+                    shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                      RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(5),
+                      ),
                     ),
                   ),
-                ),
-              ),
-            ),
+                  onPressed: () {
+                    Get.toNamed(RouteHelper.getUserMobileNumberInputRoute());
+                  },
+                  child: Ink(
+                    child: Text(
+                      "text_start".tr,
+                      style: TextStyle(
+                        color: Color(0xff00b446),
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                )),
           )
         ],
       ),

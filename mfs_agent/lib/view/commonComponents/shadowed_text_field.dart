@@ -1,29 +1,33 @@
+import 'dart:ffi';
+
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/util/dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_svg/svg.dart';
 
 class ShadowedTextField extends StatefulWidget {
-  String hintText;
-  Function onChange;
-  TextEditingController ctrl;
-  FocusNode focusNode;
+  String? hintText;
+  Function? onChange;
+  TextEditingController? ctrl;
+  FocusNode? focusNode;
   TextInputType keyboardType;
-  bool isError;
+  bool? isError;
   bool canEdit;
   bool autofocus;
-  Function validator;
+  Function? validator;
   String formControlName;
-  String suffixIconPath;
-  String labelText;
-  String errorText;
-  Function suffixIconOnTap;
-  GlobalKey<FormBuilderState> formKey = null;
-  int maxLength;
+  String? suffixIconPath;
+  String? labelText;
+  String? errorText;
+  Function? suffixIconOnTap;
+  GlobalKey<FormBuilderState>? formKey = null;
+  int? maxLength;
   bool obscureText;
-  List<TextInputFormatter> inputFormatters;
+  List<TextInputFormatter>? inputFormatters;
+  double cursorHeight;
   ShadowedTextField({
     this.formKey,
     this.hintText,
@@ -43,7 +47,8 @@ class ShadowedTextField extends StatefulWidget {
     this.errorText,
     this.obscureText = false,
     this.suffixIconOnTap,
-    Key key,
+    this.cursorHeight = Dimensions.FONT_SIZE_DEFAULT,
+    Key? key,
   }) : super(key: key);
 
   @override
@@ -51,26 +56,32 @@ class ShadowedTextField extends StatefulWidget {
 }
 
 class _ShadowedTextFieldState extends State<ShadowedTextField> {
-  formFieldOnChange(String value) {
-    widget.ctrl.value = TextEditingValue(
-        text: value,
-        selection: TextSelection(
-            baseOffset: value.length, extentOffset: value.length));
+  formFieldOnChange(String? value) {
+    if (value == null) return;
+
+    widget.ctrl!.value = TextEditingValue(
+      text: value,
+      selection: TextSelection(
+        baseOffset: value.length,
+        extentOffset: value.length,
+      ),
+    );
+
     if (widget.formKey != null &&
-        widget.formKey.currentState.fields[widget.formControlName].hasError) {
-      widget.formKey.currentState.fields[widget.formControlName].reset();
-      widget.formKey.currentState.fields[widget.formControlName]
+        widget
+            .formKey!.currentState!.fields[widget.formControlName]!.hasError) {
+      widget.formKey!.currentState!.fields[widget.formControlName]!.reset();
+      widget.formKey!.currentState!.fields[widget.formControlName]!
           .didChange(value);
       widget.isError = false;
       setState(() {});
     }
   }
 
-  bool checkFieldHasError() {
-    if (widget.formKey != null && widget.formControlName != null) {
-      if (widget.formKey.currentState != null &&
-          widget.formKey.currentState.fields != null &&
-          widget.formKey.currentState.fields
+  bool? checkFieldHasError() {
+    if (widget.formKey != null) {
+      if (widget.formKey!.currentState != null &&
+          widget.formKey!.currentState!.fields
               .containsKey(widget.formControlName)) {
         return widget
             .formKey?.currentState?.fields[widget.formControlName]?.hasError;
@@ -80,7 +91,7 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
     return false;
   }
 
-  bool getSuffixIcon() {
+  bool? getSuffixIcon() {
     if (widget.isError == null) {
       return checkFieldHasError();
     } else {
@@ -94,10 +105,11 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
       children: [
         inputShadowBox(),
         FormBuilderTextField(
+          cursorHeight: widget.cursorHeight,
           maxLength: widget.maxLength,
           inputFormatters: widget.inputFormatters,
           name: widget.formControlName,
-          validator: widget.validator,
+          validator: widget.validator as String? Function(String?)?,
           autofocus: widget.autofocus,
           //keyboardAppearance: Brightness.dark,
           controller: widget.ctrl,
@@ -123,7 +135,7 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
             enabledBorder: TextFieldInputBorder(),
             focusedErrorBorder: TextFieldInputBorder(color: ErrorColor),
             errorBorder: TextFieldInputBorder(color: ErrorColor),
-            suffixIcon: getSuffixIcon()
+            suffixIcon: getSuffixIcon()!
                 ? Icon(
                     Icons.error,
                     color: ErrorColor,
@@ -132,10 +144,10 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
                     ? GestureDetector(
                         onTap: () {
                           if (widget.suffixIconOnTap != null)
-                            widget.suffixIconOnTap();
+                            widget.suffixIconOnTap!();
                         },
                         child: SvgPicture.asset(
-                          widget.suffixIconPath,
+                          widget.suffixIconPath!,
                           fit: BoxFit.scaleDown,
                         ),
                       )
@@ -144,7 +156,8 @@ class _ShadowedTextFieldState extends State<ShadowedTextField> {
                     //           )
                     : SizedBox.shrink(),
           ),
-          onChanged: widget.onChange ?? formFieldOnChange,
+          onChanged:
+              widget.onChange as void Function(String?)? ?? formFieldOnChange,
         ),
       ],
     );

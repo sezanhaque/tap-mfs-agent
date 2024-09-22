@@ -5,18 +5,18 @@ import 'package:flutter/services.dart';
 
 class CustomTextField extends StatefulWidget {
   final String hintText;
-  final TextEditingController controller;
-  final FocusNode focusNode;
-  final FocusNode nextFocus;
+  final TextEditingController? controller;
+  final FocusNode? focusNode;
+  final FocusNode? nextFocus;
   final TextInputType inputType;
   final TextInputAction inputAction;
   final bool isPassword;
-  final Function onChanged;
-  final Function onSubmit;
+  final Function? onChanged;
+  final Function? onSubmit;
   final bool isEnabled;
   final int maxLines;
   final TextCapitalization capitalization;
-  final String prefixIcon;
+  final String? prefixIcon;
   final bool divider;
 
   CustomTextField(
@@ -80,7 +80,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                     padding: EdgeInsets.symmetric(
                         horizontal: Dimensions.PADDING_SIZE_SMALL),
                     child:
-                        Image.asset(widget.prefixIcon, height: 20, width: 20),
+                        Image.asset(widget.prefixIcon!, height: 20, width: 20),
                   )
                 : null,
             suffixIcon: widget.isPassword
@@ -95,9 +95,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
           onSubmitted: (text) => widget.nextFocus != null
               ? FocusScope.of(context).requestFocus(widget.nextFocus)
               : widget.onSubmit != null
-                  ? widget.onSubmit(text)
+                  ? widget.onSubmit!(text)
                   : null,
-          onChanged: widget.onChanged,
+          onChanged: widget.onChanged as void Function(String)?,
         ),
         widget.divider
             ? Padding(

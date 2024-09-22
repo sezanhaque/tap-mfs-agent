@@ -13,7 +13,7 @@ class InternetController extends GetxController {
   final Connectivity connectivity;
   final SharedPreferences sharedPreferences;
 
-  Timer _timer;
+  Timer? _timer;
   bool isOnline = false;
   bool _firstTime = true;
   bool _rechekingInternet = false;
@@ -29,24 +29,26 @@ class InternetController extends GetxController {
   // StreamController _controller = new StreamController.broadcast();
 
   InternetController(
-      {@required this.connectivity, @required this.sharedPreferences});
+      {required this.connectivity, required this.sharedPreferences});
 
   Future<void> initialize() async {
-    /// If this is first time, then check for internet connection after 10 seconds to load the app
-    /// If it's not then immediately check the connection status
-    _firstTime
-        ? Future.delayed(Duration(seconds: 10), () async {
-            await connectivity.checkConnectivity().then((result) {
-              _checkConnectionStatus(result: result);
-            }).then((_) {
-              _firstTime = false;
-            });
-          })
-        : await connectivity.checkConnectivity().then((result) {
-            _checkConnectionStatus(result: result);
-          }).then((_) {
-            _firstTime = false;
-          });
+    /// If this is the first time, then check for an internet connection after 10 seconds to load the app
+    /// If it's not, then immediately check the connection status
+    if (_firstTime) {
+      await Future.delayed(Duration(seconds: 10), () async {
+        await connectivity.checkConnectivity().then((result) {
+          _checkConnectionStatus(result: result);
+        }).then((_) {
+          _firstTime = false;
+        });
+      });
+    } else {
+      await connectivity.checkConnectivity().then((result) {
+        _checkConnectionStatus(result: result);
+      }).then((_) {
+        _firstTime = false;
+      });
+    }
 
     /// Listen to connection changes
     connectivity.onConnectivityChanged.listen((result) {
@@ -56,7 +58,7 @@ class InternetController extends GetxController {
 
   /// This is the method that will be called to check the connection status
   Future<void> _checkConnectionStatus(
-      {@required ConnectivityResult result}) async {
+      {required ConnectivityResult result}) async {
     /// If the result is wifi/mobile, then check the connection status
     if (result == ConnectivityResult.wifi ||
         result == ConnectivityResult.mobile) {
@@ -85,14 +87,14 @@ class InternetController extends GetxController {
   Future<bool> checkInternetConnection() async {
     // print("is online: $isOnline");
 
-    Socket socketRequest;
+    Socket? socketRequest;
     try {
       socketRequest = await Socket.connect(
         DEFAULT_HOST,
         DEFAULT_PORT,
         timeout: DEFAULT_TIMEOUT,
       );
-      socketRequest?.destroy();
+      socketRequest.destroy();
       // print('Internet is connected');
 
       /// As internet is available, if there is any error dialog showing, then dismiss it
@@ -137,8 +139,12 @@ class InternetController extends GetxController {
   void getErrorDialog() {
     isErrorDialogShown = true;
     Get.dialog(
-        WillPopScope(
-          onWillPop: () {},
+        PopScope(
+          onPopInvokedWithResult: (didPop, result) => () async {
+            if (didPop) {
+              return;
+            }
+          },
           child: AppDialog(
             isDismissible: false,
             child: Center(

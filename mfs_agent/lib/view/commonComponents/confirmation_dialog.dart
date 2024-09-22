@@ -5,14 +5,14 @@ import 'package:get/get.dart';
 
 class ConfirmationDialog extends StatelessWidget {
   final String icon;
-  final String title;
+  final String? title;
   final String description;
   final Function onYesPressed;
   ConfirmationDialog(
-      {@required this.icon,
+      {required this.icon,
       this.title,
-      @required this.description,
-      @required this.onYesPressed});
+      required this.description,
+      required this.onYesPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +30,7 @@ class ConfirmationDialog extends StatelessWidget {
                     padding: EdgeInsets.symmetric(
                         horizontal: Dimensions.PADDING_SIZE_LARGE),
                     child: Text(
-                      title,
+                      title!,
                       textAlign: TextAlign.center,
                       style: robotoMedium.copyWith(
                           fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
@@ -64,11 +64,11 @@ class ConfirmationDialog extends StatelessWidget {
                   child: Text('no'.tr,
                       textAlign: TextAlign.center,
                       style: robotoBold.copyWith(
-                          color: Theme.of(context).textTheme.bodyText1.color)),
+                          color: Theme.of(context).textTheme.bodyMedium!.color)),
                 )),
                 Expanded(
                     child: TextButton(
-                  onPressed: onYesPressed,
+                  onPressed: onYesPressed as void Function()?,
                   style: TextButton.styleFrom(
                     backgroundColor: Theme.of(context).primaryColor,
                     minimumSize: Size(1170, 40),

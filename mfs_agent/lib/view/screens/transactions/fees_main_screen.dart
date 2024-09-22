@@ -11,7 +11,6 @@ import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -68,8 +67,8 @@ class FeesScreen extends StatelessWidget {
           }
         },
         child: GridCardUnit(
-          cardWidth: (SizeConfig.screenWidth - 60) / 3,
-          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
+          cardWidth: (SizeConfig.screenWidth! - 60) / 3,
+          cardHeight: (SizeConfig.screenWidth! - 60) / 3.6,
           color: gridColors[getGridColorIndex()],
           cardBodyImgPath: ImageConstants.nidSvg,
           cardFooterText: 'nid'.tr,
@@ -104,8 +103,8 @@ class FeesScreen extends StatelessWidget {
           }
         },
         child: GridCardUnit(
-          cardWidth: (SizeConfig.screenWidth - 60) / 3,
-          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
+          cardWidth: (SizeConfig.screenWidth! - 60) / 3,
+          cardHeight: (SizeConfig.screenWidth! - 60) / 3.6,
           color: gridColors[getGridColorIndex()],
           cardBodyImgPath: ImageConstants.PASSPORT,
           cardFooterText: 'passport_fee'.tr,
@@ -140,8 +139,8 @@ class FeesScreen extends StatelessWidget {
           }
         },
         child: GridCardUnit(
-          cardWidth: (SizeConfig.screenWidth - 60) / 3,
-          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
+          cardWidth: (SizeConfig.screenWidth! - 60) / 3,
+          cardHeight: (SizeConfig.screenWidth! - 60) / 3.6,
           color: gridColors[getGridColorIndex()],
           cardBodyImgPath: ImageConstants.INSURANCE,
           cardFooterText: 'insurance'.tr,
@@ -177,8 +176,8 @@ class FeesScreen extends StatelessWidget {
           }
         },
         child: GridCardUnit(
-          cardWidth: (SizeConfig.screenWidth - 60) / 3,
-          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
+          cardWidth: (SizeConfig.screenWidth! - 60) / 3,
+          cardHeight: (SizeConfig.screenWidth! - 60) / 3.6,
           color: gridColors[getGridColorIndex()],
           cardBodyImgPath: ImageConstants.INSTITUTION,
           cardFooterText: 'institution_bill'.tr,
@@ -214,8 +213,8 @@ class FeesScreen extends StatelessWidget {
           }
         },
         child: GridCardUnit(
-          cardWidth: (SizeConfig.screenWidth - 60) / 3,
-          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
+          cardWidth: (SizeConfig.screenWidth! - 60) / 3,
+          cardHeight: (SizeConfig.screenWidth! - 60) / 3.6,
           color: gridColors[getGridColorIndex()],
           cardBodyImgPath: ImageConstants.DONATION,
           cardFooterText: 'donation'.tr,
@@ -255,8 +254,8 @@ class FeesScreen extends StatelessWidget {
           }
         },
         child: GridCardUnit(
-          cardWidth: (SizeConfig.screenWidth - 60) / 3,
-          cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
+          cardWidth: (SizeConfig.screenWidth! - 60) / 3,
+          cardHeight: (SizeConfig.screenWidth! - 60) / 3.6,
           color: gridColors[getGridColorIndex()],
           cardBodyImgPath: ImageConstants.LNTXE,
           cardFooterText: 'LNTXE'.tr,
@@ -293,7 +292,7 @@ class FeesScreen extends StatelessWidget {
                           //     title: "fees".tr, textColor: COLOR_INPUT_TEXT),
                           // SpaceVerticalMedium(),
                           ...controller
-                              .getChunks(makeStaticGridItems())
+                              .getChunksList(makeStaticGridItems())
                               .map((items) => Column(
                                     children: [
                                       Row(
@@ -305,11 +304,11 @@ class FeesScreen extends StatelessWidget {
                                             items.map((item) => item == null
                                                 ? Container(
                                                     width: (SizeConfig
-                                                                .screenWidth -
+                                                                .screenWidth! -
                                                             60) /
                                                         3,
                                                     height: (SizeConfig
-                                                                .screenWidth -
+                                                                .screenWidth! -
                                                             60) /
                                                         3.6,
                                                   )
@@ -330,17 +329,17 @@ class FeesScreen extends StatelessWidget {
 }
 
 class BillInfoCard extends StatelessWidget {
-  final Color color;
-  final String headerIconPath;
-  final String date;
-  final String title;
-  final String subTitle;
-  final double amount;
-  final Widget description;
-  final double width;
+  final Color? color;
+  final String? headerIconPath;
+  final String? date;
+  final String? title;
+  final String? subTitle;
+  final double? amount;
+  final Widget? description;
+  final double? width;
 
   const BillInfoCard(
-      {Key key,
+      {Key? key,
       this.color,
       this.headerIconPath,
       this.date,
@@ -371,7 +370,7 @@ class BillInfoCard extends StatelessWidget {
               IconCircular(
                 height: 25,
                 width: 25,
-                iconPath: headerIconPath,
+                iconPath: headerIconPath!,
               ),
               Container(
                   padding: EdgeInsets.symmetric(vertical: 3, horizontal: 5),
@@ -379,14 +378,14 @@ class BillInfoCard extends StatelessWidget {
                     color: Colors.white,
                     borderRadius: BorderRadiusMedium,
                   ),
-                  child: Text(date,
+                  child: Text(date!,
                       style: TextStyle(
                           fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL)))
             ],
           ),
           SpaceVerticalSmall(),
           Text(
-            title,
+            title!,
             style: TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
           ),
           Text(subTitle ?? "",

@@ -14,12 +14,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CustomerRegImagePreviewScreen extends StatelessWidget {
-  final String imageType;
-  String pageTitle;
-  String imagePath;
+  final String? imageType;
+  String? pageTitle;
+  late String imagePath;
 
   CustomerRegImagePreviewScreen({
-    @required this.imageType,
+    required this.imageType,
   });
 
   @override
@@ -30,13 +30,13 @@ class CustomerRegImagePreviewScreen extends StatelessWidget {
         builder: (onboardController) {
           if (AppConstants.REG_IMAGE_TYPE_NID_FRONT == imageType) {
             pageTitle = 'front_id_preview'.tr;
-            imagePath = onboardController.nidFrontImageFile.path;
+            imagePath = onboardController.nidFrontImageFile!.path;
           } else if (AppConstants.REG_IMAGE_TYPE_NID_BACK == imageType) {
             pageTitle = 'back_id_preview'.tr;
-            imagePath = onboardController.nidBackImageFile.path;
+            imagePath = onboardController.nidBackImageFile!.path;
           } else if (AppConstants.REG_IMAGE_TYPE_CUSTOMER == imageType) {
             pageTitle = 'picture_preview'.tr;
-            imagePath = onboardController.customerImageFile.path;
+            imagePath = onboardController.customerImageFile!.path;
           }
 
           return Scaffold(
@@ -48,7 +48,7 @@ class CustomerRegImagePreviewScreen extends StatelessWidget {
                       Padding(
                         padding: EdgeInsets.only(
                             bottom:
-                                SizeConfig.screenHeight * FooterTextPadding),
+                                SizeConfig.screenHeight! * FooterTextPadding),
                         child: FooterButton(
                           title: 'use_this_photo'.tr,
                           onPress: () async {
@@ -59,7 +59,7 @@ class CustomerRegImagePreviewScreen extends StatelessWidget {
                       Padding(
                         padding: EdgeInsets.only(
                             bottom:
-                                SizeConfig.screenHeight * FooterTextPadding),
+                                SizeConfig.screenHeight! * FooterTextPadding),
                         child: FooterButton(
                           textColor: PrimaryColor,
                           color: Colors.black,
@@ -75,10 +75,12 @@ class CustomerRegImagePreviewScreen extends StatelessWidget {
                 : SizedBox(
                     height: 30,
                   ),
-            body: WillPopScope(
-              onWillPop: () async {
-                onBackEvent();
-                return false;
+            body: PopScope(
+              onPopInvokedWithResult: (didPop, result) => () async {
+                if (didPop) {
+                  onBackEvent();
+                  return;
+                }
               },
               child: !onboardController.isLoading
                   ? SingleChildScrollView(
@@ -122,15 +124,15 @@ class CustomerRegImagePreviewScreen extends StatelessWidget {
                               Container(
                                 height: AppConstants.REG_IMAGE_TYPE_CUSTOMER ==
                                         imageType
-                                    ? SizeConfig.screenWidth - 160
+                                    ? SizeConfig.screenWidth! - 160
                                     : AppConstants.REG_IMAGE_TYPE_SHOP ==
                                             imageType
-                                        ? (SizeConfig.screenWidth - 100) * .75
-                                        : (SizeConfig.screenWidth - 100) * .70,
+                                        ? (SizeConfig.screenWidth! - 100) * .75
+                                        : (SizeConfig.screenWidth! - 100) * .70,
                                 width: AppConstants.REG_IMAGE_TYPE_CUSTOMER ==
                                         imageType
-                                    ? SizeConfig.screenWidth - 160
-                                    : SizeConfig.screenWidth - 100,
+                                    ? SizeConfig.screenWidth! - 160
+                                    : SizeConfig.screenWidth! - 100,
                                 decoration: BoxDecoration(
                                   border: Border.all(color: Colors.white),
                                   //color: Colors.red,

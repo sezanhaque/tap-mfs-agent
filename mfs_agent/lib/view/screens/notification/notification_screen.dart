@@ -20,7 +20,7 @@ class NotificationScreen extends StatelessWidget {
           GetBuilder<NotificationController>(builder: (notificationController) {
         List<DateTime> _dateTimeList = [];
         return notificationController.notificationList != null
-            ? notificationController.notificationList.length > 0
+            ? notificationController.notificationList!.length > 0
                 ? RefreshIndicator(
                     onRefresh: () async {
                       await notificationController.getNotificationList();
@@ -32,7 +32,7 @@ class NotificationScreen extends StatelessWidget {
                                     width: 1170,
                                     child: ListView.builder(
                                       itemCount: notificationController
-                                          .notificationList.length,
+                                          .notificationList!.length,
                                       padding: EdgeInsets.zero,
                                       physics: NeverScrollableScrollPhysics(),
                                       shrinkWrap: true,
@@ -40,8 +40,8 @@ class NotificationScreen extends StatelessWidget {
                                         DateTime _originalDateTime =
                                             DateConverter.isoStringToLocalDate(
                                                 notificationController
-                                                    .notificationList[index]
-                                                    .createdAt);
+                                                    .notificationList![index]
+                                                    .createdAt!);
                                         DateTime _convertedDate = DateTime(
                                             _originalDateTime.year,
                                             _originalDateTime.month,
@@ -64,9 +64,9 @@ class NotificationScreen extends StatelessWidget {
                                                       child: Text(DateConverter
                                                           .isoStringToLocalDateOnly(
                                                               notificationController
-                                                                  .notificationList[
+                                                                  .notificationList![
                                                                       index]
-                                                                  .createdAt)),
+                                                                  .createdAt!)),
                                                     )
                                                   : SizedBox(),
                                               ListTile(
@@ -78,7 +78,7 @@ class NotificationScreen extends StatelessWidget {
                                                         return NotificationDialog(
                                                             notificationModel:
                                                                 notificationController
-                                                                        .notificationList[
+                                                                        .notificationList![
                                                                     index]);
                                                       });
                                                 },
@@ -91,8 +91,8 @@ class NotificationScreen extends StatelessWidget {
                                                   width: 40,
                                                   fit: BoxFit.cover,
                                                   image:
-                                                      '${Get.find<SplashController>().configModel.baseUrls.notificationImageUrl}'
-                                                      '/${notificationController.notificationList[index].image}',
+                                                      '${Get.find<SplashController>().configModel!.baseUrls!.notificationImageUrl}'
+                                                      '/${notificationController.notificationList![index].image}',
                                                   imageErrorBuilder:
                                                       (c, o, s) => Image.asset(
                                                           ImageConstants
@@ -103,7 +103,7 @@ class NotificationScreen extends StatelessWidget {
                                                 )),
                                                 title: Text(
                                                   notificationController
-                                                          .notificationList[
+                                                          .notificationList![
                                                               index]
                                                           .title ??
                                                       '',
@@ -113,7 +113,7 @@ class NotificationScreen extends StatelessWidget {
                                                 ),
                                                 subtitle: Text(
                                                   notificationController
-                                                          .notificationList[
+                                                          .notificationList![
                                                               index]
                                                           .description ??
                                                       '',

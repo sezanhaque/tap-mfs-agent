@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class Notifications extends StatelessWidget {
-  const Notifications({Key key}) : super(key: key);
+  const Notifications({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +74,7 @@ class Notifications extends StatelessWidget {
 
 class NotificationUnit extends StatelessWidget {
   const NotificationUnit({
-    Key key,
+    Key? key,
   }) : super(key: key);
 
   @override

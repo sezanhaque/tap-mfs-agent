@@ -35,8 +35,8 @@ class ProfileScreen extends StatelessWidget {
                       child: FadeInImage.assetNetwork(
                     placeholder: ImageConstants.placeholder,
                     image:
-                        '${Get.find<SplashController>().configModel.baseUrls.deliveryManImageUrl}'
-                        '/${authController.profileModel != null ? authController.profileModel.image : ''}',
+                        '${Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl}'
+                        '/${authController.profileModel != null ? authController.profileModel!.image : ''}',
                     height: 80,
                     width: 80,
                     fit: BoxFit.cover,
@@ -56,7 +56,7 @@ class ProfileScreen extends StatelessWidget {
                       padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                       child: Column(children: [
                         Text(
-                          '${authController.profileModel.fName} ${authController.profileModel.lName}',
+                          '${authController.profileModel!.fName} ${authController.profileModel!.lName}',
                           style: robotoMedium.copyWith(
                               fontSize: Dimensions.FONT_SIZE_LARGE),
                         ),
@@ -65,11 +65,11 @@ class ProfileScreen extends StatelessWidget {
                           ProfileCard(
                               title: 'since_joining'.tr,
                               data:
-                                  '${authController.profileModel.memberSinceDays} ${'days'.tr}'),
+                                  '${authController.profileModel!.memberSinceDays} ${'days'.tr}'),
                           SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
                           ProfileCard(
                               title: 'total_order'.tr,
-                              data: authController.profileModel.orderCount
+                              data: authController.profileModel!.orderCount
                                   .toString()),
                         ]),
                         SizedBox(height: 30),

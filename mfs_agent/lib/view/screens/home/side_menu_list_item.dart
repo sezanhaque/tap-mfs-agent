@@ -4,9 +4,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 class SideMenuItem extends StatelessWidget {
-  final String icon;
-  final String text;
-  final Function onTap;
+  final String? icon;
+  final String? text;
+  final Function? onTap;
 
   SideMenuItem({
     this.icon,
@@ -24,17 +24,17 @@ class SideMenuItem extends StatelessWidget {
         ),
         child: Row(
           children: <Widget>[
-            SvgPicture.asset(icon),
+            SvgPicture.asset(icon!),
             SizedBox(width: 10),
             Text(
-              this.text.tr,
+              this.text!.tr,
               style: listTitleStyle.copyWith(
                   fontWeight: FontWeight.w400, fontFamily: "Poppins"),
             ),
           ],
         ),
       ),
-      onTap: onTap,
+      onTap: onTap as void Function()?,
     );
   }
 

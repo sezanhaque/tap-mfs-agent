@@ -1,19 +1,19 @@
 class OrderDetailsModel {
-  int id;
-  int foodId;
-  int orderId;
-  double price;
-  FoodDetails foodDetails;
-  List<Variations> variation;
-  List<int> addOnIds;
-  List<int> addOnQtys;
-  double discountOnFood;
-  String discountType;
-  int quantity;
-  double taxAmount;
-  String createdAt;
-  String updatedAt;
-  int itemCampaignId;
+  int? id;
+  int? foodId;
+  int? orderId;
+  double? price;
+  FoodDetails? foodDetails;
+  List<Variations>? variation;
+  List<int>? addOnIds;
+  List<int>? addOnQtys;
+  double? discountOnFood;
+  String? discountType;
+  int? quantity;
+  double? taxAmount;
+  String? createdAt;
+  String? updatedAt;
+  int? itemCampaignId;
 
   OrderDetailsModel(
       {this.id,
@@ -43,7 +43,7 @@ class OrderDetailsModel {
     if (json['variation'] != null) {
       variation = [];
       json['variation'].forEach((v) {
-        variation.add(new Variations.fromJson(v));
+        variation!.add(new Variations.fromJson(v));
       });
     }
     addOnIds = json['add_on_ids'].cast<int>();
@@ -64,10 +64,10 @@ class OrderDetailsModel {
     data['order_id'] = this.orderId;
     data['price'] = this.price;
     if (this.foodDetails != null) {
-      data['food_details'] = this.foodDetails.toJson();
+      data['food_details'] = this.foodDetails!.toJson();
     }
     if (this.variation != null) {
-      data['variation'] = this.variation.map((v) => v.toJson()).toList();
+      data['variation'] = this.variation!.map((v) => v.toJson()).toList();
     }
     data['add_on_ids'] = this.addOnIds;
     data['add_on_qtys'] = this.addOnQtys;
@@ -83,28 +83,28 @@ class OrderDetailsModel {
 }
 
 class FoodDetails {
-  int id;
-  String name;
-  String description;
-  String image;
-  List<CategoryIds> categoryIds;
-  List<Variations> variations;
-  List<AddOns> addOns;
-  List<ChoiceOptions> choiceOptions;
-  double price;
-  double tax;
-  String taxType;
-  double discount;
-  String discountType;
-  String availableTimeStarts;
-  String availableTimeEnds;
-  int restaurantId;
-  String createdAt;
-  String updatedAt;
-  String restaurantName;
-  double restaurantDiscount;
-  double avgRating;
-  int ratingCount;
+  int? id;
+  String? name;
+  String? description;
+  String? image;
+  List<CategoryIds>? categoryIds;
+  List<Variations>? variations;
+  List<AddOns>? addOns;
+  List<ChoiceOptions>? choiceOptions;
+  double? price;
+  double? tax;
+  String? taxType;
+  double? discount;
+  String? discountType;
+  String? availableTimeStarts;
+  String? availableTimeEnds;
+  int? restaurantId;
+  String? createdAt;
+  String? updatedAt;
+  String? restaurantName;
+  double? restaurantDiscount;
+  double? avgRating;
+  int? ratingCount;
 
   FoodDetails(
       {this.id,
@@ -138,25 +138,25 @@ class FoodDetails {
     if (json['category_ids'] != null) {
       categoryIds = [];
       json['category_ids'].forEach((v) {
-        categoryIds.add(new CategoryIds.fromJson(v));
+        categoryIds!.add(new CategoryIds.fromJson(v));
       });
     }
     if (json['variations'] != null) {
       variations = [];
       json['variations'].forEach((v) {
-        variations.add(new Variations.fromJson(v));
+        variations!.add(new Variations.fromJson(v));
       });
     }
     if (json['add_ons'] != null) {
       addOns = [];
       json['add_ons'].forEach((v) {
-        addOns.add(new AddOns.fromJson(v));
+        addOns!.add(new AddOns.fromJson(v));
       });
     }
     if (json['choice_options'] != null) {
       choiceOptions = [];
       json['choice_options'].forEach((v) {
-        choiceOptions.add(new ChoiceOptions.fromJson(v));
+        choiceOptions!.add(new ChoiceOptions.fromJson(v));
       });
     }
     price = json['price'].toDouble();
@@ -182,17 +182,17 @@ class FoodDetails {
     data['description'] = this.description;
     data['image'] = this.image;
     if (this.categoryIds != null) {
-      data['category_ids'] = this.categoryIds.map((v) => v.toJson()).toList();
+      data['category_ids'] = this.categoryIds!.map((v) => v.toJson()).toList();
     }
     if (this.variations != null) {
-      data['variations'] = this.variations.map((v) => v.toJson()).toList();
+      data['variations'] = this.variations!.map((v) => v.toJson()).toList();
     }
     if (this.addOns != null) {
-      data['add_ons'] = this.addOns.map((v) => v.toJson()).toList();
+      data['add_ons'] = this.addOns!.map((v) => v.toJson()).toList();
     }
     if (this.choiceOptions != null) {
       data['choice_options'] =
-          this.choiceOptions.map((v) => v.toJson()).toList();
+          this.choiceOptions!.map((v) => v.toJson()).toList();
     }
     data['price'] = this.price;
     data['tax'] = this.tax;
@@ -213,7 +213,7 @@ class FoodDetails {
 }
 
 class CategoryIds {
-  String id;
+  String? id;
 
   CategoryIds({this.id});
 
@@ -229,8 +229,8 @@ class CategoryIds {
 }
 
 class Variations {
-  String type;
-  double price;
+  String? type;
+  double? price;
 
   Variations({this.type, this.price});
 
@@ -248,9 +248,9 @@ class Variations {
 }
 
 class AddOns {
-  int id;
-  String name;
-  double price;
+  int? id;
+  String? name;
+  double? price;
 
   AddOns({this.id, this.name, this.price});
 
@@ -270,9 +270,9 @@ class AddOns {
 }
 
 class ChoiceOptions {
-  String name;
-  String title;
-  List<String> options;
+  String? name;
+  String? title;
+  List<String>? options;
 
   ChoiceOptions({this.name, this.title, this.options});
 

@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class RegSelfieInstructionScreen extends StatelessWidget {
-  RegSelfieInstructionScreen({Key key}) : super(key: key);
+  RegSelfieInstructionScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +22,7 @@ class RegSelfieInstructionScreen extends StatelessWidget {
           children: [
             Padding(
               padding: EdgeInsets.only(
-                  bottom: SizeConfig.screenHeight * FooterTextPadding),
+                  bottom: SizeConfig.screenHeight! * FooterTextPadding),
               child: FooterButton(
                 title: 'take_selfie'.tr,
                 onPress: () {

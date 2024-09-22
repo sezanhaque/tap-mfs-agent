@@ -1,10 +1,10 @@
 import 'package:agentapp/models/companyModel.dart';
 
 class UtilityModel {
-  int categoryId;
-  String categoryTitle;
-  String categoryIconSource;
-  List<CompanyModel> itemList;
+  int? categoryId;
+  String? categoryTitle;
+  String? categoryIconSource;
+  List<CompanyModel>? itemList;
   UtilityModel(
       {this.categoryId,
       this.categoryTitle,

@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 class ProfileCard extends StatelessWidget {
   final String title;
   final String data;
-  ProfileCard({@required this.data, @required this.title});
+  ProfileCard({required this.data, required this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +18,7 @@ class ProfileCard extends StatelessWidget {
         color: Theme.of(context).cardColor,
         boxShadow: [
           BoxShadow(
-              color: Colors.grey[Get.isDarkMode ? 800 : 200],
+              color: Colors.grey[Get.isDarkMode ? 800 : 200]!,
               blurRadius: 5,
               spreadRadius: 1)
         ],

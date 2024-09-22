@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:ffi';
 
 import 'package:agentapp/controller/statement_controller.dart';
 import 'package:agentapp/data/model/body/dpdc_postpaid_body.dart';
@@ -13,7 +12,6 @@ import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/reb_prepaid_service_model.dart';
 import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/repository/trns_repo.dart';
-import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
@@ -37,38 +35,37 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
-import 'package:pdf/widgets.dart' as pw;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class TrnsController extends GetxController implements GetxService {
   final TrnsRepo trnsRepo;
   final SharedPreferences sharedPreferences;
 
-  TrnsController({@required this.sharedPreferences, @required this.trnsRepo});
-  List<NidServiceModel> _nidServices;
+  TrnsController({required this.sharedPreferences, required this.trnsRepo});
+  List<NidServiceModel>? _nidServices;
 
   /// ____Ek Pay____
   String selectedEkPayBillType = "";
   String selectedEkPayBillerType = "";
-  String ekPayTransactionId = "";
-  String ekPayDueDate = "";
+  String? ekPayTransactionId = "";
+  String? ekPayDueDate = "";
   TextEditingController ekPayMobileNumberController =
       TextEditingController(text: "");
 
   /// ____Ek Pay____
 
-  List<REBPrepaidServiceModel> _rebServices;
-  REBPrepaidReceiptModel _rebPrepaidReceiptModel;
+  List<REBPrepaidServiceModel>? _rebServices;
+  late REBPrepaidReceiptModel _rebPrepaidReceiptModel;
   REBPrepaidReceiptModel get rebPrepaidReceiptModel => rebPrepaidReceiptModel;
-  REBPOSTPAIDFETCHMODAL rebpostpaidfetchmodal;
-  BPDBPRFetchModel bpdbprFetchModel;
-  REBPostpaidReceiptModel _rebPostpaidReceiptModel;
+  REBPOSTPAIDFETCHMODAL? rebpostpaidfetchmodal;
+  BPDBPRFetchModel? bpdbprFetchModel;
+  REBPostpaidReceiptModel? _rebPostpaidReceiptModel;
   List<UtilityModel> utilities = [];
-  UtilityModel selectedUtility;
-  CompanyModel selectedCompany;
+  UtilityModel? selectedUtility;
+  CompanyModel? selectedCompany;
   String institutionBillMonth = "";
   Map<String, String> billMonths = {};
-  int noOfMonths;
+  int? noOfMonths;
   bool _isLoading = false;
   bool _isNextLoading = false;
   bool pinValid = false;
@@ -77,23 +74,23 @@ class TrnsController extends GetxController implements GetxService {
   double chargeAmount = 0;
   double walletBalance = 0;
   TextEditingController searchTextController = TextEditingController(text: "");
-  String customerName = "";
-  String customerNumber = "";
+  String? customerName = "";
+  String? customerNumber = "";
 
-  NidServiceModel selectedCorrectionType;
-  String selectedPolicyType = null;
-  int selectedBillMonth = null;
-  int selectedBillYear = null;
+  NidServiceModel? selectedCorrectionType;
+  String? selectedPolicyType = null;
+  int? selectedBillMonth = null;
+  int? selectedBillYear = null;
   GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
-  String billBreakdown = '';
-  String billType = '';
-  String billTransactionId = '';
+  String? billBreakdown = '';
+  String? billType = '';
+  String? billTransactionId = '';
   String DPDCPostPaidBillMonth = '';
-  String DPDCPostPaidtrxId = '';
-  FeesAndCommissionModel BPDBFeesAndCommission = new FeesAndCommissionModel();
-  FeesAndCommissionModel feesAndCommissionModel = new FeesAndCommissionModel();
-  DPDCFetchModal dpdcFetchModal = new DPDCFetchModal();
-  String lastDateOfPayment = "";
+  String? DPDCPostPaidtrxId = '';
+  FeesAndCommissionModel? BPDBFeesAndCommission = new FeesAndCommissionModel();
+  FeesAndCommissionModel? feesAndCommissionModel = new FeesAndCommissionModel();
+  DPDCFetchModal? dpdcFetchModal = new DPDCFetchModal();
+  String? lastDateOfPayment = "";
   TextEditingController recipientPhoneNumberController =
       new TextEditingController(text: "");
   TextEditingController billingMonthController =
@@ -122,7 +119,7 @@ class TrnsController extends GetxController implements GetxService {
       TextEditingController(text: "1");
   bool merchantFormFieldError = false;
   // List<InsuranceCompanyModel> insuranceCompanies = [];
-  DPDCPostPaidBody dpdcPostPaidBody;
+  DPDCPostPaidBody? dpdcPostPaidBody;
   bool get isLoading => _isLoading;
   bool get isNextLoading => _isNextLoading;
   set isLoading(bool val) {
@@ -145,36 +142,61 @@ class TrnsController extends GetxController implements GetxService {
   //   }
   // }
 
-  getChunks(data) {
-    var chunks = [];
+  /// Make the grid data into 3 by 3 grid and the blank part into SizeBox
+  /// so that it will show 3 rows in a row.
+  List getChunks(data) {
+    List chunks = [];
     for (var i = 0; i < data.length; i += 3) {
       chunks.add(data.sublist(i, i + 3 > data.length ? data.length : i + 3));
     }
     if (chunks.length > 0 && chunks[chunks.length - 1].length < 3) {
-      var nulls =
-          List.generate(3 - chunks[chunks.length - 1].length, (index) => null);
+      var nulls = List.generate(3 - chunks[chunks.length - 1].length as int,
+          (index) => SizedBox.shrink());
       chunks[chunks.length - 1].addAll(nulls);
     }
     return chunks;
   }
 
-  List<NidServiceModel> get getNidServices => _nidServices;
-  bool checkFieldHasError(formControlName) {
+  /// Make the grid data into 3 by 3 grid and the blank part into SizeBox
+  /// so that it will show 3 rows in a row.
+  /// 
+  /// This function is generic typed.
+  List<List<T?>> getChunksList<T>(List<T> data) {
+    List<List<T?>> chunks = [];
+
+    // Loop through the list and create chunks of 3
+    for (var i = 0; i < data.length; i += 3) {
+      chunks.add(data
+          .sublist(i, i + 3 > data.length ? data.length : i + 3)
+          .cast<T?>());
+    }
+
+    // If the last chunk has less than 3 items, fill it with SizedBox.shrink()
+    if (chunks.isNotEmpty && chunks.last.length < 3) {
+      var fillers = List.generate(
+          3 - chunks.last.length, (index) => SizedBox.shrink() as T);
+      chunks.last.addAll(fillers);
+    }
+
+    return chunks;
+  }
+
+  List<NidServiceModel>? get getNidServices => _nidServices;
+  bool? checkFieldHasError(formControlName) {
     if (formKey.currentState != null &&
-        formKey.currentState.fields != null &&
-        formKey.currentState.fields.containsKey(formControlName)) {
-      return formKey?.currentState?.fields[formControlName]?.hasError;
+        formKey.currentState!.fields.containsKey(formControlName)) {
+      return formKey.currentState?.fields[formControlName]?.hasError;
     }
     print('here');
     return false;
   }
 
-  backToHome({TextEditingController pinCodeController = null}) {
+  backToHome({TextEditingController? pinCodeController = null}) {
     resetValues(pinCodeController: pinCodeController);
     Get.offAllNamed(RouteHelper.getDashboardRoute());
   }
 
-  resetValues({TextEditingController pinCodeController = null}) {
+  resetValues({TextEditingController? pinCodeController = null}) {
     _isLoading = false;
     selectedPolicyType = null;
     _isNextLoading = false;
@@ -234,16 +256,15 @@ class TrnsController extends GetxController implements GetxService {
   //   update();
   // }
 
-  Future<ResponseModel> checkBalanceAndFetchCharges(
-      {setLoading = true, screen}) async {
+  Future<void> checkBalanceAndFetchCharges({setLoading = true, screen}) async {
     if (!isLoading && setLoading) isLoading = true;
-    String transactionType = '';
+    String? transactionType = '';
     // if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
     //   transactionType = 'NID';
     // } else
-    if ((int.parse(Get.parameters['trnsType']) == TrnsType.CashIn.index)) {
+    if ((int.parse(Get.parameters['trnsType']!) == TrnsType.CashIn.index)) {
       transactionType = 'DP';
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.NIDFees.index)) {
       transactionType = 'NID';
     }
@@ -251,53 +272,54 @@ class TrnsController extends GetxController implements GetxService {
     //     TrnsType.DPDCPostPaid.index)) {
     //   transactionType = 'DPDC';
     // }
-    else if ((int.parse(Get.parameters['trnsType']) ==
+    else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.DPDCPrePaid.index)) {
       transactionType = 'DPDCPR';
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.DESCOPrePaid.index)) {
       transactionType = 'DESPR';
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.DESCOPostPaid.index)) {
       transactionType = 'DESCO';
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.NESCOPrepaid.index)) {
       transactionType = 'NESPR';
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.NESCOPostpaid.index)) {
       transactionType = 'NESCO';
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.REBPrepaid.index)) {
       transactionType = 'REBPR';
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.B2BREFUND.index)) {
       transactionType = 'PAY';
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.Insurance.index)) {
-      transactionType = selectedCompany.code;
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+      transactionType = selectedCompany!.code;
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.MerchantPayment.index)) {
       transactionType = "MPAY";
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.WASADE.index)) {
       transactionType = "WASADE";
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.WASAKE.index)) {
       transactionType = "WASAKE";
     }
     // Ek Pay
-    else if ((int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index)) {
+    else if ((int.parse(Get.parameters['trnsType']!) ==
+        TrnsType.BAKHRE.index)) {
       transactionType = "BAKHRE";
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.WZPDCE.index)) {
       transactionType = "WZPDCE";
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.JALGE.index)) {
       transactionType = "JALGE";
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.PASGE.index)) {
       transactionType = "PASGE";
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.LNTXE.index)) {
       transactionType = "LNTXE";
     }
@@ -426,7 +448,7 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   /// fetch merchant details
-  Future<bool> fetchMerchant({@required String link}) async {
+  Future<bool> fetchMerchant({required String link}) async {
     if (!isLoading) {
       isLoading = true;
       update();
@@ -442,7 +464,7 @@ class TrnsController extends GetxController implements GetxService {
         _phoneNumber = _phoneNumber.substring(2);
       }
       recipientPhoneNumberController.text = _phoneNumber;
-      merchantNameController.text = merchant.accountName;
+      merchantNameController.text = merchant.accountName!;
       isFetched = true;
     } else {
       isFetched = false;
@@ -531,12 +553,12 @@ class TrnsController extends GetxController implements GetxService {
       feesAndCommissionModel =
           new FeesAndCommissionModel.fromJson(jsonDecode(responses[0].body));
 
-      if (feesAndCommissionModel.totalAmount > walletBalance) {
+      if (feesAndCommissionModel!.totalAmount > walletBalance) {
         showSnackBar(
             message: 'Insufficient Funds', type: SnackbarType.Failed.index);
       } else {
         Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-            int.parse(Get.parameters['trnsType'])));
+            int.parse(Get.parameters['trnsType']!)));
       }
     }
 
@@ -552,15 +574,15 @@ class TrnsController extends GetxController implements GetxService {
     await getFeesAndCommission(code, ToUserNumber).then((response) async {
       if (response.statusCode != 200) {
         showSnackBar(
-            message: response?.body['message']
-                ? response?.body['message']
+            message: response.body['message']
+                ? response.body['message']
                 : 'something_went_wrong'.tr,
             type: SnackbarType.Failed.index);
       } else {
         feesAndCommissionModel =
             new FeesAndCommissionModel.fromJson(jsonDecode(response.body));
 
-        if (feesAndCommissionModel.totalAmount > walletBalance) {
+        if (feesAndCommissionModel!.totalAmount > walletBalance) {
           showSnackBar(
               message: 'Insufficient Funds', type: SnackbarType.Failed.index);
         } else {
@@ -578,10 +600,10 @@ class TrnsController extends GetxController implements GetxService {
             } else if (response.statusCode == 200) {
               bpdbprFetchModel = new BPDBPRFetchModel.fromJson(response.body);
 
-              if (bpdbprFetchModel.responseType == "success") {
+              if (bpdbprFetchModel!.responseType == "success") {
                 Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-                    int.parse(Get.parameters['trnsType'])));
-              } else if (bpdbprFetchModel.responseType == "info") {
+                    int.parse(Get.parameters['trnsType']!)));
+              } else if (bpdbprFetchModel!.responseType == "info") {
                 showMessageDialog(
                     isDismissible: true,
                     isError: false,
@@ -607,8 +629,8 @@ class TrnsController extends GetxController implements GetxService {
                         Get.offAllNamed(RouteHelper.getDashboardRoute()),
                     footerWidgetOnTap: () =>
                         Get.offAllNamed(RouteHelper.getDashboardRoute()));
-              } else if (bpdbprFetchModel.responseType == "error") {
-                showModalErrorMessage(bpdbprFetchModel.responseMessage);
+              } else if (bpdbprFetchModel!.responseType == "error") {
+                showModalErrorMessage(bpdbprFetchModel!.responseMessage);
               }
             }
           }).catchError((error) {
@@ -636,10 +658,10 @@ class TrnsController extends GetxController implements GetxService {
     return trnsRepo.fetchDSONumber();
   }
 
-  Future<ResponseModel> initializeAmountInputScreen() async {
+  Future<void> initializeAmountInputScreen() async {
     isLoading = true;
     amountTextController.text = '';
-    var trnsType = int.parse(Get.parameters['trnsType']);
+    var trnsType = int.parse(Get.parameters['trnsType']!);
     var actions = [trnsRepo.balanceCheck()];
     // if (trnsType == TrnsType.B2BREFUND.index) {
     //   recipientPhoneNumberController.text = '';
@@ -694,7 +716,7 @@ class TrnsController extends GetxController implements GetxService {
     return trnsRepo.balanceCheck();
   }
 
-  Future<Response> fetchBalance() async {
+  Future<Response?> fetchBalance() async {
     walletBalance = 0.00;
     Response response = await trnsRepo.balanceCheck();
     if (response.statusCode != 200) {
@@ -797,7 +819,7 @@ class TrnsController extends GetxController implements GetxService {
 
   void updateCorrectionType(int value) {
     selectedCorrectionType =
-        _nidServices.firstWhere((element) => element.id == value);
+        _nidServices!.firstWhere((element) => element.id == value);
   }
 
   transactionSubmit(that, int trnsType) {
@@ -852,8 +874,8 @@ class TrnsController extends GetxController implements GetxService {
         regNo: recipientPhoneNumberController.text,
         numberOfMonth: noOfMonths.toString(),
         shortName: recipientShortName.text,
-        institutionCode: selectedCompany.code,
-        flow: selectedCompany.flow,
+        institutionCode: selectedCompany!.code,
+        flow: selectedCompany!.flow,
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
     if (response.statusCode == 200) {
@@ -896,7 +918,7 @@ class TrnsController extends GetxController implements GetxService {
         policyNo: policyNumberController.text,
         policyType: selectedPolicyType,
         amount: double.parse(amountTextController.text),
-        code: selectedCompany.code,
+        code: selectedCompany!.code,
         notificationNumber: recipientPhoneNumberController.text,
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
@@ -1132,7 +1154,7 @@ class TrnsController extends GetxController implements GetxService {
     Response response = await trnsRepo.nescoPostpaidSubmit(
         notificationNumber: recipientPhoneNumberController.text,
         billNumber: customerNumberController.text,
-        billMonth: selectedBillMonth + 1,
+        billMonth: selectedBillMonth! + 1,
         billYear: selectedBillYear,
         billAmount: int.parse(amountTextController.text),
         transactionId: billTransactionId,
@@ -1207,7 +1229,7 @@ class TrnsController extends GetxController implements GetxService {
         customerNo: customerNumberController.text,
         billAmount: amountTextController.text,
         notificationNumber: recipientPhoneNumberController.text,
-        transactionId: dpdcFetchModal.transactionId,
+        transactionId: dpdcFetchModal!.transactionId,
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
     if (response.statusCode == 200) {
@@ -1333,7 +1355,7 @@ class TrnsController extends GetxController implements GetxService {
         meterNumber: customerNumberController.text,
         billAmount: amountTextController.text,
         notificationNumber: recipientPhoneNumberController.text,
-        transactionId: bpdbprFetchModel.transactionId,
+        transactionId: bpdbprFetchModel!.transactionId,
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
     if (response.statusCode == 200) {
@@ -1444,9 +1466,9 @@ class TrnsController extends GetxController implements GetxService {
       if (response.statusCode == 200) {
         FeesAndChargesModel feesAndCharges =
             new FeesAndChargesModel.fromJson(response.body);
-        if (feesAndCharges.HasSufficientBalance) {
+        if (feesAndCharges.HasSufficientBalance!) {
           Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-              int.parse(Get.parameters['trnsType'])));
+              int.parse(Get.parameters['trnsType']!)));
         } else {
           showSnackBar(
               message: 'Insufficient Funds', type: SnackbarType.Failed.index);
@@ -1467,7 +1489,8 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   /// Get Polli Bidyut Prepaid Receipt
-  void REBPrepaidReceipt({TrnsSubmitScreen that, String trxId}) async {
+  void REBPrepaidReceipt(
+      {required TrnsSubmitScreen that, required String trxId}) async {
     that.getProcessingDialog();
     update();
     Response response = await trnsRepo.REBPrepaidReceipt(trxId: trxId);
@@ -1493,7 +1516,8 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   /// Get DPDC Postpaid Receipt
-  void DPDCPostpaidReceipt({TrnsSubmitScreen that, String trxId}) async {
+  void DPDCPostpaidReceipt(
+      {required TrnsSubmitScreen that, required String trxId}) async {
     that.getProcessingDialog();
     update();
 
@@ -1518,7 +1542,8 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   /// Get BPDBPR Receipt
-  void BPDBPRReceipt({TrnsSubmitScreen that, String trxId}) async {
+  void BPDBPRReceipt(
+      {required TrnsSubmitScreen that, required String trxId}) async {
     that.getProcessingDialog();
     update();
 
@@ -1569,7 +1594,8 @@ class TrnsController extends GetxController implements GetxService {
   // }
 
   /// Get DPDC Prepaid Receipt
-  void DPDCPrepaidReceipt({TrnsSubmitScreen that, String trxId}) async {
+  void DPDCPrepaidReceipt(
+      {required TrnsSubmitScreen that, required String trxId}) async {
     that.getProcessingDialog();
     update();
 
@@ -1635,7 +1661,7 @@ class TrnsController extends GetxController implements GetxService {
   Future<Response> getNidCharges() async {
     return trnsRepo.nidCharges(
         nidNo: nidNumberTextController.text,
-        correctionType: selectedCorrectionType.id);
+        correctionType: selectedCorrectionType!.id);
   }
 
   void nidFeesSubmit(TrnsSubmitScreen that) async {
@@ -1645,7 +1671,7 @@ class TrnsController extends GetxController implements GetxService {
     // await checkBalanceAndFetchCharges();
     Response response = await trnsRepo.nidFeePayment(
         nidNo: nidNumberTextController.text,
-        correctionType: selectedCorrectionType.id,
+        correctionType: selectedCorrectionType!.id,
         notificationNumber: recipientPhoneNumberController.text,
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
@@ -1670,7 +1696,7 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   void gotoNextScreen() {
-    if (formKey.currentState != null && formKey.currentState.validate()) {
+    if (formKey.currentState != null && formKey.currentState!.validate()) {
       amountTextController.text = '';
       if (Get.parameters['trnsType'] == TrnsType.CashIn.index.toString()) {
         isNextLoading = true;
@@ -1682,7 +1708,7 @@ class TrnsController extends GetxController implements GetxService {
               response.body.containsKey('userType')) {
             if (response.body['userType'] == 'User')
               Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-                  int.parse(Get.parameters['trnsType'])));
+                  int.parse(Get.parameters['trnsType']!)));
             else {
               showMessageDialog(
                   isError: true,
@@ -1743,10 +1769,10 @@ class TrnsController extends GetxController implements GetxService {
         //     int.parse(Get.parameters['trnsType'])));
       } else if (Get.parameters['trnsType'] ==
           TrnsType.Institution.index.toString()) {
-        if (Get.find<TrnsController>().selectedCompany.flow == 1) {
+        if (Get.find<TrnsController>().selectedCompany!.flow == 1) {
           Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-              int.parse(Get.parameters['trnsType'])));
-        } else if (Get.find<TrnsController>().selectedCompany.flow == 2) {
+              int.parse(Get.parameters['trnsType']!)));
+        } else if (Get.find<TrnsController>().selectedCompany!.flow == 2) {
           InstitutionBillCheck();
         }
         // Get.toNamed(RouteHelper.getTrnsSubmitScreen(
@@ -1757,7 +1783,7 @@ class TrnsController extends GetxController implements GetxService {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
         Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-            int.parse(Get.parameters['trnsType'])));
+            int.parse(Get.parameters['trnsType']!)));
       } else if (Get.parameters['trnsType'] ==
           TrnsType.DPDCPostPaid.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
@@ -1770,14 +1796,14 @@ class TrnsController extends GetxController implements GetxService {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
         Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-            int.parse(Get.parameters['trnsType'])));
+            int.parse(Get.parameters['trnsType']!)));
       } else if (Get.parameters['trnsType'] ==
           TrnsType.DESCOPrePaid.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
         Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-            int.parse(Get.parameters['trnsType'])));
+            int.parse(Get.parameters['trnsType']!)));
       } else if (Get.parameters['trnsType'] ==
           TrnsType.DESCOPostPaid.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
@@ -1796,7 +1822,7 @@ class TrnsController extends GetxController implements GetxService {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
         Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-            int.parse(Get.parameters['trnsType'])));
+            int.parse(Get.parameters['trnsType']!)));
       }
       // else if (Get.parameters['trnsType'] ==
       //     TrnsType.NESCOPostpaid.index.toString()) {
@@ -1811,7 +1837,7 @@ class TrnsController extends GetxController implements GetxService {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
         Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-            int.parse(Get.parameters['trnsType'])));
+            int.parse(Get.parameters['trnsType']!)));
         // Get.toNamed(RouteHelper.getREBPrepaidRoute(
         //     int.parse(Get.parameters['trnsType'])));
       }
@@ -1843,7 +1869,7 @@ class TrnsController extends GetxController implements GetxService {
                   ? merchantNameController.text = response.body['userName']
                   : "";
               Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-                  int.parse(Get.parameters['trnsType'])));
+                  int.parse(Get.parameters['trnsType']!)));
             } else {
               showMessageDialog(
                   isError: true,
@@ -1923,13 +1949,15 @@ class TrnsController extends GetxController implements GetxService {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
         Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-            int.parse(Get.parameters['trnsType'])));
+            int.parse(Get.parameters['trnsType']!)));
       } else if (Get.parameters['trnsType'] ==
           TrnsType.NIDFees.index.toString()) {
         TrnsController controller = Get.find<TrnsController>();
-        if (controller.formKey?.currentState?.fields['nidNumber'].isValid &&
-            controller
-                .formKey?.currentState?.fields['serviceTypeSelector'].isValid) {
+        if (controller.formKey.currentState?.fields['nidNumber']?.isValid ==
+                true &&
+            controller.formKey.currentState?.fields['serviceTypeSelector']
+                    ?.isValid ==
+                true) {
           if (controller.selectedBillUserType == BillUserType.Self.index) {
             controller.recipientPhoneNumberController.text =
                 controller.trnsRepo.getUserMobile();
@@ -1947,7 +1975,7 @@ class TrnsController extends GetxController implements GetxService {
     controller.getNidCharges().then((response) {
       if (response.body['Amount'] == null) {
         controller.isNextLoading = false;
-        String message = '';
+        String? message = '';
         if (response.body['message'] != null) {
           message = response.body['message'];
         } else {
@@ -1957,7 +1985,7 @@ class TrnsController extends GetxController implements GetxService {
         showMessageDialog(
             onClose: () => Get.back(),
             isError: true,
-            bodyContent: Text(message, textAlign: TextAlign.center),
+            bodyContent: Text(message!, textAlign: TextAlign.center),
             footerContent: Text(
               'try_again'.tr,
               style: TextStyle(
@@ -1969,27 +1997,27 @@ class TrnsController extends GetxController implements GetxService {
         controller.isNextLoading = false;
         controller.update();
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType'])));
+            int.parse(Get.parameters['trnsType']!)));
       }
     });
   }
 
   /// Check Institution Bill
-  Future<ResponseModel> InstitutionBillCheck() async {
+  Future<ResponseModel?> InstitutionBillCheck() async {
     isNextLoading = true;
     update();
     billingMonthController.text = institutionBillMonth;
     Response response = await trnsRepo.InstitutionDueFetch(
         regNo: recipientPhoneNumberController.text,
         billDate: institutionBillMonth,
-        institutionCode: selectedCompany.code);
-    ResponseModel responseModel;
+        institutionCode: selectedCompany!.code);
+    ResponseModel? responseModel;
     if (response.statusCode == 200) {
       var processedRes = jsonDecode(response.body["billAmount"]);
       if (processedRes != '' && processedRes > 0) {
         amountTextController.text = (response.body["billAmount"]);
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType'])));
+            int.parse(Get.parameters['trnsType']!)));
       } else if (response.body["billAmount"].contains("\"\"")) {
         showMessageDialog(
             onClose: () => Get.back(),
@@ -2047,7 +2075,7 @@ class TrnsController extends GetxController implements GetxService {
     return responseModel;
   }
 
-  Future<ResponseModel> DPDCBillCheck() async {
+  Future<ResponseModel?> DPDCBillCheck() async {
     isNextLoading = true;
     update();
     // final DateTime now = DateTime.now();
@@ -2065,10 +2093,10 @@ class TrnsController extends GetxController implements GetxService {
     billingMonthController.text = DPDCPostPaidBillMonth;
     Response response = await trnsRepo.DPDCDueFetch(billingMonthController.text,
         customerNumberController.text, recipientPhoneNumberController.text);
-    ResponseModel responseModel;
+    ResponseModel? responseModel;
 
     if (response.statusCode == 200) {
-      var billAmount = null;
+      dynamic billAmount = null;
 
       // check if bill amount is not null then assign
       if (response.body["billAmount"] != null) {
@@ -2105,7 +2133,7 @@ class TrnsController extends GetxController implements GetxService {
         DPDCPostPaidtrxId = response.body["transactionId"];
         lastDateOfPayment = response.body["lastPayDate"];
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType'])));
+            int.parse(Get.parameters['trnsType']!)));
       }
 
       /// else if bill amount is equal to or less than 0
@@ -2159,7 +2187,7 @@ class TrnsController extends GetxController implements GetxService {
     return responseModel;
   }
 
-  Future<ResponseModel> DESCOPostPaidBillCheck() async {
+  Future<ResponseModel?> DESCOPostPaidBillCheck() async {
     isNextLoading = true;
     update();
     // final DateTime now = DateTime.now();
@@ -2171,14 +2199,14 @@ class TrnsController extends GetxController implements GetxService {
     billingMonthController.text = DPDCPostPaidBillMonth;
     Response response =
         await trnsRepo.DESCOPostPaidDueCheck(customerNumberController.text);
-    ResponseModel responseModel;
+    ResponseModel? responseModel;
     if (response.statusCode == 200) {
       if (double.parse(response.body["billAmount"]) > 0) {
         amountTextController.text = (response.body["billAmount"]);
         billTransactionId = response.body['transactionId'];
 
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType'])));
+            int.parse(Get.parameters['trnsType']!)));
       } else {
         showMessageDialog(
             isError: false,
@@ -2231,7 +2259,7 @@ class TrnsController extends GetxController implements GetxService {
         footerWidgetOnTap: () => Get.back());
   }
 
-  Future<ResponseModel> NESCOPostPaidBillCheck() async {
+  Future<ResponseModel?> NESCOPostPaidBillCheck() async {
     isNextLoading = true;
     update();
     final DateTime now = DateTime.now();
@@ -2241,15 +2269,17 @@ class TrnsController extends GetxController implements GetxService {
         : now.month.toString();
     billingMonthController.text = month;
     Response response = await trnsRepo.NESCOPostPaidDueCheck(
-        customerNumberController.text, selectedBillMonth + 1, selectedBillYear);
-    ResponseModel responseModel;
+        customerNumberController.text,
+        selectedBillMonth! + 1,
+        selectedBillYear);
+    ResponseModel? responseModel;
     if (response.statusCode == 200) {
       if (double.parse(response.body["billAmount"]) > 0) {
         amountTextController.text = (response.body["billAmount"]);
         billTransactionId = response.body['transactionId'];
         customerName = response.body['customerName'];
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType'])));
+            int.parse(Get.parameters['trnsType']!)));
       } else {
         showMessageDialog(
             isError: false,
@@ -2300,13 +2330,13 @@ class TrnsController extends GetxController implements GetxService {
   void nextPageFromCompanies() {
     isLoading = false;
     Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
-        int.parse(Get.parameters['trnsType'])));
+        int.parse(Get.parameters['trnsType']!)));
   }
 
   void onTryAgainTap(pinCodeController) {
     resetValues(pinCodeController: pinCodeController);
     Get.back();
-    var trnsType = int.parse(Get.parameters['trnsType']);
+    var trnsType = int.parse(Get.parameters['trnsType']!);
     if (trnsType == TrnsType.NIDFees.index) {
       Get.offAllNamed(RouteHelper.getTrnsInfoInputScreen(trnsType),
           predicate: (route) {
@@ -2328,8 +2358,8 @@ class TrnsController extends GetxController implements GetxService {
     }
   }
 
-  String companyAppBarTitle() {
-    return selectedCompany != null ? selectedCompany.description : '';
+  String? companyAppBarTitle() {
+    return selectedCompany != null ? selectedCompany!.description : '';
   }
 
   String getTrxID(String message) {
@@ -2360,10 +2390,10 @@ class TrnsController extends GetxController implements GetxService {
     enteredKeyword.isEmpty
         ? _searchResults = companies
         : _searchResults = companies.where((company) {
-            return company.description
+            return company.description!
                     .toLowerCase()
                     .contains(enteredKeyword.toLowerCase()) ||
-                company.code
+                company.code!
                     .toLowerCase()
                     .contains(enteredKeyword.toLowerCase());
           }).toList();
@@ -2380,7 +2410,7 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   /// This function is called to check Ek Pay Due
-  Future<ResponseModel> EkPayDueCheck() async {
+  Future<ResponseModel?> EkPayDueCheck() async {
     isNextLoading = true;
     update();
     print(selectedEkPayBillType);
@@ -2390,7 +2420,7 @@ class TrnsController extends GetxController implements GetxService {
         billType: selectedEkPayBillType,
         billMobileNo: ekPayMobileNumberController.text);
 
-    ResponseModel responseModel;
+    ResponseModel? responseModel;
     if (response.statusCode == 200) {
       if (double.parse(response.body["billAmount"]) > 0) {
         amountTextController.text = (response.body["billAmount"]);
@@ -2400,7 +2430,7 @@ class TrnsController extends GetxController implements GetxService {
             ? customerName = response.body['customerName']
             : customerName = '';
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType'])));
+            int.parse(Get.parameters['trnsType']!)));
       } else {
         showMessageDialog(
             isError: false,
@@ -2412,13 +2442,13 @@ class TrnsController extends GetxController implements GetxService {
                       fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
                       color: PrimaryColor),
                 ),
-                int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index
+                int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index
                     ? Text(
                         '${"customer_online_code".tr + ": " + customerNumberController.text}',
                         style:
                             TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
                       )
-                    : int.parse(Get.parameters['trnsType']) ==
+                    : int.parse(Get.parameters['trnsType']!) ==
                             TrnsType.WZPDCE.index
                         ? Text(
                             '${"account_number".tr + ": " + customerNumberController.text}',
@@ -2503,7 +2533,7 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   // Fetch REB Postpaid Bill details
-  Future<Response> fetchREBPostpaidBill({String billerId}) async {
+  Future<Response> fetchREBPostpaidBill({String? billerId}) async {
     isNextLoading = true;
     update();
 
@@ -2519,14 +2549,14 @@ class TrnsController extends GetxController implements GetxService {
     } else if (response.statusCode == 200) {
       rebpostpaidfetchmodal = new REBPOSTPAIDFETCHMODAL.fromJson(response.body);
 
-      if (rebpostpaidfetchmodal.responseType == "success") {
+      if (rebpostpaidfetchmodal!.responseType == "success") {
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType'])));
+            int.parse(Get.parameters['trnsType']!)));
 
         // print("REB Post paid bill: ${rebpostpaidfetchmodal.billAmount}");
         // print("REB Post paid payload: ${rebpostpaidfetchmodal.payload}");
         // print("REB Post paid date: ${rebpostpaidfetchmodal.date}");
-      } else if (rebpostpaidfetchmodal.responseType == "info") {
+      } else if (rebpostpaidfetchmodal!.responseType == "info") {
         showMessageDialog(
             isDismissible: true,
             isError: false,
@@ -2550,10 +2580,11 @@ class TrnsController extends GetxController implements GetxService {
             onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
             footerWidgetOnTap: () =>
                 Get.offAllNamed(RouteHelper.getDashboardRoute()));
-      } else if (rebpostpaidfetchmodal.responseType == "error") {
-        showModalErrorMessage(rebpostpaidfetchmodal.responseMessage);
+      } else if (rebpostpaidfetchmodal!.responseType == "error") {
+        showModalErrorMessage(rebpostpaidfetchmodal!.responseMessage);
       }
-      print("REB Post paid response: ${rebpostpaidfetchmodal.responseMessage}");
+      print(
+          "REB Post paid response: ${rebpostpaidfetchmodal!.responseMessage}");
     }
     isNextLoading = false;
     update();
@@ -2569,8 +2600,8 @@ class TrnsController extends GetxController implements GetxService {
     update();
 
     Response response = await trnsRepo.REBPostpaidSubmit(
-        billerId: rebpostpaidfetchmodal.billerCode,
-        transactionId: rebpostpaidfetchmodal.transactionId,
+        billerId: rebpostpaidfetchmodal!.billerCode,
+        transactionId: rebpostpaidfetchmodal!.transactionId,
         notificationNumber: "88" + recipientPhoneNumberController.text,
         pin: base64.encode(utf8.encode(that.pinCodeController.text)));
 
@@ -2605,7 +2636,8 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   /// Get REB Postpaid Receipt
-  void REBPostpaidReceipt({TrnsSubmitScreen that, String trxId}) async {
+  void REBPostpaidReceipt(
+      {required TrnsSubmitScreen that, required String trxId}) async {
     that.getProcessingDialog();
     update();
 
@@ -2618,7 +2650,7 @@ class TrnsController extends GetxController implements GetxService {
 
       /// Using Generate PDF Function from Statement Controller
       Get.find<StatementController>()
-          .generateREBPostpaidPdf(_rebPostpaidReceiptModel);
+          .generateREBPostpaidPdf(_rebPostpaidReceiptModel!);
     } else {
       Get.back();
       var errorMessage = jsonDecode(response.body['message']);

@@ -9,7 +9,6 @@ import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -22,6 +21,7 @@ import 'package:get/get.dart';
 
 class BillScreen extends StatelessWidget {
   // List<Color> gridColors = [GridColor3, Green100, GridColor1, GridColor2];
+  late List<Widget> gridItems;
   List<Color> gridColors = [GridColor3, Green100, GridColor1, GridColor2];
   int _gridColorIndex = 0;
   int getGridColorIndex() {
@@ -36,10 +36,9 @@ class BillScreen extends StatelessWidget {
 
   List<Widget> makeGridItems(List<UtilityModel> fetchedData) {
     _gridColorIndex = -1;
-    List<Widget> grids = [];
-    return grids = List<Widget>.from(fetchedData.map((item) => GestureDetector(
+    return List<Widget>.from(fetchedData.map((item) => GestureDetector(
           onTap: () {
-            if (ImplementedBills.contains(item.categoryTitle.toUpperCase())) {
+            if (ImplementedBills.contains(item.categoryTitle!.toUpperCase())) {
               Get.toNamed(RouteHelper.getSubUtilitiesScreen(item.categoryId));
             } else {
               // showCustomSnackBar('Coming Soon');
@@ -65,8 +64,8 @@ class BillScreen extends StatelessWidget {
             }
           },
           child: GridCardUnit(
-            cardWidth: (SizeConfig.screenWidth - 60) / 3,
-            cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
+            cardWidth: (SizeConfig.screenWidth! - 60) / 3,
+            cardHeight: (SizeConfig.screenWidth! - 60) / 3.6,
             color: gridColors[getGridColorIndex()],
             cardBodyImgPath: item.categoryIconSource,
             cardFooterText: "${item.categoryTitle}",
@@ -102,15 +101,11 @@ class BillScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          controller.utilities.length > 0
+                          controller.utilities.isNotEmpty
                               ? Column(
                                   children: [
-                                    // HeaderUnderlined(
-                                    //     title: "bill".tr,
-                                    //     textColor: COLOR_INPUT_TEXT),
-                                    // SpaceVerticalMedium(),
                                     ...controller
-                                        .getChunks(
+                                        .getChunksList(
                                             makeGridItems(controller.utilities))
                                         .map((items) => Column(
                                               children: [
@@ -123,15 +118,8 @@ class BillScreen extends StatelessWidget {
                                                   children:
                                                       List<Widget>.from(
                                                           items.map((item) =>
-                                                              item == null
-                                                                  ? Container(
-                                                                      width:
-                                                                          (SizeConfig.screenWidth - 60) /
-                                                                              3,
-                                                                      height: (SizeConfig.screenWidth -
-                                                                              60) /
-                                                                          3.6,
-                                                                    )
+                                                              item is SizedBox
+                                                                  ? blackGridCard()
                                                                   : item)),
                                                 ),
                                                 SpaceVerticalMedium(),
@@ -152,17 +140,17 @@ class BillScreen extends StatelessWidget {
 }
 
 class BillInfoCard extends StatelessWidget {
-  final Color color;
-  final String headerIconPath;
-  final String date;
-  final String title;
-  final String subTitle;
-  final double amount;
-  final Widget description;
-  final double width;
+  final Color? color;
+  final String? headerIconPath;
+  final String? date;
+  final String? title;
+  final String? subTitle;
+  final double? amount;
+  final Widget? description;
+  final double? width;
 
   const BillInfoCard(
-      {Key key,
+      {Key? key,
       this.color,
       this.headerIconPath,
       this.date,
@@ -175,7 +163,6 @@ class BillInfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
     return Container(
       width: width,
       padding: EdgeInsets.all(10),
@@ -193,7 +180,7 @@ class BillInfoCard extends StatelessWidget {
               IconCircular(
                 height: 25,
                 width: 25,
-                iconPath: headerIconPath,
+                iconPath: headerIconPath!,
               ),
               Container(
                   padding: EdgeInsets.symmetric(vertical: 3, horizontal: 5),
@@ -201,14 +188,14 @@ class BillInfoCard extends StatelessWidget {
                     color: Colors.white,
                     borderRadius: BorderRadiusMedium,
                   ),
-                  child: Text(date,
+                  child: Text(date!,
                       style: TextStyle(
                           fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL)))
             ],
           ),
           SpaceVerticalSmall(),
           Text(
-            title,
+            title!,
             style: TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
           ),
           Text(subTitle ?? "",

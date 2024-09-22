@@ -14,7 +14,7 @@ import 'package:pin_code_fields/pin_code_fields.dart';
 
 class VerificationScreen extends StatelessWidget {
   final String number;
-  VerificationScreen({@required this.number});
+  VerificationScreen({required this.number});
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +41,7 @@ class VerificationScreen extends StatelessWidget {
                           text: ' $number',
                           style: robotoMedium.copyWith(
                               color:
-                                  Theme.of(context).textTheme.bodyText1.color)),
+                                  Theme.of(context).textTheme.bodyLarge!.color)),
                     ])),
                     Padding(
                       padding:
@@ -54,8 +54,8 @@ class VerificationScreen extends StatelessWidget {
                         pinTheme: PinTheme(
                           shape: PinCodeFieldShape.box,
                           borderRadius: BorderRadius.circular(5),
-                          fieldHeight: SizeConfig.screenHeight * 0.07,
-                          fieldWidth: (SizeConfig.screenWidth - (40 + 120)) / 4,
+                          fieldHeight: SizeConfig.screenHeight! * 0.07,
+                          fieldWidth: (SizeConfig.screenWidth! - (40 + 120)) / 4,
                           activeColor: Colors.grey.withOpacity(.5),
                           selectedColor: PrimaryColor,
                           inactiveColor: Colors.grey.withOpacity(.5),

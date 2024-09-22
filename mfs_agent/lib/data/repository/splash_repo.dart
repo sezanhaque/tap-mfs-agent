@@ -1,7 +1,6 @@
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 // import 'package:uuid/uuid.dart';
@@ -12,14 +11,14 @@ class SplashRepo {
   final SharedPreferences sharedPreferences;
   // final uuid = Uuid();
 
-  SplashRepo({@required this.sharedPreferences, @required this.apiClient});
+  SplashRepo({required this.sharedPreferences, required this.apiClient});
 
   Future<Response> getConfigData() async {
     Response _response = await apiClient.getData(AppConstants.CONFIG_URI);
     return _response;
   }
 
-  String getUserMobileNumber() {
+  String? getUserMobileNumber() {
     return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
   }
 
@@ -44,11 +43,11 @@ class SplashRepo {
     }
     if (!sharedPreferences.containsKey(AppConstants.COUNTRY_CODE)) {
       return sharedPreferences.setString(
-          AppConstants.COUNTRY_CODE, AppConstants.languages[0].countryCode);
+          AppConstants.COUNTRY_CODE, AppConstants.languages[0].countryCode!);
     }
     if (!sharedPreferences.containsKey(AppConstants.LANGUAGE_CODE)) {
       return sharedPreferences.setString(
-          AppConstants.LANGUAGE_CODE, AppConstants.languages[0].languageCode);
+          AppConstants.LANGUAGE_CODE, AppConstants.languages[0].languageCode!);
     }
     if (!sharedPreferences.containsKey(AppConstants.NOTIFICATION)) {
       return sharedPreferences.setBool(AppConstants.NOTIFICATION, true);
@@ -76,7 +75,7 @@ class SplashRepo {
   }
 
   Future<bool> setDeviceID() async {
-    final deviceID = (await deviceInfoPlugin.androidInfo).androidId;
+    final deviceID = (await deviceInfoPlugin.androidInfo).id;
     return sharedPreferences.setString(AppConstants.DEVICE_ID, deviceID);
   }
 }

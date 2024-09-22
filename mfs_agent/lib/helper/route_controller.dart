@@ -4,7 +4,7 @@ class EnterFromRight extends PageRouteBuilder {
   final Widget enterPage;
   final Widget exitPage;
 
-  EnterFromRight({@required this.exitPage, @required this.enterPage})
+  EnterFromRight({required this.exitPage, required this.enterPage})
       : super(
           pageBuilder: (
             BuildContext context,

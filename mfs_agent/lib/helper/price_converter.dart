@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 
 class PriceConverter {
   static String convertPrice(double price,
-      {double discount, String discountType, int asFixed = 2}) {
+      {double? discount, String? discountType, int asFixed = 2}) {
     if (discount != null && discountType != null) {
       if (discountType == 'amount') {
         price = price - discount;
@@ -11,7 +11,7 @@ class PriceConverter {
         price = price - ((discount / 100) * price);
       }
     }
-    return '${Get.find<SplashController>().configModel.currencySymbol} '
+    return '${Get.find<SplashController>().configModel!.currencySymbol} '
         '${(price).toStringAsFixed(asFixed).replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},')}';
   }
 
@@ -38,6 +38,6 @@ class PriceConverter {
 
   static String percentageCalculation(
       String price, String discount, String discountType) {
-    return '$discount${discountType == 'percent' ? '%' : Get.find<SplashController>().configModel.currencySymbol} OFF';
+    return '$discount${discountType == 'percent' ? '%' : Get.find<SplashController>().configModel!.currencySymbol} OFF';
   }
 }

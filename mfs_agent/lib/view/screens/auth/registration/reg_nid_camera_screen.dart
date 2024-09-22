@@ -13,25 +13,22 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_native_image/flutter_native_image.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
-import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:image/image.dart' as img;
 import 'package:permission_handler/permission_handler.dart';
 
 class RegNidCameraScreen extends StatefulWidget {
-  RegNidCameraScreen({Key key, this.imageType}) : super(key: key);
+  RegNidCameraScreen({Key? key, this.imageType}) : super(key: key);
 
-  final String imageType;
-  List<CameraDescription> cameras;
+  final String? imageType;
+  List<CameraDescription>? cameras;
 
   @override
   _RegNidCameraScreenState createState() => _RegNidCameraScreenState();
 }
 
 class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
-  CameraController _controller;
-  Future<void> _initializeControllerFuture;
+  late CameraController _controller;
+  Future<void>? _initializeControllerFuture;
   int selectedCamera = 0;
 
   final int _initialOriginX = 500;
@@ -40,14 +37,13 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
   final int _initialHeight = 950;
 
   initializeCamera(int cameraIndex) async {
-    
     final cameraPermission = Permission.camera;
 
     if (await cameraPermission.status.isDenied ||
         await cameraPermission.status.isPermanentlyDenied) {
       getCameraDisclosure(onAccept: () {
         _controller = CameraController(
-          widget.cameras[cameraIndex],
+          widget.cameras![cameraIndex],
           ResolutionPreset.veryHigh,
           enableAudio: false,
         );
@@ -69,7 +65,7 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
       });
     } else {
       _controller = CameraController(
-        widget.cameras[cameraIndex],
+        widget.cameras![cameraIndex],
         ResolutionPreset.veryHigh,
         enableAudio: false,
       );
@@ -132,10 +128,12 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
       child: GetBuilder<RegistrationController>(
         builder: (regController) {
           return Scaffold(
-            body: WillPopScope(
-              onWillPop: () async {
-                onBackPressed();
-                return false;
+            body: PopScope(
+              onPopInvokedWithResult: (didPop, result) => () async {
+                if (didPop) {
+                  onBackPressed();
+                  return;
+                }
               },
               child: Stack(
                 alignment: FractionalOffset.center,
@@ -197,7 +195,7 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
                           child: Column(
                             children: [
                               SizedBox(
-                                height: (SizeConfig.screenWidth) * 0.2,
+                                height: SizeConfig.screenWidth! * 0.2,
                               ),
                               Container(
                                 decoration: BoxDecoration(
@@ -239,7 +237,7 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
                                 color: Colors.white,
                               ),
                               SizedBox(
-                                height: (SizeConfig.screenWidth) * 0.7,
+                                height: SizeConfig.screenWidth! * 0.7,
                               ),
                               TitleText(
                                 text: 'camera_nid_instruction'.tr,
@@ -255,7 +253,7 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
                     alignment: Alignment.bottomCenter,
                     child: Container(
                       width: double.infinity,
-                      height: SizeConfig.screenHeight * .2, // 180.0,
+                      height: SizeConfig.screenHeight! * .2, // 180.0,
                       padding: EdgeInsets.all(20.0),
                       //color: Color.fromRGBO(00, 00, 00, 0.7),
                       child: Align(
@@ -317,7 +315,7 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
       //we need height and width of the image, that is why we convert it to a
       // image object from file
       final bytes = await File(file.path).readAsBytes();
-      final img.Image capturedImage = img.decodeImage(bytes);
+      final img.Image capturedImage = img.decodeImage(bytes)!;
 
       // then we calculate new origin points from where we'll start cropping and
       // the width and height of the portion to crop. we have to do this

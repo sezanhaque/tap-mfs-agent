@@ -4,10 +4,8 @@ import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_state.dart';
 
 class TapLimitScreen extends StatefulWidget {
   @override
@@ -16,7 +14,7 @@ class TapLimitScreen extends StatefulWidget {
 
 class _TapLimitScreenState extends State<TapLimitScreen> {
   var list = ['Daily', 'Monthly'];
-  var selectedItem = '';
+  String? selectedItem = '';
 
   @override
   void initState() {
@@ -85,7 +83,7 @@ class _TapLimitScreenState extends State<TapLimitScreen> {
                             value: item,
                           );
                         }).toList(),
-                        onChanged: (String newValue) {
+                        onChanged: (String? newValue) {
                           setState(() {
                             selectedItem = newValue;
                           });
@@ -180,17 +178,17 @@ class _TapLimitScreenState extends State<TapLimitScreen> {
 }
 
 class LimitUnit extends StatelessWidget {
-  Color titleColor;
+  Color? titleColor;
 
   LimitUnit({
     this.titleColor,
-    Key key,
+    Key? key,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: (SizeConfig.screenWidth - 70) / 2,
+      width: (SizeConfig.screenWidth! - 70) / 2,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,

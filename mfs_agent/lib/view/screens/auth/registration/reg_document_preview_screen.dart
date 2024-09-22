@@ -10,11 +10,11 @@ import 'package:get/get_state_manager/src/simple/get_state.dart';
 
 class RegDocumentCameraPreviewScreen extends StatefulWidget {
   RegDocumentCameraPreviewScreen({
-    Key key,
+    Key? key,
     this.imageType,
   }) : super(key: key);
 
-  final String imageType;
+  final String? imageType;
 
   @override
   _RegDocumentCameraPreviewScreenState createState() =>
@@ -87,11 +87,11 @@ class _RegDocumentCameraPreviewScreenState
                         child: Column(
                           children: [
                             SizedBox(
-                              height: (SizeConfig.screenWidth) * 0.2,
+                              height: SizeConfig.screenWidth! * 0.2,
                             ),
                             SizedBox(
-                              height: (SizeConfig.screenWidth - 160) +
-                                  (SizeConfig.screenWidth - 160) * 0.8,
+                              height: (SizeConfig.screenWidth! - 160) +
+                                  (SizeConfig.screenWidth! - 160) * 0.8,
                             ),
                           ],
                         ),
@@ -103,7 +103,7 @@ class _RegDocumentCameraPreviewScreenState
                   alignment: Alignment.bottomCenter,
                   child: Container(
                     width: double.infinity,
-                    height: SizeConfig.screenHeight * .2, // 180.0,
+                    height: SizeConfig.screenHeight! * .2, // 180.0,
                     padding: EdgeInsets.all(20.0),
                     //color: Color.fromRGBO(00, 00, 00, 0.7),
                     child: Align(
@@ -130,9 +130,7 @@ class _RegDocumentCameraPreviewScreenState
                             ),
                             TextButton(
                               style: TextButton.styleFrom(
-                                primary: Colors.white,
-                                backgroundColor: PrimaryColor,
-                                onSurface: Colors.grey,
+                                foregroundColor: Colors.white, backgroundColor: PrimaryColor, disabledForegroundColor: Colors.grey.withOpacity(0.38),
                               ),
                               child: Text(
                                 'save'.tr,

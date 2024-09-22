@@ -13,7 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class TermsConditionsScreen extends StatefulWidget {
-  TermsConditionsScreen({Key key}) : super(key: key);
+  TermsConditionsScreen({Key? key}) : super(key: key);
 
   @override
   _TermsConditionsScreenState createState() => _TermsConditionsScreenState();
@@ -56,11 +56,11 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
           children: [
             Padding(
               padding: EdgeInsets.only(
-                  bottom: SizeConfig.screenHeight * FooterTextPadding),
+                  bottom: SizeConfig.screenHeight! * FooterTextPadding),
               child: FooterButton(
                 title: 'next'.tr,
                 onPress: () {
-                  if (userStatusController.agreedToTerms) {
+                  if (userStatusController.agreedToTerms!) {
                     userStatusController.saveUserMobileNumber();
                     userStatusController.saveUserMno();
                     Get.offAllNamed(
@@ -121,7 +121,7 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
                         checkColor: Colors.white,
                         activeColor: PrimaryColor,
                         value: userStatusController.agreedToTerms,
-                        onChanged: (bool value) {
+                        onChanged: (bool? value) {
                           userStatusController.agreeToTerms(value);
                         },
                       ),

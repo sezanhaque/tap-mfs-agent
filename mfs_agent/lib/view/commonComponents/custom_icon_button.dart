@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 class CustomIconButton extends StatelessWidget {
-  IconData icon;
+  IconData? icon;
   AlignmentGeometry alignment;
   Color color;
   double size;
-  Function onPressed;
+  Function? onPressed;
 
   CustomIconButton({
     this.icon,
@@ -14,7 +13,7 @@ class CustomIconButton extends StatelessWidget {
     this.color = Colors.black,
     this.size = 24,
     this.onPressed = null,
-    Key key,
+    Key? key,
   }) : super(key: key);
 
   @override
@@ -26,7 +25,7 @@ class CustomIconButton extends StatelessWidget {
       alignment: alignment,
       icon: Icon(icon),
       color: color,
-      onPressed: onPressed,
+      onPressed: onPressed as void Function()?,
     );
   }
 }

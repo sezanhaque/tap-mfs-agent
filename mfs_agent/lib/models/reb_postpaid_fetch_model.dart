@@ -1,16 +1,16 @@
 class REBPOSTPAIDFETCHMODAL {
-  String responseType;
-  String responseMessage;
-  String transactionId;
-  String responseCode;
+  String? responseType;
+  String? responseMessage;
+  String? transactionId;
+  String? responseCode;
 
-  String billAmount;
-  Map tableData;
-  Map<String, dynamic> payload;
-  String date;
-  String accountNumber;
-  String notificationNumber;
-  String billerCode;
+  String? billAmount;
+  Map? tableData;
+  Map<String, dynamic>? payload;
+  String? date;
+  String? accountNumber;
+  String? notificationNumber;
+  String? billerCode;
 
   REBPOSTPAIDFETCHMODAL();
 

@@ -1,24 +1,24 @@
 class BPDBPRReceiptModel {
-  String organizationName;
-  String meterNumber;
-  String rechargeAmount;
-  String customerName;
-  String vendingAmount;
-  String energyCost;
-  String totalCharge;
-  String demandCharge;
-  String meterRent;
-  String vat;
-  String rebate;
-  String billAmount;
-  String serviceCharge;
-  String totalPaidAmount;
-  String paymentDate;
-  String tapAccountNumber;
-  String transactionId;
-  String token;
-  String sequenceNumber;
-  String logo;
+  String? organizationName;
+  String? meterNumber;
+  String? rechargeAmount;
+  String? customerName;
+  String? vendingAmount;
+  String? energyCost;
+  String? totalCharge;
+  String? demandCharge;
+  String? meterRent;
+  String? vat;
+  String? rebate;
+  String? billAmount;
+  String? serviceCharge;
+  String? totalPaidAmount;
+  String? paymentDate;
+  String? tapAccountNumber;
+  String? transactionId;
+  String? token;
+  String? sequenceNumber;
+  String? logo;
 
   BPDBPRReceiptModel(
       {this.organizationName,

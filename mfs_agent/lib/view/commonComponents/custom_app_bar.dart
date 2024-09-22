@@ -5,18 +5,17 @@ import 'package:agentapp/util/image_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:get/get_utils/get_utils.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
-  final String title;
+  final String? title;
   final bool showLeadingIcon;
-  final String leadingIconPath;
-  final VoidCallback onLeadingIconPressed;
+  final String? leadingIconPath;
+  final VoidCallback? onLeadingIconPressed;
   final int timesToBack;
-  final List<Widget> actionButtons;
+  final List<Widget>? actionButtons;
 
   CustomAppBar({
-    @required this.title,
+    required this.title,
     this.showLeadingIcon = true,
     this.leadingIconPath,
     this.onLeadingIconPressed,
@@ -27,6 +26,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
+      shadowColor: Colors.grey,
       backgroundColor: Colors.white,
       elevation: 3,
       toolbarHeight: 52,
@@ -38,7 +38,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             ? const EdgeInsets.only(left: AppLeftPadding)
             : const EdgeInsets.all(0),
         child: Text(
-          title,
+          title!,
           style: TextStyle(color: SubTextColor, fontWeight: FontWeight.w400),
         ),
       ),
@@ -56,7 +56,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               child: Padding(
                 padding: const EdgeInsets.only(left: 15.0),
                 child: leadingIconPath != null
-                    ? AssetImage(leadingIconPath)
+                    ? AssetImage(leadingIconPath!) as Widget?
                     : Icon(
                         Icons.arrow_back,
                         color: Colors.green,
@@ -67,7 +67,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           : null,
       actions: actionButtons != null
           ? [
-              ...actionButtons,
+              ...actionButtons!,
               Padding(
                   padding: EdgeInsets.only(right: AppRightPadding),
                   child: SizedBox.shrink())

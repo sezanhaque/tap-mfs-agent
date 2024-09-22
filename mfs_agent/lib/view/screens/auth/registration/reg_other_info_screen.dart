@@ -14,7 +14,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 class RegOtherInfoScreen extends StatelessWidget {
-  RegOtherInfoScreen({Key key}) : super(key: key);
+  RegOtherInfoScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +28,7 @@ class RegOtherInfoScreen extends StatelessWidget {
               children: [
                 Padding(
                   padding: EdgeInsets.only(
-                      bottom: SizeConfig.screenHeight * FooterTextPadding),
+                      bottom: SizeConfig.screenHeight! * FooterTextPadding),
                   child: Column(
                     children: [
                       FooterButton(
@@ -131,7 +131,7 @@ class RegOtherInfoScreen extends StatelessWidget {
                         children: [
                           ShadowedDropDownField(
                             list: regController.getDivisionList(),
-                            width: (SizeConfig.screenWidth -
+                            width: (SizeConfig.screenWidth! -
                                     (AppLeftPadding + AppRightPadding + 7.5)) /
                                 2,
                             hintText: 'division'.tr,
@@ -142,7 +142,7 @@ class RegOtherInfoScreen extends StatelessWidget {
                           ),
                           ShadowedDropDownField(
                             list: regController.getDistrictList(),
-                            width: (SizeConfig.screenWidth -
+                            width: (SizeConfig.screenWidth! -
                                     (AppLeftPadding + AppRightPadding + 7.5)) /
                                 2,
                             hintText: 'district'.tr,

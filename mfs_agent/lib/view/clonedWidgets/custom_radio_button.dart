@@ -1,10 +1,9 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class AppRadio<T> extends StatelessWidget {
-  final T value;
-  final T groupValue;
-  final ValueChanged<T> onChanged;
+  final T? value;
+  final T? groupValue;
+  final ValueChanged<T?>? onChanged;
   final double width;
   final double height;
 
@@ -21,7 +20,7 @@ class AppRadio<T> extends StatelessWidget {
       // padding: const EdgeInsets.all(8.0),
       child: GestureDetector(
         onTap: () {
-          onChanged(this.value);
+          onChanged!(this.value);
         },
         child: Container(
           height: this.height,

@@ -14,7 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class RegistrationCompleteScreen extends StatelessWidget {
-  RegistrationCompleteScreen({Key key}) : super(key: key);
+  RegistrationCompleteScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,7 @@ class RegistrationCompleteScreen extends StatelessWidget {
               children: [
                 Padding(
                   padding: EdgeInsets.only(
-                      bottom: SizeConfig.screenHeight * FooterTextPadding),
+                      bottom: SizeConfig.screenHeight! * FooterTextPadding),
                   child: FooterButton(
                     title: 'sign_in'.tr,
                     onPress: () {

@@ -4,12 +4,12 @@ import 'package:flutter/material.dart';
 
 class CustomRaisedButton extends StatelessWidget {
   String text;
-  Function onTap;
+  Function? onTap;
 
   CustomRaisedButton({
     this.text = '',
     this.onTap,
-    Key key,
+    Key? key,
   }) : super(key: key);
 
   @override
@@ -18,21 +18,29 @@ class CustomRaisedButton extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.end,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        RaisedButton(
-          visualDensity: VisualDensity.compact,
-          padding: EdgeInsets.symmetric(horizontal: 25),
-          onPressed: onTap,
-          elevation: 1,
-          textColor: Theme.of(context).primaryColor,
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(6),
-              side: BorderSide(color: PrimaryColor)),
+        ElevatedButton(
+          style: ButtonStyle(
+            visualDensity: VisualDensity.compact,
+            padding: WidgetStateProperty.all<EdgeInsets>(
+                EdgeInsets.symmetric(horizontal: 25)),
+            elevation: WidgetStateProperty.all<double>(1),
+            foregroundColor: WidgetStateProperty.all<Color>(
+                Theme.of(context).primaryColor),
+            backgroundColor: WidgetStateProperty.all<Color>(Colors.white),
+            shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+              RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(6),
+                side: BorderSide(color: PrimaryColor),
+              ),
+            ),
+          ),
+          onPressed: onTap as void Function()?,
           child: TitleText(
-              text: text,
-              color: PrimaryColor,
-              fontWeight: FontWeight.bold,
-              fontSize: 12),
-          color: Colors.white,
+            text: text,
+            color: PrimaryColor,
+            fontWeight: FontWeight.bold,
+            fontSize: 12,
+          ),
         ),
       ],
     );

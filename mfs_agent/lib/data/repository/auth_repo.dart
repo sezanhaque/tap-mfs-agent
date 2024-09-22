@@ -18,7 +18,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class AuthRepo {
   final ApiClient apiClient;
   final SharedPreferences sharedPreferences;
-  AuthRepo({@required this.apiClient, @required this.sharedPreferences});
+  AuthRepo({required this.apiClient, required this.sharedPreferences});
 
   Future<Response> login(String email, String password) async {
     return await apiClient.postData(
@@ -30,7 +30,7 @@ class AuthRepo {
   }
 
   Future<http.StreamedResponse> updateProfile(
-      ProfileModel userInfoModel, XFile data, String token) async {
+      ProfileModel userInfoModel, XFile? data, String token) async {
     http.MultipartRequest request = http.MultipartRequest(
         'POST',
         Uri.parse(
@@ -52,9 +52,9 @@ class AuthRepo {
     Map<String, String> _fields = Map();
     _fields.addAll(<String, String>{
       '_method': 'put',
-      'f_name': userInfoModel.fName,
-      'l_name': userInfoModel.lName,
-      'email': userInfoModel.email,
+      'f_name': userInfoModel.fName!,
+      'l_name': userInfoModel.lName!,
+      'email': userInfoModel.email!,
       'token': getUserToken()
     });
     request.fields.addAll(_fields);
@@ -75,7 +75,7 @@ class AuthRepo {
   }
 
   Future<Response> updateToken() async {
-    String _deviceToken;
+    String? _deviceToken;
     if (GetPlatform.isIOS) {
       NotificationSettings settings =
           await FirebaseMessaging.instance.requestPermission(
@@ -100,15 +100,13 @@ class AuthRepo {
         {"_method": "put", "token": getUserToken(), "fcm_token": _deviceToken});
   }
 
-  Future<String> _saveDeviceToken() async {
-    String _deviceToken = '';
+  Future<String?> _saveDeviceToken() async {
+    String? _deviceToken = '';
     if (!GetPlatform.isWeb) {
-      _deviceToken = await FirebaseMessaging.instance.getToken();
+      _deviceToken = (await FirebaseMessaging.instance.getToken())!;
     }
-    if (_deviceToken != null) {
-      print('--------Device Token---------- ' + _deviceToken);
-    }
-    return _deviceToken;
+    print('--------Device Token---------- ' + _deviceToken);
+      return _deviceToken;
   }
 
   Future<Response> forgetPassword(String phone) async {

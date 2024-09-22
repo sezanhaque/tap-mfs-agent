@@ -47,11 +47,11 @@ class REBPrepaidScreen extends StatelessWidget {
     );
   }
 
-  Widget PendingBills({TrnsController controller, element}) {
+  Widget PendingBills({TrnsController? controller, required element}) {
     return Column(
       children: [
         Container(
-          width: (SizeConfig.screenWidth - 40),
+          width: (SizeConfig.screenWidth! - 40),
           padding: EdgeInsets.only(left: 18, right: 18, top: 12, bottom: 12),
           decoration: BoxDecoration(
             color: Colors.white,
@@ -101,13 +101,14 @@ class REBPrepaidScreen extends StatelessWidget {
                               TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                         ),
                         onPressed: () {
-                          controller.REBPrepaidRetry(this, element.grossAmount);
+                          controller!
+                              .REBPrepaidRetry(this, element.grossAmount);
                         },
                         style: ButtonStyle(
-                          backgroundColor: MaterialStateColor.resolveWith(
+                          backgroundColor: WidgetStateColor.resolveWith(
                               (states) => PrimaryColor),
                           shape:
-                              MaterialStateProperty.all<RoundedRectangleBorder>(
+                              WidgetStateProperty.all<RoundedRectangleBorder>(
                             RoundedRectangleBorder(
                               borderRadius: BorderRadiusSmall,
                             ),
@@ -126,8 +127,12 @@ class REBPrepaidScreen extends StatelessWidget {
 
   void getProcessingDialog({String message = "processing"}) {
     Get.dialog(
-        WillPopScope(
-          onWillPop: () {},
+        PopScope(
+          onPopInvokedWithResult: (didPop, result) => () async {
+            if (didPop) {
+              return;
+            }
+          },
           child: AppDialog(
             isDismissible: false,
             child: Center(
@@ -235,10 +240,13 @@ class REBPrepaidScreen extends StatelessWidget {
 
   void getErrorDialog(TrnsController controller, String errorText) {
     Get.dialog(
-        WillPopScope(
-          onWillPop: () {
-            Get.back();
-            controller.update();
+        PopScope(
+          onPopInvokedWithResult: (didPop, result) => () async {
+            if (didPop) {
+              Get.back();
+              controller.update();
+              return;
+            }
           },
           child: AppDialog(
             isDismissible: false,

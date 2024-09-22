@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/util/app_constants.dart';
-import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -11,12 +10,12 @@ class HomeRepo {
   final ApiClient apiClient;
   final SharedPreferences sharedPreferences;
 
-  HomeRepo({@required this.apiClient, @required this.sharedPreferences});
+  HomeRepo({required this.apiClient, required this.sharedPreferences});
 
   Future<Response> balanceCheck() async {
-    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String? token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
-        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!;
 
     print("Check balance Token: ${token}");
     print("Phone number: ${phonenumber}");

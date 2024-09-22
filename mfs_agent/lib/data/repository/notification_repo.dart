@@ -1,6 +1,5 @@
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/util/app_constants.dart';
-import 'package:flutter/foundation.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -8,7 +7,7 @@ class NotificationRepo {
   final ApiClient apiClient;
   final SharedPreferences sharedPreferences;
   NotificationRepo(
-      {@required this.apiClient, @required this.sharedPreferences});
+      {required this.apiClient, required this.sharedPreferences});
 
   Future<Response> getNotificationList() async {
     return await apiClient

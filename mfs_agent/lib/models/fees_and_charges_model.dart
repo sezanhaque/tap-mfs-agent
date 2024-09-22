@@ -1,18 +1,18 @@
 class FeesAndChargesModel {
-  double Amount;
-  int ChannelId;
-  int FromUserNumber;
-  int ToUserNumber;
-  String TransactionType;
-  double ChargeAmount;
-  double CommissionAmount;
-  bool HasSufficientBalance;
-  double NewBalance;
-  double OldBalance;
-  double TotalPayable;
+  double? Amount;
+  int? ChannelId;
+  int? FromUserNumber;
+  int? ToUserNumber;
+  String? TransactionType;
+  double? ChargeAmount;
+  double? CommissionAmount;
+  bool? HasSufficientBalance;
+  double? NewBalance;
+  double? OldBalance;
+  double? TotalPayable;
   FeesAndChargesModel(
       {this.Amount, this.ChannelId, this.FromUserNumber, this.ToUserNumber});
-  double _parseValue(value) {
+  double? _parseValue(value) {
     if (value == null)
       return 0;
     else

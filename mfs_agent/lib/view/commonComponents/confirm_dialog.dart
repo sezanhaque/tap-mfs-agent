@@ -10,8 +10,8 @@ class ConfirmDialog extends StatelessWidget {
   final String header;
   final String positiveBtn;
   final String negativeBtn;
-  final Function positivePressed;
-  final Function negativePressed;
+  final Function? positivePressed;
+  final Function? negativePressed;
   final String text;
 
   const ConfirmDialog({
@@ -22,7 +22,7 @@ class ConfirmDialog extends StatelessWidget {
     this.negativePressed,
     this.positivePressed,
     this.text = '',
-    Key key,
+    Key? key,
   }) : super(key: key);
 
   @override

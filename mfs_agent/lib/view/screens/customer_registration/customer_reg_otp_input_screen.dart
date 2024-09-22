@@ -18,7 +18,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class CustomerRegOtpInputScreen extends StatefulWidget {
-  CustomerRegOtpInputScreen({Key key}) : super(key: key);
+  CustomerRegOtpInputScreen({Key? key}) : super(key: key);
 
   @override
   _CustomerRegOtpInputScreenState createState() =>
@@ -28,7 +28,7 @@ class CustomerRegOtpInputScreen extends StatefulWidget {
 class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
   Color borderColor = Color(0xFFC2C2C2);
   bool isValid = false;
-  Timer _timer;
+  late Timer _timer;
   int _start = 20;
   bool isTimeOut = true;
   bool isSuccess = false;
@@ -39,23 +39,23 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
     const oneSec = const Duration(seconds: 1);
     _timer = new Timer.periodic(
       oneSec,
-      (Timer timer) => {
-        if (mounted)
-          {
-            setState(
-              () {
-                if (_start < 1) {
-                  timer.cancel();
-                  isTimeOut = false;
-                  _start = 0;
-                  isValid = false;
-                  isSuccess = false;
-                } else {
-                  _start = _start - 1;
-                }
-              },
-            )
-          }
+      (Timer timer) {
+        if (mounted) {
+          setState(
+            () {
+              if (_start < 1) {
+                timer.cancel();
+                isTimeOut = false;
+                _start = 0;
+                isValid = false;
+                isSuccess = false;
+              } else {
+                _start = _start - 1;
+              }
+            },
+          );
+        }
+        ;
       },
     );
   }
@@ -119,9 +119,9 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
                           pinTheme: PinTheme(
                             shape: PinCodeFieldShape.box,
                             borderRadius: BorderRadius.circular(10),
-                            fieldHeight: SizeConfig.screenHeight * 0.07,
+                            fieldHeight: SizeConfig.screenHeight! * 0.07,
                             fieldWidth:
-                                (SizeConfig.screenWidth - (40 + 150)) / 4,
+                                (SizeConfig.screenWidth! - (40 + 150)) / 4,
                             activeColor: Colors.grey.withOpacity(.5),
                             selectedColor: PrimaryColor,
                             inactiveColor: Colors.grey.withOpacity(.5),
@@ -227,7 +227,7 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
                     ),
                     Padding(
                       padding: EdgeInsets.only(
-                          bottom: SizeConfig.screenHeight * FooterTextPadding),
+                          bottom: SizeConfig.screenHeight! * FooterTextPadding),
                       child: !onboardController.isLoading
                           ? FooterButton(
                               title: 'next'.tr,

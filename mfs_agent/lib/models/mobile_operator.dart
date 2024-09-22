@@ -1,8 +1,8 @@
 class MobileOperator {
-  String key;
-  String imagePath;
-  bool isSelected;
-  String name;
+  String? key;
+  String? imagePath;
+  bool? isSelected;
+  String? name;
 
   MobileOperator({this.key, this.imagePath, this.isSelected, this.name});
 

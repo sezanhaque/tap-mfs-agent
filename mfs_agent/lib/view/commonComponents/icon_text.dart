@@ -3,12 +3,12 @@ import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:flutter/material.dart';
 
 class IconText extends StatelessWidget {
-  String image;
-  String message;
+  String? image;
+  String? message;
   Color color = Color(0xFF006E2D);
 
   IconText({
-    Key key,
+    Key? key,
     this.message,
     this.image,
   }) : super(key: key);
@@ -27,7 +27,7 @@ class IconText extends StatelessWidget {
                   shape: BoxShape.circle,
                   color: Colors.white,
                   image: DecorationImage(
-                    image: AssetImage(image),
+                    image: AssetImage(image!),
                   )),
               height: getProportionateScreenHeight(35),
               width: getProportionateScreenHeight(35),

@@ -1,19 +1,18 @@
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/dimensions.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class AmountTag extends StatelessWidget {
   final int amount;
 
-  const AmountTag({Key key, @required this.amount}) : super(key: key);
+  const AmountTag({Key? key, required this.amount}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     // TODO: implement build
     return Container(
       height: 30,
-      width: 64,
+      width: 70,
       padding: EdgeInsets.symmetric(vertical: 7, horizontal: 13),
       decoration: BoxDecoration(
         color: Colors.white,

@@ -1,8 +1,8 @@
 class DPDCPostPaidBody {
-  String billMonth;
-  String locationCode;
-  String accountNumber;
-  String pin;
+  String? billMonth;
+  String? locationCode;
+  String? accountNumber;
+  String? pin;
 
   DPDCPostPaidBody(
       {this.billMonth, this.locationCode, this.accountNumber, this.pin});

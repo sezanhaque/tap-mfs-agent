@@ -18,7 +18,7 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 
 class CustomerRegMobileNumberInputScreen extends StatelessWidget {
-  CustomerRegMobileNumberInputScreen({Key key}) : super(key: key);
+  CustomerRegMobileNumberInputScreen({Key? key}) : super(key: key);
 
   bool isError = false;
 
@@ -95,7 +95,7 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                   ),
                   Padding(
                     padding: EdgeInsets.only(
-                        bottom: SizeConfig.screenHeight * FooterTextPadding),
+                        bottom: SizeConfig.screenHeight! * FooterTextPadding),
                     child: !onboardController.isLoading
                         ? FooterButton(
                             title: 'next'.tr,

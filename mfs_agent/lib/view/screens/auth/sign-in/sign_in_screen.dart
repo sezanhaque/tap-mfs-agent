@@ -17,10 +17,10 @@ import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:telephony/telephony.dart';
 
 class SignInScreen extends StatefulWidget {
-  String userPhoneNumber;
+  String? userPhoneNumber;
 
   SignInScreen({
-    @required this.userPhoneNumber,
+    required this.userPhoneNumber,
   });
 
   @override
@@ -55,13 +55,13 @@ class _SignInScreenState extends State<SignInScreen> {
           }
         },
         builder: (signinController) {
-          if (widget.userPhoneNumber.isBlank) {
+          if (widget.userPhoneNumber.isBlank!) {
             signinController.mobileNumber =
                 signinController.getUserMobileNumber();
-            ctrl0.text = signinController.mobileNumber;
+            ctrl0.text = signinController.mobileNumber!;
           } else {
             signinController.mobileNumber = widget.userPhoneNumber;
-            ctrl0.text = signinController.mobileNumber;
+            ctrl0.text = signinController.mobileNumber!;
           }
 
           return Scaffold(
@@ -70,7 +70,7 @@ class _SignInScreenState extends State<SignInScreen> {
               children: [
                 Padding(
                   padding: EdgeInsets.only(
-                      bottom: SizeConfig.screenHeight * FooterTextPadding),
+                      bottom: SizeConfig.screenHeight! * FooterTextPadding),
                   child: !Get.find<SignInController>().isLoading
                       ? FooterButton(
                           title: 'sign_in'.tr,
@@ -259,9 +259,9 @@ class _SignInScreenState extends State<SignInScreen> {
                               pinTheme: PinTheme(
                                 shape: PinCodeFieldShape.box,
                                 borderRadius: BorderRadius.circular(5),
-                                fieldHeight: SizeConfig.screenHeight * 0.07,
+                                fieldHeight: SizeConfig.screenHeight! * 0.07,
                                 fieldWidth:
-                                    (SizeConfig.screenWidth - (40 + 120)) / 4,
+                                    (SizeConfig.screenWidth! - (40 + 120)) / 4,
                                 activeColor: Colors.grey.withOpacity(.5),
                                 selectedColor: PrimaryColor,
                                 inactiveColor: Colors.grey.withOpacity(.5),

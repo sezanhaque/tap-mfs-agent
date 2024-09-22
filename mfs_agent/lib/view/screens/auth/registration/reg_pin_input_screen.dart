@@ -6,13 +6,12 @@ import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/view/commonComponents/custom_icon_button.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class RegPinInputScreen extends StatefulWidget {
-  RegPinInputScreen({Key key}) : super(key: key);
+  RegPinInputScreen({Key? key}) : super(key: key);
 
   @override
   _RegPinInputScreenState createState() => _RegPinInputScreenState();
@@ -120,8 +119,8 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                                         shape: PinCodeFieldShape.box,
                                         borderRadius: BorderRadius.circular(5),
                                         fieldHeight:
-                                            SizeConfig.screenHeight * 0.07,
-                                        fieldWidth: (SizeConfig.screenWidth -
+                                            SizeConfig.screenHeight! * 0.07,
+                                        fieldWidth: (SizeConfig.screenWidth! -
                                                 (40 + 120)) /
                                             4,
                                         activeColor:
@@ -165,7 +164,7 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                           ),
                           Padding(
                               padding: EdgeInsets.only(
-                                  bottom: SizeConfig.screenHeight *
+                                  bottom: SizeConfig.screenHeight! *
                                       FooterTextPadding),
                               child: FooterButton(
                                 title: 'next'.tr,

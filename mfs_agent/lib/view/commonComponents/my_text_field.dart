@@ -5,19 +5,19 @@ import 'package:get/get.dart';
 
 class MyTextField extends StatefulWidget {
   final String hintText;
-  final TextEditingController controller;
-  final FocusNode focusNode;
-  final FocusNode nextFocus;
+  final TextEditingController? controller;
+  final FocusNode? focusNode;
+  final FocusNode? nextFocus;
   final TextInputType inputType;
   final TextInputAction inputAction;
   final int maxLines;
   final bool isPassword;
-  final Function onTap;
-  final Function onChanged;
-  final Function onSubmit;
+  final Function? onTap;
+  final Function? onChanged;
+  final Function? onSubmit;
   final bool isEnabled;
   final TextCapitalization capitalization;
-  final Color fillColor;
+  final Color? fillColor;
 
   MyTextField(
       {this.hintText = '',
@@ -48,7 +48,7 @@ class _MyTextFieldState extends State<MyTextField> {
       decoration: BoxDecoration(
         boxShadow: [
           BoxShadow(
-              color: Colors.grey[Get.isDarkMode ? 800 : 200],
+              color: Colors.grey[Get.isDarkMode ? 800 : 200]!,
               spreadRadius: 2,
               blurRadius: 5,
               offset: Offset(0, 5))
@@ -92,13 +92,13 @@ class _MyTextFieldState extends State<MyTextField> {
                 )
               : null,
         ),
-        onTap: widget.onTap,
+        onTap: widget.onTap as void Function()?,
         onSubmitted: (text) => widget.nextFocus != null
             ? FocusScope.of(context).requestFocus(widget.nextFocus)
             : widget.onSubmit != null
-                ? widget.onSubmit(text)
+                ? widget.onSubmit!(text)
                 : null,
-        onChanged: widget.onChanged,
+        onChanged: widget.onChanged as void Function(String)?,
       ),
     );
   }

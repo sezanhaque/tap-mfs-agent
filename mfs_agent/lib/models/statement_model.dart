@@ -1,13 +1,13 @@
 class StatementModel {
-  String transactionType;
-  double amount;
-  String transactionDate;
-  String txCode;
-  int senderNumber;
-  int receiverNumber;
-  String senderName;
-  String receiverName;
-  String actionType;
+  String? transactionType;
+  double? amount;
+  String? transactionDate;
+  String? txCode;
+  int? senderNumber;
+  int? receiverNumber;
+  String? senderName;
+  String? receiverName;
+  String? actionType;
 
   StatementModel(
       {this.transactionType,

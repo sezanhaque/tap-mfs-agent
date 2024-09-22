@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:agentapp/controller/customer_onboarding_controller.dart';
 import 'package:agentapp/controller/localization_controller.dart';
-import 'package:agentapp/controller/network_controller.dart';
 import 'package:agentapp/controller/network_service_controller.dart';
 import 'package:agentapp/controller/registration_controller.dart';
 import 'package:agentapp/controller/theme_controller.dart';
 import 'package:agentapp/helper/notification_helper.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/util/app_constants.dart';
+import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/messages.dart';
 import 'package:camera/camera.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -37,7 +37,7 @@ Future<void> main() async {
 
   try {
     if (GetPlatform.isMobile) {
-      final NotificationAppLaunchDetails notificationAppLaunchDetails =
+      final NotificationAppLaunchDetails? notificationAppLaunchDetails =
           await flutterLocalNotificationsPlugin
               .getNotificationAppLaunchDetails();
       if (notificationAppLaunchDetails?.didNotificationLaunchApp ?? false) {
@@ -56,14 +56,14 @@ Future<void> main() async {
 }
 
 class MyApp extends StatelessWidget {
-  final Map<String, Map<String, String>> languages;
+  final Map<String, Map<String, String>>? languages;
   final List<CameraDescription> cameras;
 
   final BroadcastReceiver receiver = BroadcastReceiver(
     names: <String>["android.intent.action.SIM_STATE_CHANGED"],
   );
 
-  MyApp({@required this.languages, @required this.cameras}) {
+  MyApp({required this.languages, required this.cameras}) {
     receiver.messages.listen(onSimStateChange);
     receiver.start();
   }
@@ -86,27 +86,86 @@ class MyApp extends StatelessWidget {
     return GetBuilder<ThemeController>(
       builder: (themeController) {
         return GetBuilder<LocalizationController>(
-          initState: (_) {
-            // Get.find<InternetController>().initialize();
-          },
+          initState: (_) {},
           builder: (localizeController) {
             return GetMaterialApp(
               title: AppConstants.APP_NAME,
               debugShowCheckedModeBanner: false,
               navigatorKey: Get.key,
-              //theme: themeController.darkTheme ? dark : light,
               locale: localizeController.locale,
               theme: ThemeData(
                 primarySwatch: Colors.green,
-                primaryColor: Color(0xffffffff),
+                primaryColor: Colors.green,
                 unselectedWidgetColor: Colors.green,
                 scaffoldBackgroundColor: Colors.white,
+                textSelectionTheme: TextSelectionThemeData(
+                    selectionColor: Colors.green.shade200,
+                    selectionHandleColor: Colors.green),
+
+                // Input decoration theme for TextFields, etc.
+                inputDecorationTheme: InputDecorationTheme(
+                  focusedBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: Colors.green),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: Colors.green),
+                  ),
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(color: Colors.green),
+                  ),
+                ),
+
+                // Checkbox theme
+                checkboxTheme: CheckboxThemeData(
+                  fillColor: WidgetStateProperty.resolveWith<Color?>(
+                      (Set<WidgetState> states) {
+                    if (states.contains(WidgetState.selected)) {
+                      return Colors.green; // Green when checked
+                    }
+                    return Colors.white; // White when unchecked
+                  }),
+                  checkColor: WidgetStateProperty.all(Colors
+                      .white), // Color of the check mark inside when checked
+                ),
+
+                // Switch theme
+                switchTheme: SwitchThemeData(
+                  trackColor: WidgetStateProperty.all(Colors.green),
+                  thumbColor: WidgetStateProperty.all(Colors.green),
+                ),
+
+                // Radio theme
+                radioTheme: RadioThemeData(
+                  fillColor: WidgetStateProperty.all(Colors.green),
+                ),
+
+                // Customize ElevatedButton
+                elevatedButtonTheme: ElevatedButtonThemeData(
+                  style: ElevatedButton.styleFrom(
+                    foregroundColor: Colors.white, // Green text
+                    backgroundColor: Colors.green, // Green background
+                  ),
+                ),
+
+                // Set global text theme with updated names
+                textTheme: TextTheme(
+                  bodyLarge: TextStyle(
+                      fontSize:
+                          Dimensions.FONT_SIZE_DEFAULT), // Reduced font size
+                  bodyMedium: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  // labelLarge: TextStyle(color: Colors.green), // Button text color
+                ),
+
+                // Progress Indicator
+                progressIndicatorTheme: ProgressIndicatorThemeData(
+                  color: Colors.green,
+                ),
               ),
               translations: Messages(
                 languages: languages,
               ),
               fallbackLocale: Locale(
-                AppConstants.languages[0].languageCode,
+                AppConstants.languages[0].languageCode!,
                 AppConstants.languages[0].countryCode,
               ),
               initialRoute: RouteHelper.getSplashRoute(),
@@ -115,8 +174,6 @@ class MyApp extends StatelessWidget {
               transitionDuration: Duration(
                 milliseconds: 500,
               ),
-              //home: SignInScreen(userPhoneNumber: "01812345251"),
-              //home:CustomerRegPhotoCameraScreen(),
             );
           },
         );

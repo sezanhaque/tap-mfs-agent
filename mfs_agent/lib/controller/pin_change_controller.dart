@@ -12,8 +12,8 @@ class PinChangeController extends GetxController implements GetxService {
   final MenuRepo menuRepo;
 
   PinChangeController({
-    @required this.sharedPreferences,
-    @required this.menuRepo,
+    required this.sharedPreferences,
+    required this.menuRepo,
   });
 
   bool _isLoading = false;
@@ -59,7 +59,7 @@ class PinChangeController extends GetxController implements GetxService {
       showMessageDialog(
           isError: true,
           bodyContent: Text(
-            response?.statusText ?? "Failed!",
+            response.statusText ?? "Failed!",
             textAlign: TextAlign.center,
           ),
           footerContent: Text(

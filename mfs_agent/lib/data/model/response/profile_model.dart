@@ -1,22 +1,22 @@
 class ProfileModel {
-  int id;
-  String fName;
-  String lName;
-  String phone;
-  String email;
-  String identityNumber;
-  String identityType;
-  String identityImage;
-  String image;
-  String fcmToken;
-  int zoneId;
-  int active;
-  double avgRating;
-  int ratingCount;
-  int memberSinceDays;
-  int orderCount;
-  String createdAt;
-  String updatedAt;
+  int? id;
+  String? fName;
+  String? lName;
+  String? phone;
+  String? email;
+  String? identityNumber;
+  String? identityType;
+  String? identityImage;
+  String? image;
+  String? fcmToken;
+  int? zoneId;
+  int? active;
+  double? avgRating;
+  int? ratingCount;
+  int? memberSinceDays;
+  int? orderCount;
+  String? createdAt;
+  String? updatedAt;
 
   ProfileModel(
       {this.id,

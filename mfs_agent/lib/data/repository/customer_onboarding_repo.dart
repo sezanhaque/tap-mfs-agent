@@ -19,8 +19,8 @@ class CustomerOnboardingRepo {
   final SharedPreferences sharedPreferences;
 
   CustomerOnboardingRepo({
-    @required this.apiClient,
-    @required this.sharedPreferences,
+    required this.apiClient,
+    required this.sharedPreferences,
   });
 
   Future<Response> checkUserStatus(String phoneNumber) async {
@@ -43,7 +43,7 @@ class CustomerOnboardingRepo {
   }
 
   Future<Response> validateOtp(
-      String otp, String otpReferenceId, String phoneNumber) async {
+      String otp, String? otpReferenceId, String phoneNumber) async {
     return await apiClient.postData(
       AppConstants.VALIDATE_OTP_URI,
       {
@@ -247,7 +247,7 @@ class CustomerOnboardingRepo {
   // }
 
   Future<Response> uploadCustomerPhotoWithData(
-    NidInfoModel nidInfo,
+    NidInfoModel? nidInfo,
     File selfieImage,
     String token,
     String agentPhoneNumber,

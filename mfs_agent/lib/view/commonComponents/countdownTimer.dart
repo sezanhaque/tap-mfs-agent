@@ -7,17 +7,17 @@ import 'package:flutter/material.dart';
 import "package:get/get_utils/src/extensions/internacionalization.dart";
 
 class CountdownTimer extends StatefulWidget {
-  CountdownTimer({Key key, this.onComplete, this.startFrom}) : super(key: key);
-  final Function onComplete;
-  final int startFrom;
+  CountdownTimer({Key? key, this.onComplete, this.startFrom}) : super(key: key);
+  final Function? onComplete;
+  final int? startFrom;
 
   @override
   _CountdownTimerState createState() => _CountdownTimerState();
 }
 
 class _CountdownTimerState extends State<CountdownTimer> {
-  Timer _timer;
-  int remainingSeconds = 0;
+  Timer? _timer;
+  int? remainingSeconds = 0;
 
   @override
   void initState() {
@@ -27,15 +27,18 @@ class _CountdownTimerState extends State<CountdownTimer> {
   @override
   void dispose() {
     super.dispose();
-    _timer.cancel();
+    _timer!.cancel();
   }
 
   void startTimer() {
-    if (_timer != null) _timer.cancel();
-    int start = widget.startFrom;
+    if (_timer != null) _timer!.cancel();
+
+    // Use a default value of 0 if widget.startFrom is null
+    int start = widget.startFrom ?? 0;
     remainingSeconds = start;
-    const oneSec = const Duration(seconds: 1);
-    _timer = new Timer.periodic(
+
+    const oneSec = Duration(seconds: 1);
+    _timer = Timer.periodic(
       oneSec,
       (Timer timer) {
         setState(() {
@@ -43,8 +46,8 @@ class _CountdownTimerState extends State<CountdownTimer> {
             start--;
             remainingSeconds = start;
           } else {
-            if (widget.onComplete != null) widget.onComplete();
-            _timer.cancel();
+            if (widget.onComplete != null) widget.onComplete!();
+            _timer!.cancel();
           }
         });
       },
@@ -52,8 +55,8 @@ class _CountdownTimerState extends State<CountdownTimer> {
   }
 
   String getRemainingTime() {
-    int minutes = (remainingSeconds / 60).toInt();
-    int seconds = remainingSeconds % 60;
+    int minutes = (remainingSeconds! / 60).toInt();
+    int seconds = remainingSeconds! % 60;
     String minutesString = minutes.toString();
     String secondsString = seconds.toString();
     if (minutesString.length == 1) minutesString = '0' + minutesString;
@@ -81,7 +84,7 @@ class _CountdownTimerState extends State<CountdownTimer> {
                 height: 12,
                 width: 12,
                 child: CircularProgressIndicator(
-                  value: remainingSeconds / widget.startFrom,
+                  value: remainingSeconds! / widget.startFrom!,
                   strokeWidth: 2,
                   backgroundColor: RadiusColor,
                   valueColor: AlwaysStoppedAnimation(PrimaryColor),

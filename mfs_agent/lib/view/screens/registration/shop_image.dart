@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ShopImage extends StatelessWidget {
-  ShopImage({Key key}) : super(key: key);
+  ShopImage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +23,7 @@ class ShopImage extends StatelessWidget {
           children: [
             Padding(
               padding: EdgeInsets.only(
-                  bottom: SizeConfig.screenHeight * FooterTextPadding),
+                  bottom: SizeConfig.screenHeight! * FooterTextPadding),
               child: Column(
                 children: [
                   FooterButton(

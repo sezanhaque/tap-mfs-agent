@@ -12,7 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CustomerRegNidInfoScreen extends StatelessWidget {
-  CustomerRegNidInfoScreen({Key key}) : super(key: key);
+  CustomerRegNidInfoScreen({Key? key}) : super(key: key);
 
   /// Initializing every text editing controller used in this screen
   TextEditingController applicantNameBenEditingController =
@@ -35,18 +35,18 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
         Get.find<CustomerOnboardingController>();
 
     applicantNameBenEditingController.text =
-        onboardingController.nidInfoModel.applicantNameBen;
+        onboardingController.nidInfoModel!.applicantNameBen!;
     applicantNameEngEditingController.text =
-        onboardingController.nidInfoModel.applicantNameEng;
-    nidNoEditingController.text = onboardingController.nidInfoModel.nidNo;
+        onboardingController.nidInfoModel!.applicantNameEng!;
+    nidNoEditingController.text = onboardingController.nidInfoModel!.nidNo!;
     fatherNameEditingController.text =
-        onboardingController.nidInfoModel.fatherName;
+        onboardingController.nidInfoModel!.fatherName!;
     motherNameEditingController.text =
-        onboardingController.nidInfoModel.motherName;
+        onboardingController.nidInfoModel!.motherName!;
     spouseNameEditingController.text =
-        onboardingController.nidInfoModel.spouseName;
-    dobEditingController.text = onboardingController.nidInfoModel.dob;
-    addressEditingController.text = onboardingController.nidInfoModel.address;
+        onboardingController.nidInfoModel!.spouseName!;
+    dobEditingController.text = onboardingController.nidInfoModel!.dob!;
+    addressEditingController.text = onboardingController.nidInfoModel!.address!;
   }
 
   @override
@@ -65,9 +65,11 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
               showLeadingIcon: false,
               actionButtons: [],
             ),
-            body: WillPopScope(
-              onWillPop: () async {
-                return false;
+            body: PopScope(
+              onPopInvokedWithResult: (didPop, result) => () async {
+                if (didPop) {
+                  return;
+                }
               },
               child: SingleChildScrollView(
                 child: Container(
@@ -106,7 +108,7 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                               canEdit: true,
                               onChange: (value) {
                                 onboardController
-                                    .nidInfoModel.applicantNameBen = value;
+                                    .nidInfoModel!.applicantNameBen = value;
                               },
                             ),
 
@@ -130,7 +132,7 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                               canEdit: true,
                               onChange: (value) {
                                 onboardController
-                                    .nidInfoModel.applicantNameEng = value;
+                                    .nidInfoModel!.applicantNameEng = value;
                               },
                             ),
 
@@ -148,7 +150,7 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                               keyboardType: TextInputType.name,
                               canEdit: false,
                               onChange: (value) {
-                                onboardController.nidInfoModel.nidNo = value;
+                                onboardController.nidInfoModel!.nidNo = value;
                               },
                             ),
 
@@ -171,7 +173,7 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                               keyboardType: TextInputType.name,
                               canEdit: true,
                               onChange: (value) {
-                                onboardController.nidInfoModel.fatherName =
+                                onboardController.nidInfoModel!.fatherName =
                                     value;
                               },
                             ),
@@ -195,7 +197,7 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                               keyboardType: TextInputType.name,
                               canEdit: true,
                               onChange: (value) {
-                                onboardController.nidInfoModel.motherName =
+                                onboardController.nidInfoModel!.motherName =
                                     value;
                               },
                             ),
@@ -219,7 +221,7 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                               keyboardType: TextInputType.name,
                               canEdit: true,
                               onChange: (value) {
-                                onboardController.nidInfoModel.spouseName =
+                                onboardController.nidInfoModel!.spouseName =
                                     value;
                               },
                             ),
@@ -243,7 +245,7 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                               keyboardType: TextInputType.name,
                               canEdit: false,
                               onChange: (value) {
-                                onboardController.nidInfoModel.dob = value;
+                                onboardController.nidInfoModel!.dob = value;
                               },
                             ),
 
@@ -266,7 +268,7 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                               keyboardType: TextInputType.name,
                               canEdit: true,
                               onChange: (value) {
-                                onboardController.nidInfoModel.address = value;
+                                onboardController.nidInfoModel!.address = value;
                               },
                             ),
                             SizedBox(
@@ -305,7 +307,7 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                         Padding(
                           padding: EdgeInsets.only(
                               bottom:
-                                  SizeConfig.screenHeight * FooterTextPadding),
+                                  SizeConfig.screenHeight! * FooterTextPadding),
                           child: Column(
                             children: [
                               FooterButton(

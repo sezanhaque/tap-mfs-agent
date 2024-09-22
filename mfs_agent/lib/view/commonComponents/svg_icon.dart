@@ -7,11 +7,11 @@ class SvgIcon extends StatelessWidget {
   final double height;
   final double width;
   final Color color;
-  final Function onPress;
+  final Function? onPress;
 
   const SvgIcon({
-    Key key,
-    @required this.iconpath,
+    Key? key,
+    required this.iconpath,
     this.height = SvgIconHeight,
     this.width = SvgIconWidth,
     this.color = Colors.white,
@@ -21,7 +21,7 @@ class SvgIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: onPress,
+      onTap: onPress as void Function()?,
       child: SvgPicture.asset(
         iconpath,
         color: color,

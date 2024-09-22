@@ -1,12 +1,11 @@
 import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/repository/home_repo.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class HomeController extends GetxController implements GetxService {
   final HomeRepo homeRepo;
 
-  HomeController({@required this.homeRepo});
+  HomeController({required this.homeRepo});
 
   bool _isLoading = false;
 

@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class RegNidInstructionsScreen extends StatefulWidget {
-  RegNidInstructionsScreen({Key key}) : super(key: key);
+  RegNidInstructionsScreen({Key? key}) : super(key: key);
 
   @override
   _RegNidInstructionsScreenState createState() =>
@@ -39,7 +39,7 @@ class _RegNidInstructionsScreenState extends State<RegNidInstructionsScreen> {
 
   int _current = 0;
 
-  Container buildDot({int index}) {
+  Container buildDot({int? index}) {
     return Container(
       margin: EdgeInsets.only(right: 5),
       height: 4,
@@ -99,7 +99,7 @@ class _RegNidInstructionsScreenState extends State<RegNidInstructionsScreen> {
           children: [
             Padding(
               padding: EdgeInsets.only(
-                  bottom: SizeConfig.screenHeight * FooterTextPadding),
+                  bottom: SizeConfig.screenHeight! * FooterTextPadding),
               child: FooterButton(
                 title: 'capture_photo'.tr,
                 onPress: () {

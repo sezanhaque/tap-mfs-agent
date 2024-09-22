@@ -6,7 +6,6 @@ import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/configDataModel.dart';
 import 'package:agentapp/models/dpdc_fetch_model.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
-import 'package:agentapp/models/fees_and_commission_model.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/amount_tag.dart';
@@ -140,13 +139,13 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
           SpaceHorizontalMedium(),
           Expanded(
             child: Text(
-              controller.selectedCompany.description,
+              controller.selectedCompany!.description!,
               style: TextStyle(color: SubTextColor),
             ),
           ),
           SpaceHorizontalMedium(),
           Container(
-            child: Image.network(controller.selectedCompany.iconSource,
+            child: Image.network(controller.selectedCompany!.iconSource!,
                 height: 40, width: 40, fit: BoxFit.contain),
           ),
         ],
@@ -170,35 +169,56 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
         ],
       );
 
-  Widget getHeaderInfo({payload, TrnsController controller}) {
-    if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
+  Widget baseHeaderInfo(TrnsController controller, String label) => Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Text(
+            "To:",
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
+          ),
+          SpaceHorizontalSmall(),
+          Text(
+            label,
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
+          ),
+        ],
+      );
+
+  Widget getHeaderInfo({payload, TrnsController? controller}) {
+    if ((int.parse(Get.parameters['trnsType']!) == TrnsType.NIDFees.index)) {
       return nidHeaderInfo();
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.CashIn.index)) {
       return cashInHeaderInfo(payload['recipientNumber']);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.Insurance.index)) {
-      return insuranceHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+      return insuranceHeaderInfo(controller!);
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.DESCOPrePaid.index)) {
-      return insuranceHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+      return insuranceHeaderInfo(controller!);
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.B2BREFUND.index)) {
       // controller.recipientPhoneNumberController.text = '017111111111';
       return b2bRefundHeaderInfo(isDsrSelected
           ? dsrPhoneNumberController.text
           : destributorPhoneNumberController.text);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
             TrnsType.REBPrepaid.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.DPDCPrePaid.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.BPDBPR.index)) {
-      return insuranceHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+        (int.parse(Get.parameters['trnsType']!) ==
+            TrnsType.DPDCPrePaid.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.BPDBPR.index)) {
+      return insuranceHeaderInfo(controller!);
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.MerchantPayment.index)) {
-      return merchantPaymentHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+      return merchantPaymentHeaderInfo(controller!);
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.NESCOPrepaid.index)) {
-      return insuranceHeaderInfo(controller);
+      return insuranceHeaderInfo(controller!);
+    } else {
+      return baseHeaderInfo(controller!, "");
     }
   }
 
@@ -220,12 +240,12 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
         bool exceedMinAmount = false;
         if (configDataList[itemIndex].maxAmount != -1 &&
             double.parse(controller.amountTextController.text) >
-                configDataList[itemIndex].maxAmount) {
+                configDataList[itemIndex].maxAmount!) {
           exceedMaxAmount = true;
         }
         if (configDataList[itemIndex].minAmount != -1 &&
             double.parse(controller.amountTextController.text) <
-                configDataList[itemIndex].minAmount) {
+                configDataList[itemIndex].minAmount!) {
           exceedMinAmount = true;
         }
 
@@ -247,20 +267,20 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
               footerBgColor: ErrorColor,
               footerWidgetOnTap: () => Get.back());
         } else {
-          if (int.parse(Get.parameters['trnsType']) == TrnsType.CashIn.index) {
+          if (int.parse(Get.parameters['trnsType']!) == TrnsType.CashIn.index) {
             sufficientBalanceCheck(code);
-          } else if (int.parse(Get.parameters['trnsType']) ==
+          } else if (int.parse(Get.parameters['trnsType']!) ==
               TrnsType.B2BREFUND.index) {
             sufficientBalanceCheck(code);
-          } else if (int.parse(Get.parameters['trnsType']) ==
+          } else if (int.parse(Get.parameters['trnsType']!) ==
               TrnsType.Insurance.index) {
-            sufficientBalanceCheck(controller.selectedCompany.code);
-          } else if (int.parse(Get.parameters['trnsType']) ==
+            sufficientBalanceCheck(controller.selectedCompany!.code);
+          } else if (int.parse(Get.parameters['trnsType']!) ==
               TrnsType.MerchantPayment.index) {
             sufficientBalanceCheck(code);
           } else {
             Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-                int.parse(Get.parameters['trnsType'])));
+                int.parse(Get.parameters['trnsType']!)));
           }
         }
       }
@@ -270,7 +290,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     });
   }
 
-  void sufficientBalanceCheck(String code) {
+  void sufficientBalanceCheck(String? code) {
     TrnsController controller = Get.find<TrnsController>();
     controller.isNextLoading = true;
     controller.update();
@@ -279,13 +299,13 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
       controller.update();
       if (response.statusCode == 200) {
         feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
-        if (feesAndCharges.HasSufficientBalance) {
-          if ((int.parse(Get.parameters['trnsType']) ==
+        if (feesAndCharges.HasSufficientBalance!) {
+          if ((int.parse(Get.parameters['trnsType']!) ==
               TrnsType.MerchantPayment.index)) {
             merchantPurposePopup();
           } else {
             Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-                int.parse(Get.parameters['trnsType'])));
+                int.parse(Get.parameters['trnsType']!)));
           }
         } else {
           showSnackBar(
@@ -319,7 +339,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     List<Response> responses = await Future.wait(actions);
 
     if (responses.any((element) => element.statusCode != 200)) {
-      String message = "";
+      String? message = "";
 
       if (responses[0]?.body['message'] != null ||
           responses[0]?.body['message'] != "")
@@ -343,7 +363,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
             message: 'Insufficient Funds', type: SnackbarType.Failed.index);
       } else {
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType'])));
+            int.parse(Get.parameters['trnsType']!)));
       }
     }
 
@@ -355,7 +375,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     controller.isNextLoading = true;
     controller.update();
     var action = controller.fetchDescoPrepaidBreakdown;
-    if (int.parse(Get.parameters['trnsType']) == TrnsType.NESCOPrepaid.index) {
+    if (int.parse(Get.parameters['trnsType']!) == TrnsType.NESCOPrepaid.index) {
       action = controller.fetchNescoPrepaidBreakdown;
     }
     action().then((response) {
@@ -363,7 +383,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
       controller.update();
       if (response.statusCode == 200) {
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType'])));
+            int.parse(Get.parameters['trnsType']!)));
       } else {
         showMessageDialog(
             isError: true,
@@ -401,12 +421,12 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     // controller.checkBalanceAndFetchCharges(setLoading: false);
     controller.ErrorMessage = '';
     controller.pinValid = false;
-    if (int.parse(Get.parameters['trnsType']) == TrnsType.DESCOPrePaid.index) {
+    if (int.parse(Get.parameters['trnsType']!) == TrnsType.DESCOPrePaid.index) {
       checkAmountThreshold(controller);
-    } else if (int.parse(Get.parameters['trnsType']) ==
+    } else if (int.parse(Get.parameters['trnsType']!) ==
         TrnsType.NESCOPrepaid.index) {
       checkAmountThreshold(controller);
-    } else if (int.parse(Get.parameters['trnsType']) ==
+    } else if (int.parse(Get.parameters['trnsType']!) ==
         TrnsType.B2BREFUND.index) {
       if (isDsrSelected)
         controller.recipientPhoneNumberController.text =
@@ -415,25 +435,27 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
         controller.recipientPhoneNumberController.text =
             destributorPhoneNumberController.text;
       checkInputRange('PAY');
-    } else if (int.parse(Get.parameters['trnsType']) == TrnsType.CashIn.index) {
+    } else if (int.parse(Get.parameters['trnsType']!) ==
+        TrnsType.CashIn.index) {
       checkInputRange('DP');
-    } else if (int.parse(Get.parameters['trnsType']) ==
+    } else if (int.parse(Get.parameters['trnsType']!) ==
         TrnsType.Insurance.index) {
       checkInputRange('INS');
-    } else if (int.parse(Get.parameters['trnsType']) ==
+    } else if (int.parse(Get.parameters['trnsType']!) ==
         TrnsType.REBPrepaid.index) {
       sufficientBalanceCheck('REBPR');
-    } else if (int.parse(Get.parameters['trnsType']) == TrnsType.BPDBPR.index) {
+    } else if (int.parse(Get.parameters['trnsType']!) ==
+        TrnsType.BPDBPR.index) {
       controller.getFeesAndCommissionForBPDB('BPDBPR', '8801622873320');
-    } else if (int.parse(Get.parameters['trnsType']) ==
+    } else if (int.parse(Get.parameters['trnsType']!) ==
         TrnsType.DPDCPrePaid.index) {
       DPDCPrepaidFetch();
-    } else if (int.parse(Get.parameters['trnsType']) ==
+    } else if (int.parse(Get.parameters['trnsType']!) ==
         TrnsType.MerchantPayment.index) {
       checkInputRange('MPAY');
     } else {
       Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-          int.parse(Get.parameters['trnsType'])));
+          int.parse(Get.parameters['trnsType']!)));
     }
   }
 
@@ -474,7 +496,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
             ),
             SpaceVerticalMedium(),
             MaterialButton(
-              height: SizeConfig.screenHeight * BtnHeight,
+              height: SizeConfig.screenHeight! * BtnHeight,
               minWidth: double.infinity,
               splashColor: PrimaryColor,
               disabledColor: BtnDisableColor,
@@ -503,10 +525,10 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
               ),
               onPressed: () {
                 if (formKey.currentState != null &&
-                    formKey.currentState.validate()) {
+                    formKey.currentState!.validate()) {
                   Navigator.pop(context);
                   Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-                      int.parse(Get.parameters['trnsType'])));
+                      int.parse(Get.parameters['trnsType']!)));
                 }
               },
             )
@@ -534,10 +556,10 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
   }
 
   List<int> getAmounts() {
-    if ((int.parse(Get.parameters['trnsType']) ==
+    if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.DESCOPrePaid.index)) {
       return [200, 500, 1000, 2000];
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.B2BREFUND.index)) {
       return [500, 800, 2500, 5000];
     } else {
@@ -620,7 +642,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     SizeConfig().init(context);
     return SafeArea(
         child: GetBuilder<TrnsController>(initState: (_) {
-      if (int.parse(Get.parameters['trnsType']) != TrnsType.B2BREFUND.index) {
+      if (int.parse(Get.parameters['trnsType']!) != TrnsType.B2BREFUND.index) {
         Get.find<TrnsController>().initializeAmountInputScreen();
       } else {
         getRefundNumbers();
@@ -631,7 +653,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
           children: [
             Padding(
               padding: EdgeInsets.only(
-                  bottom: SizeConfig.screenHeight * FooterTextPadding),
+                  bottom: SizeConfig.screenHeight! * FooterTextPadding),
               child: controller.isNextLoading
                   ? Container(
                       child: Center(
@@ -648,7 +670,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
         ),
         appBar: CustomAppBar(
           title: getTrnsAppBarTitle(
-              transactionType: int.parse(Get.parameters['trnsType']),
+              transactionType: int.parse(Get.parameters['trnsType']!),
               overWriteTitle: controller.companyAppBarTitle()),
         ),
         body: controller.isLoading
@@ -714,7 +736,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                                                   constraints: BoxConstraints(
                                                       minWidth: 10,
                                                       maxWidth: SizeConfig
-                                                              .screenWidth -
+                                                              .screenWidth! -
                                                           120),
                                                   child: IntrinsicWidth(
                                                     child: TextField(

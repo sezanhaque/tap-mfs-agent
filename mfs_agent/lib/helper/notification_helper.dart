@@ -9,22 +9,28 @@ import 'package:path_provider/path_provider.dart';
 class NotificationHelper {
   static Future<void> initialize(
       FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin) async {
-    var androidInitialize =
-        new AndroidInitializationSettings('notification_icon');
-    var iOSInitialize = new IOSInitializationSettings();
-    var initializationsSettings = new InitializationSettings(
-        android: androidInitialize, iOS: iOSInitialize);
-    flutterLocalNotificationsPlugin.initialize(initializationsSettings,
-        onSelectNotification: (String payload) async {
-      try {
-        if (payload != null && payload.isNotEmpty) {
-          /*MyApp.navigatorKey.currentState.push(
-              MaterialPageRoute(builder: (context) => OrderDetailsScreen(orderModel: null, orderId: int.parse(payload))));*/
-        }
-      } catch (e) {}
+    var androidInitialize = AndroidInitializationSettings('notification_icon');
+    var iOSInitialize = DarwinInitializationSettings();
+    var initializationSettings = InitializationSettings(
+      android: androidInitialize,
+      iOS: iOSInitialize,
+    );
 
-      return;
-    });
+    flutterLocalNotificationsPlugin.initialize(
+      initializationSettings,
+      onDidReceiveNotificationResponse:
+          (NotificationResponse notificationResponse) async {
+        try {
+          String? payload = notificationResponse.payload;
+          if (payload != null && payload.isNotEmpty) {
+            /*MyApp.navigatorKey.currentState.push(
+              MaterialPageRoute(builder: (context) => OrderDetailsScreen(orderModel: null, orderId: int.parse(payload))));*/
+          }
+        } catch (e) {
+          // Handle exception
+        }
+      },
+    );
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       print("onMessage: ${message.data}");
@@ -51,14 +57,14 @@ class NotificationHelper {
 
   static Future<void> showTextNotification(
       Map<String, dynamic> message, FlutterLocalNotificationsPlugin fln) async {
-    String _title = message['title'];
-    String _body = message['body'];
-    String _orderID = message['order_id'];
+    String? _title = message['title'];
+    String? _body = message['body'];
+    String? _orderID = message['order_id'];
     const AndroidNotificationDetails androidPlatformChannelSpecifics =
         AndroidNotificationDetails(
       'your channel id',
       'your channel name',
-      'your channel description',
+      channelDescription: 'big text channel description',
       sound: RawResourceAndroidNotificationSound('notification'),
       importance: Importance.max,
       priority: Priority.high,
@@ -71,9 +77,9 @@ class NotificationHelper {
 
   static Future<void> showBigTextNotification(
       Map<String, dynamic> message, FlutterLocalNotificationsPlugin fln) async {
-    String _title = message['title'];
+    String? _title = message['title'];
     String _body = message['body'];
-    String _orderID = message['order_id'];
+    String? _orderID = message['order_id'];
     BigTextStyleInformation bigTextStyleInformation = BigTextStyleInformation(
       _body,
       htmlFormatBigText: true,
@@ -84,7 +90,7 @@ class NotificationHelper {
         AndroidNotificationDetails(
       'big text channel id',
       'big text channel name',
-      'big text channel description',
+      channelDescription: 'big text channel description',
       importance: Importance.max,
       styleInformation: bigTextStyleInformation,
       priority: Priority.high,
@@ -98,9 +104,9 @@ class NotificationHelper {
 
   static Future<void> showBigPictureNotificationHiddenLargeIcon(
       Map<String, dynamic> message, FlutterLocalNotificationsPlugin fln) async {
-    String _title = message['title'];
-    String _body = message['body'];
-    String _orderID = message['order_id'];
+    String? _title = message['title'];
+    String? _body = message['body'];
+    String? _orderID = message['order_id'];
     String _image = message['image'].startsWith('http')
         ? message['image']
         : '${AppConstants.BASE_URL}/storage/app/public/notification/${message['image']}';
@@ -121,7 +127,7 @@ class NotificationHelper {
         AndroidNotificationDetails(
       'big text channel id',
       'big text channel name',
-      'big text channel description',
+      channelDescription: 'big text channel description',
       largeIcon: FilePathAndroidBitmap(largeIconPath),
       priority: Priority.high,
       sound: RawResourceAndroidNotificationSound('notification'),
@@ -149,7 +155,7 @@ Future<dynamic> myBackgroundMessageHandler(RemoteMessage message) async {
   print('background: ${message.data}');
   var androidInitialize =
       new AndroidInitializationSettings('notification_icon');
-  var iOSInitialize = new IOSInitializationSettings();
+  var iOSInitialize = DarwinInitializationSettings();
   var initializationsSettings = new InitializationSettings(
       android: androidInitialize, iOS: iOSInitialize);
   FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =

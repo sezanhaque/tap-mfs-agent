@@ -3,16 +3,16 @@ import 'package:agentapp/util/styles.dart';
 import 'package:flutter/material.dart';
 
 class CustomButton extends StatelessWidget {
-  final Function onPressed;
+  final Function? onPressed;
   final String buttonText;
   final bool transparent;
-  final EdgeInsets margin;
-  final double height;
-  final double width;
-  final double fontSize;
+  final EdgeInsets? margin;
+  final double? height;
+  final double? width;
+  final double? fontSize;
   CustomButton(
       {this.onPressed,
-      @required this.buttonText,
+      required this.buttonText,
       this.transparent = false,
       this.margin,
       this.width,
@@ -28,7 +28,7 @@ class CustomButton extends StatelessWidget {
               ? Colors.transparent
               : Theme.of(context).primaryColor,
       minimumSize:
-          Size(width != null ? width : 1170, height != null ? height : 50),
+          Size(width != null ? width! : 1170, height != null ? height! : 50),
       padding: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(5),
@@ -36,9 +36,9 @@ class CustomButton extends StatelessWidget {
     );
 
     return Padding(
-      padding: margin == null ? EdgeInsets.all(0) : margin,
+      padding: margin == null ? EdgeInsets.all(0) : margin!,
       child: TextButton(
-        onPressed: onPressed,
+        onPressed: onPressed as void Function()?,
         style: _flatButtonStyle,
         child: Text(buttonText ?? '',
             textAlign: TextAlign.center,

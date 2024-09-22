@@ -12,7 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class RegNidInfoScreen extends StatelessWidget {
-  RegNidInfoScreen({Key key}) : super(key: key);
+  RegNidInfoScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +26,7 @@ class RegNidInfoScreen extends StatelessWidget {
               children: [
                 Padding(
                   padding: EdgeInsets.only(
-                      bottom: SizeConfig.screenHeight * FooterTextPadding),
+                      bottom: SizeConfig.screenHeight! * FooterTextPadding),
                   child: Column(
                     children: [
                       FooterButton(
@@ -57,9 +57,11 @@ class RegNidInfoScreen extends StatelessWidget {
                 ),
               ],
             ),
-            body: WillPopScope(
-              onWillPop: () async {
-                return false;
+            body: PopScope(
+              onPopInvokedWithResult: (didPop, result) => () async {
+                if (didPop) {
+                  return;
+                }
               },
               child: SingleChildScrollView(
                 child: Container(
@@ -104,11 +106,12 @@ class RegNidInfoScreen extends StatelessWidget {
                         ShadowedTextField(
                           ctrl: TextEditingController(
                               text:
-                                  regController.nidInfoModel.applicantNameBen),
+                                  regController.nidInfoModel!.applicantNameBen),
                           keyboardType: TextInputType.name,
                           canEdit: false,
                           onChange: (value) {
-                            regController.nidInfoModel.applicantNameBen = value;
+                            regController.nidInfoModel!.applicantNameBen =
+                                value;
                           },
                         ),
 
@@ -127,11 +130,11 @@ class RegNidInfoScreen extends StatelessWidget {
                         ),
                         ShadowedTextField(
                           ctrl: TextEditingController(
-                              text: regController.nidInfoModel.nidNo),
+                              text: regController.nidInfoModel!.nidNo),
                           keyboardType: TextInputType.name,
                           canEdit: false,
                           onChange: (value) {
-                            regController.nidInfoModel.nidNo = value;
+                            regController.nidInfoModel!.nidNo = value;
                           },
                         ),
                         // ShadowedTextField(
@@ -149,11 +152,11 @@ class RegNidInfoScreen extends StatelessWidget {
                         ),
                         ShadowedTextField(
                           ctrl: TextEditingController(
-                              text: regController.nidInfoModel.fatherName),
+                              text: regController.nidInfoModel!.fatherName),
                           keyboardType: TextInputType.name,
                           canEdit: false,
                           onChange: (value) {
-                            regController.nidInfoModel.fatherName = value;
+                            regController.nidInfoModel!.fatherName = value;
                           },
                         ),
 
@@ -172,11 +175,11 @@ class RegNidInfoScreen extends StatelessWidget {
                         ),
                         ShadowedTextField(
                           ctrl: TextEditingController(
-                              text: regController.nidInfoModel.motherName),
+                              text: regController.nidInfoModel!.motherName),
                           keyboardType: TextInputType.name,
                           canEdit: false,
                           onChange: (value) {
-                            regController.nidInfoModel.motherName = value;
+                            regController.nidInfoModel!.motherName = value;
                           },
                         ),
 
@@ -195,11 +198,11 @@ class RegNidInfoScreen extends StatelessWidget {
                         ),
                         ShadowedTextField(
                           ctrl: TextEditingController(
-                              text: regController.nidInfoModel.spouseName),
+                              text: regController.nidInfoModel!.spouseName),
                           keyboardType: TextInputType.name,
                           canEdit: false,
                           onChange: (value) {
-                            regController.nidInfoModel.spouseName = value;
+                            regController.nidInfoModel!.spouseName = value;
                           },
                         ),
 
@@ -218,11 +221,11 @@ class RegNidInfoScreen extends StatelessWidget {
                         ),
                         ShadowedTextField(
                           ctrl: TextEditingController(
-                              text: regController.nidInfoModel.dob),
+                              text: regController.nidInfoModel!.dob),
                           keyboardType: TextInputType.name,
                           canEdit: false,
                           onChange: (value) {
-                            regController.nidInfoModel.dob = value;
+                            regController.nidInfoModel!.dob = value;
                           },
                         ),
 
@@ -241,11 +244,11 @@ class RegNidInfoScreen extends StatelessWidget {
                         ),
                         ShadowedTextField(
                           ctrl: TextEditingController(
-                              text: regController.nidInfoModel.address),
+                              text: regController.nidInfoModel!.address),
                           keyboardType: TextInputType.name,
                           canEdit: false,
                           onChange: (value) {
-                            regController.nidInfoModel.address = value;
+                            regController.nidInfoModel!.address = value;
                           },
                         ),
 

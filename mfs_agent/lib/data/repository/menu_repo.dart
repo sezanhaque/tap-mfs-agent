@@ -3,7 +3,6 @@ import 'dart:convert';
 
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/util/app_constants.dart';
-import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -12,12 +11,12 @@ class MenuRepo {
   final ApiClient apiClient;
   final SharedPreferences sharedPreferences;
 
-  MenuRepo({@required this.apiClient, @required this.sharedPreferences});
+  MenuRepo({required this.apiClient, required this.sharedPreferences});
 
   Future<Response> pinUpdate(String oldPin, String newPin) async {
-    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String? token = sharedPreferences.getString(AppConstants.TOKEN);
     String phonenumber =
-        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!;
     return await apiClient.postData(
       AppConstants.PIN_UPDATE,
       {

@@ -6,14 +6,12 @@ import 'package:agentapp/view/clonedWidgets/slide_to_confirm.dart';
 import 'package:agentapp/view/commonComponents/countdownTimer.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class TrnsOtpConfirmationScreen extends StatefulWidget {
-  TrnsOtpConfirmationScreen({Key key, this.onComplete}) : super(key: key);
+  TrnsOtpConfirmationScreen({Key? key, this.onComplete}) : super(key: key);
   final onComplete;
 
   @override
@@ -23,7 +21,7 @@ class TrnsOtpConfirmationScreen extends StatefulWidget {
 
 class _TrnsOtpConfirmationScreenState extends State<TrnsOtpConfirmationScreen> {
   TextEditingController pinCodeController = new TextEditingController(text: "");
-  var controller;
+  late var controller;
   void resetThisPage() {
     pinCodeController.clear();
   }
@@ -142,7 +140,7 @@ class _TrnsOtpConfirmationScreenState extends State<TrnsOtpConfirmationScreen> {
     return SafeArea(
         child: GetBuilder(initState: (_) {
       resetThisPage();
-    }, builder: (_) {
+    }, builder: (dynamic _) {
       return Scaffold(
         bottomNavigationBar: Padding(
           padding: const EdgeInsets.only(
@@ -163,7 +161,7 @@ class _TrnsOtpConfirmationScreenState extends State<TrnsOtpConfirmationScreen> {
                 backgroundColorEnd: Colors.green,
                 onConfirmation: () {
                   controller.transactionSubmit(
-                      this, int.parse(Get.parameters['trnsType']));
+                      this, int.parse(Get.parameters['trnsType']!));
                 },
               ),
             ),
@@ -171,7 +169,7 @@ class _TrnsOtpConfirmationScreenState extends State<TrnsOtpConfirmationScreen> {
         ),
         appBar: CustomAppBar(
             title: getTrnsAppBarTitle(
-                transactionType: int.parse(Get.parameters['trnsType']),
+                transactionType: int.parse(Get.parameters['trnsType']!),
                 overWriteTitle: controller.selectedCompany != null
                     ? controller.selectedCompany.description
                     : '')),
@@ -200,8 +198,8 @@ class _TrnsOtpConfirmationScreenState extends State<TrnsOtpConfirmationScreen> {
                   pinTheme: PinTheme(
                     shape: PinCodeFieldShape.box,
                     borderRadius: BorderRadius.circular(5),
-                    fieldHeight: SizeConfig.screenHeight * 0.07,
-                    fieldWidth: (SizeConfig.screenWidth - (40 + 120)) / 4,
+                    fieldHeight: SizeConfig.screenHeight! * 0.07,
+                    fieldWidth: (SizeConfig.screenWidth! - (40 + 120)) / 4,
                     activeColor: Colors.grey.withOpacity(.5),
                     selectedColor: PrimaryColor,
                     inactiveColor: Colors.grey.withOpacity(.5),

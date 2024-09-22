@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:agentapp/controller/network_controller.dart';
 import 'package:agentapp/controller/network_service_controller.dart';
 import 'package:agentapp/controller/user_status_controller.dart';
 import 'package:agentapp/data/model/response/error_response.dart';
@@ -9,7 +8,6 @@ import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:flutter/foundation.dart' as Foundation;
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -17,19 +15,19 @@ class ApiClient extends GetConnect implements GetxService {
   final String appBaseUrl;
   final SharedPreferences sharedPreferences;
 
-  ApiClient({@required this.appBaseUrl, @required this.sharedPreferences}) {
+  ApiClient({required this.appBaseUrl, required this.sharedPreferences}) {
     baseUrl = appBaseUrl;
     timeout = Duration(seconds: 120);
 
     httpClient.addRequestModifier<void>((request) {
-      String token = sharedPreferences.getString(AppConstants.TOKEN);
+      String? token = sharedPreferences.getString(AppConstants.TOKEN);
       if (token != null) {
         request.headers['Authorization'] = 'Bearer $token';
       }
       request.headers['Api-Key'] = AppConstants.API_KEY;
       if (sharedPreferences.containsKey(AppConstants.DEVICE_ID)) {
         request.headers['deviceId'] =
-            sharedPreferences.get(AppConstants.DEVICE_ID);
+            sharedPreferences.get(AppConstants.DEVICE_ID) as String;
       }
 
       // request.headers['Api-Key'] = AppConstants.API_KEY;
@@ -40,7 +38,7 @@ class ApiClient extends GetConnect implements GetxService {
       return request;
     });
 
-    httpClient.addResponseModifier((request, response) {
+    httpClient.addResponseModifier((request, Response response) {
       if (response.statusCode == 401) {
         UserStatusController controller = Get.find<UserStatusController>();
         controller.logout();
@@ -61,9 +59,10 @@ class ApiClient extends GetConnect implements GetxService {
         }
 
         showSnackBar(
-            message: response.body["message"].toString(),
-            type: SnackbarType.Failed.index,
-            position: SnackPosition.TOP);
+          message: response.body?["message"]?.toString() ?? "please_try_again".tr,
+          type: SnackbarType.Failed.index,
+          position: SnackPosition.TOP,
+        );
         // showCustomSnackBar('device_lock'.tr);
       }
       return response;
@@ -72,10 +71,10 @@ class ApiClient extends GetConnect implements GetxService {
 
   Future<Response> getData(
     String uri, {
-    Map<String, dynamic> query,
-    String contentType,
-    Map<String, String> headers,
-    Function(dynamic) decoder,
+    Map<String, dynamic>? query,
+    String? contentType,
+    Map<String, String>? headers,
+    Function(dynamic)? decoder,
   }) async {
     try {
       Response response = await get(
@@ -101,11 +100,11 @@ class ApiClient extends GetConnect implements GetxService {
   Future<Response> postData(
     String uri,
     dynamic body, {
-    Map<String, dynamic> query,
-    String contentType,
-    Map<String, String> headers,
-    Function(dynamic) decoder,
-    Function(double) uploadProgress,
+    Map<String, dynamic>? query,
+    String? contentType,
+    Map<String, String>? headers,
+    Function(dynamic)? decoder,
+    Function(double)? uploadProgress,
   }) async {
     try {
       if (Foundation.kDebugMode) {
@@ -134,11 +133,11 @@ class ApiClient extends GetConnect implements GetxService {
   Future<Response> putData(
     String uri,
     dynamic body, {
-    Map<String, dynamic> query,
-    String contentType,
-    Map<String, String> headers,
-    Function(dynamic) decoder,
-    Function(double) uploadProgress,
+    Map<String, dynamic>? query,
+    String? contentType,
+    Map<String, String>? headers,
+    Function(dynamic)? decoder,
+    Function(double)? uploadProgress,
   }) async {
     try {
       if (Foundation.kDebugMode) {
@@ -166,10 +165,10 @@ class ApiClient extends GetConnect implements GetxService {
 
   Future<Response> deleteData(
     String uri, {
-    Map<String, dynamic> query,
-    String contentType,
-    Map<String, String> headers,
-    Function(dynamic) decoder,
+    Map<String, dynamic>? query,
+    String? contentType,
+    Map<String, String>? headers,
+    Function(dynamic)? decoder,
   }) async {
     try {
       if (Foundation.kDebugMode) {}
@@ -201,7 +200,7 @@ class ApiClient extends GetConnect implements GetxService {
         _response = Response(
             statusCode: _response.statusCode,
             body: _response.body,
-            statusText: _errorResponse.errors[0].message);
+            statusText: _errorResponse.errors![0].message);
       } else if (_response.body.toString().startsWith('{message')) {
         _response = Response(
             statusCode: _response.statusCode,

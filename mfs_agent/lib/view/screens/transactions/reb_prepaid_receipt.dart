@@ -7,11 +7,6 @@ import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/header_underlined.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/painting.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_instance/src/extension_instance.dart';
-import 'package:get/get_state_manager/src/simple/get_state.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
 class REBPrepaidReceipt extends StatelessWidget {
@@ -58,7 +53,7 @@ class REBPrepaidReceipt extends StatelessWidget {
                           textColor: COLOR_INPUT_TEXT),
                       SpaceVerticalSmall(),
                       CardWrap(
-                        cardWidth: (SizeConfig.screenWidth - 40),
+                        cardWidth: (SizeConfig.screenWidth! - 40),
                         color: COLOR_INPUT_TEXT_BACKGROUND,
                         child: Padding(
                           padding: const EdgeInsets.only(
@@ -112,28 +107,28 @@ class REBPrepaidReceipt extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      demoData['organizationName'],
+                                      demoData['organizationName']!,
                                       style: TextStyle(
                                           fontSize:
                                               Dimensions.FONT_SIZE_DEFAULT,
                                           color: SubTextColor),
                                     ),
                                     Text(
-                                      demoData['meterNumber'],
+                                      demoData['meterNumber']!,
                                       style: TextStyle(
                                           fontSize:
                                               Dimensions.FONT_SIZE_DEFAULT,
                                           color: SubTextColor),
                                     ),
                                     Text(
-                                      demoData['customerName'],
+                                      demoData['customerName']!,
                                       style: TextStyle(
                                           fontSize:
                                               Dimensions.FONT_SIZE_DEFAULT,
                                           color: SubTextColor),
                                     ),
                                     Text(
-                                      "BDT " + demoData['billAmount'],
+                                      "BDT " + demoData['billAmount']!,
                                       style: TextStyle(
                                           fontSize:
                                               Dimensions.FONT_SIZE_DEFAULT,
@@ -152,7 +147,7 @@ class REBPrepaidReceipt extends StatelessWidget {
                           textColor: COLOR_INPUT_TEXT),
                       SpaceVerticalSmall(),
                       CardWrap(
-                        cardWidth: (SizeConfig.screenWidth - 40),
+                        cardWidth: (SizeConfig.screenWidth! - 40),
                         color: COLOR_INPUT_TEXT_BACKGROUND,
                         child: Padding(
                           padding: const EdgeInsets.only(
@@ -203,31 +198,31 @@ class REBPrepaidReceipt extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    demoData['paymentDate'],
+                                    demoData['paymentDate']!,
                                     style: TextStyle(
                                         fontSize: Dimensions.FONT_SIZE_DEFAULT,
                                         color: SubTextColor),
                                   ),
                                   Text(
-                                    demoData['tapAccountNumber'],
+                                    demoData['tapAccountNumber']!,
                                     style: TextStyle(
                                         fontSize: Dimensions.FONT_SIZE_DEFAULT,
                                         color: SubTextColor),
                                   ),
                                   Text(
-                                    demoData['transactionId'],
+                                    demoData['transactionId']!,
                                     style: TextStyle(
                                         fontSize: Dimensions.FONT_SIZE_DEFAULT,
                                         color: SubTextColor),
                                   ),
                                   Text(
-                                    demoData['token'],
+                                    demoData['token']!,
                                     style: TextStyle(
                                         fontSize: Dimensions.FONT_SIZE_DEFAULT,
                                         color: SubTextColor),
                                   ),
                                   Text(
-                                    demoData['sequenceNumber'],
+                                    demoData['sequenceNumber']!,
                                     style: TextStyle(
                                         fontSize: Dimensions.FONT_SIZE_DEFAULT,
                                         color: SubTextColor),

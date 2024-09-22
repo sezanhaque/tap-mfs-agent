@@ -13,24 +13,21 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_native_image/flutter_native_image.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
-import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:image/image.dart' as img;
 import 'package:permission_handler/permission_handler.dart';
 
 class RegShopCameraScreen extends StatefulWidget {
-  RegShopCameraScreen({Key key}) : super(key: key);
+  RegShopCameraScreen({Key? key}) : super(key: key);
 
-  List<CameraDescription> cameras;
+  List<CameraDescription>? cameras;
 
   @override
   _RegShopCameraScreenState createState() => _RegShopCameraScreenState();
 }
 
 class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
-  CameraController _controller;
-  Future<void> _initializeControllerFuture;
+  CameraController? _controller;
+  Future<void>? _initializeControllerFuture;
   int selectedCamera = 0;
 
   /*final int _initialOriginX = 400; //400
@@ -50,12 +47,12 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
         await cameraPermission.status.isPermanentlyDenied) {
       getCameraDisclosure(onAccept: () {
         _controller = CameraController(
-          widget.cameras[cameraIndex],
+          widget.cameras![cameraIndex],
           ResolutionPreset.veryHigh,
           enableAudio: false,
         );
 
-        _initializeControllerFuture = _controller.initialize();
+        _initializeControllerFuture = _controller!.initialize();
         setState(() {
           Get.find<RegistrationController>().isCameraInProcess.value = false;
         });
@@ -72,12 +69,12 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
       });
     } else {
       _controller = CameraController(
-        widget.cameras[cameraIndex],
+        widget.cameras![cameraIndex],
         ResolutionPreset.veryHigh,
         enableAudio: false,
       );
 
-      _initializeControllerFuture = _controller.initialize();
+      _initializeControllerFuture = _controller!.initialize();
       setState(() {
         Get.find<RegistrationController>().isCameraInProcess.value = false;
       });
@@ -125,7 +122,7 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
   @override
   void dispose() {
     if (_controller != null) {
-      _controller.dispose();
+      _controller!.dispose();
     }
 
     /// make the camera shutter button progress into false state
@@ -150,8 +147,8 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
                     builder: (context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.done) {
                         // If the Future is complete, display the preview.
-                        _controller.setFlashMode(FlashMode.off);
-                        return CameraPreview(_controller);
+                        _controller!.setFlashMode(FlashMode.off);
+                        return CameraPreview(_controller!);
                       } else {
                         // Otherwise, display a loading indicator.
                         return const Center(child: CircularProgressIndicator());
@@ -198,14 +195,14 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
                         child: Column(
                           children: [
                             SizedBox(
-                              height: (SizeConfig.screenWidth) * 0.2,
+                              height: SizeConfig.screenWidth! * 0.2,
                             ),
                             TitleText(
                               text: 'tap_to_focus'.tr,
                               color: Colors.white,
                             ),
                             SizedBox(
-                              height: (SizeConfig.screenWidth - 100) * 0.8,
+                              height: (SizeConfig.screenWidth! - 100) * 0.8,
                             ),
                             Padding(
                               padding: const EdgeInsets.all(10.0),
@@ -225,7 +222,7 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
                   alignment: Alignment.bottomCenter,
                   child: Container(
                     width: double.infinity,
-                    height: SizeConfig.screenHeight * .2, // 180.0,
+                    height: SizeConfig.screenHeight! * .2, // 180.0,
                     padding: EdgeInsets.all(20.0),
                     //color: Color.fromRGBO(00, 00, 00, 0.7),
                     child: Align(
@@ -297,9 +294,9 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
 
   captureImage(RegistrationController regController) {
     regController.isCameraInProcess.value = true;
-    _controller.takePicture().then((file) async {
+    _controller!.takePicture().then((file) async {
       final bytes = await File(file.path).readAsBytes();
-      final img.Image capturedImage = img.decodeImage(bytes);
+      final img.Image capturedImage = img.decodeImage(bytes)!;
 
       int originX = ImageUtil.getOriginX(_initialOriginX, capturedImage.height);
       int originY = ImageUtil.getOriginY(_initialOriginY, capturedImage.width);

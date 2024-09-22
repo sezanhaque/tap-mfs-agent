@@ -7,7 +7,7 @@ import 'package:get/get.dart';
 
 class OrderWidget extends StatelessWidget {
   final OrderModel orderModel;
-  OrderWidget({@required this.orderModel});
+  OrderWidget({required this.orderModel});
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +28,7 @@ class OrderWidget extends StatelessWidget {
           ]),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text(
-                DateConverter.isoStringToLocalDateAndTime(orderModel.createdAt),
+                DateConverter.isoStringToLocalDateAndTime(orderModel.createdAt!),
                 style: robotoRegular.copyWith(
                   fontSize: Dimensions.FONT_SIZE_SMALL,
                   color: Theme.of(context).disabledColor,

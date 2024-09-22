@@ -12,7 +12,7 @@ class UserStatusRepo {
   final ApiClient apiClient;
   final SharedPreferences sharedPreferences;
 
-  UserStatusRepo({@required this.apiClient, @required this.sharedPreferences});
+  UserStatusRepo({required this.apiClient, required this.sharedPreferences});
 
   Future<Response> checkUserStatus(String phoneNumber) async {
     // print("Device ID: ${sharedPreferences.getString(AppConstants.DEVICE_ID)}");
@@ -21,7 +21,7 @@ class UserStatusRepo {
       'msisdn': phoneNumber,
     }, headers: {
       // 'deviceId': "device1",
-      'deviceId': sharedPreferences.getString(AppConstants.DEVICE_ID),
+      'deviceId': sharedPreferences.getString(AppConstants.DEVICE_ID)!,
     });
   }
 
@@ -33,7 +33,7 @@ class UserStatusRepo {
     });
   }
 
-  Future<Response> deviceValidateOtp(String otp, String otpReferenceId,
+  Future<Response> deviceValidateOtp(String otp, String? otpReferenceId,
       String phoneNumber, String serviceName) async {
     return await apiClient.postData(AppConstants.DEVICE_VALIDATE_OTP_URI, {
       "otp": otp,
@@ -59,7 +59,7 @@ class UserStatusRepo {
   // }
 
   Future<Response> updateToken() async {
-    String _deviceToken;
+    String? _deviceToken;
     if (GetPlatform.isIOS) {
       NotificationSettings settings =
           await FirebaseMessaging.instance.requestPermission(
@@ -84,15 +84,13 @@ class UserStatusRepo {
         {"_method": "put", "token": getUserToken(), "fcm_token": _deviceToken});
   }
 
-  Future<String> _saveDeviceToken() async {
-    String _deviceToken = '';
+  Future<String?> _saveDeviceToken() async {
+    String? _deviceToken = '';
     if (!GetPlatform.isWeb) {
-      _deviceToken = await FirebaseMessaging.instance.getToken();
+      _deviceToken = (await FirebaseMessaging.instance.getToken())!;
     }
-    if (_deviceToken != null) {
-      print('--------Device Token---------- ' + _deviceToken);
-    }
-    return _deviceToken;
+    print('--------Device Token---------- ' + _deviceToken);
+      return _deviceToken;
   }
 
   Future<Response> verifyToken(String phone, String token) async {

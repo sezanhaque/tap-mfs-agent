@@ -13,11 +13,7 @@ import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class PinInputScreen extends StatefulWidget {
-  String userPhoneNumber;
-
-  PinInputScreen({
-    @required this.userPhoneNumber,
-  });
+  PinInputScreen();
 
   @override
   _PinInputScreenState createState() => _PinInputScreenState();
@@ -42,9 +38,12 @@ class _PinInputScreenState extends State<PinInputScreen> {
           Get.find<SignInController>().pin = "".obs;
         },
         builder: (signinController) {
-          return WillPopScope(
-            onWillPop: () async {
-              Get.back();
+          return PopScope(
+            onPopInvokedWithResult: (didPop, result) => () async {
+              if (didPop) {
+                Get.back();
+                return;
+              }
             },
             child: Scaffold(
               resizeToAvoidBottomInset: true,
@@ -52,12 +51,11 @@ class _PinInputScreenState extends State<PinInputScreen> {
                 children: [
                   Padding(
                     padding: EdgeInsets.only(
-                        bottom: SizeConfig.screenHeight * FooterTextPadding),
+                        bottom: SizeConfig.screenHeight! * FooterTextPadding),
                     child: !Get.find<SignInController>().isLoading
                         ? FooterButton(
                             title: 'next'.tr,
-                            onPress: signinController.pin.value != null &&
-                                    signinController.pin.value.length == 4
+                            onPress: signinController.pin.value.length == 4
                                 ? () {
                                     signinController.mobileNumber =
                                         Get.find<UserStatusController>()
@@ -81,7 +79,7 @@ class _PinInputScreenState extends State<PinInputScreen> {
                                             });
                                       } else {
                                         showCustomSnackBar(
-                                            response?.body["message"] ??
+                                            response.body["message"] ??
                                                 'Failed!');
                                       }
                                     });
@@ -170,9 +168,10 @@ class _PinInputScreenState extends State<PinInputScreen> {
                                 pinTheme: PinTheme(
                                   shape: PinCodeFieldShape.box,
                                   borderRadius: BorderRadius.circular(5),
-                                  fieldHeight: SizeConfig.screenHeight * 0.07,
+                                  fieldHeight: SizeConfig.screenHeight! * 0.07,
                                   fieldWidth:
-                                      (SizeConfig.screenWidth - (40 + 120)) / 4,
+                                      (SizeConfig.screenWidth! - (40 + 120)) /
+                                          4,
                                   activeColor: Colors.grey.withOpacity(.5),
                                   selectedColor: PrimaryColor,
                                   inactiveColor: Colors.grey.withOpacity(.5),

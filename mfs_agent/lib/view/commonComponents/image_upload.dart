@@ -3,17 +3,17 @@ import 'package:flutter/material.dart';
 import 'footer_button.dart';
 
 class ImageUpload extends StatelessWidget {
-  String btnText;
-  IconData icon;
-  Color bgColor;
-  Function onClick;
+  String? btnText;
+  IconData? icon;
+  Color? bgColor;
+  Function? onClick;
 
   ImageUpload({
     this.onClick,
     this.btnText,
     this.bgColor,
     this.icon,
-    Key key,
+    Key? key,
   }) : super(key: key);
 
   @override

@@ -1,22 +1,20 @@
-import 'dart:ui';
 
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class GridCardUnit extends StatelessWidget {
-  final Color color;
-  final String cardBodyImgPath;
-  final String cardBodyText;
-  final String cardFooterText;
-  final double cardHeight;
-  final double cardWidth;
+  final Color? color;
+  final String? cardBodyImgPath;
+  final String? cardBodyText;
+  final String? cardFooterText;
+  final double? cardHeight;
+  final double? cardWidth;
   const GridCardUnit(
-      {Key key,
+      {Key? key,
       this.color,
       this.cardHeight,
       this.cardWidth,
@@ -28,7 +26,7 @@ class GridCardUnit extends StatelessWidget {
   Widget build(BuildContext context) {
     // TODO: implement build
     return Container(
-      width: cardWidth ?? (SizeConfig.screenWidth - 90) / 2,
+      width: cardWidth ?? (SizeConfig.screenWidth! - 90) / 2,
       child: cardFooterText != null
           ? Column(
               children: [
@@ -60,13 +58,13 @@ class GridCardUnit extends StatelessWidget {
 }
 
 class CardWrap extends StatelessWidget {
-  final double cardHeight;
-  final double cardWidth;
-  final Color color;
-  final BoxConstraints boxConstraints;
-  final Widget child;
+  final double? cardHeight;
+  final double? cardWidth;
+  final Color? color;
+  final BoxConstraints? boxConstraints;
+  final Widget? child;
   const CardWrap(
-      {Key key,
+      {Key? key,
       this.cardHeight,
       this.cardWidth,
       this.color,
@@ -97,26 +95,26 @@ class CardWrap extends StatelessWidget {
 enum ImgType { Default, SVG, Network }
 
 class CardBody extends StatelessWidget {
-  final String text;
-  final String imgPath;
-  final double cardHeight;
-  final double cardWidth;
-  final Color color;
+  final String? text;
+  final String? imgPath;
+  final double? cardHeight;
+  final double? cardWidth;
+  final Color? color;
   int imageType = 0;
   bool isNetWorkImage = false;
   CardBody(
-      {Key key,
+      {Key? key,
       this.cardHeight,
       this.cardWidth,
       this.color,
       this.text,
       this.imgPath})
       : super(key: key) {
-    List<String> fractions = this.imgPath.split('.');
+    List<String> fractions = this.imgPath!.split('.');
     if (fractions[fractions.length - 1] == ('svg') ||
         fractions[fractions.length - 1] == ('SVG')) {
       this.imageType = ImgType.SVG.index;
-    } else if (Uri.parse(this.imgPath).isAbsolute) {
+    } else if (Uri.parse(this.imgPath!).isAbsolute) {
       this.imageType = ImgType.Network.index;
     } else {
       this.imageType = ImgType.Default.index;
@@ -126,17 +124,17 @@ class CardBody extends StatelessWidget {
   nonDefaultImageWidget() {
     if (this.imageType == ImgType.SVG.index) {
       return SvgPicture.asset(
-        imgPath,
+        imgPath!,
         fit: BoxFit.contain,
         // height: 30,
         // width: 30,
       );
     } else if (this.imageType == ImgType.Network.index) {
       return Image.network(
-        imgPath,
+        imgPath!,
         fit: BoxFit.contain,
         errorBuilder:
-            (BuildContext context, Object exception, StackTrace stackTrace) {
+            (BuildContext context, Object exception, StackTrace? stackTrace) {
           return Text(
             'Logo',
             style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
@@ -175,10 +173,10 @@ class CardBody extends StatelessWidget {
                               child: SizedBox.fromSize(
                                 size: Size.fromRadius(50),
                                 child: Image.network(
-                                  imgPath,
+                                  imgPath!,
                                   fit: BoxFit.contain,
                                   errorBuilder: (BuildContext context,
-                                      Object exception, StackTrace stackTrace) {
+                                      Object exception, StackTrace? stackTrace) {
                                     return Text(
                                       'Logo',
                                       style: TextStyle(
@@ -190,7 +188,7 @@ class CardBody extends StatelessWidget {
                             ))
                           : Container(
                               child: SvgPicture.asset(
-                                imgPath,
+                                imgPath!,
                                 fit: BoxFit.contain,
                                 height: 25,
                                 width: 25,
@@ -201,7 +199,7 @@ class CardBody extends StatelessWidget {
                           width: 25,
                           decoration: BoxDecoration(
                               image: DecorationImage(
-                                  image: AssetImage(imgPath),
+                                  image: AssetImage(imgPath!),
                                   fit: BoxFit.contain)),
                         )),
               // Center(
@@ -224,7 +222,7 @@ class CardBody extends StatelessWidget {
                     children: [
                       SpaceVerticalSmall(),
                       Text(
-                        text,
+                        text!,
                         maxLines: 1,
                         softWrap: false,
                         style: TextStyle(

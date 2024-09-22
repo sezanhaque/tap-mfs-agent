@@ -5,26 +5,25 @@ import 'package:agentapp/data/model/response/profile_model.dart';
 import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/repository/auth_repo.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 
 class AuthController extends GetxController implements GetxService {
   final AuthRepo authRepo;
-  AuthController({@required this.authRepo}) {
+  AuthController({required this.authRepo}) {
     _notification = authRepo.isNotificationActive();
   }
 
   bool _isLoading = false;
   bool _notification = true;
-  ProfileModel _profileModel;
-  XFile _pickedFile;
+  ProfileModel? _profileModel;
+  XFile? _pickedFile;
 
   bool get isLoading => _isLoading;
   bool get notification => _notification;
-  ProfileModel get profileModel => _profileModel;
-  XFile get pickedFile => _pickedFile;
+  ProfileModel? get profileModel => _profileModel;
+  XFile? get pickedFile => _pickedFile;
 
   Future<ResponseModel> login(String email, String password) async {
     _isLoading = true;
@@ -63,7 +62,7 @@ class AuthController extends GetxController implements GetxService {
     bool _isSuccess;
     if (response.statusCode == 200) {
       Map map = jsonDecode(await response.stream.bytesToString());
-      String message = map["message"];
+      String? message = map["message"];
       _profileModel = updateUserModel;
       showCustomSnackBar(message, isError: false);
       _isSuccess = true;
@@ -91,7 +90,7 @@ class AuthController extends GetxController implements GetxService {
         await authRepo.changePassword(updatedUserModel, password);
     _isLoading = false;
     if (response.statusCode == 200) {
-      String message = response.body["message"];
+      String? message = response.body["message"];
       showCustomSnackBar(message, isError: false);
       _isSuccess = true;
     } else {
@@ -185,11 +184,11 @@ class AuthController extends GetxController implements GetxService {
   }
 
   String getUserNumber() {
-    return authRepo.getUserNumber() ?? "";
+    return authRepo.getUserNumber();
   }
 
   String getUserPassword() {
-    return authRepo.getUserPassword() ?? "";
+    return authRepo.getUserPassword();
   }
 
   Future<bool> clearUserNumberAndPassword() async {

@@ -6,18 +6,18 @@ import 'package:get/get.dart';
 class ProfileButton extends StatelessWidget {
   final IconData icon;
   final String title;
-  final bool isButtonActive;
+  final bool? isButtonActive;
   final Function onTap;
   ProfileButton(
-      {@required this.icon,
-      @required this.title,
-      @required this.onTap,
+      {required this.icon,
+      required this.title,
+      required this.onTap,
       this.isButtonActive});
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: onTap,
+      onTap: onTap as void Function()?,
       child: Container(
         padding: EdgeInsets.symmetric(
           horizontal: Dimensions.PADDING_SIZE_SMALL,
@@ -30,7 +30,7 @@ class ProfileButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(5),
           boxShadow: [
             BoxShadow(
-                color: Colors.grey[Get.isDarkMode ? 800 : 200],
+                color: Colors.grey[Get.isDarkMode ? 800 : 200]!,
                 spreadRadius: 1,
                 blurRadius: 5)
           ],
@@ -41,7 +41,7 @@ class ProfileButton extends StatelessWidget {
           Expanded(child: Text(title, style: robotoRegular)),
           isButtonActive != null
               ? Switch(
-                  value: isButtonActive,
+                  value: isButtonActive!,
                   onChanged: (bool isActive) => onTap(),
                   activeColor: Theme.of(context).primaryColor,
                   activeTrackColor:

@@ -22,7 +22,6 @@ class DateTimeUtil {
   }
 
   static String formatDateToString(DateTime date, String format) {
-    if (date == null) return "";
     try {
       final DateFormat formatter = DateFormat(DATE_FORMAT_1);
       final String formatted = formatter.format(date);
@@ -53,7 +52,7 @@ class DateTimeUtil {
   /// * param {DateTime} date
   /// * param {String} format
   /// * returns {String} formattedDate Ex: "05/08/2022 12:34 AM"
-  static String getCurrentDateTime({DateTime date, String format}) {
+  static String getCurrentDateTime({DateTime? date, String? format}) {
     if (date == null) return "";
     try {
       final DateFormat formatter = DateFormat(format);

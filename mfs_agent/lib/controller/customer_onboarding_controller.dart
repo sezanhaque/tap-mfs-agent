@@ -20,27 +20,27 @@ class CustomerOnboardingController extends GetxController
     implements GetxService {
   final CustomerOnboardingRepo repository;
   final SharedPreferences sharedPreferences;
-  List<CameraDescription> cameras;
+  List<CameraDescription>? cameras;
 
   CustomerOnboardingController(
-      {@required this.repository, @required this.sharedPreferences});
+      {required this.repository, required this.sharedPreferences});
 
   bool _isLoading = false;
 
   bool get isLoading => _isLoading;
-  bool agreedToTerms = false;
+  bool? agreedToTerms = false;
 
   var customerMobileNumber = "".obs;
   var mobileNumberValidationError = "".obs;
   var shouldShowError = false.obs;
-  var apiResponseMessage = ""; //to show api error while uploading photo
-  TextEditingController customerMobileNumberController;
+  String? apiResponseMessage = ""; //to show api error while uploading photo
+  TextEditingController? customerMobileNumberController;
   var pin = "".obs;
   var obscurePin = true.obs;
 
   var mno = "";
 
-  var otpReferenceId = "";
+  String? otpReferenceId = "";
 
   var name = "";
   var lastName = "";
@@ -52,12 +52,12 @@ class CustomerOnboardingController extends GetxController
   CustomerStatus customerFlag = CustomerStatus.Default;
 
   var isCameraInProcess = false.obs;
-  File nidFrontImageFile;
-  File nidBackImageFile;
-  File customerImageFile;
-  File tradeLicenseImageFile;
-  File tinImageFile;
-  File shopImageFile;
+  File? nidFrontImageFile;
+  File? nidBackImageFile;
+  File? customerImageFile;
+  File? tradeLicenseImageFile;
+  File? tinImageFile;
+  File? shopImageFile;
 
   var isTlSelectedFromGallery = false.obs;
   var isTlSelectedFromCamera = false.obs;
@@ -66,7 +66,7 @@ class CustomerOnboardingController extends GetxController
   var isShopSelectedFromGallery = false.obs;
   var isShopSelectedFromCamera = false.obs;
 
-  NidInfoModel nidInfoModel = new NidInfoModel();
+  NidInfoModel? nidInfoModel = new NidInfoModel();
   RegOtherInfo regOtherInfo = new RegOtherInfo();
 
   Future<ResponseModel> checkUserStatus() async {
@@ -78,7 +78,7 @@ class CustomerOnboardingController extends GetxController
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       customerFlag = getCustomerFlag(response);
-      responseModel = ResponseModel(true, response.toString() ?? 'Successful');
+      responseModel = ResponseModel(true, response.toString());
     } else {
       responseModel =
           ResponseModel(false, response.body["message"] ?? "Failed!");
@@ -99,7 +99,7 @@ class CustomerOnboardingController extends GetxController
       responseModel =
           ResponseModel(true, response.body["message"] ?? 'Successful');
     } else {
-      responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
+      responseModel = ResponseModel(false, response.statusText ?? "Failed!");
     }
     _isLoading = false;
     update();
@@ -118,7 +118,7 @@ class CustomerOnboardingController extends GetxController
       responseModel =
           ResponseModel(true, response.body["message"] ?? 'Successful');
     } else {
-      responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
+      responseModel = ResponseModel(false, response.statusText ?? "Failed!");
     }
     _isLoading = false;
     update();
@@ -185,8 +185,8 @@ class CustomerOnboardingController extends GetxController
     update();
 
     http.StreamedResponse response = await repository.uploadNidPhotos(
-      nidFrontImageFile,
-      nidBackImageFile,
+      nidFrontImageFile!,
+      nidBackImageFile!,
       getUserToken(),
       getAgentMobileNumber(),
       customerMobileNumber.value,
@@ -266,7 +266,7 @@ class CustomerOnboardingController extends GetxController
 
     Response response = await repository.uploadCustomerPhotoWithData(
       nidInfoModel,
-      customerImageFile,
+      customerImageFile!,
       getUserToken(),
       getAgentMobileNumber(),
       customerMobileNumber.value,
@@ -279,7 +279,6 @@ class CustomerOnboardingController extends GetxController
     bool _isSuccess;
     // Map map = jsonDecode(await response.stream.bytesToString());
     // print("document response after decode => " + map.toString());
-    ResponseModel responseModel;
 
     // try {
     //   apiResponseMessage = map["message"];
@@ -324,7 +323,7 @@ class CustomerOnboardingController extends GetxController
 
   String getGenderValue() {
     var newValue;
-    if (gender == null || gender.isEmpty)
+    if (gender.isEmpty)
       newValue = "";
     else if (gender == "Male")
       newValue = "M";
@@ -337,27 +336,27 @@ class CustomerOnboardingController extends GetxController
   }
 
   bool isPinValid() {
-    return pin.value != null && pin.value.length == 4;
+    return pin.value.length == 4;
   }
 
   bool isOtpValid() {
-    return pin.value != null && pin.value.length == 6;
+    return pin.value.length == 6;
   }
 
   bool isOtherInputsValid() {
-    if (name.isBlank) {
+    if (name.isBlank!) {
       showCustomSnackBar('first_name_empty_error'.tr);
       return false;
     }
-    if (lastName.isBlank) {
+    if (lastName.isBlank!) {
       showCustomSnackBar('last_name_empty_error'.tr);
       return false;
     }
-    if (gender.isBlank) {
+    if (gender.isBlank!) {
       showCustomSnackBar('gender_empty_error'.tr);
       return false;
     }
-    if (occupation.isBlank) {
+    if (occupation.isBlank!) {
       showCustomSnackBar('occupation_empty_error'.tr);
       return false;
     }
@@ -365,11 +364,11 @@ class CustomerOnboardingController extends GetxController
   }
 
   bool isNomineeInputsValid() {
-    if (nominee.isBlank) {
+    if (nominee.isBlank!) {
       showCustomSnackBar('nominee_empty_error'.tr);
       return false;
     }
-    if (nomineeRelation.isBlank) {
+    if (nomineeRelation.isBlank!) {
       showCustomSnackBar('nominee_relation_empty_error'.tr);
       return false;
     }
@@ -435,11 +434,11 @@ class CustomerOnboardingController extends GetxController
   }
 
   void toggleAgreeToTerms() {
-    agreedToTerms = agreedToTerms ? false : true;
+    agreedToTerms = agreedToTerms! ? false : true;
     update();
   }
 
-  void agreeToTerms(bool value) {
+  void agreeToTerms(bool? value) {
     agreedToTerms = value;
     update();
   }
@@ -447,8 +446,8 @@ class CustomerOnboardingController extends GetxController
   String getTermsUrl() {
     var languageCode = sharedPreferences.getString(AppConstants.LANGUAGE_CODE);
     if (languageCode == "bn")
-      return AppConstants.CUSOMER_REG_TERMS_BN;
+      return AppConstants.CUSTOMER_REG_TERMS_BN;
     else
-      return AppConstants.CUSOMER_REG_TERMS_EN;
+      return AppConstants.CUSTOMER_REG_TERMS_EN;
   }
 }

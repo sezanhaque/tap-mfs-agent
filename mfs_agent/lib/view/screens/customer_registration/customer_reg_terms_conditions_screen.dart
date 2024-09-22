@@ -12,7 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CustomerRegTermsConditionsScreen extends StatefulWidget {
-  CustomerRegTermsConditionsScreen({Key key}) : super(key: key);
+  CustomerRegTermsConditionsScreen({Key? key}) : super(key: key);
 
   @override
   _CustomerRegTermsConditionsScreenState createState() =>
@@ -36,11 +36,11 @@ class _CustomerRegTermsConditionsScreenState
           children: [
             Padding(
               padding: EdgeInsets.only(
-                  bottom: SizeConfig.screenHeight * FooterTextPadding),
+                  bottom: SizeConfig.screenHeight! * FooterTextPadding),
               child: FooterButton(
                 title: 'next'.tr,
                 onPress: () {
-                  if (onboardingController.agreedToTerms) {
+                  if (onboardingController.agreedToTerms!) {
                     Get.toNamed(
                       RouteHelper.getCustomerRegOtherInfoRoute(),
                     );
@@ -97,7 +97,7 @@ class _CustomerRegTermsConditionsScreenState
                         checkColor: Colors.white,
                         activeColor: PrimaryColor,
                         value: onboardingController.agreedToTerms,
-                        onChanged: (bool value) {
+                        onChanged: (bool? value) {
                           onboardingController.agreeToTerms(value);
                         },
                       ),

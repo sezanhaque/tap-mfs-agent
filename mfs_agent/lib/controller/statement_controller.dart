@@ -8,20 +8,18 @@ import 'package:agentapp/data/model/response/reb_postpaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/statement_receipt_data_model.dart';
 import 'package:agentapp/data/repository/statement_repo.dart';
-import 'package:agentapp/data/repository/trns_repo.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/view/screens/home/statement_screen.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 class StatementController extends GetxController implements GetxService {
   final StatementRepo statementRepo;
-  StatementController({@required this.statementRepo});
+  StatementController({required this.statementRepo});
   String ErrorMessage = "";
-  REBPrepaidReceiptModel _rebPrepaidReceiptModel;
-  REBPostpaidReceiptModel _rebPostpaidReceiptModel;
-  StatementReceiptDataModel _statementReceiptDataModel;
+  late REBPrepaidReceiptModel _rebPrepaidReceiptModel;
+  late REBPostpaidReceiptModel _rebPostpaidReceiptModel;
+  late StatementReceiptDataModel _statementReceiptDataModel;
   bool _isLoading = false;
   bool get isLoading => _isLoading;
   set isLoading(bool val) {
@@ -83,7 +81,7 @@ class StatementController extends GetxController implements GetxService {
   }
 
   /// Get BPDBPR Receipt
-  void BPDBPRReceipt({StatementPage that, String trxId}) async {
+  void BPDBPRReceipt({required StatementPage that, required String trxId}) async {
     that.getProcessingDialog();
     update();
 
@@ -106,7 +104,7 @@ class StatementController extends GetxController implements GetxService {
   }
 
   /// Get Polli Bidyut Prepaid Receipt
-  void REBPrepaidReceipt({StatementPage that, String trxId}) async {
+  void REBPrepaidReceipt({required StatementPage that, required String trxId}) async {
     that.getProcessingDialog();
     update();
     Response response = await statementRepo.REBPrepaidReceipt(trxId: trxId);
@@ -125,7 +123,7 @@ class StatementController extends GetxController implements GetxService {
   }
 
   /// Get DPDC Postpaid Receipt
-  void DPDCPostpaidReceipt({StatementPage that, String trxId}) async {
+  void DPDCPostpaidReceipt({required StatementPage that, required String trxId}) async {
     that.getProcessingDialog();
     update();
 
@@ -149,7 +147,7 @@ class StatementController extends GetxController implements GetxService {
   }
 
   /// Get DPDC Prepaid Receipt
-  void DPDCPrepaidReceipt({StatementPage that, String trxId}) async {
+  void DPDCPrepaidReceipt({required StatementPage that, required String trxId}) async {
     that.getProcessingDialog();
     update();
 
@@ -181,7 +179,7 @@ class StatementController extends GetxController implements GetxService {
   }
 
   /// Get REB Postpaid Receipt
-  void REBPostpaidReceipt({StatementPage that, String trxId}) async {
+  void REBPostpaidReceipt({required StatementPage that, required String trxId}) async {
     that.getProcessingDialog();
     update();
 
@@ -206,7 +204,7 @@ class StatementController extends GetxController implements GetxService {
 
   /// Get Statement Receipt
   void StatementReceipt(
-      {StatementPage that, String code, String txCode}) async {
+      {required StatementPage that, String? code, String? txCode}) async {
     that.getProcessingDialog();
     update();
     Response response =

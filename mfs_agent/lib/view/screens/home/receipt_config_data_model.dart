@@ -1,5 +1,5 @@
 class ReceiptConfigDataModel {
-  String code;
+  String? code;
 
   ReceiptConfigDataModel({this.code});
 

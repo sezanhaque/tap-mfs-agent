@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
@@ -16,12 +18,15 @@ import 'package:agentapp/view/commonComponents/shadowed_counter.dart';
 import 'package:agentapp/view/commonComponents/shadowed_dropdown_field.dart';
 import 'package:agentapp/view/commonComponents/shadowed_radio_button.dart';
 import 'package:agentapp/view/commonComponents/shadowed_text_field.dart';
+import 'package:agentapp/view/screens/home/CameraApp.dart';
 import 'package:agentapp/view/screens/home/qr_reader_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
+import 'package:camera/camera.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -48,13 +53,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         SpaceHorizontalMedium(),
         Expanded(
           child: Text(
-            controller.selectedCompany.description,
+            controller.selectedCompany!.description!,
             style: TextStyle(color: SubTextColor),
           ),
         ),
         SpaceHorizontalMedium(),
         Container(
-          child: Image.network(controller.selectedCompany.iconSource,
+          child: Image.network(controller.selectedCompany!.iconSource!,
               height: 40, width: 40, fit: BoxFit.contain),
         ),
       ];
@@ -68,11 +73,16 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           height: 60.0,
           width: 330.0,
           margin: EdgeInsets.all(10),
-          child: RaisedButton(
+          child: ElevatedButton(
+            style: ButtonStyle(
+              backgroundColor: WidgetStateProperty.all<Color>(BtnTextColor),
+              shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                RoundedRectangleBorder(
+                  side: BorderSide(color: COLOR_INPUT_TEXT),
+                ),
+              ),
+            ),
             onPressed: () {},
-            shape: RoundedRectangleBorder(
-                side: BorderSide(color: COLOR_INPUT_TEXT)),
-            color: BtnTextColor,
             child: Padding(
               padding: EdgeInsets.all(0),
               child: Container(
@@ -90,7 +100,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     Icon(
                       Icons.arrow_forward,
                       color: PrimaryColor,
-                    )
+                    ),
                   ],
                 ),
               ),
@@ -118,54 +128,54 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
 
   Widget getHeaderInfo(controller) {
     List<Widget> contents = [];
-    if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
+    if ((int.parse(Get.parameters['trnsType']!) == TrnsType.NIDFees.index)) {
       contents = nidHeaderInfo();
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.CashIn.index)) {
       contents = cashInHeaderInfo();
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.Institution.index)) {
       contents = companyHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.Insurance.index)) {
       contents = companyHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.DPDCPostPaid.index)) {
       contents = companyHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.DPDCPrePaid.index)) {
       contents = companyHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.DESCOPrePaid.index)) {
       contents = companyHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.DESCOPostPaid.index)) {
       contents = companyHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.NESCOPrepaid.index)) {
       contents = companyHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.NESCOPostpaid.index)) {
       contents = companyHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.REBPrepaid.index)) {
       contents = companyHeaderInfo(controller);
       // contents = PalliBidyutHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.REBPostpaid.index)) {
       contents = companyHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.MerchantPayment.index)) {
       contents = merchantPaymentHeaderInfo();
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
             TrnsType.WASADE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.BPDBPR.index)) {
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.WASAKE.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.WZPDCE.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.PASGE.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.LNTXE.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.BPDBPR.index)) {
       contents = companyHeaderInfo(controller);
     }
     return Row(
@@ -189,9 +199,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             },
             onChange: (val) {
               if (controller
-                  .formKey.currentState.fields['nidNumber'].hasError) {
-                controller.formKey.currentState.fields['nidNumber'].reset();
-                controller.formKey.currentState.fields['nidNumber']
+                  .formKey.currentState!.fields['nidNumber']!.hasError) {
+                controller.formKey.currentState!.fields['nidNumber']!.reset();
+                controller.formKey.currentState!.fields['nidNumber']!
                     .didChange(val);
                 controller.update();
               }
@@ -203,28 +213,27 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           ShadowedDropDownField(
             value: controller.selectedCorrectionType == null
                 ? null
-                : controller.selectedCorrectionType.id.toString(),
-            validator: FormBuilderValidators.required(context,
-                errorText: "required".tr),
+                : controller.selectedCorrectionType!.id.toString(),
+            validator: FormBuilderValidators.required(errorText: "required".tr),
             onChange: (val) {
               controller.updateCorrectionType(int.parse(val));
 
-              if (controller.formKey.currentState.fields['serviceTypeSelector']
-                  .hasError) {
-                controller.formKey.currentState.fields['serviceTypeSelector']
+              if (controller.formKey.currentState!
+                  .fields['serviceTypeSelector']!.hasError) {
+                controller.formKey.currentState!.fields['serviceTypeSelector']!
                     .reset();
-                controller.formKey.currentState.fields['serviceTypeSelector']
+                controller.formKey.currentState!.fields['serviceTypeSelector']!
                     .didChange(val);
                 controller.update();
               }
             },
             formControlName: 'serviceTypeSelector',
             // value: regController.regOtherInfo.shopType,
-            list: List<DropdownMenuItem<String>>.from(controller.getNidServices
+            list: List<DropdownMenuItem<String>>.from(controller.getNidServices!
                 .map((item) => DropdownMenuItem<String>(
                       value: item.id.toString(),
                       child: Text(
-                        item.description,
+                        item.description!,
                         style: TextStyle(color: Colors.black),
                       ),
                     ))),
@@ -263,13 +272,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
                   ],
                   onChange: (val) {
-                    if (controller.formKey.currentState
-                        .fields['notificationNumber'].hasError) {
+                    if (controller.formKey.currentState!
+                        .fields['notificationNumber']!.hasError) {
                       controller
-                          .formKey.currentState.fields['notificationNumber']
+                          .formKey.currentState!.fields['notificationNumber']!
                           .reset();
                       controller
-                          .formKey.currentState.fields['notificationNumber']
+                          .formKey.currentState!.fields['notificationNumber']!
                           .didChange(val);
                       controller.update();
                     }
@@ -291,9 +300,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
 
   formFieldOnChange(String value, String formControlName) {
     TrnsController controller = Get.find<TrnsController>();
-    if (controller.formKey.currentState.fields[formControlName].hasError) {
-      controller.formKey.currentState.fields[formControlName].reset();
-      controller.formKey.currentState.fields[formControlName].didChange(value);
+    if (controller.formKey.currentState!.fields[formControlName]!.hasError) {
+      controller.formKey.currentState!.fields[formControlName]!.reset();
+      controller.formKey.currentState!.fields[formControlName]!
+          .didChange(value);
       controller.update();
     }
   }
@@ -319,9 +329,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                       text: val,
                       selection: TextSelection(
                           baseOffset: val.length, extentOffset: val.length));
-              if (controller
-                  .formKey.currentState.fields['notificationNumber'].hasError) {
-                controller.formKey.currentState.fields['notificationNumber']
+              if (controller.formKey.currentState!.fields['notificationNumber']!
+                  .hasError) {
+                controller.formKey.currentState!.fields['notificationNumber']!
                     .reset();
                 controller.update();
               }
@@ -351,18 +361,46 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             height: 163,
             child: GestureDetector(
                 onTap: () async {
-                  final cameraPermission = Permission.camera;
+                  // final List<CameraDescription> cameras =
+                  //     await availableCameras();
+
+                  // Get.to(() => CameraApp());
+                  // Get.to(() => QrReaderScreen());
+
+                  // Get.to(() => CameraExample());
+
                   var scanQR = () async {
                     controller.recipientPhoneNumberController.text =
-                        await Get.to(QrReaderScreen());
-                    controller.update();
+                        await (Get.to(() => QrReaderScreen()));
+                    // controller.update();
                   };
 
-                  if (await cameraPermission.status.isDenied ||
-                      await cameraPermission.status.isPermanentlyDenied) {
-                    getCameraDisclosure(onAccept: scanQR);
-                  } else {
-                    scanQR();
+                  try {
+                    final PermissionStatus cameraPermission =
+                        await Permission.camera.status;
+
+                    if (cameraPermission.isGranted) {
+                      scanQR();
+                    } else {
+                      getCameraDisclosure(onAccept: () async {
+                        var status = await Permission.camera.request();
+                        if (status.isGranted) {
+                          scanQR();
+                        } else {
+                          Get.back();
+                        }
+                      });
+
+                      // var status = await Permission.camera.request();
+                      // if (status.isGranted) {
+                      //   // scanQR();
+                      //   Get.to(() => CameraApp());
+                      // } else {
+                      //   Get.back();
+                      // }
+                    }
+                  } catch (e) {
+                    print("Error requesting camera permission: $e");
                   }
                 },
                 child: SvgPicture.asset(
@@ -401,22 +439,24 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           ),
           SpaceVerticalMedium(),
           // If institution flow is 2, then show this field
-          if (controller.selectedCompany.flow == 2) ...[
+          if (controller.selectedCompany!.flow == 2) ...[
             ShadowedDropDownField(
               value: controller.institutionBillMonth == ''
                   ? null
                   : controller.institutionBillMonth,
-              validator: FormBuilderValidators.required(context,
-                  errorText: "required".tr),
+              validator:
+                  FormBuilderValidators.required(errorText: "required".tr),
               onChange: (value) {
                 // print(controller.getBillMonths());
                 controller.institutionBillMonth = value;
 
-                if (controller.formKey.currentState
-                    .fields['serviceTypeSelector'].hasError) {
-                  controller.formKey.currentState.fields['serviceTypeSelector']
+                if (controller.formKey.currentState!
+                    .fields['serviceTypeSelector']!.hasError) {
+                  controller
+                      .formKey.currentState!.fields['serviceTypeSelector']!
                       .reset();
-                  controller.formKey.currentState.fields['serviceTypeSelector']
+                  controller
+                      .formKey.currentState!.fields['serviceTypeSelector']!
                       .didChange(value);
                   controller.update();
                 }
@@ -473,8 +513,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   selection: TextSelection(
                       baseOffset: val.length, extentOffset: val.length));
               if (controller
-                  .formKey.currentState.fields['policyNumber'].hasError) {
-                controller.formKey.currentState.fields['policyNumber'].reset();
+                  .formKey.currentState!.fields['policyNumber']!.hasError) {
+                controller.formKey.currentState!.fields['policyNumber']!
+                    .reset();
                 controller.update();
               }
             },
@@ -488,12 +529,12 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             hintText: "policy_number".tr,
           ),
           SpaceVerticalMedium(),
-          controller.selectedCompany.code == 'MA'
+          controller.selectedCompany!.code == 'MA'
               ? Column(
                   children: [
                     ShadowedDropDownField(
                       value: controller.selectedPolicyType,
-                      validator: FormBuilderValidators.required(context,
+                      validator: FormBuilderValidators.required(
                           errorText: "required".tr),
                       onChange: (val) {
                         controller.selectedPolicyType = (val);
@@ -553,10 +594,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                             selection: TextSelection(
                                 baseOffset: val.length,
                                 extentOffset: val.length));
-                    if (controller.formKey.currentState
-                        .fields['notificationNumber'].hasError) {
+                    if (controller.formKey.currentState!
+                        .fields['notificationNumber']!.hasError) {
                       controller
-                          .formKey.currentState.fields['notificationNumber']
+                          .formKey.currentState!.fields['notificationNumber']!
                           .reset();
                       controller.update();
                     }
@@ -602,16 +643,15 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             value: controller.DPDCPostPaidBillMonth == ''
                 ? null
                 : controller.DPDCPostPaidBillMonth,
-            validator: FormBuilderValidators.required(context,
-                errorText: "required".tr),
+            validator: FormBuilderValidators.required(errorText: "required".tr),
             onChange: (value) {
               controller.DPDCPostPaidBillMonth = value;
 
-              if (controller.formKey.currentState.fields['serviceTypeSelector']
-                  .hasError) {
-                controller.formKey.currentState.fields['serviceTypeSelector']
+              if (controller.formKey.currentState!
+                  .fields['serviceTypeSelector']!.hasError) {
+                controller.formKey.currentState!.fields['serviceTypeSelector']!
                     .reset();
-                controller.formKey.currentState.fields['serviceTypeSelector']
+                controller.formKey.currentState!.fields['serviceTypeSelector']!
                     .didChange(value);
                 controller.update();
               }
@@ -659,10 +699,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                             selection: TextSelection(
                                 baseOffset: val.length,
                                 extentOffset: val.length));
-                    if (controller.formKey.currentState
-                        .fields['notificationNumber'].hasError) {
+                    if (controller.formKey.currentState!
+                        .fields['notificationNumber']!.hasError) {
                       controller
-                          .formKey.currentState.fields['notificationNumber']
+                          .formKey.currentState!.fields['notificationNumber']!
                           .reset();
                       controller.update();
                     }
@@ -702,8 +742,8 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   selection: TextSelection(
                       baseOffset: val.length, extentOffset: val.length));
               if (controller
-                  .formKey.currentState.fields['customerNumber'].hasError) {
-                controller.formKey.currentState.fields['customerNumber']
+                  .formKey.currentState!.fields['customerNumber']!.hasError) {
+                controller.formKey.currentState!.fields['customerNumber']!
                     .reset();
                 controller.update();
               }
@@ -794,10 +834,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                             selection: TextSelection(
                                 baseOffset: val.length,
                                 extentOffset: val.length));
-                    if (controller.formKey.currentState
-                        .fields['notificationNumber'].hasError) {
+                    if (controller.formKey.currentState!
+                        .fields['notificationNumber']!.hasError) {
                       controller
-                          .formKey.currentState.fields['notificationNumber']
+                          .formKey.currentState!.fields['notificationNumber']!
                           .reset();
                       controller.update();
                     }
@@ -871,10 +911,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                             selection: TextSelection(
                                 baseOffset: val.length,
                                 extentOffset: val.length));
-                    if (controller.formKey.currentState
-                        .fields['notificationNumber'].hasError) {
+                    if (controller.formKey.currentState!
+                        .fields['notificationNumber']!.hasError) {
                       controller
-                          .formKey.currentState.fields['notificationNumber']
+                          .formKey.currentState!.fields['notificationNumber']!
                           .reset();
                       controller.update();
                     }
@@ -950,10 +990,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                             selection: TextSelection(
                                 baseOffset: val.length,
                                 extentOffset: val.length));
-                    if (controller.formKey.currentState
-                        .fields['notificationNumber'].hasError) {
+                    if (controller.formKey.currentState!
+                        .fields['notificationNumber']!.hasError) {
                       controller
-                          .formKey.currentState.fields['notificationNumber']
+                          .formKey.currentState!.fields['notificationNumber']!
                           .reset();
                       controller.update();
                     }
@@ -1029,10 +1069,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                             selection: TextSelection(
                                 baseOffset: val.length,
                                 extentOffset: val.length));
-                    if (controller.formKey.currentState
-                        .fields['notificationNumber'].hasError) {
+                    if (controller.formKey.currentState!
+                        .fields['notificationNumber']!.hasError) {
                       controller
-                          .formKey.currentState.fields['notificationNumber']
+                          .formKey.currentState!.fields['notificationNumber']!
                           .reset();
                       controller.update();
                     }
@@ -1111,10 +1151,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                             selection: TextSelection(
                                 baseOffset: val.length,
                                 extentOffset: val.length));
-                    if (controller.formKey.currentState
-                        .fields['notificationNumber'].hasError) {
+                    if (controller.formKey.currentState!
+                        .fields['notificationNumber']!.hasError) {
                       controller
-                          .formKey.currentState.fields['notificationNumber']
+                          .formKey.currentState!.fields['notificationNumber']!
                           .reset();
                       controller.update();
                     }
@@ -1190,10 +1230,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                             selection: TextSelection(
                                 baseOffset: val.length,
                                 extentOffset: val.length));
-                    if (controller.formKey.currentState
-                        .fields['notificationNumber'].hasError) {
+                    if (controller.formKey.currentState!
+                        .fields['notificationNumber']!.hasError) {
                       controller
-                          .formKey.currentState.fields['notificationNumber']
+                          .formKey.currentState!.fields['notificationNumber']!
                           .reset();
                       controller.update();
                     }
@@ -1244,15 +1284,15 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           value: controller.selectedBillMonth == null
               ? null
               : controller.selectedBillMonth.toString(),
-          validator:
-              FormBuilderValidators.required(context, errorText: "required".tr),
+          validator: FormBuilderValidators.required(errorText: "required".tr),
           onChange: (val) {
             // controller.updateCorrectionType(int.parse(val));
             controller.selectedBillMonth = DateTimeUtil.months
                 .indexOf(DateTimeUtil.months[int.parse(val)]);
-            if (controller.formKey.currentState.fields['billMonth'].hasError) {
-              controller.formKey.currentState.fields['billMonth'].reset();
-              controller.formKey.currentState.fields['billMonth']
+            if (controller
+                .formKey.currentState!.fields['billMonth']!.hasError) {
+              controller.formKey.currentState!.fields['billMonth']!.reset();
+              controller.formKey.currentState!.fields['billMonth']!
                   .didChange(val);
               controller.update();
             }
@@ -1275,15 +1315,14 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           value: controller.selectedBillYear == null
               ? null
               : controller.selectedBillYear.toString(),
-          validator:
-              FormBuilderValidators.required(context, errorText: "required".tr),
+          validator: FormBuilderValidators.required(errorText: "required".tr),
           onChange: (val) {
             controller.selectedBillYear = int.parse(val);
             if (controller
-                .formKey.currentState.fields['selectedBillYear'].hasError) {
-              controller.formKey.currentState.fields['selectedBillYear']
+                .formKey.currentState!.fields['selectedBillYear']!.hasError) {
+              controller.formKey.currentState!.fields['selectedBillYear']!
                   .reset();
-              controller.formKey.currentState.fields['selectedBillYear']
+              controller.formKey.currentState!.fields['selectedBillYear']!
                   .didChange(val);
               controller.update();
             }
@@ -1338,9 +1377,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                           selection: TextSelection(
                               baseOffset: val.length,
                               extentOffset: val.length));
-                  if (controller.formKey.currentState
-                      .fields['notificationNumber'].hasError) {
-                    controller.formKey.currentState.fields['notificationNumber']
+                  if (controller.formKey.currentState!
+                      .fields['notificationNumber']!.hasError) {
+                    controller
+                        .formKey.currentState!.fields['notificationNumber']!
                         .reset();
                     controller.update();
                   }
@@ -1384,9 +1424,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                       text: val,
                       selection: TextSelection(
                           baseOffset: val.length, extentOffset: val.length));
-              if (controller
-                  .formKey.currentState.fields['notificationNumber'].hasError) {
-                controller.formKey.currentState.fields['notificationNumber']
+              if (controller.formKey.currentState!.fields['notificationNumber']!
+                  .hasError) {
+                controller.formKey.currentState!.fields['notificationNumber']!
                     .reset();
                 controller.update();
               }
@@ -1421,7 +1461,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   if (await cameraPermission.status.isDenied ||
                       await cameraPermission.status.isPermanentlyDenied) {
                     getCameraDisclosure(onAccept: () async {
-                      await Get.to(QrReaderScreen()).then((link) async {
+                      await Get.to(QrReaderScreen())!.then((link) async {
                         print("Link: $link");
                         if (link.contains(AppConstants.APP_DOMAIN)) {
                           await controller
@@ -1429,7 +1469,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                               .then((isFetched) {
                             if (isFetched) {
                               Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-                                  int.parse(Get.parameters['trnsType'])));
+                                  int.parse(Get.parameters['trnsType']!)));
                             }
                           });
                         } else {
@@ -1453,7 +1493,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                       });
                     });
                   } else {
-                    await Get.to(QrReaderScreen()).then((link) async {
+                    await Get.to(QrReaderScreen())!.then((link) async {
                       print("Link: $link");
                       if (link.contains(AppConstants.APP_DOMAIN)) {
                         await controller
@@ -1461,7 +1501,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                             .then((isFetched) {
                           if (isFetched) {
                             Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-                                int.parse(Get.parameters['trnsType'])));
+                                int.parse(Get.parameters['trnsType']!)));
                           }
                         });
                       } else {
@@ -1508,10 +1548,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           SpaceVerticalMedium(),
 
           /// Meter Number Text Field
-          if (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index ||
-              int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index ||
-              int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index ||
-              int.parse(Get.parameters['trnsType']) ==
+          if (int.parse(Get.parameters['trnsType']!) == TrnsType.WZPDCE.index ||
+              int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index ||
+              int.parse(Get.parameters['trnsType']!) == TrnsType.JALGE.index ||
+              int.parse(Get.parameters['trnsType']!) ==
                   TrnsType.PASGE.index) ...[
             ShadowedTextField(
               formKey: controller.formKey,
@@ -1525,8 +1565,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     selection: TextSelection(
                         baseOffset: val.length, extentOffset: val.length));
                 if (controller
-                    .formKey.currentState.fields['meterNumber'].hasError) {
-                  controller.formKey.currentState.fields['meterNumber'].reset();
+                    .formKey.currentState!.fields['meterNumber']!.hasError) {
+                  controller.formKey.currentState!.fields['meterNumber']!
+                      .reset();
                   controller.update();
                 }
               },
@@ -1539,7 +1580,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             ),
           ]
           // Land Tax Token Number input field
-          else if (int.parse(Get.parameters['trnsType']) ==
+          else if (int.parse(Get.parameters['trnsType']!) ==
               TrnsType.LNTXE.index) ...[
             ShadowedTextField(
               formKey: controller.formKey,
@@ -1553,8 +1594,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     selection: TextSelection(
                         baseOffset: val.length, extentOffset: val.length));
                 if (controller
-                    .formKey.currentState.fields['meterNumber'].hasError) {
-                  controller.formKey.currentState.fields['meterNumber'].reset();
+                    .formKey.currentState!.fields['meterNumber']!.hasError) {
+                  controller.formKey.currentState!.fields['meterNumber']!
+                      .reset();
                   controller.update();
                 }
               },
@@ -1580,8 +1622,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     selection: TextSelection(
                         baseOffset: val.length, extentOffset: val.length));
                 if (controller
-                    .formKey.currentState.fields['meterNumber'].hasError) {
-                  controller.formKey.currentState.fields['meterNumber'].reset();
+                    .formKey.currentState!.fields['meterNumber']!.hasError) {
+                  controller.formKey.currentState!.fields['meterNumber']!
+                      .reset();
                   controller.update();
                 }
               },
@@ -1599,10 +1642,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           /// If TrnsType is Bakhrabad Gas (BAKHRE) /
           /// Jalalabad Gas (JALGE) / Pacschimanchal Gas (PASGE)
           /// then show Mobile Number text field
-          if ((int.parse(Get.parameters['trnsType']) ==
+          if ((int.parse(Get.parameters['trnsType']!) ==
                   TrnsType.BAKHRE.index) ||
-              (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
-              (int.parse(Get.parameters['trnsType']) ==
+              (int.parse(Get.parameters['trnsType']!) ==
+                  TrnsType.JALGE.index) ||
+              (int.parse(Get.parameters['trnsType']!) ==
                   TrnsType.PASGE.index)) ...[
             ShadowedTextField(
               formControlName: 'mobileNumberInput',
@@ -1619,9 +1663,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     text: value,
                     selection: TextSelection(
                         baseOffset: value.length, extentOffset: value.length));
-                if (controller.formKey.currentState.fields['mobileNumberInput']
-                    .hasError) {
-                  controller.formKey.currentState.fields['mobileNumberInput']
+                if (controller.formKey.currentState!
+                    .fields['mobileNumberInput']!.hasError) {
+                  controller.formKey.currentState!.fields['mobileNumberInput']!
                       .reset();
                   controller.update();
                 }
@@ -1640,20 +1684,20 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             SizedBox.shrink(),
 
           /// If TrnsType is West Zone Post Paid (WZPDCE) / Bakhrabad Gas (BAKHRE) then show Bill Type field
-          if (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index ||
-              int.parse(Get.parameters['trnsType']) ==
+          if (int.parse(Get.parameters['trnsType']!) == TrnsType.WASAKE.index ||
+              int.parse(Get.parameters['trnsType']!) ==
                   TrnsType.BAKHRE.index) ...[
             ShadowedDropDownField(
               isError: controller.checkFieldHasError('billTypeSelector'),
-              validator: FormBuilderValidators.required(context,
-                  errorText: "required".tr),
+              validator:
+                  FormBuilderValidators.required(errorText: "required".tr),
               onChange: (value) {
                 controller.selectedEkPayBillType = value;
-                if (controller
-                    .formKey.currentState.fields['billTypeSelector'].hasError) {
-                  controller.formKey.currentState.fields['billTypeSelector']
+                if (controller.formKey.currentState!.fields['billTypeSelector']!
+                    .hasError) {
+                  controller.formKey.currentState!.fields['billTypeSelector']!
                       .reset();
-                  controller.formKey.currentState.fields['billTypeSelector']
+                  controller.formKey.currentState!.fields['billTypeSelector']!
                       .didChange(value);
                   controller.update();
                 }
@@ -1669,8 +1713,8 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
 
           /// If TrnsType is Khulna WASA (WASAKE) / Bakhrabad Gas (BAKHRE) then create a medium space
           /// Bill Type / Meter Type Field
-          if (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index ||
-              int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index)
+          if (int.parse(Get.parameters['trnsType']!) == TrnsType.WASAKE.index ||
+              int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index)
             SpaceVerticalMedium(),
           LayoutBuilder(
             builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
@@ -1713,10 +1757,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                             selection: TextSelection(
                                 baseOffset: val.length,
                                 extentOffset: val.length));
-                    if (controller.formKey.currentState
-                        .fields['notificationNumber'].hasError) {
+                    if (controller.formKey.currentState!
+                        .fields['notificationNumber']!.hasError) {
                       controller
-                          .formKey.currentState.fields['notificationNumber']
+                          .formKey.currentState!.fields['notificationNumber']!
                           .reset();
                       controller.update();
                     }
@@ -1758,8 +1802,8 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   selection: TextSelection(
                       baseOffset: val.length, extentOffset: val.length));
               if (controller
-                  .formKey.currentState.fields['meterNumber'].hasError) {
-                controller.formKey.currentState.fields['meterNumber'].reset();
+                  .formKey.currentState!.fields['meterNumber']!.hasError) {
+                controller.formKey.currentState!.fields['meterNumber']!.reset();
                 controller.update();
               }
             },
@@ -1815,10 +1859,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                             selection: TextSelection(
                                 baseOffset: val.length,
                                 extentOffset: val.length));
-                    if (controller.formKey.currentState
-                        .fields['notificationNumber'].hasError) {
+                    if (controller.formKey.currentState!
+                        .fields['notificationNumber']!.hasError) {
                       controller
-                          .formKey.currentState.fields['notificationNumber']
+                          .formKey.currentState!.fields['notificationNumber']!
                           .reset();
                       controller.update();
                     }
@@ -1838,58 +1882,58 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
 
   Widget getFormFields(controller, context) {
     print("Context: $context");
-    if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
+    if ((int.parse(Get.parameters['trnsType']!) == TrnsType.NIDFees.index)) {
       return nidFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.CashIn.index)) {
       return cashInFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.Institution.index)) {
       return institutionFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.Insurance.index)) {
       return insuranceFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.DPDCPostPaid.index)) {
       return DPDCPostPaidFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.DPDCPrePaid.index)) {
       return DPDCPrePaidFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.DESCOPrePaid.index)) {
       return DESCOPrePaidFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.DESCOPostPaid.index)) {
       return DESCOPostPaidFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.NESCOPrepaid.index)) {
       return NESCOPrePaidFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.NESCOPostpaid.index)) {
       return NESCOPostPaidFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.REBPrepaid.index)) {
       return REBPrepaidFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.REBPostpaid.index)) {
       return REBPostpaidFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.MerchantPayment.index)) {
       return merchantPaymentFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
             TrnsType.WASADE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.WASAKE.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.WZPDCE.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.PASGE.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.LNTXE.index)) {
       return EkPayFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.BPDBPR.index)) {
       return BPDBPRFormFields(controller, context);
     } else
-      SizedBox.shrink();
+      return SizedBox.shrink();
   }
 
   void onNextTap() {
@@ -1905,38 +1949,38 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       TrnsController controller = Get.find<TrnsController>();
       controller.resetValues();
       controller.isLoading = false;
-      if (int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index) {
+      if (int.parse(Get.parameters['trnsType']!) == TrnsType.NIDFees.index) {
         controller.isLoading = true;
         controller.fetchNidServices();
-      } else if (int.parse(Get.parameters['trnsType']) ==
+      } else if (int.parse(Get.parameters['trnsType']!) ==
           TrnsType.WASADE.index) {
         controller.selectedEkPayBillerType = "WASADE";
         // controller.customerNumberController.text = "210400315920";
-      } else if (int.parse(Get.parameters['trnsType']) ==
+      } else if (int.parse(Get.parameters['trnsType']!) ==
           TrnsType.WASAKE.index) {
         controller.selectedEkPayBillerType = "WASAKE";
         // controller.customerNumberController.text = "2987140";
-      } else if (int.parse(Get.parameters['trnsType']) ==
+      } else if (int.parse(Get.parameters['trnsType']!) ==
           TrnsType.BAKHRE.index) {
         controller.selectedEkPayBillerType = "BAKHRE";
         // controller.customerNumberController.text = "1010NM-101070";
-      } else if (int.parse(Get.parameters['trnsType']) ==
+      } else if (int.parse(Get.parameters['trnsType']!) ==
           TrnsType.WZPDCE.index) {
         controller.selectedEkPayBillerType = "WZPDCE";
         // controller.customerNumberController.text = "303222065";
-      } else if (int.parse(Get.parameters['trnsType']) ==
+      } else if (int.parse(Get.parameters['trnsType']!) ==
           TrnsType.JALGE.index) {
         controller.selectedEkPayBillerType = "JALGE";
-      } else if (int.parse(Get.parameters['trnsType']) ==
+      } else if (int.parse(Get.parameters['trnsType']!) ==
           TrnsType.PASGE.index) {
         controller.selectedEkPayBillerType = "PASGE";
-      } else if (int.parse(Get.parameters['trnsType']) ==
+      } else if (int.parse(Get.parameters['trnsType']!) ==
           TrnsType.LNTXE.index) {
         controller.selectedEkPayBillerType = "LNTXE";
-      } else if (int.parse(Get.parameters['trnsType']) ==
+      } else if (int.parse(Get.parameters['trnsType']!) ==
           TrnsType.BPDBPR.index) {
         controller.selectedEkPayBillerType = "BPDBPR";
-      } else if (int.parse(Get.parameters['trnsType']) ==
+      } else if (int.parse(Get.parameters['trnsType']!) ==
           TrnsType.DPDCPrePaid.index) {
         controller.selectedEkPayBillerType = "DPDCPR";
       }
@@ -1944,7 +1988,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       return Scaffold(
         appBar: CustomAppBar(
           title: getTrnsAppBarTitle(
-              transactionType: int.parse(Get.parameters['trnsType']),
+              transactionType: int.parse(Get.parameters['trnsType']!),
               overWriteTitle: controller.companyAppBarTitle()),
         ),
         body: controller.isLoading
@@ -1974,7 +2018,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           children: [
             Padding(
               padding: EdgeInsets.only(
-                  bottom: SizeConfig.screenHeight * FooterTextPadding),
+                  bottom: SizeConfig.screenHeight! * FooterTextPadding),
               child: controller.isNextLoading
                   ? Container(
                       child: Center(

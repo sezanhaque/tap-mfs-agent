@@ -12,7 +12,7 @@ import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ForgetPin extends StatelessWidget {
-  ForgetPin({Key key}) : super(key: key);
+  ForgetPin({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -245,26 +245,28 @@ class ForgetPin extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      RaisedButton(
-                        visualDensity: VisualDensity.compact,
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+                      ElevatedButton(
+                        style: ButtonStyle(
+                          visualDensity: VisualDensity.compact,
+                          padding: WidgetStateProperty.all<EdgeInsets>(
+                              EdgeInsets.symmetric(
+                                  horizontal: 20, vertical: 15)),
+                          elevation: WidgetStateProperty.all<double>(1),
+                          backgroundColor:
+                              WidgetStateProperty.all<Color>(PrimaryColor),
+                          shape:
+                              WidgetStateProperty.all<RoundedRectangleBorder>(
+                            RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(6),
+                              //side: BorderSide(color: PrimaryColor) // Uncomment if needed
+                            ),
+                          ),
+                        ),
                         onPressed: () async {
                           String url =
                               'tel:' + AppConstants.CUSTOMER_CARE_NUMBER;
-                          if (await canLaunch(url) != null) {
-                            await launch(url);
-                          } else {
-                            showCustomSnackBar(
-                                "Can't call right now. Something went wrong.");
-                          }
-                        },
-                        elevation: 1,
-                        //textColor: Theme.of(context).primaryColor,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(6),
-                          //side: BorderSide(color: PrimaryColor)
-                        ),
+                          await launch(url);
+                                                },
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.center,
@@ -278,13 +280,13 @@ class ForgetPin extends StatelessWidget {
                               width: 5,
                             ),
                             TitleText(
-                                text: 'Call Customer Care',
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 12),
+                              text: 'Call Customer Care',
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 12,
+                            ),
                           ],
                         ),
-                        color: PrimaryColor,
                       ),
                     ],
                   ),
@@ -299,12 +301,12 @@ class ForgetPin extends StatelessWidget {
 }
 
 class NumberedText extends StatelessWidget {
-  String number;
-  String message;
+  String? number;
+  String? message;
   Color color = Color(0xFF006E2D);
 
   NumberedText({
-    Key key,
+    Key? key,
     this.message,
     this.number,
   }) : super(key: key);

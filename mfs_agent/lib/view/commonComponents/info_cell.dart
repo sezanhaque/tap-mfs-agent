@@ -8,7 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import "package:get/get_utils/src/extensions/internacionalization.dart";
 
-Widget InfoCell({String title, String text, enableCopy = false}) {
+Widget InfoCell({required String title, required String text, enableCopy = false}) {
   return Expanded(
     child: Container(
       padding: EdgeInsets.symmetric(vertical: 10),

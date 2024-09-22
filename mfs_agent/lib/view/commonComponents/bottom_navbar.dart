@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 class BottomNavBar extends StatelessWidget {
   final int currentTab;
   const BottomNavBar({
-    Key key,
+    Key? key,
     this.currentTab = 0,
   }) : super(key: key);
 

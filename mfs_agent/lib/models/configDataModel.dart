@@ -1,8 +1,8 @@
 class ConfigDataModel {
-  String featureName;
-  String code;
-  int minAmount;
-  int maxAmount;
+  String? featureName;
+  String? code;
+  int? minAmount;
+  int? maxAmount;
   ConfigDataModel(
       {this.featureName, this.code, this.minAmount, this.maxAmount});
 

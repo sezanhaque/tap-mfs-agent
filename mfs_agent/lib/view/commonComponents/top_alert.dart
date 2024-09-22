@@ -5,13 +5,13 @@ import 'package:get/get.dart';
 
 class TopAlert extends StatelessWidget {
   const TopAlert({
-    Key key,
+    Key? key,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: SizeConfig.screenHeight * .07,
+      height: SizeConfig.screenHeight! * .07,
       color: Color(0xFFFCA23C),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,

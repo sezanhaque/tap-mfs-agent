@@ -10,7 +10,7 @@ import 'package:get/get.dart';
 class UserStatusController extends GetxController implements GetxService {
   final UserStatusRepo userStatusRepo;
 
-  UserStatusController({@required this.userStatusRepo});
+  UserStatusController({required this.userStatusRepo});
 
   bool _isLoading = false;
 
@@ -24,15 +24,15 @@ class UserStatusController extends GetxController implements GetxService {
 
   var mno = "";
 
-  var otpReferenceId = "";
+  String? otpReferenceId = "";
 
-  bool agreedToTerms = false;
-  bool shouldGoToRegistration;
-  TextEditingController mobileNumberController;
+  bool? agreedToTerms = false;
+  bool? shouldGoToRegistration;
+  TextEditingController? mobileNumberController;
 
-  CheckUser checkUser;
+  CheckUser? checkUser;
 
-  Future<CheckUser> checkUserStatus() async {
+  Future<CheckUser?> checkUserStatus() async {
     _isLoading = true;
     update();
     Response response =
@@ -55,9 +55,9 @@ class UserStatusController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       otpReferenceId = response.body["otpReferenceId"];
       responseModel =
-          ResponseModel(true, response?.body["message"] ?? 'Successful');
+          ResponseModel(true, response.body["message"] ?? 'Successful');
     } else {
-      responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
+      responseModel = ResponseModel(false, response.statusText ?? "Failed!");
     }
     _isLoading = false;
     update();
@@ -80,15 +80,15 @@ class UserStatusController extends GetxController implements GetxService {
           .saveUserName(response.body["userLoginInfo"]["userName"]);
       Get.find<SignInController>().saveUserMobileNumber(mobileNumber.value);
 
-      responseModel = ResponseModel(true, response?.body["message"] ?? "");
+      responseModel = ResponseModel(true, response.body["message"] ?? "");
     } else if (response.statusCode == 410) {
       // showCustomSnackBar(response?.body["message"]);
       responseModel =
-          ResponseModel(false, response?.body["message"]) ?? "Failed!";
+          ResponseModel(false, response.body["message"]);
       Get.offAllNamed(RouteHelper.getPinInputRoute());
     } else {
       responseModel =
-          ResponseModel(false, response?.body["message"]) ?? "Failed!";
+          ResponseModel(false, response.body["message"]);
     }
     _isLoading = false;
     update();
@@ -128,9 +128,9 @@ class UserStatusController extends GetxController implements GetxService {
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       responseModel =
-          ResponseModel(true, response?.body["message"] ?? "Successful");
+          ResponseModel(true, response.body["message"] ?? "Successful");
     } else {
-      responseModel = ResponseModel(false, response?.statusText ?? "Failed!");
+      responseModel = ResponseModel(false, response.statusText ?? "Failed!");
     }
     _isLoading = false;
     update();
@@ -169,11 +169,11 @@ class UserStatusController extends GetxController implements GetxService {
   }
 
   void toggleAgreeToTerms() {
-    agreedToTerms = agreedToTerms ? false : true;
+    agreedToTerms = agreedToTerms! ? false : true;
     update();
   }
 
-  void agreeToTerms(bool value) {
+  void agreeToTerms(bool? value) {
     agreedToTerms = value;
     update();
   }

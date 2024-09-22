@@ -4,12 +4,9 @@ import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/app_constants.dart';
-import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
-import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -53,7 +50,7 @@ class TrnsWaadaaInsureScreen extends StatelessWidget {
           return Scaffold(
             appBar: CustomAppBar(
               title: getTrnsAppBarTitle(
-                    transactionType: int.parse(Get.parameters['trnsType']),
+                    transactionType: int.parse(Get.parameters['trnsType']!),
                     overWriteTitle: controller.companyAppBarTitle())),
             body: controller.isLoading
                 ? Container(
@@ -76,7 +73,7 @@ class TrnsWaadaaInsureScreen extends StatelessWidget {
                                 ImageConstants.WALLET, 'health_life'.tr),
                             onTap: () => Get.toNamed(
                                 RouteHelper.getWaadaaInsureWebViewScreen(
-                                    int.parse(Get.parameters['trnsType']), AppConstants.WADA_INSURANCE["HEALTH_AND_LIFE_URL"])),
+                                    int.parse(Get.parameters['trnsType']!), AppConstants.WADA_INSURANCE["HEALTH_AND_LIFE_URL"])),
                             // onTap: () => showCustomSnackBar('Coming Soon'),
                           ),
                           SpaceVerticalMedium(),
@@ -85,7 +82,7 @@ class TrnsWaadaaInsureScreen extends StatelessWidget {
                                 ImageConstants.WALLET, 'policy_claim'.tr),
                             onTap: () => Get.toNamed(
                                 RouteHelper.getWaadaaInsureWebViewScreen(
-                                    int.parse(Get.parameters['trnsType']),
+                                    int.parse(Get.parameters['trnsType']!),
                                     AppConstants.WADA_INSURANCE[
                                         "POLICY_CLAIM_URL"])),
                             // onTap: () => showCustomSnackBar('Coming Soon'),
@@ -96,7 +93,7 @@ class TrnsWaadaaInsureScreen extends StatelessWidget {
                                 ImageConstants.WALLET, 'track_your_claim'.tr),
                             onTap: () => Get.toNamed(
                                 RouteHelper.getWaadaaInsureWebViewScreen(
-                                    int.parse(Get.parameters['trnsType']),
+                                    int.parse(Get.parameters['trnsType']!),
                                     AppConstants.WADA_INSURANCE[
                                         "TRACK_CLAIM"])),
                           ),

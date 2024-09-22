@@ -6,16 +6,14 @@ import 'package:agentapp/data/model/response/deviceInfo.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
-import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SignInRepo {
   final ApiClient apiClient;
   final SharedPreferences sharedPreferences;
 
-  SignInRepo({@required this.apiClient, @required this.sharedPreferences});
+  SignInRepo({required this.apiClient, required this.sharedPreferences});
 
   Future<Response> checkUserStatus(String phoneNumber) async {
     return await apiClient.getData(
@@ -24,7 +22,7 @@ class SignInRepo {
     );
   }
 
-  Future<Response> login(String phoneNumber, String pin) async {
+  Future<Response> login(String? phoneNumber, String pin) async {
     return await apiClient.postData(
       AppConstants.LOGIN_URI,
       {
@@ -59,7 +57,7 @@ class SignInRepo {
   }
 
   // Check device info
-  Future<Response> checkDeviceInfo(String phoneNumber, String pin) async {
+  Future<Response> checkDeviceInfo(String? phoneNumber, String pin) async {
     DeviceInfo deviceInfo = await getDeviceInfo();
     // deviceInfo.deviceId = "device1";
     var body = {

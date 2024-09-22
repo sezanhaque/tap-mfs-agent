@@ -1,20 +1,20 @@
 class DPDCFetchModal {
-  double billAmount;
-  String transactionId;
-  String lastPayDate;
-  double vat;
-  String locationCode;
-  String accountNumber;
-  String billNo;
-  double dpdcAmount;
-  String customerName;
-  String customerNo;
-  String tariffProgram;
-  String meterNo;
-  String meterType;
+  double? billAmount;
+  String? transactionId;
+  String? lastPayDate;
+  double? vat;
+  String? locationCode;
+  String? accountNumber;
+  String? billNo;
+  double? dpdcAmount;
+  String? customerName;
+  String? customerNo;
+  String? tariffProgram;
+  String? meterNo;
+  String? meterType;
   DPDCFetchModal();
 
-  double _parseValue(value) {
+  double? _parseValue(value) {
     if (value == null)
       return 0;
     else

@@ -6,19 +6,19 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 class ShadowedRadioButton extends StatefulWidget {
   final String leadingImagePath;
-  final ValueChanged<dynamic> onChange;
-  final String text;
+  final ValueChanged<dynamic>? onChange;
+  final String? text;
   final dynamic value;
   final dynamic groupValue;
-  final double width;
+  final double? width;
 
   const ShadowedRadioButton(
-      {Key key,
+      {Key? key,
       this.leadingImagePath = '',
       this.onChange,
       this.text,
-      @required this.value,
-      @required this.groupValue,
+      required this.value,
+      required this.groupValue,
       this.width})
       : super(key: key);
 
@@ -30,7 +30,7 @@ class _ShadowedRadioButtonState extends State<ShadowedRadioButton> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => widget.onChange(widget.value),
+      onTap: () => widget.onChange!(widget.value),
       child: Container(
         padding: EdgeInsets.all(15),
         // height: 48,
@@ -61,7 +61,7 @@ class _ShadowedRadioButtonState extends State<ShadowedRadioButton> {
             Expanded(
                 child: Container(
               child:
-                  widget.text != null ? Text(widget.text) : SizedBox.shrink(),
+                  widget.text != null ? Text(widget.text!) : SizedBox.shrink(),
             )),
             SpaceHorizontalMedium(),
             Container(
@@ -71,8 +71,8 @@ class _ShadowedRadioButtonState extends State<ShadowedRadioButton> {
                 child: AppRadio(
                   value: widget.value,
                   groupValue: widget.groupValue,
-                  onChanged: (value) {
-                    widget.onChange(value);
+                  onChanged: (dynamic value) {
+                    widget.onChange!(value);
                   },
                 ),
               ),

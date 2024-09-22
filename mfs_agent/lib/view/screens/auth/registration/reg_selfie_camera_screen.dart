@@ -13,26 +13,23 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_native_image/flutter_native_image.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
-import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:image/image.dart' as img;
 import 'package:image/image.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class RegSelfieCameraScreen extends StatefulWidget {
-  RegSelfieCameraScreen({Key key}) : super(key: key);
+  RegSelfieCameraScreen({Key? key}) : super(key: key);
 
-  List<CameraDescription> cameras;
+  List<CameraDescription>? cameras;
 
   @override
   _RegSelfieCameraScreenState createState() => _RegSelfieCameraScreenState();
 }
 
 class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
-  CameraController _controller;
-  Future<void> _initializeControllerFuture;
+  CameraController? _controller;
+  Future<void>? _initializeControllerFuture;
   int selectedCamera = 1;
 
   final int _initialOriginX = 850;
@@ -47,12 +44,12 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
         await cameraPermission.status.isPermanentlyDenied) {
       getCameraDisclosure(onAccept: () {
         _controller = CameraController(
-          widget.cameras[cameraIndex],
+          widget.cameras![cameraIndex],
           ResolutionPreset.veryHigh,
           enableAudio: false,
         );
 
-        _initializeControllerFuture = _controller.initialize();
+        _initializeControllerFuture = _controller!.initialize();
         setState(() {
           Get.find<RegistrationController>().isCameraInProcess.value = false;
         });
@@ -69,12 +66,12 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
       });
     } else {
       _controller = CameraController(
-        widget.cameras[cameraIndex],
+        widget.cameras![cameraIndex],
         ResolutionPreset.veryHigh,
         enableAudio: false,
       );
 
-      _initializeControllerFuture = _controller.initialize();
+      _initializeControllerFuture = _controller!.initialize();
       setState(() {
         Get.find<RegistrationController>().isCameraInProcess.value = false;
       });
@@ -122,7 +119,7 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
   @override
   void dispose() {
     if (_controller != null) {
-      _controller.dispose();
+      _controller!.dispose();
     }
 
     /// make the camera shutter button progress into false state
@@ -147,8 +144,8 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
                     builder: (context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.done) {
                         // If the Future is complete, display the preview.
-                        _controller.setFlashMode(FlashMode.off);
-                        return CameraPreview(_controller);
+                        _controller!.setFlashMode(FlashMode.off);
+                        return CameraPreview(_controller!);
                       } else {
                         // Otherwise, display a loading indicator.
                         return const Center(child: CircularProgressIndicator());
@@ -195,14 +192,14 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
                         child: Column(
                           children: [
                             SizedBox(
-                              height: (SizeConfig.screenWidth) * 0.2,
+                              height: SizeConfig.screenWidth! * 0.2,
                             ),
                             TitleText(
                               text: 'tap_to_focus'.tr,
                               color: Colors.white,
                             ),
                             SizedBox(
-                              height: (SizeConfig.screenWidth) * 0.9,
+                              height: SizeConfig.screenWidth! * 0.9,
                             ),
                             TitleText(
                               text: 'position_face'.tr,
@@ -218,7 +215,7 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
                   alignment: Alignment.bottomCenter,
                   child: Container(
                     width: double.infinity,
-                    height: SizeConfig.screenHeight * .2, // 180.0,
+                    height: SizeConfig.screenHeight! * .2, // 180.0,
                     padding: EdgeInsets.all(20.0),
                     //color: Color.fromRGBO(00, 00, 00, 0.7),
                     child: Align(
@@ -277,11 +274,11 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
 
   captureImage(RegistrationController regController) {
     regController.isCameraInProcess.value = true;
-    _controller.takePicture().then(
+    _controller!.takePicture().then(
       (file) async {
         final capturedBytes = await File(file.path).readAsBytes();
 
-        final img.Image capturedImage = img.decodeImage(capturedBytes);
+        final img.Image capturedImage = img.decodeImage(capturedBytes)!;
 
         int originX =
             ImageUtil.getOriginX(_initialOriginX, capturedImage.height);
@@ -307,10 +304,10 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
         );
 
         final croppedBytes = await File(croppedFile.path).readAsBytes();
-        final img.Image croppedImage = img.decodeImage(croppedBytes);
+        final img.Image croppedImage = img.decodeImage(croppedBytes)!;
 
         final img.Image flippedImage =
-            img.flip(croppedImage, img.Flip.horizontal);
+            img.flip(croppedImage, direction: FlipDirection.horizontal);
 
         Directory appDocDirectory = await getApplicationDocumentsDirectory();
 

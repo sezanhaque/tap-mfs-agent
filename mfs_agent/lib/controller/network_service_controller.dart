@@ -10,16 +10,15 @@ import 'package:get/get.dart';
 
 /// Network Service Controller to check if the device is connected to internet
 class NetworkServiceController extends GetxController {
-
   /// If the device is connected to internet or not
   bool isConnected = false;
 
   /// If the No Internet dialog is open or not
   bool isDialogOpen = false;
 
-  Timer _timer;
+  Timer? _timer;
   final Connectivity connectivity = new Connectivity();
-  Socket socket;
+  Socket? socket;
 
   /// This Timer is for Socket timeout and Time period
   static const TIMER_DURATION = Duration(seconds: 10);
@@ -48,7 +47,6 @@ class NetworkServiceController extends GetxController {
     super.onClose();
   }
 
-
   /// Start listening the connectivity status change of the device.
   /// If the status changes then check the internet
   void _startMonitoring() {
@@ -61,10 +59,10 @@ class NetworkServiceController extends GetxController {
   }
 
   /// Check Wifi / Mobile Data connection using connectivity package
-  /// 
+  ///
   /// If the result is none then call _notConnected function to show
   /// the dialog and timer
-  /// 
+  ///
   /// Else check if we can reach host because we are checking if we are
   /// actually connected to the internet by opening a socket request to
   /// google public DNS 8.8.8.8
@@ -115,14 +113,14 @@ class NetworkServiceController extends GetxController {
   }
 
   /// Trying to get the host.
-  /// 
+  ///
   /// If the host is reachable then we are assuming that we are connected to internet
-  /// 
+  ///
   /// else not connected to internet
   void _getHost() async {
     await _isHostReachable().then((value) {
       print("Timer in _isHostReachable ${_timer?.hashCode} ${DateTime.now()}");
-      
+
       if (value) {
         _connectedToInternet();
       } else {
@@ -148,17 +146,21 @@ class NetworkServiceController extends GetxController {
   }
 
   /// Function for showing the No Internet Dialog.
-  /// 
+  ///
   /// We have a retry button for user to check
   /// if the device is connected of not.
-  /// 
+  ///
   /// It will call _getHost.
   void _showNoInternetDialog() {
     print("showing Dialog ${DateTime.now()}");
-    
+
     Get.dialog(
-      WillPopScope(
-        onWillPop: () async => false,
+      PopScope(
+        onPopInvokedWithResult: (didPop, result) => () async {
+          if (didPop) {
+            return;
+          }
+        },
         child: AppDialog(
           isDismissible: false,
           child: Center(
@@ -214,11 +216,11 @@ class NetworkServiceController extends GetxController {
   }
 
   /// Function to update Internet Connection.
-  /// 
+  ///
   /// This is mainly used when we are checking api response
   /// if the response body is null or response has error
   /// then we assume that the device is not connected to internet
-  /// 
+  ///
   /// Then we are checking Internet Connection again.
   void updateInternetConnection() async {
     print("updateInternetConnection ${DateTime.now()}");

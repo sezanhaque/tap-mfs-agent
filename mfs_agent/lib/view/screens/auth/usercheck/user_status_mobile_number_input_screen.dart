@@ -16,7 +16,7 @@ import 'package:get/get.dart';
 import 'package:telephony/telephony.dart';
 
 class UserStatusMobileNumberInputScreen extends StatelessWidget {
-  UserStatusMobileNumberInputScreen({Key key}) : super(key: key);
+  UserStatusMobileNumberInputScreen({Key? key}) : super(key: key);
   final telephony = Telephony.instance;
 
   bool isError = false;
@@ -148,7 +148,7 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                   ),
                   Padding(
                     padding: EdgeInsets.only(
-                        bottom: SizeConfig.screenHeight * FooterTextPadding),
+                        bottom: SizeConfig.screenHeight! * FooterTextPadding),
                     child: !userStatusController.isLoading
                         ? FooterButton(
                             title: 'next'.tr,
@@ -158,7 +158,7 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                                     //     RouteHelper.getOtpInputRoute());
                                     userStatusController.checkUserStatus().then(
                                       (checkUser) async {
-                                        if (checkUser.doesUserExist != null &&
+                                        if (checkUser!.doesUserExist != null &&
                                             checkUser.doesUserExist != false) {
                                           showOperatorSelectorBottomSheet(
                                             userStatusController,

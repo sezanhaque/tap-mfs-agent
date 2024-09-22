@@ -10,9 +10,9 @@ import 'package:get/get.dart';
 import 'card.dart';
 
 class AppDialog extends StatelessWidget {
-  final Function onClose;
-  final Widget child;
-  final Widget bottomWidget;
+  final Function? onClose;
+  final Widget? child;
+  final Widget? bottomWidget;
   final EdgeInsets padding;
   final bool isDismissible;
   final bool isTrnsactionSuccess;
@@ -48,7 +48,7 @@ class AppDialog extends StatelessWidget {
                       child: GestureDetector(
                           onTap: () {
                             if (onClose != null) {
-                              onClose();
+                              onClose!();
                             } else
                               Get.back();
                           },
@@ -97,8 +97,12 @@ class AppDialog extends StatelessWidget {
 
 void showProcessingDialog({String bodyText = 'Processing'}) {
   Get.dialog(
-      WillPopScope(
-        onWillPop: () {},
+      PopScope(
+        onPopInvokedWithResult: (didPop, result) => () async {
+          if (didPop) {
+            return;
+          }
+        },
         child: AppDialog(
           isDismissible: false,
           child: Center(
@@ -125,8 +129,15 @@ void showProcessingDialog({String bodyText = 'Processing'}) {
 
 void showSuccessDialog(Widget content) {
   Get.dialog(
-      WillPopScope(
-        onWillPop: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+      PopScope(
+        onPopInvokedWithResult: (didPop, result) => () async {
+          if (didPop) {
+            Get.offAllNamed(RouteHelper.getDashboardRoute())
+                ?.then((value) => value as bool);
+
+            return true;
+          }
+        },
         child: AppDialog(
           isDismissible: true,
           onClose: () => Get.back(),
@@ -204,14 +215,14 @@ void showSuccessDialog(Widget content) {
 
 void showMessageDialog(
     {bool isError = false,
-    Color footerBgColor,
-    Widget bodyContent,
+    Color? footerBgColor,
+    Widget? bodyContent,
     bool isDismissible = false,
-    Widget footerContent,
+    Widget? footerContent,
     bool isTrnsactionSuccess = false,
-    Function footerWidgetOnTap,
-    String bodyIcon,
-    Function onClose = null}) {
+    Function? footerWidgetOnTap,
+    String? bodyIcon,
+    Function? onClose = null}) {
   if (bodyIcon == null) {
     if (isError)
       bodyIcon = ImageConstants.TRNS_ALERT;
@@ -219,8 +230,13 @@ void showMessageDialog(
       bodyIcon = ImageConstants.SUCCESS;
   }
   Get.dialog(
-      WillPopScope(
-        onWillPop: () => onClose != null ? onClose() : {Get.back()},
+      PopScope(
+        onPopInvokedWithResult: (didPop, result) => () async {
+          if (didPop) {
+            Get.back();
+            return;
+          }
+        },
         child: AppDialog(
           isTrnsactionSuccess: isTrnsactionSuccess,
           isDismissible: isDismissible,

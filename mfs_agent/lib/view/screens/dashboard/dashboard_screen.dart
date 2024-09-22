@@ -7,17 +7,17 @@ import 'package:get/get.dart';
 
 class DashboardScreen extends StatefulWidget {
   final int pageIndex;
-  DashboardScreen({@required this.pageIndex});
+  DashboardScreen({required this.pageIndex});
 
   @override
   _DashboardScreenState createState() => _DashboardScreenState();
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-  PageController _pageController;
+  PageController? _pageController;
   int _pageIndex = 0;
-  List<Widget> _screens;
-  FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin;
+  late List<Widget> _screens;
+  late FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin;
 
   @override
   void initState() {
@@ -42,11 +42,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
     ];
 
     var androidInitialize = AndroidInitializationSettings('notification_icon');
-    var iOSInitialize = IOSInitializationSettings();
-    var initializationsSettings =
-        InitializationSettings(android: androidInitialize, iOS: iOSInitialize);
+    var iOSInitialize = DarwinInitializationSettings();
+    var initializationSettings = InitializationSettings(
+      android: androidInitialize,
+      iOS: iOSInitialize,
+    );
     flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
-    flutterLocalNotificationsPlugin.initialize(initializationsSettings);
+    flutterLocalNotificationsPlugin.initialize(initializationSettings);
 
     /*FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       print("onMessage: ${message.data}");
@@ -59,8 +61,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
+    return PopScope(
+      onPopInvokedWithResult: (didPop, result) => () async {
         if (_pageIndex != 0) {
           _setPage(0);
           return false;
@@ -138,7 +140,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   void _setPage(int pageIndex) {
     // if (pageIndex == 1) return;
     setState(() {
-      _pageController.jumpToPage(pageIndex);
+      _pageController!.jumpToPage(pageIndex);
       _pageIndex = pageIndex;
     });
   }

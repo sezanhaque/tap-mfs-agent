@@ -15,7 +15,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 class CustomerRegOtherInfoScreen extends StatelessWidget {
-  const CustomerRegOtherInfoScreen({Key key}) : super(key: key);
+  const CustomerRegOtherInfoScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -128,7 +128,7 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
                     ),
                     Padding(
                       padding: EdgeInsets.only(
-                          bottom: SizeConfig.screenHeight * FooterTextPadding),
+                          bottom: SizeConfig.screenHeight! * FooterTextPadding),
                       child: !Get.find<CustomerOnboardingController>().isLoading
                           ? FooterButton(
                               title: 'next'.tr,

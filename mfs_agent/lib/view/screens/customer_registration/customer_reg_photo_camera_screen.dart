@@ -11,16 +11,13 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_native_image/flutter_native_image.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
-import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:image/image.dart' as img;
 import 'package:permission_handler/permission_handler.dart';
 
 class CustomerRegPhotoCameraScreen extends StatefulWidget {
-  CustomerRegPhotoCameraScreen({Key key}) : super(key: key);
+  CustomerRegPhotoCameraScreen({Key? key}) : super(key: key);
 
-  List<CameraDescription> cameras;
+  List<CameraDescription>? cameras;
 
   @override
   _CustomerRegPhotoCameraScreenState createState() =>
@@ -29,8 +26,8 @@ class CustomerRegPhotoCameraScreen extends StatefulWidget {
 
 class _CustomerRegPhotoCameraScreenState
     extends State<CustomerRegPhotoCameraScreen> {
-  CameraController _controller;
-  Future<void> _initializeControllerFuture;
+  CameraController? _controller;
+  Future<void>? _initializeControllerFuture;
   int selectedCamera = 0; //getting the back camera
 
   int _initialOriginX = 280;
@@ -45,12 +42,12 @@ class _CustomerRegPhotoCameraScreenState
         await cameraPermission.status.isPermanentlyDenied) {
       getCameraDisclosure(onAccept: () {
         _controller = CameraController(
-          widget.cameras[cameraIndex],
+          widget.cameras![cameraIndex],
           ResolutionPreset.veryHigh,
           enableAudio: false,
         );
 
-        _initializeControllerFuture = _controller.initialize();
+        _initializeControllerFuture = _controller!.initialize();
         setState(() {
           Get.find<CustomerOnboardingController>().isCameraInProcess.value =
               false;
@@ -69,12 +66,12 @@ class _CustomerRegPhotoCameraScreenState
       });
     } else {
       _controller = CameraController(
-        widget.cameras[cameraIndex],
+        widget.cameras![cameraIndex],
         ResolutionPreset.veryHigh,
         enableAudio: false,
       );
 
-      _initializeControllerFuture = _controller.initialize();
+      _initializeControllerFuture = _controller!.initialize();
       setState(() {
         Get.find<CustomerOnboardingController>().isCameraInProcess.value =
             false;
@@ -124,7 +121,7 @@ class _CustomerRegPhotoCameraScreenState
   @override
   void dispose() {
     if (_controller != null) {
-      _controller.dispose();
+      _controller!.dispose();
     }
 
     /// make the camera shutter button progress into false state
@@ -140,9 +137,11 @@ class _CustomerRegPhotoCameraScreenState
       child: GetBuilder<CustomerOnboardingController>(
         builder: (onboardController) {
           return Scaffold(
-            body: WillPopScope(
-              onWillPop: () async {
-                return false;
+            body: PopScope(
+              onPopInvokedWithResult: (didPop, result) => () async {
+                if (didPop) {
+                  return;
+                }
               },
               child: Stack(
                 alignment: FractionalOffset.center,
@@ -153,8 +152,8 @@ class _CustomerRegPhotoCameraScreenState
                       builder: (context, snapshot) {
                         if (snapshot.connectionState == ConnectionState.done) {
                           // If the Future is complete, display the preview.
-                          _controller.setFlashMode(FlashMode.off);
-                          return CameraPreview(_controller);
+                          _controller!.setFlashMode(FlashMode.off);
+                          return CameraPreview(_controller!);
                         } else {
                           // Otherwise, display a loading indicator.
                           return const Center(
@@ -203,14 +202,14 @@ class _CustomerRegPhotoCameraScreenState
                           child: Column(
                             children: [
                               SizedBox(
-                                height: (SizeConfig.screenWidth) * 0.2,
+                                height: SizeConfig.screenWidth! * 0.2,
                               ),
                               TitleText(
                                 text: 'tap_to_focus'.tr,
                                 color: Colors.white,
                               ),
                               SizedBox(
-                                height: (SizeConfig.screenWidth) * 0.7,
+                                height: SizeConfig.screenWidth! * 0.7,
                               ),
                               TitleText(
                                 text: 'position_face'.tr,
@@ -226,7 +225,7 @@ class _CustomerRegPhotoCameraScreenState
                     alignment: Alignment.bottomCenter,
                     child: Container(
                       width: double.infinity,
-                      height: SizeConfig.screenHeight * .2, // 180.0,
+                      height: SizeConfig.screenHeight! * .2, // 180.0,
                       padding: EdgeInsets.all(20.0),
                       //color: Color.fromRGBO(00, 00, 00, 0.7),
                       child: Align(
@@ -287,13 +286,13 @@ class _CustomerRegPhotoCameraScreenState
 
   captureImage(CustomerOnboardingController onboardController) {
     onboardController.isCameraInProcess.value = true;
-    _controller.takePicture().then(
+    _controller!.takePicture().then(
       (file) async {
         //we need height and width of the image, that is why we convert it to a
         // image object from file
 
         final bytes = await File(file.path).readAsBytes();
-        final img.Image capturedImage = img.decodeImage(bytes);
+        final img.Image? capturedImage = img.decodeImage(bytes);
 
         ImageProperties properties =
             await FlutterNativeImage.getImageProperties(file.path);
@@ -314,7 +313,7 @@ class _CustomerRegPhotoCameraScreenState
 
         if (isInverted) {
           int originX =
-              ImageUtil.getOriginX(_initialOriginX, capturedImage.height);
+              ImageUtil.getOriginX(_initialOriginX, capturedImage!.height);
           int originY =
               ImageUtil.getOriginY(_initialOriginY, capturedImage.width);
           int newWidth =
@@ -343,7 +342,7 @@ class _CustomerRegPhotoCameraScreenState
           _initialHeight = 700;
 
           int originX = ImageUtil.getOriginX(
-              _initialOriginX, capturedImage.width,
+              _initialOriginX, capturedImage!.width,
               inverted: false);
           int originY = ImageUtil.getOriginY(
               _initialOriginY, capturedImage.height,

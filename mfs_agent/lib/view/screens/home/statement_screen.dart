@@ -1,7 +1,4 @@
-import 'dart:ffi';
-
 import 'package:agentapp/controller/statement_controller.dart';
-import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/system_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
@@ -14,7 +11,6 @@ import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/svg_icon.dart';
 import 'package:agentapp/view/screens/home/receipt_config_data_model.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
@@ -22,7 +18,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 class StatementPage extends StatelessWidget {
-  StatementPage({Key key}) : super(key: key);
+  StatementPage({Key? key}) : super(key: key);
   List<StatementModel> statements = [];
   List<ReceiptConfigDataModel> receiptConfigList = [];
   bool isLoading = false;
@@ -36,8 +32,12 @@ class StatementPage extends StatelessWidget {
 
   void getProcessingDialog({String message = "processing"}) {
     Get.dialog(
-        WillPopScope(
-          onWillPop: () {},
+        PopScope(
+          onPopInvokedWithResult: (didPop, result) => () async {
+            if (didPop) {
+              return;
+            }
+          },
           child: AppDialog(
             isDismissible: false,
             child: Center(
@@ -66,10 +66,13 @@ class StatementPage extends StatelessWidget {
 
   void getErrorDialog(StatementController controller, String errorText) {
     Get.dialog(
-        WillPopScope(
-          onWillPop: () {
-            Get.back();
-            controller.update();
+        PopScope(
+          onPopInvokedWithResult: (didPop, result) => () async {
+            if (didPop) {
+              Get.back();
+              controller.update();
+              return;
+            }
           },
           child: AppDialog(
             isDismissible: false,
@@ -138,7 +141,7 @@ class StatementPage extends StatelessWidget {
 
   /// This method is used to check if transaction type is
   /// implemented on config data from server
-  bool checkReceiptConfigData({String transactionType}) {
+  bool checkReceiptConfigData({String? transactionType}) {
     for (var i = 0; i < receiptConfigList.length; i++) {
       if (receiptConfigList[i].code == transactionType) {
         return true;
@@ -151,24 +154,24 @@ class StatementPage extends StatelessWidget {
   /// Here we are checking if statement transactionType is equal to our
   /// enum 'statementPDFType' and we are converting enum to string to compare it
   void onPDFDownloadButtonPressed(
-      {StatementModel item, StatementController controller}) {
+      {required StatementModel item, StatementController? controller}) {
     if (item.transactionType == "BPDB Prepaid" ||
         item.transactionType == "BPDBPR") {
-      controller.BPDBPRReceipt(that: this, trxId: item.txCode);
+      controller!.BPDBPRReceipt(that: this, trxId: item.txCode!);
     } else if (item.transactionType == "Palli Bidyut Prepaid") {
-      controller.REBPrepaidReceipt(that: this, trxId: item.txCode);
+      controller!.REBPrepaidReceipt(that: this, trxId: item.txCode!);
     } else if (item.transactionType == "Palli Bidyut Postpaid") {
-      controller.REBPostpaidReceipt(that: this, trxId: item.txCode);
+      controller!.REBPostpaidReceipt(that: this, trxId: item.txCode!);
     } else if (item.transactionType == "DPDC Postpaid") {
-      controller.DPDCPostpaidReceipt(that: this, trxId: item.txCode);
+      controller!.DPDCPostpaidReceipt(that: this, trxId: item.txCode!);
     } else if (item.transactionType == "DPDC Prepaid") {
-      controller.DPDCPrepaidReceipt(that: this, trxId: item.txCode);
+      controller!.DPDCPrepaidReceipt(that: this, trxId: item.txCode!);
     }
   }
 
   /// Widget to get PDF Download button for statement screen
   Widget getPDFDownloadButton(
-      {StatementModel item, StatementController controller}) {
+      {required StatementModel item, StatementController? controller}) {
     /// Check if the transactionType is in implementedPDFStatement
     /// is so then there will be the PDF Download button
     if (implementedPDFStatement.contains(item.transactionType)) {
@@ -196,7 +199,7 @@ class StatementPage extends StatelessWidget {
               height: 30,
             ),
             onPressed: () {
-              controller.StatementReceipt(
+              controller!.StatementReceipt(
                   that: this, code: item.transactionType, txCode: item.txCode);
             }),
       );
@@ -206,7 +209,7 @@ class StatementPage extends StatelessWidget {
   }
 
   Widget ListTile(StatementModel item, StatementController controller) {
-    DateTime dateData = DateTime.parse(item.transactionDate);
+    DateTime dateData = DateTime.parse(item.transactionDate!);
     String dateText = '';
     String timeText = DateFormat.jm().format(dateData);
     if (isSameDate(dateData)) {
@@ -214,17 +217,17 @@ class StatementPage extends StatelessWidget {
     } else {
       dateText = DateFormat('dd/MM/yyyy').format(dateData);
     }
-    String userName = '';
+    String? userName = '';
     if (item.actionType == 'DEBIT')
-      userName = item.receiverName +
+      userName = item.receiverName! +
           (item.receiverNumber != null ? ' (${item.receiverNumber})' : '');
     else
       userName = item.senderName != null
-          ? item.senderName
+          ? item.senderName!
           : '' + (item.senderNumber != null ? ' (${item.senderNumber})' : '');
     return GestureDetector(
       onTap: () {
-        Clipboard.setData(ClipboardData(text: item.txCode));
+        Clipboard.setData(ClipboardData(text: item.txCode ?? ""));
         showSnackBar(
             message: 'transaction_number_copied'.tr,
             type: SnackbarType.Information.index);
@@ -232,7 +235,7 @@ class StatementPage extends StatelessWidget {
       child: Container(
         // padding: EdgeInsets.symmetric(vertical: 13),
         padding: EdgeInsets.only(
-            left: AppLeftPadding, right: AppRightPadding, top: 13, bottom: 13),
+            left: AppLeftPadding, right: AppRightPadding, top: 10, bottom: 10),
         decoration: BoxDecoration(
             border: Border(bottom: BorderSide(color: RadiusColor))),
 
@@ -263,7 +266,7 @@ class StatementPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    item.transactionType,
+                    item.transactionType!,
                     style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                   ),
                   Text(
@@ -273,7 +276,7 @@ class StatementPage extends StatelessWidget {
                         color: SubTextColor),
                   ),
                   Text(
-                    'Txn No: ' + item.txCode,
+                    'Txn No: ' + item.txCode!,
                     style: TextStyle(
                         fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL + 1,
                         color: SubTextColor),
@@ -286,7 +289,7 @@ class StatementPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
-                  '৳${item.amount.toStringAsFixed(2)}',
+                  '৳${item.amount!.toStringAsFixed(2)}',
                   style: TextStyle(
                     fontSize: Dimensions.FONT_SIZE_DEFAULT,
                     color:

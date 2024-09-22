@@ -16,9 +16,9 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
 class RegDocumentPhotoSelectionScreen extends StatelessWidget {
-  RegDocumentPhotoSelectionScreen({Key key, @required this.imageType})
+  RegDocumentPhotoSelectionScreen({Key? key, required this.imageType})
       : super(key: key);
-  final String imageType;
+  final String? imageType;
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +47,7 @@ class RegDocumentPhotoSelectionScreen extends StatelessWidget {
               children: [
                 Padding(
                   padding: EdgeInsets.only(
-                      bottom: SizeConfig.screenHeight * FooterTextPadding),
+                      bottom: SizeConfig.screenHeight! * FooterTextPadding),
                   child: Column(
                     children: [
                       FooterButton(
@@ -128,14 +128,14 @@ class RegDocumentPhotoSelectionScreen extends StatelessWidget {
                                 onClick: () async {
                                   final ImagePicker _picker = ImagePicker();
                                   // Pick an image
-                                  final XFile image = await _picker.pickImage(
+                                  final XFile? image = await _picker.pickImage(
                                       source: ImageSource.gallery);
 
                                   if (AppConstants
                                           .REG_IMAGE_TYPE_TRADE_LICENSE ==
                                       imageType) {
                                     regController.tradeLicenseImageFile =
-                                        File(image.path);
+                                        File(image!.path);
                                     regController
                                         .isTlSelectedFromGallery.value = true;
                                     regController.isTlSelectedFromCamera.value =
@@ -144,14 +144,14 @@ class RegDocumentPhotoSelectionScreen extends StatelessWidget {
                                           .REG_IMAGE_TYPE_TIN_CERT ==
                                       imageType) {
                                     regController.tinImageFile =
-                                        File(image.path);
+                                        File(image!.path);
                                     regController
                                         .isTinSelectedFromGallery.value = true;
                                     regController
                                         .isTinSelectedFromCamera.value = false;
                                   } else {
                                     regController.shopImageFile =
-                                        File(image.path);
+                                        File(image!.path);
                                     regController
                                         .isShopSelectedFromGallery.value = true;
                                     regController

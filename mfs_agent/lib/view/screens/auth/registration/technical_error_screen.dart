@@ -10,14 +10,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class TechnicalErrorScreen extends StatelessWidget {
-  String message;
-  String buttonTitle;
-  String fromPage;
+  String? message;
+  String? buttonTitle;
+  String? fromPage;
 
   TechnicalErrorScreen({
-    @required this.message,
-    @required this.buttonTitle,
-    @required this.fromPage,
+    required this.message,
+    required this.buttonTitle,
+    required this.fromPage,
   });
 
   @override
@@ -30,7 +30,7 @@ class TechnicalErrorScreen extends StatelessWidget {
           children: [
             Padding(
               padding: EdgeInsets.only(
-                  bottom: SizeConfig.screenHeight * FooterTextPadding),
+                  bottom: SizeConfig.screenHeight! * FooterTextPadding),
               child: FooterButton(
                 title: buttonTitle,
                 onPress: () {
@@ -62,9 +62,11 @@ class TechnicalErrorScreen extends StatelessWidget {
             ),
           ],
         ),
-        body: WillPopScope(
-          onWillPop: () async {
-            return false;
+        body: PopScope(
+          onPopInvokedWithResult: (didPop, result) => () async {
+            if (didPop) {
+              return;
+            }
           },
           child: SingleChildScrollView(
             child: Container(

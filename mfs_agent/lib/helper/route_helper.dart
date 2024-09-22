@@ -143,7 +143,7 @@ class RouteHelper {
 
   static String getSplashRoute() => '$_splash';
 
-  static String getSignInRoute(String userMobileNumber) =>
+  static String getSignInRoute(String? userMobileNumber) =>
       '$_signIn?mobile=$userMobileNumber';
 
   static String getDashboardRoute() => '$_dashboard';
@@ -176,16 +176,16 @@ class RouteHelper {
 
   static String getRegSecondStepStartScreen() => '$_registrationStart';
 
-  static String getRegNidCameraRoute(String imageType) =>
+  static String getRegNidCameraRoute(String? imageType) =>
       '$_registrationNidCamera?imageType=$imageType';
 
-  static String getRegImagePreviewRoute(String imageType) =>
+  static String getRegImagePreviewRoute(String? imageType) =>
       '$_registrationImagePreview?imageType=$imageType';
 
-  static String getRegDocumentCameraRoute(String imageType) =>
+  static String getRegDocumentCameraRoute(String? imageType) =>
       '$_regDocumentCamera?imageType=$imageType';
 
-  static String getRegDocumentPreviewRoute(String imageType) =>
+  static String getRegDocumentPreviewRoute(String? imageType) =>
       '$_regDocumentCameraPreview?imageType=$imageType';
 
   static String getRegSelfieCaptureRoute() => '$_regSelfieCapture';
@@ -193,7 +193,7 @@ class RouteHelper {
   static String getRegistrationNidPinRoute() => '$_registrationNidInstruction';
 
   static String getTechnicalErrorRoute(
-          String message, String buttonTitle, String fromPage) =>
+          String? message, String buttonTitle, String fromPage) =>
       '$_technicalError?message=$message&buttonTitle=$buttonTitle&fromPage=$fromPage';
 
   static String getNidInfoRoute() => '$_nidInfo';
@@ -246,7 +246,7 @@ class RouteHelper {
   static String getTrnsCompanyTermsScreen(int trnsType) =>
       '$_trnsCompanyTermsScreen?trnsType=$trnsType';
 
-  static String getSubUtilitiesScreen(int categoryID) =>
+  static String getSubUtilitiesScreen(int? categoryID) =>
       '$_subUtilitiesScreen?categoryID=$categoryID';
 
   static String getB2bTypesScreen() => '$_b2bTypesScreen';
@@ -266,7 +266,7 @@ class RouteHelper {
   static String getCustomerRegNidCameraRoute(String imageType) =>
       '$_customerRegNidCamera?imageType=$imageType';
 
-  static String getCustomerRegImagePreviewRoute(String imageType) =>
+  static String getCustomerRegImagePreviewRoute(String? imageType) =>
       '$_customerRegImagePreview?imageType=$imageType';
 
   static String getCustomerRegNidInfoRoute() => '$_customerRegNidInfo';
@@ -288,7 +288,7 @@ class RouteHelper {
   static String getWaadaaInsureScreen(int trnsType) =>
       '$_waadaaInsureScreen?trnsType=$trnsType';
 
-  static String getWaadaaInsureWebViewScreen(int trnsType, String url) =>
+  static String getWaadaaInsureWebViewScreen(int trnsType, String? url) =>
       '$_waadaaInsureWebViewScreen?trnsType=$trnsType&url=$url';
 
   static List<GetPage> routes = [

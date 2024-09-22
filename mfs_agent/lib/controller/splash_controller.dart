@@ -1,19 +1,18 @@
 import 'package:agentapp/data/api/api_checker.dart';
 import 'package:agentapp/data/model/response/config_model.dart';
 import 'package:agentapp/data/repository/splash_repo.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 class SplashController extends GetxController implements GetxService {
   final SplashRepo splashRepo;
-  SplashController({@required this.splashRepo});
+  SplashController({required this.splashRepo});
 
-  ConfigModel _configModel;
+  ConfigModel? _configModel;
   DateTime _currentTime = DateTime.now();
   bool _firstTimeConnectionCheck = true;
 
-  ConfigModel get configModel => _configModel;
+  ConfigModel? get configModel => _configModel;
   DateTime get currentTime => _currentTime;
   bool get firstTimeConnectionCheck => _firstTimeConnectionCheck;
 
@@ -39,7 +38,7 @@ class SplashController extends GetxController implements GetxService {
     return splashRepo.removeSharedData();
   }
 
-  String getUserMobileNumber() {
+  String? getUserMobileNumber() {
     return splashRepo.getUserMobileNumber();
   }
 

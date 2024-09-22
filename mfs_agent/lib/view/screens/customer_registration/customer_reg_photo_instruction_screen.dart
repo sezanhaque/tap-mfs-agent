@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CustomerRegPhotoInstructionScreen extends StatelessWidget {
-  CustomerRegPhotoInstructionScreen({Key key}) : super(key: key);
+  CustomerRegPhotoInstructionScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +27,7 @@ class CustomerRegPhotoInstructionScreen extends StatelessWidget {
           children: [
             Padding(
               padding: EdgeInsets.only(
-                  bottom: SizeConfig.screenHeight * FooterTextPadding),
+                  bottom: SizeConfig.screenHeight! * FooterTextPadding),
               child: FooterButton(
                 title: 'capture_photo'.tr,
                 onPress: () {
@@ -39,9 +39,11 @@ class CustomerRegPhotoInstructionScreen extends StatelessWidget {
             ),
           ],
         ),
-        body: WillPopScope(
-          onWillPop: () async {
-            return false;
+        body: PopScope(
+          onPopInvokedWithResult: (didPop, result) => () async {
+            if (didPop) {
+              return;
+            }
           },
           child: SingleChildScrollView(
             child: Container(

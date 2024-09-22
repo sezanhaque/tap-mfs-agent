@@ -4,7 +4,6 @@ import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/companyModel.dart';
-import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
@@ -12,10 +11,8 @@ import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/header_underlined.dart';
 import 'package:agentapp/view/commonComponents/shadowed_text_field.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
@@ -29,24 +26,25 @@ import 'package:get/get.dart';
 
 class TrnsCompaniesScreen extends StatelessWidget {
   //bool showBalance = false;
-  companyOnTap(CompanyModel company, TrnsController controller) {
+  companyOnTap(CompanyModel company) {
+    TrnsController controller = Get.find<TrnsController>();
+
     controller.resetCompanyValues();
     controller.selectedCompany = company;
-    if (int.parse(Get.parameters['trnsType']) == TrnsType.Institution.index) {
+    if (int.parse(Get.parameters['trnsType']!) == TrnsType.Institution.index) {
       controller.nextPageFromCompanies();
-    } else if (int.parse(Get.parameters['trnsType']) ==
+    } else if (int.parse(Get.parameters['trnsType']!) ==
         TrnsType.Insurance.index) {
-
       // Manually adding Wada Insurance
       if (company.code == "WI") {
         Get.toNamed(RouteHelper.getWaadaaInsureScreen(
-            int.parse(Get.parameters['trnsType'])));
+            int.parse(Get.parameters['trnsType']!)));
       } else {
         Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
-            int.parse(Get.parameters['trnsType'])));
+            int.parse(Get.parameters['trnsType']!)));
       }
       // showTermsAndConditionDialog(controller);
-    } else if (int.parse(Get.parameters['trnsType']) ==
+    } else if (int.parse(Get.parameters['trnsType']!) ==
         TrnsType.Utilities.index) {
       controller.nextPageFromCompanies();
     }
@@ -114,7 +112,7 @@ class TrnsCompaniesScreen extends StatelessWidget {
                             Get.back();
 
                             Get.toNamed(RouteHelper.getTrnsCompanyTermsScreen(
-                                int.parse(Get.parameters['trnsType'])));
+                                int.parse(Get.parameters['trnsType']!)));
                           },
                       ),
                     ],
@@ -131,7 +129,7 @@ class TrnsCompaniesScreen extends StatelessWidget {
                         onTap: () {
                           Get.back();
                           Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
-                              int.parse(Get.parameters['trnsType'])));
+                              int.parse(Get.parameters['trnsType']!)));
                         },
                         child: ButtonPrimary())
                   ],
@@ -182,7 +180,7 @@ class TrnsCompaniesScreen extends StatelessWidget {
 
   /// Get the placeholder text for the search bar
   String getPlaceholderText() {
-    int trnsType = int.parse(Get.parameters['trnsType']);
+    int trnsType = int.parse(Get.parameters['trnsType']!);
     if (trnsType == TrnsType.Institution.index) {
       return "institution_name_hint".tr;
     } else if (trnsType == TrnsType.Insurance.index) {
@@ -190,10 +188,11 @@ class TrnsCompaniesScreen extends StatelessWidget {
     } else if (trnsType == TrnsType.Utilities.index) {
       return "all_organizations".tr;
     }
+    return "all_organizations".tr;
   }
 
   String getHeaderText() {
-    int trnsType = int.parse(Get.parameters['trnsType']);
+    int trnsType = int.parse(Get.parameters['trnsType']!);
     if (Get.find<TrnsController>().searchTextController.text.isNotEmpty) {
       return "searched_result".tr;
     }
@@ -204,13 +203,31 @@ class TrnsCompaniesScreen extends StatelessWidget {
     } else if (trnsType == TrnsType.Utilities.index) {
       return "all_organizations".tr;
     }
+    return "all_organizations".tr;
   }
 
-  int getTrnsTypeTitle() {
+  int? getTrnsTypeTitle() {
     if (Get.parameters.containsKey('trnsType')) {
-      return int.parse(Get.parameters['trnsType']);
+      return int.parse(Get.parameters['trnsType']!);
     }
     return null;
+  }
+
+  /// Make list of Widget for Grid Item
+  List<Widget> makeGridItems(List<CompanyModel> companies) {
+    return List<Widget>.from(companies.map((company) => GestureDetector(
+          onTap: () {
+            companyOnTap(company);
+          },
+          child: GridCardUnit(
+            cardWidth: (SizeConfig.screenWidth! - 60) / 3,
+            cardHeight: (SizeConfig.screenWidth! - 60) / 3.6,
+            color: GridColor5,
+            cardBodyImgPath:
+                company.iconSource,
+            cardFooterText: company.description,
+          ),
+        )));
   }
 
   @override
@@ -222,7 +239,7 @@ class TrnsCompaniesScreen extends StatelessWidget {
           Get.find<TrnsController>().resetValues();
           Get.find<TrnsController>().isLoading = true;
           Get.find<TrnsController>()
-              .fetchCompanies(int.parse(Get.parameters['trnsType']));
+              .fetchCompanies(int.parse(Get.parameters['trnsType']!));
           Get.find<TrnsController>().searchTextController.text = "";
         },
         builder: (controller) {
@@ -245,7 +262,7 @@ class TrnsCompaniesScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             // searchBar(controller),
-                            int.parse(Get.parameters['trnsType']) ==
+                            int.parse(Get.parameters['trnsType']!) ==
                                     TrnsType.Institution.index
                                 ? searchBar(controller)
                                 : Container(),
@@ -253,99 +270,25 @@ class TrnsCompaniesScreen extends StatelessWidget {
                                 title: getHeaderText(),
                                 textColor: COLOR_INPUT_TEXT),
                             SpaceVerticalMedium(),
-                            ListView.builder(
-                                shrinkWrap: true,
-                                physics: NeverScrollableScrollPhysics(),
-                                itemCount: controller
-                                    .getChunks(controller.foundCompanies)
-                                    .length,
-                                itemBuilder: (BuildContext context, int index) {
-                                  var companyChunks = controller
-                                      .getChunks(controller.foundCompanies);
-                                  return Column(
-                                    children: [
-                                      Row(
+                            ...controller
+                                .getChunksList(
+                                    makeGridItems(controller.foundCompanies))
+                                .map((items) => Column(
+                                      children: [
+                                        Row(
                                           mainAxisAlignment:
                                               MainAxisAlignment.spaceBetween,
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
-                                          children: List<Widget>.from(
-                                              companyChunks[index]
-                                                  .map((CompanyModel company) {
-                                            return company == null
-                                                ? Container(
-                                                    width: (SizeConfig
-                                                                .screenWidth -
-                                                            60) /
-                                                        3,
-                                                    height: (SizeConfig
-                                                                .screenWidth -
-                                                            60) /
-                                                        3.6,
-                                                  )
-                                                : GestureDetector(
-                                                    onTap: () {
-                                                      companyOnTap(
-                                                          company, controller);
-                                                    },
-                                                    child: GridCardUnit(
-                                                      cardWidth: (SizeConfig
-                                                                  .screenWidth -
-                                                              60) /
-                                                          3,
-                                                      cardHeight: (SizeConfig
-                                                                  .screenWidth -
-                                                              60) /
-                                                          3.6,
-                                                      color: GridColor5,
-                                                      cardBodyImgPath:
-                                                          // ImageConstants.scan_qr,
-                                                          company.iconSource,
-                                                      cardFooterText:
-                                                          company.description,
-                                                    ),
-                                                  );
-                                          }).toList())),
-                                      SpaceVerticalMedium()
-                                    ],
-                                  );
-                                }),
+                                          children: List<Widget>.from(items.map(
+                                              (item) => item is SizedBox
+                                                  ? blackGridCard()
+                                                  : item)),
+                                        ),
+                                        SpaceVerticalMedium(),
+                                      ],
+                                    )),
                             SpaceVerticalMedium(),
-                            // HeaderUnderlined(
-                            //     title: "institution_bill".tr,
-                            //     textColor: COLOR_INPUT_TEXT),
-                            // SpaceVerticalMedium(),
-                            // SingleChildScrollView(
-                            //   scrollDirection: Axis.horizontal,
-                            //   child: Row(
-                            //       children: List.generate(10, (index) {
-                            //     return Padding(
-                            //       padding: const EdgeInsets.only(right: 10),
-                            //       child: BillInfoCard(
-                            //         width: (SizeConfig.screenWidth) / 3,
-                            //         date: "24 feb 2021",
-                            //         color: Colors.blue,
-                            //         headerIconPath: ImageConstants.fundtransfer,
-                            //         title: "Cool",
-                            //         subTitle: "Very Nice",
-                            //         amount: 9000.00,
-                            //         description: Column(
-                            //           crossAxisAlignment:
-                            //               CrossAxisAlignment.start,
-                            //           children: [
-                            //             Text(
-                            //               "Power Lever: 9000",
-                            //               style: TextStyle(
-                            //                   fontSize: Dimensions
-                            //                       .FONT_SIZE_EXTRA_SMALL),
-                            //             ),
-                            //             Text("Race: Sayan")
-                            //           ],
-                            //         ),
-                            //       ),
-                            //     );
-                            //   })),
-                            // )
                           ],
                         ),
                       ),
@@ -359,17 +302,17 @@ class TrnsCompaniesScreen extends StatelessWidget {
 }
 
 class BillInfoCard extends StatelessWidget {
-  final Color color;
-  final String headerIconPath;
-  final String date;
-  final String title;
-  final String subTitle;
-  final double amount;
-  final Widget description;
-  final double width;
+  final Color? color;
+  final String? headerIconPath;
+  final String? date;
+  final String? title;
+  final String? subTitle;
+  final double? amount;
+  final Widget? description;
+  final double? width;
 
   const BillInfoCard(
-      {Key key,
+      {Key? key,
       this.color,
       this.headerIconPath,
       this.date,
@@ -400,7 +343,7 @@ class BillInfoCard extends StatelessWidget {
               IconCircular(
                 height: 25,
                 width: 25,
-                iconPath: headerIconPath,
+                iconPath: headerIconPath!,
               ),
               Container(
                   padding: EdgeInsets.symmetric(vertical: 3, horizontal: 5),
@@ -408,14 +351,14 @@ class BillInfoCard extends StatelessWidget {
                     color: Colors.white,
                     borderRadius: BorderRadiusMedium,
                   ),
-                  child: Text(date,
+                  child: Text(date!,
                       style: TextStyle(
                           fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL)))
             ],
           ),
           SpaceVerticalSmall(),
           Text(
-            title,
+            title!,
             style: TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
           ),
           Text(subTitle ?? "",

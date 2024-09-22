@@ -1,16 +1,16 @@
 class DPDCPostPaidReceiptModel {
-  String organizationName;
-  String customerNumber;
-  String locationCode;
-  String billNumber;
-  String billMonth;
-  String customerName;
-  String billAmount;
-  String serviceCharge;
-  String totalPaidAmount;
-  String paymentDate;
-  String tapAccount;
-  String transactionId;
+  String? organizationName;
+  String? customerNumber;
+  String? locationCode;
+  String? billNumber;
+  String? billMonth;
+  String? customerName;
+  String? billAmount;
+  String? serviceCharge;
+  String? totalPaidAmount;
+  String? paymentDate;
+  String? tapAccount;
+  String? transactionId;
 
   DPDCPostPaidReceiptModel({
     this.organizationName,

@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_native_image/flutter_native_image.dart';
 import 'package:image/image.dart' as img;
@@ -56,7 +57,7 @@ class ImageUtil {
   static Future<File> fixExifRotation(String imagePath) async {
     final originalFile = File(imagePath);
     List<int> imageBytes = await originalFile.readAsBytes();
-    final originalImage = img.decodeImage(imageBytes);
+    final originalImage = img.decodeImage(imageBytes as Uint8List)!;
 
     ImageProperties properties =
         await FlutterNativeImage.getImageProperties(imagePath);
@@ -71,17 +72,17 @@ class ImageUtil {
       return originalFile;
     }
 
-    img.Image fixedImage;
+    late img.Image fixedImage;
 
     if (height < width) {
       print('Rotating image necessary');
       // rotate
       if (properties.orientation == ImageOrientation.rotate90) {
-        fixedImage = img.copyRotate(originalImage, 90);
+        fixedImage = img.copyRotate(originalImage, angle: 90);
       } else if (properties.orientation == ImageOrientation.rotate180) {
-        fixedImage = img.copyRotate(originalImage, -90);
+        fixedImage = img.copyRotate(originalImage, angle: -90);
       } else {
-        fixedImage = img.copyRotate(originalImage, 0);
+        fixedImage = img.copyRotate(originalImage, angle: 0);
       }
     }
 

@@ -1,12 +1,12 @@
 class FeesAndCommissionModel {
-  double transactionFee;
-  String transactionType;
-  String typeCode;
-  double commission;
-  double amount;
-  double totalAmount;
+  double? transactionFee;
+  String? transactionType;
+  String? typeCode;
+  double? commission;
+  double? amount;
+  late double totalAmount;
   FeesAndCommissionModel();
-  double _parseValue(value) {
+  double? _parseValue(value) {
     if (value == null)
       return 0;
     else
@@ -19,7 +19,7 @@ class FeesAndCommissionModel {
     typeCode = json['typeCode'];
     commission = json['commission'];
     amount = _parseValue(json['amount']);
-    totalAmount = transactionFee + amount - commission;
+    totalAmount = transactionFee! + amount! - commission!;
   }
 
   Map<String, dynamic> toJson() {

@@ -26,13 +26,13 @@ class TrnsCompanyTermsScreen extends StatelessWidget {
           SpaceHorizontalMedium(),
           Expanded(
             child: Text(
-              controller.selectedCompany.description,
+              controller.selectedCompany!.description!,
               style: TextStyle(color: SubTextColor),
             ),
           ),
           SpaceHorizontalMedium(),
           Container(
-            child: Image.network(controller.selectedCompany.iconSource,
+            child: Image.network(controller.selectedCompany!.iconSource!,
                 height: 40, fit: BoxFit.fitHeight),
           ),
         ],
@@ -42,7 +42,7 @@ class TrnsCompanyTermsScreen extends StatelessWidget {
     return conmapyHeaderInfo(controller);
   }
 
-  bool isTermsChecked = false;
+  bool? isTermsChecked = false;
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -50,7 +50,7 @@ class TrnsCompanyTermsScreen extends StatelessWidget {
         child: GetBuilder<TrnsController>(initState: (_) {
       Get.find<TrnsController>().resetValues();
       Get.find<TrnsController>().isLoading = false;
-      if (int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index) {
+      if (int.parse(Get.parameters['trnsType']!) == TrnsType.NIDFees.index) {
         Get.find<TrnsController>().isLoading = true;
         Get.find<TrnsController>().fetchNidServices();
       }
@@ -58,7 +58,7 @@ class TrnsCompanyTermsScreen extends StatelessWidget {
       return Scaffold(
         appBar: CustomAppBar(
           title: getTrnsAppBarTitle(
-              transactionType: int.parse(Get.parameters['trnsType'])),
+              transactionType: int.parse(Get.parameters['trnsType']!)),
         ),
         body: controller.isLoading
             ? Container(
@@ -86,7 +86,7 @@ class TrnsCompanyTermsScreen extends StatelessWidget {
                             SpaceVerticalMedium(),
                             Flexible(
                               child: Scrollbar(
-                                isAlwaysShown: true,
+                                thumbVisibility: true,
                                 // height: 500,
                                 // scrollDirection: Axis.vertical,
                                 child: SingleChildScrollView(
@@ -128,13 +128,13 @@ class TrnsCompanyTermsScreen extends StatelessWidget {
                 children: [
                   Padding(
                     padding: EdgeInsets.only(
-                        bottom: SizeConfig.screenHeight * FooterTextPadding),
+                        bottom: SizeConfig.screenHeight! * FooterTextPadding),
                     child: FooterButton(
                         title: 'next'.tr,
-                        onPress: isTermsChecked
+                        onPress: isTermsChecked!
                             ? () {
                                 Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
-                                    int.parse(Get.parameters['trnsType'])));
+                                    int.parse(Get.parameters['trnsType']!)));
                               }
                             : null),
                   ),

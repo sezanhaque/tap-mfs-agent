@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 
 class TitleText extends StatelessWidget {
-  final Color color;
-  final String text;
+  final Color? color;
+  final String? text;
   final double fontSize;
   final FontWeight fontWeight;
   final TextAlign textAlign;
   final String fontFamily;
   final double fontHeight;
-  final Function onPress;
+  final Function? onPress;
 
   const TitleText({
-    Key key,
+    Key? key,
     this.color = Colors.black,
     this.text,
     this.fontSize = 16.0,
@@ -25,8 +25,8 @@ class TitleText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onPress,
-      child: Text(text,
+      onTap: onPress as void Function()?,
+      child: Text(text!,
           textAlign: this.textAlign,
           style: TextStyle(
             fontSize: fontSize,

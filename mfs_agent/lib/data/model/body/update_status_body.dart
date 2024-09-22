@@ -1,7 +1,7 @@
 class UpdateStatusBody {
-  String token;
-  int orderId;
-  String status;
+  String? token;
+  int? orderId;
+  String? status;
   String method = 'put';
 
   UpdateStatusBody({this.token, this.orderId, this.status});

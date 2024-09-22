@@ -1,13 +1,13 @@
 class BPDBPRFetchModel {
-  String responseType;
-  String responseMessage;
-  String transactionId;
-  String responseCode;
+  String? responseType;
+  String? responseMessage;
+  String? transactionId;
+  String? responseCode;
 
-  String billAmount;
-  String customerName;
-  String tableData;
-  String payload;
+  String? billAmount;
+  String? customerName;
+  String? tableData;
+  String? payload;
 
   BPDBPRFetchModel();
 

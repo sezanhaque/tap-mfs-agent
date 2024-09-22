@@ -1,11 +1,11 @@
 class CheckUser {
-  bool doesUserExist;
-  bool isDeviceLocked;
-  bool isAccountLocked;
-  int accountTypeKey;
-  String accountTypeName;
-  int statusCode;
-  String message;
+  bool? doesUserExist;
+  bool? isDeviceLocked;
+  bool? isAccountLocked;
+  int? accountTypeKey;
+  String? accountTypeName;
+  int? statusCode;
+  String? message;
 
   CheckUser(
       {this.doesUserExist,

@@ -13,10 +13,10 @@ class AppConstants {
   static String BASE_URL = app_mode == APP_MODE.MOCK
       ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
       : app_mode == APP_MODE.STAGING
-          ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.6-TESTING"
-              : app_mode == APP_MODE.UAT
-                  ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
-                  : "https://api.bdkepler.com/agent_middleware-0.0.6-RELEASE";
+          ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.8-TESTING"
+          : app_mode == APP_MODE.UAT
+              ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
+              : "https://api.bdkepler.com/agent_middleware-0.0.8-RELEASE";
 
   static String TERMS_AND_CONDITIONS_URL = AppConstants
               .languages[Get.find<LocalizationController>().selectedIndex]
@@ -25,9 +25,9 @@ class AppConstants {
       ? "https://api.bdkepler.com/agent-terms-and-conditions-en.html"
       : "https://api.bdkepler.com/agent-terms-and-conditions-bn.html";
 
-  static String CUSOMER_REG_TERMS_EN =
+  static String CUSTOMER_REG_TERMS_EN =
       "https://api.bdkepler.com/agent-customer-acquisition-terms-and-conditions-en.html";
-  static String CUSOMER_REG_TERMS_BN =
+  static String CUSTOMER_REG_TERMS_BN =
       "https://api.bdkepler.com/agent-customer-acquisition-terms-and-conditions-bn.html";
 
   static String APP_DOMAIN = "https://api.bdkepler.com/";

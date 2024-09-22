@@ -9,10 +9,10 @@ import 'package:get/get.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 class QrCodeScreen extends StatelessWidget {
-  final String businessName;
-  final String phoneNumber;
+  final String? businessName;
+  final String? phoneNumber;
 
-  const QrCodeScreen(this.businessName, this.phoneNumber, {Key key})
+  const QrCodeScreen(this.businessName, this.phoneNumber, {Key? key})
       : super(key: key);
 
   @override
@@ -73,12 +73,11 @@ class QrCodeScreen extends StatelessWidget {
                   height: 60,
                 ),
                 Center(
-                  child: QrImage(
-                    data: phoneNumber,
-                    version: QrVersions.auto,
-                    size: getProportionateScreenHeight(250),
-                  ),
-                ),
+                    child: QrImageView(
+                  data: phoneNumber!,
+                  version: QrVersions.auto,
+                  size: getProportionateScreenHeight(250),
+                )),
               ],
             ),
           ),

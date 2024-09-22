@@ -1,16 +1,16 @@
 class NidInfoModel {
-  String nidNo;
-  String dob;
-  String applicantNameBen;
-  String applicantNameEng;
-  String fatherName;
-  String motherName;
-  String spouseName;
-  String address;
-  String idFrontImage;
-  String idBackImage;
-  String idFrontName;
-  String idBackName;
+  String? nidNo;
+  String? dob;
+  String? applicantNameBen;
+  String? applicantNameEng;
+  String? fatherName;
+  String? motherName;
+  String? spouseName;
+  String? address;
+  String? idFrontImage;
+  String? idBackImage;
+  String? idFrontName;
+  String? idBackName;
 
   NidInfoModel(
       {this.nidNo,

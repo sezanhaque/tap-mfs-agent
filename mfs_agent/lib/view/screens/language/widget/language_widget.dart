@@ -12,9 +12,9 @@ class LanguageWidget extends StatelessWidget {
   final LocalizationController localizationController;
   final int index;
   LanguageWidget(
-      {@required this.languageModel,
-      @required this.localizationController,
-      @required this.index});
+      {required this.languageModel,
+      required this.localizationController,
+      required this.index});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +23,7 @@ class LanguageWidget extends StatelessWidget {
         localizationController.setSelectIndex(index);
         localizationController.setLanguage(Locale(
           AppConstants
-              .languages[localizationController.selectedIndex].languageCode,
+              .languages[localizationController.selectedIndex].languageCode!,
           AppConstants
               .languages[localizationController.selectedIndex].countryCode,
         ));
@@ -36,7 +36,7 @@ class LanguageWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(10),
           boxShadow: [
             BoxShadow(
-                color: Colors.grey[Get.isDarkMode ? 800 : 200],
+                color: Colors.grey[Get.isDarkMode ? 800 : 200]!,
                 blurRadius: 5,
                 spreadRadius: 1)
           ],
@@ -50,17 +50,17 @@ class LanguageWidget extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(
-                      color: Theme.of(context).textTheme.bodyText1.color,
+                      color: Theme.of(context).textTheme.bodyLarge!.color!,
                       width: 1),
                 ),
                 alignment: Alignment.center,
-                child: Image.asset(languageModel.imageUrl,
+                child: Image.asset(languageModel.imageUrl!,
                     width: 36,
                     height: 36,
-                    color: Theme.of(context).textTheme.bodyText1.color),
+                    color: Theme.of(context).textTheme.bodyLarge!.color),
               ),
               SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-              Text(languageModel.languageName, style: robotoRegular),
+              Text(languageModel.languageName!, style: robotoRegular),
             ]),
           ),
           localizationController.selectedIndex == index

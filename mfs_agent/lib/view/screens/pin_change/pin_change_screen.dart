@@ -43,17 +43,16 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
     setState(() {});
   }
 
-  bool checkFieldHasError(formControlName) {
+  bool? checkFieldHasError(formControlName) {
     if (formKey.currentState != null &&
-        formKey.currentState.fields != null &&
-        formKey.currentState.fields.containsKey(formControlName)) {
-      return formKey?.currentState?.fields[formControlName]?.hasError;
+        formKey.currentState!.fields.containsKey(formControlName)) {
+      return formKey.currentState?.fields[formControlName]?.hasError;
     }
     print('here');
     return false;
   }
 
-  String pinValidator(val) {
+  String? pinValidator(val) {
     if (val.trim() == '') {
       return "required".tr;
     } else if (val.length != 4) {
@@ -63,8 +62,8 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
     }
   }
 
-  String newPinValidator(val) {
-    String result = pinValidator(val);
+  String? newPinValidator(val) {
+    String? result = pinValidator(val);
     if (result == null) {
       if (currentPinController.text.trim() != '' &&
           newPinController.text == currentPinController.text) {
@@ -97,14 +96,14 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
             children: [
               Padding(
                 padding: EdgeInsets.only(
-                    bottom: SizeConfig.screenHeight * FooterTextPadding),
+                    bottom: SizeConfig.screenHeight! * FooterTextPadding),
                 child: !pinController.isLoading
                     ? FooterButton(
                         title: 'next'.tr,
                         onPress: () {
                           setState(() {});
                           if (formKey.currentState != null &&
-                              formKey.currentState.validate()) {
+                              formKey.currentState!.validate()) {
                             pinController.pinUpdate(currentPinController.text,
                                 newPinController.text);
                           }

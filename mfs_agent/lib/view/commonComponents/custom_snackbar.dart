@@ -4,11 +4,11 @@ import 'package:agentapp/util/dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-void showCustomSnackBar(String message, {bool isError = true}) {
-  if (message == null || message.isBlank) message = " ";
+void showCustomSnackBar(String? message, {bool isError = true}) {
+  if (message == null || message.isBlank!) message = " ";
 
   Get.showSnackbar(
-    GetBar(
+    GetSnackBar(
       backgroundColor: isError ? Colors.red : Colors.green,
       message: message,
       duration: Duration(seconds: 3),
@@ -16,21 +16,21 @@ void showCustomSnackBar(String message, {bool isError = true}) {
       margin: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
       borderRadius: 10,
       isDismissible: true,
-      dismissDirection: SnackDismissDirection.HORIZONTAL,
+      dismissDirection: DismissDirection.horizontal,
     ),
   );
 }
 
 void showSnackBar(
-    {String title,
-    @required String message,
-    @required int type,
+    {String? title,
+    required String? message,
+    required int type,
     IconData icon = Icons.chevron_right,
     SnackPosition position = SnackPosition.BOTTOM,
-    Function onPressed}) {
+    Function? onPressed}) {
   var backgroundColor;
 
-  if (message == null || message.isBlank) message = " ";
+  if (message == null || message.isBlank!) message = " ";
 
   if (type == SnackbarType.Success.index) {
     backgroundColor = PrimaryColor;
@@ -42,7 +42,7 @@ void showSnackBar(
     backgroundColor = ErrorColor;
   }
 
-  Get.showSnackbar(GetBar(
+  Get.showSnackbar(GetSnackBar(
     title: title,
     message: message,
     backgroundColor: backgroundColor,
@@ -50,19 +50,18 @@ void showSnackBar(
     snackStyle: SnackStyle.FLOATING,
     borderRadius: 0,
     isDismissible: true,
-    dismissDirection: SnackDismissDirection.HORIZONTAL,
+    dismissDirection: DismissDirection.horizontal,
     snackPosition: position,
     mainButton: (onPressed != null)
         ? ElevatedButton(
-            onPressed: onPressed,
+            onPressed: onPressed as void Function()?,
             child: Icon(
               icon,
               color: backgroundColor,
               size: Dimensions.PADDING_SIZE_EXTRA_LARGE,
             ),
             style: ElevatedButton.styleFrom(
-              shape: CircleBorder(),
-              primary: Colors.white,
+              shape: CircleBorder(), backgroundColor: Colors.white,
             ))
         : null,
   ));

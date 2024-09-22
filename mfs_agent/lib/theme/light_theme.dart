@@ -5,11 +5,20 @@ ThemeData light = ThemeData(
   primaryColor: Color(0xFFEF7822),
   secondaryHeaderColor: Color(0xFF1ED7AA),
   disabledColor: Color(0xFFA0A4A8),
-  errorColor: Color(0xFFE84D4F),
   brightness: Brightness.light,
-  accentColor: Color(0xFFEF7822),
   hintColor: Color(0xFF9F9F9F),
   cardColor: Colors.white,
-  colorScheme: ColorScheme.light(primary: Color(0xFFEF7822)),
-  textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(primary: Color(0xFFEF7822))),
+  colorScheme: ColorScheme.light(
+    primary: Color(0xFFEF7822),
+    secondary: Color(0xFF1ED7AA),
+    error: Color(0xFFE84D4F), // errorColor is now inside colorScheme
+    onPrimary: Colors.white,
+    onSecondary: Colors.white,
+  ),
+  progressIndicatorTheme: ProgressIndicatorThemeData(
+    color: Color(0xFFEF7822), // Use primary color for CircularProgressIndicator
+  ),
+  textButtonTheme: TextButtonThemeData(
+    style: TextButton.styleFrom(foregroundColor: Color(0xFFEF7822)),
+  ),
 );

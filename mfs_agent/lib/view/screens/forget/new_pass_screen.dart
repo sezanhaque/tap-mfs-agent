@@ -16,9 +16,9 @@ class NewPassScreen extends StatelessWidget {
   final String number;
   final bool fromPasswordChange;
   NewPassScreen(
-      {@required this.resetToken,
-      @required this.number,
-      @required this.fromPasswordChange});
+      {required this.resetToken,
+      required this.number,
+      required this.fromPasswordChange});
 
   final TextEditingController _newPasswordController = TextEditingController();
   final TextEditingController _confirmPasswordController =
@@ -49,7 +49,7 @@ class NewPassScreen extends StatelessWidget {
                       color: Theme.of(context).cardColor,
                       boxShadow: [
                         BoxShadow(
-                            color: Colors.grey[Get.isDarkMode ? 800 : 200],
+                            color: Colors.grey[Get.isDarkMode ? 800 : 200]!,
                             spreadRadius: 1,
                             blurRadius: 5)
                       ],
@@ -103,7 +103,7 @@ class NewPassScreen extends StatelessWidget {
       showCustomSnackBar('password_does_not_matched'.tr);
     } else {
       if (fromPasswordChange) {
-        ProfileModel _user = Get.find<AuthController>().profileModel;
+        ProfileModel _user = Get.find<AuthController>().profileModel!;
         Get.find<AuthController>().changePassword(_user, _password);
       } else {
         Get.find<AuthController>()

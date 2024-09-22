@@ -1,18 +1,18 @@
 class REBPostpaidReceiptModel {
-  String organizationName;
-  String smsAccountNumber;
-  String location;
-  String billno;
-  String billMonth;
-  String billYear;
-  String billAmount;
-  String serviceCharge;
-  String totalPaidAmount;
-  String paymentDate;
-  String tapAccountNumber;
-  String transactionId;
-  String paidAmount;
-  String logo;
+  String? organizationName;
+  String? smsAccountNumber;
+  String? location;
+  String? billno;
+  String? billMonth;
+  String? billYear;
+  String? billAmount;
+  String? serviceCharge;
+  String? totalPaidAmount;
+  String? paymentDate;
+  String? tapAccountNumber;
+  String? transactionId;
+  String? paidAmount;
+  String? logo;
 
   REBPostpaidReceiptModel({
     this.organizationName,

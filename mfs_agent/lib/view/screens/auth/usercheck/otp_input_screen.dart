@@ -28,17 +28,17 @@ class OtpInputScreen extends StatefulWidget {
 class _OtpInputScreenState extends State<OtpInputScreen> {
   Color borderColor = Color(0xFFC2C2C2);
   bool isValid = false;
-  Timer _timer;
+  Timer? _timer;
   int start = AppConstants.CHECK_USER_OTP_TIMEOUT;
   bool isTimeOut = false;
   bool isSuccess = false;
-  SmsUserConsent smsUserConsent;
+  late SmsUserConsent smsUserConsent;
   TextEditingController ctrl1 = new TextEditingController();
   int remainingSeconds = 0;
 
   // Start timer
   void startTimer() {
-    if (_timer != null) _timer.cancel();
+    if (_timer != null) _timer!.cancel();
     remainingSeconds = start;
     _timer = new Timer.periodic(
       Duration(seconds: 1),
@@ -55,7 +55,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
         start--;
         remainingSeconds = start;
       } else {
-        _timer.cancel();
+        _timer!.cancel();
         isTimeOut = true;
         getErrorDialog();
       }
@@ -83,14 +83,17 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
     super.dispose();
     smsUserConsent.dispose();
     //ctrl1.dispose();
-    _timer.cancel();
+    _timer!.cancel();
   }
 
   void getErrorDialog() {
     Get.dialog(
-        WillPopScope(
-          onWillPop: () {
-            Get.back();
+        PopScope(
+          onPopInvokedWithResult: (didPop, result) => () async {
+            if (didPop) {
+              Get.back();
+              return;
+            }
           },
           child: AppDialog(
             // onClose: () {
@@ -161,7 +164,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
       print('phoneNumberListener');
       print(smsUserConsent.receivedSms);
     }, smsListener: () {
-      onMessage(smsUserConsent.receivedSms);
+      onMessage(smsUserConsent.receivedSms!);
     });
     registerOtpNumbers();
   }
@@ -197,7 +200,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
 
   onMessage(String message) async {
     try {
-      String formatOtp = filterOptCode(message);
+      String formatOtp = filterOptCode(message)!;
       ctrl1.text = formatOtp;
       UserStatusController userStatusController =
           Get.find<UserStatusController>();
@@ -208,7 +211,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
     }
   }
 
-  String filterOptCode(String message) {
+  String? filterOptCode(String message) {
     String pattern = "(|^)\\d{6}";
     RegExp regExp = new RegExp(pattern);
     if (regExp.hasMatch(message)) {
@@ -245,9 +248,12 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
       child: GetBuilder<UserStatusController>(builder: (userStatusController) {
         return Scaffold(
           resizeToAvoidBottomInset: true,
-          body: WillPopScope(
-            onWillPop: () {
-              Get.offAllNamed(RouteHelper.getPinInputRoute());
+          body: PopScope(
+            onPopInvokedWithResult: (didPop, result) => () async {
+              if (didPop) {
+                Get.offAllNamed(RouteHelper.getPinInputRoute());
+                return;
+              }
             },
             child: Container(
               child: Padding(
@@ -294,9 +300,9 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                           pinTheme: PinTheme(
                             shape: PinCodeFieldShape.box,
                             borderRadius: BorderRadius.circular(10),
-                            fieldHeight: SizeConfig.screenHeight * 0.07,
+                            fieldHeight: SizeConfig.screenHeight! * 0.07,
                             fieldWidth:
-                                (SizeConfig.screenWidth - (40 + 150)) / 4,
+                                (SizeConfig.screenWidth! - (40 + 150)) / 4,
                             activeColor: Colors.grey.withOpacity(.5),
                             selectedColor: PrimaryColor,
                             inactiveColor: Colors.grey.withOpacity(.5),
@@ -363,16 +369,13 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                     ),
                     Padding(
                       padding: EdgeInsets.only(
-                          bottom: SizeConfig.screenHeight * FooterTextPadding),
+                          bottom: SizeConfig.screenHeight! * FooterTextPadding),
                       child: !userStatusController.isLoading
                           ? checkFieldsDisabled()
                               ? FooterButton(
                                   title: 'next'.tr,
                                   onPress:
-                                      userStatusController.otp.value != null &&
-                                              userStatusController
-                                                      .otp.value.length ==
-                                                  6
+                                      userStatusController.otp.value.length == 6
                                           ? () {
                                               onOtpSubmit();
                                             }

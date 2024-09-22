@@ -3,11 +3,11 @@ import 'package:agentapp/helper/ui_utils.dart';
 import 'package:flutter/material.dart';
 
 class ShadowedCounterField extends StatefulWidget {
-  String titleText;
-  Function onChange;
-  int value;
-  int maxValue;
-  int minValue;
+  String? titleText;
+  Function? onChange;
+  int? value;
+  int? maxValue;
+  int? minValue;
 
   ShadowedCounterField({
     this.titleText,
@@ -15,10 +15,10 @@ class ShadowedCounterField extends StatefulWidget {
     this.value,
     this.maxValue,
     this.minValue,
-    Key key,
+    Key? key,
   }) : super(key: key) {
     if (this.value != null) {
-      if (this.minValue != null && this.value < this.minValue) {
+      if (this.minValue != null && this.value! < this.minValue!) {
         this.value = this.minValue;
       }
     } else {
@@ -36,19 +36,19 @@ class ShadowedCounterField extends StatefulWidget {
 class _ShadowedCounterFieldState extends State<ShadowedCounterField> {
   onCountUpdate(bool isAdd) {
     if (isAdd) {
-      if (widget.maxValue != null && widget.value + 1 <= widget.maxValue) {
-        widget.value = widget.value + 1;
+      if (widget.maxValue != null && widget.value! + 1 <= widget.maxValue!) {
+        widget.value = widget.value! + 1;
       } else if (widget.maxValue == null) {
-        widget.value = widget.value + 1;
+        widget.value = widget.value! + 1;
       }
     } else if (!isAdd) {
-      if (widget.minValue != null && widget.value - 1 >= widget.minValue) {
-        widget.value = widget.value - 1;
+      if (widget.minValue != null && widget.value! - 1 >= widget.minValue!) {
+        widget.value = widget.value! - 1;
       } else if (widget.minValue == null) {
-        widget.value = widget.value - 1;
+        widget.value = widget.value! - 1;
       }
     }
-    if (widget.onChange != null) widget.onChange(widget.value);
+    if (widget.onChange != null) widget.onChange!(widget.value);
     setState(() {});
   }
 
@@ -70,7 +70,7 @@ class _ShadowedCounterFieldState extends State<ShadowedCounterField> {
                 children: [
                   Expanded(
                       child: Text(
-                    widget.titleText,
+                    widget.titleText!,
                     style: TextStyle(color: SubTextColor),
                   )),
                   GestureDetector(

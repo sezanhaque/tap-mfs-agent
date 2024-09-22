@@ -1,3 +1,4 @@
+import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:flutter/material.dart';
 
@@ -71,7 +72,8 @@ const BorderRadius BorderRadiusSmall = BorderRadius.all(Radius.circular(8));
 const BorderRadius BorderRadiusExtraSmall =
     BorderRadius.all(Radius.circular(4));
 
-Widget IconCircular({String iconPath, double height = 50, double width = 50}) =>
+Widget IconCircular(
+        {required String iconPath, double height = 50, double width = 50}) =>
     Container(
       height: height,
       width: width,
@@ -109,3 +111,11 @@ Widget inputShadowBox({color, child}) => Container(
 
 /// * Use this enum on Snackbar / Toasts / Notification /Message Box
 enum SnackbarType { Success, Information, Warning, Failed }
+
+/// Widget to render blank grid card
+Widget blackGridCard() {
+  return Container(
+    width: (SizeConfig.screenWidth! - 60) / 3,
+    height: (SizeConfig.screenWidth! - 60) / 3.6,
+  );
+}

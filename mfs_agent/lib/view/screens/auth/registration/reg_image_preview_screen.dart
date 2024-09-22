@@ -14,12 +14,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class RegistrationImagePreviewScreen extends StatelessWidget {
-  final String imageType;
-  String pageTitle;
-  String imagePath;
+  final String? imageType;
+  String? pageTitle;
+  late String imagePath;
 
   RegistrationImagePreviewScreen({
-    @required this.imageType,
+    required this.imageType,
   });
 
   @override
@@ -51,7 +51,7 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                       Padding(
                         padding: EdgeInsets.only(
                             bottom:
-                                SizeConfig.screenHeight * FooterTextPadding),
+                                SizeConfig.screenHeight! * FooterTextPadding),
                         child: FooterButton(
                           title: 'use_this_photo'.tr,
                           onPress: () async {
@@ -95,7 +95,7 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                       Padding(
                         padding: EdgeInsets.only(
                             bottom:
-                                SizeConfig.screenHeight * FooterTextPadding),
+                                SizeConfig.screenHeight! * FooterTextPadding),
                         child: FooterButton(
                           textColor: PrimaryColor,
                           color: Colors.black,
@@ -112,10 +112,12 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                 : SizedBox(
                     height: 30,
                   ),
-            body: WillPopScope(
-              onWillPop: () async {
-                onBackPressed();
-                return false;
+            body: PopScope(
+              onPopInvokedWithResult: (didPop, result) => () async {
+                if (didPop) {
+                  onBackPressed();
+                  return;
+                }
               },
               child: !regController.isLoading
                   ? SingleChildScrollView(
@@ -159,15 +161,15 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                               Container(
                                 height: AppConstants.REG_IMAGE_TYPE_SELFIE ==
                                         imageType
-                                    ? SizeConfig.screenWidth - 160
+                                    ? SizeConfig.screenWidth! - 160
                                     : AppConstants.REG_IMAGE_TYPE_SHOP ==
                                             imageType
-                                        ? (SizeConfig.screenWidth - 100) * .75
-                                        : (SizeConfig.screenWidth - 100) * .70,
+                                        ? (SizeConfig.screenWidth! - 100) * .75
+                                        : (SizeConfig.screenWidth! - 100) * .70,
                                 width: AppConstants.REG_IMAGE_TYPE_SELFIE ==
                                         imageType
-                                    ? SizeConfig.screenWidth - 160
-                                    : SizeConfig.screenWidth - 100,
+                                    ? SizeConfig.screenWidth! - 160
+                                    : SizeConfig.screenWidth! - 100,
                                 decoration: BoxDecoration(
                                   border: Border.all(color: Colors.white),
                                   //color: Colors.red,

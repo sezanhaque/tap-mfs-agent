@@ -4,18 +4,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 
 class ShadowedDropDownField extends StatefulWidget {
-  List<DropdownMenuItem<String>> list;
-  String hintText;
-  Function onChange;
-  TextEditingController ctrl;
-  FocusNode focusNode;
+  List<DropdownMenuItem<String>>? list;
+  String? hintText;
+  Function? onChange;
+  TextEditingController? ctrl;
+  FocusNode? focusNode;
   TextInputType keyboardType;
-  bool isError;
+  bool? isError;
   double width;
-  String value;
-  Function validator;
-  String formControlName;
-  Widget icon;
+  String? value;
+  Function? validator;
+  String? formControlName;
+  Widget? icon;
 
   ShadowedDropDownField({
     this.value,
@@ -30,7 +30,7 @@ class ShadowedDropDownField extends StatefulWidget {
     this.formControlName,
     this.validator,
     this.icon,
-    Key key,
+    Key? key,
   }) : super(key: key);
 
   @override
@@ -46,7 +46,7 @@ class _ShadowedDropDownFieldState extends State<ShadowedDropDownField> {
         children: [
           inputShadowBox(),
           FormBuilderDropdown(
-            name: widget.formControlName,
+            name: widget.formControlName!,
             // itemHeight: 200,
             initialValue: widget.value,
             //keyboardAppearance: Brightness.dark,
@@ -67,9 +67,9 @@ class _ShadowedDropDownFieldState extends State<ShadowedDropDownField> {
               focusedErrorBorder: TextFieldInputBorder(color: ErrorColor),
               errorBorder: TextFieldInputBorder(color: ErrorColor),
             ),
-            onChanged: widget.onChange,
-            items: widget.list,
-            validator: widget.validator,
+            onChanged: widget.onChange as void Function(String?)?,
+            items: widget.list!,
+            validator: widget.validator as String? Function(String?)?,
           ),
         ],
       ),

@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class Offer extends StatefulWidget {
-  const Offer({Key key}) : super(key: key);
+  const Offer({Key? key}) : super(key: key);
 
   @override
   _OfferState createState() => _OfferState();
@@ -75,7 +75,7 @@ class _OfferState extends State<Offer> {
 
 class OfferUnit extends StatelessWidget {
   const OfferUnit({
-    Key key,
+    Key? key,
   }) : super(key: key);
 
   @override

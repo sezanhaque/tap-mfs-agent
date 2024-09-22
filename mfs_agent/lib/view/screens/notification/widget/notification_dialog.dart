@@ -8,7 +8,7 @@ import 'package:get/get.dart';
 
 class NotificationDialog extends StatelessWidget {
   final NotificationModel notificationModel;
-  NotificationDialog({@required this.notificationModel});
+  NotificationDialog({required this.notificationModel});
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +40,7 @@ class NotificationDialog extends StatelessWidget {
                 child: FadeInImage.assetNetwork(
                   placeholder: ImageConstants.placeholder,
                   image:
-                      '${Get.find<SplashController>().configModel.baseUrls.notificationImageUrl}/${notificationModel.image}',
+                      '${Get.find<SplashController>().configModel!.baseUrls!.notificationImageUrl}/${notificationModel.image}',
                   height: 150,
                   width: MediaQuery.of(context).size.width,
                   fit: BoxFit.cover,
@@ -58,7 +58,7 @@ class NotificationDialog extends StatelessWidget {
               padding: EdgeInsets.symmetric(
                   horizontal: Dimensions.PADDING_SIZE_LARGE),
               child: Text(
-                notificationModel.title,
+                notificationModel.title!,
                 textAlign: TextAlign.center,
                 style: robotoMedium.copyWith(
                     color: Theme.of(context).primaryColor,
@@ -68,7 +68,7 @@ class NotificationDialog extends StatelessWidget {
             Padding(
               padding: EdgeInsets.fromLTRB(20, 10, 20, 20),
               child: Text(
-                notificationModel.description,
+                notificationModel.description!,
                 textAlign: TextAlign.center,
                 style: robotoRegular.copyWith(
                     color: Theme.of(context).disabledColor),

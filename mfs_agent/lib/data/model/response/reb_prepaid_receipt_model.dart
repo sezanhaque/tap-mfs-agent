@@ -1,13 +1,13 @@
 class REBPrepaidReceiptModel {
-  String organizationName;
-  String meterNumber;
-  String customerName;
-  String billAmount;
-  String paymentDate;
-  String tapAccountNumber;
-  String transactionId;
-  String token;
-  String sequenceNumber;
+  String? organizationName;
+  String? meterNumber;
+  String? customerName;
+  String? billAmount;
+  String? paymentDate;
+  String? tapAccountNumber;
+  String? transactionId;
+  String? token;
+  String? sequenceNumber;
 
   REBPrepaidReceiptModel({
     this.organizationName,

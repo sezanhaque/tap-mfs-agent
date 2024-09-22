@@ -1,29 +1,29 @@
 class OrderModel {
-  int id;
-  int userId;
-  double orderAmount;
-  double couponDiscountAmount;
-  String paymentStatus;
-  String orderStatus;
-  double totalTaxAmount;
-  String paymentMethod;
-  String transactionReference;
-  int deliveryAddressId;
-  int deliveryManId;
-  String orderType;
-  int restaurantId;
-  String createdAt;
-  String updatedAt;
-  double deliveryCharge;
-  String scheduleAt;
-  String restaurantName;
-  String restaurantAddress;
-  String restaurantLat;
-  String restaurantLng;
-  String restaurantLogo;
-  String restaurantPhone;
-  DeliveryAddress deliveryAddress;
-  Customer customer;
+  int? id;
+  int? userId;
+  double? orderAmount;
+  double? couponDiscountAmount;
+  String? paymentStatus;
+  String? orderStatus;
+  double? totalTaxAmount;
+  String? paymentMethod;
+  String? transactionReference;
+  int? deliveryAddressId;
+  int? deliveryManId;
+  String? orderType;
+  int? restaurantId;
+  String? createdAt;
+  String? updatedAt;
+  double? deliveryCharge;
+  String? scheduleAt;
+  String? restaurantName;
+  String? restaurantAddress;
+  String? restaurantLat;
+  String? restaurantLng;
+  String? restaurantLogo;
+  String? restaurantPhone;
+  DeliveryAddress? deliveryAddress;
+  Customer? customer;
 
   OrderModel(
       {this.id,
@@ -110,27 +110,27 @@ class OrderModel {
     data['restaurant_logo'] = this.restaurantLogo;
     data['restaurant_phone'] = this.restaurantPhone;
     if (this.deliveryAddress != null) {
-      data['delivery_address'] = this.deliveryAddress.toJson();
+      data['delivery_address'] = this.deliveryAddress!.toJson();
     }
     if (this.customer != null) {
-      data['customer'] = this.customer.toJson();
+      data['customer'] = this.customer!.toJson();
     }
     return data;
   }
 }
 
 class DeliveryAddress {
-  int id;
-  String addressType;
-  String contactPersonNumber;
-  String address;
-  String latitude;
-  String longitude;
-  int userId;
-  String contactPersonName;
-  String createdAt;
-  String updatedAt;
-  int zoneId;
+  int? id;
+  String? addressType;
+  String? contactPersonNumber;
+  String? address;
+  String? latitude;
+  String? longitude;
+  int? userId;
+  String? contactPersonName;
+  String? createdAt;
+  String? updatedAt;
+  int? zoneId;
 
   DeliveryAddress(
       {this.id,
@@ -177,15 +177,15 @@ class DeliveryAddress {
 }
 
 class Customer {
-  int id;
-  String fName;
-  String lName;
-  String phone;
-  String email;
-  String image;
-  String createdAt;
-  String updatedAt;
-  String cmFirebaseToken;
+  int? id;
+  String? fName;
+  String? lName;
+  String? phone;
+  String? email;
+  String? image;
+  String? createdAt;
+  String? updatedAt;
+  String? cmFirebaseToken;
 
   Customer(
       {this.id,

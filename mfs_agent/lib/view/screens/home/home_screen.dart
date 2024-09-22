@@ -1,20 +1,16 @@
 import 'package:agentapp/controller/home_controller.dart';
-import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_controller.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:agentapp/view/screens/home/side_menu.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:pdf/widgets.dart' as pw;
 // class HomeScreen extends StatefulWidget {
 //   const HomeScreen({Key key}) : super(key: key);
 
@@ -37,6 +33,7 @@ class HomeScreen extends StatelessWidget {
         builder: (homeController) {
           return Scaffold(
             appBar: AppBar(
+              shadowColor: Colors.grey,
               backgroundColor: Colors.white,
               elevation: 3,
               toolbarHeight: 60,
@@ -46,7 +43,7 @@ class HomeScreen extends StatelessWidget {
                   height: getProportionateScreenHeight(70),
                   width: getProportionateScreenHeight(60),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    // color: Colors.white,
                     borderRadius: BorderRadius.all(Radius.circular(10)),
                     image: DecorationImage(
                       image: AssetImage(ImageConstants.logo_tap),
@@ -265,9 +262,9 @@ class HomeScreen extends StatelessWidget {
                               // );
                             },
                             child: GridCardUnit(
-                              cardWidth: (SizeConfig.screenWidth - 97) / 2,
+                              cardWidth: (SizeConfig.screenWidth! - 97) / 2,
                               cardHeight:
-                                  ((SizeConfig.screenWidth - 97) / 2) / 1.2,
+                                  ((SizeConfig.screenWidth! - 97) / 2) / 1.2,
                               color: GridColor1,
                               cardBodyImgPath: ImageConstants.customer_reg,
                               cardBodyText: 'customer_registration'.tr,
@@ -277,11 +274,17 @@ class HomeScreen extends StatelessWidget {
                             onTap: () {
                               Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
                                   TrnsType.CashIn.index));
+
+                              // Get.toNamed(
+                              //   RouteHelper.getCustomerRegNidCameraRoute(
+                              //     AppConstants.REG_IMAGE_TYPE_NID_FRONT,
+                              //   ),
+                              // );
                             },
                             child: GridCardUnit(
-                              cardWidth: (SizeConfig.screenWidth - 97) / 2,
+                              cardWidth: (SizeConfig.screenWidth! - 97) / 2,
                               cardHeight:
-                                  ((SizeConfig.screenWidth - 97) / 2) / 1.2,
+                                  ((SizeConfig.screenWidth! - 97) / 2) / 1.2,
                               color: GridColor2,
                               cardBodyImgPath: ImageConstants.cashin,
                               cardBodyText: 'cash_in'.tr,
@@ -305,9 +308,9 @@ class HomeScreen extends StatelessWidget {
                               );
                             },
                             child: GridCardUnit(
-                              cardWidth: (SizeConfig.screenWidth - 97) / 2,
+                              cardWidth: (SizeConfig.screenWidth! - 97) / 2,
                               cardHeight:
-                                  ((SizeConfig.screenWidth - 97) / 2) / 1.2,
+                                  ((SizeConfig.screenWidth! - 97) / 2) / 1.2,
                               color: GridColor3,
                               cardBodyImgPath: ImageConstants.b2b,
                               cardBodyText: 'b2b'.tr,
@@ -319,9 +322,9 @@ class HomeScreen extends StatelessWidget {
                                   RouteHelper.getBillpayMainScreeenRoute());
                             },
                             child: GridCardUnit(
-                              cardWidth: (SizeConfig.screenWidth - 97) / 2,
+                              cardWidth: (SizeConfig.screenWidth! - 97) / 2,
                               cardHeight:
-                                  ((SizeConfig.screenWidth - 97) / 2) / 1.2,
+                                  ((SizeConfig.screenWidth! - 97) / 2) / 1.2,
                               color: GridColor4,
                               cardBodyImgPath: ImageConstants.bill_pay,
                               cardBodyText: 'bill_pay'.tr,
@@ -346,9 +349,9 @@ class HomeScreen extends StatelessWidget {
                                   RouteHelper.getfeesMainScreeenRoute());
                             },
                             child: GridCardUnit(
-                              cardWidth: (SizeConfig.screenWidth - 97) / 2,
+                              cardWidth: (SizeConfig.screenWidth! - 97) / 2,
                               cardHeight:
-                                  ((SizeConfig.screenWidth - 97) / 2) / 1.2,
+                                  ((SizeConfig.screenWidth! - 97) / 2) / 1.2,
                               color: GridColor4,
                               cardBodyImgPath: ImageConstants.bill_pay,
                               cardBodyText: 'fees'.tr,
@@ -381,9 +384,9 @@ class HomeScreen extends StatelessWidget {
                               //     });
                             },
                             child: GridCardUnit(
-                              cardWidth: (SizeConfig.screenWidth - 97) / 2,
+                              cardWidth: (SizeConfig.screenWidth! - 97) / 2,
                               cardHeight:
-                                  ((SizeConfig.screenWidth - 97) / 2) / 1.2,
+                                  ((SizeConfig.screenWidth! - 97) / 2) / 1.2,
                               color: GridColor2,
                               cardBodyImgPath: ImageConstants.merchant_payment,
                               cardBodyText: 'b2b_collection'.tr,
@@ -442,13 +445,13 @@ class HomeScreen extends StatelessWidget {
 }
 
 class SmallerGridUnit extends StatelessWidget {
-  final String text;
-  final Color color;
-  final String path;
-  final Function onTap;
+  final String? text;
+  final Color? color;
+  final String? path;
+  final Function? onTap;
 
   const SmallerGridUnit({
-    Key key,
+    Key? key,
     this.color,
     this.path,
     this.text,
@@ -461,8 +464,8 @@ class SmallerGridUnit extends StatelessWidget {
       child: Column(
         children: [
           Container(
-            height: (SizeConfig.screenWidth - 100) / 3 - 20,
-            width: (SizeConfig.screenWidth - 100) / 3,
+            height: (SizeConfig.screenWidth! - 100) / 3 - 20,
+            width: (SizeConfig.screenWidth! - 100) / 3,
             decoration: BoxDecoration(
               color: color,
               borderRadius: BorderRadius.all(Radius.circular(10)),
@@ -478,7 +481,7 @@ class SmallerGridUnit extends StatelessWidget {
                     color: Colors.white,
                     shape: BoxShape.circle,
                     image: DecorationImage(
-                        image: AssetImage(path), fit: BoxFit.scaleDown),
+                        image: AssetImage(path!), fit: BoxFit.scaleDown),
                   ),
                 ),
               ],
@@ -494,24 +497,24 @@ class SmallerGridUnit extends StatelessWidget {
           ),
         ],
       ),
-      onTap: onTap,
+      onTap: onTap as void Function()?,
     );
   }
 }
 
 class GridRow extends StatelessWidget {
-  final String text1;
-  final String text2;
-  final Color color1;
-  final Color color2;
-  final String path1;
-  final String path2;
+  final String? text1;
+  final String? text2;
+  final Color? color1;
+  final Color? color2;
+  final String? path1;
+  final String? path2;
 
-  final Function onTap1;
-  final Function onTap2;
+  final Function? onTap1;
+  final Function? onTap2;
 
   const GridRow({
-    Key key,
+    Key? key,
     this.color1,
     this.color2,
     this.text1,
@@ -530,8 +533,8 @@ class GridRow extends StatelessWidget {
       children: [
         GestureDetector(
           child: Container(
-            height: (SizeConfig.screenWidth - 90) / 2 - 20,
-            width: (SizeConfig.screenWidth - 90) / 2,
+            height: (SizeConfig.screenWidth! - 90) / 2 - 20,
+            width: (SizeConfig.screenWidth! - 90) / 2,
             decoration: BoxDecoration(
               color: color1,
               borderRadius: BorderRadius.all(Radius.circular(10)),
@@ -547,7 +550,7 @@ class GridRow extends StatelessWidget {
                     color: Colors.white,
                     shape: BoxShape.circle,
                     image: DecorationImage(
-                        image: AssetImage(path1), fit: BoxFit.scaleDown),
+                        image: AssetImage(path1!), fit: BoxFit.scaleDown),
                   ),
                 ),
                 SizedBox(
@@ -564,12 +567,12 @@ class GridRow extends StatelessWidget {
               ],
             ),
           ),
-          onTap: onTap1,
+          onTap: onTap1 as void Function()?,
         ),
         GestureDetector(
           child: Container(
-            height: (SizeConfig.screenWidth - 90) / 2 - 20,
-            width: (SizeConfig.screenWidth - 90) / 2,
+            height: (SizeConfig.screenWidth! - 90) / 2 - 20,
+            width: (SizeConfig.screenWidth! - 90) / 2,
             decoration: BoxDecoration(
               color: color2,
               borderRadius: BorderRadius.all(Radius.circular(10)),
@@ -585,7 +588,7 @@ class GridRow extends StatelessWidget {
                     color: Colors.white,
                     shape: BoxShape.circle,
                     image: DecorationImage(
-                        image: AssetImage(path2), fit: BoxFit.scaleDown),
+                        image: AssetImage(path2!), fit: BoxFit.scaleDown),
                   ),
                 ),
                 SizedBox(
@@ -600,7 +603,7 @@ class GridRow extends StatelessWidget {
               ],
             ),
           ),
-          onTap: onTap2,
+          onTap: onTap2 as void Function()?,
         ),
       ],
     );

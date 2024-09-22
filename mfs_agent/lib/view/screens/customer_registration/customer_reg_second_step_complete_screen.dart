@@ -12,7 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CustomerRegSecondStepCompleteScreen extends StatelessWidget {
-  CustomerRegSecondStepCompleteScreen({Key key}) : super(key: key);
+  CustomerRegSecondStepCompleteScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -47,9 +47,11 @@ class CustomerRegSecondStepCompleteScreen extends StatelessWidget {
                 ),
               ],
             ),
-            body: WillPopScope(
-              onWillPop: () async {
-                return false;
+            body: PopScope(
+              onPopInvokedWithResult: (didPop, result) => () async {
+                if (didPop) {
+                  return;
+                }
               },
               child: SingleChildScrollView(
                 child: Container(

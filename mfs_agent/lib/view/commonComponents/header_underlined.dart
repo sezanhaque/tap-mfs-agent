@@ -4,7 +4,7 @@ import 'package:agentapp/util/dimensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-Widget HeaderUnderlined({title, textColor = SubTextColor}) => Column(
+Widget HeaderUnderlined({required title, textColor = SubTextColor}) => Column(
       children: [
         Container(
           alignment: Alignment(-1, 0),

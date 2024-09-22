@@ -1,15 +1,15 @@
 class RegOtherInfo {
-  String shopName = "";
-  String shopType = "";
-  String shopAddress = "";
-  String division = "";
-  String district = "";
-  String upazilla = "";
-  String unionName = "";
-  String contactNumber = "";
-  String tradeLicenceNumber = "";
-  String tinNumber = "";
-  String email = "";
+  String? shopName = "";
+  String? shopType = "";
+  String? shopAddress = "";
+  String? division = "";
+  String? district = "";
+  String? upazilla = "";
+  String? unionName = "";
+  String? contactNumber = "";
+  String? tradeLicenceNumber = "";
+  String? tinNumber = "";
+  String? email = "";
 
   RegOtherInfo({
     this.shopName,

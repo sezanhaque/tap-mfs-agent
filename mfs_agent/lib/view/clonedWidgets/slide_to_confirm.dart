@@ -14,7 +14,7 @@ class ConfirmationSlider extends StatefulWidget {
 
   /// The color of the background of the slider when it has been slide to the end. By giving a value here, the background color
   /// will gradually change from backgroundColor to backgroundColorEnd when the user slides. Is not used by default.
-  final Color backgroundColorEnd;
+  final Color? backgroundColorEnd;
 
   /// The color of the moving element of the slider. Defaults to Colors.blueAccent.
   final Color foregroundColor;
@@ -26,35 +26,35 @@ class ConfirmationSlider extends StatefulWidget {
   final Widget sliderButtonContent;
 
   /// The shadow below the slider. Defaults to BoxShadow(color: Colors.black38, offset: Offset(0, 2),blurRadius: 2,spreadRadius: 0,).
-  final BoxShadow shadow;
+  final BoxShadow? shadow;
 
   /// The text showed below the foreground. Used to specify the functionality to the user. Defaults to "Slide to confirm".
   final String text;
 
   /// The style of the text. Defaults to TextStyle(color: Colors.black26, fontWeight: FontWeight.bold,).
-  final TextStyle textStyle;
+  final TextStyle? textStyle;
 
   /// The callback when slider is completed. This is the only required field.
   final VoidCallback onConfirmation;
 
   /// The callback when slider is pressed.
-  final VoidCallback onTapDown;
+  final VoidCallback? onTapDown;
 
   /// The callback when slider is release.
-  final VoidCallback onTapUp;
+  final VoidCallback? onTapUp;
 
   /// The shape of the moving element of the slider. Defaults to a circular border radius
-  final BorderRadius foregroundShape;
+  final BorderRadius? foregroundShape;
 
   /// The shape of the background of the slider. Defaults to a circular border radius
-  final BorderRadius backgroundShape;
+  final BorderRadius? backgroundShape;
 
   /// Stick the slider to the end
   final bool stickToEnd;
   final bool disabled;
 
   const ConfirmationSlider({
-    Key key,
+    Key? key,
     this.height = 70,
     this.width = 300,
     this.backgroundColor = Colors.white,
@@ -70,7 +70,7 @@ class ConfirmationSlider extends StatefulWidget {
     ),
     this.text = "Slide to confirm",
     this.textStyle,
-    @required this.onConfirmation,
+    required this.onConfirmation,
     this.onTapDown,
     this.onTapUp,
     this.foregroundShape,
@@ -149,7 +149,7 @@ class ConfirmationSliderState extends State<ConfirmationSlider> {
 
   @override
   Widget build(BuildContext context) {
-    BoxShadow shadow;
+    BoxShadow? shadow;
     if (widget.shadow == null) {
       shadow = BoxShadow(
         color: Colors.black38,
@@ -161,7 +161,7 @@ class ConfirmationSliderState extends State<ConfirmationSlider> {
       shadow = widget.shadow;
     }
 
-    TextStyle style;
+    TextStyle? style;
     if (widget.textStyle == null) {
       style =
           TextStyle(color: PrimaryColor, fontSize: Dimensions.FONT_SIZE_LARGE);
@@ -179,7 +179,7 @@ class ConfirmationSliderState extends State<ConfirmationSlider> {
         borderRadius: widget.backgroundShape ??
             BorderRadius.all(Radius.circular(widget.height)),
         color: widget.backgroundColor,
-        boxShadow: <BoxShadow>[shadow],
+        boxShadow: <BoxShadow>[shadow!],
       ),
       child: Stack(
         children: <Widget>[
@@ -189,7 +189,7 @@ class ConfirmationSliderState extends State<ConfirmationSlider> {
               child: Text(
                 widget.text,
                 style: widget.disabled
-                    ? style.copyWith(color: SubTextColor)
+                    ? style!.copyWith(color: SubTextColor)
                     : style,
               ),
             ),
@@ -244,14 +244,14 @@ class ConfirmationSliderState extends State<ConfirmationSlider> {
                   )
                 : GestureDetector(
                     onTapDown: (_) =>
-                        widget.onTapDown != null ? widget.onTapDown() : null,
+                        widget.onTapDown != null ? widget.onTapDown!() : null,
                     onTapUp: (_) =>
-                        widget.onTapUp != null ? widget.onTapUp() : null,
+                        widget.onTapUp != null ? widget.onTapUp!() : null,
                     onPanUpdate: (details) {
                       updatePosition(details);
                     },
                     onPanEnd: (details) {
-                      if (widget.onTapUp != null) widget.onTapUp();
+                      if (widget.onTapUp != null) widget.onTapUp!();
                       sliderReleased(details);
                     },
                     child: Container(

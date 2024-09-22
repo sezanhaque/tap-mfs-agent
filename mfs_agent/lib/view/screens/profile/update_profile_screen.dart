@@ -34,10 +34,10 @@ class UpdateProfileScreen extends StatelessWidget {
       backgroundColor: Theme.of(context).cardColor,
       body: GetBuilder<AuthController>(builder: (authController) {
         if (authController.profileModel != null) {
-          _firstNameController.text = authController.profileModel.fName ?? '';
-          _lastNameController.text = authController.profileModel.lName ?? '';
-          _phoneController.text = authController.profileModel.phone ?? '';
-          _emailController.text = authController.profileModel.email ?? '';
+          _firstNameController.text = authController.profileModel!.fName ?? '';
+          _lastNameController.text = authController.profileModel!.lName ?? '';
+          _phoneController.text = authController.profileModel!.phone ?? '';
+          _emailController.text = authController.profileModel!.email ?? '';
         }
 
         return authController.profileModel != null
@@ -49,13 +49,13 @@ class UpdateProfileScreen extends StatelessWidget {
                       child: authController.pickedFile != null
                           ? GetPlatform.isWeb
                               ? Image.network(
-                                  authController.pickedFile.path,
+                                  authController.pickedFile!.path,
                                   width: 80,
                                   height: 80,
                                   fit: BoxFit.cover,
                                 )
                               : Image.file(
-                                  File(authController.pickedFile.path),
+                                  File(authController.pickedFile!.path),
                                   width: 80,
                                   height: 80,
                                   fit: BoxFit.cover,
@@ -63,7 +63,7 @@ class UpdateProfileScreen extends StatelessWidget {
                           : FadeInImage.assetNetwork(
                               placeholder: ImageConstants.placeholder,
                               image:
-                                  '${Get.find<SplashController>().configModel.baseUrls.deliveryManImageUrl}/${authController.profileModel.image}',
+                                  '${Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl}/${authController.profileModel!.image}',
                               height: 80,
                               width: 80,
                               fit: BoxFit.cover,
@@ -199,10 +199,10 @@ class UpdateProfileScreen extends StatelessWidget {
     String _lastName = _lastNameController.text.trim();
     String _email = _emailController.text.trim();
     String _phoneNumber = _phoneController.text.trim();
-    if (authController.profileModel.fName == _firstName &&
-        authController.profileModel.lName == _lastName &&
-        authController.profileModel.phone == _phoneNumber &&
-        authController.profileModel.email == _emailController.text &&
+    if (authController.profileModel!.fName == _firstName &&
+        authController.profileModel!.lName == _lastName &&
+        authController.profileModel!.phone == _phoneNumber &&
+        authController.profileModel!.email == _emailController.text &&
         authController.pickedFile == null) {
       showCustomSnackBar('change_something_to_update'.tr);
     } else if (_firstName.isEmpty) {

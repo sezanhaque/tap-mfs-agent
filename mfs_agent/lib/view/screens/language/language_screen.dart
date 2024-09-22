@@ -14,7 +14,7 @@ import 'package:get/get.dart';
 class LanguageScreen extends StatelessWidget {
   final bool fromSettings;
 
-  LanguageScreen({@required this.fromSettings});
+  LanguageScreen({required this.fromSettings});
 
   @override
   Widget build(BuildContext context) {
@@ -77,7 +77,7 @@ class LanguageScreen extends StatelessWidget {
                     localizationController.selectedIndex != -1) {
                   localizationController.setLanguage(Locale(
                     AppConstants.languages[localizationController.selectedIndex]
-                        .languageCode,
+                        .languageCode!,
                     AppConstants.languages[localizationController.selectedIndex]
                         .countryCode,
                   ));

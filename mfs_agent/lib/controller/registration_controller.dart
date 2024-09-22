@@ -13,9 +13,9 @@ import 'package:http/http.dart' as http;
 
 class RegistrationController extends GetxController implements GetxService {
   final RegistrationRepo regRepo;
-  List<CameraDescription> cameras;
+  List<CameraDescription>? cameras;
 
-  RegistrationController({@required this.regRepo});
+  RegistrationController({required this.regRepo});
 
   bool _isLoading = false;
 
@@ -33,15 +33,15 @@ class RegistrationController extends GetxController implements GetxService {
   var otpReferenceId = "";
 
   bool agreedToTerms = false;
-  bool isExistingUser;
+  bool? isExistingUser;
 
   var isCameraInProcess = false.obs;
-  File nidFrontImageFile;
-  File nidBackImageFile;
-  File selfieImageFile;
-  File tradeLicenseImageFile;
-  File tinImageFile;
-  File shopImageFile;
+  late File nidFrontImageFile;
+  late File nidBackImageFile;
+  late File selfieImageFile;
+  late File tradeLicenseImageFile;
+  late File tinImageFile;
+  late File shopImageFile;
 
   var isTlSelectedFromGallery = false.obs;
   var isTlSelectedFromCamera = false.obs;
@@ -50,7 +50,7 @@ class RegistrationController extends GetxController implements GetxService {
   var isShopSelectedFromGallery = false.obs;
   var isShopSelectedFromCamera = false.obs;
 
-  NidInfoModel nidInfoModel;
+  NidInfoModel? nidInfoModel;
   RegOtherInfo regOtherInfo = new RegOtherInfo();
 
   /*Future<ResponseModel> registerUserFirstStep(
@@ -112,16 +112,16 @@ class RegistrationController extends GetxController implements GetxService {
 
     bool _isSuccess;
 
-    Map map = jsonDecode(await response.stream.bytesToString());
+    Map? map = jsonDecode(await response.stream.bytesToString());
     print("nid response after decode => " + map.toString());
 
     if (response.statusCode == 200) {
       try {
-        nidInfoModel = NidInfoModel.fromJson(map["data"]);
+        nidInfoModel = NidInfoModel.fromJson(map!["data"]);
       } catch (e) {
         print(e);
       }
-      String message = map["message"];
+      String? message = map!["message"];
       showCustomSnackBar(message, isError: false);
       _isSuccess = true;
     } else {
@@ -158,12 +158,12 @@ class RegistrationController extends GetxController implements GetxService {
     _isLoading = false;
 
     bool _isSuccess;
-    Map map = jsonDecode(await response.stream.bytesToString());
+    Map? map = jsonDecode(await response.stream.bytesToString());
     print("document response after decode => " + map.toString());
 
     if (response.statusCode == 200) {
       try {
-        String message = map["message"];
+        String? message = map!["message"];
         showCustomSnackBar(message, isError: false);
       } catch (e) {
         print(e);
@@ -204,7 +204,7 @@ class RegistrationController extends GetxController implements GetxService {
   }
 
   bool isPinValid() {
-    return pin.value != null && pin.value.length == 4;
+    return pin.value.length == 4;
   }
 
   void setRegDone(bool isRegDone) {
@@ -212,11 +212,6 @@ class RegistrationController extends GetxController implements GetxService {
   }
 
   bool isOtherInfoValid() {
-    if (regOtherInfo == null) {
-      showCustomSnackBar('something_went_wrong'.tr, isError: true);
-      return false;
-    }
-
     return isShopNameValid() &&
         isShopTypeValid() &&
         isShopAddressValid() &&
@@ -230,7 +225,7 @@ class RegistrationController extends GetxController implements GetxService {
   }
 
   bool isShopNameValid() {
-    if (regOtherInfo.shopName.isBlank) {
+    if (regOtherInfo.shopName.isBlank!) {
       showCustomSnackBar('shop_name_error'.tr, isError: true);
       return false;
     }
@@ -238,7 +233,7 @@ class RegistrationController extends GetxController implements GetxService {
   }
 
   bool isShopTypeValid() {
-    if (regOtherInfo.shopType.isBlank) {
+    if (regOtherInfo.shopType.isBlank!) {
       showCustomSnackBar('shop_type_error'.tr, isError: true);
       return false;
     }
@@ -246,7 +241,7 @@ class RegistrationController extends GetxController implements GetxService {
   }
 
   bool isShopAddressValid() {
-    if (regOtherInfo.shopAddress.isBlank) {
+    if (regOtherInfo.shopAddress.isBlank!) {
       showCustomSnackBar('shop_address_error'.tr, isError: true);
       return false;
     }
@@ -254,7 +249,7 @@ class RegistrationController extends GetxController implements GetxService {
   }
 
   bool isDivisionValid() {
-    if (regOtherInfo.division.isBlank) {
+    if (regOtherInfo.division.isBlank!) {
       showCustomSnackBar('division_selection_error'.tr, isError: true);
       return false;
     }
@@ -262,7 +257,7 @@ class RegistrationController extends GetxController implements GetxService {
   }
 
   bool isDistrictValid() {
-    if (regOtherInfo.district.isBlank) {
+    if (regOtherInfo.district.isBlank!) {
       showCustomSnackBar('district_selection_error'.tr, isError: true);
       return false;
     }
@@ -270,7 +265,7 @@ class RegistrationController extends GetxController implements GetxService {
   }
 
   bool isUpazilaValid() {
-    if (regOtherInfo.upazilla.isBlank) {
+    if (regOtherInfo.upazilla.isBlank!) {
       showCustomSnackBar('upazilla_selection_error'.tr, isError: true);
       return false;
     }
@@ -278,7 +273,7 @@ class RegistrationController extends GetxController implements GetxService {
   }
 
   bool isUnionValid() {
-    if (regOtherInfo.unionName.isBlank) {
+    if (regOtherInfo.unionName.isBlank!) {
       showCustomSnackBar('union_selection_error'.tr, isError: true);
       return false;
     }
@@ -286,8 +281,8 @@ class RegistrationController extends GetxController implements GetxService {
   }
 
   bool isContactNumberValid() {
-    if (regOtherInfo.contactNumber.isBlank ||
-        regOtherInfo.contactNumber.length != 11) {
+    if (regOtherInfo.contactNumber.isBlank! ||
+        regOtherInfo.contactNumber!.length != 11) {
       showCustomSnackBar('contact_number_error'.tr, isError: true);
       return false;
     }
@@ -295,7 +290,7 @@ class RegistrationController extends GetxController implements GetxService {
   }
 
   bool isTradeLicenceValid() {
-    if (regOtherInfo.tradeLicenceNumber.isBlank) {
+    if (regOtherInfo.tradeLicenceNumber.isBlank!) {
       showCustomSnackBar('trade_licence_number_error'.tr, isError: true);
       return false;
     }
@@ -303,10 +298,10 @@ class RegistrationController extends GetxController implements GetxService {
   }
 
   bool isEmailValid() {
-    if (regOtherInfo.contactNumber.isBlank)
+    if (regOtherInfo.contactNumber.isBlank!)
       return true;
     else {
-      if (regOtherInfo.email.isEmail)
+      if (regOtherInfo.email!.isEmail)
         return true;
       else {
         showCustomSnackBar('invalid_email_error'.tr, isError: true);

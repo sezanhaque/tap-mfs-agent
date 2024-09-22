@@ -2,7 +2,7 @@ class StatementReceiptDataModel {
   var response;
   var billingInformation;
   var paymentInformation;
-  String logo;
+  String? logo;
 
   StatementReceiptDataModel(
       {this.response,

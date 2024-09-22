@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 
 class InfoExtract extends StatelessWidget {
-  const InfoExtract({Key key}) : super(key: key);
+  const InfoExtract({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

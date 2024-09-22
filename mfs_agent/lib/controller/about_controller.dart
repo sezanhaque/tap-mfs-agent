@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -8,6 +7,6 @@ class AboutController extends GetxController implements GetxService {
   String title = "";
 
   AboutController({
-    @required this.sharedPreferences,
+    required this.sharedPreferences,
   });
 }

@@ -12,7 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(MyApp(languages: null));//, orderID: null));
+    await tester.pumpWidget(MyApp(languages: null, cameras: [],));//, orderID: null));
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);

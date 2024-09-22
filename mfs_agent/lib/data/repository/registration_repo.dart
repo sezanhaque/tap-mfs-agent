@@ -7,7 +7,6 @@ import 'package:agentapp/models/nid_info_model.dart';
 import 'package:agentapp/models/reg_other_info_model.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/date_time_util.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart';
@@ -18,8 +17,8 @@ class RegistrationRepo {
   final SharedPreferences sharedPreferences;
 
   RegistrationRepo({
-    @required this.apiClient,
-    @required this.sharedPreferences,
+    required this.apiClient,
+    required this.sharedPreferences,
   });
 
   /*Future<Response> registerUser(
@@ -110,7 +109,7 @@ class RegistrationRepo {
   }
 
   Future<http.StreamedResponse> uploadData(
-    NidInfoModel nidInfo,
+    NidInfoModel? nidInfo,
     File tradeLicImage,
     File tinImage,
     File shopImage,
@@ -183,7 +182,7 @@ class RegistrationRepo {
         'agent_number': userPhoneNumber,
         'nid_no': nidInfo.nidNo ?? "",
         'nid_dob': DateTimeUtil.formatDate(
-          nidInfo.dob,
+          nidInfo.dob!,
           DateTimeUtil.DATE_FORMAT_1,
           DateTimeUtil.DATE_FORMAT_2,
         ),

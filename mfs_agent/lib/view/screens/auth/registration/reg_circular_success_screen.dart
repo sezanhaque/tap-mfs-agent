@@ -11,20 +11,19 @@ import 'package:agentapp/view/commonComponents/footer_button.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 
 class RegCircularSuccessScreen extends StatelessWidget {
-  final String message;
-  final String buttonTitle;
-  final String fromPage;
-  final String userPin;
+  final String? message;
+  final String? buttonTitle;
+  final String? fromPage;
+  final String? userPin;
 
   RegCircularSuccessScreen({
-    @required this.message,
-    @required this.buttonTitle,
-    @required this.fromPage,
-    @required this.userPin,
+    required this.message,
+    required this.buttonTitle,
+    required this.fromPage,
+    required this.userPin,
   });
 
   @override
@@ -39,7 +38,7 @@ class RegCircularSuccessScreen extends StatelessWidget {
               children: [
                 Padding(
                   padding: EdgeInsets.only(
-                      bottom: SizeConfig.screenHeight * FooterTextPadding),
+                      bottom: SizeConfig.screenHeight! * FooterTextPadding),
                   child: FooterButton(
                     title: buttonTitle,
                     onPress: () {
@@ -50,9 +49,11 @@ class RegCircularSuccessScreen extends StatelessWidget {
                 ),
               ],
             ),
-            body: WillPopScope(
-              onWillPop: () async {
-                return false;
+            body: PopScope(
+              onPopInvokedWithResult: (didPop, result) => () async {
+                if (didPop) {
+                  return;
+                }
               },
               child: SingleChildScrollView(
                 child: Container(

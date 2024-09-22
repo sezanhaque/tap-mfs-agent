@@ -1,23 +1,23 @@
 class DPDCPrePaidReceiptModel {
-  String organizationName;
-  String customerNo;
-  String meterNumber;
-  String customerName;
-  String totalBillAmount;
-  String energyCost;
-  String demandCharge;
-  String meterRent;
-  String rebate;
-  String vat;
-  String paidDebt;
-  String grossAmount;
-  String paidAmount;
-  String serviceCharge;
-  String paymentDate;
-  String tapAccountNumber;
-  String transactionId;
-  String token;
-  String sequenceNumber;
+  String? organizationName;
+  String? customerNo;
+  String? meterNumber;
+  String? customerName;
+  String? totalBillAmount;
+  String? energyCost;
+  String? demandCharge;
+  String? meterRent;
+  String? rebate;
+  String? vat;
+  String? paidDebt;
+  String? grossAmount;
+  String? paidAmount;
+  String? serviceCharge;
+  String? paymentDate;
+  String? tapAccountNumber;
+  String? transactionId;
+  String? token;
+  String? sequenceNumber;
 
   DPDCPrePaidReceiptModel({
     this.organizationName,

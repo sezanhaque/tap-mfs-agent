@@ -99,10 +99,11 @@ class _SideMenuState extends State<SideMenu> {
                         Get.find<LocalizationController>().toggleLanguage();
                       },
                       style: ButtonStyle(
-                        backgroundColor: MaterialStateColor.resolveWith(
+                        foregroundColor: WidgetStateColor.resolveWith(
+                            (state) => Colors.white),
+                        backgroundColor: WidgetStateColor.resolveWith(
                             (states) => Colors.green),
-                        shape:
-                            MaterialStateProperty.all<RoundedRectangleBorder>(
+                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                           RoundedRectangleBorder(
                             borderRadius: BorderRadius.all(
                               Radius.circular(8.0),

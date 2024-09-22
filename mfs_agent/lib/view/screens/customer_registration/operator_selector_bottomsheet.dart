@@ -11,8 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 void showOperatorSelectorBottomSheet(
-  UserStatusController userStatusController,
-  CustomerOnboardingController customerOnboardingController,
+  UserStatusController? userStatusController,
+  CustomerOnboardingController? customerOnboardingController,
 ) {
   Get.bottomSheet(
     Container(
@@ -204,8 +204,8 @@ void showOperatorSelectorBottomSheet(
 }
 
 void setMnoAndCallOtpApi(
-  UserStatusController userStatusController,
-  CustomerOnboardingController custOnboardingController,
+  UserStatusController? userStatusController,
+  CustomerOnboardingController? custOnboardingController,
   String mno,
 ) {
   if (userStatusController != null) {

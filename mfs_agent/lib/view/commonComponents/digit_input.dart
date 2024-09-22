@@ -1,4 +1,3 @@
-import 'dart:ui';
 
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
@@ -8,11 +7,11 @@ import 'package:flutter/services.dart';
 class DigitInput extends StatefulWidget {
   double width;
   double height;
-  TextEditingController ctrl;
-  TextEditingController currentCtrl;
-  FocusNode focusNode;
-  Function(String) onChange;
-  Function onTap;
+  TextEditingController? ctrl;
+  TextEditingController? currentCtrl;
+  FocusNode? focusNode;
+  Function(String)? onChange;
+  Function? onTap;
   bool obscureText;
 
   DigitInput({
@@ -24,7 +23,7 @@ class DigitInput extends StatefulWidget {
     this.onChange,
     this.onTap,
     this.obscureText = false,
-    Key key,
+    Key? key,
   }) : super(key: key);
 
   @override
@@ -75,7 +74,7 @@ class _DigitInputState extends State<DigitInput> {
           FilteringTextInputFormatter.digitsOnly
         ],
         onChanged: widget.onChange,
-        onTap: widget.onTap,
+        onTap: widget.onTap as void Function()?,
         focusNode: widget.focusNode,
       ),
     );

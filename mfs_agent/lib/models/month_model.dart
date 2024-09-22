@@ -1,6 +1,6 @@
 class MonthModel {
-  String id;
-  String text;
+  String? id;
+  String? text;
 
   MonthModel({this.id, this.text});
 
