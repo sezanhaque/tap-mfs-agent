@@ -2490,15 +2490,6 @@ Future<DeviceInfo> getDeviceInfo() async {
   return deviceInfo;
 }
 
-/// Function to convert an enum value to string
-String enumToString<T>({T? enumValue}) {
-  String result = enumValue.toString();
-  if (result.isNotEmpty)
-    return enumValue.toString().split('.').last;
-  else
-    return '';
-}
-
 /// Generate a disclosure pop-up
 void getCameraDisclosure({var onAccept, var onDecline}) {
   Get.dialog(
@@ -2571,12 +2562,13 @@ class MyCheckBox extends StatefulWidget {
 }
 
 /// Launch URL
-void launchURL({required String url}) async =>
-    await canLaunch(url) ? await launch(url) : throw 'Could not launch $url';
+void launchURL({required Uri url}) async =>
+    await canLaunchUrl(url) ? await launchUrl(url) : throw 'Could not launch $url';
 
 class _MyCheckBoxState extends State<MyCheckBox> {
-  @override
   bool isTermsChecked = false;
+
+  @override
   Widget build(BuildContext context) {
     if (widget.onDecline == null) {
       widget.onDecline = () {
@@ -2690,13 +2682,7 @@ String getResponseMessageFrom3rdParty(Response response,
     {List<String> keys = const ['message', 'error']}) {
   String message = 'something_went_wrong'.tr;
 
-  if (response?.body['response'] != null &&
-      response?.body['response']['responseMessage'] != null &&
-      response?.body['response']['responseMessage'] != "") {
-    message = response?.body['response']['responseMessage'];
-  }
-
-  return message;
+  return response.body?['response']?['responseMessage']! ?? message;
 }
 
 bool isNullEmptyOrFalse(var o) => o == null || false == o || "" == o;
@@ -2735,7 +2721,7 @@ String nameRegexPattern = r'^[a-zA-Z .]+$';
 /// Function to convert an enum value to string.
 ///
 /// Ex: FIELD_TYPES.text will return 'text'.
-String enumToString<T>({@required T value}) {
+String enumToString<T>({required T value}) {
   String result = value.toString();
   if (result.isNotEmpty)
     return value.toString().split('.').last;

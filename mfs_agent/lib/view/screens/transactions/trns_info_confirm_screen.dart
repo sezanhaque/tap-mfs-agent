@@ -1054,11 +1054,11 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         TrnsType.BPDBPR.index)) {
       // controller.getFeesAndCommision('BPDBPR', '8801622873320');
       Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-          int.parse(Get.parameters['trnsType'])));
-    } else if (int.parse(Get.parameters['trnsType']) ==
+          int.parse(Get.parameters['trnsType']!)));
+    } else if (int.parse(Get.parameters['trnsType']!) ==
         TrnsType.Institution.index) {
       await controller.instituteFlowDirection(
-          code: controller.selectedCompany.code);
+          code: controller.selectedCompany!.code);
     } else {
       Get.toNamed(RouteHelper.getTrnsSubmitScreen(
           int.parse(Get.parameters['trnsType']!)));

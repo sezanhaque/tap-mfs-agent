@@ -13,10 +13,10 @@ class ReceiptDetailsController extends GetxController {
   final SharedPreferences sharedPreferences;
 
   ReceiptDetailsController(
-      {@required this.receiptDetailsRepo, @required this.sharedPreferences});
+      {required this.receiptDetailsRepo, required this.sharedPreferences});
 
   var isLoading = false.obs;
-  ReceiptDetailsResponseDataModel receiptDetailsResponseDataModel;
+  late ReceiptDetailsResponseDataModel receiptDetailsResponseDataModel;
 
   @override
   void onInit() {
@@ -30,8 +30,8 @@ class ReceiptDetailsController extends GetxController {
 
   /// Get Receipt Data.
   Future<void> getReceiptData(
-      {@required String transactionId,
-      @required String transactionType}) async {
+      {required String transactionId,
+      required String transactionType}) async {
     try {
       isLoading(true);
       Response response = await receiptDetailsRepo.getReceiptData(
@@ -53,11 +53,11 @@ class ReceiptDetailsController extends GetxController {
 
   /// Show error dialog message
   void showErrorDialogMessage(
-      {String message,
+      {String? message,
       bool isError = true,
       bool isDismissible = true,
-      Function footerWidgetOnTap,
-      Function onClose}) {
+      Function? footerWidgetOnTap,
+      Function? onClose}) {
     showMessageDialog(
         isError: isError,
         isDismissible: isDismissible,

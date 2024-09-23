@@ -190,13 +190,13 @@ class CustomerOnboardingRepo {
 
     // var length = await selfieImage.length();
 
-    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String token = sharedPreferences.getString(AppConstants.TOKEN)!;
 
     Map<String, String> headers = {
       "Accept": "application/json",
       "Authorization": "Bearer $token",
-      "deviceId": sharedPreferences.get(AppConstants.DEVICE_ID),
-      'msisdn': sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER),
+      "deviceId": sharedPreferences.get(AppConstants.DEVICE_ID)!.toString(),
+      'msisdn': sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!,
       'requestTime': DateTime.now().millisecondsSinceEpoch.toString(),
       'Content-Type': 'multipart/form-data',
     };

@@ -55,17 +55,16 @@ class TrnsController extends GetxController implements GetxService {
 
   /// ____Ek Pay____
 
-  List<REBPrepaidServiceModel>? _rebServices;
   late REBPrepaidReceiptModel _rebPrepaidReceiptModel;
   REBPrepaidReceiptModel get rebPrepaidReceiptModel => rebPrepaidReceiptModel;
   REBPOSTPAIDFETCHMODAL? rebpostpaidfetchmodal;
   BPDBPRFetchModel? bpdbprFetchModel;
   REBPostpaidReceiptModel? _rebPostpaidReceiptModel;
   List<UtilityModel> utilities = [];
-  UtilityModel selectedUtility;
-  CompanyModel selectedCompany;
+  UtilityModel? selectedUtility;
+  CompanyModel? selectedCompany;
 
-  InstitutePreviewPaymentModel institutePreviewPaymentModel;
+  InstitutePreviewPaymentModel? institutePreviewPaymentModel;
 
   String institutionBillMonth = "";
   Map<String, String> billMonths = {};
@@ -241,7 +240,6 @@ class TrnsController extends GetxController implements GetxService {
     bpdbprFetchModel = null;
     _rebPostpaidReceiptModel = null;
     institutePreviewPaymentModel = null;
-    // _rebServices = [];
   }
   //
   // fetchCharge() async {
@@ -321,10 +319,10 @@ class TrnsController extends GetxController implements GetxService {
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.JALGE.index)) {
       transactionType = "JALGE";
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.KGDCL.index)) {
       transactionType = "KGDCL";
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.PASGE.index)) {
       transactionType = "PASGE";
     } else if ((int.parse(Get.parameters['trnsType']!) ==
@@ -385,7 +383,7 @@ class TrnsController extends GetxController implements GetxService {
   /// then redirect user to submit screen.
   ///
   /// It will be called for all flow 1, 2, 3 type of institution.
-  Future<void> instituteFlowDirection({String code}) async {
+  Future<void> instituteFlowDirection({String? code}) async {
     if (!isLoading) {
       isLoading = true;
       update();
@@ -394,9 +392,9 @@ class TrnsController extends GetxController implements GetxService {
     /// For flow 3 where isCustomAmount is true
     /// so, user can input custom bill amount
     /// then go to amount input screen
-    if (institutePreviewPaymentModel.isCustomAmount) {
+    if (institutePreviewPaymentModel!.isCustomAmount) {
       Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-          int.parse(Get.parameters['trnsType'])));
+          int.parse(Get.parameters['trnsType']!)));
     }
 
     /// Else fetch current balance for flow 1, 2
@@ -408,14 +406,14 @@ class TrnsController extends GetxController implements GetxService {
         setBalanceFromResponse(response);
 
         /// Check if user has sufficient balance
-        if (institutePreviewPaymentModel.totalAmount > walletBalance) {
+        if (institutePreviewPaymentModel!.totalAmount > walletBalance) {
           showSnackBar(
               message: 'minimum_balance_needed'.tr +
-                  ' ৳${institutePreviewPaymentModel.totalAmount}.',
+                  ' ৳${institutePreviewPaymentModel!.totalAmount}.',
               type: SnackbarType.Failed.index);
         } else {
           Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-              int.parse(Get.parameters['trnsType'])));
+              int.parse(Get.parameters['trnsType']!)));
         }
       } else {
         showSnackBar(
@@ -429,7 +427,7 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   /// Fetch Institution Fees & Charges for custom amount input.
-  Future<void> fetchInstitutionFeesForAmountInput({String code}) async {
+  Future<void> fetchInstitutionFeesForAmountInput({required String code}) async {
     if (!isLoading) {
       isLoading = true;
       update();
@@ -438,25 +436,25 @@ class TrnsController extends GetxController implements GetxService {
     Response response = await fetchInstituteFee(code: code);
 
     if (response.statusCode == 200) {
-      institutePreviewPaymentModel.chargeAmount = response.body["chargeAmount"];
+      institutePreviewPaymentModel!.chargeAmount = response.body["chargeAmount"];
 
-      institutePreviewPaymentModel.totalAmount =
+      institutePreviewPaymentModel!.totalAmount =
           double.parse(amountTextController.text) +
-              double.parse(institutePreviewPaymentModel.chargeAmount);
+              double.parse(institutePreviewPaymentModel!.chargeAmount);
 
-      if (institutePreviewPaymentModel.totalAmount > walletBalance) {
+      if (institutePreviewPaymentModel!.totalAmount > walletBalance) {
         showSnackBar(
             message: 'minimum_balance_needed'.tr +
-                ' ৳${institutePreviewPaymentModel.totalAmount}.',
+                ' ৳${institutePreviewPaymentModel!.totalAmount}.',
             type: SnackbarType.Failed.index);
       } else {
         Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-            int.parse(Get.parameters['trnsType'])));
+            int.parse(Get.parameters['trnsType']!)));
       }
     } else {
       showSnackBar(
-          message: (response?.body['message'] != null &&
-                  response?.body['message'] != "")
+          message: (response.body['message'] != null &&
+                  response.body['message']! != "")
               ? response.body['message']
               : "charge_processing_error".tr,
           type: SnackbarType.Failed.index);
@@ -467,10 +465,10 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   /// Fetch Institute Fee & Charge.
-  Future<Response> fetchInstituteFee({String code}) async {
-    String billAmount = institutePreviewPaymentModel.isCustomAmount
+  Future<Response> fetchInstituteFee({required String code}) async {
+    String billAmount = institutePreviewPaymentModel!.isCustomAmount
         ? amountTextController.text
-        : institutePreviewPaymentModel.billAmount;
+        : institutePreviewPaymentModel!.billAmount;
 
     Response response = await trnsRepo.getInstitutionFeeCharge(
         toUserNumber: recipientPhoneNumberController.text,
@@ -478,16 +476,16 @@ class TrnsController extends GetxController implements GetxService {
         amount: double.parse(billAmount));
 
     if (response.statusCode == 200 &&
-        (response?.body["chargeAmount"] != null ||
-            response?.body["chargeAmount"] != "")) {
+        (response.body["chargeAmount"] != null ||
+            response.body["chargeAmount"] != "")) {
       return new Response(
-          body: {"chargeAmount": response?.body["chargeAmount"]},
+          body: {"chargeAmount": response.body["chargeAmount"]},
           statusText: "success",
           statusCode: 200);
     }
 
     String message =
-        (response?.body['message'] != null && response?.body['message'] != "")
+        (response.body['message'] != null && response.body['message'] != "")
             ? response.body['message']
             : "charge_processing_error".tr;
 
@@ -502,10 +500,10 @@ class TrnsController extends GetxController implements GetxService {
 
     await trnsRepo
         .dynamicInstitutionPaymentSubmit(
-            amount: institutePreviewPaymentModel.isCustomAmount
+            amount: institutePreviewPaymentModel!.isCustomAmount
                 ? amountTextController.text
-                : institutePreviewPaymentModel.billAmount,
-            transactionId: institutePreviewPaymentModel.response.transactionId,
+                : institutePreviewPaymentModel!.billAmount,
+            transactionId: institutePreviewPaymentModel!.response.transactionId,
             pin: base64.encode(utf8.encode(that.pinCodeController.text)))
         .then((Response response) async {
       if (response.statusCode == 200) {
@@ -513,7 +511,7 @@ class TrnsController extends GetxController implements GetxService {
           'trxId': response.body['transactionId'] != null
               ? response.body['transactionId']
               : getTrxID(response.body['message'].toString()),
-          'charge': institutePreviewPaymentModel.chargeAmount,
+          'charge': institutePreviewPaymentModel!.chargeAmount,
           'message': response.body['message']
         };
 
@@ -546,8 +544,6 @@ class TrnsController extends GetxController implements GetxService {
         return response.body[key];
       else if (response.body[key] != null || response.body[key] != "")
         return response.body[key];
-      else
-        return 'something_went_wrong'.tr;
     });
 
     return 'something_went_wrong'.tr;

@@ -24,7 +24,7 @@ class DynamicFormController extends GetxController {
   final Map<String, FocusNode> focusNodes = {};
   final GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
 
-  DynamicFormController({@required this.fieldList});
+  DynamicFormController({required this.fieldList});
 
   @override
   void onInit() {
@@ -52,11 +52,10 @@ class DynamicFormController extends GetxController {
   }
 
   /// Function to check if the field has any error.
-  bool checkFieldHasError(String formControlName) {
-    if (formKey.currentState != null &&
-        formKey.currentState.fields != null &&
-        formKey.currentState.fields.containsKey(formControlName)) {
-      return formKey?.currentState?.fields[formControlName]?.hasError;
+  bool? checkFieldHasError(String formControlName) {
+    if (
+        formKey.currentState!.fields.containsKey(formControlName)) {
+      return formKey.currentState?.fields[formControlName]?.hasError;
     }
     return false;
   }

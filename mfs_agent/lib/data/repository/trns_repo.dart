@@ -1,4 +1,3 @@
-
 import 'package:agentapp/controller/localization_controller.dart';
 import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/data/api/api_client.dart';
@@ -304,7 +303,8 @@ class TrnsRepo {
         headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
   }
 
-  Future<Response> DPDCPrePaidFetch({String? customerNo, String? amount}) async {
+  Future<Response> DPDCPrePaidFetch(
+      {String? customerNo, String? amount}) async {
     var body = {"customerNo": customerNo, "amount": amount};
     // var body = {"customerNo": "20230611", "amount": "100"};
 
@@ -570,10 +570,12 @@ class TrnsRepo {
 
   /// Get Institute Fee Charge.
   Future<Response> getInstitutionFeeCharge(
-      {String toUserNumber, String transactionType, double amount}) async {
-    String token = sharedPreferences.getString(AppConstants.TOKEN);
+      {required String toUserNumber,
+      required String transactionType,
+      required double amount}) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN)!;
     String phonenumber =
-        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!;
 
     var body = {
       "fromUserNumber": phonenumber,
@@ -591,13 +593,13 @@ class TrnsRepo {
 
   /// Submit Dynamic Institution Payment
   Future<Response> dynamicInstitutionPaymentSubmit({
-    String amount,
-    String transactionId,
-    String pin,
+    required String amount,
+    required String transactionId,
+    required String pin,
   }) async {
-    String token = sharedPreferences.getString(AppConstants.TOKEN);
+    String token = sharedPreferences.getString(AppConstants.TOKEN)!;
     String phonenumber =
-        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!;
 
     var body = {
       "amount": amount,
@@ -768,10 +770,10 @@ class TrnsRepo {
   }
 
   Future<Response> fetchBPDBBill(
-      {String meterNumber,
-      String billAmount,
-      String notificationNumber}) async {
-    String token = sharedPreferences.getString(AppConstants.TOKEN);
+      {required String meterNumber,
+      required String billAmount,
+      required String notificationNumber}) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN)!;
     String phonenumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!;
 
@@ -858,8 +860,8 @@ class TrnsRepo {
     }
 
     /// If Transaction type is Jalalabad Gas (JALGE)
-    else if (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index ||
-        int.parse(Get.parameters['trnsType']) == TrnsType.KGDCL.index) {
+    else if (int.parse(Get.parameters['trnsType']!) == TrnsType.JALGE.index ||
+        int.parse(Get.parameters['trnsType']!) == TrnsType.KGDCL.index) {
       body = {
         "billerType": billerType,
         "billAccountNo": billNo,

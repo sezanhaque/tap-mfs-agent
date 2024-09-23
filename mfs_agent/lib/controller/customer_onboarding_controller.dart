@@ -230,8 +230,8 @@ class CustomerOnboardingController extends GetxController
     update();
 
     http.StreamedResponse response = await repository.submitCustomerKycReg(
-      nidInfoModel,
-      customerImageFile,
+      nidInfoModel!,
+      customerImageFile!,
       customerMobileNumber.value,
       nominee,
       nomineeRelation,

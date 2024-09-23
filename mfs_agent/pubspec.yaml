@@ -39,7 +39,7 @@ dependencies:
   qr_flutter: ^4.1.0
   qr_code_scanner: ^1.0.1
   image: ^4.2.0
-  flutter_launcher_icons: ^0.13.1
+  flutter_launcher_icons: ^0.14.0
   intl: ^0.19.0
   webview_flutter: ^4.4.2
   open_filex: ^4.5.0
@@ -48,11 +48,13 @@ dependencies:
   device_info_plus: ^10.1.2
   root: ^2.0.4
   sms_user_consent: ^0.1.0
-  flutter_broadcasts: ^0.3.0
-  permission_handler: ^9.0.2
+  flutter_broadcasts: ^0.4.0
+  permission_handler: ^11.3.1
   cached_network_image: ^3.2.0
-  share_plus: ^4.5.3
-  screenshot: ^1.1.0
+  share_plus: ^10.0.2
+  screenshot: ^3.0.0
+  form_builder_validators: ^11.0.0
+  video_player: ^2.9.1
 
 dev_dependencies:
   flutter_test:

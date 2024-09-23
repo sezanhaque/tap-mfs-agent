@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/data/repository/institute_repo.dart';
 import 'package:agentapp/helper/app_utlis.dart';
@@ -39,7 +38,7 @@ class InstituteController extends GetxController {
   final SharedPreferences sharedPreferences;
 
   InstituteController(
-      {@required this.instituteRepo, @required this.sharedPreferences});
+      {required this.instituteRepo, required this.sharedPreferences});
 
   var institutes = <InstituteModel>[].obs;
   var filteredInstitutes = <InstituteModel>[].obs;
@@ -48,7 +47,7 @@ class InstituteController extends GetxController {
 
   TrnsController trnsController = Get.find<TrnsController>();
 
-  InstituteModel selectedInstitute;
+  late InstituteModel selectedInstitute;
 
   List<InstituteConfigDataModel> instituteConfigDataModel = [];
 
@@ -80,9 +79,9 @@ class InstituteController extends GetxController {
 
   /// _____ Dynamic Input: End _____
 
-  /// _____ Preview Payment: Start _____
+  /// _____ Preview Payment: Start _____  
 
-  InstitutePreviewPaymentModel institutePreviewPaymentModel;
+  late InstitutePreviewPaymentModel institutePreviewPaymentModel;
 
   /// _____ Preview Payment: End _____
 
@@ -217,18 +216,18 @@ class InstituteController extends GetxController {
           /// For flow 1, 2 where isCustomAmount is false
           ///
           /// For flow 3 isCustomAmount is true
-          if (!trnsController.institutePreviewPaymentModel.isCustomAmount) {
+          if (!trnsController.institutePreviewPaymentModel!.isCustomAmount) {
             Response instituteFee = await trnsController.fetchInstituteFee(
                 code: selectedInstitute.code);
 
             if (instituteFee.statusCode == 200) {
-              trnsController.institutePreviewPaymentModel.payload.add(
+              trnsController.institutePreviewPaymentModel!.payload.add(
                   new Payload(
                       key: "chargeAmount",
                       label: "Charge",
                       value: "৳ ${instituteFee.body["chargeAmount"]}"));
 
-              trnsController.institutePreviewPaymentModel.chargeAmount =
+              trnsController.institutePreviewPaymentModel!.chargeAmount =
                   instituteFee.body["chargeAmount"];
 
               institutePreviewPaymentModel.totalAmount =
@@ -319,10 +318,10 @@ class InstituteController extends GetxController {
 
   /// Show error dialog message
   void showErrorDialogMessage(
-      {String message,
+      {String? message,
       bool isError = true,
-      Function footerWidgetOnTap,
-      Function onClose}) {
+      Function? footerWidgetOnTap,
+      Function? onClose}) {
     showMessageDialog(
         isError: isError,
         isDismissible: true,
