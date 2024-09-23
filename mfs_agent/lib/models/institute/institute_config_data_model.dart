@@ -1,13 +1,13 @@
 class InstituteConfigDataModel {
     InstituteConfigDataModel({
-        this.id,
-        this.tcashName,
-        this.code,
-        this.flow,
-        this.instituteId,
-        this.feeTypeId,
-        this.feeTypeName,
-        this.fieldList,
+        required this.id,
+        required this.tcashName,
+        required this.code,
+        required this.flow,
+        required this.instituteId,
+        required this.feeTypeId,
+        required this.feeTypeName,
+        required this.fieldList,
     });
 
     final int id;
@@ -40,25 +40,25 @@ class InstituteConfigDataModel {
         "instituteId": instituteId,
         "feeTypeId": feeTypeId,
         "feeTypeName": feeTypeName,
-        "fieldList": fieldList.map((x) => x?.toJson()).toList(),
+        "fieldList": fieldList.map((x) => x.toJson()).toList(),
     };
 
 }
 
 class FieldList {
     FieldList({
-        this.id,
-        this.active,
-        this.deleted,
-        this.sequence,
-        this.name,
-        this.label,
-        this.type,
-        this.required,
-        this.dataType,
-        this.regex,
-        this.hint,
-        this.options,
+        required this.id,
+        required this.active,
+        required this.deleted,
+        required this.sequence,
+        required this.name,
+        required this.label,
+        required this.type,
+        required this.required,
+        required this.dataType,
+        required this.regex,
+        required this.hint,
+        required this.options,
     });
 
     final int id;
@@ -103,19 +103,19 @@ class FieldList {
         "dataType": dataType,
         "regex": regex,
         "hint": hint,
-        "options": options.map((x) => x?.toJson()).toList(),
+        "options": options.map((x) => x.toJson()).toList(),
     };
 
 }
 
 class Option {
     Option({
-        this.name,
-        this.value,
+        required this.name,
+        required this.value,
     });
 
-    final String name;
-    final String value;
+    final String? name;
+    final String? value;
 
     factory Option.fromJson(Map<String, dynamic> json){ 
         return Option(

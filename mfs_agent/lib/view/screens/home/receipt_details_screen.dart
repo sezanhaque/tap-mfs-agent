@@ -21,9 +21,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 class ReceiptDetailsScreen extends StatelessWidget {
   final GlobalKey _globalKey = GlobalKey();
 
-  String transactionId;
-  String transactionType;
-  String fileName;
+  String? transactionId;
+  String? transactionType;
+  String? fileName;
   dynamic argumentData = Get.arguments;
 
   ScrollController _scrollController = ScrollController();
@@ -57,7 +57,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
         fileName = 'TAP Receipt $transactionType $transactionId.png';
 
         controller.getReceiptData(
-            transactionId: transactionId, transactionType: transactionType);
+            transactionId: transactionId!, transactionType: transactionType!);
       }, builder: (controller) {
         return Scaffold(
           body: Obx(() {
@@ -115,7 +115,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
                                           await ImageService
                                               .generateImageFromWidget(
                                                   context: context,
-                                                  fileName: fileName,
+                                                  fileName: fileName!,
                                                   widget: _receiptImageWidget(
                                                       context, controller),
                                                   option:
@@ -154,7 +154,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
                                           await ImageService
                                               .generateImageFromWidget(
                                                   context: context,
-                                                  fileName: fileName,
+                                                  fileName: fileName!,
                                                   widget: _receiptImageWidget(
                                                       context, controller),
                                                   option:
@@ -178,8 +178,8 @@ class ReceiptDetailsScreen extends StatelessWidget {
                     ),
                   ),
                   Positioned(
-                    top: SizeConfig.screenHeight * 0.02,
-                    right: SizeConfig.screenWidth * 0.04,
+                    top: SizeConfig.screenHeight! * 0.02,
+                    right: SizeConfig.screenWidth! * 0.04,
                     child: GestureDetector(
                       onTap: () => Get.back(),
                       child: Row(
@@ -226,7 +226,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
               ImageConstants.FOOTER_PDF_PNG,
               alignment: Alignment(-1, -1),
               fit: BoxFit.fitWidth,
-              width: SizeConfig.screenWidth * 0.65,
+              width: SizeConfig.screenWidth! * 0.65,
             ),
           ),
         ],
@@ -236,11 +236,11 @@ class ReceiptDetailsScreen extends StatelessWidget {
 
   /// Build a custom button only for this screen.
   Widget _buildIconButton(BuildContext context,
-      {@required IconData icon,
-      @required String label,
-      @required VoidCallback onPressed,
-      @required RxBool isLoading,
-      @required RxBool isEnabled}) {
+      {required IconData icon,
+      required String label,
+      required VoidCallback onPressed,
+      required RxBool isLoading,
+      required RxBool isEnabled}) {
     return Obx(() => TextButton.icon(
           onPressed: isLoading.value || !isEnabled.value ? null : onPressed,
           icon: isLoading.value
@@ -261,7 +261,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(50),
             ),
-            primary: PrimaryColor,
+            backgroundColor: PrimaryColor,
             textStyle: TextStyle(fontSize: 16, color: PrimaryColor),
           ),
         ));
@@ -283,8 +283,8 @@ class ReceiptDetailsScreen extends StatelessWidget {
                 /// TAP Logo
                 Image.asset(
                   ImageConstants.TAP_LOGO,
-                  width: SizeConfig.screenWidth * 0.14,
-                  height: SizeConfig.screenWidth * 0.14,
+                  width: SizeConfig.screenWidth! * 0.14,
+                  height: SizeConfig.screenWidth! * 0.14,
                   fit: BoxFit.contain,
                 ),
 
@@ -293,17 +293,17 @@ class ReceiptDetailsScreen extends StatelessWidget {
                   padding: const EdgeInsets.only(left: 15, right: 15),
                   child: Container(
                     width: 1,
-                    height: SizeConfig.screenWidth * 0.14,
+                    height: SizeConfig.screenWidth! * 0.14,
                     color: HeaderFrontColor,
                   ),
                 ),
 
                 /// Service Logo
                 CachedNetworkImage(
-                  width: SizeConfig.screenWidth * 0.14,
-                  height: SizeConfig.screenWidth * 0.14,
+                  width: SizeConfig.screenWidth! * 0.14,
+                  height: SizeConfig.screenWidth! * 0.14,
                   fit: BoxFit.contain,
-                  imageUrl: controller.receiptDetailsResponseDataModel.logo,
+                  imageUrl: controller.receiptDetailsResponseDataModel.logo!,
                   placeholder: (context, url) => CircularProgressIndicator(),
                   errorWidget: (context, url, error) =>
                       Image.asset(ImageConstants.TAP_LOGO, fit: BoxFit.contain),
@@ -334,7 +334,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: controller.receiptDetailsResponseDataModel.billingData
+      children: controller.receiptDetailsResponseDataModel.billingData!
           .map<Widget>((BillingDataModel billingDataModel) {
         return Column(
           children: [
@@ -346,7 +346,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
                   child: Container(
                     alignment: Alignment(-1, 0),
                     child: Text(
-                      billingDataModel.title,
+                      billingDataModel.title!,
                       textAlign: TextAlign.left,
                       style: TextStyle(
                         fontSize: 18,
@@ -371,7 +371,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(10.0),
               child: Container(
-                width: SizeConfig.screenWidth * 5,
+                width: SizeConfig.screenWidth! * 5,
                 decoration: BoxDecoration(
                   color: COLOR_INPUT_TEXT_BACKGROUND,
                   border: Border.all(
@@ -383,12 +383,12 @@ class ReceiptDetailsScreen extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.all(15.0),
                   child: Column(
-                    children: billingDataModel.billDetails
+                    children: billingDataModel.billDetails!
                         .map<Widget>((BillDetailsModel billDetailsModel) {
                       return Column(
                         children: [
                           _buildInfoRow(
-                              billDetailsModel.label, billDetailsModel.value),
+                              billDetailsModel.label!, billDetailsModel.value!),
                         ],
                       );
                     }).toList(),

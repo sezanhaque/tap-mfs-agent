@@ -75,7 +75,7 @@ class ReceiptService {
   }
 
   /// Method to get the service code by enum ServiceType key.
-  static String getServiceCode(ServiceType service) {
+  static String? getServiceCode(ServiceType service) {
     return _services[service];
   }
 }

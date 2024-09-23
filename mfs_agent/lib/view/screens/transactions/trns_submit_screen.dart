@@ -39,7 +39,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         TrnsType.Institution.index)) {
       // return getInstitutionTransactionSummary(controller);
       return getInstitutionDynamicTransactionSummary(controller, payload);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.Insurance.index)) {
       return getInsuranceTransactionSummary(controller);
     } else if ((int.parse(Get.parameters['trnsType']!) ==

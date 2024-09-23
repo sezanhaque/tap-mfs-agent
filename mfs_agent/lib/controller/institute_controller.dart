@@ -127,8 +127,8 @@ class InstituteController extends GetxController {
   void filterInstitutes(String query) {
     var lowerCaseQuery = query.toLowerCase();
     filteredInstitutes.value = institutes.where((institute) {
-      return institute.name.toLowerCase().contains(lowerCaseQuery) ||
-          institute.code.toLowerCase().contains(lowerCaseQuery);
+      return institute.name!.toLowerCase().contains(lowerCaseQuery) ||
+          institute.code!.toLowerCase().contains(lowerCaseQuery);
     }).toList();
   }
 
@@ -140,7 +140,7 @@ class InstituteController extends GetxController {
     try {
       isLoading(true);
       Response response = await instituteRepo.fetchInstitutionConfigData(
-          instituteId: institute.id);
+          instituteId: institute.id!);
 
       if (response.statusCode == 200) {
         List<InstituteConfigDataModel> configDataList = response.body != null
@@ -179,13 +179,13 @@ class InstituteController extends GetxController {
       }
 
       Response response = await instituteRepo.fetchInstitutionPreviewPayment(
-          code: selectedInstitute.code, fields: dynamicInputFieldValues);
+          code: selectedInstitute.code!, fields: dynamicInputFieldValues);
 
       if (response.statusCode == 200) {
         institutePreviewPaymentModel =
             new InstitutePreviewPaymentModel.fromJson(response.body);
 
-        if (institutePreviewPaymentModel.response.responseType.toLowerCase() ==
+        if (institutePreviewPaymentModel.response?.responseType!.toLowerCase() ==
             enumToString(value: ResponseType.success)) {
           print(institutePreviewPaymentModel);
 
@@ -218,10 +218,10 @@ class InstituteController extends GetxController {
           /// For flow 3 isCustomAmount is true
           if (!trnsController.institutePreviewPaymentModel!.isCustomAmount) {
             Response instituteFee = await trnsController.fetchInstituteFee(
-                code: selectedInstitute.code);
+                code: selectedInstitute.code!);
 
             if (instituteFee.statusCode == 200) {
-              trnsController.institutePreviewPaymentModel!.payload.add(
+              trnsController.institutePreviewPaymentModel!.payload?.add(
                   new Payload(
                       key: "chargeAmount",
                       label: "Charge",
@@ -231,8 +231,8 @@ class InstituteController extends GetxController {
                   instituteFee.body["chargeAmount"];
 
               institutePreviewPaymentModel.totalAmount =
-                  double.parse(institutePreviewPaymentModel.billAmount) +
-                      double.parse(institutePreviewPaymentModel.chargeAmount);
+                  double.parse(institutePreviewPaymentModel.billAmount!) +
+                      double.parse(institutePreviewPaymentModel.chargeAmount!);
 
               Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
                   TrnsType.Institution.index));
@@ -249,7 +249,7 @@ class InstituteController extends GetxController {
             Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
                 TrnsType.Institution.index));
           }
-        } else if (institutePreviewPaymentModel.response.responseType
+        } else if (institutePreviewPaymentModel.response?.responseType!
                 .toLowerCase() ==
             enumToString(value: ResponseType.info)) {
           showMessageDialog(
@@ -275,7 +275,7 @@ class InstituteController extends GetxController {
               onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
               footerWidgetOnTap: () =>
                   Get.offAllNamed(RouteHelper.getDashboardRoute()));
-        } else if (institutePreviewPaymentModel.response.responseType ==
+        } else if (institutePreviewPaymentModel.response?.responseType ==
             enumToString(value: ResponseType.error)) {
           showErrorDialogMessage(
               message: institutePreviewPaymentModel.getResponseMessage(),

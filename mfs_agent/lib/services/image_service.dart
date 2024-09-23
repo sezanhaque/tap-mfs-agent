@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/app_enums.dart';
@@ -30,10 +31,10 @@ class ImageService {
   ///
   /// Save image or share depending on option.
   static Future<void> generateImage(
-      {@required BuildContext context,
-      @required GlobalKey key,
-      @required String fileName,
-      @required int option}) async {
+      {required BuildContext context,
+      required GlobalKey key,
+      required String fileName,
+      required int option}) async {
     await captureFullScrollView(context: context, key: key, fileName: fileName)
         .then((String filePath) async {
       if (option == RECEIPT_DOWNLOAD_OPTION.DOWNLOAD.index) {
@@ -50,27 +51,25 @@ class ImageService {
   ///
   /// Make a PNG file & return the file path.
   static Future<String> captureFullScrollView({
-    @required BuildContext context,
-    @required GlobalKey key,
-    @required String fileName,
+    required BuildContext context,
+    required GlobalKey key,
+    required String fileName,
     double pixelRatio = 3.0,
   }) async {
     RenderRepaintBoundary boundary =
         key.currentContext?.findRenderObject() as RenderRepaintBoundary;
 
-    if (boundary != null) {
-      final ui.Image image = await boundary.toImage(pixelRatio: pixelRatio);
-      final ByteData byteData =
-          await image.toByteData(format: ui.ImageByteFormat.png);
+    final ui.Image image = await boundary.toImage(pixelRatio: pixelRatio);
+    final ByteData? byteData =
+        await image.toByteData(format: ui.ImageByteFormat.png);
 
-      if (byteData != null) {
-        File file = await createImageFile(
-            fileName: fileName, imageBytes: byteData.buffer.asUint8List());
+    if (byteData != null) {
+      File file = await createImageFile(
+          fileName: fileName, imageBytes: byteData.buffer.asUint8List());
 
-        return file.path;
-      }
+      return file.path;
     }
-
+  
     showSnackBar(
         message: 'failed_to_capture_image'.tr, type: SnackbarType.Failed.index);
 
@@ -81,11 +80,11 @@ class ImageService {
   ///
   /// It will generate image without rendering the widget.
   static Future<void> generateImageFromWidget({
-    @required BuildContext context,
-    @required Widget widget,
-    @required String fileName,
-    @required int option,
-    @required ScrollController scrollController,
+    required BuildContext context,
+    required Widget widget,
+    required String fileName,
+    required int option,
+    required ScrollController scrollController,
     double pixelRatio = 6,
     double targetWidth = 400,
   }) async {
@@ -99,7 +98,7 @@ class ImageService {
         scrollController.position.viewportDimension;
 
     // Capture the widget offscreen
-    final Uint8List imageBytes = await screenshotController.captureFromWidget(
+    final Uint8List? imageBytes = await screenshotController.captureFromWidget(
       widget,
       context: context,
       pixelRatio: pixelRatio,
@@ -109,7 +108,7 @@ class ImageService {
     // if image capture successfully
     if (imageBytes != null) {
       // create file
-      final File file =
+      final File? file =
           await createImageFile(fileName: fileName, imageBytes: imageBytes);
 
       // if file created successfully
@@ -134,7 +133,7 @@ class ImageService {
 
   /// Create a file as per fileName and image.
   static Future<File> createImageFile(
-      {@required String fileName, @required Uint8List imageBytes}) async {
+      {required String fileName, required Uint8List imageBytes}) async {
     final String directory = (await getApplicationDocumentsDirectory()).path;
     final String filePath = '$directory/$fileName';
     final File file = File(filePath);
@@ -146,9 +145,9 @@ class ImageService {
 
   /// Save the image to gallery and open it.
   static Future<void> saveImage(
-      {@required String filePath,
+      {required String filePath,
       String albumName = AppConstants.RECEIPT_IMAGE_ALBUM_NAME}) async {
-    if (filePath != null && filePath != "") {
+    if (!filePath.isNullOrEmpty()) {
       await GallerySaver.saveImage(filePath, albumName: albumName)
           .then((value) {
         OpenFilex.open(filePath);
@@ -161,8 +160,8 @@ class ImageService {
   }
 
   /// Share generated image.
-  static Future<void> shareImage({String filePath}) async {
-    if (filePath != null && filePath != "") {
+  static Future<void> shareImage({required String filePath}) async {
+    if (!filePath.isNullOrEmpty()) {
       await Share.shareXFiles([XFile(filePath)]);
     }
   }

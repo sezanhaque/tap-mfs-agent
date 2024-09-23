@@ -179,7 +179,7 @@ class StatementPage extends StatelessWidget {
   }
 
   /// Widget to get PDF Download button for statement screen
-  Widget getPDFDownloadButton(
+  Widget getDownloadButton(
       {required StatementModel item, StatementController? controller}) {
     /// Check if the transactionType is in implementedPDFStatement
     /// is so then there will be the PDF Download button
@@ -193,14 +193,14 @@ class StatementPage extends StatelessWidget {
       return CustomDownloadButton(
           text: 'download_receipt'.tr.toUpperCase(),
           onPressed: () {
-            controller.StatementReceipt(
+            controller?.StatementReceipt(
                 that: this, code: item.transactionType, txCode: item.txCode);
           });
     }
 
     /// For Dynamic Receipt
     /// Check if transactionType is in Receipt Service
-    else if (ReceiptService.isServiceValueImplemented(item.transactionType)) {
+    else if (ReceiptService.isServiceValueImplemented(item.transactionType!)) {
       return CustomDownloadButton(
           text: 'download_receipt'.tr.toUpperCase(),
           onPressed: () {

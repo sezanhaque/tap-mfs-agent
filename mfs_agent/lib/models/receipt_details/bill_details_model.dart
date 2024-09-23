@@ -1,8 +1,8 @@
 class BillDetailsModel {
-  final String label;
-  final String value;
+  final String? label;
+  final String? value;
 
-  BillDetailsModel({this.label, this.value});
+  BillDetailsModel({required this.label, required this.value});
 
   factory BillDetailsModel.fromJson(Map<String, dynamic> json) {
     return BillDetailsModel(

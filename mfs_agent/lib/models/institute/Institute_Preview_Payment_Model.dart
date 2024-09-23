@@ -3,17 +3,17 @@ import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
 class InstitutePreviewPaymentModel {
   InstitutePreviewPaymentModel({
-    this.response,
-    this.billAmount,
-    this.payload,
+    required this.response,
+    required this.billAmount,
+    required this.payload,
   });
 
-  PreviewResponse response;
-  String billAmount;
-  List<Payload> payload;
+  PreviewResponse? response;
+  String? billAmount;
+  List<Payload>? payload;
+  String? chargeAmount;
+  double? totalAmount;
   bool isCustomAmount = false;
-  String chargeAmount = "";
-  double totalAmount;
 
   InstitutePreviewPaymentModel.fromJson(Map<String, dynamic> json) {
     response = json["response"] == null
@@ -34,7 +34,7 @@ class InstitutePreviewPaymentModel {
   Map<String, dynamic> toJson() => {
         "response": response?.toJson(),
         "billAmount": billAmount,
-        "payload": payload.map((x) => x?.toJson()).toList(),
+        "payload": payload?.map((x) => x.toJson()).toList(),
       };
 
   /// Function to get Response message.
@@ -45,16 +45,16 @@ class InstitutePreviewPaymentModel {
 
 class PreviewResponse {
   PreviewResponse({
-    this.responseCode,
-    this.responseType,
-    this.responseMessage,
-    this.transactionId,
+    required this.responseCode,
+    required this.responseType,
+    required this.responseMessage,
+    required this.transactionId,
   });
 
-  final String responseCode;
-  final String responseType;
-  final String responseMessage;
-  final String transactionId;
+  final String? responseCode;
+  final String? responseType;
+  final String? responseMessage;
+  final String? transactionId;
 
   factory PreviewResponse.fromJson(Map<String, dynamic> json) {
     return PreviewResponse(

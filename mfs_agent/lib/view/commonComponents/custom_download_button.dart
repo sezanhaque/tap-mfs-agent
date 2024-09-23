@@ -10,9 +10,9 @@ class CustomDownloadButton extends StatelessWidget {
   final VoidCallback onPressed;
 
   const CustomDownloadButton({
-    Key key,
-    @required this.text,
-    @required this.onPressed,
+    Key? key,
+    required this.text,
+    required this.onPressed,
   }) : super(key: key);
 
   @override
@@ -21,8 +21,7 @@ class CustomDownloadButton extends StatelessWidget {
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
         padding:
-            EdgeInsets.symmetric(horizontal: 6, vertical: 6), // Minimum padding
-        primary: PrimaryColor,
+            EdgeInsets.symmetric(horizontal: 6, vertical: 6), backgroundColor: PrimaryColor,
         textStyle: TextStyle(
           color: Theme.of(context).primaryColor,
         ),

@@ -1,18 +1,18 @@
 import 'package:agentapp/models/receipt_details/billing_data_model.dart';
 
 class ReceiptDetailsResponseDataModel {
-  final String responseCode;
-  final String responseType;
-  final String responseMessage;
-  final List<BillingDataModel> billingData;
-  final String logo;
+  final String? responseCode;
+  final String? responseType;
+  final String? responseMessage;
+  final List<BillingDataModel>? billingData;
+  final String? logo;
 
   ReceiptDetailsResponseDataModel(
-      {this.responseCode,
-      this.responseType,
-      this.responseMessage,
-      this.billingData,
-      this.logo});
+      {required this.responseCode,
+      required this.responseType,
+      required this.responseMessage,
+      required this.billingData,
+      required this.logo});
 
   factory ReceiptDetailsResponseDataModel.fromJson(Map<String, dynamic> json) {
     var list = json['billingData'] as List;
@@ -33,9 +33,7 @@ class ReceiptDetailsResponseDataModel {
     data['responseCode'] = this.responseCode;
     data['responseType'] = this.responseType;
     data['responseMessage'] = this.responseMessage;
-    if (this.billingData != null) {
-      data['billingData'] = this.billingData.map((v) => v.toJson()).toList();
-    }
+    data['billingData'] = this.billingData?.map((v) => v.toJson()).toList();
     data['logo'] = this.logo;
     return data;
   }

@@ -222,16 +222,16 @@ class TrnsCompaniesScreen extends StatelessWidget {
                       companyChunks[index].map((CompanyModel company) {
                     return company == null
                         ? Container(
-                            width: (SizeConfig.screenWidth - 60) / 3,
-                            height: (SizeConfig.screenWidth - 60) / 3.6,
+                            width: (SizeConfig.screenWidth! - 60) / 3,
+                            height: (SizeConfig.screenWidth! - 60) / 3.6,
                           )
                         : GestureDetector(
                             onTap: () {
-                              companyOnTap(company, controller);
+                              companyOnTap(company);
                             },
                             child: GridCardUnit(
-                              cardWidth: (SizeConfig.screenWidth - 60) / 3,
-                              cardHeight: (SizeConfig.screenWidth - 60) / 3.6,
+                              cardWidth: (SizeConfig.screenWidth! - 60) / 3,
+                              cardHeight: (SizeConfig.screenWidth! - 60) / 3.6,
                               color: GridColor5,
                               cardBodyImgPath:
                                   // ImageConstants.scan_qr,
@@ -246,7 +246,7 @@ class TrnsCompaniesScreen extends StatelessWidget {
         });
   }
 
-  int getTrnsTypeTitle() {
+  int? getTrnsTypeTitle() {
     if (Get.parameters.containsKey('trnsType')) {
       return int.parse(Get.parameters['trnsType']!);
     }
@@ -260,8 +260,8 @@ class TrnsCompaniesScreen extends StatelessWidget {
             companyOnTap(company);
           },
           child: GridCardUnit(
-            cardWidth: (SizeConfig.screenWidth! - 60) / 3,
-            cardHeight: (SizeConfig.screenWidth! - 60) / 3.6,
+            cardWidth: (SizeConfig.screenWidth!! - 60) / 3,
+            cardHeight: (SizeConfig.screenWidth!! - 60) / 3.6,
             color: GridColor5,
             cardBodyImgPath:
                 company.iconSource,
@@ -282,7 +282,7 @@ class TrnsCompaniesScreen extends StatelessWidget {
 
           controller.isLoading = true;
           await controller
-              .fetchCompanies(int.parse(Get.parameters['trnsType']));
+              .fetchCompanies(int.parse(Get.parameters['trnsType']!));
 
           controller.searchTextController.text = "";
         },
@@ -373,7 +373,7 @@ class BillInfoCard extends StatelessWidget {
     return Container(
       width: width,
       padding: EdgeInsets.all(10),
-      // width: cardWidth ?? (SizeConfig.screenWidth - 90) / 2,
+      // width: cardWidth ?? (SizeConfig.screenWidth! - 90) / 2,
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadiusMedium,

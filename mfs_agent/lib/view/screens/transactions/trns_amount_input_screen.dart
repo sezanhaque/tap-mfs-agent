@@ -18,7 +18,6 @@ import 'package:agentapp/view/commonComponents/header_underlined.dart';
 import 'package:agentapp/view/commonComponents/shadowed_radio_button.dart';
 import 'package:agentapp/view/commonComponents/shadowed_text_field.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
@@ -216,11 +215,12 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
       return merchantPaymentHeaderInfo(controller!);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.NESCOPrepaid.index)) {
-      return insuranceHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+      return insuranceHeaderInfo(controller!);
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.Institution.index)) {
-      return insuranceHeaderInfo(controller);
-    }
+      return insuranceHeaderInfo(controller!);
+    } else
+      return SizedBox.shrink();
   }
 
   void checkInputRange(String code) {
@@ -342,12 +342,12 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     if (responses.any((element) => element.statusCode != 200)) {
       String? message = "";
 
-      if (responses[0]?.body['message'] != null ||
-          responses[0]?.body['message'] != "")
-        message = responses[0]?.body['message'];
-      else if (responses[1]?.body['message'] != null ||
-          responses[0]?.body['message'] != "")
-        message = responses[1]?.body['message'];
+      if (responses[0].body['message'] != null ||
+          responses[0].body['message'] != "")
+        message = responses[0].body['message'];
+      else if (responses[1].body['message'] != null ||
+          responses[0].body['message'] != "")
+        message = responses[1].body['message'];
       else
         message = 'Something went wrong. Try later.';
 
@@ -454,9 +454,10 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     } else if (int.parse(Get.parameters['trnsType']!) ==
         TrnsType.MerchantPayment.index) {
       checkInputRange('MPAY');
-    } else if (int.parse(Get.parameters['trnsType']) ==
+    } else if (int.parse(Get.parameters['trnsType']!) ==
         TrnsType.Institution.index) {
-      controller.fetchInstitutionFeesForAmountInput(code: controller.selectedCompany.code);
+      controller.fetchInstitutionFeesForAmountInput(
+          code: controller.selectedCompany!.code!);
     } else {
       Get.toNamed(RouteHelper.getTrnsSubmitScreen(
           int.parse(Get.parameters['trnsType']!)));

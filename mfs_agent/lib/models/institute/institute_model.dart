@@ -1,16 +1,16 @@
 class InstituteModel {
-  final int id;
-  final String code;
-  final String name;
-  final String logo;
-  final int flow;
+  final int? id;
+  final String? code;
+  final String? name;
+  final String? logo;
+  final int? flow;
 
-  InstituteModel({this.id, this.code, this.name, this.logo, this.flow});
+  InstituteModel({required this.id, required this.code, required this.name, required this.logo, required this.flow});
 
   factory InstituteModel.fromJson(Map<String, dynamic> json) {
     return InstituteModel(
       id: json['id'] ?? null,
-      code: json['code'] ?? "",
+      code: json['code'] as String?,
       name: json['name'] ?? "",
       logo: json['logo'] ?? "",
       flow: json['flow'] ?? null,

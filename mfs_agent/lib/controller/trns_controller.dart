@@ -11,6 +11,7 @@ import 'package:agentapp/data/model/response/reb_postpaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/reb_prepaid_service_model.dart';
 import 'package:agentapp/data/model/response/response_model.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/data/repository/trns_repo.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
@@ -406,7 +407,7 @@ class TrnsController extends GetxController implements GetxService {
         setBalanceFromResponse(response);
 
         /// Check if user has sufficient balance
-        if (institutePreviewPaymentModel!.totalAmount > walletBalance) {
+        if (institutePreviewPaymentModel!.totalAmount! > walletBalance) {
           showSnackBar(
               message: 'minimum_balance_needed'.tr +
                   ' ৳${institutePreviewPaymentModel!.totalAmount}.',
@@ -440,9 +441,9 @@ class TrnsController extends GetxController implements GetxService {
 
       institutePreviewPaymentModel!.totalAmount =
           double.parse(amountTextController.text) +
-              double.parse(institutePreviewPaymentModel!.chargeAmount);
+              double.parse(institutePreviewPaymentModel!.chargeAmount!);
 
-      if (institutePreviewPaymentModel!.totalAmount > walletBalance) {
+      if (institutePreviewPaymentModel!.totalAmount! > walletBalance) {
         showSnackBar(
             message: 'minimum_balance_needed'.tr +
                 ' ৳${institutePreviewPaymentModel!.totalAmount}.',
@@ -466,14 +467,14 @@ class TrnsController extends GetxController implements GetxService {
 
   /// Fetch Institute Fee & Charge.
   Future<Response> fetchInstituteFee({required String code}) async {
-    String billAmount = institutePreviewPaymentModel!.isCustomAmount
+    String? billAmount = institutePreviewPaymentModel!.isCustomAmount
         ? amountTextController.text
         : institutePreviewPaymentModel!.billAmount;
 
     Response response = await trnsRepo.getInstitutionFeeCharge(
         toUserNumber: recipientPhoneNumberController.text,
         transactionType: code,
-        amount: double.parse(billAmount));
+        amount: double.parse(billAmount!));
 
     if (response.statusCode == 200 &&
         (response.body["chargeAmount"] != null ||
@@ -502,8 +503,8 @@ class TrnsController extends GetxController implements GetxService {
         .dynamicInstitutionPaymentSubmit(
             amount: institutePreviewPaymentModel!.isCustomAmount
                 ? amountTextController.text
-                : institutePreviewPaymentModel!.billAmount,
-            transactionId: institutePreviewPaymentModel!.response.transactionId,
+                : institutePreviewPaymentModel!.billAmount!,
+            transactionId: institutePreviewPaymentModel!.response!.transactionId!,
             pin: base64.encode(utf8.encode(that.pinCodeController.text)))
         .then((Response response) async {
       if (response.statusCode == 200) {

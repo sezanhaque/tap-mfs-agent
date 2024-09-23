@@ -2682,28 +2682,47 @@ String getResponseMessageFrom3rdParty(Response response,
     {List<String> keys = const ['message', 'error']}) {
   String message = 'something_went_wrong'.tr;
 
-  return response.body?['response']?['responseMessage']! ?? message;
+  return response.body?['response']?['responseMessage'] ?? message;
 }
 
 bool isNullEmptyOrFalse(var o) => o == null || false == o || "" == o;
 
 /// Extension on Object to check
-extension Extension on Object {
+extension ObjectExtension on Object? {
   /// If the object is Null / Empty
-  bool isNullOrEmpty() => this == null || this == '';
+  bool isNullOrEmpty() {
+    if (this == null) return true;
+    if (this is String && (this as String).isEmpty) return true;
+    return false;
+  }
 
   /// If the object is Null / Empty / False
-  bool isNullEmptyOrFalse() => this == null || this == '' || !this;
+  bool isNullEmptyOrFalse() {
+    if (this == null) return true;
+    if (this is String && (this as String).isEmpty) return true;
+    if (this is bool && !(this as bool)) return true;
+    return false;
+  }
 
   /// If the object is Null / Empty / Zero / False
-  bool isNullEmptyZeroOrFalse() =>
-      this == null || this == '' || !this || this == 0;
+  bool isNullEmptyZeroOrFalse() {
+    if (this == null) return true;
+    if (this is String && (this as String).isEmpty) return true;
+    if (this is bool && !(this as bool)) return true;
+    if (this is num && (this as num) == 0) return true;
+    return false;
+  }
 }
 
+
 /// Extension on Object to check
-extension StringExtensions on String {
+extension StringExtensions on String? {
   /// If the string is Null / Empty
-  bool isNullOrEmpty() => this == null || this == '';
+  bool isNullOrEmpty() {
+    if (this == null) return true;
+    if (this is String && (this as String).isEmpty) return true;
+    return false;
+  }
 }
 
 /// Converts a regex pattern string to a Flutter RegExp object.

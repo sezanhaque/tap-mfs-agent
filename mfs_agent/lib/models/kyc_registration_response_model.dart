@@ -4,9 +4,9 @@ class KycRegistrationResponseModel {
   final String message;
 
   KycRegistrationResponseModel({
-    this.status,
-    this.statusCode,
-    this.message,
+    required this.status,
+    required this.statusCode,
+    required this.message,
   });
 
   factory KycRegistrationResponseModel.fromJson(Map<String, dynamic> json) {
