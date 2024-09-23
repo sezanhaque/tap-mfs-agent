@@ -22,6 +22,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 
 class TrnsInstituteDynamicInputScreen extends StatelessWidget {
@@ -29,7 +30,7 @@ class TrnsInstituteDynamicInputScreen extends StatelessWidget {
   dynamic argumentData = Get.arguments;
   InstituteController controller = Get.find<InstituteController>();
 
-  TrnsInstituteDynamicInputScreen({@required this.fieldList}) {}
+  TrnsInstituteDynamicInputScreen({required this.fieldList}) {}
 
   /// Widget for rendering Title section.
   /// It will render logo, Name of the Institute.
@@ -41,7 +42,7 @@ class TrnsInstituteDynamicInputScreen extends StatelessWidget {
             CachedNetworkImage(
               width: Dimensions.LOGO_WIDTH,
               height: Dimensions.LOGO_HEIGHT,
-              imageUrl: controller.selectedInstitute.logo,
+              imageUrl: controller.selectedInstitute.logo!,
               placeholder: (context, url) => CircularProgressIndicator(),
               errorWidget: (context, url, error) =>
                   // Icon(Icons.error),
@@ -50,7 +51,7 @@ class TrnsInstituteDynamicInputScreen extends StatelessWidget {
             SpaceHorizontalMedium(),
             Expanded(
               child: Text(
-                controller.selectedInstitute.name,
+                controller.selectedInstitute.name!,
                 textAlign: TextAlign.start,
                 style: TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
               ),
@@ -67,7 +68,7 @@ class TrnsInstituteDynamicInputScreen extends StatelessWidget {
   }
 
   void onNextTap() {
-    if (Get.find<DynamicFormController>().formKey.currentState.validate()) {
+    if (Get.find<DynamicFormController>().formKey.currentState!.validate()) {
       controller.fetchInstitutionPreviewPayment();
     }
   }
@@ -117,7 +118,7 @@ class TrnsInstituteDynamicInputScreen extends StatelessWidget {
               children: [
                 Padding(
                   padding: EdgeInsets.only(
-                      bottom: SizeConfig.screenHeight * FooterTextPadding),
+                      bottom: SizeConfig.screenHeight! * FooterTextPadding),
                   child: Obx(() {
                     return FooterButton(
                       title: 'next'.tr,
@@ -137,7 +138,7 @@ class TrnsInstituteDynamicInputScreen extends StatelessWidget {
 class DynamicForm extends StatelessWidget {
   final InstituteController controller;
 
-  DynamicForm({@required this.controller});
+  DynamicForm({required this.controller});
 
   /// Function to get Text input type
   TextInputType _getInputType(String type) {
@@ -191,12 +192,11 @@ class DynamicForm extends StatelessWidget {
                 ],
                 validator: FormBuilderValidators.compose([
                   if (field.required)
-                    FormBuilderValidators.required(context,
-                        errorText: "required".tr),
-                  FormBuilderValidators.match(context, field.regex ?? ''),
+                    FormBuilderValidators.required(errorText: "required".tr),
+                  FormBuilderValidators.match(convertToFlutterRegExp(field.regex)),
                 ]),
                 onChange: (value) {
-                  formController.controllers[field.name].value =
+                  formController.controllers[field.name]!.value =
                       TextEditingValue(
                           text: value,
                           selection: TextSelection(
@@ -206,8 +206,8 @@ class DynamicForm extends StatelessWidget {
                   controller.updateFieldValue(field.name, value);
 
                   if (formController
-                      .formKey.currentState.fields[field.name].hasError) {
-                    formController.formKey.currentState.fields[field.name]
+                      .formKey.currentState!.fields[field.name]!.hasError) {
+                    formController.formKey.currentState!.fields[field.name]!
                         .validate();
                     formController.update();
                   }
@@ -219,7 +219,7 @@ class DynamicForm extends StatelessWidget {
         );
       } else if (field.type == enumToString(value: FIELD_TYPES.select)) {
         final currentValue = controller.getFieldValue(field.name);
-        final dropdownItems = field.options?.map((option) {
+        final dropdownItems = field.options.map((option) {
           return DropdownMenuItem<String>(
             value: option.value.toString(),
             child: Text(
@@ -227,7 +227,7 @@ class DynamicForm extends StatelessWidget {
               style: TextStyle(color: Colors.black),
             ),
           );
-        })?.toList();
+        }).toList();
 
         formFields.add(ShadowedDropDownField(
           hintText: field.label,
@@ -236,19 +236,18 @@ class DynamicForm extends StatelessWidget {
           ctrl: formController.controllers[field.name],
           list: dropdownItems,
           value:
-              dropdownItems?.any((item) => item.value == currentValue) == true
+              dropdownItems.any((item) => item.value == currentValue) == true
                   ? currentValue
                   : null,
           validator: field.required
-              ? FormBuilderValidators.required(context,
-                  errorText: "required".tr)
+              ? FormBuilderValidators.required(errorText: "required".tr)
               : null,
           onChange: (value) {
             controller.updateFieldValue(field.name, value);
 
             if (formController
-                .formKey.currentState.fields[field.name].hasError) {
-              formController.formKey.currentState.fields[field.name].validate();
+                .formKey.currentState!.fields[field.name]!.hasError) {
+              formController.formKey.currentState!.fields[field.name]!.validate();
               formController.update();
             }
           },
@@ -303,7 +302,7 @@ class DynamicForm extends StatelessWidget {
                           return null;
                       },
                       onChange: (value) {
-                        formController.controllers[field.name].value =
+                        formController.controllers[field.name]!.value =
                             TextEditingValue(
                                 text: value,
                                 selection: TextSelection(
@@ -313,8 +312,8 @@ class DynamicForm extends StatelessWidget {
                         controller.updateFieldValue(field.name, value);
 
                         if (formController
-                            .formKey.currentState.fields[field.name].hasError) {
-                          formController.formKey.currentState.fields[field.name]
+                            .formKey.currentState!.fields[field.name]!.hasError) {
+                          formController.formKey.currentState!.fields[field.name]!
                               .validate();
                           formController.update();
                         }

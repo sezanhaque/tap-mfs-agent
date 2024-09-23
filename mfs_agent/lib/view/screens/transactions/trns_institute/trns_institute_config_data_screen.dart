@@ -24,7 +24,7 @@ class TrnsInstituteConfigDataScreen extends StatelessWidget {
             CachedNetworkImage(
               width: Dimensions.LOGO_WIDTH,
               height: Dimensions.LOGO_HEIGHT,
-              imageUrl: controller.selectedInstitute.logo,
+              imageUrl: controller.selectedInstitute.logo!,
               placeholder: (context, url) => CircularProgressIndicator(),
               errorWidget: (context, url, error) =>
                   // Icon(Icons.error),
@@ -33,7 +33,7 @@ class TrnsInstituteConfigDataScreen extends StatelessWidget {
             SpaceHorizontalMedium(),
             Expanded(
               child: Text(
-                controller.selectedInstitute.name,
+                controller.selectedInstitute.name!,
                 textAlign: TextAlign.start,
                 style: TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
               ),

@@ -4,13 +4,12 @@ import 'dart:io';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
-import 'package:connectivity/connectivity.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 /// Network Service Controller to check if the device is connected to internet
 class NetworkServiceController extends GetxController implements GetxService {
-
   /// If the device is connected to internet or not
   bool isConnected = false;
 
@@ -54,7 +53,7 @@ class NetworkServiceController extends GetxController implements GetxService {
     print("On _startMonitoring ${DateTime.now()}");
 
     connectivity.onConnectivityChanged
-        .listen((ConnectivityResult result) async {
+        .listen((List<ConnectivityResult> result) async {
       await _checkInternetConnection();
     });
   }
@@ -70,10 +69,10 @@ class NetworkServiceController extends GetxController implements GetxService {
   Future<void> _checkInternetConnection() async {
     await connectivity
         .checkConnectivity()
-        .then((ConnectivityResult result) async {
-      print("Result: $result");
+        .then((List<ConnectivityResult> connectivityResult) async {
+      print("Result: $connectivityResult");
 
-      if (result == ConnectivityResult.none) {
+      if (connectivityResult.contains(ConnectivityResult.none)) {
         _notConnected();
         return;
       } else {
@@ -119,7 +118,7 @@ class NetworkServiceController extends GetxController implements GetxService {
   ///
   /// else not connected to internet
   void _getHost() async {
-    await _isHostReachable().then((value) {
+    await _isHostReachable().then((bool value) {
       print("Timer in _isHostReachable ${_timer?.hashCode} ${DateTime.now()}");
 
       if (value) {
@@ -164,21 +163,24 @@ class NetworkServiceController extends GetxController implements GetxService {
         },
         child: AppDialog(
           isDismissible: false,
-          child: Center(
-            child: (Column(
-              children: [
-                Image.asset(
-                  ImageConstants.NO_INTERNET,
-                  fit: BoxFit.fitWidth,
-                ),
-                SpaceVerticalSmall(),
-                Text("no_internet".tr),
-                SpaceVerticalSmall(),
-                Text("no_internet_message".tr),
-                SpaceVerticalMedium(),
-                TextButton(onPressed: _getHost, child: Text("retry".tr)),
-              ],
-            )),
+          child: Container(
+            color: Colors.white,
+            child: Center(
+              child: (Column(
+                children: [
+                  Image.asset(
+                    ImageConstants.NO_INTERNET,
+                    fit: BoxFit.fitWidth,
+                  ),
+                  SpaceVerticalSmall(),
+                  Text("no_internet".tr),
+                  SpaceVerticalSmall(),
+                  Text("no_internet_message".tr),
+                  SpaceVerticalMedium(),
+                  TextButton(onPressed: _getHost, child: Text("retry".tr)),
+                ],
+              )),
+            ),
           ),
         ),
       ),

@@ -117,7 +117,7 @@ class TrnsInstituteListScreen extends StatelessWidget {
                                   leading: CachedNetworkImage(
                                     width: Dimensions.LOGO_WIDTH,
                                     height: Dimensions.LOGO_HEIGHT,
-                                    imageUrl: institute.logo,
+                                    imageUrl: institute.logo!,
                                     placeholder: (context, url) =>
                                         CircularProgressIndicator(),
                                     errorWidget: (context, url, error) =>
@@ -125,8 +125,8 @@ class TrnsInstituteListScreen extends StatelessWidget {
                                         Image.asset(ImageConstants.TAP_LOGO,
                                             fit: BoxFit.contain),
                                   ),
-                                  title: Text(institute.name),
-                                  subtitle: Text(institute.code),
+                                  title: Text(institute.name!),
+                                  subtitle: Text(institute.code!),
                                   trailing: Icon(Icons.arrow_forward,
                                       color: Colors.green),
                                   onTap: () {

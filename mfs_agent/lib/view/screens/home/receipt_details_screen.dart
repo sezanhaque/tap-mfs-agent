@@ -54,7 +54,8 @@ class ReceiptDetailsScreen extends StatelessWidget {
 
         transactionId = argumentData[0]["transactionId"];
         transactionType = argumentData[1]["transactionType"];
-        fileName = 'TAP Receipt $transactionType $transactionId.png';
+        fileName =
+            'TAP Receipt $transactionType $transactionId ${DateTime.now().millisecondsSinceEpoch.toString()}.png';
 
         controller.getReceiptData(
             transactionId: transactionId!, transactionType: transactionType!);
@@ -261,8 +262,8 @@ class ReceiptDetailsScreen extends StatelessWidget {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(50),
             ),
-            backgroundColor: PrimaryColor,
-            textStyle: TextStyle(fontSize: 16, color: PrimaryColor),
+            // backgroundColor: Colors.white,
+            textStyle: TextStyle(fontSize: 16),
           ),
         ));
   }
@@ -303,7 +304,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
                   width: SizeConfig.screenWidth! * 0.14,
                   height: SizeConfig.screenWidth! * 0.14,
                   fit: BoxFit.contain,
-                  imageUrl: controller.receiptDetailsResponseDataModel.logo!,
+                  imageUrl: controller.receiptDetailsResponseDataModel!.logo!,
                   placeholder: (context, url) => CircularProgressIndicator(),
                   errorWidget: (context, url, error) =>
                       Image.asset(ImageConstants.TAP_LOGO, fit: BoxFit.contain),
@@ -334,7 +335,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: controller.receiptDetailsResponseDataModel.billingData!
+      children: controller.receiptDetailsResponseDataModel!.billingData!
           .map<Widget>((BillingDataModel billingDataModel) {
         return Column(
           children: [

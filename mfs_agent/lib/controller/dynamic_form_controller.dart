@@ -12,9 +12,9 @@ import 'package:get/get.dart';
 /// It will generate input fields depending on "fieldLists".
 ///
 /// We need unique TextEditingController, FocusNode for each input field.
-/// 
+///
 /// FocusNode is needed when user tries to interact with that field.
-/// 
+///
 /// @author: Sayedul Haque Sarker
 /// @email: sezansarker@gmail.com
 class DynamicFormController extends GetxController {
@@ -52,11 +52,14 @@ class DynamicFormController extends GetxController {
   }
 
   /// Function to check if the field has any error.
-  bool? checkFieldHasError(String formControlName) {
-    if (
-        formKey.currentState!.fields.containsKey(formControlName)) {
-      return formKey.currentState?.fields[formControlName]?.hasError;
+  bool checkFieldHasError(String formControlName) {
+    final currentState = formKey.currentState;
+
+    if (currentState != null &&
+        currentState.fields.containsKey(formControlName)) {
+      return currentState.fields[formControlName]?.hasError ?? false;
     }
+
     return false;
   }
 }

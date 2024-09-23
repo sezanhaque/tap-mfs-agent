@@ -30,22 +30,20 @@ class TrnsInstituteConfirmScreen extends StatelessWidget {
           SpaceHorizontalMedium(),
           Expanded(
             child: Text(
-              controller.selectedInstitute.name,
+              controller.selectedInstitute.name!,
               style: TextStyle(color: SubTextColor),
             ),
           ),
           SpaceHorizontalMedium(),
           Container(
-            child: Image.network(controller.selectedInstitute.logo,
+            child: Image.network(controller.selectedInstitute.logo!,
                 height: 40, width: 40, fit: BoxFit.contain),
           ),
         ]);
   }
 
   String companyAppBarTitle() {
-    return controller.selectedInstitute != null
-        ? controller.selectedInstitute?.name
-        : '';
+    return controller.selectedInstitute.name ?? "";
   }
 
   /// Function to populate dynamic widget from api response
@@ -60,7 +58,7 @@ class TrnsInstituteConfirmScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: generateDynamicWidgets(
-                  controller.institutePreviewPaymentModel.payload),
+                  controller.institutePreviewPaymentModel.payload!),
               // Generate from here
             ),
           ),
@@ -115,14 +113,14 @@ class TrnsInstituteConfirmScreen extends StatelessWidget {
             Expanded(
               flex: 1,
               child: Text(
-                item.label,
+                item.label!,
                 style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
               ),
             ),
             Expanded(
               flex: 1,
               child: Text(
-                ": " + item.value,
+                ": " + item.value!,
                 style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
               ),
             ),
@@ -151,7 +149,7 @@ class TrnsInstituteConfirmScreen extends StatelessWidget {
                   children: [
                     Padding(
                       padding: EdgeInsets.only(
-                          bottom: SizeConfig.screenHeight * FooterTextPadding),
+                          bottom: SizeConfig.screenHeight! * FooterTextPadding),
                       child: controller.isLoading.value
                           ? Container(
                               child: Center(

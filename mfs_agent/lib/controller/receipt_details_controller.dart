@@ -16,7 +16,7 @@ class ReceiptDetailsController extends GetxController {
       {required this.receiptDetailsRepo, required this.sharedPreferences});
 
   var isLoading = false.obs;
-  late ReceiptDetailsResponseDataModel receiptDetailsResponseDataModel;
+  ReceiptDetailsResponseDataModel? receiptDetailsResponseDataModel;
 
   @override
   void onInit() {
@@ -30,8 +30,7 @@ class ReceiptDetailsController extends GetxController {
 
   /// Get Receipt Data.
   Future<void> getReceiptData(
-      {required String transactionId,
-      required String transactionType}) async {
+      {required String transactionId, required String transactionType}) async {
     try {
       isLoading(true);
       Response response = await receiptDetailsRepo.getReceiptData(

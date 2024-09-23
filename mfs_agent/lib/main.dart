@@ -94,6 +94,14 @@ class MyApp extends StatelessWidget {
               navigatorKey: Get.key,
               locale: localizeController.locale,
               theme: ThemeData(
+                useMaterial3: true,
+                colorScheme: ColorScheme.fromSwatch(
+                    primarySwatch: Colors.green,
+                    errorColor: Colors.red,
+                    accentColor: Colors.grey,
+                    backgroundColor: Colors.green,
+                    brightness: Brightness.light),
+
                 primarySwatch: Colors.green,
                 primaryColor: Colors.green,
                 unselectedWidgetColor: Colors.green,
@@ -156,10 +164,59 @@ class MyApp extends StatelessWidget {
                   // labelLarge: TextStyle(color: Colors.green), // Button text color
                 ),
 
+                buttonTheme: ButtonThemeData(
+                  buttonColor:
+                      Colors.green, // Background color (orange in my case).
+                  textTheme: ButtonTextTheme.accent,
+                  colorScheme: Theme.of(context)
+                      .colorScheme
+                      .copyWith(secondary: Colors.white), // Text color
+                ),
+
+                textButtonTheme: TextButtonThemeData(
+                  style: ButtonStyle(
+                    foregroundColor: WidgetStateProperty.resolveWith<Color?>(
+                      (Set<WidgetState> states) {
+                        if (states.contains(WidgetState.pressed)) {
+                          return Colors.green.withOpacity(0.5);
+                        }
+                        return Colors.green; // Use the component's default.
+                      },
+                    ),
+                    backgroundColor: WidgetStateProperty.resolveWith<Color?>(
+                      (Set<WidgetState> states) {
+                        if (states.contains(WidgetState.pressed)) {
+                          return Colors.white.withOpacity(0.5);
+                        }
+                        return Colors.white; // Use the component's default.
+                      },
+                    ),
+                  ),
+                ),
+
                 // Progress Indicator
                 progressIndicatorTheme: ProgressIndicatorThemeData(
                   color: Colors.green,
                 ),
+              ).copyWith(
+                brightness: Brightness.light,
+                buttonTheme: ButtonThemeData(
+                  buttonColor:
+                      Colors.green, // Background color (orange in my case).
+                  textTheme: ButtonTextTheme.accent,
+                  colorScheme: Theme.of(context)
+                      .colorScheme
+                      .copyWith(secondary: Colors.white), // Text color
+                ),
+                colorScheme: ColorScheme.fromSwatch(
+                    primarySwatch: Colors.green,
+                    errorColor: Colors.red,
+                    accentColor: Colors.grey,
+                    backgroundColor: Colors.green,
+                    brightness: Brightness.light),
+                primaryColor: Colors.green,
+                primaryColorLight: Colors.green,
+                primaryColorDark: Colors.green,
               ),
               translations: Messages(
                 languages: languages,

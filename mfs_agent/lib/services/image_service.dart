@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:gallery_saver/gallery_saver.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
+import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
@@ -116,6 +117,7 @@ class ImageService {
         // save image or share image depending on option
         if (option == RECEIPT_DOWNLOAD_OPTION.DOWNLOAD.index) {
           await saveImage(filePath: file.path);
+          // await saveImage(fileName: fileName, imageBytes: imageBytes);
         } else if (option == RECEIPT_DOWNLOAD_OPTION.SHARE.index) {
           await shareImage(filePath: file.path);
         }
@@ -158,6 +160,32 @@ class ImageService {
       });
     }
   }
+
+  /// Save the image to gallery using ImageGallerySaver and open it.
+  // static Future<void> saveImage({
+  //   required String fileName,
+  //   required Uint8List imageBytes
+  // }) async {
+  //   final result = await ImageGallerySaver.saveImage(
+  //     imageBytes,
+  //     name: fileName,
+  //     quality: 100
+  //   );
+
+  //   // Check if the image was saved successfully
+  //   if (result['isSuccess'] == true && result['filePath'] != null) {
+  //     final filePath = result['filePath'];
+  //     print('Image saved successfully at: $filePath');
+
+  //     // Open the saved image using OpenFilex
+  //     await OpenFilex.open(filePath);
+  //   } else {
+  //     showSnackBar(
+  //       message: 'failed_to_save_image'.tr,
+  //       type: SnackbarType.Failed.index,
+  //     );
+  //   }
+  // }
 
   /// Share generated image.
   static Future<void> shareImage({required String filePath}) async {

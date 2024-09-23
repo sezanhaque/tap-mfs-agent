@@ -383,6 +383,7 @@
   "charge_processing_error": "চার্জ প্রক্রিয়াকরণ ব্যর্থ হয়েছে!",
   "failed_to_capture_image": "ইমেজ ক্যাপচার করতে ব্যর্থ হয়েছে।",
   "failed_to_save_image": "ইমেজ সংরক্ষণ করতে ব্যর্থ হয়েছে।",
+  "failed_to_open_image": "ছবি খুলতে ব্যর্থ হয়েছে।",
   "failed_to_create_file": "ফাইল তৈরি করতে ব্যর্থ হয়েছে।",
 
   "version": "ভার্সন ১.০.২৮, বিল্ড ২৮"

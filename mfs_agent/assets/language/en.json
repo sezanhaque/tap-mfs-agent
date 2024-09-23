@@ -378,6 +378,7 @@
   "data_not_found": "Data not found",
   "failed_to_capture_image": "Failed to capture image.",
   "failed_to_save_image": "Failed to save image.",
+  "failed_to_open_image": "Failed to open image.",
   "failed_to_create_file": "Failed to create file.",
 
   "all_institutions": "All Institutions",

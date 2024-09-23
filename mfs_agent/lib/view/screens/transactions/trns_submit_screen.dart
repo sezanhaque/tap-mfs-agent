@@ -69,18 +69,18 @@ class TrnsSubmitScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.NESCOPrepaid.index)) {
       return getNESCOPrePaidSummary(controller, payload);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.NESCOPostpaid.index)) {
       return getNESCOPostPaidSummary(controller, payload);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
             TrnsType.WASADE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.KGDCL.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.WASAKE.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.WZPDCE.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.KGDCL.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.PASGE.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.LNTXE.index)) {
       return getEkPaySummary(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.BPDBPR.index)) {
@@ -117,8 +117,8 @@ class TrnsSubmitScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.Institution.index)) {
       // return [Text(successMessage)];
-      return getDynamicInstitutionTransactionInfoCells(controller, payload);
-    } else if ((int.parse(Get.parameters['trnsType']) ==
+      return getDynamicInstitutionTransactionInfoCells(controller!, payload);
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.REBPrepaid.index)) {
       return getTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
@@ -135,13 +135,13 @@ class TrnsSubmitScreen extends StatelessWidget {
       return getTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
             TrnsType.WASADE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.WASAKE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.BAKHRE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.WZPDCE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.JALGE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.KGDCL.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.PASGE.index) ||
-        (int.parse(Get.parameters['trnsType']) == TrnsType.LNTXE.index)) {
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.WASAKE.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.WZPDCE.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.JALGE.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.KGDCL.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.PASGE.index) ||
+        (int.parse(Get.parameters['trnsType']!) == TrnsType.LNTXE.index)) {
       return getTransactionInfoCells(controller, payload);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.BPDBPR.index)) {
@@ -583,11 +583,11 @@ class TrnsSubmitScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            item.label + ": ",
+            item.label! + ": ",
             style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
           ),
           Text(
-            item.value,
+            item.value!,
             style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
           ),
           SpaceVerticalMedium(),
@@ -597,19 +597,21 @@ class TrnsSubmitScreen extends StatelessWidget {
   }
 
   /// Function to check if a key exists in the dynamic response payload
-  Object keyExistsInPayload({List<Payload> payload, String key}) {
-    payload.forEach((element) {
-      if (element.key == key)
+  Map<String, Object?> keyExistsInPayload(
+      {required List<Payload> payload, required String key}) {
+    for (var element in payload) {
+      if (element.key == key) {
         return {
           "result": true,
           "key": key,
           "label": element.label,
           "value": element.value
         };
-    });
+      }
+    }
 
     return {
-      "result": true,
+      "result": false, // Adjusted to false to indicate the key was not found
     };
   }
 
@@ -617,7 +619,7 @@ class TrnsSubmitScreen extends StatelessWidget {
       TrnsController controller) {
     return [
       Text(
-        "To: ${controller.selectedCompany.description}",
+        "To: ${controller.selectedCompany!.description!}",
         style: TextStyle(
             fontSize: Dimensions.FONT_SIZE_SMALL, color: PrimaryColor),
       ),
@@ -668,14 +670,14 @@ class TrnsSubmitScreen extends StatelessWidget {
 
   List<Widget> getDynamicInstitutionTransactionInfoCells(
       TrnsController controller, payload) {
-    String billAmount = controller.institutePreviewPaymentModel.isCustomAmount
+    String billAmount = controller.institutePreviewPaymentModel!.isCustomAmount
         ? controller.amountTextController.text
-        : controller.institutePreviewPaymentModel.billAmount;
+        : controller.institutePreviewPaymentModel!.billAmount!;
 
     String newBalance = payload != null
         ? controller.walletBalance.toStringAsFixed(2)
         : (controller.walletBalance -
-                controller.institutePreviewPaymentModel.totalAmount)
+                controller.institutePreviewPaymentModel!.totalAmount!)
             .toStringAsFixed(2);
     return [
       payload != null
@@ -706,12 +708,12 @@ class TrnsSubmitScreen extends StatelessWidget {
           InfoCell(
               title: "charge".tr,
               text:
-                  "৳ ${controller.institutePreviewPaymentModel.chargeAmount}"),
+                  "৳ ${controller.institutePreviewPaymentModel!.chargeAmount!}"),
           SpaceHorizontalMedium(),
           InfoCell(
               title: "total_amount_2".tr,
               text:
-                  "৳ ${controller.institutePreviewPaymentModel.totalAmount.toStringAsFixed(2)}"),
+                  "৳ ${controller.institutePreviewPaymentModel!.totalAmount!.toStringAsFixed(2)}"),
         ],
       ),
       SpaceVerticalMedium(),
@@ -768,7 +770,7 @@ class TrnsSubmitScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "To: ${controller.selectedCompany.description}",
+                  "To: ${controller.selectedCompany!.description!}",
                   style: TextStyle(
                       fontSize: Dimensions.FONT_SIZE_SMALL,
                       color: PrimaryColor),
@@ -815,7 +817,7 @@ class TrnsSubmitScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "To: ${controller.selectedCompany.description}",
+                  "To: ${controller.selectedCompany!.description!}",
                   style: TextStyle(
                       fontSize: Dimensions.FONT_SIZE_SMALL,
                       color: PrimaryColor),
@@ -1116,25 +1118,25 @@ class TrnsSubmitScreen extends StatelessWidget {
                       /// Get the Trns Type parameter from route and match with the the TrnsType enum
                       /// Ex: if the route contains 'WASADE' then the TrnsType will be 'Trnstype.WASADE'
                       /// Then we split the string and get the last word which is 'WASADE'
-                      '${TrnsType.values[int.parse(Get.parameters["trnsType"])].toString().split('.').last}'
+                      '${TrnsType.values[int.parse(Get.parameters["trnsType"]!)].toString().split('.').last}'
                           .tr,
                   style: TextStyle(
                       fontSize: Dimensions.FONT_SIZE_DEFAULT,
                       color: PrimaryColor),
                 ),
-                if (int.parse(Get.parameters['trnsType']) ==
+                if (int.parse(Get.parameters['trnsType']!) ==
                     TrnsType.BAKHRE.index) ...[
                   Text(
                     '${"customer_online_code".tr + ": " + controller.customerNumberController.text}',
                     style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
                   )
-                ] else if ((int.parse(Get.parameters['trnsType']) ==
+                ] else if ((int.parse(Get.parameters['trnsType']!) ==
                         TrnsType.WZPDCE.index) ||
-                    (int.parse(Get.parameters['trnsType']) ==
+                    (int.parse(Get.parameters['trnsType']!) ==
                         TrnsType.JALGE.index) ||
-                    (int.parse(Get.parameters['trnsType']) ==
+                    (int.parse(Get.parameters['trnsType']!) ==
                         TrnsType.KGDCL.index) ||
-                    (int.parse(Get.parameters['trnsType']) ==
+                    (int.parse(Get.parameters['trnsType']!) ==
                         TrnsType.PASGE.index)) ...[
                   Text(
                     '${"account_number".tr + ": " + controller.customerNumberController.text}',
@@ -1193,7 +1195,7 @@ class TrnsSubmitScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "To: ${controller.selectedCompany.description}",
+                  "To: ${controller.selectedCompany!.description!}",
                   style: TextStyle(
                       fontSize: Dimensions.FONT_SIZE_SMALL,
                       color: PrimaryColor),

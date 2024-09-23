@@ -592,7 +592,7 @@ class RouteHelper {
 
     GetPage(
         name: _trnsInstituteDynamicInputScreen,
-        page: () => TrnsInstituteDynamicInputScreen()),
+        page: () => TrnsInstituteDynamicInputScreen(fieldList: [],)),
 
     GetPage(
         name: _trnsInstituteConfirmScreen,

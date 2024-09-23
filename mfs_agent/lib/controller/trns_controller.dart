@@ -163,7 +163,7 @@ class TrnsController extends GetxController implements GetxService {
 
   /// Make the grid data into 3 by 3 grid and the blank part into SizeBox
   /// so that it will show 3 rows in a row.
-  /// 
+  ///
   /// This function is generic typed.
   List<List<T?>> getChunksList<T>(List<T> data) {
     List<List<T?>> chunks = [];
@@ -186,12 +186,15 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   List<NidServiceModel>? get getNidServices => _nidServices;
-  bool? checkFieldHasError(formControlName) {
-    if (formKey.currentState != null &&
-        formKey.currentState!.fields.containsKey(formControlName)) {
-      return formKey.currentState?.fields[formControlName]?.hasError;
+
+  bool checkFieldHasError(String formControlName) {
+    final currentState = formKey.currentState;
+
+    if (currentState != null &&
+        currentState.fields.containsKey(formControlName)) {
+      return currentState.fields[formControlName]?.hasError ?? false;
     }
-    print('here');
+
     return false;
   }
 
@@ -428,7 +431,8 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   /// Fetch Institution Fees & Charges for custom amount input.
-  Future<void> fetchInstitutionFeesForAmountInput({required String code}) async {
+  Future<void> fetchInstitutionFeesForAmountInput(
+      {required String code}) async {
     if (!isLoading) {
       isLoading = true;
       update();
@@ -437,7 +441,8 @@ class TrnsController extends GetxController implements GetxService {
     Response response = await fetchInstituteFee(code: code);
 
     if (response.statusCode == 200) {
-      institutePreviewPaymentModel!.chargeAmount = response.body["chargeAmount"];
+      institutePreviewPaymentModel!.chargeAmount =
+          response.body["chargeAmount"];
 
       institutePreviewPaymentModel!.totalAmount =
           double.parse(amountTextController.text) +
@@ -504,7 +509,8 @@ class TrnsController extends GetxController implements GetxService {
             amount: institutePreviewPaymentModel!.isCustomAmount
                 ? amountTextController.text
                 : institutePreviewPaymentModel!.billAmount!,
-            transactionId: institutePreviewPaymentModel!.response!.transactionId!,
+            transactionId:
+                institutePreviewPaymentModel!.response!.transactionId!,
             pin: base64.encode(utf8.encode(that.pinCodeController.text)))
         .then((Response response) async {
       if (response.statusCode == 200) {
@@ -2073,15 +2079,14 @@ class TrnsController extends GetxController implements GetxService {
         //     int.parse(Get.parameters['trnsType'])));
       }
       // Ek Pay
-      else if (
-          Get.parameters['trnsType'] == TrnsType.WASADE.index.toString() ||
-              Get.parameters['trnsType'] == TrnsType.WASAKE.index.toString() ||
-              Get.parameters['trnsType'] == TrnsType.BAKHRE.index.toString() ||
-              Get.parameters['trnsType'] == TrnsType.WZPDCE.index.toString() ||
-              Get.parameters['trnsType'] == TrnsType.JALGE.index.toString() ||
-              Get.parameters['trnsType'] == TrnsType.KGDCL.index.toString() ||
-              Get.parameters['trnsType'] == TrnsType.PASGE.index.toString() ||
-              Get.parameters['trnsType'] == TrnsType.LNTXE.index.toString()) {
+      else if (Get.parameters['trnsType'] == TrnsType.WASADE.index.toString() ||
+          Get.parameters['trnsType'] == TrnsType.WASAKE.index.toString() ||
+          Get.parameters['trnsType'] == TrnsType.BAKHRE.index.toString() ||
+          Get.parameters['trnsType'] == TrnsType.WZPDCE.index.toString() ||
+          Get.parameters['trnsType'] == TrnsType.JALGE.index.toString() ||
+          Get.parameters['trnsType'] == TrnsType.KGDCL.index.toString() ||
+          Get.parameters['trnsType'] == TrnsType.PASGE.index.toString() ||
+          Get.parameters['trnsType'] == TrnsType.LNTXE.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }

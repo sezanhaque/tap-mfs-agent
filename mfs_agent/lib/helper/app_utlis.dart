@@ -32,8 +32,18 @@ import 'package:get/get_connect/http/src/response/response.dart';
 
 import 'colors_utils.dart';
 
+Future<pw.Font> loadFont() async {
+  final fontData = await rootBundle.load('assets/font/Roboto-Regular.ttf');
+  return pw.Font.ttf(fontData);
+}
+
+
 generateReceiptPdf(pw.Widget content, Map statementDetails) async {
   final pdf = pw.Document();
+    // Load the custom TTF font
+  // Load the font
+  final ttf = await loadFont();
+
   var footerImage = pw.MemoryImage(
     (await rootBundle.load(ImageConstants.FOOTER_PDF_PNG)).buffer.asUint8List(),
   );
@@ -2658,7 +2668,7 @@ class _MyCheckBoxState extends State<MyCheckBox> {
 /// It will check if the response body has a
 /// key value or it will return default error message.
 String getResponseMessage(Response response,
-    {List<String> keys = const ['message', 'error']}) {
+    {List<String> keys = const ['message', 'responseMessage', 'error']}) {
   String message = 'something_went_wrong'.tr;
 
   keys.forEach((String key) {
