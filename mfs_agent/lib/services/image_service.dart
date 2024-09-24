@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -9,14 +10,15 @@ import 'package:agentapp/util/app_enums.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:gallery_saver/gallery_saver.dart';
+import 'package:flutter/services.dart';
+import 'package:gal/gal.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
-import 'package:image_gallery_saver/image_gallery_saver.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
+// import 'package:gallery_saver/gallery_saver.dart';
+// import 'package:image_gallery_saver/image_gallery_saver.dart';
 
 /// An Image Service class to:
 /// * Generate Image in PNG file
@@ -39,9 +41,9 @@ class ImageService {
     await captureFullScrollView(context: context, key: key, fileName: fileName)
         .then((String filePath) async {
       if (option == RECEIPT_DOWNLOAD_OPTION.DOWNLOAD.index) {
-        await saveImage(filePath: filePath);
+        // await saveImage(filePath: filePath);
       } else if (option == RECEIPT_DOWNLOAD_OPTION.SHARE.index) {
-        await shareImage(filePath: filePath);
+        // await shareImage(filePath: filePath);
       }
     });
   }
@@ -70,7 +72,7 @@ class ImageService {
 
       return file.path;
     }
-  
+
     showSnackBar(
         message: 'failed_to_capture_image'.tr, type: SnackbarType.Failed.index);
 
@@ -80,6 +82,75 @@ class ImageService {
   /// Capture Widget using Screenshot Package and then generate an image from that widget.
   ///
   /// It will generate image without rendering the widget.
+  ///
+  /// This function calls saveImage function to save and open image
+  /// which uses Gallery_Saver & OpenFilex to save and open image.
+  ///
+  /// We are trying not to use Gallery_Saver as it is not maintained.
+  ///
+  /// it has a dependency on http 0.13 package for which we cannot update
+  /// the http package to latest version.
+  ///
+  /// So whenever we need to update http package then we need to
+  /// switch this function with the other implementation.
+  // static Future<void> generateImageFromWidget({
+  //   required BuildContext context,
+  //   required Widget widget,
+  //   required String fileName,
+  //   required int option,
+  //   required ScrollController scrollController,
+  //   double pixelRatio = 6,
+  //   double targetWidth = 400,
+  // }) async {
+  //   ScreenshotController screenshotController = ScreenshotController();
+
+  //   // Ensure the scrollable widget is laid out before calculating dimensions
+  //   // await Future.delayed(Duration(milliseconds: 100));
+
+  //   // Calculate the total height of the scrollable content
+  //   double totalHeight = scrollController.position.maxScrollExtent +
+  //       scrollController.position.viewportDimension;
+
+  //   // Capture the widget offscreen
+  //   final Uint8List? imageBytes = await screenshotController.captureFromWidget(
+  //     widget,
+  //     context: context,
+  //     pixelRatio: pixelRatio,
+  //     targetSize: Size(targetWidth, totalHeight),
+  //   );
+
+  //   // if image capture successfully
+  //   if (imageBytes != null) {
+  //     // create file
+  //     final File? file =
+  //         await createImageFile(fileName: fileName, imageBytes: imageBytes);
+
+  //     // if file created successfully
+  //     if (file != null) {
+  //       // save image or share image depending on option
+  //       if (option == RECEIPT_DOWNLOAD_OPTION.DOWNLOAD.index) {
+  //         await saveImage(filePath: file.path);
+  //       } else if (option == RECEIPT_DOWNLOAD_OPTION.SHARE.index) {
+  //         await shareImage(file: file);
+  //       }
+  //     } else {
+  //       showSnackBar(
+  //           message: 'failed_to_create_file'.tr,
+  //           type: SnackbarType.Failed.index);
+  //     }
+  //   } else {
+  //     showSnackBar(
+  //         message: 'failed_to_capture_image'.tr,
+  //         type: SnackbarType.Failed.index);
+  //   }
+  // }
+
+  /// Capture Widget using Screenshot Package and then generate an image from that widget.
+  ///
+  /// It will generate image without rendering the widget.
+  ///
+  /// This function uses GAL plugin to save image.
+  /// OpenFilex to open image.
   static Future<void> generateImageFromWidget({
     required BuildContext context,
     required Widget widget,
@@ -108,18 +179,28 @@ class ImageService {
 
     // if image capture successfully
     if (imageBytes != null) {
-      // create file
-      final File? file =
+      final File file =
           await createImageFile(fileName: fileName, imageBytes: imageBytes);
 
-      // if file created successfully
-      if (file != null) {
-        // save image or share image depending on option
+      // If file created successfully
+      if (await file.exists()) {
         if (option == RECEIPT_DOWNLOAD_OPTION.DOWNLOAD.index) {
-          await saveImage(filePath: file.path);
-          // await saveImage(fileName: fileName, imageBytes: imageBytes);
+          try {
+            // Save Image
+            await Gal.putImage(file.path,
+                album: AppConstants.RECEIPT_IMAGE_ALBUM_NAME);
+
+            // Force media scan to show the image in the gallery
+            await scanFile(file.uri.toString());
+
+            // Open Image
+            await openImage(file: file);
+          } on GalException catch (e) {
+            showSnackBar(
+                message: e.type.message, type: SnackbarType.Failed.index);
+          }
         } else if (option == RECEIPT_DOWNLOAD_OPTION.SHARE.index) {
-          await shareImage(filePath: file.path);
+          await shareImage(file: file);
         }
       } else {
         showSnackBar(
@@ -133,11 +214,12 @@ class ImageService {
     }
   }
 
-  /// Create a file as per fileName and image.
+  /// Create a JPG Image file as per fileName and image bytes.
   static Future<File> createImageFile(
       {required String fileName, required Uint8List imageBytes}) async {
     final String directory = (await getApplicationDocumentsDirectory()).path;
-    final String filePath = '$directory/$fileName';
+    final String filePath = '$directory/$fileName' +
+        '_${DateTime.now().microsecondsSinceEpoch.toString()}.jpg';
     final File file = File(filePath);
 
     await file.writeAsBytes(imageBytes);
@@ -146,31 +228,35 @@ class ImageService {
   }
 
   /// Save the image to gallery and open it.
-  static Future<void> saveImage(
-      {required String filePath,
-      String albumName = AppConstants.RECEIPT_IMAGE_ALBUM_NAME}) async {
-    if (!filePath.isNullOrEmpty()) {
-      await GallerySaver.saveImage(filePath, albumName: albumName)
-          .then((value) {
-        OpenFilex.open(filePath);
-      }).catchError((onError) {
-        showSnackBar(
-            message: 'failed_to_save_image'.tr,
-            type: SnackbarType.Failed.index);
-      });
-    }
-  }
+  ///
+  /// This function uses Gallery_Saver to save image.
+  ///
+  /// OpenFileX to open image.
+  ///
+  /// We are trying not to use Gallery_Saver as it is not maintained.
+  ///
+  /// it has a dependency on http 0.13 package for which we cannot update
+  /// the http package to latest version.
+  // static Future<void> saveImage(
+  //     {required String filePath,
+  //     String albumName = AppConstants.RECEIPT_IMAGE_ALBUM_NAME}) async {
+  //   if (!filePath.isNullOrEmpty()) {
+  //     await GallerySaver.saveImage(filePath, albumName: albumName)
+  //         .then((value) {
+  //       OpenFilex.open(filePath);
+  //     }).catchError((onError) {
+  //       showSnackBar(
+  //           message: 'failed_to_save_image'.tr,
+  //           type: SnackbarType.Failed.index);
+  //     });
+  //   }
+  // }
 
-  /// Save the image to gallery using ImageGallerySaver and open it.
-  // static Future<void> saveImage({
-  //   required String fileName,
-  //   required Uint8List imageBytes
-  // }) async {
-  //   final result = await ImageGallerySaver.saveImage(
-  //     imageBytes,
-  //     name: fileName,
-  //     quality: 100
-  //   );
+  /// Save the Image to gallery using Image_Gallery_Saver plugin and open it.
+  // static Future<void> saveImageToGalley(
+  //     {required String fileName, required Uint8List imageBytes}) async {
+  //   final result = await ImageGallerySaver.saveImage(imageBytes,
+  //       name: fileName, quality: 100);
 
   //   // Check if the image was saved successfully
   //   if (result['isSuccess'] == true && result['filePath'] != null) {
@@ -178,7 +264,7 @@ class ImageService {
   //     print('Image saved successfully at: $filePath');
 
   //     // Open the saved image using OpenFilex
-  //     await OpenFilex.open(filePath);
+  //     await openImage(file: filePath);
   //   } else {
   //     showSnackBar(
   //       message: 'failed_to_save_image'.tr,
@@ -187,10 +273,55 @@ class ImageService {
   //   }
   // }
 
+  /// Function to open an image.
+  static Future<void> openImage({required File file}) async {
+    await OpenFilex.open(file.path).then((OpenResult result) {
+      if (result.type == ResultType.noAppToOpen) {
+        showSnackBar(
+          message: 'no_app_to_open_file'.tr,
+          type: SnackbarType.Failed.index,
+        );
+      } else if (result.type == ResultType.fileNotFound) {
+        showSnackBar(
+          message: 'file_does_not_exists'.tr,
+          type: SnackbarType.Failed.index,
+        );
+      } else if (result.type == ResultType.permissionDenied) {
+        showSnackBar(
+          message: 'permission_denied'.tr,
+          type: SnackbarType.Failed.index,
+        );
+      } else if (result.type == ResultType.error) {
+        showSnackBar(
+          message: 'something_went_wrong'.tr,
+          type: SnackbarType.Failed.index,
+        );
+      }
+    });
+  }
+
   /// Share generated image.
-  static Future<void> shareImage({required String filePath}) async {
-    if (!filePath.isNullOrEmpty()) {
-      await Share.shareXFiles([XFile(filePath)]);
-    }
+  ///
+  /// Delete the file after share.
+  static Future<void> shareImage({required File file}) async {
+    await Share.shareXFiles([XFile(file.path)])
+        .then((ShareResult result) async {
+      if (result.status == ShareResultStatus.success) {
+        await file.delete();
+      }
+    });
+  }
+
+  /// Sometimes, the media scanner does not pick up new files immediately.
+  ///
+  /// You can force the media scanner to scan the new file by sending a broadcast:
+  static Future<void> scanFile(String fileUri) async {
+    await Process.run('am', [
+      'broadcast',
+      '-a',
+      'android.intent.action.MEDIA_SCANNER_SCAN_FILE',
+      '-d',
+      fileUri
+    ]);
   }
 }

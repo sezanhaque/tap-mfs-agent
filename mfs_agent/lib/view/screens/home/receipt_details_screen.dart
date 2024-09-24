@@ -9,6 +9,7 @@ import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/receipt_details/bill_details_model.dart';
 import 'package:agentapp/models/receipt_details/billing_data_model.dart';
 import 'package:agentapp/services/image_service.dart';
+import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/app_enums.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
@@ -54,8 +55,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
 
         transactionId = argumentData[0]["transactionId"];
         transactionType = argumentData[1]["transactionType"];
-        fileName =
-            'TAP Receipt $transactionType $transactionId ${DateTime.now().millisecondsSinceEpoch.toString()}.png';
+        fileName = 'TAP_Receipt_$transactionId';
 
         controller.getReceiptData(
             transactionId: transactionId!, transactionType: transactionType!);
@@ -105,7 +105,8 @@ class ReceiptDetailsScreen extends StatelessWidget {
                                     child: _buildIconButton(
                                       context,
                                       icon: Icons.download,
-                                      label: 'Download',
+                                      label: 'download'.tr,
+                                      loadingLabel: 'downloading'.tr,
                                       isLoading: isDownloading,
                                       isEnabled: isDownloadButtonEnabled,
                                       onPressed: () async {
@@ -144,7 +145,8 @@ class ReceiptDetailsScreen extends StatelessWidget {
                                     child: _buildIconButton(
                                       context,
                                       icon: Icons.share,
-                                      label: 'Share',
+                                      label: 'share'.tr,
+                                      loadingLabel: 'sharing'.tr,
                                       isLoading: isSharing,
                                       isEnabled: isShareButtonEnabled,
                                       onPressed: () async {
@@ -239,6 +241,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
   Widget _buildIconButton(BuildContext context,
       {required IconData icon,
       required String label,
+      required String loadingLabel,
       required VoidCallback onPressed,
       required RxBool isLoading,
       required RxBool isEnabled}) {
@@ -255,7 +258,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
                 )
               : Icon(icon, size: 24),
           label: Text(
-            label,
+            isLoading.value ? loadingLabel : label,
           ),
           style: TextButton.styleFrom(
             padding: EdgeInsets.symmetric(vertical: 12.0, horizontal: 16.0),

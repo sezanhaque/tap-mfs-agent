@@ -21,7 +21,7 @@ dependencies:
   url_strategy: ^0.3.0
   shimmer_animation: ^2.1.0+1
   image_picker: ^1.0.4
-  http: ^0.13.6
+  http: ^1.2.2
   pin_code_fields: ^8.0.1
   page_transition: ^2.1.0
   flutter_svg: ^2.0.5
@@ -30,7 +30,7 @@ dependencies:
   camera: ^0.11.0+2
   path: ^1.8.2
   path_provider: ^2.1.1
-  gallery_saver: ^2.3.2
+  # gallery_saver: ^2.3.2
   flutter_native_image: ^0.0.6+1
   url_launcher: ^6.1.11
   carousel_slider: ^5.0.0
@@ -55,7 +55,7 @@ dependencies:
   form_builder_validators: ^11.0.0
   video_player: ^2.9.1
   connectivity_plus: ^6.0.5
-  image_gallery_saver: ^2.0.3
+  gal: ^2.3.0
 
 dev_dependencies:
   flutter_test:

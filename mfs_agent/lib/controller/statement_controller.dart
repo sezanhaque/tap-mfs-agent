@@ -10,8 +10,6 @@ import 'package:agentapp/data/model/response/statement_receipt_data_model.dart';
 import 'package:agentapp/data/repository/statement_repo.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/view/screens/home/statement_screen.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pdf/widgets.dart' as pw;
 

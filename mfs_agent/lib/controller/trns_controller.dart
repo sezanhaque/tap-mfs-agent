@@ -2510,25 +2510,25 @@ class TrnsController extends GetxController implements GetxService {
     return selectedCompany != null ? selectedCompany!.description : '';
   }
 
+  /// Filter Transaction ID from response message
   String getTrxID(String message) {
-    if (message == null || message == "") {
+    if (message.isNullOrEmpty()) {
       return "-";
     } else if (message.contains("TxID:")) {
-      String modiffied = message.toString().split('TxID:').last.trim();
-      if (modiffied.contains(".")) {
-        print(modiffied.split(".").first.trim());
-        return modiffied.split(".").first.trim();
-      } else if (modiffied.contains(" ")) {
-        return modiffied.split(" ").first.trim();
+      String modified = message.toString().split('TxID:').last.trim();
+      if (modified.contains(".")) {
+        print(modified.split(".").first.trim());
+        return modified.split(".").first.trim();
+      } else if (modified.contains(" ")) {
+        return modified.split(" ").first.trim();
       }
-      return modiffied;
+      return modified;
     } else if (message.contains("TxId:")) {
       return message.toString().split('TxId:').last.trim();
     } else if (message.contains("TxID#")) {
       return message.toString().split('TxID#').last.trim();
-    } else {
-      return "-";
     }
+    return "-";
   }
 
   /// This function is called whenever the text field changes

@@ -192,7 +192,7 @@
   "scan_b2b_collection_qr_code": "বি টু বি ওয়ালেটের QR কোড স্ক্যান করুন",
   "or": "অথবা",
   "customer_mobile_number": "Customer Mobile Number",
-  "something_went_wrong": "Something Went Wrong",
+  "something_went_wrong": "কিছু ভুল হয়েছে।",
   "user_not_found": "User not found",
   "cash_in": "ক্যাশ ইন",
   "to": "To",
@@ -336,7 +336,9 @@
   "making_payment": "পেমেন্ট করা হচ্ছে...",
   "processing": "প্রক্রিয়াধীন...",
   "share": "শেয়ার",
+  "sharing": "শেয়ারিং...",
   "download": "ডাউনলোড",
+  "downloading": "ডাউনলোডিং...",
   "download_receipt": "ডাউনলোড রিসিপ্ট",
   "billing_information": "বিলিং তথ্য",
   "payment_information": "পেমেন্ট তথ্য",
@@ -385,6 +387,9 @@
   "failed_to_save_image": "ইমেজ সংরক্ষণ করতে ব্যর্থ হয়েছে।",
   "failed_to_open_image": "ছবি খুলতে ব্যর্থ হয়েছে।",
   "failed_to_create_file": "ফাইল তৈরি করতে ব্যর্থ হয়েছে।",
+  "file_does_not_exists": "ফাইল বিদ্যমান নেই।",
+  "no_app_to_open_file": "ফাইল খোলার জন্য কোনো অ্যাপ পাওয়া যায়নি।",
+  "permission_denied": "অনুমতি অস্বীকার করা হয়েছে।",
 
   "version": "ভার্সন ১.০.২৮, বিল্ড ২৮"
 }
