@@ -294,7 +294,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
 
                 /// Vertical Line between logos
                 Padding(
-                  padding: const EdgeInsets.only(left: 15, right: 15),
+                  padding: const EdgeInsets.only(left: 5, right: 15),
                   child: Container(
                     width: 1,
                     height: SizeConfig.screenWidth! * 0.14,

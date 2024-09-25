@@ -163,7 +163,7 @@ class ImageService {
     ScreenshotController screenshotController = ScreenshotController();
 
     // Ensure the scrollable widget is laid out before calculating dimensions
-    await Future.delayed(Duration(milliseconds: 100));
+    // await Future.delayed(Duration(milliseconds: 100));
 
     // Calculate the total height of the scrollable content
     double totalHeight = scrollController.position.maxScrollExtent +
@@ -190,11 +190,11 @@ class ImageService {
             await Gal.putImage(file.path,
                 album: AppConstants.RECEIPT_IMAGE_ALBUM_NAME);
 
-            // Force media scan to show the image in the gallery
-            await scanFile(file.uri.toString());
-
             // Open Image
             await openImage(file: file);
+
+            // Force media scan to show the image in the gallery
+            await scanFile(file.uri.toString());
           } on GalException catch (e) {
             showSnackBar(
                 message: e.type.message, type: SnackbarType.Failed.index);
@@ -213,6 +213,61 @@ class ImageService {
           type: SnackbarType.Failed.index);
     }
   }
+
+  /// Capture Widget using Screenshot Package and then generate an image from that widget.
+  ///
+  /// It will generate image without rendering the widget.
+  ///
+  /// This function uses Method Channel to to save & open image.
+  // static Future<void> generateImageFromWidget({
+  //   required BuildContext context,
+  //   required Widget widget,
+  //   required String fileName,
+  //   required int option,
+  //   required ScrollController scrollController,
+  //   double pixelRatio = 6,
+  //   double targetWidth = 400,
+  // }) async {
+  //   ScreenshotController screenshotController = ScreenshotController();
+
+  //   // Ensure the scrollable widget is laid out before calculating dimensions
+  //   // await Future.delayed(Duration(milliseconds: 100));
+
+  //   // Calculate the total height of the scrollable content
+  //   double totalHeight = scrollController.position.maxScrollExtent +
+  //       scrollController.position.viewportDimension;
+
+  //   // Capture the widget offscreen
+  //   final Uint8List? imageBytes = await screenshotController.captureFromWidget(
+  //     widget,
+  //     context: context,
+  //     pixelRatio: pixelRatio,
+  //     targetSize: Size(targetWidth, totalHeight),
+  //   );
+
+  //   // if image capture successfully
+  //   if (imageBytes != null) {
+  //     fileName =
+  //         fileName + "_" + DateTime.now().millisecondsSinceEpoch.toString();
+
+  //     final String? imagePath =
+  //         await saveImageMethodChannel(imageBytes, fileName);
+
+  //     if (imagePath != null) {
+  //       print("Image path from Method Channel: $imagePath");
+
+  //       if (option == RECEIPT_DOWNLOAD_OPTION.DOWNLOAD.index) {
+  //         await openImageMethodChannel(imagePath);
+  //       } else if (option == RECEIPT_DOWNLOAD_OPTION.SHARE.index) {
+  //         await shareImageFromUri(imagePath);
+  //       }
+  //     }
+  //   } else {
+  //     showSnackBar(
+  //         message: 'failed_to_capture_image'.tr,
+  //         type: SnackbarType.Failed.index);
+  //   }
+  // }
 
   /// Create a JPG Image file as per fileName and image bytes.
   static Future<File> createImageFile(
@@ -273,7 +328,7 @@ class ImageService {
   //   }
   // }
 
-  /// Function to open an image.
+  /// Function to open an image using OpenFilex plugin.
   static Future<void> openImage({required File file}) async {
     await OpenFilex.open(file.path).then((OpenResult result) {
       if (result.type == ResultType.noAppToOpen) {
@@ -323,5 +378,69 @@ class ImageService {
       '-d',
       fileUri
     ]);
+  }
+
+  static const _channel =
+      MethodChannel('com.trustaxiatapay.agentapp/image_service');
+
+  // Method to save the image using Method Channel
+  static Future<String?> saveImageMethodChannel(
+      Uint8List bytes, String fileName) async {
+    try {
+      final String? imagePath = await _channel.invokeMethod('saveImage', {
+        'imageBytes': bytes,
+        'fileName': fileName,
+      });
+      return imagePath;
+    } catch (e) {
+      print("Error saving image: $e");
+      return null;
+    }
+  }
+
+  // Method to open the image from image absolute path using Method channel
+  static Future<void> openImageMethodChannel(String imagePath) async {
+    try {
+      await _channel.invokeMethod('openImage', {'imagePath': imagePath});
+    } catch (e) {
+      print("Error opening image: $e");
+    }
+  }
+
+  // Method to share the image from image absolute path using Method Channel
+  static Future<void> shareImageMethodChannel(String imagePath) async {
+    try {
+      await _channel.invokeMethod('shareImage', {'imagePath': imagePath});
+    } catch (e) {
+      print("Error sharing image: $e");
+    }
+  }
+
+  /// Share Image from Uri
+  static Future<void> shareImageFromUri(String contentUri) async {
+    try {
+      final filePath = await getFilePathFromUri(contentUri);
+      if (filePath != null) {
+        print("from uri to absolute file path: $filePath");
+        final XFile xFile = XFile(filePath);
+        await Share.shareXFiles([xFile]);
+      } else {
+        print('File path could not be resolved');
+      }
+    } catch (e) {
+      print('Error: $e');
+    }
+  }
+
+  /// Get File Path from Uri using Method Channel
+  static Future<String?> getFilePathFromUri(String contentUri) async {
+    try {
+      final String? filePath =
+          await _channel.invokeMethod('getFilePath', {'uri': contentUri});
+      return filePath;
+    } on PlatformException catch (e) {
+      print('Failed to get file path: ${e.message}');
+      return null;
+    }
   }
 }
