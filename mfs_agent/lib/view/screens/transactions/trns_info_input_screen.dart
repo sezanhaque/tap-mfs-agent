@@ -1,4 +1,3 @@
-
 import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
@@ -1699,18 +1698,20 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
 
           SpaceVerticalMedium(),
 
-          /// If TrnsType is 
-          /// 
+          /// If TrnsType is
+          ///
           /// Bakhrabad Gas (BAKHRE) /
           /// Jalalabad Gas (JALGE) /
-          /// Pacschimanchal Gas (PASGE) / 
+          /// Pacschimanchal Gas (PASGE) /
           /// Karnaphuli Gas (KGDCL)
-          /// 
+          ///
           /// then show Mobile Number text field
           if ((int.parse(Get.parameters['trnsType']!) ==
                   TrnsType.BAKHRE.index) ||
-              (int.parse(Get.parameters['trnsType']!) == TrnsType.JALGE.index) ||
-              (int.parse(Get.parameters['trnsType']!) == TrnsType.KGDCL.index) ||
+              (int.parse(Get.parameters['trnsType']!) ==
+                  TrnsType.JALGE.index) ||
+              (int.parse(Get.parameters['trnsType']!) ==
+                  TrnsType.KGDCL.index) ||
               (int.parse(Get.parameters['trnsType']!) ==
                   TrnsType.PASGE.index)) ...[
             ShadowedTextField(
@@ -1748,11 +1749,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           ] else
             SizedBox.shrink(),
 
-          /// If TrnsType is 
-          /// 
-          /// West Zone Post Paid (WZPDCE) / 
-          /// Bakhrabad Gas (BAKHRE) 
-          /// 
+          /// If TrnsType is
+          ///
+          /// West Zone Post Paid (WZPDCE) /
+          /// Bakhrabad Gas (BAKHRE)
+          ///
           /// then show Bill Type field
           if (int.parse(Get.parameters['trnsType']!) == TrnsType.WASAKE.index ||
               int.parse(Get.parameters['trnsType']!) ==
@@ -1781,11 +1782,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           ] else
             SizedBox.shrink(),
 
-          /// If TrnsType is 
-          /// 
-          /// Khulna WASA (WASAKE) / 
-          /// Bakhrabad Gas (BAKHRE) 
-          /// 
+          /// If TrnsType is
+          ///
+          /// Khulna WASA (WASAKE) /
+          /// Bakhrabad Gas (BAKHRE)
+          ///
           /// then create a medium space Bill Type / Meter Type Field
           if (int.parse(Get.parameters['trnsType']!) == TrnsType.WASAKE.index ||
               int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index)

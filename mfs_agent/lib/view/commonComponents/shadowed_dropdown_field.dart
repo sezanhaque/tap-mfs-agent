@@ -46,7 +46,7 @@ class _ShadowedDropDownFieldState extends State<ShadowedDropDownField> {
         children: [
           inputShadowBox(),
           FormBuilderDropdown(
-            name: widget.formControlName!,
+            name: widget.formControlName ?? "",
             // itemHeight: 200,
             initialValue: widget.value,
             //keyboardAppearance: Brightness.dark,

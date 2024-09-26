@@ -159,10 +159,10 @@ class CustomerOnboardingRepo {
     request.fields['purpose'] = 'None';
     request.fields['additional_information'] = 'None';
 
-    var response = await request.send();
-
     print("nid header => " + request.headers.toString());
     print("nid fields => " + request.fields.toString());
+
+    var response = await request.send();
 
     return response;
   }

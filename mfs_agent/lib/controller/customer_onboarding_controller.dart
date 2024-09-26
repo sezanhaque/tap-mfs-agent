@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:agentapp/data/api/api_checker.dart';
 import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/repository/customer_onboarding_repo.dart';
+import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/kyc_registration_response_model.dart';
 import 'package:agentapp/models/nid_info_model.dart';
 import 'package:agentapp/models/reg_other_info_model.dart';
@@ -196,26 +197,26 @@ class CustomerOnboardingController extends GetxController
     _isLoading = false;
 
     bool _isSuccess;
-    Map map = jsonDecode(await response.stream.bytesToString());
-    print("Customer NID response after decode => " + map.toString());
-
-    try {
-      apiResponseMessage = map["message"];
-    } catch (e) {
-      print(e);
-    }
 
     if (response.statusCode == 200) {
       try {
+        Map map = jsonDecode(await response.stream.bytesToString());
+        print("Customer NID response after decode => " + map.toString());
+
+        apiResponseMessage = map["message"];
+
         nidInfoModel = NidInfoModel.fromJson(map["data"]);
+        _isSuccess = true;
       } catch (e) {
         print(e);
+        apiResponseMessage = "something_went_wrong".tr;
+        _isSuccess = false;
       }
-      _isSuccess = true;
     } else {
       ApiChecker.checkApi(Response(
           statusCode: response.statusCode,
           statusText: '${response.statusCode} ${response.reasonPhrase}'));
+      apiResponseMessage = "something_went_wrong".tr;
       _isSuccess = false;
     }
     update();

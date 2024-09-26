@@ -190,7 +190,7 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Text(
-                              'didnt_receive_otp'.tr,
+                              'didnt_receive_otp'.tr + " ",
                               style: TextStyle(
                                 fontSize: 18,
                               ),

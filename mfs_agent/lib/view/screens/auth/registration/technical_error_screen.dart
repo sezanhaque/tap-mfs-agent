@@ -70,6 +70,7 @@ class TechnicalErrorScreen extends StatelessWidget {
           },
           child: SingleChildScrollView(
             child: Container(
+              alignment: Alignment.bottomLeft,
               child: Padding(
                 padding: EdgeInsets.only(
                   left: AppLeftPadding,
@@ -85,13 +86,12 @@ class TechnicalErrorScreen extends StatelessWidget {
                     ),
                     IconButton(
                       //splashRadius: 50,
-                      iconSize: 350,
+                      iconSize: 300,
                       padding: EdgeInsets.zero,
                       alignment: Alignment.bottomCenter,
                       icon: Icon(
                         ///Icons.check_circle_outline,
                         Icons.error_outline_rounded,
-                        size: 350,
                       ),
                       color: ErrorColor,
                       disabledColor: ErrorColor,
@@ -104,7 +104,7 @@ class TechnicalErrorScreen extends StatelessWidget {
                     //   size: 400,
                     // ),
                     SizedBox(
-                      height: 40,
+                      height: 60,
                     ),
                     TitleText(
                       text: message,
