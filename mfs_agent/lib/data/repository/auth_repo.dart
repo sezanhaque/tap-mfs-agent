@@ -5,7 +5,7 @@ import 'dart:typed_data';
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/data/model/response/profile_model.dart';
 import 'package:agentapp/util/app_constants.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
+// import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
@@ -76,24 +76,24 @@ class AuthRepo {
   Future<Response> updateToken() async {
     String? _deviceToken;
     if (GetPlatform.isIOS) {
-      NotificationSettings settings =
-          await FirebaseMessaging.instance.requestPermission(
-        alert: true,
-        announcement: false,
-        badge: true,
-        carPlay: false,
-        criticalAlert: false,
-        provisional: false,
-        sound: true,
-      );
-      if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-        _deviceToken = await _saveDeviceToken();
-      }
+      // NotificationSettings settings =
+      //     await FirebaseMessaging.instance.requestPermission(
+      //   alert: true,
+      //   announcement: false,
+      //   badge: true,
+      //   carPlay: false,
+      //   criticalAlert: false,
+      //   provisional: false,
+      //   sound: true,
+      // );
+      // if (settings.authorizationStatus == AuthorizationStatus.authorized) {
+      //   _deviceToken = await _saveDeviceToken();
+      // }
     } else {
       _deviceToken = await _saveDeviceToken();
     }
     if (!GetPlatform.isWeb) {
-      FirebaseMessaging.instance.subscribeToTopic(AppConstants.TOPIC);
+      // FirebaseMessaging.instance.subscribeToTopic(AppConstants.TOPIC);
     }
     return await apiClient.postData(AppConstants.TOKEN_URI,
         {"_method": "put", "token": getUserToken(), "fcm_token": _deviceToken});
@@ -102,7 +102,7 @@ class AuthRepo {
   Future<String?> _saveDeviceToken() async {
     String? _deviceToken = '';
     if (!GetPlatform.isWeb) {
-      _deviceToken = (await FirebaseMessaging.instance.getToken())!;
+      // _deviceToken = (await FirebaseMessaging.instance.getToken())!;
     }
     print('--------Device Token---------- ' + _deviceToken);
       return _deviceToken;
@@ -146,7 +146,7 @@ class AuthRepo {
 
   Future<bool> clearSharedData() async {
     if (!GetPlatform.isWeb) {
-      await FirebaseMessaging.instance.unsubscribeFromTopic(AppConstants.TOPIC);
+      // await FirebaseMessaging.instance.unsubscribeFromTopic(AppConstants.TOPIC);
     }
     await sharedPreferences.remove(AppConstants.TOKEN);
     await sharedPreferences.remove(AppConstants.USER_ADDRESS);
@@ -179,7 +179,7 @@ class AuthRepo {
       updateToken();
     } else {
       if (!GetPlatform.isWeb) {
-        FirebaseMessaging.instance.unsubscribeFromTopic(AppConstants.TOPIC);
+        // FirebaseMessaging.instance.unsubscribeFromTopic(AppConstants.TOPIC);
       }
     }
     sharedPreferences.setBool(AppConstants.NOTIFICATION, isActive);

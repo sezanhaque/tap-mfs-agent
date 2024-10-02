@@ -5,26 +5,26 @@ import 'package:agentapp/controller/localization_controller.dart';
 import 'package:agentapp/controller/network_service_controller.dart';
 import 'package:agentapp/controller/registration_controller.dart';
 import 'package:agentapp/controller/theme_controller.dart';
-import 'package:agentapp/helper/notification_helper.dart';
+// import 'package:agentapp/helper/notification_helper.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/messages.dart';
 import 'package:camera/camera.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
+// import 'package:firebase_core/firebase_core.dart';
+// import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_broadcasts/flutter_broadcasts.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+// import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:url_strategy/url_strategy.dart';
 
 import 'controller/splash_controller.dart';
 import 'helper/get_di.dart' as di;
 
-final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-    FlutterLocalNotificationsPlugin();
+// final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+//     FlutterLocalNotificationsPlugin();
 
 Future<void> main() async {
   setPathUrlStrategy();
@@ -32,21 +32,21 @@ Future<void> main() async {
   SystemChrome.setPreferredOrientations(
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
   final cameras = await availableCameras();
-  await Firebase.initializeApp();
+  // await Firebase.initializeApp();
   Map<String, Map<String, String>> _languages = await di.init();
 
-  try {
-    if (GetPlatform.isMobile) {
-      final NotificationAppLaunchDetails? notificationAppLaunchDetails =
-          await flutterLocalNotificationsPlugin
-              .getNotificationAppLaunchDetails();
-      if (notificationAppLaunchDetails?.didNotificationLaunchApp ?? false) {
-        //_orderID = notificationAppLaunchDetails.payload != null ? int.parse(notificationAppLaunchDetails.payload) : null;
-      }
-      await NotificationHelper.initialize(flutterLocalNotificationsPlugin);
-      FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
-    }
-  } catch (e) {}
+  // try {
+  //   if (GetPlatform.isMobile) {
+  //     final NotificationAppLaunchDetails? notificationAppLaunchDetails =
+  //         await flutterLocalNotificationsPlugin
+  //             .getNotificationAppLaunchDetails();
+  //     if (notificationAppLaunchDetails?.didNotificationLaunchApp ?? false) {
+  //       //_orderID = notificationAppLaunchDetails.payload != null ? int.parse(notificationAppLaunchDetails.payload) : null;
+  //     }
+  //     await NotificationHelper.initialize(flutterLocalNotificationsPlugin);
+  //     FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
+  //   }
+  // } catch (e) {}
 
   Future.delayed(const Duration(seconds: 15), () {
     Get.put(NetworkServiceController());

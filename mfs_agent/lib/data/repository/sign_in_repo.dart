@@ -5,7 +5,7 @@ import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/data/model/response/deviceInfo.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/util/app_constants.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
+// import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -50,7 +50,7 @@ class SignInRepo {
 
   Future<bool> clearSharedData() async {
     if (!GetPlatform.isWeb) {
-      await FirebaseMessaging.instance.unsubscribeFromTopic(AppConstants.TOPIC);
+      // await FirebaseMessaging.instance.unsubscribeFromTopic(AppConstants.TOPIC);
     }
     await sharedPreferences.remove(AppConstants.TOKEN);
     return true;
