@@ -15,7 +15,7 @@ import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
+// import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -2484,7 +2484,7 @@ Future<DeviceInfo> getDeviceInfo() async {
   deviceInfo.manufacturer = androidDeviceInfo.manufacturer;
   deviceInfo.modelName = androidDeviceInfo.model;
   deviceInfo.rootDevice = (await Root.isRooted()) == true ? 1 : 0;
-  deviceInfo.firebaseDeviceToken = await FirebaseMessaging.instance.getToken();
+  // deviceInfo.firebaseDeviceToken = await FirebaseMessaging.instance.getToken();
   deviceInfo.osName = 'android';
   return deviceInfo;
 }

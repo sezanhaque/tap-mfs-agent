@@ -5,7 +5,7 @@ import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/data/model/response/deviceInfo.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/util/app_constants.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
+// import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
@@ -51,9 +51,9 @@ class SignInRepo {
   }
 
   Future<bool> clearSharedData() async {
-    if (!GetPlatform.isWeb) {
-      await FirebaseMessaging.instance.unsubscribeFromTopic(AppConstants.TOPIC);
-    }
+    // if (!GetPlatform.isWeb) {
+    //   await FirebaseMessaging.instance.unsubscribeFromTopic(AppConstants.TOPIC);
+    // }
     await sharedPreferences.remove(AppConstants.TOKEN);
     return true;
   }

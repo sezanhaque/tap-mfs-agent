@@ -1,7 +1,7 @@
 import 'package:agentapp/view/screens/home/home_screen.dart';
 import 'package:agentapp/view/screens/home/statement_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+// import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
@@ -17,7 +17,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   PageController _pageController;
   int _pageIndex = 0;
   List<Widget> _screens;
-  FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin;
+  // FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin;
 
   @override
   void initState() {
@@ -41,12 +41,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
       //Container(),
     ];
 
-    var androidInitialize = AndroidInitializationSettings('notification_icon');
-    var iOSInitialize = IOSInitializationSettings();
-    var initializationsSettings =
-        InitializationSettings(android: androidInitialize, iOS: iOSInitialize);
-    flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
-    flutterLocalNotificationsPlugin.initialize(initializationsSettings);
+    // var androidInitialize = AndroidInitializationSettings('notification_icon');
+    // var iOSInitialize = IOSInitializationSettings();
+    // var initializationsSettings =
+    //     InitializationSettings(android: androidInitialize, iOS: iOSInitialize);
+    // flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+    // flutterLocalNotificationsPlugin.initialize(initializationsSettings);
 
     /*FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       print("onMessage: ${message.data}");

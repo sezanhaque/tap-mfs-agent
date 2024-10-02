@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/util/app_constants.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
+// import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
@@ -61,24 +61,24 @@ class UserStatusRepo {
   Future<Response> updateToken() async {
     String _deviceToken;
     if (GetPlatform.isIOS) {
-      NotificationSettings settings =
-          await FirebaseMessaging.instance.requestPermission(
-        alert: true,
-        announcement: false,
-        badge: true,
-        carPlay: false,
-        criticalAlert: false,
-        provisional: false,
-        sound: true,
-      );
-      if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-        _deviceToken = await _saveDeviceToken();
-      }
+      // NotificationSettings settings =
+      //     await FirebaseMessaging.instance.requestPermission(
+      //   alert: true,
+      //   announcement: false,
+      //   badge: true,
+      //   carPlay: false,
+      //   criticalAlert: false,
+      //   provisional: false,
+      //   sound: true,
+      // );
+      // if (settings.authorizationStatus == AuthorizationStatus.authorized) {
+      //   _deviceToken = await _saveDeviceToken();
+      // }
     } else {
       _deviceToken = await _saveDeviceToken();
     }
     if (!GetPlatform.isWeb) {
-      FirebaseMessaging.instance.subscribeToTopic(AppConstants.TOPIC);
+      // FirebaseMessaging.instance.subscribeToTopic(AppConstants.TOPIC);
     }
     return await apiClient.postData(AppConstants.TOKEN_URI,
         {"_method": "put", "token": getUserToken(), "fcm_token": _deviceToken});
@@ -86,9 +86,9 @@ class UserStatusRepo {
 
   Future<String> _saveDeviceToken() async {
     String _deviceToken = '';
-    if (!GetPlatform.isWeb) {
-      _deviceToken = await FirebaseMessaging.instance.getToken();
-    }
+    // if (!GetPlatform.isWeb) {
+    //   _deviceToken = await FirebaseMessaging.instance.getToken();
+    // }
     if (_deviceToken != null) {
       print('--------Device Token---------- ' + _deviceToken);
     }
