@@ -1,57 +1,7 @@
-// buildscript {
-//     // ext.kotlin_version = '2.0.20'
-//     ext.kotlin_version = '1.8.22'
-//     repositories {
-//         google()
-//         jcenter()
-//     }
-
-//     dependencies {
-//         classpath 'com.android.tools.build:gradle:7.4.0'
-//         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-//         classpath 'com.google.gms:google-services:4.3.5'
-//     }
-// }
-
-// allprojects {
-//     repositories {
-//         google()
-//         jcenter()
-//     }
-
-//     tasks.withType(JavaCompile) {
-//         options.compilerArgs << '-Xlint:-options'
-//     }
-// }
-
-// rootProject.buildDir = '../build'
-// subprojects {
-//     project.buildDir = "${rootProject.buildDir}/${project.name}"
-//     project.evaluationDependsOn(':app')
-// }
-// // subprojects {
-// //     project.evaluationDependsOn(':app')
-// // }
-
-// subprojects {
-//    if (project.hasProperty('android')) {
-//            project.android {
-//                if (namespace == null) {
-//                    namespace project.group
-//                }
-//            }
-//        }
-// }
-
-// tasks.register("clean", Delete) {
-//     delete rootProject.buildDir
-// }
-
 group 'com.trustaxiatapay.agentapp'
 buildscript {
-//    ext.kotlin_version = '2.0.20'
     ext.kotlin_version = '1.8.22'
-//    ext.kotlin_version = '1.9.0'
+
     repositories {
         google()
         mavenCentral()
@@ -69,17 +19,6 @@ allprojects {
         google()
         mavenCentral()
     }
-
-    // tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
-    //     kotlinOptions {
-    //         jvmTarget = "17"  // Use "1.8" if you want to target Java 1.8
-    //     }
-    // }
-
-    // tasks.withType(JavaCompile).configureEach {
-    //     sourceCompatibility = JavaVersion.VERSION_17  // Use JavaVersion.VERSION_1_8 for Java 1.8
-    //     targetCompatibility = JavaVersion.VERSION_17  // Use JavaVersion.VERSION_1_8 for Java 1.8
-    // }
 
     tasks.withType(JavaCompile).tap {
         configureEach {
