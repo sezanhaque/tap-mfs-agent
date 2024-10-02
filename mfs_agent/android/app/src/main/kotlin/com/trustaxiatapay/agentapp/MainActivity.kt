@@ -109,6 +109,7 @@ class MainActivity : FlutterFragmentActivity() {
     private val tag = "STATE_MONITOR"
 
     private inner class StateMonitor : PhoneStateListener() {
+        @Deprecated("Deprecated in Java")
         override fun onCallStateChanged(state: Int, phoneNumber: String?) {
             when (state) {
                 TelephonyManager.CALL_STATE_IDLE -> Log.d(tag, "IDLE")

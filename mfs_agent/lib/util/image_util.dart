@@ -1,8 +1,9 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutter_native_image/flutter_native_image.dart';
+import 'package:exif/exif.dart';
 import 'package:image/image.dart' as img;
+import 'package:path_provider/path_provider.dart';
 
 class ImageUtil {
   static int getOriginX(int initialX, int width, {bool inverted = true}) {
@@ -54,44 +55,49 @@ class ImageUtil {
     return value;
   }
 
-  static Future<File> fixExifRotation(String imagePath) async {
+  Future<File> fixExifRotation(String imagePath) async {
     final originalFile = File(imagePath);
-    List<int> imageBytes = await originalFile.readAsBytes();
-    final originalImage = img.decodeImage(imageBytes as Uint8List)!;
+    Uint8List imageBytes = await originalFile.readAsBytes();
+    final originalImage = img.decodeImage(imageBytes)!;
 
-    ImageProperties properties =
-        await FlutterNativeImage.getImageProperties(imagePath);
+    // Extract EXIF data to determine the orientation
+    final Map<String, IfdTag> data = await readExifFromBytes(imageBytes);
 
-    final height = originalImage.height;
-    final width = originalImage.width;
+    // Default angle is 0 (no rotation)
+    int angle = 0;
 
-    // Let's check for the image size
-    if (height >= width) {
-      // I'm interested in portrait photos so
-      // I'll just return here
-      return originalFile;
-    }
+    // Check for EXIF orientation (0x0112) which indicates the rotation
+    if (data.isNotEmpty && data.containsKey('Orientation')) {
+      final orientation = data['Orientation']?.values.firstAsInt();
 
-    late img.Image fixedImage;
-
-    if (height < width) {
-      print('Rotating image necessary');
-      // rotate
-      if (properties.orientation == ImageOrientation.rotate90) {
-        fixedImage = img.copyRotate(originalImage, angle: 90);
-      } else if (properties.orientation == ImageOrientation.rotate180) {
-        fixedImage = img.copyRotate(originalImage, angle: -90);
-      } else {
-        fixedImage = img.copyRotate(originalImage, angle: 0);
+      switch (orientation) {
+        case 3:
+          angle = 180; // Rotate 180 degrees
+          break;
+        case 6:
+          angle = 90; // Rotate 90 degrees clockwise
+          break;
+        case 8:
+          angle = -90; // Rotate 90 degrees counterclockwise (270 degrees)
+          break;
+        default:
+          angle = 0; // No rotation needed
       }
     }
 
-    // Here you can select whether you'd like to save it as png
-    // or jpg with some compression
-    // I choose jpg with 100% quality
-    final fixedFile =
-        await originalFile.writeAsBytes(img.encodeJpg(fixedImage));
+    // If no rotation is necessary, return the original file
+    if (angle == 0) {
+      return originalFile;
+    }
 
-    return fixedFile;
+    // Rotate the image
+    final fixedImage = img.copyRotate(originalImage, angle: angle);
+
+    // Save the rotated image to a temporary file
+    final tempDir = await getTemporaryDirectory();
+    final rotatedFile = File('${tempDir.path}/rotated_image.jpg');
+    await rotatedFile.writeAsBytes(img.encodeJpg(fixedImage));
+
+    return rotatedFile;
   }
 }

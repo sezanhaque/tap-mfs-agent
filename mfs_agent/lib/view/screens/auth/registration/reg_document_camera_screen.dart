@@ -11,9 +11,9 @@ import 'package:agentapp/view/commonComponents/custom_icon_button.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_native_image/flutter_native_image.dart';
 import 'package:get/get.dart';
 import 'package:image/image.dart' as img;
+import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class RegDocumentCameraScreen extends StatefulWidget {
@@ -295,13 +295,17 @@ class _RegDocumentCameraScreenState extends State<RegDocumentCameraScreen> {
       if (originY + newHeight > capturedImage.width)
         newHeight = capturedImage.width - originY;
 
-      File croppedFile = await FlutterNativeImage.cropImage(
-        file.path,
-        originX,
-        originY,
-        newWidth,
-        newHeight,
-      );
+      // Crop the image using the image package
+      img.Image croppedImage = img.copyCrop(capturedImage,
+          y: originY, x: originX, width: newWidth, height: newHeight);
+
+      // Convert the cropped image back to bytes
+      final croppedBytes = img.encodeJpg(croppedImage);
+
+      // Save the cropped image to a temporary file
+      final tempDir = await getTemporaryDirectory();
+      final croppedFile = File('${tempDir.path}/cropped_image.jpg');
+      await croppedFile.writeAsBytes(croppedBytes);
 
       if (widget.imageType == AppConstants.REG_IMAGE_TYPE_TRADE_LICENSE) {
         regController.tradeLicenseImageFile = croppedFile;

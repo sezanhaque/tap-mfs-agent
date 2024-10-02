@@ -8,10 +8,11 @@ import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/image_util.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:camera/camera.dart';
+import 'package:exif/exif.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_native_image/flutter_native_image.dart';
 import 'package:get/get.dart';
 import 'package:image/image.dart' as img;
+import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class CustomerRegPhotoCameraScreen extends StatefulWidget {
@@ -294,18 +295,26 @@ class _CustomerRegPhotoCameraScreenState
         final bytes = await File(file.path).readAsBytes();
         final img.Image? capturedImage = img.decodeImage(bytes);
 
-        ImageProperties properties =
-            await FlutterNativeImage.getImageProperties(file.path);
-        print(
-            "Image height: ${properties.height} -- Image width: ${properties.width} -- Orientation: ${properties.orientation}");
+        // Get image properties using EXIF data
+        final data = await readExifFromBytes(bytes);
+        int height = capturedImage!.height;
+        int width = capturedImage.width;
+
+        // Print image dimensions and check for orientation
+        print("Image height: $height -- Image width: $width");
+
+        // Save the cropped image to a temporary file
+        final tempDir = await getTemporaryDirectory();
+        File croppedFile = File('${tempDir.path}/cropped_image.jpg');
 
         bool isInverted = false;
-        File croppedFile;
 
-        if (properties.orientation == ImageOrientation.rotate90 ||
-            properties.orientation == ImageOrientation.rotate180 ||
-            properties.orientation == ImageOrientation.rotate270)
+        // Determine orientation
+        final orientation = data['Orientation']?.values.firstAsInt();
+
+        if (orientation == 3 || orientation == 6 || orientation == 8) {
           isInverted = true;
+        }
 
         // then we calculate new origin points from where we'll start cropping and
         // the width and height of the portion to crop. we have to do this
@@ -327,14 +336,14 @@ class _CustomerRegPhotoCameraScreenState
           if (originY + newHeight > capturedImage.width)
             newHeight = capturedImage.width - originY;
 
-          // here we crop the image using the cropper library
-          croppedFile = await FlutterNativeImage.cropImage(
-            file.path,
-            originX,
-            originY,
-            newWidth,
-            newHeight,
-          );
+          // Crop the image using the image package
+          img.Image croppedImage = img.copyCrop(capturedImage,
+              x: originX, y: originY, width: newWidth, height: newHeight);
+
+          // Convert the cropped image back to bytes
+          final croppedBytes = img.encodeJpg(croppedImage);
+
+          await croppedFile.writeAsBytes(croppedBytes);
         } else {
           _initialOriginX = 180;
           _initialOriginY = 280;
@@ -360,14 +369,14 @@ class _CustomerRegPhotoCameraScreenState
           if (originY + newHeight > capturedImage.height)
             newHeight = capturedImage.height - originY;
 
-          // here we crop the image using the cropper library
-          croppedFile = await FlutterNativeImage.cropImage(
-            file.path,
-            originX,
-            originY,
-            newWidth,
-            newHeight,
-          );
+          // Crop the image using the image package
+          img.Image croppedImage = img.copyCrop(capturedImage,
+              x: originX, y: originY, width: newWidth, height: newHeight);
+
+          // Convert the cropped image back to bytes
+          final croppedBytes = img.encodeJpg(croppedImage);
+
+          await croppedFile.writeAsBytes(croppedBytes);
         }
 
         onboardController.customerImageFile = croppedFile;

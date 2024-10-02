@@ -18,7 +18,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
-import 'package:sms_user_consent/sms_user_consent.dart';
+import 'package:sms_consent_for_otp_autofill/sms_consent_for_otp_autofill.dart';
 
 class OtpInputScreen extends StatefulWidget {
   @override
@@ -32,7 +32,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
   int start = AppConstants.CHECK_USER_OTP_TIMEOUT;
   bool isTimeOut = false;
   bool isSuccess = false;
-  late SmsUserConsent smsUserConsent;
+  late SmsConsentForOtpAutofill smsConsentForOtpAutoFill;
   TextEditingController ctrl1 = new TextEditingController();
   int remainingSeconds = 0;
 
@@ -81,7 +81,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
   @override
   void dispose() {
     super.dispose();
-    smsUserConsent.dispose();
+    smsConsentForOtpAutoFill.dispose();
     //ctrl1.dispose();
     _timer!.cancel();
   }
@@ -160,42 +160,42 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
   }
 
   Future<void> initSmsListeners() async {
-    smsUserConsent = SmsUserConsent(phoneNumberListener: () {
-      print('phoneNumberListener');
-      print(smsUserConsent.receivedSms);
-    }, smsListener: () {
-      onMessage(smsUserConsent.receivedSms!);
+    smsConsentForOtpAutoFill =
+        SmsConsentForOtpAutofill(smsListener: (String code) {
+      print("OTP: ${code}");
+      onMessage(code);
     });
+
     registerOtpNumbers();
   }
 
   void registerOtpNumbers() {
-    smsUserConsent.requestSms(senderPhoneNumber: 'tap');
-    smsUserConsent.requestSms(senderPhoneNumber: 'tap.');
+    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: 'tap');
+    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: 'tap.');
 
-    smsUserConsent.requestSms(senderPhoneNumber: '16733');
+    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '16733');
 
-    smsUserConsent.requestSms(senderPhoneNumber: '01321170263');
-    smsUserConsent.requestSms(senderPhoneNumber: '01321-170263');
-    smsUserConsent.requestSms(senderPhoneNumber: '8801321170263');
-    smsUserConsent.requestSms(senderPhoneNumber: '8801321-170263');
-    smsUserConsent.requestSms(senderPhoneNumber: '+8801321-170263');
-    smsUserConsent.requestSms(senderPhoneNumber: '+880 1321-170263');
+    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '01321170263');
+    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '01321-170263');
+    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '8801321170263');
+    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '8801321-170263');
+    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '+8801321-170263');
+    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '+880 1321-170263');
 
-    smsUserConsent.requestSms(senderPhoneNumber: '01552146292');
-    smsUserConsent.requestSms(senderPhoneNumber: '01552-146292');
-    smsUserConsent.requestSms(senderPhoneNumber: '8801552146292');
-    smsUserConsent.requestSms(senderPhoneNumber: '8801552-146292');
-    smsUserConsent.requestSms(senderPhoneNumber: '+8801552-146292');
-    smsUserConsent.requestSms(senderPhoneNumber: '+880 1552-146292');
+    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '01552146292');
+    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '01552-146292');
+    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '8801552146292');
+    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '8801552-146292');
+    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '+8801552-146292');
+    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '+880 1552-146292');
 
-    smsUserConsent.requestSms(senderPhoneNumber: '01969935565');
-    smsUserConsent.requestSms(senderPhoneNumber: '01969-935565');
-    smsUserConsent.requestSms(senderPhoneNumber: '8801969935565');
-    smsUserConsent.requestSms(senderPhoneNumber: '8801969-935565');
-    smsUserConsent.requestSms(senderPhoneNumber: '880 1969-935565');
-    smsUserConsent.requestSms(senderPhoneNumber: '+8801969-935565');
-    smsUserConsent.requestSms(senderPhoneNumber: '+880 1969-935565');
+    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '01969935565');
+    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '01969-935565');
+    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '8801969935565');
+    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '8801969-935565');
+    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '880 1969-935565');
+    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '+8801969-935565');
+    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '+880 1969-935565');
   }
 
   onMessage(String message) async {
@@ -225,7 +225,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
         Get.find<UserStatusController>();
     userStatusController.deviceValidateOtp().then((status) async {
       if (status.isSuccess) {
-        smsUserConsent.dispose();
+        smsConsentForOtpAutoFill.dispose();
         Get.offAllNamed(RouteHelper.getDashboardRoute());
       } else {
         registerOtpNumbers();

@@ -11,7 +11,6 @@ import 'package:agentapp/view/commonComponents/custom_icon_button.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_native_image/flutter_native_image.dart';
 import 'package:get/get.dart';
 import 'package:image/image.dart' as img;
 import 'package:image/image.dart';
@@ -295,13 +294,17 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
         if (originY + newHeight > capturedImage.width)
           newHeight = capturedImage.width - originY;
 
-        File croppedFile = await FlutterNativeImage.cropImage(
-          file.path,
-          originX,
-          originY,
-          newWidth,
-          newHeight,
-        );
+        // Crop the image using the image package
+        img.Image croppedTempImage = img.copyCrop(capturedImage,
+            y: originY, x: originX, width: newWidth, height: newHeight);
+
+        // Convert the cropped image back to bytes
+        final croppedBytesImage = img.encodeJpg(croppedTempImage);
+
+        // Save the cropped image to a temporary file
+        final tempDir = await getTemporaryDirectory();
+        final croppedFile = File('${tempDir.path}/cropped_image.jpg');
+        await croppedFile.writeAsBytes(croppedBytesImage);
 
         final croppedBytes = await File(croppedFile.path).readAsBytes();
         final img.Image croppedImage = img.decodeImage(croppedBytes)!;
