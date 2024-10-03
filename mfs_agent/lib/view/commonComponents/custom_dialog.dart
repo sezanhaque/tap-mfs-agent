@@ -222,7 +222,8 @@ void showMessageDialog(
     bool isTrnsactionSuccess = false,
     Function? footerWidgetOnTap,
     String? bodyIcon,
-    Function? onClose = null}) {
+    Function? onClose = null,
+    bool canPop = true}) {
   if (bodyIcon == null) {
     if (isError)
       bodyIcon = ImageConstants.TRNS_ALERT;
@@ -231,11 +232,12 @@ void showMessageDialog(
   }
   Get.dialog(
       PopScope(
+        canPop: canPop,
         onPopInvokedWithResult: (didPop, result) => () async {
-          if (didPop) {
-            Get.back();
-            return;
+          if (onClose != null) {
+            onClose();
           }
+          return false;
         },
         child: AppDialog(
           isTrnsactionSuccess: isTrnsactionSuccess,

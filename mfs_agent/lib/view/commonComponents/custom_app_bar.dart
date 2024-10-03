@@ -3,6 +3,7 @@ import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
@@ -26,6 +27,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
+      systemOverlayStyle: SystemUiOverlayStyle(statusBarColor: Colors.green),
       shadowColor: Colors.grey,
       backgroundColor: Colors.white,
       elevation: 3,

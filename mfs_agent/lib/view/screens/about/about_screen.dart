@@ -34,7 +34,6 @@ class _AboutScreenState extends State<AboutScreen> {
     return Scaffold(
       appBar: CustomAppBar(
         title: 'about_us'.tr,
-        actionButtons: [],
       ),
       body: SafeArea(
         child: GetBuilder<AboutController>(builder: (aboutController) {

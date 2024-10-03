@@ -24,6 +24,7 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
 
   void showModalErrorMessage(message) {
     showMessageDialog(
+        canPop: false,
         isError: true,
         bodyContent: Text(message, textAlign: TextAlign.center),
         footerContent: Text(

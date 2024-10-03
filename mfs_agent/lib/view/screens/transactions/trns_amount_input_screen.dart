@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
@@ -38,7 +40,6 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
       new TextEditingController(text: "");
   bool isDsrSelected = true;
   FeesAndChargesModel feesAndCharges = new FeesAndChargesModel();
-  ConfigDataModel configData = new ConfigDataModel();
   Widget nidHeaderInfo() => Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -225,37 +226,38 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
 
   void checkInputRange(String code) {
     TrnsController controller = Get.find<TrnsController>();
-    List<ConfigDataModel> configDataList = [];
+    // List<ConfigDataModel> configDataList = [];
     controller.isNextLoading = true;
     controller.update();
-    controller.fetchConfigData().then((response) {
+    controller.fetchConfigData().then((Response response) {
       controller.isNextLoading = false;
       controller.update();
       if (response.statusCode == 200) {
-        List<ConfigDataModel>.from(response.body['featuresConfigList'].map((e) {
-          configDataList.add(new ConfigDataModel.fromJson(e));
-        }));
+        ConfigDataModel configDataModel =
+            ConfigDataModel.fromJson(response.body);
 
-        var itemIndex = configDataList.indexWhere((item) => item.code == code);
+        FeaturesConfigList? feature = configDataModel.featuresConfigList
+            .firstWhereOrNull((f) => f.code == code);
+
         bool exceedMaxAmount = false;
         bool exceedMinAmount = false;
-        if (configDataList[itemIndex].maxAmount != -1 &&
+
+        if (feature!.maxAmount != -1 &&
             double.parse(controller.amountTextController.text) >
-                configDataList[itemIndex].maxAmount!) {
+                feature.maxAmount!) {
           exceedMaxAmount = true;
         }
-        if (configDataList[itemIndex].minAmount != -1 &&
+        if (feature.minAmount != -1 &&
             double.parse(controller.amountTextController.text) <
-                configDataList[itemIndex].minAmount!) {
+                feature.minAmount!) {
           exceedMinAmount = true;
         }
 
         if (exceedMinAmount || exceedMaxAmount) {
           String errorText =
-              'Amount can not be less than ৳${configDataList[itemIndex].minAmount}';
+              'Amount can not be less than ৳${feature.minAmount}';
           if (exceedMaxAmount) {
-            errorText =
-                'Amount can not be more than ৳${configDataList[itemIndex].maxAmount}';
+            errorText = 'Amount can not be more than ৳${feature.maxAmount}';
           }
           showMessageDialog(
               isError: true,
