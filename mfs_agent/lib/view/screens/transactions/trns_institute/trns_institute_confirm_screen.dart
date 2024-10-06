@@ -10,7 +10,6 @@ import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

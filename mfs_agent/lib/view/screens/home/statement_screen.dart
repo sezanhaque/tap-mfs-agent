@@ -1,4 +1,3 @@
-import 'dart:ui';
 
 import 'package:agentapp/controller/statement_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
@@ -11,15 +10,11 @@ import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
-import 'package:agentapp/view/commonComponents/custom_button.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_download_button.dart';
-import 'package:agentapp/view/commonComponents/custom_raised_button.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
-import 'package:agentapp/view/commonComponents/svg_icon.dart';
 import 'package:agentapp/view/screens/home/receipt_config_data_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';

@@ -4,7 +4,6 @@ import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/styles.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
 class LanguageWidget extends StatelessWidget {

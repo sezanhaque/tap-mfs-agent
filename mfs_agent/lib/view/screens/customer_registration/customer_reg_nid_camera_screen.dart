@@ -405,7 +405,7 @@ class _CustomerRegNidCameraScreenState
       // Calculate new origin points for cropping based on orientation
       if (isInverted) {
         int originX =
-            ImageUtil.getOriginX(_initialOriginX, capturedImage!.height);
+            ImageUtil.getOriginX(_initialOriginX, capturedImage.height);
         int originY =
             ImageUtil.getOriginY(_initialOriginY, capturedImage.width);
         int newWidth =
@@ -434,7 +434,7 @@ class _CustomerRegNidCameraScreenState
         _initialHeight = 650;
 
         int originX = ImageUtil.getOriginX(
-            _initialOriginX, capturedImage!.width,
+            _initialOriginX, capturedImage.width,
             inverted: false);
         int originY = ImageUtil.getOriginY(
             _initialOriginY, capturedImage.height,

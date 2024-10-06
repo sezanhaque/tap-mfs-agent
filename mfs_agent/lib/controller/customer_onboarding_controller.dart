@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:agentapp/data/api/api_checker.dart';
 import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/repository/customer_onboarding_repo.dart';
-import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/kyc_registration_response_model.dart';
 import 'package:agentapp/models/nid_info_model.dart';
 import 'package:agentapp/models/reg_other_info_model.dart';

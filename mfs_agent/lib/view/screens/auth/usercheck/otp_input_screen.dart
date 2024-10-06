@@ -14,7 +14,6 @@ import 'package:agentapp/view/commonComponents/custom_icon_button.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';

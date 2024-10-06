@@ -5,7 +5,6 @@ import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_raised_button.dart';
-import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

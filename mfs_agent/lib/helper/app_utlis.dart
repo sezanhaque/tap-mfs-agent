@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:agentapp/data/model/response/bpdb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/deviceInfo.dart';
@@ -16,7 +15,6 @@ import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 // import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -28,7 +26,6 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:root/root.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:get/get_connect/http/src/response/response.dart';
 
 import 'colors_utils.dart';
 

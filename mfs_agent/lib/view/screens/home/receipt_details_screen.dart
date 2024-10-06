@@ -1,4 +1,3 @@
-import 'dart:ui';
 
 import 'package:agentapp/controller/receipt_details_controller.dart';
 import 'package:agentapp/data/api/api_client.dart';
@@ -9,13 +8,11 @@ import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/receipt_details/bill_details_model.dart';
 import 'package:agentapp/models/receipt_details/billing_data_model.dart';
 import 'package:agentapp/services/image_service.dart';
-import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/app_enums.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

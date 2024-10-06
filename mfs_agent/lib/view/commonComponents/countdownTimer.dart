@@ -55,7 +55,7 @@ class _CountdownTimerState extends State<CountdownTimer> {
   }
 
   String getRemainingTime() {
-    int minutes = (remainingSeconds! / 60).toInt();
+    int minutes = remainingSeconds! ~/ 60;
     int seconds = remainingSeconds! % 60;
     String minutesString = minutes.toString();
     String secondsString = seconds.toString();

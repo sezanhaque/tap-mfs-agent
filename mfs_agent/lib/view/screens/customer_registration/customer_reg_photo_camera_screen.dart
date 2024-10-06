@@ -322,7 +322,7 @@ class _CustomerRegPhotoCameraScreenState
 
         if (isInverted) {
           int originX =
-              ImageUtil.getOriginX(_initialOriginX, capturedImage!.height);
+              ImageUtil.getOriginX(_initialOriginX, capturedImage.height);
           int originY =
               ImageUtil.getOriginY(_initialOriginY, capturedImage.width);
           int newWidth =
@@ -351,7 +351,7 @@ class _CustomerRegPhotoCameraScreenState
           _initialHeight = 700;
 
           int originX = ImageUtil.getOriginX(
-              _initialOriginX, capturedImage!.width,
+              _initialOriginX, capturedImage.width,
               inverted: false);
           int originY = ImageUtil.getOriginY(
               _initialOriginY, capturedImage.height,

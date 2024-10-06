@@ -260,8 +260,8 @@ class TrnsCompaniesScreen extends StatelessWidget {
             companyOnTap(company);
           },
           child: GridCardUnit(
-            cardWidth: (SizeConfig.screenWidth!! - 60) / 3,
-            cardHeight: (SizeConfig.screenWidth!! - 60) / 3.6,
+            cardWidth: (SizeConfig.screenWidth! - 60) / 3,
+            cardHeight: (SizeConfig.screenWidth! - 60) / 3.6,
             color: GridColor5,
             cardBodyImgPath:
                 company.iconSource,

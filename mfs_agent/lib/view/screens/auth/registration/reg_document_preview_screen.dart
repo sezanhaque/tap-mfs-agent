@@ -6,7 +6,6 @@ import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_icon_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_state.dart';
 
 class RegDocumentCameraPreviewScreen extends StatefulWidget {
   RegDocumentCameraPreviewScreen({
