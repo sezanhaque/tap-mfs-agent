@@ -64,7 +64,7 @@ class ImageService {
         await image.toByteData(format: ui.ImageByteFormat.png);
 
     if (byteData != null) {
-      File file = await createImageFile(
+      File file = await createFile(
           fileName: fileName, imageBytes: byteData.buffer.asUint8List());
 
       return file.path;
@@ -177,7 +177,7 @@ class ImageService {
     // if image capture successfully
     if (imageBytes != null) {
       final File file =
-          await createImageFile(fileName: fileName, imageBytes: imageBytes);
+          await createFile(fileName: fileName, imageBytes: imageBytes);
 
       // If file created successfully
       if (await file.exists()) {
@@ -188,7 +188,7 @@ class ImageService {
                 album: AppConstants.RECEIPT_IMAGE_ALBUM_NAME);
 
             // Open Image
-            await openImage(file: file);
+            await openFile(file: file);
 
             // Force media scan to show the image in the gallery
             await scanFile(file.uri.toString());
@@ -197,7 +197,7 @@ class ImageService {
                 message: e.type.message, type: SnackbarType.Failed.index);
           }
         } else if (option == RECEIPT_DOWNLOAD_OPTION.SHARE.index) {
-          await shareImage(file: file);
+          await shareFile(file: file);
         }
       } else {
         showSnackBar(
@@ -266,12 +266,15 @@ class ImageService {
   //   }
   // }
 
-  /// Create a JPG Image file as per fileName and image bytes.
-  static Future<File> createImageFile(
-      {required String fileName, required Uint8List imageBytes}) async {
+  /// Create a file as per fileName and image bytes.
+  static Future<File> createFile(
+      {required String fileName,
+      required Uint8List imageBytes,
+      String extension = '.jpg'}) async {
     final String directory = (await getApplicationDocumentsDirectory()).path;
     final String filePath = '$directory/$fileName' +
-        '_${DateTime.now().microsecondsSinceEpoch.toString()}.jpg';
+        '_${DateTime.now().microsecondsSinceEpoch.toString()}' +
+        extension;
     final File file = File(filePath);
 
     await file.writeAsBytes(imageBytes);
@@ -325,8 +328,8 @@ class ImageService {
   //   }
   // }
 
-  /// Function to open an image using OpenFilex plugin.
-  static Future<void> openImage({required File file}) async {
+  /// Function to open an file using OpenFilex plugin.
+  static Future<void> openFile({required File file}) async {
     await OpenFilex.open(file.path).then((OpenResult result) {
       if (result.type == ResultType.noAppToOpen) {
         showSnackBar(
@@ -355,7 +358,7 @@ class ImageService {
   /// Share generated image.
   ///
   /// Delete the file after share.
-  static Future<void> shareImage({required File file}) async {
+  static Future<void> shareFile({required File file}) async {
     await Share.shareXFiles([XFile(file.path)])
         .then((ShareResult result) async {
       if (result.status == ShareResultStatus.success) {

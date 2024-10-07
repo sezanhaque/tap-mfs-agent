@@ -953,7 +953,6 @@ class TrnsController extends GetxController implements GetxService {
       update();
     }
     Response response = await trnsRepo.getNidServicesList();
-    ResponseModel responseModel;
     if (response.statusCode == 200) {
       ErrorMessage = '';
       _nidServices = List<NidServiceModel>.from(

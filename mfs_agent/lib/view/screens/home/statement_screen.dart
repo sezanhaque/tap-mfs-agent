@@ -1,4 +1,3 @@
-
 import 'package:agentapp/controller/statement_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
@@ -34,7 +33,9 @@ class StatementPage extends StatelessWidget {
         currentDate.day == other.day;
   }
 
-  void getProcessingDialog({String message = "processing"}) {
+  void getProcessingDialog({String message = ""}) {
+    message = message.isEmpty ? "processing".tr : message;
+
     Get.dialog(
         PopScope(
           onPopInvokedWithResult: (didPop, result) => () async {

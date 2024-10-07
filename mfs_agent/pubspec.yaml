@@ -42,7 +42,7 @@ dependencies:
   intl: ^0.19.0
   webview_flutter: ^4.4.2
   open_filex: ^4.5.0
-  pdf: ^3.10.1
+  pdf: ^3.11.1
   telephony: ^0.2.0
   device_info_plus: ^10.1.2
   root: ^2.0.4

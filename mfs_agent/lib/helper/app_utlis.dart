@@ -9,6 +9,7 @@ import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/statement_receipt_data_model.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/services/image_service.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
@@ -19,8 +20,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
-import 'package:open_filex/open_filex.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:root/root.dart';
@@ -34,12 +33,10 @@ Future<pw.Font> loadFont() async {
   return pw.Font.ttf(fontData);
 }
 
-
 generateReceiptPdf(pw.Widget content, Map statementDetails) async {
-  final pdf = pw.Document();
-    // Load the custom TTF font
-  // Load the font
-  final ttf = await loadFont();
+  final baseFront = await loadFont();
+
+  final pdf = pw.Document(theme: pw.ThemeData.withFont(base: baseFront));
 
   var footerImage = pw.MemoryImage(
     (await rootBundle.load(ImageConstants.FOOTER_PDF_PNG)).buffer.asUint8List(),
@@ -173,10 +170,12 @@ generateReceiptPdf(pw.Widget content, Map statementDetails) async {
                   ],
                 ))); // Center
       })); // Page
-  var dir = await getTemporaryDirectory();
-  final file = File("${dir.path}/receipt.pdf");
-  await file.writeAsBytes(await pdf.save());
-  OpenFilex.open("${dir.path}/receipt.pdf");
+
+  final Uint8List imageBytes = await pdf.save();
+  final File file = await ImageService.createFile(
+      fileName: "TAP_Receipt_", imageBytes: imageBytes, extension: ".pdf");
+
+  await ImageService.openFile(file: file);
 }
 
 /// Get Polli Bidyut Prepaid PDF Widget
@@ -2569,8 +2568,9 @@ class MyCheckBox extends StatefulWidget {
 }
 
 /// Launch URL
-void launchURL({required Uri url}) async =>
-    await canLaunchUrl(url) ? await launchUrl(url) : throw 'Could not launch $url';
+void launchURL({required Uri url}) async => await canLaunchUrl(url)
+    ? await launchUrl(url)
+    : throw 'Could not launch $url';
 
 class _MyCheckBoxState extends State<MyCheckBox> {
   bool isTermsChecked = false;
@@ -2721,7 +2721,6 @@ extension ObjectExtension on Object? {
   }
 }
 
-
 /// Extension on Object to check
 extension StringExtensions on String? {
   /// If the string is Null / Empty
@@ -2738,9 +2737,9 @@ RegExp convertToFlutterRegExp(String pattern) {
 }
 
 /// Name Regex Pattern.
-/// 
+///
 /// It will allow word, letters, spaces, Period(.)
-/// 
+///
 /// Ex: Mr. John Doe
 String nameRegexPattern = r'^[a-zA-Z .]+$';
 

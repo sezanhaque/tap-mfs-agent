@@ -66,7 +66,7 @@ class StatementController extends GetxController implements GetxService {
   }
 
   /// Generate DPDC Postpaid PDF
-  generateDPDCPostpaidPdf(DPDCPostPaidReceiptModel model) async {
+  Future<void> generateDPDCPostpaidPdf(DPDCPostPaidReceiptModel model) async {
     pw.Widget pdfcontent = DPDCPostpaidReceiptPDF(model);
     Map statementDetails = {
       "code": "DPDCPO",
@@ -84,7 +84,8 @@ class StatementController extends GetxController implements GetxService {
   }
 
   /// Get BPDBPR Receipt
-  void BPDBPRReceipt({required StatementPage that, required String trxId}) async {
+  void BPDBPRReceipt(
+      {required StatementPage that, required String trxId}) async {
     that.getProcessingDialog();
     update();
 
@@ -107,7 +108,8 @@ class StatementController extends GetxController implements GetxService {
   }
 
   /// Get Polli Bidyut Prepaid Receipt
-  void REBPrepaidReceipt({required StatementPage that, required String trxId}) async {
+  void REBPrepaidReceipt(
+      {required StatementPage that, required String trxId}) async {
     that.getProcessingDialog();
     update();
     Response response = await statementRepo.REBPrepaidReceipt(trxId: trxId);
@@ -126,19 +128,20 @@ class StatementController extends GetxController implements GetxService {
   }
 
   /// Get DPDC Postpaid Receipt
-  void DPDCPostpaidReceipt({required StatementPage that, required String trxId}) async {
+  void DPDCPostpaidReceipt(
+      {required StatementPage that, required String trxId}) async {
     that.getProcessingDialog();
     update();
 
     Response response = await statementRepo.DPDCPostPaidReceipt(trxId: trxId);
     if (response.statusCode == 200) {
-      Get.back();
       ErrorMessage = '';
       DPDCPostPaidReceiptModel dpdcPostPaidReceiptModel =
           DPDCPostPaidReceiptModel.fromJson(response.body);
 
       /// Using Generate PDF Function from Statement Controller
-      generateDPDCPostpaidPdf(dpdcPostPaidReceiptModel);
+      await generateDPDCPostpaidPdf(dpdcPostPaidReceiptModel)
+          .then((value) => Get.back());
     } else {
       Get.back();
       var errorMessage = jsonDecode(response.body['message']);
@@ -150,7 +153,8 @@ class StatementController extends GetxController implements GetxService {
   }
 
   /// Get DPDC Prepaid Receipt
-  void DPDCPrepaidReceipt({required StatementPage that, required String trxId}) async {
+  void DPDCPrepaidReceipt(
+      {required StatementPage that, required String trxId}) async {
     that.getProcessingDialog();
     update();
 
@@ -182,7 +186,8 @@ class StatementController extends GetxController implements GetxService {
   }
 
   /// Get REB Postpaid Receipt
-  void REBPostpaidReceipt({required StatementPage that, required String trxId}) async {
+  void REBPostpaidReceipt(
+      {required StatementPage that, required String trxId}) async {
     that.getProcessingDialog();
     update();
 
