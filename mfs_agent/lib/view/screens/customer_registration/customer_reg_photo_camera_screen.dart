@@ -305,7 +305,8 @@ class _CustomerRegPhotoCameraScreenState
 
         // Save the cropped image to a temporary file
         final tempDir = await getTemporaryDirectory();
-        File croppedFile = File('${tempDir.path}/cropped_image.jpg');
+        File croppedFile = File(
+            '${tempDir.path}/cropped_image_${DateTime.now().millisecondsSinceEpoch}.jpg');
 
         bool isInverted = false;
 

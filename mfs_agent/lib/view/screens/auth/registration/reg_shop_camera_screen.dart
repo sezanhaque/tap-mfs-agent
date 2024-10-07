@@ -309,7 +309,7 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
 
       if (originY + newHeight > capturedImage.width)
         newHeight = capturedImage.width - originY;
-        
+
       // Crop the image using the image package
       img.Image croppedImage = img.copyCrop(capturedImage,
           y: originY, x: originX, width: newWidth, height: newHeight);
@@ -319,7 +319,8 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
 
       // Save the cropped image to a temporary file
       final tempDir = await getTemporaryDirectory();
-      final croppedFile = File('${tempDir.path}/cropped_image.jpg');
+      final croppedFile = File(
+          '${tempDir.path}/cropped_image_${DateTime.now().millisecondsSinceEpoch}.jpg');
       await croppedFile.writeAsBytes(croppedBytes);
 
       regController.shopImageFile = croppedFile;

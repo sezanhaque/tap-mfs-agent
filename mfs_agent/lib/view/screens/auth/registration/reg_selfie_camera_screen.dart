@@ -303,7 +303,8 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
 
         // Save the cropped image to a temporary file
         final tempDir = await getTemporaryDirectory();
-        final croppedFile = File('${tempDir.path}/cropped_image.jpg');
+        final croppedFile = File(
+            '${tempDir.path}/cropped_image_${DateTime.now().millisecondsSinceEpoch}.jpg');
         await croppedFile.writeAsBytes(croppedBytesImage);
 
         final croppedBytes = await File(croppedFile.path).readAsBytes();
@@ -316,7 +317,8 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
 
         new Directory(
           appDocDirectory.path + '/' + 'dir',
-        ).create(recursive: true)
+        )
+            .create(recursive: true)
             // The created directory is returned as a Future.
             .then(
           (Directory directory) async {

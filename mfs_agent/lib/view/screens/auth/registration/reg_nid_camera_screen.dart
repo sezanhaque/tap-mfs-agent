@@ -341,7 +341,8 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
 
       // Save the cropped image to a temporary file
       final tempDir = await getTemporaryDirectory();
-      final croppedFile = File('${tempDir.path}/cropped_image.jpg');
+      final croppedFile = File(
+          '${tempDir.path}/cropped_image_${DateTime.now().millisecondsSinceEpoch}.jpg');
       await croppedFile.writeAsBytes(croppedBytes);
 
       if (widget.imageType == AppConstants.REG_IMAGE_TYPE_NID_FRONT)
