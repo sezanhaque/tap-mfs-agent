@@ -11,6 +11,7 @@ import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/bottom_widget.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
 import 'package:agentapp/view/commonComponents/shadowed_dropdown_field.dart';
 import 'package:agentapp/view/commonComponents/shadowed_radio_button.dart';
@@ -342,76 +343,65 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             ctrl: controller.recipientPhoneNumberController,
             hintText: "customer_mobile_number".tr,
           ),
-          SpaceVerticalExtraLarge(),
-          Center(
-            child: Text(
-              "or".tr,
-              style: TextStyle(color: SubTextColor),
-              textAlign: TextAlign.center,
-            ),
-          ),
-          SpaceVerticalExtraLarge(),
-          Container(
-            alignment: Alignment(0, 0),
-            height: 163,
-            child: GestureDetector(
-                onTap: () async {
-                  // final List<CameraDescription> cameras =
-                  //     await availableCameras();
 
-                  // Get.to(() => CameraApp());
-                  // Get.to(() => QrReaderScreen());
-
-                  // Get.to(() => CameraExample());
-
-                  var scanQR = () async {
-                    controller.recipientPhoneNumberController.text =
-                        await (Get.to(() => QrReaderScreen()));
-                    // controller.update();
-                  };
-
-                  try {
-                    final PermissionStatus cameraPermission =
-                        await Permission.camera.status;
-
-                    if (cameraPermission.isGranted) {
-                      scanQR();
-                    } else {
-                      getCameraDisclosure(onAccept: () async {
-                        var status = await Permission.camera.request();
-                        if (status.isGranted) {
-                          scanQR();
-                        } else {
-                          Get.back();
-                        }
-                      });
-
-                      // var status = await Permission.camera.request();
-                      // if (status.isGranted) {
-                      //   // scanQR();
-                      //   Get.to(() => CameraApp());
-                      // } else {
-                      //   Get.back();
-                      // }
-                    }
-                  } catch (e) {
-                    print("Error requesting camera permission: $e");
-                  }
-                },
-                child: SvgPicture.asset(
-                  ImageConstants.scan_qr,
-                  fit: BoxFit.scaleDown,
-                )),
-          ),
-          SpaceVerticalMedium(),
-          Center(
-            child: Text(
-              "scan_qr_code".tr,
-              textAlign: TextAlign.center,
-            ),
-          ),
+          /// TODO: Resume QR code scanner for cash in transactions when QR Code feature is available for customer.
+          // SpaceVerticalExtraLarge(),
+          // Center(
+          //   child: Text(
+          //     "or".tr,
+          //     style: TextStyle(color: SubTextColor),
+          //     textAlign: TextAlign.center,
+          //   ),
+          // ),
+          // SpaceVerticalExtraLarge(),
+          // Container(
+          //   alignment: Alignment(0, 0),
+          //   height: 163,
+          //   child: GestureDetector(
+          //       onTap: () async => await onCashInQRCodeTap(controller),
+          //       child: SvgPicture.asset(
+          //         ImageConstants.scan_qr,
+          //         fit: BoxFit.scaleDown,
+          //       )),
+          // ),
+          // SpaceVerticalMedium(),
+          // Center(
+          //   child: Text(
+          //     "scan_qr_code".tr,
+          //     textAlign: TextAlign.center,
+          //   ),
+          // ),
         ],
       );
+
+  /// On Cash In QR Code Tap
+  Future<void> onCashInQRCodeTap(TrnsController controller) async {
+    var scanQR = () async {
+      controller.recipientPhoneNumberController.text =
+          await (Get.to(() => QrReaderScreen()));
+      controller.update();
+    };
+
+    try {
+      final PermissionStatus cameraPermission = await Permission.camera.status;
+
+      if (cameraPermission.isGranted) {
+        scanQR();
+      } else {
+        getCameraDisclosure(onAccept: () async {
+          var status = await Permission.camera.request();
+          if (status.isGranted) {
+            scanQR();
+          } else {
+            Get.back();
+          }
+        });
+      }
+    } catch (e) {
+      print("Error requesting camera permission: $e");
+      showCustomSnackBar("Error requesting camera permission");
+    }
+  }
 
   Widget institutionFormFields(TrnsController controller, context) => Column(
         mainAxisAlignment: MainAxisAlignment.start,
@@ -432,68 +422,6 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             ctrl: controller.customerNumberController,
             hintText: "student_id".tr,
           ),
-
-          /// Commented these codes for temporary use of ACC School Payment: Start
-
-          // SpaceVerticalMedium(),
-          // // If institution flow is 2, then show this field
-          // if (controller.selectedCompany.flow == 2) ...[
-          //   ShadowedDropDownField(
-          //     value: controller.institutionBillMonth == ''
-          //         ? null
-          //         : controller.institutionBillMonth,
-          //     validator: FormBuilderValidators.required(context,
-          //         errorText: "required".tr),
-          //     onChange: (value) {
-          //       // print(controller.getBillMonths());
-          //       controller.institutionBillMonth = value;
-
-          //       if (controller.formKey.currentState
-          //           .fields['serviceTypeSelector'].hasError) {
-          //         controller.formKey.currentState.fields['serviceTypeSelector']
-          //             .reset();
-          //         controller.formKey.currentState.fields['serviceTypeSelector']
-          //             .didChange(value);
-          //         controller.update();
-          //       }
-          //     },
-          //     formControlName: 'serviceTypeSelector',
-          //     list: controller.getBillMonths(),
-          //     hintText: 'bill_month'.tr,
-          //     keyboardType: TextInputType.name,
-          //   ),
-          // ]
-
-          // // If institution flow is not 2, then show this field
-          // else ...[
-          //   ShadowedTextField(
-          //     formKey: controller.formKey,
-          //     //inputFormatters: [BlacklistingTextInputFormatter(RegExp(r'\s'))],
-          //     isError: controller.checkFieldHasError('recipientShortName'),
-          //     formControlName: 'recipientShortName',
-          //     keyboardType: TextInputType.text,
-          //     validator: (value) {
-          //       if (value == null || value.trim() == "")
-          //         return "required".tr;
-          //       else
-          //         return null;
-          //     },
-          //     ctrl: controller.recipientShortName,
-          //     hintText: "short_name".tr,
-          //   ),
-          //   SpaceVerticalMedium(),
-          //   ShadowedCounterField(
-          //     titleText: 'number_of_months'.tr,
-          //     minValue: 1,
-          //     value: controller.noOfMonths,
-          //     onChange: (int value) {
-          //       controller.noOfMonths = value;
-          //     },
-          //   )
-          // ],
-
-          /// Commented these codes for temporary use of ACC School Payment: End
-
           SpaceVerticalMedium(),
           LayoutBuilder(
             builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
