@@ -7,6 +7,7 @@ import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lottie/lottie.dart';
 
 class SplashScreen extends StatefulWidget {
   @override
@@ -85,20 +86,20 @@ class _SplashScreenState extends State<SplashScreen> {
           child: Padding(
             padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Image.asset(
-                ImageConstants.logo_tap_gif,
-                height: 130,
-                fit: BoxFit.fitHeight,
-              ),
-              /*Lottie.asset(
-                'assets/lottie/tap_lottie.json',
+              // Image.asset(
+              //   ImageConstants.logo_tap_gif,
+              //   height: 130,
+              //   fit: BoxFit.fitHeight,
+              // ),
+              Lottie.asset(
+                'assets/lottie/Logo.json',
                 fit: BoxFit.scaleDown,
                 width: 200,
                 height: 250,
-                */ /*alignment: Alignment(0, 0),*/ /*
+                alignment: Alignment(0, 0),
                 animate: true,
-                repeat: true,
-              ),*/
+                repeat: false,
+              ),
               // SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
               // Container(
               //   width: 100,
