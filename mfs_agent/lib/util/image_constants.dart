@@ -6,6 +6,7 @@ class ImageConstants {
   static const String logo_jpeg = 'assets/icons/ic_logo.jpeg';
   static const String logo_tap = 'assets/image/tap_logo.jpeg';
   static const String logo_tap_gif = 'assets/logo/tap_logo_gif.gif';
+  static const String logo_tap_lottie = 'assets/lottie/Logo.json';
 
   static const String logo_grameen = 'assets/image/grameen.png';
   static const String logo_banglalink = 'assets/image/banglalink.png';

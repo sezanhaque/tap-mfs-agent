@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:agentapp/controller/splash_controller.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/route_helper.dart';
@@ -14,67 +12,35 @@ class SplashScreen extends StatefulWidget {
   _SplashScreenState createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class _SplashScreenState extends State<SplashScreen>
+    with SingleTickerProviderStateMixin {
   GlobalKey<ScaffoldState> _globalKey = GlobalKey();
+
+  late AnimationController _controller;
 
   @override
   void initState() {
     super.initState();
-    _route();
-    // bool _firstTime = true;
-    // _onConnectivityChanged = Connectivity()
-    //     .onConnectivityChanged
-    //     .listen((ConnectivityResult result) {
-    //   if (!_firstTime) {
-    //     bool isNotConnected = result != ConnectivityResult.wifi &&
-    //         result != ConnectivityResult.mobile;
-    //     isNotConnected
-    //         ? SizedBox()
-    //         : ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    //     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-    //       backgroundColor: isNotConnected ? Colors.red : Colors.green,
-    //       duration: Duration(seconds: isNotConnected ? 6000 : 3),
-    //       content: Text(
-    //         isNotConnected ? 'no_connection' : 'connected',
-    //         textAlign: TextAlign.center,
-    //       ),
-    //     ));
-    //     if (!isNotConnected) {
-    //       _route();
-    //     }
-    //   }
-    //   _firstTime = false;
-    // });
+    _controller = AnimationController(vsync: this);
   }
 
   @override
   void dispose() {
-    // _onConnectivityChanged.cancel();
+    _controller.dispose();
     super.dispose();
   }
 
+  /// Navigate to the appropriate screen based on the user's login status
   void _route() async {
     Get.find<SplashController>().initSharedData();
-    Timer(Duration(seconds: 5), () async {
-      if (Get.find<SplashController>().shouldGoToLoginScreen()) {
-        //Get.find<SignInController>().updateToken();
-        await clearToken();
-        var mobileNumber = Get.find<SplashController>().getUserMobileNumber();
-        Get.offAllNamed(RouteHelper.getSignInRoute(mobileNumber));
-      } else {
-        Get.find<SplashController>().clearRegDone();
-        // Get.offAllNamed(RouteHelper.getOnBoardingRoute());
-        Get.offAllNamed(RouteHelper.getUserMobileNumberInputRoute());
-        /*if (AppConstants.languages.length > 1 &&
-                Get.find<SplashController>().showIntro()) {
-              Get.offNamed(RouteHelper.getSignInRoute());
-              //Get.offNamed(RouteHelper.getLanguageRoute('splash'));
-            } else {
-              //when user is new
-              Get.offNamed(RouteHelper.getSignInRoute());
-            }*/
-      }
-    });
+    if (Get.find<SplashController>().shouldGoToLoginScreen()) {
+      await clearToken();
+      var mobileNumber = Get.find<SplashController>().getUserMobileNumber();
+      Get.offAllNamed(RouteHelper.getSignInRoute(mobileNumber));
+    } else {
+      Get.find<SplashController>().clearRegDone();
+      Get.offAllNamed(RouteHelper.getUserMobileNumberInputRoute());
+    }
   }
 
   @override
@@ -86,46 +52,28 @@ class _SplashScreenState extends State<SplashScreen> {
           child: Padding(
             padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-              // Image.asset(
-              //   ImageConstants.logo_tap_gif,
-              //   height: 130,
-              //   fit: BoxFit.fitHeight,
-              // ),
               Lottie.asset(
-                'assets/lottie/Logo.json',
+                ImageConstants.logo_tap_lottie,
                 fit: BoxFit.scaleDown,
                 width: 200,
                 height: 250,
                 alignment: Alignment(0, 0),
                 animate: true,
                 repeat: false,
+                controller: _controller,
+                onLoaded: (composition) {
+                  // Set the duration to the Lottie's duration and play the animation
+                  _controller.duration = composition.duration;
+                  _controller.forward();
+
+                  // Navigate only after the animation is done playing
+                  _controller.addStatusListener((AnimationStatus status) {
+                    if (status == AnimationStatus.completed) {
+                      _route();
+                    }
+                  });
+                },
               ),
-              // SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-              // Container(
-              //   width: 100,
-              //   padding: const EdgeInsets.all(2.0),
-              //   decoration: BoxDecoration(
-              //     border: Border.all(width: .7),
-              //     color: Colors.transparent,
-              //     borderRadius: BorderRadius.all(Radius.circular(10)),
-              //   ),
-              //   child: ClipRRect(
-              //     borderRadius: BorderRadius.all(Radius.circular(10)),
-              //     child: LinearProgressIndicator(
-              //       backgroundColor: Colors.white,
-              //       valueColor:
-              //           new AlwaysStoppedAnimation<Color>(Colors.lightBlueAccent),
-              //     ),
-              //   ),
-              // ),
-              /*Text(AppConstants.APP_NAME,
-                  style: robotoMedium.copyWith(fontSize: 25),
-                  textAlign: TextAlign.center),
-              SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-              Text('suffix_name'.tr,
-                  style: robotoRegular.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_LARGE),
-                  textAlign: TextAlign.center),*/
             ]),
           ),
         ),
