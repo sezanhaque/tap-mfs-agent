@@ -3,7 +3,9 @@ import 'package:agentapp/data/model/response/check_user.dart';
 import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/repository/user_status_repo.dart';
 import 'package:agentapp/helper/route_helper.dart';
+import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/app_constants.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -38,6 +40,15 @@ class UserStatusController extends GetxController implements GetxService {
     Response response =
         await userStatusRepo.checkUserStatus(mobileNumber.value);
     checkUser = CheckUser.fromJson(response.body);
+    if (response.statusCode != 200 &&
+        response.statusCode != 401 &&
+        response.statusCode != 406 &&
+        response.statusCode != 409) {
+      showSnackBar(
+          message: checkUser?.message ?? "Failed to check user status!",
+          type: SnackbarType.Failed.index,
+          position: SnackPosition.TOP);
+    }
     _isLoading = false;
     update();
     return checkUser;
@@ -83,12 +94,10 @@ class UserStatusController extends GetxController implements GetxService {
       responseModel = ResponseModel(true, response.body["message"] ?? "");
     } else if (response.statusCode == 410) {
       // showCustomSnackBar(response?.body["message"]);
-      responseModel =
-          ResponseModel(false, response.body["message"]);
+      responseModel = ResponseModel(false, response.body["message"]);
       Get.offAllNamed(RouteHelper.getPinInputRoute());
     } else {
-      responseModel =
-          ResponseModel(false, response.body["message"]);
+      responseModel = ResponseModel(false, response.body["message"]);
     }
     _isLoading = false;
     update();

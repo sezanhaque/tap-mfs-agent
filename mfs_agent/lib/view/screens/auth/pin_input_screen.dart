@@ -77,7 +77,9 @@ class _PinInputScreenState extends State<PinInputScreen> {
                                               "disableOtpAutoread":
                                                   disableOtpAutoread ? '1' : '0'
                                             });
-                                      } else {
+                                      } else if (response.statusCode != 401 &&
+                                          response.statusCode != 406 &&
+                                          response.statusCode != 409) {
                                         showCustomSnackBar(
                                             response.body["message"] ??
                                                 'Failed!');

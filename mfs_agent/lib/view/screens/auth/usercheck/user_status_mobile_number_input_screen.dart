@@ -165,17 +165,6 @@ class UserStatusMobileNumberInputScreen extends StatelessWidget {
                                             userStatusController,
                                             null,
                                           );
-                                        } else {
-                                          showSnackBar(
-                                              message: checkUser.message,
-                                              type: SnackbarType.Failed.index,
-                                              position: SnackPosition.TOP);
-                                          // showCustomSnackBar(checkUser.message);
-                                          // Get.dialog(
-                                          //   ConfirmDialog(
-                                          //     text: checkUser.message,
-                                          //   ),
-                                          // );
                                         }
                                       },
                                     );
