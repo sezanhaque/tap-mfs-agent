@@ -5,7 +5,7 @@ class ReceiptDetailsResponseDataModel {
   final String? responseType;
   final String? responseMessage;
   final List<BillingDataModel>? billingData;
-  final String? logo;
+  final String logo;
 
   ReceiptDetailsResponseDataModel(
       {required this.responseCode,
@@ -24,7 +24,7 @@ class ReceiptDetailsResponseDataModel {
       responseType: json['responseType'],
       responseMessage: json['responseMessage'],
       billingData: billingDataList,
-      logo: json['logo'],
+      logo: json['logo'] ?? "",
     );
   }
 

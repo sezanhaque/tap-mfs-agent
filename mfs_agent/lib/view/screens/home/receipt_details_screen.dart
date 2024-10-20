@@ -1,4 +1,3 @@
-
 import 'package:agentapp/controller/receipt_details_controller.dart';
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/data/repository/receipt_details_repo.dart';
@@ -289,29 +288,38 @@ class ReceiptDetailsScreen extends StatelessWidget {
                   fit: BoxFit.contain,
                 ),
 
-                /// Vertical Line between logos
-                Padding(
-                  padding: const EdgeInsets.only(left: 5, right: 15),
-                  child: Container(
-                    width: 1,
-                    height: SizeConfig.screenWidth! * 0.14,
-                    color: HeaderFrontColor,
-                  ),
-                ),
+                /// Vertical Line between logos & Service Logo
+                controller.receiptDetailsResponseDataModel!.logo != ""
+                    ? Row(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(left: 5, right: 15),
+                            child: Container(
+                              width: 1,
+                              height: SizeConfig.screenWidth! * 0.14,
+                              color: HeaderFrontColor,
+                            ),
+                          ),
 
-                /// Service Logo
-                CachedNetworkImage(
-                  width: SizeConfig.screenWidth! * 0.14,
-                  height: SizeConfig.screenWidth! * 0.14,
-                  fit: BoxFit.contain,
-                  imageUrl: controller.receiptDetailsResponseDataModel!.logo!,
-                  placeholder: (context, url) => CircularProgressIndicator(),
-                  errorWidget: (context, url, error) =>
-                      Image.asset(ImageConstants.TAP_LOGO, fit: BoxFit.contain),
-                ),
+                          /// service logo
+                          CachedNetworkImage(
+                            width: SizeConfig.screenWidth! * 0.14,
+                            height: SizeConfig.screenWidth! * 0.14,
+                            fit: BoxFit.contain,
+                            imageUrl: controller
+                                .receiptDetailsResponseDataModel!.logo,
+                            placeholder: (context, url) =>
+                                CircularProgressIndicator(),
+                            errorWidget: (context, url, error) => Image.asset(
+                                ImageConstants.TAP_LOGO,
+                                fit: BoxFit.contain),
+                          )
+                        ],
+                      )
+                    : SizedBox.shrink(),
                 Spacer(),
                 Text(
-                  'Money Receipt',
+                  'money_receipt'.tr,
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
