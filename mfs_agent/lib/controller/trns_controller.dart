@@ -22,6 +22,7 @@ import 'package:agentapp/models/companyModel.dart';
 import 'package:agentapp/models/dpdc_fetch_model.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
 import 'package:agentapp/models/fees_and_commission_model.dart';
+import 'package:agentapp/models/insurance/insurance_Preview_Payment_Model.dart';
 import 'package:agentapp/models/merchant_model.dart';
 import 'package:agentapp/models/reb_postpaid_fetch_model.dart';
 import 'package:agentapp/models/utilityModel.dart';
@@ -66,6 +67,7 @@ class TrnsController extends GetxController implements GetxService {
   CompanyModel? selectedCompany;
 
   InstitutePreviewPaymentModel? institutePreviewPaymentModel;
+  InsurancePreviewPaymentModel? insurancePreviewPaymentModel;
 
   String institutionBillMonth = "";
   Map<String, String> billMonths = {};
@@ -539,6 +541,42 @@ class TrnsController extends GetxController implements GetxService {
 
     _isLoading = false;
     update();
+  }
+
+  /// Fetch Bill Fee & Charge.
+  ///
+  /// Currently, this function is used for getting bill fee charge for 
+  /// * Insurance Payment
+  ///
+  /// It can be used for Institution Fee Charge as well.
+  ///
+  /// In future, it can be used for other purposes as well.
+  Future<Response> fetchBillFeeCharge({required String code}) async {
+    String? billAmount = institutePreviewPaymentModel!.isCustomAmount
+        ? amountTextController.text
+        : institutePreviewPaymentModel!.billAmount;
+
+    Response response = await trnsRepo.getBillFeeCharge(
+        toUserNumber: recipientPhoneNumberController.text,
+        transactionType: code,
+        amount: double.parse(billAmount!));
+
+    if (response.statusCode == 200 &&
+        (response.body["chargeAmount"] != null ||
+            response.body["chargeAmount"] != "")) {
+      return new Response(
+          body: {"chargeAmount": response.body["chargeAmount"]},
+          statusText: "success",
+          statusCode: 200);
+    }
+
+    String message =
+        (response.body['message'] != null && response.body['message'] != "")
+            ? response.body['message']
+            : "charge_processing_error".tr;
+
+    return new Response(
+        body: {"message": message}, statusText: "failed", statusCode: 400);
   }
 
   /// get Response Message from list of responses

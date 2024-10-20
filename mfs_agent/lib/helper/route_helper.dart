@@ -58,6 +58,7 @@ import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute
 import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute_confirm_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute_dynamic_input_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute_list_screen.dart';
+import 'package:agentapp/view/screens/transactions/trns_insurance/trns_insurance_list_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_otp_confirmation_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_submit_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_waadaa_insure_screen.dart';
@@ -155,6 +156,12 @@ class RouteHelper {
       '/trns_institute_confirm_screen';
 
   /// _____ Institution Bill Payment: End _____
+
+  /// _____ Insurance Bill Payment: Start _____
+
+  static const String _trnsInsuranceListScreen = '/trns_insurance_list_screen';
+
+  /// _____ Insurance Bill Payment: End _____
 
   static const String _receiptDetails = '/receipt_details';
 
@@ -322,6 +329,12 @@ class RouteHelper {
   static String getTrnsInstituteConfirmScreen() => _trnsInstituteConfirmScreen;
 
   /// _____ Institute Bill Payment: End _____
+
+  /// _____ Insurance Bill Payment: Start _____
+
+  static String getTrnsInsuranceListScreen() => _trnsInsuranceListScreen;
+
+  /// _____ Insurance Bill Payment: End _____
 
   static List<GetPage> routes = [
     GetPage(
@@ -601,6 +614,13 @@ class RouteHelper {
         page: () => TrnsInstituteConfirmScreen()),
 
     /// _____ Institute Bill Payment: End _____
+
+    /// _____ Insurance Bill Payment: Start _____
+
+    GetPage(
+        name: _trnsInsuranceListScreen, page: () => TrnsInsuranceListScreen()),
+
+    /// _____ Insurance Bill Payment: End _____
 
     GetPage(name: _receiptDetails, page: () => ReceiptDetailsScreen()),
 

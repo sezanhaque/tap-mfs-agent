@@ -132,7 +132,7 @@ class InstituteController extends GetxController {
     }).toList();
   }
 
-  /// Function to fetch Institution List.
+  /// Function to fetch Institution Config Data.
   Future<void> fetchInstitutionConfigData(InstituteModel institute) async {
     selectedInstitute = institute;
     dynamicInputFieldValues = {};

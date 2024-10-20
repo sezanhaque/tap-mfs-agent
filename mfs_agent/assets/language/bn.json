@@ -382,6 +382,14 @@
   "all_institutions": "সকল প্রতিষ্ঠান",
   "invalid_institution_details": "প্রতিষ্ঠানের বিল নাম্বারটি সঠিক নয়",
   "search_institution_name": "প্রতিষ্ঠানের নাম অনুসন্ধান করুন",
+
+  "all_insurance_companies": "সকল বীমা প্রতিষ্ঠান",
+  "insurance_bill": "বীমা বিল",
+  "search_insurance_company_name": "বীমা প্রতিষ্ঠানের নাম অনুসন্ধান করুন",
+  "insurance_company_name_hint": "বীমা প্রতিষ্ঠানের নাম / কোড লিখুন",
+  "insurance_company_bill": "বীমা প্রতিষ্ঠান বিল",
+  "invalid_insurance_company_details": "বীমা প্রতিষ্ঠানের বিল নাম্বারটি সঠিক নয়",
+
   "minimum_balance_needed": "ন্যূনতম ব্যালেন্স প্রয়োজন",
   "charge_processing_error": "চার্জ প্রক্রিয়াকরণ ব্যর্থ হয়েছে!",
   "failed_to_capture_image": "ইমেজ ক্যাপচার করতে ব্যর্থ হয়েছে।",

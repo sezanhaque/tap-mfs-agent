@@ -113,8 +113,7 @@ class FeesScreen extends StatelessWidget {
       GestureDetector(
         onTap: () {
           if (ImplementedBills.contains('INSURANCE')) {
-            Get.toNamed(
-                RouteHelper.getTrnsCompaniesScreen(TrnsType.Insurance.index));
+            Get.toNamed(RouteHelper.getTrnsInsuranceListScreen());
           } else {
             // showCustomSnackBar('Coming Soon');
             showMessageDialog(

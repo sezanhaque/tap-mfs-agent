@@ -616,6 +616,36 @@ class TrnsRepo {
     });
   }
 
+  /// Get Bill Fee Charge.
+  /// 
+  /// Currently, this function is used for getting bill fee charge for 
+  /// * Insurance Payment
+  /// 
+  /// It can be used for Institution Fee Charge as well.
+  /// 
+  /// In future, it can be used for other purposes as well.
+  Future<Response> getBillFeeCharge(
+      {required String toUserNumber,
+      required String transactionType,
+      required double amount}) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN)!;
+    String phonenumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!;
+
+    var body = {
+      "fromUserNumber": phonenumber,
+      "toUserNumber": toUserNumber,
+      "transactionType": transactionType,
+      "amount": amount
+    };
+
+    print(body);
+
+    return await apiClient.postData(
+        AppConstants.BILL_CHARGE, body,
+        headers: {"msisdn": phonenumber, 'Authorization': 'Bearer $token'});
+  }
+
   Future<Response> getUtilities() async {
     String? token = sharedPreferences.getString(AppConstants.TOKEN);
     String phoneNumber =
