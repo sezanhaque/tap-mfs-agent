@@ -1,4 +1,3 @@
-
 import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
@@ -311,7 +310,8 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
           }
         } else {
           showSnackBar(
-              message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+              message: "insufficient_funds".tr,
+              type: SnackbarType.Failed.index);
         }
       } else {
         showSnackBar(
@@ -362,7 +362,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
       if (double.parse(controller.amountTextController.text) >
           controller.walletBalance) {
         showSnackBar(
-            message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+            message: "insufficient_funds".tr, type: SnackbarType.Failed.index);
       } else {
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
             int.parse(Get.parameters['trnsType']!)));

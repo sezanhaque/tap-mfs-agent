@@ -1,4 +1,5 @@
 import 'package:agentapp/controller/trns_controller.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
@@ -75,7 +76,8 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
       contents = companyHeaderInfo(controller);
     }
     // Ek Pay
-    else if ((int.parse(Get.parameters['trnsType']!) == TrnsType.WASADE.index) ||
+    else if ((int.parse(Get.parameters['trnsType']!) ==
+            TrnsType.WASADE.index) ||
         (int.parse(Get.parameters['trnsType']!) == TrnsType.WASAKE.index) ||
         (int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index) ||
         (int.parse(Get.parameters['trnsType']!) == TrnsType.WZPDCE.index) ||
@@ -991,17 +993,27 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     controller.fetchFeesAndCharges(code).then((response) {
       controller.isNextLoading = false;
       controller.update();
-      feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
-      if (feesAndCharges.HasSufficientBalance!) {
-        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-            int.parse(Get.parameters['trnsType']!)));
-      } else {
+
+      if (response.statusCode == 200) {
+        feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
+        if (feesAndCharges.HasSufficientBalance!) {
+          Get.toNamed(RouteHelper.getTrnsSubmitScreen(
+              int.parse(Get.parameters['trnsType']!)));
+        } else {
+          showSnackBar(
+              message: "insufficient_funds".tr,
+              type: SnackbarType.Failed.index);
+        }
+      } else if (response.statusCode != 406 && response.statusCode != 409) {
         showSnackBar(
-            message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+            message: getResponseMessage(response),
+            type: SnackbarType.Failed.index);
       }
     }).catchError((error) {
       controller.isNextLoading = false;
       controller.update();
+      showSnackBar(
+          message: 'something_went_wrong'.tr, type: SnackbarType.Failed.index);
       print(error);
     });
   }

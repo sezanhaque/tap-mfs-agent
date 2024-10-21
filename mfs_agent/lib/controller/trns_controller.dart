@@ -712,7 +712,7 @@ class TrnsController extends GetxController implements GetxService {
 
       if (feesAndCommissionModel!.totalAmount > walletBalance) {
         showSnackBar(
-            message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+            message: "insufficient_funds".tr, type: SnackbarType.Failed.index);
       } else {
         Get.toNamed(RouteHelper.getTrnsSubmitScreen(
             int.parse(Get.parameters['trnsType']!)));
@@ -741,7 +741,8 @@ class TrnsController extends GetxController implements GetxService {
 
         if (feesAndCommissionModel!.totalAmount > walletBalance) {
           showSnackBar(
-              message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+              message: "insufficient_funds".tr,
+              type: SnackbarType.Failed.index);
         } else {
           await trnsRepo
               .fetchBPDBBill(
@@ -1629,7 +1630,8 @@ class TrnsController extends GetxController implements GetxService {
               int.parse(Get.parameters['trnsType']!)));
         } else {
           showSnackBar(
-              message: 'Insufficient Funds', type: SnackbarType.Failed.index);
+              message: "insufficient_funds".tr,
+              type: SnackbarType.Failed.index);
         }
       } else {
         showSnackBar(
