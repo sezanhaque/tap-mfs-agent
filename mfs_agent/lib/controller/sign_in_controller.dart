@@ -2,7 +2,9 @@ import 'package:agentapp/controller/user_status_controller.dart';
 import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/repository/sign_in_repo.dart';
 import 'package:agentapp/helper/route_helper.dart';
+import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/app_constants.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -30,7 +32,7 @@ class SignInController extends GetxController implements GetxService {
     _isLoading = true;
     update();
     Response response = await signInRepo.checkUserStatus(mobileNumber!);
-    ResponseModel responseModel;
+    late ResponseModel responseModel;
     if (response.statusCode == 200) {
       String? userStatus = response.body["userStatus"];
       String? verificationStatus = response.body["verificationStatus"];
@@ -39,10 +41,15 @@ class SignInController extends GetxController implements GetxService {
         responseModel =
             ResponseModel(true, response.body["message"] ?? 'Successful');
       else
-        responseModel = ResponseModel(
-            false,
-            response.body["message"] ??
-                'No Agent Found!' /*'Agent not verified. Please contact customer care.'*/);
+        responseModel =
+            ResponseModel(false, response.body["message"] ?? 'No Agent Found!');
+    } else if (response.statusCode != 406 && response.statusCode != 409) {
+      responseModel = ResponseModel(false, response.statusText ?? "Failed!");
+
+      showSnackBar(
+          message: responseModel.message,
+          type: SnackbarType.Failed.index,
+          position: SnackPosition.TOP);
     } else {
       responseModel = ResponseModel(false, response.statusText ?? "Failed!");
     }
@@ -62,6 +69,13 @@ class SignInController extends GetxController implements GetxService {
       saveUserMobileNumber(mobileNumber);
       responseModel =
           ResponseModel(true, response.body["message"] ?? 'Successful');
+    } else if (response.statusCode != 406 && response.statusCode != 409) {
+      responseModel = ResponseModel(false, response.body["message"] ?? 'Failed',
+          statusCode: response.statusCode!);
+      showSnackBar(
+          message: responseModel.message,
+          type: SnackbarType.Failed.index,
+          position: SnackPosition.TOP);
     } else {
       responseModel =
           ResponseModel(false, response.body["message"] ?? 'Failed');

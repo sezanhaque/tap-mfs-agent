@@ -87,22 +87,8 @@ class _SignInScreenState extends State<SignInScreen> {
                                         if (loginStatus.isSuccess) {
                                           Get.offAllNamed(
                                               RouteHelper.getDashboardRoute());
-                                        } else {
-                                          showSnackBar(
-                                              message: loginStatus.message,
-                                              type: SnackbarType.Failed.index,
-                                              position: SnackPosition.TOP);
-                                          //showCustomSnackBar(loginStatus.message);
-                                          // Get.dialog(ConfirmDialog(
-                                          //   text: "login_pin_error_message".tr,
-                                          // ));
                                         }
                                       });
-                                    } else {
-                                      showSnackBar(
-                                          message: checkUser.message,
-                                          type: SnackbarType.Failed.index,
-                                          position: SnackPosition.TOP);
                                     }
                                   });
                                 }
@@ -298,36 +284,36 @@ class _SignInScreenState extends State<SignInScreen> {
                             height: 25,
                           ),
                           Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  padding: EdgeInsets.symmetric(
-                                      vertical: 5, horizontal: 0),
-                                  child: Icon(
-                                    Icons.phone,
-                                    color: PrimaryColor,
-                                    size: 16,
-                                  ),
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                padding: EdgeInsets.symmetric(
+                                    vertical: 5, horizontal: 0),
+                                child: Icon(
+                                  Icons.phone,
+                                  color: PrimaryColor,
+                                  size: 16,
                                 ),
-                                SizedBox(
-                                  width: 5,
+                              ),
+                              SizedBox(
+                                width: 5,
+                              ),
+                              Flexible(
+                                child: TitleText(
+                                  textAlign: TextAlign.center,
+                                  text: 'forgot_pin_call_customer_care'.tr,
+                                  color: SubTextColor,
+                                  fontSize: 16,
+                                  onPress: () {
+                                    //Navigator.pushNamed(context, '/forget-pin');
+                                    Get.toNamed(
+                                        RouteHelper.getForgotPinRoute());
+                                  },
                                 ),
-                                Flexible(
-                                  child: TitleText(
-                                    textAlign: TextAlign.center,
-                                    text: 'forgot_pin_call_customer_care'.tr,
-                                    color: SubTextColor,
-                                    fontSize: 16,
-                                    onPress: () {
-                                      //Navigator.pushNamed(context, '/forget-pin');
-                                      Get.toNamed(
-                                          RouteHelper.getForgotPinRoute());
-                                    },
-                                  ),
-                                ),
-                              ],
-                            ),
+                              ),
+                            ],
+                          ),
                         ],
                       ),
                     ),
