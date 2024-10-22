@@ -1,0 +1,69 @@
+class UtilityBillPayloadModel {
+  UtilityBillPayloadModel({
+    required this.statusCode,
+    required this.message,
+    required this.trxRefNo,
+    required this.data,
+  });
+
+  final int statusCode;
+  final String message;
+  final dynamic trxRefNo;
+  final List<Data> data;
+
+  factory UtilityBillPayloadModel.fromJson(Map<String, dynamic> json) {
+    return UtilityBillPayloadModel(
+      statusCode: json["statusCode"] ?? 0,
+      message: json["message"] ?? "",
+      trxRefNo: json["trxRefNo"],
+      data: json["data"] == null
+          ? []
+          : List<Data>.from(json["data"]!.map((x) => Data.fromJson(x))),
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        "statusCode": statusCode,
+        "message": message,
+        "trxRefNo": trxRefNo,
+        "data": data.map((x) => x.toJson()).toList(),
+      };
+}
+
+class Data {
+  Data({
+    required this.billerCode,
+    required this.billerName,
+    required this.utilityType,
+    required this.payload,
+    required this.seq,
+    required this.customAmt,
+  });
+
+  final String billerCode;
+  final String billerName;
+  final String utilityType;
+  final String payload;
+  final int seq;
+  final bool customAmt;
+
+  factory Data.fromJson(Map<String, dynamic> json) {
+    return Data(
+      billerCode: json["billerCode"] ?? "",
+      billerName: json["billerName"] ?? "",
+      utilityType: json["utilityType"] ?? "",
+      payload: json["payload"] ?? "",
+      seq: json["seq"] ?? 0,
+      customAmt: json["customAmt"] ?? false,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        "billerCode": billerCode,
+        "billerName": billerName,
+        "utilityType": utilityType,
+        "payload": payload,
+        "seq": seq,
+        "customAmt": customAmt,
+      };
+}

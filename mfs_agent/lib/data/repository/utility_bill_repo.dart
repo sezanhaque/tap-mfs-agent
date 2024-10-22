@@ -1,0 +1,25 @@
+import 'package:agentapp/data/api/api_client.dart';
+import 'package:agentapp/util/app_constants.dart';
+import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Repository class for utility bill.
+/// 
+/// Currently, this is used to:
+/// * Insurance company list
+class UtilityBillRepo {
+  final ApiClient apiClient;
+  final SharedPreferences sharedPreferences;
+
+  UtilityBillRepo({required this.apiClient, required this.sharedPreferences});
+
+  /// Fetch utility list with payload.
+  Future<Response> fetchUtilityListWithPayload() async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN)!;
+    String phoneNumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!;
+
+    return await apiClient.getData(AppConstants.GET_UTILITY_LIST_PAYLOAD,
+        headers: {"msisdn": phoneNumber, "Authorization": "Bearer $token"});
+  }
+}

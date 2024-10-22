@@ -402,5 +402,8 @@
   "insurance_company_bill": "Insurance Company Bill",
   "invalid_insurance_company_details": "Invalid Insurance Company bill details",
 
-  "version": "Version 1.0.29, Build 29"
+  "insufficient_funds": "Insufficient funds",
+  "error_fetching_bills": "Error fetching bills",
+
+  "version": "Version 1.0.30, Build 30"
 }

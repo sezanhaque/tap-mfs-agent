@@ -1,10 +1,13 @@
 import 'package:agentapp/controller/insurance_controller.dart';
+import 'package:agentapp/controller/utility_bill_controller.dart';
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/data/repository/insurance_repo.dart';
+import 'package:agentapp/data/repository/utility_bill_repo.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/insurance/insurance_model.dart';
+import 'package:agentapp/models/utility_bill_payload_model.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
@@ -20,7 +23,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class TrnsInsuranceListScreen extends StatelessWidget {
   /// Widget for Search Bar
-  Widget searchBar(InsuranceController _controller) {
+  Widget searchBar(UtilityBillController _controller) {
     return Container(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,7 +43,7 @@ class TrnsInsuranceListScreen extends StatelessWidget {
               autofocus: false,
               hintText: "insurance_company_name_hint".tr,
               onChange: (text) {
-                _controller.filterInsuranceList();
+                _controller.fetchUtilityListWithPayload();
               },
             ),
           ),
@@ -54,21 +57,34 @@ class TrnsInsuranceListScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     SizeConfig().init(context);
 
-    Get.lazyPut<InsuranceRepo>(() => InsuranceRepo(
+    // Get.lazyPut<InsuranceRepo>(() => InsuranceRepo(
+    //       apiClient: Get.find<ApiClient>(),
+    //       sharedPreferences: Get.find<SharedPreferences>(),
+    //     ));
+
+    // Get.lazyPut<InsuranceController>(() => InsuranceController(
+    //       insuranceRepo: Get.find<InsuranceRepo>(),
+    //       sharedPreferences: Get.find<SharedPreferences>(),
+    //     ));
+
+    Get.lazyPut<UtilityBillRepo>(() => UtilityBillRepo(
           apiClient: Get.find<ApiClient>(),
           sharedPreferences: Get.find<SharedPreferences>(),
         ));
 
-    Get.lazyPut<InsuranceController>(() => InsuranceController(
-          insuranceRepo: Get.find<InsuranceRepo>(),
+    Get.lazyPut<UtilityBillController>(() => UtilityBillController(
+          utilityBillRepo: Get.find<UtilityBillRepo>(),
           sharedPreferences: Get.find<SharedPreferences>(),
         ));
 
     return SafeArea(
-        child: GetBuilder<InsuranceController>(
+        child: GetBuilder<UtilityBillController>(
       initState: (_) async {
-        InsuranceController _controller = Get.find<InsuranceController>();
-        _controller.fetchInsuranceList();
+        // InsuranceController _controller = Get.find<InsuranceController>();
+        // _controller.fetchInsuranceList();
+
+        UtilityBillController _controller = Get.find<UtilityBillController>();
+        _controller.fetchUtilityListWithPayload();
       },
       builder: (_controller) {
         return Scaffold(
@@ -89,7 +105,7 @@ class TrnsInsuranceListScreen extends StatelessWidget {
                   child: Obx(() {
                     if (_controller.isLoading.value)
                       return Center(child: CircularProgressIndicator());
-                    else if (_controller.insuranceCompanyList.isEmpty)
+                    else if (_controller.utilityBillList.data.isEmpty)
                       return Center(
                           child: Text("data_not_found".tr.toUpperCase()));
                     else
@@ -97,10 +113,10 @@ class TrnsInsuranceListScreen extends StatelessWidget {
                           shrinkWrap: true,
                           physics: AlwaysScrollableScrollPhysics(),
                           itemCount:
-                              _controller.filteredInsuranceCompany.length,
+                              _controller.filteredUtilityBillList.data.length,
                           itemBuilder: (context, index) {
-                            InsuranceModel _insuranceCompany =
-                                _controller.filteredInsuranceCompany[index];
+                            UtilityBillPayloadModel _utilityCompany =
+                                _controller.filteredUtilityBillList;
 
                             return Container(
                               margin: const EdgeInsets.symmetric(vertical: 8.0),
@@ -109,8 +125,10 @@ class TrnsInsuranceListScreen extends StatelessWidget {
                                 borderRadius: BorderRadiusSmall,
                               ),
                               child: ListTile(
-                                title: Text(_insuranceCompany.name!),
-                                subtitle: Text(_insuranceCompany.code!),
+                                title: Text(
+                                    _utilityCompany.data[index].billerName),
+                                subtitle: Text(
+                                    _utilityCompany.data[index].billerCode),
                                 trailing: Icon(
                                   Icons.arrow_forward,
                                   color: Colors.green,
@@ -118,7 +136,7 @@ class TrnsInsuranceListScreen extends StatelessWidget {
                                 leading: CachedNetworkImage(
                                   width: Dimensions.LOGO_WIDTH,
                                   height: Dimensions.LOGO_HEIGHT,
-                                  imageUrl: _insuranceCompany.logo!,
+                                  imageUrl: "",
                                   fit: BoxFit.contain,
                                   placeholder: (context, url) =>
                                       CircularProgressIndicator(),
