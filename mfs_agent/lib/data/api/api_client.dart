@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:agentapp/controller/network_service_controller.dart';
 import 'package:agentapp/controller/user_status_controller.dart';
 import 'package:agentapp/data/model/response/error_response.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/app_constants.dart';
@@ -43,10 +44,11 @@ class ApiClient extends GetConnect implements GetxService {
         UserStatusController controller = Get.find<UserStatusController>();
         controller.logout();
         showSnackBar(
-            title: 'session_expired'.tr,
-            message: 'session_expired_due_to_inactivity'.tr,
-            type: SnackbarType.Warning.index,
-          position: SnackPosition.TOP,);
+          title: 'session_expired'.tr,
+          message: 'session_expired_due_to_inactivity'.tr,
+          type: SnackbarType.Warning.index,
+          position: SnackPosition.TOP,
+        );
       }
       if (response.statusCode == 406 || response.statusCode == 409) {
         // UserStatusController controller = Get.find<UserStatusController>();
@@ -60,11 +62,10 @@ class ApiClient extends GetConnect implements GetxService {
         }
 
         showSnackBar(
-          message: response.body?["message"]?.toString() ?? "please_try_again".tr,
+          message: getResponseMessage(response),
           type: SnackbarType.Failed.index,
           position: SnackPosition.TOP,
         );
-        // showCustomSnackBar('device_lock'.tr);
       }
       return response;
     });
@@ -213,7 +214,7 @@ class ApiClient extends GetConnect implements GetxService {
       // Get.find<InternetController>().recheckInternet();
 
       Get.find<NetworkServiceController>().updateInternetConnection();
-      
+
       _response = Response(
           statusCode: 0,
           statusText:
