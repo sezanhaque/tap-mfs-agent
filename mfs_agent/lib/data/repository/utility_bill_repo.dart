@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Repository class for utility bill.
-/// 
+///
 /// Currently, this is used to:
 /// * Insurance company list
 class UtilityBillRepo {
@@ -19,7 +19,8 @@ class UtilityBillRepo {
     String phoneNumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!;
 
-    return await apiClient.getData(AppConstants.GET_UTILITY_LIST_PAYLOAD,
+    return await apiClient.postData(
+        AppConstants.GET_UTILITY_LIST_PAYLOAD, {"billerCode": "INSURANCE"},
         headers: {"msisdn": phoneNumber, "Authorization": "Bearer $token"});
   }
 }

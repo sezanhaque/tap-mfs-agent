@@ -105,7 +105,7 @@ class TrnsInsuranceListScreen extends StatelessWidget {
                   child: Obx(() {
                     if (_controller.isLoading.value)
                       return Center(child: CircularProgressIndicator());
-                    else if (_controller.utilityBillList.data.isEmpty)
+                    else if (_controller.utilityPayloadData.isEmpty)
                       return Center(
                           child: Text("data_not_found".tr.toUpperCase()));
                     else
@@ -113,10 +113,10 @@ class TrnsInsuranceListScreen extends StatelessWidget {
                           shrinkWrap: true,
                           physics: AlwaysScrollableScrollPhysics(),
                           itemCount:
-                              _controller.filteredUtilityBillList.data.length,
+                              _controller.filteredUtilityPayloadData.length,
                           itemBuilder: (context, index) {
-                            UtilityBillPayloadModel _utilityCompany =
-                                _controller.filteredUtilityBillList;
+                            UtilityPayloadData _utilityCompany =
+                                _controller.filteredUtilityPayloadData[index];
 
                             return Container(
                               margin: const EdgeInsets.symmetric(vertical: 8.0),
@@ -125,10 +125,8 @@ class TrnsInsuranceListScreen extends StatelessWidget {
                                 borderRadius: BorderRadiusSmall,
                               ),
                               child: ListTile(
-                                title: Text(
-                                    _utilityCompany.data[index].billerName),
-                                subtitle: Text(
-                                    _utilityCompany.data[index].billerCode),
+                                title: Text(_utilityCompany.billerName),
+                                subtitle: Text(_utilityCompany.billerCode),
                                 trailing: Icon(
                                   Icons.arrow_forward,
                                   color: Colors.green,

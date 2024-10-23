@@ -19,9 +19,14 @@ class UtilityBillController extends GetxController {
       : _utilityBillRepo = utilityBillRepo,
         _sharedPreferences = sharedPreferences;
 
-  late UtilityBillPayloadModel utilityBillList;
-  late UtilityBillPayloadModel filteredUtilityBillList;
-  var isLoading = false.obs;
+  UtilityBillPayloadModel? utilityBillInfo;
+  RxList<UtilityPayloadData> utilityPayloadData = <UtilityPayloadData>[].obs;
+
+  // UtilityBillPayloadModel? filteredUtilityBillList;
+  RxList<UtilityPayloadData> filteredUtilityPayloadData =
+      <UtilityPayloadData>[].obs;
+
+  RxBool isLoading = false.obs;
 
   TextEditingController searchTextController = TextEditingController(text: "");
 
@@ -44,10 +49,20 @@ class UtilityBillController extends GetxController {
 
       Response response = await _utilityBillRepo.fetchUtilityListWithPayload();
 
-      if (response.statusCode == 200 && response.body != null) {
+      if (response.statusCode == 200 &&
+          response.body != null &&
+          response.body["data"] != null) {
         print(response.body);
-        utilityBillList = UtilityBillPayloadModel.fromJson(response.body);
-        filteredUtilityBillList = utilityBillList;
+
+        utilityBillInfo = UtilityBillPayloadModel.fromJson(response.body);
+        // filteredUtilityBillList = utilityBillInfo;
+
+        // Get utility payload data
+        utilityBillInfo!.data.forEach((UtilityPayloadData element) {
+          // Add utility payload data to list
+          utilityPayloadData.add(element);
+          filteredUtilityPayloadData.add(element);
+        });
       } else {
         print("Error fetching utility bills");
         showErrorDialogMessage(message: "error_fetching_bills".tr);
@@ -65,12 +80,12 @@ class UtilityBillController extends GetxController {
     String searchText = searchTextController.text.trim().toLowerCase();
 
     if (searchText.isEmpty) {
-      filteredUtilityBillList = utilityBillList;
+      filteredUtilityPayloadData = utilityPayloadData;
     } else {
-      utilityBillList.data.forEach((element) {
+      utilityPayloadData.forEach((UtilityPayloadData element) {
         if (element.billerName.toLowerCase().contains(searchText) ||
             element.billerCode.toLowerCase().contains(searchText)) {
-          filteredUtilityBillList.data.add(element);
+          filteredUtilityPayloadData.add(element);
         }
       });
     }

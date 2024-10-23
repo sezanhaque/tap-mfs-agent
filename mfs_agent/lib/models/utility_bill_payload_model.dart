@@ -9,7 +9,7 @@ class UtilityBillPayloadModel {
   final int statusCode;
   final String message;
   final dynamic trxRefNo;
-  final List<Data> data;
+  final List<UtilityPayloadData> data;
 
   factory UtilityBillPayloadModel.fromJson(Map<String, dynamic> json) {
     return UtilityBillPayloadModel(
@@ -18,7 +18,7 @@ class UtilityBillPayloadModel {
       trxRefNo: json["trxRefNo"],
       data: json["data"] == null
           ? []
-          : List<Data>.from(json["data"]!.map((x) => Data.fromJson(x))),
+          : List<UtilityPayloadData>.from(json["data"]!.map((x) => UtilityPayloadData.fromJson(x))),
     );
   }
 
@@ -30,8 +30,8 @@ class UtilityBillPayloadModel {
       };
 }
 
-class Data {
-  Data({
+class UtilityPayloadData {
+  UtilityPayloadData({
     required this.billerCode,
     required this.billerName,
     required this.utilityType,
@@ -47,8 +47,8 @@ class Data {
   final int seq;
   final bool customAmt;
 
-  factory Data.fromJson(Map<String, dynamic> json) {
-    return Data(
+  factory UtilityPayloadData.fromJson(Map<String, dynamic> json) {
+    return UtilityPayloadData(
       billerCode: json["billerCode"] ?? "",
       billerName: json["billerName"] ?? "",
       utilityType: json["utilityType"] ?? "",
