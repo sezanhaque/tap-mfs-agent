@@ -402,5 +402,7 @@
   "insufficient_funds": "অপর্যাপ্ত তহবিল",
   "error_fetching_bills": "বিল আনার সময় ব্যর্থ হয়েছে",
 
+  "utility_bill": "ইউটিলিটি বিল",
+
   "version": "ভার্সন ১.০.৩০, বিল্ড ৩০"
 }

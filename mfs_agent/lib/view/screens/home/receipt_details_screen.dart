@@ -46,8 +46,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
 
     return SafeArea(
       child: GetBuilder<ReceiptDetailsController>(initState: (_) async {
-        ReceiptDetailsController controller =
-            Get.find<ReceiptDetailsController>();
+        ReceiptDetailsController controller = ReceiptDetailsController.instance;
 
         transactionId = argumentData[0]["transactionId"];
         transactionType = argumentData[1]["transactionType"];

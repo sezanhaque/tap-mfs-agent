@@ -69,7 +69,7 @@ class TrnsInstituteListScreen extends StatelessWidget {
     return SafeArea(
       child: GetBuilder<InstituteController>(
         initState: (_) async {
-          InstituteController controller = Get.find<InstituteController>();
+          InstituteController controller = InstituteController.instance;
           controller.fetchInstitutes();
         },
         builder: (controller) {

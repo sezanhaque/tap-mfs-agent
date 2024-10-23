@@ -1,4 +1,3 @@
-import 'package:agentapp/controller/insurance_controller.dart';
 import 'package:agentapp/data/repository/utility_bill_repo.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/models/utility_bill_payload_model.dart';
@@ -6,9 +5,9 @@ import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// Controller for utility bill page.
 class UtilityBillController extends GetxController {
   final UtilityBillRepo _utilityBillRepo;
   final SharedPreferences _sharedPreferences;
@@ -19,18 +18,23 @@ class UtilityBillController extends GetxController {
       : _utilityBillRepo = utilityBillRepo,
         _sharedPreferences = sharedPreferences;
 
-  UtilityBillPayloadModel? utilityBillInfo;
-  RxList<UtilityPayloadData> utilityPayloadData = <UtilityPayloadData>[].obs;
+  /// Get the instance of the controller from anywhere in the app.
+  static UtilityBillController get instance =>
+      Get.find<UtilityBillController>();
 
-  // UtilityBillPayloadModel? filteredUtilityBillList;
+  /// _____ Utility Bill List Screen: Start _____
+
+  UtilityBillPayloadModel? utilityBillInfo;
+
+  RxList<UtilityPayloadData> utilityPayloadData = <UtilityPayloadData>[].obs;
   RxList<UtilityPayloadData> filteredUtilityPayloadData =
       <UtilityPayloadData>[].obs;
 
   RxBool isLoading = false.obs;
-
   TextEditingController searchTextController = TextEditingController(text: "");
-
   late UtilityBillPayloadModel selectedUtilityBill;
+
+  /// _____ Utility Bill List Screen: End _____
 
   @override
   void onInit() {
@@ -52,10 +56,7 @@ class UtilityBillController extends GetxController {
       if (response.statusCode == 200 &&
           response.body != null &&
           response.body["data"] != null) {
-        print(response.body);
-
         utilityBillInfo = UtilityBillPayloadModel.fromJson(response.body);
-        // filteredUtilityBillList = utilityBillInfo;
 
         // Get utility payload data
         utilityBillInfo!.data.forEach((UtilityPayloadData element) {

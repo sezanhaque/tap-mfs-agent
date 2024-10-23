@@ -1,12 +1,9 @@
-import 'package:agentapp/controller/insurance_controller.dart';
 import 'package:agentapp/controller/utility_bill_controller.dart';
 import 'package:agentapp/data/api/api_client.dart';
-import 'package:agentapp/data/repository/insurance_repo.dart';
 import 'package:agentapp/data/repository/utility_bill_repo.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/models/insurance/insurance_model.dart';
 import 'package:agentapp/models/utility_bill_payload_model.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
@@ -57,16 +54,6 @@ class TrnsInsuranceListScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     SizeConfig().init(context);
 
-    // Get.lazyPut<InsuranceRepo>(() => InsuranceRepo(
-    //       apiClient: Get.find<ApiClient>(),
-    //       sharedPreferences: Get.find<SharedPreferences>(),
-    //     ));
-
-    // Get.lazyPut<InsuranceController>(() => InsuranceController(
-    //       insuranceRepo: Get.find<InsuranceRepo>(),
-    //       sharedPreferences: Get.find<SharedPreferences>(),
-    //     ));
-
     Get.lazyPut<UtilityBillRepo>(() => UtilityBillRepo(
           apiClient: Get.find<ApiClient>(),
           sharedPreferences: Get.find<SharedPreferences>(),
@@ -80,15 +67,12 @@ class TrnsInsuranceListScreen extends StatelessWidget {
     return SafeArea(
         child: GetBuilder<UtilityBillController>(
       initState: (_) async {
-        // InsuranceController _controller = Get.find<InsuranceController>();
-        // _controller.fetchInsuranceList();
-
-        UtilityBillController _controller = Get.find<UtilityBillController>();
+        UtilityBillController _controller = UtilityBillController.instance;
         _controller.fetchUtilityListWithPayload();
       },
       builder: (_controller) {
         return Scaffold(
-          appBar: CustomAppBar(title: "insurance_bill".tr),
+          appBar: CustomAppBar(title: "insurance_payment".tr),
           body: Padding(
             padding: EdgeInsets.only(
                 left: AppLeftPadding, right: AppRightPadding, top: 30),

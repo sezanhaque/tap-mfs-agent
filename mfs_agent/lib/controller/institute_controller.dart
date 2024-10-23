@@ -40,6 +40,9 @@ class InstituteController extends GetxController {
   InstituteController(
       {required this.instituteRepo, required this.sharedPreferences});
 
+  /// Get the instance of the controller from anywhere in the app.
+  static InstituteController get instance => Get.find<InstituteController>();
+
   var institutes = <InstituteModel>[].obs;
   var filteredInstitutes = <InstituteModel>[].obs;
   var isLoading = false.obs;
@@ -79,7 +82,7 @@ class InstituteController extends GetxController {
 
   /// _____ Dynamic Input: End _____
 
-  /// _____ Preview Payment: Start _____  
+  /// _____ Preview Payment: Start _____
 
   late InstitutePreviewPaymentModel institutePreviewPaymentModel;
 
@@ -185,7 +188,8 @@ class InstituteController extends GetxController {
         institutePreviewPaymentModel =
             new InstitutePreviewPaymentModel.fromJson(response.body);
 
-        if (institutePreviewPaymentModel.response?.responseType!.toLowerCase() ==
+        if (institutePreviewPaymentModel.response?.responseType!
+                .toLowerCase() ==
             enumToString(value: ResponseType.success)) {
           print(institutePreviewPaymentModel);
 

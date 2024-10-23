@@ -52,6 +52,7 @@ import 'package:agentapp/view/screens/transactions/trns_amount_input_screen.dart
 import 'package:agentapp/view/screens/transactions/trns_b2b_types_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_companies.dart';
 import 'package:agentapp/view/screens/transactions/trns_company_terms.dart';
+import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:agentapp/view/screens/transactions/trns_info_confirm_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_info_input_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute_config_data_screen.dart';
@@ -61,6 +62,7 @@ import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute
 import 'package:agentapp/view/screens/transactions/trns_insurance/trns_insurance_list_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_otp_confirmation_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_submit_screen.dart';
+import 'package:agentapp/view/screens/transactions/trns_utility_bills/trns_utility_bill_list_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_waadaa_insure_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_waadaa_insure_web_view_screen.dart';
 import 'package:get/get.dart';
@@ -162,6 +164,13 @@ class RouteHelper {
   static const String _trnsInsuranceListScreen = '/trns_insurance_list_screen';
 
   /// _____ Insurance Bill Payment: End _____
+
+  /// _____ Utility Bill Payment: Start _____
+
+  static const String _trnsUtilityBillListScreen =
+      '/trns_utility_bill_list_screen';
+
+  /// _____ Utility Bill Payment: End _____
 
   static const String _receiptDetails = '/receipt_details';
 
@@ -335,6 +344,13 @@ class RouteHelper {
   static String getTrnsInsuranceListScreen() => _trnsInsuranceListScreen;
 
   /// _____ Insurance Bill Payment: End _____
+
+  /// _____ Utility Bill Payment: Start _____
+
+  static String getTrnsUtilityBillListScreen(int type) =>
+      "$_trnsUtilityBillListScreen?type=${type}";
+
+  /// _____ Utility Bill Payment: End _____
 
   static List<GetPage> routes = [
     GetPage(
@@ -621,6 +637,14 @@ class RouteHelper {
         name: _trnsInsuranceListScreen, page: () => TrnsInsuranceListScreen()),
 
     /// _____ Insurance Bill Payment: End _____
+
+    /// _____ Utility Bill Payment: Start _____
+
+    GetPage(
+        name: _trnsUtilityBillListScreen,
+        page: () => TrnsUtilityBillListScreen()),
+
+    /// _____ Utility Bill Payment: End _____
 
     GetPage(name: _receiptDetails, page: () => ReceiptDetailsScreen()),
 

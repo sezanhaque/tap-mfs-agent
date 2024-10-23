@@ -15,6 +15,9 @@ class ReceiptDetailsController extends GetxController {
   ReceiptDetailsController(
       {required this.receiptDetailsRepo, required this.sharedPreferences});
 
+  // Get the instance of the controller from anywhere in the app.
+  static ReceiptDetailsController get instance => Get.find();
+
   var isLoading = false.obs;
   ReceiptDetailsResponseDataModel? receiptDetailsResponseDataModel;
 
