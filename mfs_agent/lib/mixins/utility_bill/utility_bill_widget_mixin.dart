@@ -9,12 +9,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 
-
 /// Mixin for Utility Bill Widgets to inherit from.
-/// 
+///
 /// This mixin provides common functionalities for all Utility Bill Widgets.
-/// 
-/// It includes: 
+///
+/// It includes:
 /// - search bar widget
 mixin UtilityBillWidgetMixin {
   /// Widget for Search Bar
@@ -40,7 +39,7 @@ mixin UtilityBillWidgetMixin {
               hintText: UtilityBillService.getSearchBarHintText(
                   type: int.parse(Get.parameters['type']!)),
               onChange: (text) {
-                _controller.fetchUtilityListWithPayload();
+                _controller.filterUtilityBillList();
               },
             ),
           ),

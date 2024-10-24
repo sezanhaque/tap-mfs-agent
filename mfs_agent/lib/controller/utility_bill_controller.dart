@@ -1,8 +1,11 @@
 import 'package:agentapp/data/repository/utility_bill_repo.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
-import 'package:agentapp/models/utility_bill_payload_model.dart';
+import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/models/utility_bill/utility_bill_payload_model.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -58,19 +61,32 @@ class UtilityBillController extends GetxController {
           response.body["data"] != null) {
         utilityBillInfo = UtilityBillPayloadModel.fromJson(response.body);
 
+        utilityPayloadData.clear();
+        filteredUtilityPayloadData.clear();
+
+        // Sort utility bills by sequence
+        utilityBillInfo!.data.sort((a, b) => a.seq.compareTo(b.seq));
+
         // Get utility payload data
         utilityBillInfo!.data.forEach((UtilityPayloadData element) {
           // Add utility payload data to list
           utilityPayloadData.add(element);
           filteredUtilityPayloadData.add(element);
         });
-      } else {
+      } else if (response.statusCode != 406 && response.statusCode != 409) {
         print("Error fetching utility bills");
-        showErrorDialogMessage(message: "error_fetching_bills".tr);
+        showSnackBar(
+            message: getResponseMessage(response),
+            type: SnackbarType.Failed.index,
+            icon: Icons.error_outline);
       }
     } catch (e) {
       print(e);
       showErrorDialogMessage();
+      showSnackBar(
+          message: 'something_went_wrong'.tr,
+          type: SnackbarType.Failed.index,
+          icon: Icons.error_outline);
     } finally {
       isLoading(false);
     }
@@ -81,14 +97,16 @@ class UtilityBillController extends GetxController {
     String searchText = searchTextController.text.trim().toLowerCase();
 
     if (searchText.isEmpty) {
-      filteredUtilityPayloadData = utilityPayloadData;
+      filteredUtilityPayloadData.value = utilityPayloadData;
     } else {
-      utilityPayloadData.forEach((UtilityPayloadData element) {
-        if (element.billerName.toLowerCase().contains(searchText) ||
-            element.billerCode.toLowerCase().contains(searchText)) {
-          filteredUtilityPayloadData.add(element);
-        }
-      });
+      filteredUtilityPayloadData.value =
+          utilityPayloadData.where((UtilityPayloadData utility) {
+        final String billerName = utility.billerName.toLowerCase();
+        final String billerCode = utility.billerCode.toLowerCase();
+
+        return billerName.toLowerCase().contains(searchText) ||
+            billerCode.toLowerCase().contains(searchText);
+      }).toList();
     }
   }
 }

@@ -1,3 +1,4 @@
+/// Receipt Service enum to maintain which receipt services have been implemented.
 enum ServiceType {
   School_Payment,
 
@@ -35,6 +36,10 @@ extension ParseToString on ServiceType {
 /// Receipt Service class to maintain which receipt services have been implemented.
 class ReceiptService {
   /// Map of services with enum as the key and String service code as the value.
+  /// 
+  /// This map is used to map the service code to the enum key.
+  /// 
+  /// The service code is used to identify the service in the receipt.
   static final Map<ServiceType, String> _services = {
     ServiceType.School_Payment: "School Payment",
 

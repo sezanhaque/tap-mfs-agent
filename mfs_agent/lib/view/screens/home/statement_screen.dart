@@ -321,6 +321,23 @@ class StatementPage extends StatelessWidget {
     );
   }
 
+  /// Add a temporary statement for testing purpose
+  void addTempStatement() {
+    StatementModel _tempStatement = new StatementModel.fromJson({
+      "transactionType": "BPDB Prepaid",
+      "amount": 1000.00,
+      "transactionDate": "2024-03-15T12:00:00.000Z",
+      "txCode": "BPDBPROXO7O7OLFLKQH",
+      "senderNumber": 01711111111,
+      "receiverNumber": 01711111111,
+      "senderName": "Sender Name",
+      "receiverName": "Receiver Name",
+      "actionType": "DEBIT"
+    });
+
+    statements.insert(0, _tempStatement);
+  }
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -331,6 +348,8 @@ class StatementPage extends StatelessWidget {
       if (response.statusCode == 200) {
         statements = List<StatementModel>.from(response.body['statement']
             .map(((item) => new StatementModel.fromJson(item))));
+
+        // addTempStatement();
 
         // Get Receipt Config Data Model
         Response receiptResponse = await controller.getReceiptConfigData();

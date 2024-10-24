@@ -91,17 +91,17 @@ class StatementController extends GetxController implements GetxService {
 
     Response response = await statementRepo.BPDBPRReceipt(trxId: trxId);
 
-    if (response.statusCode == 200) {
+    if (response.statusCode == 200 && response.body!= null) {
       Get.back();
       ErrorMessage = '';
       BPDBPRReceiptModel bpdbprReceiptModel =
           BPDBPRReceiptModel.fromJson(response.body);
 
       generateBPDBPRPdf(bpdbprReceiptModel);
-    } else {
+    } else if (response.statusCode != 406 && response.statusCode != 409) {
       Get.back();
-      var errorMessage = jsonDecode(response.body['message']);
-      that.getErrorDialog(this, '${errorMessage['message']}');
+      String errorMessage = response.body?['message'] ?? "something_went_wrong".tr;
+      that.getErrorDialog(this, '$errorMessage');
     }
     _isLoading = false;
     update();

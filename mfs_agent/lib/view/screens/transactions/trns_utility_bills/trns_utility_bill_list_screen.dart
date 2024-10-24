@@ -4,7 +4,7 @@ import 'package:agentapp/data/repository/utility_bill_repo.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/models/utility_bill_payload_model.dart';
+import 'package:agentapp/models/utility_bill/utility_bill_payload_model.dart';
 import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
@@ -59,7 +59,7 @@ class TrnsUtilityBillListScreen extends StatelessWidget with UtilityBillWidgetMi
                   child: Obx(() {
                     if (_controller.isLoading.value)
                       return Center(child: CircularProgressIndicator());
-                    else if (_controller.utilityPayloadData.isEmpty)
+                    else if (_controller.filteredUtilityPayloadData.isEmpty)
                       return Center(
                           child: Text("data_not_found".tr.toUpperCase()));
                     else
@@ -88,7 +88,7 @@ class TrnsUtilityBillListScreen extends StatelessWidget with UtilityBillWidgetMi
                                 leading: CachedNetworkImage(
                                   width: Dimensions.LOGO_WIDTH,
                                   height: Dimensions.LOGO_HEIGHT,
-                                  imageUrl: "",
+                                  imageUrl:_utilityCompany.logo,
                                   fit: BoxFit.contain,
                                   placeholder: (context, url) =>
                                       CircularProgressIndicator(),

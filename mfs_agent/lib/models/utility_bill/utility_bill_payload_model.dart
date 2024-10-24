@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 class UtilityBillPayloadModel {
   UtilityBillPayloadModel({
     required this.statusCode,
@@ -18,7 +20,8 @@ class UtilityBillPayloadModel {
       trxRefNo: json["trxRefNo"],
       data: json["data"] == null
           ? []
-          : List<UtilityPayloadData>.from(json["data"]!.map((x) => UtilityPayloadData.fromJson(x))),
+          : List<UtilityPayloadData>.from(
+              json["data"]!.map((x) => UtilityPayloadData.fromJson(x))),
     );
   }
 
@@ -37,14 +40,16 @@ class UtilityPayloadData {
     required this.utilityType,
     required this.payload,
     required this.seq,
+    required this.logo,
     required this.customAmt,
   });
 
   final String billerCode;
   final String billerName;
   final String utilityType;
-  final String payload;
+  final List<dynamic> payload;
   final int seq;
+  final String logo;
   final bool customAmt;
 
   factory UtilityPayloadData.fromJson(Map<String, dynamic> json) {
@@ -52,8 +57,9 @@ class UtilityPayloadData {
       billerCode: json["billerCode"] ?? "",
       billerName: json["billerName"] ?? "",
       utilityType: json["utilityType"] ?? "",
-      payload: json["payload"] ?? "",
+      payload: jsonDecode(json["payload"]) ?? [],
       seq: json["seq"] ?? 0,
+      logo: json["logo"] ?? "",
       customAmt: json["customAmt"] ?? false,
     );
   }
@@ -62,8 +68,9 @@ class UtilityPayloadData {
         "billerCode": billerCode,
         "billerName": billerName,
         "utilityType": utilityType,
-        "payload": payload,
+        "payload": jsonEncode(payload),
         "seq": seq,
+        "logo": logo,
         "customAmt": customAmt,
       };
 }
