@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:agentapp/models/utility_bill/utility_bill_dynamic_field_model.dart';
+
 class UtilityBillPayloadModel {
   UtilityBillPayloadModel({
     required this.statusCode,
@@ -47,7 +49,7 @@ class UtilityPayloadData {
   final String billerCode;
   final String billerName;
   final String utilityType;
-  final List<dynamic> payload;
+  final List<UtilityBillDynamicFieldModel> payload;
   final int seq;
   final String logo;
   final bool customAmt;
@@ -57,7 +59,10 @@ class UtilityPayloadData {
       billerCode: json["billerCode"] ?? "",
       billerName: json["billerName"] ?? "",
       utilityType: json["utilityType"] ?? "",
-      payload: jsonDecode(json["payload"]) ?? [],
+      payload: json["payload"] == null
+          ? []
+          : List<UtilityBillDynamicFieldModel>.from(jsonDecode(json["payload"])
+              .map((x) => UtilityBillDynamicFieldModel.fromJson(x))),
       seq: json["seq"] ?? 0,
       logo: json["logo"] ?? "",
       customAmt: json["customAmt"] ?? false,

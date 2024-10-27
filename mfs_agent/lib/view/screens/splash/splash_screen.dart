@@ -1,3 +1,4 @@
+import 'package:agentapp/controller/network_service_controller.dart';
 import 'package:agentapp/controller/splash_controller.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/route_helper.dart';
@@ -21,6 +22,7 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   void initState() {
     super.initState();
+    Get.find<SplashController>().initSharedData();
     _controller = AnimationController(vsync: this);
   }
 
@@ -32,7 +34,7 @@ class _SplashScreenState extends State<SplashScreen>
 
   /// Navigate to the appropriate screen based on the user's login status
   void _route() async {
-    Get.find<SplashController>().initSharedData();
+    Get.put(NetworkServiceController());
     if (Get.find<SplashController>().shouldGoToLoginScreen()) {
       await clearToken();
       var mobileNumber = Get.find<SplashController>().getUserMobileNumber();

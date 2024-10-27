@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:agentapp/controller/customer_onboarding_controller.dart';
 import 'package:agentapp/controller/localization_controller.dart';
-import 'package:agentapp/controller/network_service_controller.dart';
 import 'package:agentapp/controller/registration_controller.dart';
 import 'package:agentapp/controller/theme_controller.dart';
 // import 'package:agentapp/helper/notification_helper.dart';
@@ -47,10 +46,6 @@ Future<void> main() async {
   //     FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
   //   }
   // } catch (e) {}
-
-  Future.delayed(const Duration(seconds: 15), () {
-    Get.put(NetworkServiceController());
-  });
 
   runApp(MyApp(languages: _languages, cameras: cameras));
 }

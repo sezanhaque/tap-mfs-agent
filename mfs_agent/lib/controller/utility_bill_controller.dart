@@ -1,11 +1,14 @@
+import 'package:agentapp/controller/utility_bill_dynamic_form_controller.dart';
 import 'package:agentapp/data/repository/utility_bill_repo.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/models/utility_bill/utility_bill_dynamic_field_model.dart';
 import 'package:agentapp/models/utility_bill/utility_bill_payload_model.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
+import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -35,9 +38,36 @@ class UtilityBillController extends GetxController {
 
   RxBool isLoading = false.obs;
   TextEditingController searchTextController = TextEditingController(text: "");
-  late UtilityBillPayloadModel selectedUtilityBill;
+  late UtilityPayloadData selectedUtilityCompany;
 
   /// _____ Utility Bill List Screen: End _____
+
+  int selectedBillUserType = BillUserType.Self.index;
+
+  /// ____ Utility Bill Dynamic Fields Screen: Start _____
+
+  Map<String, dynamic> dynamicInputFieldValues = {};
+
+  /// Initialize dynamic input field values based on UtilityBillDynamicFieldModel
+  void initializeFieldValues(List<UtilityBillDynamicFieldModel> dynamicFields) {
+    dynamicFields.forEach((UtilityBillDynamicFieldModel dynamicField) {
+      dynamicInputFieldValues[dynamicField.name] = "";
+    });
+  }
+
+  /// Function to update dynamic input field values
+  void updateFieldValue(String fieldName, String fieldValue) {
+    dynamicInputFieldValues[fieldName] = fieldValue;
+  }
+
+  /// Function to get field value from dynamic input field values
+  dynamic getFieldValue(String fieldName) {
+    return dynamicInputFieldValues[fieldName];
+  }
+
+  List<UtilityBillDynamicFieldModel> fieldList = [];
+
+  /// _____ Utility Bill Dynamic Fields Screen: End _____
 
   @override
   void onInit() {
@@ -109,6 +139,8 @@ class UtilityBillController extends GetxController {
       }).toList();
     }
   }
+
+  updateSelectedBillUserType(value) {}
 }
 
 /// Show error dialog message
