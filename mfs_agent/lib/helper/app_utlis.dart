@@ -2732,6 +2732,10 @@ extension StringExtensions on String? {
 }
 
 /// Converts a regex pattern string to a Flutter RegExp object.
+// RegExp convertToFlutterRegExp(String pattern) {
+//   return RegExp(pattern);
+// }
+
 RegExp convertToFlutterRegExp(String pattern) {
   return RegExp(pattern);
 }

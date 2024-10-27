@@ -2,6 +2,7 @@ import 'package:agentapp/controller/utility_bill_controller.dart';
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/data/repository/utility_bill_repo.dart';
 import 'package:agentapp/helper/colors_utils.dart';
+import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/utility_bill/utility_bill_payload_model.dart';
@@ -17,7 +18,8 @@ import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// This is the screen that displays the list of utility bills.
-class TrnsUtilityBillListScreen extends StatelessWidget with UtilityBillWidgetMixin {
+class TrnsUtilityBillListScreen extends StatelessWidget
+    with UtilityBillWidgetMixin {
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -88,7 +90,7 @@ class TrnsUtilityBillListScreen extends StatelessWidget with UtilityBillWidgetMi
                                 leading: CachedNetworkImage(
                                   width: Dimensions.LOGO_WIDTH,
                                   height: Dimensions.LOGO_HEIGHT,
-                                  imageUrl:_utilityCompany.logo,
+                                  imageUrl: _utilityCompany.logo,
                                   fit: BoxFit.contain,
                                   placeholder: (context, url) =>
                                       CircularProgressIndicator(),
@@ -98,7 +100,12 @@ class TrnsUtilityBillListScreen extends StatelessWidget with UtilityBillWidgetMi
                                     fit: BoxFit.contain,
                                   ),
                                 ),
-                                onTap: () {},
+                                onTap: () {
+                                  _controller.selectedUtilityCompany = _utilityCompany;
+                                  Get.toNamed(RouteHelper
+                                      .getTrnsUtilityBillDynamicInputScreen(
+                                          int.parse(Get.parameters['type']!)));
+                                },
                               ),
                             );
                           });
