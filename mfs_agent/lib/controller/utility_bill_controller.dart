@@ -13,6 +13,10 @@ import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Controller for utility bill page.
+/// 
+/// @author: Sayedul Haque Sarker
+/// 
+/// @email: sezansarker@gmail.com
 class UtilityBillController extends GetxController {
   final UtilityBillRepo _utilityBillRepo;
   final SharedPreferences _sharedPreferences;
@@ -92,9 +96,6 @@ class UtilityBillController extends GetxController {
 
         utilityPayloadData.clear();
         filteredUtilityPayloadData.clear();
-
-        // Sort utility bills by sequence
-        utilityBillInfo!.data.sort((a, b) => a.seq.compareTo(b.seq));
 
         // Get utility payload data
         utilityBillInfo!.data.forEach((UtilityPayloadData element) {
