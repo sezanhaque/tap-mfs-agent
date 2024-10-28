@@ -2740,6 +2740,22 @@ RegExp convertToFlutterRegExp(String pattern) {
   return RegExp(pattern);
 }
 
+/// Method to extract min/max length and character pattern from regex
+Map<String, dynamic> parsePattern(String pattern) {
+  final lengthMatch = RegExp(r'\{(\d+),(\d+)\}').firstMatch(pattern);
+  final minLength = lengthMatch != null ? int.parse(lengthMatch.group(1)!) : 1;
+  final maxLength = lengthMatch != null ? int.parse(lengthMatch.group(2)!) : 100;
+
+  // Remove length constraint from pattern for character filtering
+  final charPattern = pattern.replaceAll(RegExp(r'\{\d+,\d+\}'), '');
+
+  return {
+    'minLength': minLength,
+    'maxLength': maxLength,
+    'charPattern': charPattern,
+  };
+}
+
 /// Name Regex Pattern.
 ///
 /// It will allow word, letters, spaces, Period(.)

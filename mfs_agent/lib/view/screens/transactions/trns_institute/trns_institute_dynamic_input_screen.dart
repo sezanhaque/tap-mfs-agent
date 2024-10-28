@@ -191,7 +191,8 @@ class DynamicForm extends StatelessWidget {
                 validator: FormBuilderValidators.compose([
                   if (field.required)
                     FormBuilderValidators.required(errorText: "required".tr),
-                  FormBuilderValidators.match(convertToFlutterRegExp(field.regex)),
+                  FormBuilderValidators.match(
+                      convertToFlutterRegExp(field.regex)),
                 ]),
                 onChange: (value) {
                   formController.controllers[field.name]!.value =
@@ -233,10 +234,9 @@ class DynamicForm extends StatelessWidget {
           isError: formController.checkFieldHasError(field.name),
           ctrl: formController.controllers[field.name],
           list: dropdownItems,
-          value:
-              dropdownItems.any((item) => item.value == currentValue) == true
-                  ? currentValue
-                  : null,
+          value: dropdownItems.any((item) => item.value == currentValue) == true
+              ? currentValue
+              : null,
           validator: field.required
               ? FormBuilderValidators.required(errorText: "required".tr)
               : null,
@@ -245,7 +245,8 @@ class DynamicForm extends StatelessWidget {
 
             if (formController
                 .formKey.currentState!.fields[field.name]!.hasError) {
-              formController.formKey.currentState!.fields[field.name]!.validate();
+              formController.formKey.currentState!.fields[field.name]!
+                  .validate();
               formController.update();
             }
           },
@@ -309,9 +310,10 @@ class DynamicForm extends StatelessWidget {
 
                         controller.updateFieldValue(field.name, value);
 
-                        if (formController
-                            .formKey.currentState!.fields[field.name]!.hasError) {
-                          formController.formKey.currentState!.fields[field.name]!
+                        if (formController.formKey.currentState!
+                            .fields[field.name]!.hasError) {
+                          formController
+                              .formKey.currentState!.fields[field.name]!
                               .validate();
                           formController.update();
                         }

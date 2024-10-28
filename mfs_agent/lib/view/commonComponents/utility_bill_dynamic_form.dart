@@ -16,9 +16,7 @@ import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 
 class UtilityBillDynamicForm extends StatelessWidget {
-  final UtilityBillController controller;
-
-  UtilityBillDynamicForm({required this.controller});
+  UtilityBillDynamicForm();
 
   /// Function to get Text input type
   TextInputType _getInputType(String type) {
@@ -44,11 +42,19 @@ class UtilityBillDynamicForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.find<UtilityBillController>();
+
     final UtilityBillDynamicFormController formController = Get.put(
         UtilityBillDynamicFormController(fieldList: controller.fieldList));
     List<Widget> formFields = [];
 
     for (var field in formController.fieldList) {
+      final parsedPattern = parsePattern(field.regex);
+      final minLength = parsedPattern["minLength"];
+      final maxLength = parsedPattern["maxLength"];
+      final charPattern = parsedPattern["charPattern"];
+      print("${minLength}, ${maxLength}, ${charPattern}");
+
       if (field.type == enumToString(value: FIELD_TYPES.text)) {
         formFields.add(
           Column(
@@ -58,17 +64,41 @@ class UtilityBillDynamicForm extends StatelessWidget {
                 formControlName: field.name,
                 ctrl: formController.controllers[field.name],
                 focusNode: formController.focusNodes[field.name],
+                // ?..addListener(
+                //   () {
+                //     // Check if the field lost focus
+                //     if (!formController.focusNodes[field.name]!.hasFocus) {
+                //       // Trigger validation only on focus loss
+                //       formController.formKey.currentState?.fields[field.name]
+                //           ?.validate();
+                //       formController.update();
+                //       formController.checkFormValidity();
+                //     }
+                //   },
+                // ),
                 maxLength: int.parse(field.maxLen),
                 keyboardType: _getInputType(field.dataType),
                 inputFormatters: [
-                  FilteringTextInputFormatter.allow(
-                      convertToFlutterRegExp(field.regex)),
+                  FilteringTextInputFormatter.allow(RegExp(charPattern)),
                 ],
                 validator: FormBuilderValidators.compose([
                   if (field.required)
                     FormBuilderValidators.required(errorText: "required".tr),
-                  FormBuilderValidators.match(
-                      convertToFlutterRegExp(field.regex)),
+                  FormBuilderValidators.minLength(minLength,
+                      errorText: 'Minimum $minLength characters required'),
+                  FormBuilderValidators.maxLength(maxLength,
+                      errorText: 'Maximum $maxLength characters allowed'),
+                  // FormBuilderValidators.match(RegExp(field.regex),
+                  //     errorText: ""),
+                  // (value) {
+                  //   final fullRegex =
+                  //       RegExp('^$charPattern\{${minLength},${maxLength}\}\$');
+                  //   if (value != null &&
+                  //       !fullRegex.hasMatch(value.toString())) {
+                  //     return 'Input must be $minLength-$maxLength characters matching pattern.';
+                  //   }
+                  //   return null;
+                  // },
                 ]),
                 onChange: (value) {
                   print("on change value: $value");
@@ -80,12 +110,15 @@ class UtilityBillDynamicForm extends StatelessWidget {
                               extentOffset: value.length));
 
                   controller.updateFieldValue(field.name, value);
+                  // formController.checkFormValidity();
+                  // formController.update();
 
                   if (formController
                       .formKey.currentState!.fields[field.name]!.hasError) {
                     formController.formKey.currentState!.fields[field.name]!
                         .validate();
                     formController.update();
+                    // formController.checkFormValidity();
                   }
                 },
               ),
@@ -112,6 +145,17 @@ class UtilityBillDynamicForm extends StatelessWidget {
               formControlName: field.name,
               isError: formController.checkFieldHasError(field.name),
               ctrl: formController.controllers[field.name],
+              focusNode: formController.focusNodes[field.name],
+              // ?..addListener(() {
+              //   // Check if the field lost focus
+              //   if (!formController.focusNodes[field.name]!.hasFocus) {
+              //     // Trigger validation only on focus loss
+              //     formController.formKey.currentState?.fields[field.name]
+              //         ?.validate();
+              //     formController.update();
+              //     formController.checkFormValidity();
+              //   }
+              // }),
               list: dropdownItems,
               value: dropdownItems.any((item) => item.value == currentValue) ==
                       true
@@ -122,12 +166,16 @@ class UtilityBillDynamicForm extends StatelessWidget {
                   : null,
               onChange: (value) {
                 controller.updateFieldValue(field.name, value);
-
+                // formController.formKey.currentState?.fields[field.name]
+                //     ?.validate();
+                // formController.checkFormValidity();
+                // formController.update();
                 if (formController
                     .formKey.currentState!.fields[field.name]!.hasError) {
                   formController.formKey.currentState!.fields[field.name]!
                       .validate();
                   formController.update();
+                  // formController.checkFormValidity();
                 }
               },
             ),
@@ -162,12 +210,22 @@ class UtilityBillDynamicForm extends StatelessWidget {
               SpaceVerticalMedium(),
               controller.selectedBillUserType == BillUserType.Other.index
                   ? ShadowedTextField(
-                      // formKey: formController.formKey,
-                      // isError: formController.checkFieldHasError(field.name),
                       hintText: field.label,
                       formControlName: field.name,
                       ctrl: formController.controllers[field.name],
                       focusNode: formController.focusNodes[field.name],
+                      // ?..addListener(() {
+                      //   // Check if the field lost focus
+                      //   if (!formController
+                      //       .focusNodes[field.name]!.hasFocus) {
+                      //     // Trigger validation only on focus loss
+                      //     formController
+                      //         .formKey.currentState?.fields[field.name]
+                      //         ?.validate();
+                      //     formController.update();
+                      //     formController.checkFormValidity();
+                      //   }
+                      // }),
                       maxLength: 11,
                       keyboardType: TextInputType.number,
                       inputFormatters: [
@@ -192,6 +250,8 @@ class UtilityBillDynamicForm extends StatelessWidget {
                                     extentOffset: value.length));
 
                         controller.updateFieldValue(field.name, value);
+                        // formController.checkFormValidity();
+                        // formController.update();
 
                         if (formController.formKey.currentState!
                             .fields[field.name]!.hasError) {
@@ -199,6 +259,7 @@ class UtilityBillDynamicForm extends StatelessWidget {
                               .formKey.currentState!.fields[field.name]!
                               .validate();
                           formController.update();
+                          // formController.checkFormValidity();
                         }
                       },
                     )

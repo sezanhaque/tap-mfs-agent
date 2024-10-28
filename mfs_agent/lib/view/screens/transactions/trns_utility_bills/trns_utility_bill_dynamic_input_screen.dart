@@ -1,4 +1,5 @@
 import 'package:agentapp/controller/utility_bill_controller.dart';
+import 'package:agentapp/controller/utility_bill_dynamic_form_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
@@ -9,6 +10,7 @@ import 'package:agentapp/view/commonComponents/bottom_widget.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
 import 'package:agentapp/view/commonComponents/utility_bill_dynamic_form.dart';
+import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -51,7 +53,12 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
     );
   }
 
-  void onTapNext() {}
+  void onNextTap() {
+    if (Get.find<UtilityBillDynamicFormController>()
+        .formKey
+        .currentState!
+        .validate()) {}
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -66,6 +73,7 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
 
         controller.fieldList = controller.selectedUtilityCompany.payload;
         controller.initializeFieldValues(controller.fieldList);
+        controller.selectedBillUserType = BillUserType.Self.index;
       },
       builder: (controller) {
         return Scaffold(
@@ -90,7 +98,7 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
                         child: Text("data_not_found".tr),
                       );
                     } else {
-                      return UtilityBillDynamicForm(controller: controller);
+                      return UtilityBillDynamicForm();
                     }
                   }),
                 ),
@@ -106,7 +114,7 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
                 child: Obx(() {
                   return FooterButton(
                     title: "next".tr,
-                    onPress: controller.isLoading.value ? null : onTapNext,
+                    onPress: controller.isLoading.value ? null : onNextTap,
                   );
                 }),
               )

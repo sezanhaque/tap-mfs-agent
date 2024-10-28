@@ -20,6 +20,7 @@ import 'package:get/get.dart';
 /// @email: sezansarker@gmail.com
 class UtilityBillDynamicFormController extends GetxController {
   List<UtilityBillDynamicFieldModel> fieldList = [];
+  RxBool isFormValid = false.obs;
 
   final Map<String, TextEditingController> controllers = {};
   final Map<String, FocusNode> focusNodes = {};
@@ -33,6 +34,16 @@ class UtilityBillDynamicFormController extends GetxController {
 
     /// Initialize
     for (var field in fieldList) {
+      // controllers[field.name] = TextEditingController();
+      // focusNodes[field.name] = FocusNode();
+
+      // focusNodes[field.name]!.addListener(() {
+      //   if (!focusNodes[field.name]!.hasFocus) {
+      //     formKey.currentState?.fields[field.name]?.validate();
+      //     checkFormValidity();
+      //   }
+      // });
+
       if (field.type == enumToString(value: FIELD_TYPES.text)) {
         controllers[field.name] = TextEditingController();
         focusNodes[field.name] = FocusNode();
@@ -62,5 +73,15 @@ class UtilityBillDynamicFormController extends GetxController {
     }
 
     return false;
+  }
+
+  /// Method to update the form validity status
+  void checkFormValidity() {
+    isFormValid.value = formKey.currentState?.validate() ?? false;
+  }
+
+  // Call this method to validate the form without changing focus
+  bool validateForm() {
+    return formKey.currentState?.validate() ?? false;
   }
 }

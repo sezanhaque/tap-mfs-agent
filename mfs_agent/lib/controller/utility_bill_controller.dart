@@ -140,7 +140,10 @@ class UtilityBillController extends GetxController {
     }
   }
 
-  updateSelectedBillUserType(value) {}
+  updateSelectedBillUserType(value) {
+    selectedBillUserType = value;
+    update();
+  }
 }
 
 /// Show error dialog message
