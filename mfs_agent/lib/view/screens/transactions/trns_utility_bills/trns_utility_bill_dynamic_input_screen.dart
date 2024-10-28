@@ -21,7 +21,7 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
   /// This function is used to create the title bar of the screen with the biller name and logo.
   ///
   /// It also includes the underline for the title bar.
-  Widget _titleBarUnderline(UtilityBillController controller) {
+  Widget _titleBarUnderline(UtilityBillController _controller) {
     return Column(
       children: [
         Row(
@@ -29,7 +29,7 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
             CachedNetworkImage(
               width: Dimensions.LOGO_WIDTH,
               height: Dimensions.LOGO_HEIGHT,
-              imageUrl: controller.selectedUtilityCompany.logo,
+              imageUrl: _controller.selectedUtilityCompany.logo,
               placeholder: (context, url) => CircularProgressIndicator(),
               errorWidget: (context, url, error) =>
                   Image.asset(ImageConstants.TAP_LOGO, fit: BoxFit.contain),
@@ -37,7 +37,7 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
             SpaceHorizontalMedium(),
             Expanded(
               child: Text(
-                controller.selectedUtilityCompany.billerName,
+                _controller.selectedUtilityCompany.billerName,
                 textAlign: TextAlign.start,
                 style: TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
               ),
@@ -67,15 +67,15 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
     return SafeArea(
         child: GetBuilder<UtilityBillController>(
       initState: (_) async {
-        UtilityBillController controller = Get.find<UtilityBillController>();
-        controller.selectedUtilityCompany.payload
+        UtilityBillController _controller = Get.find<UtilityBillController>();
+        _controller.selectedUtilityCompany.payload
             .sort((a, b) => a.sequence.compareTo(b.sequence));
 
-        controller.fieldList = controller.selectedUtilityCompany.payload;
-        controller.initializeFieldValues(controller.fieldList);
-        controller.selectedBillUserType = BillUserType.Self.index;
+        _controller.fieldList = _controller.selectedUtilityCompany.payload;
+        _controller.initializeFieldValues(_controller.fieldList);
+        _controller.selectedBillUserType = BillUserType.Self.index;
       },
-      builder: (controller) {
+      builder: (_controller) {
         return Scaffold(
           appBar: CustomAppBar(
               title: UtilityBillService.getAppBarTitle(
@@ -87,13 +87,13 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _titleBarUnderline(controller),
+                _titleBarUnderline(_controller),
                 SpaceVerticalMedium(),
                 Expanded(
                   child: Obx(() {
-                    if (controller.isLoading.value) {
+                    if (_controller.isLoading.value) {
                       return Center(child: CircularProgressIndicator());
-                    } else if (controller.fieldList.isEmpty) {
+                    } else if (_controller.fieldList.isEmpty) {
                       return Center(
                         child: Text("data_not_found".tr),
                       );
@@ -114,7 +114,7 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
                 child: Obx(() {
                   return FooterButton(
                     title: "next".tr,
-                    onPress: controller.isLoading.value ? null : onNextTap,
+                    onPress: _controller.isLoading.value ? null : onNextTap,
                   );
                 }),
               )

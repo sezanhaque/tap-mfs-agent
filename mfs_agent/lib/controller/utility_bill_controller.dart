@@ -13,9 +13,9 @@ import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Controller for utility bill page.
-/// 
+///
 /// @author: Sayedul Haque Sarker
-/// 
+///
 /// @email: sezansarker@gmail.com
 class UtilityBillController extends GetxController {
   final UtilityBillRepo _utilityBillRepo;
@@ -36,8 +36,6 @@ class UtilityBillController extends GetxController {
   UtilityBillPayloadModel? utilityBillInfo;
 
   RxList<UtilityPayloadData> utilityPayloadData = <UtilityPayloadData>[].obs;
-  RxList<UtilityPayloadData> filteredUtilityPayloadData =
-      <UtilityPayloadData>[].obs;
 
   RxBool isLoading = false.obs;
   TextEditingController searchTextController = TextEditingController(text: "");
@@ -95,14 +93,9 @@ class UtilityBillController extends GetxController {
         utilityBillInfo = UtilityBillPayloadModel.fromJson(response.body);
 
         utilityPayloadData.clear();
-        filteredUtilityPayloadData.clear();
 
-        // Get utility payload data
-        utilityBillInfo!.data.forEach((UtilityPayloadData element) {
-          // Add utility payload data to list
-          utilityPayloadData.add(element);
-          filteredUtilityPayloadData.add(element);
-        });
+        // Add utility payload data to list
+        utilityPayloadData.addAll(utilityBillInfo!.data);
       } else if (response.statusCode != 406 && response.statusCode != 409) {
         print("Error fetching utility bills");
         showSnackBar(
@@ -127,10 +120,10 @@ class UtilityBillController extends GetxController {
     String searchText = searchTextController.text.trim().toLowerCase();
 
     if (searchText.isEmpty) {
-      filteredUtilityPayloadData.value = utilityPayloadData;
+      utilityPayloadData.value = utilityBillInfo!.data;
     } else {
-      filteredUtilityPayloadData.value =
-          utilityPayloadData.where((UtilityPayloadData utility) {
+      utilityPayloadData.value =
+          utilityBillInfo!.data.where((UtilityPayloadData utility) {
         final String billerName = utility.billerName.toLowerCase();
         final String billerCode = utility.billerCode.toLowerCase();
 

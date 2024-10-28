@@ -42,10 +42,10 @@ class UtilityBillDynamicForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.find<UtilityBillController>();
+    final _controller = Get.find<UtilityBillController>();
 
     final UtilityBillDynamicFormController formController = Get.put(
-        UtilityBillDynamicFormController(fieldList: controller.fieldList));
+        UtilityBillDynamicFormController(fieldList: _controller.fieldList));
     List<Widget> formFields = [];
 
     for (var field in formController.fieldList) {
@@ -86,7 +86,7 @@ class UtilityBillDynamicForm extends StatelessWidget {
                               baseOffset: value.length,
                               extentOffset: value.length));
 
-                  controller.updateFieldValue(field.name, value);
+                  _controller.updateFieldValue(field.name, value);
                   if (formController
                       .formKey.currentState!.fields[field.name]!.hasError) {
                     formController.formKey.currentState!.fields[field.name]!
@@ -100,7 +100,7 @@ class UtilityBillDynamicForm extends StatelessWidget {
           ),
         );
       } else if (field.type == enumToString(value: FIELD_TYPES.select)) {
-        final currentValue = controller.getFieldValue(field.name);
+        final currentValue = _controller.getFieldValue(field.name);
         final dropdownItems = field.options.map((option) {
           return DropdownMenuItem<String>(
             value: option.value.toString(),
@@ -128,7 +128,7 @@ class UtilityBillDynamicForm extends StatelessWidget {
                   ? FormBuilderValidators.required(errorText: "required".tr)
                   : null,
               onChange: (value) {
-                controller.updateFieldValue(field.name, value);
+                _controller.updateFieldValue(field.name, value);
                 if (formController
                     .formKey.currentState!.fields[field.name]!.hasError) {
                   formController.formKey.currentState!.fields[field.name]!
@@ -159,14 +159,14 @@ class UtilityBillDynamicForm extends StatelessWidget {
                                       : ImageConstants.USERS,
                                   text: "${e.toString().split('.')[1]}".tr,
                                   value: e.index,
-                                  groupValue: controller.selectedBillUserType,
-                                  onChange: (value) => controller
+                                  groupValue: _controller.selectedBillUserType,
+                                  onChange: (value) => _controller
                                       .updateSelectedBillUserType(value),
                                 ))
                             .toList()),
               ),
               SpaceVerticalMedium(),
-              controller.selectedBillUserType == BillUserType.Other.index
+              _controller.selectedBillUserType == BillUserType.Other.index
                   ? ShadowedTextField(
                       hintText: field.label,
                       formControlName: field.name,
@@ -195,7 +195,7 @@ class UtilityBillDynamicForm extends StatelessWidget {
                                     baseOffset: value.length,
                                     extentOffset: value.length));
 
-                        controller.updateFieldValue(field.name, value);
+                        _controller.updateFieldValue(field.name, value);
                         if (formController.formKey.currentState!
                             .fields[field.name]!.hasError) {
                           formController

@@ -89,18 +89,17 @@ class TrnsInsuranceListScreen extends StatelessWidget {
                   child: Obx(() {
                     if (_controller.isLoading.value)
                       return Center(child: CircularProgressIndicator());
-                    else if (_controller.utilityPayloadData.isEmpty)
+                    else if (_controller.utilityBillInfo!.data.isEmpty)
                       return Center(
                           child: Text("data_not_found".tr.toUpperCase()));
                     else
                       return ListView.builder(
                           shrinkWrap: true,
                           physics: AlwaysScrollableScrollPhysics(),
-                          itemCount:
-                              _controller.filteredUtilityPayloadData.length,
+                          itemCount: _controller.utilityPayloadData.length,
                           itemBuilder: (context, index) {
                             UtilityPayloadData _utilityCompany =
-                                _controller.filteredUtilityPayloadData[index];
+                                _controller.utilityPayloadData[index];
 
                             return Container(
                               margin: const EdgeInsets.symmetric(vertical: 8.0),
