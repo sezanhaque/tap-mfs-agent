@@ -54,9 +54,7 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
   }
 
   void onNextTap() {
-    if (Get.find<UtilityBillDynamicFormController>()
-        .formKey
-        .currentState!
+    if (UtilityBillDynamicFormController.instance.formKey.currentState!
         .validate()) {}
   }
 

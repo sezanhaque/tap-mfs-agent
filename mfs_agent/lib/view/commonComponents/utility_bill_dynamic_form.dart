@@ -53,7 +53,6 @@ class UtilityBillDynamicForm extends StatelessWidget {
       final minLength = parsedPattern["minLength"];
       final maxLength = parsedPattern["maxLength"];
       final charPattern = parsedPattern["charPattern"];
-      print("${minLength}, ${maxLength}, ${charPattern}");
 
       if (field.type == enumToString(value: FIELD_TYPES.text)) {
         formFields.add(

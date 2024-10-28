@@ -14,7 +14,7 @@ import 'package:get/get.dart';
 /// FocusNode is needed when user tries to interact with that field.
 ///
 /// @author: Sayedul Haque Sarker
-/// 
+///
 /// @email: sezansarker@gmail.com
 class UtilityBillDynamicFormController extends GetxController {
   List<UtilityBillDynamicFieldModel> fieldList = [];
@@ -23,7 +23,10 @@ class UtilityBillDynamicFormController extends GetxController {
   final Map<String, FocusNode> focusNodes = {};
   final GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
 
-  UtilityBillDynamicFormController({required this.fieldList});
+  UtilityBillDynamicFormController({required this.fieldList}) : super();
+
+  static UtilityBillDynamicFormController get instance =>
+      Get.find<UtilityBillDynamicFormController>();
 
   @override
   void onInit() {
