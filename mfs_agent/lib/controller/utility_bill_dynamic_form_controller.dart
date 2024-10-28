@@ -34,8 +34,8 @@ class UtilityBillDynamicFormController extends GetxController {
 
     /// Initialize
     for (var field in fieldList) {
-      // controllers[field.name] = TextEditingController();
-      // focusNodes[field.name] = FocusNode();
+      controllers[field.name] = TextEditingController();
+      focusNodes[field.name] = FocusNode();
 
       // focusNodes[field.name]!.addListener(() {
       //   if (!focusNodes[field.name]!.hasFocus) {
@@ -44,15 +44,15 @@ class UtilityBillDynamicFormController extends GetxController {
       //   }
       // });
 
-      if (field.type == enumToString(value: FIELD_TYPES.text)) {
-        controllers[field.name] = TextEditingController();
-        focusNodes[field.name] = FocusNode();
-      } else if (field.type == enumToString(value: FIELD_TYPES.select)) {
-      } else if (field.type ==
-          enumToString(value: FIELD_TYPES.noficationWidget)) {
-        controllers[field.name] = TextEditingController();
-        focusNodes[field.name] = FocusNode();
-      }
+      // if (field.type == enumToString(value: FIELD_TYPES.text)) {
+      //   controllers[field.name] = TextEditingController();
+      //   focusNodes[field.name] = FocusNode();
+      // } else if (field.type == enumToString(value: FIELD_TYPES.select)) {
+      // } else if (field.type ==
+      //     enumToString(value: FIELD_TYPES.noficationWidget)) {
+      //   controllers[field.name] = TextEditingController();
+      //   focusNodes[field.name] = FocusNode();
+      // }
     }
   }
 
