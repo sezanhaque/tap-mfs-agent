@@ -168,6 +168,7 @@ class AppConstants {
       "/insurance/preview-payment";
 
   static const String GET_UTILITY_LIST_PAYLOAD = "/get-utility-payload";
+  static const String GET_UTILITY_BILL_DETAILS = "/get-utility-bill-details";
 
   //bill apis
   static const String GET_UTILITIES = "/getUtility";

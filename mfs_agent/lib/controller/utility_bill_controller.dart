@@ -4,6 +4,7 @@ import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/utility_bill/utility_bill_dynamic_field_model.dart';
 import 'package:agentapp/models/utility_bill/utility_bill_payload_model.dart';
+import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
@@ -94,22 +95,19 @@ class UtilityBillController extends GetxController {
 
         utilityPayloadData.clear();
 
+        /// Sort utility bills by sequence number
+        /// This is commented because currently the API is returning in sorted order.
+        // utilityBillInfo!.data.sort((a, b) => a.seq.compareTo(b.seq));
+
         // Add utility payload data to list
         utilityPayloadData.addAll(utilityBillInfo!.data);
       } else if (response.statusCode != 406 && response.statusCode != 409) {
         print("Error fetching utility bills");
-        showSnackBar(
-            message: getResponseMessage(response),
-            type: SnackbarType.Failed.index,
-            icon: Icons.error_outline);
+        showErrorDialogMessage(message: getResponseMessage(response));
       }
     } catch (e) {
       print(e);
       showErrorDialogMessage();
-      showSnackBar(
-          message: 'something_went_wrong'.tr,
-          type: SnackbarType.Failed.index,
-          icon: Icons.error_outline);
     } finally {
       isLoading(false);
     }
@@ -137,6 +135,31 @@ class UtilityBillController extends GetxController {
     selectedBillUserType = value;
     update();
   }
+
+  /// Fetch Utility Bill Details
+  Future<void> fetchUtilityBillDetails() async {
+    try {
+      isLoading(true);
+
+      /// Checking if selected biller type is self
+      /// then update the notification number as current user phone number
+      if (selectedBillUserType == BillUserType.Self.index) {
+        dynamicInputFieldValues['notificationNumber'] =
+            _sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+      }
+
+      Response response = await _utilityBillRepo.fetchUtilityBillDetails(
+        code: selectedUtilityCompany.billerCode,
+        fields: dynamicInputFieldValues,
+      );
+
+      if (response.statusCode == 200 && response.body != null) {}
+    } catch (e) {
+      showErrorDialogMessage();
+    } finally {
+      isLoading(false);
+    }
+  }
 }
 
 /// Show error dialog message
@@ -151,7 +174,6 @@ void showErrorDialogMessage(
       onClose: onClose ??
           () {
             Get.back();
-            Get.back();
           },
       bodyContent: Text(message ?? 'something_went_wrong'.tr,
           textAlign: TextAlign.center),
@@ -163,7 +185,6 @@ void showErrorDialogMessage(
       footerBgColor: ErrorColor,
       footerWidgetOnTap: footerWidgetOnTap ??
           () {
-            Get.back();
             Get.back();
           });
 }

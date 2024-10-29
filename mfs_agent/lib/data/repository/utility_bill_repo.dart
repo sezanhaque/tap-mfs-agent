@@ -23,4 +23,17 @@ class UtilityBillRepo {
         AppConstants.GET_UTILITY_LIST_PAYLOAD, {"billerCode": "INSURANCE"},
         headers: {"msisdn": phoneNumber, "Authorization": "Bearer $token"});
   }
+
+  /// Fetch Utility Bill Details
+  Future<Response> fetchUtilityBillDetails(
+      {required String code, required Map<String, dynamic> fields}) async {
+    String token = sharedPreferences.getString(AppConstants.TOKEN)!;
+    String phoneNumber =
+        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!;
+
+    var body = {"accountNumber": phoneNumber, "code": code, "fields": fields};
+
+    return await apiClient.postData(AppConstants.GET_UTILITY_BILL_DETAILS, body,
+        headers: {"msisdn": phoneNumber, "Authorization": "Bearer $token"});
+  }
 }

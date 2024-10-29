@@ -25,6 +25,7 @@ class UtilityBillDynamicFormController extends GetxController {
 
   UtilityBillDynamicFormController({required this.fieldList}) : super();
 
+  /// Get the instance of the controller from anywhere in the app.
   static UtilityBillDynamicFormController get instance =>
       Get.find<UtilityBillDynamicFormController>();
 
