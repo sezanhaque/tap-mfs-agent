@@ -1,9 +1,11 @@
+import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:flutter/material.dart';
 
 const double AppLeftPadding = 20.0;
 const double AppRightPadding = 20.0;
+const double AppTopPadding = 30.0;
 const double HomeLeftPadding = 23.0;
 const double HomeRightPadding = 23.0;
 const Color TextFieldFillColor = Colors.white;
@@ -119,3 +121,10 @@ Widget blackGridCard() {
     height: (SizeConfig.screenWidth! - 60) / 3.6,
   );
 }
+
+/// Widget to render horizontal line
+Widget horizontalLine() => Divider(
+      color: SubTextColor,
+      thickness: 1,
+      height: 1,
+    );

@@ -62,7 +62,9 @@ import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute
 import 'package:agentapp/view/screens/transactions/trns_insurance/trns_insurance_list_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_otp_confirmation_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_submit_screen.dart';
+import 'package:agentapp/view/screens/transactions/trns_utility_bills/trns_utility_bill_confirm_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_utility_bills/trns_utility_bill_dynamic_input_screen.dart';
+import 'package:agentapp/view/screens/transactions/trns_utility_bills/trns_utility_bill_input_amounts_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_utility_bills/trns_utility_bill_list_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_waadaa_insure_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_waadaa_insure_web_view_screen.dart';
@@ -173,6 +175,12 @@ class RouteHelper {
 
   static const String _trnsUtilityBillDynamicInputScreen =
       '/trns_utility_bill_dynamic_input_screen';
+
+  static const String _trnsUtilityBillInputAmountsScreen =
+      '/trns_utility_bill_input_amounts_screen';
+
+  static const String _trnsUtilityBillConfirmScreen =
+      '/trns_utility_bill_confirm_screen';
 
   /// _____ Utility Bill Payment: End _____
 
@@ -356,6 +364,12 @@ class RouteHelper {
 
   static String getTrnsUtilityBillDynamicInputScreen(int type) =>
       "$_trnsUtilityBillDynamicInputScreen?type=${type}";
+
+  static String getTrnsUtilityBillInputAmountsScreen(int type) =>
+      "$_trnsUtilityBillInputAmountsScreen?type=${type}";
+
+  static String getTrnsUtilityBillConfirmScreen(int type) =>
+      "$_trnsUtilityBillConfirmScreen?type=${type}";
 
   /// _____ Utility Bill Payment: End _____
 
@@ -654,6 +668,14 @@ class RouteHelper {
     GetPage(
         name: _trnsUtilityBillDynamicInputScreen,
         page: () => TrnsUtilityBillDynamicInputScreen()),
+
+    GetPage(
+        name: _trnsUtilityBillInputAmountsScreen,
+        page: () => TrnsUtilityBillInputAmountsScreen()),
+
+    GetPage(
+        name: _trnsUtilityBillConfirmScreen,
+        page: () => TrnsUtilityBillConfirmScreen()),
 
     /// _____ Utility Bill Payment: End _____
 

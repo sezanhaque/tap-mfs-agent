@@ -406,6 +406,7 @@
   "error_fetching_bills": "Error fetching bills",
 
   "utility_bill": "Utility Bill",
+  "unpaid": "Unpaid",
 
   "version": "Version 1.0.30, Build 30"
 }

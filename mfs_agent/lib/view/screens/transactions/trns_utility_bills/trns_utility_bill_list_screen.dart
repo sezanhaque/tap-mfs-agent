@@ -41,33 +41,33 @@ class TrnsUtilityBillListScreen extends StatelessWidget
           _controller.fetchUtilityListWithPayload();
         },
         builder: (_controller) => Scaffold(
-          appBar: CustomAppBar(
-              title: UtilityBillService.getAppBarTitle(
-                  type: int.parse(Get.parameters['type']!))),
+          appBar: CustomAppBar(title: UtilityBillService.getAppBarTitle()),
           body: Padding(
             padding: EdgeInsets.only(
-                left: AppLeftPadding, right: AppRightPadding, top: 30),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                searchBar(_controller),
-                HeaderUnderlined(
-                    title: UtilityBillService.getHeaderName(
-                        type: int.parse(Get.parameters['type']!)),
-                    textColor: COLOR_INPUT_TEXT),
-                SpaceVerticalMedium(),
-                Expanded(
-                  child: Obx(() {
-                    if (_controller.isLoading.value)
-                      return Center(child: CircularProgressIndicator());
-                    else if (_controller.utilityPayloadData.isEmpty)
-                      return Center(
-                          child: Text("data_not_found".tr.toUpperCase()));
-                    else
+                left: AppLeftPadding,
+                right: AppRightPadding,
+                top: AppTopPadding),
+            child: GestureDetector(
+              onTap: () => FocusScope.of(context).unfocus(),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  searchBar(_controller),
+                  HeaderUnderlined(
+                      title: UtilityBillService.getHeaderName(),
+                      textColor: COLOR_INPUT_TEXT),
+                  SpaceVerticalMedium(),
+                  Expanded(
+                    child: Obx(() {
+                      if (_controller.isLoading.value)
+                        return Center(child: CircularProgressIndicator());
+                      else if (_controller.utilityPayloadData.isEmpty)
+                        return Center(
+                            child: Text("data_not_found".tr.toUpperCase()));
+
                       return ListView.builder(
                           shrinkWrap: true,
-                          physics: AlwaysScrollableScrollPhysics(),
+                          physics: BouncingScrollPhysics(),
                           itemCount: _controller.utilityPayloadData.length,
                           itemBuilder: (context, index) {
                             UtilityPayloadData _utilityCompany =
@@ -109,9 +109,10 @@ class TrnsUtilityBillListScreen extends StatelessWidget
                               ),
                             );
                           });
-                  }),
-                ),
-              ],
+                    }),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

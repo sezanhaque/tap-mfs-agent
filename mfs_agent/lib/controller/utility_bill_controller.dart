@@ -1,13 +1,12 @@
 import 'package:agentapp/data/repository/utility_bill_repo.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
-import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/utility_bill/utility_bill_dynamic_field_model.dart';
+import 'package:agentapp/models/utility_bill/utility_bill_info_model.dart';
 import 'package:agentapp/models/utility_bill/utility_bill_payload_model.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
-import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -70,6 +69,19 @@ class UtilityBillController extends GetxController {
   List<UtilityBillDynamicFieldModel> fieldList = [];
 
   /// _____ Utility Bill Dynamic Fields Screen: End _____
+
+  /// _____ Utility Bill Details Screen: Start _____
+
+  UtilityBillInfoModel? utilityBillSummary;
+
+  /// _____ Utility Bill Details Screen: End _____
+  
+  /// _____ Utility Bill Input Amount Screen: Start _____
+  
+  TextEditingController inputAmountController = TextEditingController();
+  double walletBalance = 0.0;
+
+  /// _____ Utility Bill Input Amount Screen: End _____
 
   @override
   void onInit() {

@@ -95,7 +95,7 @@ class TrnsInsuranceListScreen extends StatelessWidget {
                     else
                       return ListView.builder(
                           shrinkWrap: true,
-                          physics: AlwaysScrollableScrollPhysics(),
+                          physics: BouncingScrollPhysics(),
                           itemCount: _controller.utilityPayloadData.length,
                           itemBuilder: (context, index) {
                             UtilityPayloadData _utilityCompany =

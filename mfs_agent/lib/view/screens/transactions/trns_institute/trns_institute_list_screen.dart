@@ -98,7 +98,7 @@ class TrnsInstituteListScreen extends StatelessWidget {
                         } else {
                           return ListView.builder(
                             shrinkWrap: true,
-                            physics: AlwaysScrollableScrollPhysics(),
+                            physics: BouncingScrollPhysics(),
                             itemCount: controller.filteredInstitutes.length,
                             itemBuilder: (context, index) {
                               var institute =

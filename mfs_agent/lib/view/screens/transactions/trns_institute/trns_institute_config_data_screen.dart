@@ -103,7 +103,7 @@ class TrnsInstituteConfigDataScreen extends StatelessWidget {
                         } else {
                           return ListView.builder(
                             shrinkWrap: true,
-                            physics: AlwaysScrollableScrollPhysics(),
+                            physics: BouncingScrollPhysics(),
                             itemCount:
                                 controller.instituteConfigDataModel.length,
                             itemBuilder: (context, index) {

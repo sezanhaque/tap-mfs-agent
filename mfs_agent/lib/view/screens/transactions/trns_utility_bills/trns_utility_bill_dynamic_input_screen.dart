@@ -1,6 +1,4 @@
 import 'package:agentapp/controller/utility_bill_controller.dart';
-import 'package:agentapp/controller/utility_bill_dynamic_form_controller.dart';
-import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/services/utility_bill_service.dart';
@@ -15,6 +13,13 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+/// This is the screen where the user can input values from the dynamic form for the utility bill.
+///
+/// First we get the selected utility company from the controller and then we sort the payload by sequence.
+///
+/// Then we initialize the field list and the field values using the selected utility company payload.
+///
+/// Finally, we display the dynamic form using the [UtilityBillDynamicForm] widget.
 class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
   TrnsUtilityBillDynamicInputScreen();
 
@@ -45,17 +50,9 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
           ],
         ),
         SpaceVerticalSmall(),
-        Container(
-          height: .2,
-          color: SubTextColor,
-        ),
+        horizontalLine(),
       ],
     );
-  }
-
-  void onNextTap() {
-    if (UtilityBillDynamicFormController.instance.formKey.currentState!
-        .validate()) {}
   }
 
   @override
@@ -75,32 +72,31 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
       },
       builder: (_controller) {
         return Scaffold(
-          appBar: CustomAppBar(
-              title: UtilityBillService.getAppBarTitle(
-                  type: int.parse(Get.parameters['type']!))),
+          appBar: CustomAppBar(title: UtilityBillService.getAppBarTitle()),
           body: Padding(
             padding: EdgeInsets.only(
-                left: AppLeftPadding, right: AppRightPadding, top: 30),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _titleBarUnderline(_controller),
-                SpaceVerticalMedium(),
-                Expanded(
-                  child: Obx(() {
-                    if (_controller.isLoading.value) {
-                      return Center(child: CircularProgressIndicator());
-                    } else if (_controller.fieldList.isEmpty) {
-                      return Center(
-                        child: Text("data_not_found".tr),
-                      );
-                    } else {
+                left: AppLeftPadding,
+                right: AppRightPadding,
+                top: AppTopPadding),
+            child: GestureDetector(
+              onTap: () => FocusScope.of(context).unfocus(),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _titleBarUnderline(_controller),
+                  SpaceVerticalMedium(),
+                  Expanded(
+                    child: Obx(() {
+                      if (_controller.isLoading.value)
+                        return Center(child: CircularProgressIndicator());
+                      else if (_controller.fieldList.isEmpty)
+                        return Center(child: Text("data_not_found".tr));
+              
                       return UtilityBillDynamicForm();
-                    }
-                  }),
-                ),
-              ],
+                    }),
+                  ),
+                ],
+              ),
             ),
           ),
           bottomNavigationBar: BottomWidget(
@@ -112,7 +108,11 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
                 child: Obx(() {
                   return FooterButton(
                     title: "next".tr,
-                    onPress: _controller.isLoading.value ? null : onNextTap,
+                    onPress: _controller.isLoading.value
+                        ? null
+                        : () =>
+                            UtilityBillService.onDynamicInputNextButtonPressed(
+                                _controller),
                   );
                 }),
               )

@@ -324,10 +324,10 @@ class StatementPage extends StatelessWidget {
   /// Add a temporary statement for testing purpose
   void addTempStatement() {
     StatementModel _tempStatement = new StatementModel.fromJson({
-      "transactionType": "Palli Bidyut Postpaid",
+      "transactionType": "NESWS",
       "amount": 1000.00,
       "transactionDate": "2024-03-15T12:00:00.000Z",
-      "txCode": "REBOXD2E5XB9WW0",
+      "txCode": "NESWSOXQI26W2YG",
       "senderNumber": 01711111111,
       "receiverNumber": 01711111111,
       "senderName": "Sender Name",
