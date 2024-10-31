@@ -192,10 +192,7 @@ class TrnsInstituteConfirmScreen extends StatelessWidget {
                                     fontWeight: FontWeight.w400),
                               ),
                               SpaceVerticalMedium(),
-                              Container(
-                                height: .2,
-                                color: SubTextColor,
-                              ),
+                              horizontalLine(),
                               SpaceVerticalMedium(),
                               dynamicInstitutionSummaryInfo(controller)
                             ],

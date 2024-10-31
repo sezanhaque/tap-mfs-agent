@@ -197,16 +197,24 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
     smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '+880 1969-935565');
   }
 
-  onMessage(String message) async {
+  void onMessage(String message) async {
     try {
+      // Format the OTP code from the message
       String formatOtp = filterOptCode(message)!;
-      ctrl1.text = formatOtp;
-      UserStatusController userStatusController =
-          Get.find<UserStatusController>();
-      userStatusController.otp.value = formatOtp;
-      onOtpSubmit();
-    } on Exception catch (_) {
-      print('invalid otp');
+
+      // Trigger a UI update to reflect changes in the disabled field
+      setState(() {
+        // Set the OTP value in the controller, which will display it in the field
+        ctrl1.text = formatOtp;
+        ctrl1.notifyListeners();
+
+        // Update the user status controller value if needed
+        UserStatusController userStatusController =
+            Get.find<UserStatusController>();
+        userStatusController.otp.value = formatOtp;
+      });
+    } catch (e) {
+      print('Invalid OTP format');
     }
   }
 
@@ -244,7 +252,11 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     return SafeArea(
-      child: GetBuilder<UserStatusController>(builder: (userStatusController) {
+      child: GetBuilder<UserStatusController>(initState: (_) {
+        UserStatusController userStatusController =
+            Get.find<UserStatusController>();
+        userStatusController.otp.value = "";
+      }, builder: (userStatusController) {
         return Scaffold(
           resizeToAvoidBottomInset: true,
           body: PopScope(
@@ -289,12 +301,10 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                           height: 20,
                         ),
                         PinCodeTextField(
-                          // enabled: checkFieldsDisabled(),
-                          enabled: true,
-                          obscureText: false,
+                          enabled: checkFieldsDisabled(),
+                          readOnly: true,
                           appContext: context,
                           length: 6,
-                          // obscureText: signinController.obscurePin.value,
                           animationType: AnimationType.fade,
                           pinTheme: PinTheme(
                             shape: PinCodeFieldShape.box,
@@ -303,28 +313,32 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                             fieldWidth:
                                 (SizeConfig.screenWidth! - (40 + 150)) / 4,
                             activeColor: Colors.grey.withOpacity(.5),
-                            selectedColor: PrimaryColor,
-                            inactiveColor: Colors.grey.withOpacity(.5),
-                            disabledColor: Colors.white,
+                            selectedColor: checkFieldsDisabled()
+                                ? Colors.grey.withOpacity(0.2)
+                                : PrimaryColor,
+                            inactiveColor: Colors.grey.withOpacity(0.5),
+                            disabledColor: Colors.grey.withOpacity(0.2),
                             inactiveFillColor: Colors.white,
                             activeFillColor: Colors.white,
-                            selectedFillColor: Colors.white,
+                            selectedFillColor: checkFieldsDisabled()
+                                ? Colors.grey.withOpacity(0.1)
+                                : Colors.white,
                           ),
                           animationDuration: Duration(milliseconds: 300),
                           backgroundColor: Colors.white,
                           enableActiveFill: true,
-
                           keyboardType: TextInputType.number,
                           boxShadows: [ShadowMedium],
-                          //errorAnimationController: errorController,
                           controller: ctrl1,
                           onCompleted: (v) {
+                            print("PinCodeTextField value completed: $v");
                             print(userStatusController.otp.value);
                           },
                           onChanged: (value) {
-                            print(value);
+                            print("PinCodeTextField value changed: $value");
                             setState(() {
                               userStatusController.otp.value = value;
+                              ctrl1.text = value;
                             });
                           },
                           beforeTextPaste: (text) {
@@ -370,15 +384,10 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                       padding: EdgeInsets.only(
                           bottom: SizeConfig.screenHeight! * FooterTextPadding),
                       child: !userStatusController.isLoading
-                          ? checkFieldsDisabled()
+                          ? userStatusController.otp.value.length == 6
                               ? FooterButton(
                                   title: 'next'.tr,
-                                  onPress:
-                                      userStatusController.otp.value.length == 6
-                                          ? () {
-                                              onOtpSubmit();
-                                            }
-                                          : null,
+                                  onPress: onOtpSubmit,
                                 )
                               : SizedBox()
                           : Center(child: CircularProgressIndicator()),

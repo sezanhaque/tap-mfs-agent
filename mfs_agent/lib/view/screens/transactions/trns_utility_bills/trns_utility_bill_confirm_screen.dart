@@ -45,6 +45,7 @@ class TrnsUtilityBillConfirmScreen extends StatelessWidget
                   SingleChildScrollView(
                     physics: BouncingScrollPhysics(),
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           UtilityBillService.getUtilityBillInfoTitle(),

@@ -47,72 +47,70 @@ class TrnsUtilityBillListScreen extends StatelessWidget
                 left: AppLeftPadding,
                 right: AppRightPadding,
                 top: AppTopPadding),
-            child: GestureDetector(
-              onTap: () => FocusScope.of(context).unfocus(),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  searchBar(_controller),
-                  HeaderUnderlined(
-                      title: UtilityBillService.getHeaderName(),
-                      textColor: COLOR_INPUT_TEXT),
-                  SpaceVerticalMedium(),
-                  Expanded(
-                    child: Obx(() {
-                      if (_controller.isLoading.value)
-                        return Center(child: CircularProgressIndicator());
-                      else if (_controller.utilityPayloadData.isEmpty)
-                        return Center(
-                            child: Text("data_not_found".tr.toUpperCase()));
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                searchBar(_controller),
+                HeaderUnderlined(
+                    title: UtilityBillService.getHeaderName(),
+                    textColor: COLOR_INPUT_TEXT),
+                SpaceVerticalMedium(),
+                Expanded(
+                  child: Obx(() {
+                    if (_controller.isLoading.value)
+                      return Center(child: CircularProgressIndicator());
+                    else if (_controller.utilityPayloadData.isEmpty)
+                      return Center(
+                          child: Text("data_not_found".tr.toUpperCase()));
 
-                      return ListView.builder(
-                          shrinkWrap: true,
-                          physics: BouncingScrollPhysics(),
-                          itemCount: _controller.utilityPayloadData.length,
-                          itemBuilder: (context, index) {
-                            UtilityPayloadData _utilityCompany =
-                                _controller.utilityPayloadData[index];
+                    return ListView.builder(
+                        shrinkWrap: true,
+                        physics: BouncingScrollPhysics(),
+                        itemCount: _controller.utilityPayloadData.length,
+                        itemBuilder: (context, index) {
+                          UtilityPayloadData _utilityCompany =
+                              _controller.utilityPayloadData[index];
 
-                            return Container(
-                              margin: const EdgeInsets.symmetric(vertical: 8.0),
-                              decoration: BoxDecoration(
-                                border: Border.all(color: TextFieldBorderColor),
-                                borderRadius: BorderRadiusSmall,
+                          return Container(
+                            margin: const EdgeInsets.symmetric(vertical: 8.0),
+                            decoration: BoxDecoration(
+                              border: Border.all(color: TextFieldBorderColor),
+                              borderRadius: BorderRadiusSmall,
+                            ),
+                            child: ListTile(
+                              title: Text(_utilityCompany.billerName),
+                              subtitle: Text(_utilityCompany.billerCode),
+                              trailing: Icon(
+                                Icons.arrow_forward,
+                                color: Colors.green,
                               ),
-                              child: ListTile(
-                                title: Text(_utilityCompany.billerName),
-                                subtitle: Text(_utilityCompany.billerCode),
-                                trailing: Icon(
-                                  Icons.arrow_forward,
-                                  color: Colors.green,
-                                ),
-                                leading: CachedNetworkImage(
-                                  width: Dimensions.LOGO_WIDTH,
-                                  height: Dimensions.LOGO_HEIGHT,
-                                  imageUrl: _utilityCompany.logo,
+                              leading: CachedNetworkImage(
+                                width: Dimensions.LOGO_WIDTH,
+                                height: Dimensions.LOGO_HEIGHT,
+                                imageUrl: _utilityCompany.logo,
+                                fit: BoxFit.contain,
+                                placeholder: (context, url) =>
+                                    CircularProgressIndicator(),
+                                errorWidget: (context, url, error) =>
+                                    Image.asset(
+                                  ImageConstants.TAP_LOGO,
                                   fit: BoxFit.contain,
-                                  placeholder: (context, url) =>
-                                      CircularProgressIndicator(),
-                                  errorWidget: (context, url, error) =>
-                                      Image.asset(
-                                    ImageConstants.TAP_LOGO,
-                                    fit: BoxFit.contain,
-                                  ),
                                 ),
-                                onTap: () {
-                                  _controller.selectedUtilityCompany =
-                                      _utilityCompany;
-                                  Get.toNamed(RouteHelper
-                                      .getTrnsUtilityBillDynamicInputScreen(
-                                          int.parse(Get.parameters['type']!)));
-                                },
                               ),
-                            );
-                          });
-                    }),
-                  ),
-                ],
-              ),
+                              onTap: () {
+                                FocusManager.instance.primaryFocus?.unfocus();
+                                _controller.selectedUtilityCompany =
+                                    _utilityCompany;
+                                Get.toNamed(RouteHelper
+                                    .getTrnsUtilityBillDynamicInputScreen(
+                                        int.parse(Get.parameters['type']!)));
+                              },
+                            ),
+                          );
+                        });
+                  }),
+                ),
+              ],
             ),
           ),
         ),

@@ -74,15 +74,22 @@ class UtilityBillService {
       UtilityBillController _controller) {
     if (UtilityBillDynamicFormController.instance.formKey.currentState!
         .validate()) {
-      /// If the custom amount is true, then navigate to the amount input screen.
-      if (_controller.selectedUtilityCompany.customAmt) {
-        Get.toNamed(RouteHelper.getTrnsUtilityBillInputAmountsScreen(
-            int.parse(Get.parameters['type']!)));
-      }
-
-      /// If the custom amount is not true, then navigate to the confirm screen.
-      Get.toNamed(RouteHelper.getTrnsUtilityBillConfirmScreen(
+      FocusManager.instance.primaryFocus?.unfocus();
+      Get.toNamed(RouteHelper.getTrnsUtilityBillInputAmountsScreen(
           int.parse(Get.parameters['type']!)));
+
+      /// If the custom amount is true, then navigate to the amount input screen.
+      // if (_controller.selectedUtilityCompany.customAmt) {
+      //   /// Reset the input amount controller.
+      //   _controller.inputAmountController.text = "";
+
+      //   Get.toNamed(RouteHelper.getTrnsUtilityBillInputAmountsScreen(
+      //       int.parse(Get.parameters['type']!)));
+      // } else {
+      //   /// If the custom amount is not true, then navigate to the confirm screen.
+      //   Get.toNamed(RouteHelper.getTrnsUtilityBillConfirmScreen(
+      //       int.parse(Get.parameters['type']!)));
+      // }
     }
   }
 
@@ -132,8 +139,6 @@ class UtilityBillService {
 
   /// Method to go to the submit screen from the input amount screen.
   static void onInputScreenToSubmitScreen() {
-    int type = int.parse(Get.parameters['type']!);
-
     Get.toNamed(RouteHelper.getTrnsSubmitScreen(
         int.parse(Get.parameters['trnsType']!)));
   }

@@ -123,8 +123,7 @@ Widget blackGridCard() {
 }
 
 /// Widget to render horizontal line
-Widget horizontalLine() => Divider(
+Widget horizontalLine() => Container(
+      height: .2,
       color: SubTextColor,
-      thickness: 1,
-      height: 1,
     );

@@ -16,11 +16,11 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 /// This is the amount input screen for utility bills.
-/// 
+///
 /// It takes the user input for the amount and displays it in a tag format.
-/// 
+///
 /// It also displays the current balance of the user's wallet.
-/// 
+///
 /// The user can tap on the amount tag to input the amount manually.
 class TrnsUtilityBillInputAmountsScreen extends StatelessWidget
     with UtilityBillDetailsWidgetMixin {
@@ -40,162 +40,171 @@ class TrnsUtilityBillInputAmountsScreen extends StatelessWidget
         builder: (_controller) {
           return Scaffold(
             appBar: CustomAppBar(title: UtilityBillService.getAppBarTitle()),
-            body: Expanded(
-              child: Padding(
-                padding: EdgeInsets.only(
-                  left: AppLeftPadding,
-                  right: AppRightPadding,
-                  top: AppTopPadding,
-                ),
-                child: Obx(
-                  () {
-                    if (_controller.isLoading.value)
-                      return Center(child: CircularProgressIndicator());
-                    else
-                      return GestureDetector(
-                        onTap: () => FocusScope.of(context).unfocus(),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            getHeaderInfo(
-                                title: _controller
-                                    .selectedUtilityCompany.billerName,
-                                imageUrl:
-                                    _controller.selectedUtilityCompany.logo),
-                            SpaceVerticalMedium(),
-                            GestureDetector(
-                              onTap: () => _inputAmountFocusNode.requestFocus(),
-                              child: Container(
-                                height: 176,
-                                decoration: BoxDecoration(
-                                    border: Border.all(
-                                        color: RadiusColor, width: 1),
-                                    borderRadius: BorderRadiusSmall),
-                                child: Column(
-                                  children: [
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          Row(
+            body: Padding(
+              padding: EdgeInsets.only(
+                left: AppLeftPadding,
+                right: AppRightPadding,
+                top: AppTopPadding,
+              ),
+              child: Obx(
+                () {
+                  if (_controller.isLoading.value)
+                    return Center(child: CircularProgressIndicator());
+                  else
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                            child: GestureDetector(
+                          onTap: FocusScope.of(context).unfocus,
+                          child: SingleChildScrollView(
+                            physics: NeverScrollableScrollPhysics(),
+                            child: Column(
+                              children: [
+                                getHeaderInfo(
+                                    title: _controller
+                                        .selectedUtilityCompany.billerName,
+                                    imageUrl: _controller
+                                        .selectedUtilityCompany.logo),
+                                SpaceVerticalMedium(),
+                                GestureDetector(
+                                  onTap: () =>
+                                      _inputAmountFocusNode.requestFocus(),
+                                  child: Container(
+                                    height: 176,
+                                    decoration: BoxDecoration(
+                                        border: Border.all(
+                                            color: RadiusColor, width: 1),
+                                        borderRadius: BorderRadiusSmall),
+                                    child: Column(
+                                      children: [
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.center,
                                             mainAxisAlignment:
                                                 MainAxisAlignment.center,
                                             children: [
-                                              Text(
-                                                "৳ ",
-                                                style: TextStyle(
-                                                    fontSize: Dimensions
-                                                        .FONT_SIZE_EXTRA_OVER_LARGE),
-                                              ),
-                                              ConstrainedBox(
-                                                constraints: BoxConstraints(
-                                                    minWidth: 10,
-                                                    maxWidth: SizeConfig
-                                                            .screenWidth! -
-                                                        120),
-                                                child: IntrinsicWidth(
-                                                  child: TextField(
-                                                    // autofocus: true,
-                                                    focusNode:
-                                                        _inputAmountFocusNode,
-                                                    maxLength: 40,
-                                                    inputFormatters: [
-                                                      FilteringTextInputFormatter
-                                                          .allow(
-                                                              RegExp(r'[0-9]')),
-                                                    ],
-                                                    controller: _controller
-                                                        .inputAmountController,
+                                              Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
+                                                children: [
+                                                  Text(
+                                                    "৳ ",
                                                     style: TextStyle(
                                                         fontSize: Dimensions
                                                             .FONT_SIZE_EXTRA_OVER_LARGE),
-                                                    keyboardType:
-                                                        TextInputType.number,
-                                                    decoration:
-                                                        new InputDecoration(
-                                                      counterText: "",
-                                                      prefixIconConstraints:
-                                                          BoxConstraints(
-                                                        minWidth: 5,
-                                                        minHeight: 5,
+                                                  ),
+                                                  ConstrainedBox(
+                                                    constraints: BoxConstraints(
+                                                        minWidth: 10,
+                                                        maxWidth: SizeConfig
+                                                                .screenWidth! -
+                                                            120),
+                                                    child: IntrinsicWidth(
+                                                      child: TextField(
+                                                        // autofocus: true,
+                                                        focusNode:
+                                                            _inputAmountFocusNode,
+                                                        maxLength: 40,
+                                                        inputFormatters: [
+                                                          FilteringTextInputFormatter
+                                                              .allow(RegExp(
+                                                                  r'[0-9]')),
+                                                        ],
+                                                        controller: _controller
+                                                            .inputAmountController,
+                                                        style: TextStyle(
+                                                            fontSize: Dimensions
+                                                                .FONT_SIZE_EXTRA_OVER_LARGE),
+                                                        keyboardType:
+                                                            TextInputType
+                                                                .number,
+                                                        decoration:
+                                                            new InputDecoration(
+                                                          counterText: "",
+                                                          prefixIconConstraints:
+                                                              BoxConstraints(
+                                                            minWidth: 5,
+                                                            minHeight: 5,
+                                                          ),
+                                                          border:
+                                                              InputBorder.none,
+                                                          focusedBorder:
+                                                              InputBorder.none,
+                                                          enabledBorder:
+                                                              InputBorder.none,
+                                                          errorBorder:
+                                                              InputBorder.none,
+                                                          disabledBorder:
+                                                              InputBorder.none,
+                                                          contentPadding:
+                                                              EdgeInsets.zero,
+                                                          //hintText: "Amount",
+                                                        ),
                                                       ),
-                                                      border: InputBorder.none,
-                                                      focusedBorder:
-                                                          InputBorder.none,
-                                                      enabledBorder:
-                                                          InputBorder.none,
-                                                      errorBorder:
-                                                          InputBorder.none,
-                                                      disabledBorder:
-                                                          InputBorder.none,
-                                                      contentPadding:
-                                                          EdgeInsets.zero,
-                                                      //hintText: "Amount",
                                                     ),
                                                   ),
-                                                ),
+                                                ],
                                               ),
+                                              Text("current_balance".tr +
+                                                  ": ৳${_controller.walletBalance}")
                                             ],
                                           ),
-                                          Text("current_balance".tr +
-                                              ": ৳${_controller.walletBalance}")
-                                        ],
-                                      ),
-                                    ),
-                                    Container(
-                                      height: 43,
-                                      decoration: BoxDecoration(
-                                        color: Green100,
-                                        // border: Border.all(color: RadiusColor, width: 1),
-                                        borderRadius: BorderRadius.only(
-                                            bottomLeft: Radius.circular(8),
-                                            bottomRight: Radius.circular(8)),
-                                      ),
-                                      child: ListView(
-                                          scrollDirection: Axis.horizontal,
-                                          children: [
-                                            ...List.generate(
-                                                4,
-                                                (index) => Row(
-                                                      children: [
-                                                        SpaceHorizontalMedium(),
-                                                        GestureDetector(
-                                                          onTap: () {
-                                                            _controller
+                                        ),
+                                        Container(
+                                          height: 43,
+                                          decoration: BoxDecoration(
+                                            color: Green100,
+                                            // border: Border.all(color: RadiusColor, width: 1),
+                                            borderRadius: BorderRadius.only(
+                                                bottomLeft: Radius.circular(8),
+                                                bottomRight:
+                                                    Radius.circular(8)),
+                                          ),
+                                          child: ListView(
+                                              scrollDirection: Axis.horizontal,
+                                              children: [
+                                                ...List.generate(
+                                                    4,
+                                                    (index) => Row(
+                                                          children: [
+                                                            SpaceHorizontalMedium(),
+                                                            GestureDetector(
+                                                              onTap: () {
+                                                                _controller
                                                                     .inputAmountController
-                                                                    .text =
-                                                                _inputAmounts[
+                                                                    .text = _inputAmounts[
                                                                         index]
                                                                     .toString();
-                                                            _controller
-                                                                .update();
-                                                            UtilityBillService
-                                                                .shiftCursorToLeft(
-                                                                    _controller
-                                                                        .inputAmountController);
-                                                          },
-                                                          child: AmountTag(
-                                                              amount:
-                                                                  _inputAmounts[
-                                                                      index]),
-                                                        )
-                                                      ],
-                                                    )),
-                                            SpaceHorizontalMedium(),
-                                          ]),
+                                                                _controller
+                                                                    .update();
+                                                                UtilityBillService
+                                                                    .shiftCursorToLeft(
+                                                                        _controller
+                                                                            .inputAmountController);
+                                                              },
+                                                              child: AmountTag(
+                                                                  amount:
+                                                                      _inputAmounts[
+                                                                          index]),
+                                                            )
+                                                          ],
+                                                        )),
+                                                SpaceHorizontalMedium(),
+                                              ]),
+                                        ),
+                                      ],
                                     ),
-                                  ],
+                                  ),
                                 ),
-                              ),
+                              ],
                             ),
-                          ],
-                        ),
-                      );
-                  },
-                ),
+                          ),
+                        ))
+                      ],
+                    );
+                },
               ),
             ),
             bottomNavigationBar: BottomWidget(

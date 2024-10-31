@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:agentapp/data/repository/utility_bill_repo.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
@@ -72,12 +74,38 @@ class UtilityBillController extends GetxController {
 
   /// _____ Utility Bill Details Screen: Start _____
 
-  UtilityBillInfoModel? utilityBillSummary;
+  UtilityBillInfoModel? utilityBillSummary =
+      new UtilityBillInfoModel.fromJson(json.decode("""
+{
+    "statusCode":"200",
+    "message":"",
+    "trxRefNo":"",
+    "data": {
+    "title": "Link3 Payment",
+    "minBillAmount": 10348,
+    "billAmount": 69733,
+    "payload": [
+      {
+        "sl": 1,
+        "label": "Card Account Number",
+        "value": "1105000100058098",
+        "key": "accountNumber"
+      },
+      {
+        "sl": 2,
+        "label": "Card Holder Name",
+        "value": "ZERIN TASNIM",
+        "key": "customerName"
+      }
+    ]
+  }
+}
+"""));
 
   /// _____ Utility Bill Details Screen: End _____
-  
+
   /// _____ Utility Bill Input Amount Screen: Start _____
-  
+
   TextEditingController inputAmountController = TextEditingController();
   double walletBalance = 0.0;
 
