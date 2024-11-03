@@ -61,16 +61,16 @@ class _PinInputScreenState extends State<PinInputScreen> {
                                         Get.find<UserStatusController>()
                                             .mobileNumber
                                             .value;
+
                                     signinController
                                         .checkDeviceInfo()
-                                        .then((response) async {
+                                        .then((Response response) async {
                                       if (response.statusCode == 200) {
-                                        bool disableOtpAutoread = response.body
-                                                .containsKey(
-                                                    "disableOtpAutoread")
-                                            ? response
-                                                .body["disableOtpAutoread"]
-                                            : true;
+                                        bool disableOtpAutoread = false;
+                                        if (response.body.containsKey("disableOtpAutoread")) {
+                                          disableOtpAutoread = response.body["disableOtpAutoread"];
+                                        }
+
                                         Get.toNamed(
                                             RouteHelper.getOtpInputRoute(),
                                             parameters: {

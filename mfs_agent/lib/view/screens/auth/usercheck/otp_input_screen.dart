@@ -206,7 +206,6 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
       setState(() {
         // Set the OTP value in the controller, which will display it in the field
         ctrl1.text = formatOtp;
-        ctrl1.notifyListeners();
 
         // Update the user status controller value if needed
         UserStatusController userStatusController =
@@ -301,8 +300,8 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                           height: 20,
                         ),
                         PinCodeTextField(
-                          enabled: checkFieldsDisabled(),
-                          readOnly: true,
+                          enabled: true,
+                          readOnly: !checkFieldsDisabled(),
                           appContext: context,
                           length: 6,
                           animationType: AnimationType.fade,
@@ -313,20 +312,21 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                             fieldWidth:
                                 (SizeConfig.screenWidth! - (40 + 150)) / 4,
                             activeColor: Colors.grey.withOpacity(.5),
-                            selectedColor: checkFieldsDisabled()
+                            selectedColor: !checkFieldsDisabled()
                                 ? Colors.grey.withOpacity(0.2)
                                 : PrimaryColor,
                             inactiveColor: Colors.grey.withOpacity(0.5),
                             disabledColor: Colors.grey.withOpacity(0.2),
                             inactiveFillColor: Colors.white,
                             activeFillColor: Colors.white,
-                            selectedFillColor: checkFieldsDisabled()
+                            selectedFillColor: !checkFieldsDisabled()
                                 ? Colors.grey.withOpacity(0.1)
                                 : Colors.white,
                           ),
                           animationDuration: Duration(milliseconds: 300),
                           backgroundColor: Colors.white,
                           enableActiveFill: true,
+                          enablePinAutofill: true,
                           keyboardType: TextInputType.number,
                           boxShadows: [ShadowMedium],
                           controller: ctrl1,
@@ -383,14 +383,15 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                     Padding(
                       padding: EdgeInsets.only(
                           bottom: SizeConfig.screenHeight! * FooterTextPadding),
-                      child: !userStatusController.isLoading
-                          ? userStatusController.otp.value.length == 6
-                              ? FooterButton(
-                                  title: 'next'.tr,
-                                  onPress: onOtpSubmit,
-                                )
-                              : SizedBox()
-                          : Center(child: CircularProgressIndicator()),
+                      child: userStatusController.isLoading
+                          ? Center(child: CircularProgressIndicator())
+                          : FooterButton(
+                              title: 'next'.tr,
+                              onPress:
+                                  userStatusController.otp.value.length == 6
+                                      ? onOtpSubmit
+                                      : null,
+                            ),
                     ),
                   ],
                 ),
