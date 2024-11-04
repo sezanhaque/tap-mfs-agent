@@ -7,11 +7,16 @@ import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lottie/lottie.dart';
 
 /// Network Service Controller to check if the device is connected to internet
 class NetworkServiceController extends GetxController implements GetxService {
   /// If the device is connected to internet or not
   bool isConnected = false;
+
+  /// If the device is connected to VPN or not
+  bool isVpnConnected = false;
+  bool isVpnDialogOpen = false;
 
   /// If the No Internet dialog is open or not
   bool isDialogOpen = false;
@@ -75,7 +80,17 @@ class NetworkServiceController extends GetxController implements GetxService {
       if (connectivityResult.contains(ConnectivityResult.none)) {
         _notConnected();
         return;
+      } else if (connectivityResult.contains(ConnectivityResult.vpn)) {
+        print("VPN Connected.");
+        isVpnConnected = true;
+        if (!isVpnDialogOpen) _showVpnConnectedDialog();
       } else {
+        if (isVpnConnected && isVpnDialogOpen) {
+          print("VPN disconnected");
+          isVpnConnected = false;
+          isVpnDialogOpen = false;
+          Get.back();
+        }
         print(
             "Checking if it has internet from checkInternetConnection ${DateTime.now()}");
         _getHost();
@@ -188,6 +203,48 @@ class NetworkServiceController extends GetxController implements GetxService {
     );
 
     isDialogOpen = true;
+  }
+
+  /// Function for showing the VPN Dialog.
+  void _showVpnConnectedDialog() {
+    print("showing VPN Dialog ${DateTime.now()}");
+
+    Get.dialog(
+      PopScope(
+        onPopInvokedWithResult: (didPop, result) => () async {
+          if (didPop) {
+            return;
+          }
+        },
+        child: AppDialog(
+          isDismissible: false,
+          child: Container(
+            color: Colors.white,
+            child: Center(
+              child: (Column(
+                children: [
+                  Lottie.asset(
+                    ImageConstants.vpn_detected,
+                    fit: BoxFit.scaleDown,
+                    width: 200,
+                    height: 250,
+                    alignment: Alignment(0, 0),
+                    animate: true,
+                    repeat: true,
+                  ),
+                  SpaceVerticalSmall(),
+                  Text("vpn_detected".tr),
+                  SpaceVerticalMedium()
+                ],
+              )),
+            ),
+          ),
+        ),
+      ),
+      barrierDismissible: false,
+    );
+
+    isVpnDialogOpen = true;
   }
 
   /// Function for star a Timer for rechecking the internet after a period of time.

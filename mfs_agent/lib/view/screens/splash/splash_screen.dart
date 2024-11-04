@@ -34,7 +34,9 @@ class _SplashScreenState extends State<SplashScreen>
 
   /// Navigate to the appropriate screen based on the user's login status
   void _route() async {
-    Get.put(NetworkServiceController());
+    Future.delayed(Duration(seconds: 3)).then((value) async {
+      Get.put(NetworkServiceController());
+    });
     if (Get.find<SplashController>().shouldGoToLoginScreen()) {
       await clearToken();
       var mobileNumber = Get.find<SplashController>().getUserMobileNumber();
