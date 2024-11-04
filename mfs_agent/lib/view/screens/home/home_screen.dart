@@ -178,9 +178,6 @@ class HomeScreen extends StatelessWidget {
                               Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
                                   TrnsType.CashIn.index));
 
-                              // Get.toNamed(RouteHelper.getOtpInputRoute(),
-                              //     parameters: {"disableOtpAutoread": "0"});
-
                               // Get.toNamed(
                               //   RouteHelper.getCustomerRegNidCameraRoute(
                               //     AppConstants.REG_IMAGE_TYPE_NID_FRONT,
