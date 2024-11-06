@@ -1,31 +1,18 @@
 package com.trustaxiatapay.agentapp
 
-import android.content.Context
 import android.os.Bundle
-import android.telephony.PhoneStateListener
-import android.telephony.PhoneStateListener.LISTEN_CALL_STATE
-import android.telephony.PhoneStateListener.LISTEN_SERVICE_STATE
-import android.telephony.TelephonyManager
-import android.util.Log
-import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.android.FlutterFragmentActivity;
-import io.flutter.plugins.GeneratedPluginRegistrant
-
-import android.app.Activity
-import android.content.ContentValues
-import android.content.Intent
-import android.content.ContentResolver
 
 import android.net.Uri
-import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.os.Build
 import androidx.annotation.NonNull
-import io.flutter.plugin.common.MethodCall
+import androidx.annotation.RequiresApi
 import io.flutter.plugin.common.MethodChannel
-import java.io.File
 import java.util.Date
 
 import com.trustaxiatapay.agentapp.service.ImageService
+import com.trustaxiatapay.agentapp.service.SmsConsentService
 
 
 class MainActivity : FlutterFragmentActivity() {
@@ -33,8 +20,13 @@ class MainActivity : FlutterFragmentActivity() {
     private val IMAGE_SERVICE_CHANNEL = "com.trustaxiatapay.agentapp/image_service"
     private val ALBUM_NAME: String = "TAP"
     private lateinit var imageService: ImageService
-    override fun configureFlutterEngine(@NonNull flutterEngine: io.flutter.embedding.engine.FlutterEngine) {
+
+    @RequiresApi(Build.VERSION_CODES.FROYO)
+    override fun configureFlutterEngine(flutterEngine: io.flutter.embedding.engine.FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+
+        // Register the SmsConsentService plugin
+        flutterEngine.plugins.add(SmsConsentService())
 
         imageService = ImageService(applicationContext)
 
@@ -99,24 +91,23 @@ class MainActivity : FlutterFragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val telephonyManager = getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
-        if (telephonyManager != null) {
-            val monitor = StateMonitor()
-            telephonyManager.listen(monitor, LISTEN_SERVICE_STATE)
-        }
+//        val telephonyManager = getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
+//        if (telephonyManager != null) {
+//            val monitor = StateMonitor()
+//            telephonyManager.listen(monitor, LISTEN_SERVICE_STATE)
+//        }
     }
 
-    private val tag = "STATE_MONITOR"
-
-    private inner class StateMonitor : PhoneStateListener() {
-        @Deprecated("Deprecated in Java")
-        override fun onCallStateChanged(state: Int, phoneNumber: String?) {
-            when (state) {
-                TelephonyManager.CALL_STATE_IDLE -> Log.d(tag, "IDLE")
-                TelephonyManager.CALL_STATE_OFFHOOK -> Log.d(tag, "OFF-HOOK")
-                TelephonyManager.CALL_STATE_RINGING -> Log.d(tag, "RINGING")
-            }
-        }
-    }
-
+//    private val tag = "STATE_MONITOR"
+//
+//    private inner class StateMonitor : PhoneStateListener() {
+//        @Deprecated("Deprecated in Java")
+//        override fun onCallStateChanged(state: Int, phoneNumber: String?) {
+//            when (state) {
+//                TelephonyManager.CALL_STATE_IDLE -> Log.d(tag, "IDLE")
+//                TelephonyManager.CALL_STATE_OFFHOOK -> Log.d(tag, "OFF-HOOK")
+//                TelephonyManager.CALL_STATE_RINGING -> Log.d(tag, "RINGING")
+//            }
+//        }
+//    }
 }

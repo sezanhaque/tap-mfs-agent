@@ -1,0 +1,197 @@
+package com.trustaxiatapay.agentapp.service
+
+import android.app.Activity
+import android.content.*
+import androidx.annotation.NonNull
+import com.google.android.gms.auth.api.credentials.Credential
+import com.google.android.gms.auth.api.credentials.Credentials
+import com.google.android.gms.auth.api.credentials.HintRequest
+import com.google.android.gms.auth.api.phone.SmsRetriever
+import com.google.android.gms.common.api.CommonStatusCodes
+import com.google.android.gms.common.api.Status
+
+import io.flutter.embedding.engine.plugins.FlutterPlugin
+import io.flutter.embedding.engine.plugins.activity.ActivityAware
+import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding
+import io.flutter.plugin.common.MethodCall
+import io.flutter.plugin.common.MethodChannel
+import io.flutter.plugin.common.MethodChannel.MethodCallHandler
+import io.flutter.plugin.common.MethodChannel.Result
+import java.util.regex.Pattern
+import android.content.ComponentName
+import android.os.Build
+import android.util.Log
+import androidx.annotation.RequiresApi
+
+/**
+ * A SMS consent service for Flutter to handle SMS consent requests.
+ *
+ * It will listen incoming sms from given sender phone number and will return otp code.
+ *
+ * @author : Sayedul Haque Sarker Sezan
+ * */
+class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
+
+    private lateinit var channel: MethodChannel
+    private var mActivity: Activity? = null
+    private val smsConsentRequestCode = 10020
+
+    /**
+     * Flag to track registration status
+     * */
+    private var isReceiverRegistered = false
+
+    companion object {
+        private const val CHANNEL_NAME = "sms_consent_service"
+        private const val TAG = "SmsConsentService"
+        private const val NAME = "Sms Consent Service"
+    }
+
+    private val smsVerificationReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (SmsRetriever.SMS_RETRIEVED_ACTION == intent.action) {
+                val extras = intent.extras
+                val smsRetrieverStatus = extras?.get(SmsRetriever.EXTRA_STATUS) as Status
+
+                when (smsRetrieverStatus.statusCode) {
+                    CommonStatusCodes.SUCCESS -> {
+                        val consentIntent: Intent? =
+                            extras?.getParcelable(SmsRetriever.EXTRA_CONSENT_INTENT)
+                        if (consentIntent != null) {
+                            try {
+                                mActivity?.startActivityForResult(
+                                    consentIntent,
+                                    smsConsentRequestCode
+                                )
+                            } catch (e: Exception) {
+                                Log.e(TAG, "$NAME: Error starting consent activity", e)
+                                channel.invokeMethod(
+                                    "smsConsentError",
+                                    "Activity not found for SMS consent."
+                                )
+                            }
+                        }
+                    }
+
+                    CommonStatusCodes.TIMEOUT -> {
+                        Log.w(TAG, "$NAME: SMS request timed out")
+                        // Time out occurred, notify Flutter about the timeout
+                        channel.invokeMethod("smsConsentTimeout", null)
+                    }
+                }
+            }
+        }
+    }
+
+    override fun onAttachedToEngine(flutterPluginBinding: FlutterPlugin.FlutterPluginBinding) {
+        channel = MethodChannel(flutterPluginBinding.binaryMessenger, CHANNEL_NAME)
+        channel.setMethodCallHandler(this)
+    }
+
+    /**
+     * This method will be called when we are initializing the plugin from MainActivity.
+     * */
+    @RequiresApi(Build.VERSION_CODES.O)
+    override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
+        when (call.method) {
+            "requestSms" -> {
+                val senderPhoneNumber: String? = call.argument("senderPhoneNumber")
+                Log.d(TAG, "$NAME: Requesting SMS consent for $senderPhoneNumber")
+                try {
+                    SmsRetriever.getClient(mActivity!!.applicationContext)
+                        .startSmsUserConsent(senderPhoneNumber)
+
+                    // Register receiver only if it's not already registered
+                    if (!isReceiverRegistered) {
+                        mActivity?.registerReceiver(
+                            smsVerificationReceiver,
+                            IntentFilter(SmsRetriever.SMS_RETRIEVED_ACTION)
+                        )
+                        isReceiverRegistered = true
+                    }
+                    result.success("SMS consent initiated")
+                } catch (e: Exception) {
+                    Log.e(TAG, "Error starting SMS user consent", e)
+                    result.error("SMS_CONSENT_ERROR", "Failed to start SMS consent", null)
+                }
+            }
+
+            "unregisterSmsListener" -> {
+                unregisterSmsReceiver()
+                result.success("$NAME unregistered")
+            }
+
+            else -> result.notImplemented()
+        }
+    }
+
+    override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
+        Log.d(TAG, "onDetachedFromEngine called")
+        channel.setMethodCallHandler(null)
+    }
+
+    override fun onAttachedToActivity(binding: ActivityPluginBinding) {
+        Log.d(TAG, "$NAME attached to activity")
+        mActivity = binding.activity
+
+        binding.addActivityResultListener { requestCode, resultCode, data ->
+            if (requestCode == smsConsentRequestCode) {
+                if (resultCode == Activity.RESULT_OK && data != null) {
+                    val smsMessage = data.getStringExtra(SmsRetriever.EXTRA_SMS_MESSAGE)
+                    val otp: String? = parseOneTimeCode(smsMessage)
+                    channel.invokeMethod("receivedSms", otp ?: "")
+                    Log.d(TAG, "$NAME otp: $otp")
+                } else {
+                    channel.invokeMethod("receivedSms", null)  // Consent denied
+                }
+                unregisterSmsReceiver()
+                true
+            } else {
+                false
+            }
+        }
+    }
+
+    override fun onDetachedFromActivityForConfigChanges() {
+        unregisterSmsReceiver()
+    }
+
+    override fun onReattachedToActivityForConfigChanges(binding: ActivityPluginBinding) {
+        mActivity = binding.activity
+    }
+
+    override fun onDetachedFromActivity() {
+        unregisterSmsReceiver()
+    }
+
+    /**
+     * Helper function to parse the OTP code from the SMS message
+     *
+     * @param message [String]
+     * @return [String]
+     * */
+    private fun parseOneTimeCode(message: String?): String? {
+        val pattern = Pattern.compile("\\d{6,10}")
+        return message?.let {
+            val matcher = pattern.matcher(it)
+            if (matcher.find()) matcher.group(0) else null
+        }
+    }
+
+    /**
+     * Function to unregister SMS receiver only if it's registered
+     * */
+    private fun unregisterSmsReceiver() {
+        if (isReceiverRegistered) {
+            try {
+                mActivity?.unregisterReceiver(smsVerificationReceiver)
+                isReceiverRegistered = false
+                Log.d(TAG, "$NAME unregistered")
+            } catch (e: IllegalArgumentException) {
+                Log.w(TAG, "Receiver already unregistered")
+            }
+        } else {
+            Log.d(TAG, "Attempted to unregister $NAME receiver, but it was not registered.")
+        }
+    }
+}

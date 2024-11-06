@@ -4,6 +4,7 @@ import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/services/sms_consent_service.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
@@ -13,7 +14,6 @@ import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:sms_consent_for_otp_autofill/sms_consent_for_otp_autofill.dart';
 
 /// This class is used to handle the OTP related functionalities.
 ///
@@ -33,20 +33,21 @@ class OtpController extends GetxController {
   RxBool isTimeOut = false.obs;
   RxBool isLoading = false.obs;
 
+  late SmsConsentService _smsConsentService;
   late Timer _timer;
-  late SmsConsentForOtpAutofill smsConsentForOtpAutoFill;
 
   @override
   void onInit() {
     super.onInit();
     startTimer();
+
     initSmsListeners();
   }
 
   @override
   void onClose() {
     _timer.cancel();
-    smsConsentForOtpAutoFill.dispose();
+    _smsConsentService.dispose();
     super.onClose();
   }
 
@@ -76,48 +77,69 @@ class OtpController extends GetxController {
 
   /// This method is used to initialize the SMS listeners.
   ///
-  /// It creates an instance of the SmsConsentForOtpAutofill plugin and registers the otp numbers to receive the otp messages.
+  /// It creates an instance of the smsConsentForOtpAutoFillService plugin and registers the otp numbers to receive the otp messages.
   ///
   /// It also sets the otpListener to the onMessageReceived method.
   Future<void> initSmsListeners() async {
-    smsConsentForOtpAutoFill =
-        SmsConsentForOtpAutofill(smsListener: (String code) {
-      print("OTP: ${code}");
-      onMessageReceived(code);
+    _smsConsentService =
+        SmsConsentService(smsListener: (String code) {
+      otpTextController.text = code;
+      userStatusController.otp.value = code;
     });
-    registerOtpNumbers();
+
+    // Register the phone numbers to receive the otp messages.
+    registerOtpReceiverNumbers();
   }
 
-  /// This method is used to register the otp numbers to receive the otp messages.
-  ///
-  /// It registers the otp numbers with the SmsConsentForOtpAutofill plugin.
-  void registerOtpNumbers() {
-    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: 'tap');
-    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: 'tap.');
+  /// This method is used to register the phone numbers to receive the otp messages.
+  void registerOtpReceiverNumbers() {
+    _smsConsentService.requestSmsConsent(senderPhoneNumber: 'tap');
+    _smsConsentService.requestSmsConsent(
+        senderPhoneNumber: 'tap.');
 
-    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '16733');
+    _smsConsentService.requestSmsConsent(
+        senderPhoneNumber: '16733');
 
-    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '01321170263');
-    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '01321-170263');
-    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '8801321170263');
-    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '8801321-170263');
-    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '+8801321-170263');
-    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '+880 1321-170263');
+    _smsConsentService.requestSmsConsent(
+        senderPhoneNumber: '01321170263');
+    _smsConsentService.requestSmsConsent(
+        senderPhoneNumber: '01321-170263');
+    _smsConsentService.requestSmsConsent(
+        senderPhoneNumber: '8801321170263');
+    _smsConsentService.requestSmsConsent(
+        senderPhoneNumber: '8801321-170263');
+    _smsConsentService.requestSmsConsent(
+        senderPhoneNumber: '+8801321-170263');
+    _smsConsentService.requestSmsConsent(
+        senderPhoneNumber: '+880 1321-170263');
 
-    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '01552146292');
-    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '01552-146292');
-    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '8801552146292');
-    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '8801552-146292');
-    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '+8801552-146292');
-    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '+880 1552-146292');
+    _smsConsentService.requestSmsConsent(
+        senderPhoneNumber: '01552146292');
+    _smsConsentService.requestSmsConsent(
+        senderPhoneNumber: '01552-146292');
+    _smsConsentService.requestSmsConsent(
+        senderPhoneNumber: '8801552146292');
+    _smsConsentService.requestSmsConsent(
+        senderPhoneNumber: '8801552-146292');
+    _smsConsentService.requestSmsConsent(
+        senderPhoneNumber: '+8801552-146292');
+    _smsConsentService.requestSmsConsent(
+        senderPhoneNumber: '+880 1552-146292');
 
-    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '01969935565');
-    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '01969-935565');
-    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '8801969935565');
-    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '8801969-935565');
-    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '880 1969-935565');
-    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '+8801969-935565');
-    smsConsentForOtpAutoFill.requestSms(senderPhoneNumber: '+880 1969-935565');
+    _smsConsentService.requestSmsConsent(
+        senderPhoneNumber: '01969935565');
+    _smsConsentService.requestSmsConsent(
+        senderPhoneNumber: '01969-935565');
+    _smsConsentService.requestSmsConsent(
+        senderPhoneNumber: '8801969935565');
+    _smsConsentService.requestSmsConsent(
+        senderPhoneNumber: '8801969-935565');
+    _smsConsentService.requestSmsConsent(
+        senderPhoneNumber: '880 1969-935565');
+    _smsConsentService.requestSmsConsent(
+        senderPhoneNumber: '+8801969-935565');
+    _smsConsentService.requestSmsConsent(
+        senderPhoneNumber: '+880 1969-935565');
   }
 
   /// This method is called when sms is received.
@@ -151,10 +173,9 @@ class OtpController extends GetxController {
       isLoading.value = false;
 
       if (status.isSuccess) {
-        smsConsentForOtpAutoFill.dispose();
         Get.offAllNamed(RouteHelper.getDashboardRoute());
       } else {
-        registerOtpNumbers();
+        // registerOtpNumbers();
         showCustomSnackBar(status.message);
       }
     });
