@@ -37,7 +37,7 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
     private val smsConsentRequestCode = 10020
 
     /**
-     * Flag to track registration status
+     * Flag to track registration status.
      * */
     private var isReceiverRegistered = false
 
@@ -83,6 +83,13 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
         }
     }
 
+    /**
+     * Plugin Initialization and Method Call Handling.
+     *
+     * Called when the plugin is attached to Flutter,
+     * initializing the MethodChannel and setting this
+     * as the handler for incoming method calls.
+     * */
     override fun onAttachedToEngine(flutterPluginBinding: FlutterPlugin.FlutterPluginBinding) {
         channel = MethodChannel(flutterPluginBinding.binaryMessenger, CHANNEL_NAME)
         channel.setMethodCallHandler(this)
@@ -98,10 +105,16 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
                 val senderPhoneNumber: String? = call.argument("senderPhoneNumber")
                 Log.d(TAG, "$NAME: Requesting SMS consent for $senderPhoneNumber")
                 try {
+                    /**
+                     * Starts the SMS consent, prompting the user for verification.
+                     * */
                     SmsRetriever.getClient(mActivity!!.applicationContext)
                         .startSmsUserConsent(senderPhoneNumber)
 
-                    // Register receiver only if it's not already registered
+                    /**
+                     * Registers smsVerificationReceiver if not already registered,
+                     * preventing duplicate registration.
+                     * */
                     if (!isReceiverRegistered) {
                         mActivity?.registerReceiver(
                             smsVerificationReceiver,
@@ -116,6 +129,10 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
                 }
             }
 
+            /**
+             * The unregisterSmsListener method unregisters the receiver
+             * using unregisterSmsReceiver() and returns a success message.
+             * */
             "unregisterSmsListener" -> {
                 unregisterSmsReceiver()
                 result.success("$NAME unregistered")
@@ -125,16 +142,35 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
         }
     }
 
+    /**
+     * Unregisters the method call handler when
+     * the plugin is detached from the Flutter engine.
+     * */
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         Log.d(TAG, "onDetachedFromEngine called")
         channel.setMethodCallHandler(null)
     }
 
+    /**
+     * Called when the plugin attaches to an activity,
+     * setting mActivity to the current activity.
+     * */
     override fun onAttachedToActivity(binding: ActivityPluginBinding) {
         Log.d(TAG, "$NAME attached to activity")
         mActivity = binding.activity
 
+        /**
+         * Adds an ActivityResultListener to handle the consent result.
+         * */
         binding.addActivityResultListener { requestCode, resultCode, data ->
+
+            /**
+             * If resultCode is RESULT_OK,
+             * the received SMS message is extracted,
+             * and the OTP is parsed and sent to Flutter.
+             *
+             * The receiver is then unregistered.
+             * */
             if (requestCode == smsConsentRequestCode) {
                 if (resultCode == Activity.RESULT_OK && data != null) {
                     val smsMessage = data.getStringExtra(SmsRetriever.EXTRA_SMS_MESSAGE)
@@ -142,7 +178,10 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
                     channel.invokeMethod("receivedSms", otp ?: "")
                     Log.d(TAG, "$NAME otp: $otp")
                 } else {
-                    channel.invokeMethod("receivedSms", null)  // Consent denied
+                    /**
+                     * User denied the consent request.
+                     * */
+                    channel.invokeMethod("smsConsentDenied", null)
                 }
                 unregisterSmsReceiver()
                 true
@@ -152,26 +191,22 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
         }
     }
 
-    override fun onDetachedFromActivityForConfigChanges() {
-        unregisterSmsReceiver()
-    }
+    override fun onDetachedFromActivityForConfigChanges() {}
 
     override fun onReattachedToActivityForConfigChanges(binding: ActivityPluginBinding) {
         mActivity = binding.activity
     }
 
-    override fun onDetachedFromActivity() {
-        unregisterSmsReceiver()
-    }
+    override fun onDetachedFromActivity() {}
 
     /**
-     * Helper function to parse the OTP code from the SMS message
+     * Helper function to parse the OTP (6 digits) code from the SMS message.
      *
      * @param message [String]
      * @return [String]
      * */
     private fun parseOneTimeCode(message: String?): String? {
-        val pattern = Pattern.compile("\\d{6,10}")
+        val pattern = Pattern.compile("\\d{6}")
         return message?.let {
             val matcher = pattern.matcher(it)
             if (matcher.find()) matcher.group(0) else null
@@ -179,7 +214,7 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
     }
 
     /**
-     * Function to unregister SMS receiver only if it's registered
+     * Function to unregister SMS receiver only if it's registered.
      * */
     private fun unregisterSmsReceiver() {
         if (isReceiverRegistered) {

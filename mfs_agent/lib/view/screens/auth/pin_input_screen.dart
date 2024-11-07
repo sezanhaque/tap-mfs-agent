@@ -29,6 +29,31 @@ class _PinInputScreenState extends State<PinInputScreen> {
     //ctrl1.dispose();
   }
 
+  /// This function is called when the next button is pressed
+  void onNextTap(SignInController signInController) {
+    signInController.mobileNumber =
+        Get.find<UserStatusController>().mobileNumber.value;
+
+    signInController.checkDeviceInfo().then((Response response) async {
+      if (response.statusCode == 200) {
+        bool disableOtpAutoread = false;
+        if (response.body.containsKey("disableOtpAutoread")) {
+          disableOtpAutoread = response.body["disableOtpAutoread"];
+        }
+
+        signInController.pin.value = "";
+        ctrl1.clear();
+
+        Get.toNamed(RouteHelper.getOtpInputRoute(),
+            parameters: {"disableOtpAutoread": disableOtpAutoread ? '1' : '0'});
+      } else if (response.statusCode != 401 &&
+          response.statusCode != 406 &&
+          response.statusCode != 409) {
+        showCustomSnackBar(response.body["message"] ?? 'Failed!');
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -37,7 +62,7 @@ class _PinInputScreenState extends State<PinInputScreen> {
         initState: (_) {
           Get.find<SignInController>().pin = "".obs;
         },
-        builder: (signinController) {
+        builder: (signInController) {
           return PopScope(
             onPopInvokedWithResult: (didPop, result) => () async {
               if (didPop) {
@@ -55,37 +80,8 @@ class _PinInputScreenState extends State<PinInputScreen> {
                     child: !Get.find<SignInController>().isLoading
                         ? FooterButton(
                             title: 'next'.tr,
-                            onPress: signinController.pin.value.length == 4
-                                ? () {
-                                    signinController.mobileNumber =
-                                        Get.find<UserStatusController>()
-                                            .mobileNumber
-                                            .value;
-
-                                    signinController
-                                        .checkDeviceInfo()
-                                        .then((Response response) async {
-                                      if (response.statusCode == 200) {
-                                        bool disableOtpAutoread = false;
-                                        if (response.body.containsKey("disableOtpAutoread")) {
-                                          disableOtpAutoread = response.body["disableOtpAutoread"];
-                                        }
-
-                                        Get.toNamed(
-                                            RouteHelper.getOtpInputRoute(),
-                                            parameters: {
-                                              "disableOtpAutoread":
-                                                  disableOtpAutoread ? '1' : '0'
-                                            });
-                                      } else if (response.statusCode != 401 &&
-                                          response.statusCode != 406 &&
-                                          response.statusCode != 409) {
-                                        showCustomSnackBar(
-                                            response.body["message"] ??
-                                                'Failed!');
-                                      }
-                                    });
-                                  }
+                            onPress: signInController.pin.value.length == 4
+                                ? () => onNextTap(signInController)
                                 : null,
                           )
                         : Center(child: CircularProgressIndicator()),
@@ -119,9 +115,9 @@ class _PinInputScreenState extends State<PinInputScreen> {
                             ),
                             SpaceVerticalMedium(),
                             Obx(
-                              () => signinController.shouldShowError.value
+                              () => signInController.shouldShowError.value
                                   ? Text(
-                                      signinController.errorMessage.value,
+                                      signInController.errorMessage.value,
                                       style: TextStyle(
                                           color: ErrorColor,
                                           fontWeight: FontWeight.w300,
@@ -143,15 +139,15 @@ class _PinInputScreenState extends State<PinInputScreen> {
                                 ),
                                 Obx(
                                   () => TitleText(
-                                    text: signinController.obscurePin.value
+                                    text: signInController.obscurePin.value
                                         ? 'show_pin_number'.tr
                                         : 'hide_pin_number'.tr,
                                     fontSize: 16,
                                     fontHeight: 1,
                                     color: PrimaryColor,
                                     onPress: () {
-                                      signinController.obscurePin.value =
-                                          !signinController.obscurePin.value;
+                                      signInController.obscurePin.value =
+                                          !signInController.obscurePin.value;
                                     },
                                   ),
                                 ),
@@ -162,7 +158,7 @@ class _PinInputScreenState extends State<PinInputScreen> {
                             ),
                             Obx(
                               () => PinCodeTextField(
-                                obscureText: signinController.obscurePin.value,
+                                obscureText: signInController.obscurePin.value,
                                 appContext: context,
                                 length: 4,
                                 // obscureText: signinController.obscurePin.value,
@@ -195,7 +191,7 @@ class _PinInputScreenState extends State<PinInputScreen> {
                                 onChanged: (value) {
                                   print(value);
                                   setState(() {
-                                    signinController.pin.value = value;
+                                    signInController.pin.value = value;
                                   });
                                 },
                                 beforeTextPaste: (text) {

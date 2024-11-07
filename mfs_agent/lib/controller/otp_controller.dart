@@ -81,10 +81,24 @@ class OtpController extends GetxController {
   ///
   /// It also sets the otpListener to the onMessageReceived method.
   Future<void> initSmsListeners() async {
-    _smsConsentService =
-        SmsConsentService(smsListener: (String code) {
+    _smsConsentService = SmsConsentService(smsListener: (String code) {
       otpTextController.text = code;
       userStatusController.otp.value = code;
+    }, onDenied: () {
+      showMessageDialog(
+          isError: true,
+          bodyContent:
+              Text('give_otp_read_permission'.tr, textAlign: TextAlign.center),
+          footerContent: Text(
+            'okay'.tr,
+            style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+          ),
+          footerBgColor: ErrorColor,
+          footerWidgetOnTap: () {
+            Get.back();
+            Get.back();
+          });
     });
 
     // Register the phone numbers to receive the otp messages.
@@ -94,52 +108,31 @@ class OtpController extends GetxController {
   /// This method is used to register the phone numbers to receive the otp messages.
   void registerOtpReceiverNumbers() {
     _smsConsentService.requestSmsConsent(senderPhoneNumber: 'tap');
-    _smsConsentService.requestSmsConsent(
-        senderPhoneNumber: 'tap.');
+    _smsConsentService.requestSmsConsent(senderPhoneNumber: 'tap.');
 
-    _smsConsentService.requestSmsConsent(
-        senderPhoneNumber: '16733');
+    _smsConsentService.requestSmsConsent(senderPhoneNumber: '16733');
 
-    _smsConsentService.requestSmsConsent(
-        senderPhoneNumber: '01321170263');
-    _smsConsentService.requestSmsConsent(
-        senderPhoneNumber: '01321-170263');
-    _smsConsentService.requestSmsConsent(
-        senderPhoneNumber: '8801321170263');
-    _smsConsentService.requestSmsConsent(
-        senderPhoneNumber: '8801321-170263');
-    _smsConsentService.requestSmsConsent(
-        senderPhoneNumber: '+8801321-170263');
-    _smsConsentService.requestSmsConsent(
-        senderPhoneNumber: '+880 1321-170263');
+    _smsConsentService.requestSmsConsent(senderPhoneNumber: '01321170263');
+    _smsConsentService.requestSmsConsent(senderPhoneNumber: '01321-170263');
+    _smsConsentService.requestSmsConsent(senderPhoneNumber: '8801321170263');
+    _smsConsentService.requestSmsConsent(senderPhoneNumber: '8801321-170263');
+    _smsConsentService.requestSmsConsent(senderPhoneNumber: '+8801321-170263');
+    _smsConsentService.requestSmsConsent(senderPhoneNumber: '+880 1321-170263');
 
-    _smsConsentService.requestSmsConsent(
-        senderPhoneNumber: '01552146292');
-    _smsConsentService.requestSmsConsent(
-        senderPhoneNumber: '01552-146292');
-    _smsConsentService.requestSmsConsent(
-        senderPhoneNumber: '8801552146292');
-    _smsConsentService.requestSmsConsent(
-        senderPhoneNumber: '8801552-146292');
-    _smsConsentService.requestSmsConsent(
-        senderPhoneNumber: '+8801552-146292');
-    _smsConsentService.requestSmsConsent(
-        senderPhoneNumber: '+880 1552-146292');
+    _smsConsentService.requestSmsConsent(senderPhoneNumber: '01552146292');
+    _smsConsentService.requestSmsConsent(senderPhoneNumber: '01552-146292');
+    _smsConsentService.requestSmsConsent(senderPhoneNumber: '8801552146292');
+    _smsConsentService.requestSmsConsent(senderPhoneNumber: '8801552-146292');
+    _smsConsentService.requestSmsConsent(senderPhoneNumber: '+8801552-146292');
+    _smsConsentService.requestSmsConsent(senderPhoneNumber: '+880 1552-146292');
 
-    _smsConsentService.requestSmsConsent(
-        senderPhoneNumber: '01969935565');
-    _smsConsentService.requestSmsConsent(
-        senderPhoneNumber: '01969-935565');
-    _smsConsentService.requestSmsConsent(
-        senderPhoneNumber: '8801969935565');
-    _smsConsentService.requestSmsConsent(
-        senderPhoneNumber: '8801969-935565');
-    _smsConsentService.requestSmsConsent(
-        senderPhoneNumber: '880 1969-935565');
-    _smsConsentService.requestSmsConsent(
-        senderPhoneNumber: '+8801969-935565');
-    _smsConsentService.requestSmsConsent(
-        senderPhoneNumber: '+880 1969-935565');
+    _smsConsentService.requestSmsConsent(senderPhoneNumber: '01969935565');
+    _smsConsentService.requestSmsConsent(senderPhoneNumber: '01969-935565');
+    _smsConsentService.requestSmsConsent(senderPhoneNumber: '8801969935565');
+    _smsConsentService.requestSmsConsent(senderPhoneNumber: '8801969-935565');
+    _smsConsentService.requestSmsConsent(senderPhoneNumber: '880 1969-935565');
+    _smsConsentService.requestSmsConsent(senderPhoneNumber: '+8801969-935565');
+    _smsConsentService.requestSmsConsent(senderPhoneNumber: '+880 1969-935565');
   }
 
   /// This method is called when sms is received.

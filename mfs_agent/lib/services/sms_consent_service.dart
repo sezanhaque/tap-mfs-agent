@@ -42,7 +42,7 @@ class SmsConsentService {
 
   String? get receivedSms => _receivedSms;
 
-  SmsConsentService({Function? smsListener}) {
+  SmsConsentService({Function? smsListener, Function? onDenied}) {
     _smsListener = smsListener;
 
     /// Register a listener to receive SMS messages.
@@ -50,6 +50,8 @@ class SmsConsentService {
       if (call.method == 'receivedSms') {
         _receivedSms = call.arguments;
         if (_smsListener != null) _smsListener!(_receivedSms!);
+      } else if (call.method == "smsConsentDenied") {
+        onDenied?.call();
       }
     });
   }
