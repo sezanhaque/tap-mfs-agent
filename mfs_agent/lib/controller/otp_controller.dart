@@ -24,6 +24,8 @@ import 'package:get/get.dart';
 /// - to register the otp numbers,
 /// - filter the otp code from the message,
 /// - handle the otp submission.
+/// - to show the otp expired dialog.
+/// - to show the otp decline message dialog.
 class OtpController extends GetxController {
   final UserStatusController userStatusController =
       Get.find<UserStatusController>();
@@ -84,7 +86,7 @@ class OtpController extends GetxController {
     _smsConsentService = SmsConsentService(smsListener: (String code) {
       otpTextController.text = code;
       userStatusController.otp.value = code;
-    }, onDenied: () {
+    }, onSmsConsentDenied: () {
       showMessageDialog(
           isError: true,
           bodyContent:

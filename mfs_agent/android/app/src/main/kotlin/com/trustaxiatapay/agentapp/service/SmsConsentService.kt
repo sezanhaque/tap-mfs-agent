@@ -16,9 +16,7 @@ import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.common.MethodChannel.MethodCallHandler
-import io.flutter.plugin.common.MethodChannel.Result
 import java.util.regex.Pattern
-import android.content.ComponentName
 import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
@@ -34,7 +32,6 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
 
     private lateinit var channel: MethodChannel
     private var mActivity: Activity? = null
-    private val smsConsentRequestCode = 10020
 
     /**
      * Flag to track registration status.
@@ -42,6 +39,8 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
     private var isReceiverRegistered = false
 
     companion object {
+        private const val SMS_CONSENT_REQUEST_CODE = 10020
+        private const val CREDENTIAL_PICKER_REQUEST_CODE = 10021
         private const val CHANNEL_NAME = "sms_consent_service"
         private const val TAG = "SmsConsentService"
         private const val NAME = "Sms Consent Service"
@@ -61,7 +60,7 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
                             try {
                                 mActivity?.startActivityForResult(
                                     consentIntent,
-                                    smsConsentRequestCode
+                                    SMS_CONSENT_REQUEST_CODE
                                 )
                             } catch (e: Exception) {
                                 Log.e(TAG, "$NAME: Error starting consent activity", e)
@@ -138,6 +137,12 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
                 result.success("$NAME unregistered")
             }
 
+            "requestPhoneNumber" -> {
+                Log.d(TAG, "$NAME: Requesting phone number")
+                requestHint()
+                result.success(null)
+            }
+
             else -> result.notImplemented()
         }
     }
@@ -163,30 +168,43 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
          * Adds an ActivityResultListener to handle the consent result.
          * */
         binding.addActivityResultListener { requestCode, resultCode, data ->
-
-            /**
-             * If resultCode is RESULT_OK,
-             * the received SMS message is extracted,
-             * and the OTP is parsed and sent to Flutter.
-             *
-             * The receiver is then unregistered.
-             * */
-            if (requestCode == smsConsentRequestCode) {
-                if (resultCode == Activity.RESULT_OK && data != null) {
-                    val smsMessage = data.getStringExtra(SmsRetriever.EXTRA_SMS_MESSAGE)
-                    val otp: String? = parseOneTimeCode(smsMessage)
-                    channel.invokeMethod("receivedSms", otp ?: "")
-                    Log.d(TAG, "$NAME otp: $otp")
-                } else {
-                    /**
-                     * User denied the consent request.
-                     * */
-                    channel.invokeMethod("smsConsentDenied", null)
+            when (requestCode) {
+                CREDENTIAL_PICKER_REQUEST_CODE -> {// Obtain the phone number from the result
+                    if (resultCode == Activity.RESULT_OK && data != null) {
+                        channel.invokeMethod(
+                            "selectedPhoneNumber",
+                            data.getParcelableExtra<Credential>(Credential.EXTRA_KEY)?.id
+                        )
+                    } else {
+                        channel.invokeMethod("selectedPhoneNumber", null)
+                    }
+                    true
                 }
-                unregisterSmsReceiver()
-                true
-            } else {
-                false
+
+                /**
+                 * If resultCode is RESULT_OK,
+                 * the received SMS message is extracted,
+                 * and the OTP is parsed and sent to Flutter.
+                 *
+                 * The receiver is then unregistered.
+                 * */
+                SMS_CONSENT_REQUEST_CODE -> {
+                    if (resultCode == Activity.RESULT_OK && data != null) {
+                        val smsMessage = data.getStringExtra(SmsRetriever.EXTRA_SMS_MESSAGE)
+                        val otp: String? = parseOneTimeCode(smsMessage)
+                        channel.invokeMethod("receivedSms", otp ?: "")
+                        Log.d(TAG, "$NAME otp: $otp")
+                    } else {
+                        /**
+                         * User denied the consent request.
+                         * */
+                        channel.invokeMethod("smsConsentDenied", null)
+                    }
+                    unregisterSmsReceiver()
+                    true
+                }
+
+                else -> false
             }
         }
     }
@@ -227,6 +245,38 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
             }
         } else {
             Log.d(TAG, "Attempted to unregister $NAME receiver, but it was not registered.")
+        }
+    }
+
+    /**
+     * Construct a request for phone numbers and show the picker.
+     * */
+    @RequiresApi(Build.VERSION_CODES.ECLAIR)
+    private fun requestHint() {
+        val activity = mActivity ?: return  // Local non-null reference to mActivity
+        try {
+            val hintRequest = HintRequest.Builder()
+                .setPhoneNumberIdentifierSupported(true)
+                .build()
+
+            val intentSender = Credentials.getClient(activity)
+                .getHintPickerIntent(hintRequest)
+                .intentSender
+
+            activity.startIntentSenderForResult(
+                intentSender,
+                CREDENTIAL_PICKER_REQUEST_CODE,
+                null,
+                0,
+                0,
+                0
+            )
+        } catch (e: Exception) {
+            Log.e(TAG, "$NAME: Error requesting hint picker", e)
+            channel.invokeMethod(
+                "hintRequestError",
+                "Error requesting hint picker: ${e.localizedMessage}"
+            )
         }
     }
 }

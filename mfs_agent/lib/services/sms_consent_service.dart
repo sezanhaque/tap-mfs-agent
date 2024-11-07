@@ -10,6 +10,8 @@ import 'package:flutter/services.dart';
 /// - A method to unregister SMS listener.
 /// - A method to update SMS listener.
 /// - A method to dispose the service.
+/// - A method to request user's phone number.
+/// - A method to update phone number listener.
 ///
 /// Usage:
 /// ```
@@ -30,6 +32,14 @@ import 'package:flutter/services.dart';
 ///
 /// // dispose the service
 /// _smsConsentService.dispose();
+/// 
+/// // request user's phone number
+/// _smsConsentService.requestPhoneNumber();
+/// 
+/// // update phone number listener
+/// _smsConsentService.updatePhoneNumberListener((phoneNumber) {
+///   // handle selected phone number
+/// });
 /// ```
 ///
 /// @author [Sayedul Haque Sarker] <sezansarker@gmail.com>
@@ -39,19 +49,29 @@ class SmsConsentService {
 
   Function? _smsListener;
   String? _receivedSms;
-
   String? get receivedSms => _receivedSms;
 
-  SmsConsentService({Function? smsListener, Function? onDenied}) {
+  Function? _phoneNumberListener;
+  String? _selectedPhoneNumber;
+  String? get selectedPhoneNumber => _selectedPhoneNumber;
+
+  SmsConsentService(
+      {Function? phoneNumberListener,
+      Function? smsListener,
+      Function? onSmsConsentDenied}) {
     _smsListener = smsListener;
 
     /// Register a listener to receive SMS messages.
     _channel.setMethodCallHandler((MethodCall call) async {
-      if (call.method == 'receivedSms') {
+      if (call.method == 'selectedPhoneNumber') {
+        _selectedPhoneNumber = call.arguments;
+        if (_phoneNumberListener != null)
+          _phoneNumberListener!(_selectedPhoneNumber!);
+      } else if (call.method == 'receivedSms') {
         _receivedSms = call.arguments;
         if (_smsListener != null) _smsListener!(_receivedSms!);
       } else if (call.method == "smsConsentDenied") {
-        onDenied?.call();
+        onSmsConsentDenied?.call();
       }
     });
   }
@@ -61,6 +81,9 @@ class SmsConsentService {
     _receivedSms = null;
     _smsListener = null;
     unregisterSmsListener();
+
+    _selectedPhoneNumber = null;
+    _phoneNumberListener = null;
   }
 
   /// Request SMS consent.
@@ -87,5 +110,14 @@ class SmsConsentService {
     } on PlatformException catch (e) {
       print("Failed to unregister SMS listener: ${e.message}");
     }
+  }
+
+  /// Request user's phone number.
+  void requestPhoneNumber() async =>
+      await _channel.invokeMethod('requestPhoneNumber');
+
+  /// Update phone number listener.
+  void updatePhoneNumberListener(Function? phoneNumberListener) {
+    _phoneNumberListener = phoneNumberListener;
   }
 }
