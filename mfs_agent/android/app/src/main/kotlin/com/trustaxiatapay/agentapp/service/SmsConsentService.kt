@@ -2,7 +2,6 @@ package com.trustaxiatapay.agentapp.service
 
 import android.app.Activity
 import android.content.*
-import androidx.annotation.NonNull
 import com.google.android.gms.auth.api.credentials.Credential
 import com.google.android.gms.auth.api.credentials.Credentials
 import com.google.android.gms.auth.api.credentials.HintRequest
@@ -18,6 +17,7 @@ import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.common.MethodChannel.MethodCallHandler
 import java.util.regex.Pattern
 import android.os.Build
+import android.telephony.TelephonyManager
 import android.util.Log
 import androidx.annotation.RequiresApi
 
@@ -115,10 +115,18 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
                      * preventing duplicate registration.
                      * */
                     if (!isReceiverRegistered) {
-                        mActivity?.registerReceiver(
-                            smsVerificationReceiver,
-                            IntentFilter(SmsRetriever.SMS_RETRIEVED_ACTION)
-                        )
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                            mActivity?.registerReceiver(
+                                smsVerificationReceiver,
+                                IntentFilter(SmsRetriever.SMS_RETRIEVED_ACTION),
+                                Context.RECEIVER_EXPORTED
+                            )
+                        } else {
+                            mActivity?.registerReceiver(
+                                smsVerificationReceiver,
+                                IntentFilter(SmsRetriever.SMS_RETRIEVED_ACTION)
+                            )
+                        }
                         isReceiverRegistered = true
                     }
                     result.success("SMS consent initiated")
@@ -153,6 +161,7 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
      * */
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         Log.d(TAG, "onDetachedFromEngine called")
+        unregisterSmsReceiver()
         channel.setMethodCallHandler(null)
     }
 
@@ -209,13 +218,17 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
         }
     }
 
-    override fun onDetachedFromActivityForConfigChanges() {}
+    override fun onDetachedFromActivityForConfigChanges() {
+        unregisterSmsReceiver()
+    }
 
     override fun onReattachedToActivityForConfigChanges(binding: ActivityPluginBinding) {
         mActivity = binding.activity
     }
 
-    override fun onDetachedFromActivity() {}
+    override fun onDetachedFromActivity() {
+        unregisterSmsReceiver()
+    }
 
     /**
      * Helper function to parse the OTP (6 digits) code from the SMS message.
@@ -279,4 +292,14 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
             )
         }
     }
+
+    /**
+     * Check if the device has a SIM card.
+     * */
+    val checkSimCard: Boolean
+        get() {
+            val telephonyManager =
+                mActivity?.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
+            return telephonyManager.simState != TelephonyManager.SIM_STATE_ABSENT
+        }
 }
