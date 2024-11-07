@@ -37,6 +37,7 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
      * Flag to track registration status.
      * */
     private var isReceiverRegistered = false
+    private var regexPattern: String = "\\d{4,6}"
 
     companion object {
         private const val SMS_CONSENT_REQUEST_CODE = 10020
@@ -102,7 +103,11 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
         when (call.method) {
             "requestSms" -> {
                 val senderPhoneNumber: String? = call.argument("senderPhoneNumber")
-                Log.d(TAG, "$NAME: Requesting SMS consent for $senderPhoneNumber")
+                val getRegexPattern: String = call.argument<String>("regexPattern").toString()
+                if (getRegexPattern != "")
+                    regexPattern = getRegexPattern
+
+                Log.d(TAG, "$NAME: Requesting SMS consent for $senderPhoneNumber, regex: $regexPattern")
                 try {
                     /**
                      * Starts the SMS consent, prompting the user for verification.
@@ -237,7 +242,7 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
      * @return [String]
      * */
     private fun parseOneTimeCode(message: String?): String? {
-        val pattern = Pattern.compile("\\d{6}")
+        val pattern = Pattern.compile(regexPattern)
         return message?.let {
             val matcher = pattern.matcher(it)
             if (matcher.find()) matcher.group(0) else null

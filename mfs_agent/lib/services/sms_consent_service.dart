@@ -19,8 +19,8 @@ import 'package:flutter/services.dart';
 ///   // handle received SMS
 /// });
 ///
-/// // request SMS consent
-/// _smsConsentService.requestSmsConsent(senderPhoneNumber: "1234567890");
+/// // request SMS consent with pattern
+/// _smsConsentService.requestSmsConsent(senderPhoneNumber: "1234567890", regexPattern: "\\d{4,6}");
 ///
 /// // update SMS listener
 /// _smsConsentService.updateSmsListener((sms) {
@@ -32,10 +32,10 @@ import 'package:flutter/services.dart';
 ///
 /// // dispose the service
 /// _smsConsentService.dispose();
-/// 
+///
 /// // request user's phone number
 /// _smsConsentService.requestPhoneNumber();
-/// 
+///
 /// // update phone number listener
 /// _smsConsentService.updatePhoneNumberListener((phoneNumber) {
 ///   // handle selected phone number
@@ -87,22 +87,27 @@ class SmsConsentService {
   }
 
   /// Request SMS consent.
-  /// 
+  ///
   /// [senderPhoneNumber] is the phone number of the sender of the SMS message.
-  Future<void> requestSmsConsent({String? senderPhoneNumber}) async {
-    await _channel
-        .invokeMethod('requestSms', {"senderPhoneNumber": senderPhoneNumber});
+  /// 
+  /// [regexPattern] is the regular expression pattern to match the SMS message.
+  /// 
+  /// The default pattern is '\\d{4,6}' which matches 4 to 6 digits.
+  Future<void> requestSmsConsent(
+      {String? senderPhoneNumber, String regexPattern = '\\d{4,6}'}) async {
+    await _channel.invokeMethod('requestSms',
+        {"senderPhoneNumber": senderPhoneNumber, "regexPattern": regexPattern});
   }
 
   /// Update SMS listener.
-  /// 
+  ///
   /// [smsListener] is the new SMS listener to receive SMS messages.
   void updateSmsListener(Function? smsListener) {
     _smsListener = smsListener;
   }
 
   /// Unregister SMS listener.
-  /// 
+  ///
   /// This method should be called when the app is no longer interested in receiving SMS messages.
   Future<void> unregisterSmsListener() async {
     try {
