@@ -45,7 +45,6 @@ dependencies:
   pdf: ^3.11.1
   device_info_plus: ^10.1.2
   root: ^2.0.4
-  # sms_user_consent: ^0.1.0
   flutter_broadcasts: ^0.4.0
   permission_handler: ^11.3.1
   cached_network_image: ^3.2.0
@@ -54,10 +53,9 @@ dependencies:
   form_builder_validators: ^11.0.0
   connectivity_plus: ^6.0.5
   gal: ^2.3.0
-  sms_consent_for_otp_autofill: ^1.0.4
   # flutter_image_compress: ^2.3.0
   exif: ^3.3.0
-  another_telephony: ^0.3.0
+  telephony: ^0.2.0
 
 dev_dependencies:
   flutter_test:

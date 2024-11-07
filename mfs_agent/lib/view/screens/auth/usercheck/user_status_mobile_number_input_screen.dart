@@ -13,7 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
-import 'package:another_telephony/telephony.dart';
+import 'package:telephony/telephony.dart';
 
 class UserStatusMobileNumberInputScreen extends StatelessWidget {
   UserStatusMobileNumberInputScreen({Key? key}) : super(key: key);
