@@ -107,7 +107,7 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
                 if (getRegexPattern != "")
                     regexPattern = getRegexPattern
 
-                Log.d(TAG, "$NAME: Requesting SMS consent for $senderPhoneNumber, regex: $regexPattern")
+                // Log.d(TAG, "$NAME: Requesting SMS consent for $senderPhoneNumber, regex: $regexPattern")
                 try {
                     /**
                      * Starts the SMS consent, prompting the user for verification.
@@ -207,7 +207,7 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
                         val smsMessage = data.getStringExtra(SmsRetriever.EXTRA_SMS_MESSAGE)
                         val otp: String? = parseOneTimeCode(smsMessage)
                         channel.invokeMethod("receivedSms", otp ?: "")
-                        Log.d(TAG, "$NAME otp: $otp")
+                        // Log.d(TAG, "$NAME otp: $otp")
                     } else {
                         /**
                          * User denied the consent request.

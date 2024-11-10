@@ -2668,10 +2668,12 @@ String getResponseMessage(Response response,
     {List<String> keys = const ['message', 'responseMessage', 'error']}) {
   String message = 'something_went_wrong'.tr;
 
-  keys.forEach((String key) {
-    if (response.body[key] != null && response.body[key] != "")
-      message = response.body[key];
-  });
+  if (response.body != null) {
+    keys.forEach((String key) {
+      if (response.body[key] != null && response.body[key] != "")
+        message = response.body[key];
+    });
+  }
 
   return message;
 }
@@ -2744,7 +2746,8 @@ RegExp convertToFlutterRegExp(String pattern) {
 Map<String, dynamic> parsePattern(String pattern) {
   final lengthMatch = RegExp(r'\{(\d+),(\d+)\}').firstMatch(pattern);
   final minLength = lengthMatch != null ? int.parse(lengthMatch.group(1)!) : 1;
-  final maxLength = lengthMatch != null ? int.parse(lengthMatch.group(2)!) : 100;
+  final maxLength =
+      lengthMatch != null ? int.parse(lengthMatch.group(2)!) : 100;
 
   // Remove length constraint from pattern for character filtering
   final charPattern = pattern.replaceAll(RegExp(r'\{\d+,\d+\}'), '');

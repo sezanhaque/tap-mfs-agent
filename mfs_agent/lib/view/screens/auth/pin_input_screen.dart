@@ -1,5 +1,6 @@
 import 'package:agentapp/controller/sign_in_controller.dart';
 import 'package:agentapp/controller/user_status_controller.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
@@ -49,7 +50,7 @@ class _PinInputScreenState extends State<PinInputScreen> {
       } else if (response.statusCode != 401 &&
           response.statusCode != 406 &&
           response.statusCode != 409) {
-        showCustomSnackBar(response.body["message"] ?? 'Failed!');
+        showCustomSnackBar(getResponseMessage(response));
       }
     });
   }

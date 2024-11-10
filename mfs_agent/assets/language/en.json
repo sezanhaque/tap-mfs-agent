@@ -411,5 +411,5 @@
   "give_otp_read_permission": "Allow the Tap Agent app to automatically fill in the 6-digit secret verification code from SMS.",
   "okay": "Okay",
 
-  "version": "Version 1.0.30, Build 30"
+  "version": "Version 1.0.34, Build 34"
 }

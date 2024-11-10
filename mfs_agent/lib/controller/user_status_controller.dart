@@ -2,6 +2,7 @@ import 'package:agentapp/controller/sign_in_controller.dart';
 import 'package:agentapp/data/model/response/check_user.dart';
 import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/repository/user_status_repo.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/app_constants.dart';
@@ -39,13 +40,15 @@ class UserStatusController extends GetxController implements GetxService {
     update();
     Response response =
         await userStatusRepo.checkUserStatus(mobileNumber.value);
-    checkUser = CheckUser.fromJson(response.body);
+    if (response.statusCode == 200 && response.body != null) {
+      checkUser = CheckUser.fromJson(response.body);
+    }
     if (response.statusCode != 200 &&
         response.statusCode != 401 &&
         response.statusCode != 406 &&
         response.statusCode != 409) {
       showSnackBar(
-          message: checkUser?.message ?? "Failed to check user status!",
+          message: getResponseMessage(response.body),
           type: SnackbarType.Failed.index,
           position: SnackPosition.TOP);
     }
