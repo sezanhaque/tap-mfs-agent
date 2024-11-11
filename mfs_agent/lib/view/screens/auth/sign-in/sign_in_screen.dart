@@ -13,7 +13,6 @@ import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
-import 'package:telephony/telephony.dart';
 
 class SignInScreen extends StatefulWidget {
   String? userPhoneNumber;
@@ -29,17 +28,11 @@ class SignInScreen extends StatefulWidget {
 class _SignInScreenState extends State<SignInScreen> {
   TextEditingController ctrl0 = new TextEditingController();
   TextEditingController ctrl1 = new TextEditingController();
-  final telephony = Telephony.instance;
 
   @override
   void dispose() {
     super.dispose();
     //ctrl1.dispose();
-  }
-
-  Future<bool> checkSimState() async {
-    bool isCurrentSimReady = (await telephony.simState) == SimState.READY;
-    return isCurrentSimReady;
   }
 
   @override
@@ -49,9 +42,6 @@ class _SignInScreenState extends State<SignInScreen> {
       child: GetBuilder<SignInController>(
         initState: (_) async {
           Get.find<SignInController>().pin = "".obs;
-          if (!await checkSimState()) {
-            Get.find<SignInController>().unBindUser();
-          }
         },
         builder: (signinController) {
           if (widget.userPhoneNumber.isBlank!) {

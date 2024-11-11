@@ -1,10 +1,15 @@
 import 'package:agentapp/controller/user_status_controller.dart';
 import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/repository/sign_in_repo.dart';
+import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/services/sms_consent_service.dart';
 import 'package:agentapp/util/app_constants.dart';
+import 'package:agentapp/util/dimensions.dart';
+import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -147,11 +152,73 @@ class SignInController extends GetxController implements GetxService {
     return await signInRepo.clearSharedData();
   }
 
+  /// UnBind user from device.
+  /// 
+  /// Clear shared preferences and navigate to user mobile number input page.
+  /// 
+  /// Show error dialog message if sim card is not present.
+  /// 
+  /// If sim card is present, navigate to user mobile number input page.
   void unBindUser() {
-    // sharedPreferences.clear();
     sharedPreferences.remove(AppConstants.USER_MOBILE_NUMBER);
     sharedPreferences.remove(AppConstants.TOKEN);
-    Get.offAllNamed(RouteHelper.getUserMobileNumberInputRoute());
+
+    if (Get.currentRoute != RouteHelper.getUserMobileNumberInputRoute()) {
+      Get.offAllNamed(RouteHelper.getUserMobileNumberInputRoute());
+    }
+
+    Future.delayed(Duration(seconds: 1), () {
+      showErrorDialogMessage(
+          message: "sim_not_present".tr,
+          buttonText: "try_again",
+          isDismissible: false,
+          canPop: false,
+          footerWidgetOnTap: () async {
+            bool isSimPresent = await checkSimStatus();
+
+            if (isSimPresent) {
+              Get.back();
+            }
+          });
+    });
+  }
+
+  /// Check if sim card is present or not.
+  ///
+  /// Returns true if sim card is present, false otherwise.
+  Future<bool> checkSimStatus() async {
+    return await SmsConsentService.isSimPresent();
+  }
+
+  /// Show error dialog message
+  void showErrorDialogMessage(
+      {String? message,
+      bool isError = true,
+      bool isDismissible = true,
+      bool canPop = true,
+      String buttonText = 'back',
+      Function? footerWidgetOnTap,
+      Function? onClose}) {
+    showMessageDialog(
+        canPop: canPop,
+        isError: isError,
+        isDismissible: isDismissible,
+        onClose: onClose ??
+            () {
+              Get.back();
+            },
+        bodyContent: Text(message ?? 'something_went_wrong'.tr,
+            textAlign: TextAlign.center),
+        footerContent: Text(
+          buttonText.tr,
+          style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+        ),
+        footerBgColor: ErrorColor,
+        footerWidgetOnTap: footerWidgetOnTap ??
+            () {
+              Get.back();
+            });
   }
 
   // Check device info

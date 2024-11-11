@@ -410,6 +410,7 @@
   "vpn_detected": "VPN detected. Please disable VPN to proceed with login.",
   "give_otp_read_permission": "Allow the Tap Agent app to automatically fill in the 6-digit secret verification code from SMS.",
   "okay": "Okay",
+  "sim_not_present": "Sim not present or ready!",
 
   "version": "Version 1.0.34, Build 34"
 }

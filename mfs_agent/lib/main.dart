@@ -1,8 +1,10 @@
 import 'dart:async';
 
 import 'package:agentapp/controller/customer_onboarding_controller.dart';
+import 'package:agentapp/controller/insurance_controller.dart';
 import 'package:agentapp/controller/localization_controller.dart';
 import 'package:agentapp/controller/registration_controller.dart';
+import 'package:agentapp/controller/sign_in_controller.dart';
 import 'package:agentapp/controller/theme_controller.dart';
 // import 'package:agentapp/helper/notification_helper.dart';
 import 'package:agentapp/helper/route_helper.dart';
@@ -58,15 +60,32 @@ class MyApp extends StatelessWidget {
     names: <String>["android.intent.action.SIM_STATE_CHANGED"],
   );
 
+  /// Keep track of the last known SIM state.
+  String? _lastSimState;
+
   MyApp({required this.languages, required this.cameras}) {
     receiver.messages.listen(onSimStateChange);
     receiver.start();
   }
 
+  /// Callback function to handle the SIM state change event.
+  ///
+  /// This function will be called whenever the SIM state changes.
+  ///
+  /// If the SIM state is ABSENT, it will unbind the user from the current session.
+  ///
+  /// Otherwise, it will update the last known SIM state.
   void onSimStateChange(event) {
-    if (event.data['ss'] == 'ABSENT') {
-      Get.find<SplashController>().clearRegDone();
-      Get.offAllNamed(RouteHelper.getUserMobileNumberInputRoute());
+    final currentSimState = event.data['ss'];
+
+    // Check if the state has actually changed
+    if (currentSimState == 'ABSENT' && _lastSimState != 'ABSENT') {
+      // Update the last state
+      _lastSimState = currentSimState;
+      Get.find<SignInController>().unBindUser();
+    } else if (currentSimState != 'ABSENT') {
+      // Update last state if not absent
+      _lastSimState = currentSimState;
     }
   }
 

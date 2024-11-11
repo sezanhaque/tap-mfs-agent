@@ -156,6 +156,13 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
                 result.success(null)
             }
 
+            "isSimPresent" -> {
+                Log.d(TAG, "$NAME: Checking SIM card")
+                val isSimPresent: Boolean = checkSimCard()
+                Log.d(TAG, "$NAME: SIM card present: $isSimPresent")
+                result.success(isSimPresent)
+            }
+
             else -> result.notImplemented()
         }
     }
@@ -300,11 +307,12 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
 
     /**
      * Check if the device has a SIM card.
+     *
+     * @return [Boolean] true if the device has a SIM card, false otherwise.
      * */
-    val checkSimCard: Boolean
-        get() {
-            val telephonyManager =
-                mActivity?.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
-            return telephonyManager.simState != TelephonyManager.SIM_STATE_ABSENT
-        }
+    private fun checkSimCard(): Boolean {
+        val telephonyManager =
+            mActivity?.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
+        return telephonyManager.simState != TelephonyManager.SIM_STATE_ABSENT
+    }
 }

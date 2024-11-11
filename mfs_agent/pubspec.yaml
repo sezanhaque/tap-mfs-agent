@@ -55,7 +55,6 @@ dependencies:
   gal: ^2.3.0
   # flutter_image_compress: ^2.3.0
   exif: ^3.3.0
-  telephony: ^0.2.0
 
 dev_dependencies:
   flutter_test:

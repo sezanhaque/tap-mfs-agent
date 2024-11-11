@@ -89,9 +89,9 @@ class SmsConsentService {
   /// Request SMS consent.
   ///
   /// [senderPhoneNumber] is the phone number of the sender of the SMS message.
-  /// 
+  ///
   /// [regexPattern] is the regular expression pattern to match the SMS message.
-  /// 
+  ///
   /// The default pattern is '\\d{4,6}' which matches 4 to 6 digits.
   Future<void> requestSmsConsent(
       {String? senderPhoneNumber, String regexPattern = '\\d{4,6}'}) async {
@@ -124,5 +124,18 @@ class SmsConsentService {
   /// Update phone number listener.
   void updatePhoneNumberListener(Function? phoneNumberListener) {
     _phoneNumberListener = phoneNumberListener;
+  }
+
+  /// Check if SIM card is present.
+  /// 
+  /// Returns true if SIM card is present, false otherwise.
+  static Future<bool> isSimPresent() async {
+    try {
+      final bool isSimPresent = await _channel.invokeMethod('isSimPresent');
+      return isSimPresent;
+    } on PlatformException catch (e) {
+      print("Failed to check SIM state: '${e.message}'.");
+      return false; // Return false or handle the error as needed
+    }
   }
 }
