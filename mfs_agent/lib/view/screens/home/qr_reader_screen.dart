@@ -1,4 +1,6 @@
 import 'dart:developer';
+import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -17,32 +19,6 @@ class _QrReaderScreenState extends State<QrReaderScreen> {
   @override
   void initState() {
     super.initState();
-    // _checkCameraPermission(); // Check for camera permission at the start
-  }
-
-  Future<void> _checkCameraPermission() async {
-    if (await Permission.camera.isGranted) {
-      // Permission already granted, initialize QR view
-      _initializeQRView();
-    } else {
-      // Request permission if not granted
-      PermissionStatus status = await Permission.camera.request();
-      if (status.isGranted) {
-        // Initialize QR view if permission granted
-        _initializeQRView();
-      } else {
-        // Handle case where permission is denied
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-              content: Text('Camera permission is required to scan QR codes')),
-        );
-        Get.back(); // Exit screen if permission is not granted
-      }
-    }
-  }
-
-  void _initializeQRView() {
-    setState(() {}); // Trigger a rebuild to initialize the QR scanner
   }
 
   @override
@@ -111,10 +87,14 @@ class _QrReaderScreenState extends State<QrReaderScreen> {
   void _onPermissionSet(BuildContext context, QRViewController ctrl, bool p) {
     log('${DateTime.now().toIso8601String()}_onPermissionSet $p');
     if (!p) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('No camera permission')),
-      );
+      // ScaffoldMessenger.of(context).showSnackBar(
+      //   SnackBar(content: Text('No camera permission')),
+      // );
       Get.back(); // Exit if camera permission is not granted
+      showSnackBar(
+          message: "camera_permission_denied".tr,
+          type: SnackbarType.Failed.index,
+          position: SnackPosition.TOP);
     }
   }
 

@@ -386,6 +386,9 @@
   "file_does_not_exists": "File does not exists.",
   "no_app_to_open_file": "No app found to open file.",
   "permission_denied": "Permission denied.",
+  "camera_permission_denied": "Camera permission denied.",
+  "camera_permission_permanently_denied": "Camera permission permanently denied.\nPlease grant permission in app settings.",
+  "error_requesting_permission": "Error requesting permission.",
 
   "all_institutions": "All Institutions",
   "institution_bill": "Institution Bill",

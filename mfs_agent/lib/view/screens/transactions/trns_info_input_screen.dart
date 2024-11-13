@@ -377,6 +377,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
   /// On Cash In QR Code Tap
   Future<void> onCashInQRCodeTap(TrnsController controller) async {
     var scanQR = () async {
+      Get.back();
       controller.recipientPhoneNumberController.text =
           await (Get.to(() => QrReaderScreen()));
       controller.update();
@@ -388,10 +389,24 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       if (cameraPermission.isGranted) {
         scanQR();
       } else {
+        /// Else Request Camera Permission
         getCameraDisclosure(onAccept: () async {
           var status = await Permission.camera.request();
+
           if (status.isGranted) {
             scanQR();
+          } else if (status.isDenied) {
+            Get.back();
+            showSnackBar(
+                message: "camera_permission_denied".tr,
+                type: SnackbarType.Failed.index,
+                position: SnackPosition.TOP);
+          } else if (status.isPermanentlyDenied) {
+            Get.back();
+            showSnackBar(
+                message: "camera_permission_permanently_denied".tr,
+                type: SnackbarType.Failed.index,
+                position: SnackPosition.TOP);
           } else {
             Get.back();
           }
@@ -399,7 +414,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       }
     } catch (e) {
       print("Error requesting camera permission: $e");
-      showCustomSnackBar("Error requesting camera permission");
+      showSnackBar(
+          message: "error_requesting_permission".tr,
+          type: SnackbarType.Failed.index,
+          position: SnackPosition.TOP);
     }
   }
 
@@ -1439,76 +1457,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             height: 163,
             child: GestureDetector(
                 onTap: () async {
-                  controller.recipientPhoneNumberController.text = "";
-                  controller.merchantNameController.text = "";
-                  final cameraPermission = Permission.camera;
-
-                  if (await cameraPermission.status.isDenied ||
-                      await cameraPermission.status.isPermanentlyDenied) {
-                    getCameraDisclosure(onAccept: () async {
-                      await Get.to(QrReaderScreen())!.then((link) async {
-                        print("Link: $link");
-                        if (link.contains(AppConstants.APP_DOMAIN)) {
-                          await controller
-                              .fetchMerchant(link: link)
-                              .then((isFetched) {
-                            if (isFetched) {
-                              Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-                                  int.parse(Get.parameters['trnsType']!)));
-                            }
-                          });
-                        } else {
-                          showMessageDialog(
-                              isError: true,
-                              isDismissible: true,
-                              onClose: () {},
-                              bodyContent: Text("Please scan a valid QR code",
-                                  textAlign: TextAlign.center),
-                              footerContent: Text(
-                                'back'.tr,
-                                style: TextStyle(
-                                    fontSize: Dimensions.FONT_SIZE_LARGE,
-                                    color: BtnTextColor),
-                              ),
-                              footerBgColor: ErrorColor,
-                              footerWidgetOnTap: () {
-                                Get.back();
-                              });
-                        }
-                      });
-                    });
-                  } else {
-                    await Get.to(QrReaderScreen())!.then((link) async {
-                      print("Link: $link");
-                      if (link.contains(AppConstants.APP_DOMAIN)) {
-                        await controller
-                            .fetchMerchant(link: link)
-                            .then((isFetched) {
-                          if (isFetched) {
-                            Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-                                int.parse(Get.parameters['trnsType']!)));
-                          }
-                        });
-                      } else {
-                        showMessageDialog(
-                            isError: true,
-                            isDismissible: true,
-                            onClose: () {},
-                            bodyContent: Text("Please scan a valid QR code",
-                                textAlign: TextAlign.center),
-                            footerContent: Text(
-                              'back'.tr,
-                              style: TextStyle(
-                                  fontSize: Dimensions.FONT_SIZE_LARGE,
-                                  color: BtnTextColor),
-                            ),
-                            footerBgColor: ErrorColor,
-                            footerWidgetOnTap: () {
-                              Get.back();
-                            });
-                      }
-                    });
-                  }
+                  await onCashInQRCodeTap(controller);
                 },
                 child: SvgPicture.asset(
                   ImageConstants.scan_qr,
