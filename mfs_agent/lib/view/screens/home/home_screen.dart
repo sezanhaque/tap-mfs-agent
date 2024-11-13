@@ -177,12 +177,6 @@ class HomeScreen extends StatelessWidget {
                             onTap: () {
                               Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
                                   TrnsType.CashIn.index));
-
-                              // Get.toNamed(
-                              //   RouteHelper.getCustomerRegNidCameraRoute(
-                              //     AppConstants.REG_IMAGE_TYPE_NID_FRONT,
-                              //   ),
-                              // );
                             },
                             child: GridCardUnit(
                               cardWidth: (SizeConfig.screenWidth! - 97) / 2,

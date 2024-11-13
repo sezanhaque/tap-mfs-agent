@@ -3,7 +3,6 @@ import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:get/get.dart';
 
 class QrReaderScreen extends StatefulWidget {

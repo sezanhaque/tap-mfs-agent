@@ -257,42 +257,6 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
   }
 
   void goToRoute(CustomerOnboardingController controller) async {
-    // final cameraPermission = Permission.camera;
-
-    // Check if the customer is exists without KYC
-    // if (controller.customerFlag == CustomerStatus.ExistingWithoutKyc) {
-    //   // Check if the app has camera access permission
-    //   if (await cameraPermission.status.isDenied ||
-    //       await cameraPermission.status.isPermanentlyDenied) {
-    //     getCameraDisclosure(onAccept: () {
-    //       Get.toNamed(
-    //         RouteHelper.getCustomerRegNidCameraRoute(
-    //             AppConstants.REG_IMAGE_TYPE_NID_FRONT),
-    //       );
-    //     });
-    //   } else {
-    //     Get.toNamed(
-    //       RouteHelper.getCustomerRegNidCameraRoute(
-    //           AppConstants.REG_IMAGE_TYPE_NID_FRONT),
-    //     );
-    //   }
-    // }
-    // // If the user is a new user
-    // else if (controller.customerFlag == CustomerStatus.NewUser) {
-    //   if (await cameraPermission.status.isDenied ||
-    //       await cameraPermission.status.isPermanentlyDenied) {
-    //     getCameraDisclosure(onAccept: () {
-    //       Get.toNamed(
-    //         RouteHelper.getCustomerRegTermsRoute(),
-    //       );
-    //     });
-    //   } else {
-    //     Get.toNamed(
-    //       RouteHelper.getCustomerRegTermsRoute(),
-    //     );
-    //   }
-    // }
-
     switch (controller.customerFlag) {
       case CustomerStatus.ExistingWithoutKyc:
         Get.toNamed(

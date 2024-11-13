@@ -4,8 +4,10 @@ import 'package:agentapp/controller/customer_onboarding_controller.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
+import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/image_util.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:camera/camera.dart';
 import 'package:exif/exif.dart';
@@ -29,6 +31,7 @@ class _CustomerRegPhotoCameraScreenState
     extends State<CustomerRegPhotoCameraScreen> {
   CameraController? _controller;
   Future<void>? _initializeControllerFuture;
+  late final PermissionStatus _cameraPermissionStatus;
   int selectedCamera = 0; //getting the back camera
 
   int _initialOriginX = 280;
@@ -36,36 +39,10 @@ class _CustomerRegPhotoCameraScreenState
   int _initialWidth = 700;
   int _initialHeight = 700;
 
-  initializeCamera(int cameraIndex) async {
-    final cameraPermission = Permission.camera;
+  Future<void> initializeCamera(int cameraIndex) async {
+    _cameraPermissionStatus = await Permission.camera.status;
 
-    if (await cameraPermission.status.isDenied ||
-        await cameraPermission.status.isPermanentlyDenied) {
-      getCameraDisclosure(onAccept: () {
-        _controller = CameraController(
-          widget.cameras![cameraIndex],
-          ResolutionPreset.veryHigh,
-          enableAudio: false,
-        );
-
-        _initializeControllerFuture = _controller!.initialize();
-        setState(() {
-          Get.find<CustomerOnboardingController>().isCameraInProcess.value =
-              false;
-        });
-        Get.back();
-      }, onDecline: () {
-        /// if user decline the prompt disclosure then
-        /// make the camera shutter button into loading state
-        /// so that user can not press the button.
-        setState(() {
-          Get.find<CustomerOnboardingController>().isCameraInProcess.value =
-              true;
-        });
-        Get.back();
-        Get.back();
-      });
-    } else {
+    if (_cameraPermissionStatus.isGranted) {
       _controller = CameraController(
         widget.cameras![cameraIndex],
         ResolutionPreset.veryHigh,
@@ -77,16 +54,47 @@ class _CustomerRegPhotoCameraScreenState
         Get.find<CustomerOnboardingController>().isCameraInProcess.value =
             false;
       });
+    } else if (_cameraPermissionStatus.isDenied) {
+      getCameraDisclosure(onAccept: () async {
+        await Permission.camera.request().then((PermissionStatus status) {
+          if (status.isGranted) {
+            Get.back();
+            _controller = CameraController(
+              widget.cameras![cameraIndex],
+              ResolutionPreset.veryHigh,
+              enableAudio: false,
+            );
+
+            _initializeControllerFuture = _controller!.initialize();
+            setState(() {
+              Get.find<CustomerOnboardingController>().isCameraInProcess.value =
+                  false;
+            });
+          } else if (status.isDenied) {
+            Get.back(closeOverlays: true);
+            showSnackBar(
+                message: "camera_permission_denied".tr,
+                type: SnackbarType.Failed.index,
+                position: SnackPosition.TOP);
+          } else if (status.isPermanentlyDenied) {
+            Get.back(closeOverlays: true);
+            showSnackBar(
+                message: "camera_permission_permanently_denied".tr,
+                type: SnackbarType.Failed.index,
+                position: SnackPosition.TOP);
+          }
+        });
+      }, onDecline: () {
+        Get.back(closeOverlays: true);
+      });
+    } else if (_cameraPermissionStatus.isPermanentlyDenied) {
+      Get.back();
+
+      showSnackBar(
+          message: "camera_permission_permanently_denied".tr,
+          type: SnackbarType.Failed.index,
+          position: SnackPosition.TOP);
     }
-
-    // _controller = CameraController(
-    //   widget.cameras[cameraIndex],
-    //   ResolutionPreset.veryHigh,
-    //   enableAudio: false,
-    // );
-    // // _controller.setFlashMode(FlashMode.off);
-
-    // _initializeControllerFuture = _controller.initialize();
   }
 
   @override
@@ -94,29 +102,6 @@ class _CustomerRegPhotoCameraScreenState
     widget.cameras = Get.find<CustomerOnboardingController>().cameras;
     initializeCamera(selectedCamera);
     super.initState();
-
-    // WidgetsBinding.instance.addPostFrameCallback((_) async {
-    //   await checkCameraPermission().then((_) {
-    //     super.initState();
-    //   });
-    // });
-  }
-
-  Future<void> checkCameraPermission() async {
-    final cameraPermission = Permission.camera;
-
-    if (await cameraPermission.status.isDenied ||
-        await cameraPermission.status.isPermanentlyDenied) {
-      getCameraDisclosure(
-          onAccept: () {
-            widget.cameras = Get.find<CustomerOnboardingController>().cameras;
-            initializeCamera(selectedCamera);
-          },
-          onDecline: 2);
-    } else {
-      widget.cameras = Get.find<CustomerOnboardingController>().cameras;
-      initializeCamera(selectedCamera);
-    }
   }
 
   @override

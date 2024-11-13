@@ -8,6 +8,7 @@ import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/image_util.dart';
 import 'package:agentapp/view/commonComponents/custom_icon_button.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
@@ -27,8 +28,9 @@ class RegNidCameraScreen extends StatefulWidget {
 }
 
 class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
-  late CameraController _controller;
+  CameraController? _controller;
   Future<void>? _initializeControllerFuture;
+  late final PermissionStatus _cameraPermissionStatus;
   int selectedCamera = 0;
 
   final int _initialOriginX = 500;
@@ -36,53 +38,61 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
   final int _initialWidth = 650;
   final int _initialHeight = 950;
 
-  initializeCamera(int cameraIndex) async {
-    final cameraPermission = Permission.camera;
+  Future<void> initializeCamera(int cameraIndex) async {
+    _cameraPermissionStatus = await Permission.camera.status;
 
-    if (await cameraPermission.status.isDenied ||
-        await cameraPermission.status.isPermanentlyDenied) {
-      getCameraDisclosure(onAccept: () {
-        _controller = CameraController(
-          widget.cameras![cameraIndex],
-          ResolutionPreset.veryHigh,
-          enableAudio: false,
-        );
-
-        _initializeControllerFuture = _controller.initialize();
-        setState(() {
-          Get.find<RegistrationController>().isCameraInProcess.value = false;
-        });
-        Get.back();
-      }, onDecline: () {
-        /// if user decline the prompt disclosure then
-        /// make the camera shutter button into loading state
-        /// so that user can not press the button.
-        setState(() {
-          Get.find<RegistrationController>().isCameraInProcess.value = true;
-        });
-        Get.back();
-        Get.back();
-      });
-    } else {
+    if (_cameraPermissionStatus.isGranted) {
       _controller = CameraController(
         widget.cameras![cameraIndex],
         ResolutionPreset.veryHigh,
         enableAudio: false,
       );
 
-      _initializeControllerFuture = _controller.initialize();
+      _initializeControllerFuture = _controller!.initialize();
       setState(() {
         Get.find<RegistrationController>().isCameraInProcess.value = false;
       });
-    }
-    // _controller = CameraController(
-    //   widget.cameras[cameraIndex],
-    //   ResolutionPreset.veryHigh,
-    //   enableAudio: false,
-    // );
-    // // _controller.setFlashMode(FlashMode.off);
+    } else if (_cameraPermissionStatus.isDenied) {
+      getCameraDisclosure(onAccept: () async {
+        await Permission.camera.request().then((PermissionStatus status) {
+          if (status.isGranted) {
+            Get.back();
+            _controller = CameraController(
+              widget.cameras![cameraIndex],
+              ResolutionPreset.veryHigh,
+              enableAudio: false,
+            );
 
-    // _initializeControllerFuture = _controller.initialize();
+            _initializeControllerFuture = _controller!.initialize();
+            setState(() {
+              Get.find<RegistrationController>().isCameraInProcess.value =
+                  false;
+            });
+          } else if (status.isDenied) {
+            Get.back(closeOverlays: true);
+            showSnackBar(
+                message: "camera_permission_denied".tr,
+                type: SnackbarType.Failed.index,
+                position: SnackPosition.TOP);
+          } else if (status.isPermanentlyDenied) {
+            Get.back(closeOverlays: true);
+            showSnackBar(
+                message: "camera_permission_permanently_denied".tr,
+                type: SnackbarType.Failed.index,
+                position: SnackPosition.TOP);
+          }
+        });
+      }, onDecline: () {
+        Get.back(closeOverlays: true);
+      });
+    } else if (_cameraPermissionStatus.isPermanentlyDenied) {
+      Get.back();
+
+      showSnackBar(
+          message: "camera_permission_permanently_denied".tr,
+          type: SnackbarType.Failed.index,
+          position: SnackPosition.TOP);
+    }
   }
 
   @override
@@ -90,34 +100,11 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
     widget.cameras = Get.find<RegistrationController>().cameras;
     initializeCamera(selectedCamera);
     super.initState();
-
-    // WidgetsBinding.instance.addPostFrameCallback((_) async {
-    //   await checkCameraPermission().then((_) {
-    //     super.initState();
-    //   });
-    // });
-  }
-
-  Future<void> checkCameraPermission() async {
-    final cameraPermission = Permission.camera;
-
-    if (await cameraPermission.status.isDenied ||
-        await cameraPermission.status.isPermanentlyDenied) {
-      getCameraDisclosure(
-          onAccept: () {
-            widget.cameras = Get.find<RegistrationController>().cameras;
-            initializeCamera(selectedCamera);
-          },
-          onDecline: 2);
-    } else {
-      widget.cameras = Get.find<RegistrationController>().cameras;
-      initializeCamera(selectedCamera);
-    }
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    if (_controller != null) _controller!.dispose();
     super.dispose();
   }
 
@@ -144,9 +131,9 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
                       builder: (context, snapshot) {
                         if (snapshot.connectionState == ConnectionState.done) {
                           // If the Future is complete, display the preview.
-                          _controller.setFlashMode(FlashMode.off);
+                          _controller!.setFlashMode(FlashMode.off);
 
-                          return CameraPreview(_controller);
+                          return CameraPreview(_controller!);
                         } else {
                           // Otherwise, display a loading indicator.
                           return const Center(
@@ -311,7 +298,7 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
 
   captureImage(RegistrationController regController) {
     regController.isCameraInProcess.value = true;
-    _controller.takePicture().then((file) async {
+    _controller!.takePicture().then((file) async {
       //we need height and width of the image, that is why we convert it to a
       // image object from file
       final bytes = await File(file.path).readAsBytes();
