@@ -414,6 +414,7 @@
   "give_otp_read_permission": "Allow the Tap Agent app to automatically fill in the 6-digit secret verification code from SMS.",
   "okay": "Okay",
   "sim_not_present": "Sim not present or ready!",
+  "please_enter_valid_qr_code": "Please scan a valid QR code.",
 
   "version": "Version 1.0.34, Build 34"
 }

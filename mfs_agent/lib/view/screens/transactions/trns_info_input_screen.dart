@@ -374,12 +374,36 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         ],
       );
 
-  /// On Cash In QR Code Tap
-  Future<void> onCashInQRCodeTap(TrnsController controller) async {
+  /// On Merchant QR Code Tap
+  Future<void> onMerchantQRCodeTap(TrnsController controller) async {
     var scanQR = () async {
-      Get.back();
-      controller.recipientPhoneNumberController.text =
-          await (Get.to(() => QrReaderScreen()));
+      // Get.back();
+
+      await Get.to(QrReaderScreen())?.then((link) async {
+        print("Link: $link");
+        if (link.contains(AppConstants.APP_DOMAIN)) {
+          await controller.fetchMerchant(link: link).then((isFetched) {
+            if (isFetched) {
+              Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
+                  int.parse(Get.parameters['trnsType']!)));
+            }
+          });
+        } else {
+          showMessageDialog(
+              isError: true,
+              isDismissible: true,
+              onClose: () {},
+              bodyContent: Text("please_enter_valid_qr_code".tr,
+                  textAlign: TextAlign.center),
+              footerContent: Text(
+                'back'.tr,
+                style: TextStyle(
+                    fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+              ),
+              footerBgColor: ErrorColor,
+              footerWidgetOnTap: () => Get.back());
+        }
+      });
       controller.update();
     };
 
@@ -394,6 +418,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           var status = await Permission.camera.request();
 
           if (status.isGranted) {
+            Get.back();
             scanQR();
           } else if (status.isDenied) {
             Get.back();
@@ -1457,7 +1482,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             height: 163,
             child: GestureDetector(
                 onTap: () async {
-                  await onCashInQRCodeTap(controller);
+                  await onMerchantQRCodeTap(controller);
                 },
                 child: SvgPicture.asset(
                   ImageConstants.scan_qr,
