@@ -107,8 +107,6 @@ class CustomerOnboardingRepo {
   Future<http.StreamedResponse> uploadNidPhotos(
     File nidFront,
     File nidBack,
-    String token,
-    String agentPhoneNumber,
     String customerPhoneNumber,
   ) async {
     var uri = Uri.parse(
@@ -127,10 +125,11 @@ class CustomerOnboardingRepo {
     var nidFrontLength = await nidFront.length();
     var nidBackLength = await nidBack.length();
 
+    String token = sharedPreferences.getString(AppConstants.TOKEN)!;
     Map<String, String> headers = {
       "Accept": "application/json",
-      /*"Authorization": "Bearer $token",
-      'msisdn': agentPhoneNumber,*/
+      "Authorization": "Bearer $token",
+      'msisdn': sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!,
       'requestTime': DateTime.now().millisecondsSinceEpoch.toString(),
       'Content-Type': 'multipart/form-data',
     };
@@ -169,92 +168,52 @@ class CustomerOnboardingRepo {
 
   /// Function to Submit Customer KYC Registration.
   ///
-  /// returns [http.StreamedResponse]
-  Future<http.StreamedResponse> submitCustomerKycReg(
-    NidInfoModel nidInfo,
-    File selfieImage,
-    String customerPhoneNumber,
-    String nominee,
-    String nomineeRelation,
-  ) async {
-    // final bytes = File(selfieImage.path).readAsBytesSync();
-    // String selfieToBase64 = base64Encode(bytes);
-
+  /// returns [Response]
+  Future<Response> submitCustomerKycReg(
+      NidInfoModel nidInfo,
+      File selfieImage,
+      String customerPhoneNumber,
+      String nominee,
+      String nomineeRelation,
+      String? gender,
+      String? occupation) async {
     // Read bytes from the file object
     Uint8List _bytes = await selfieImage.readAsBytes();
     String selfieToBase64 = base64.encode(_bytes);
 
-    // var selfieFileStream = new http.ByteStream(
-    //   Stream.castFrom(selfieImage.openRead()),
-    // );
-
-    // var length = await selfieImage.length();
-
-    String token = sharedPreferences.getString(AppConstants.TOKEN)!;
-
     Map<String, String> headers = {
-      "Accept": "application/json",
-      "Authorization": "Bearer $token",
-      "deviceId": sharedPreferences.get(AppConstants.DEVICE_ID)!.toString(),
-      'msisdn': sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!,
-      'requestTime': DateTime.now().millisecondsSinceEpoch.toString(),
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'application/x-www-form-urlencoded'
     };
 
-    var uri = Uri.parse(
-        '${AppConstants.BASE_URL}${AppConstants.CUSTOMER_PHOTO_UPLOAD_URI}');
+    Map<String, String> body = {
+      'purpose': "None",
+      'additional_information': "None",
+      'nid_no': nidInfo.nidNo!,
+      'dob': nidInfo.dob!,
+      'applicant_name_ben': nidInfo.applicantNameBen!,
+      'applicant_name_eng': nidInfo.applicantNameEng!,
+      'father_name': nidInfo.fatherName!,
+      'mother_name': nidInfo.motherName!,
+      'spouse_name': nidInfo.spouseName!,
+      'pres_address': nidInfo.address!,
+      'perm_address': nidInfo.address!,
+      'id_front_name': nidInfo.idFrontName!,
+      'id_back_name': nidInfo.idBackName!,
+      'gender': gender ?? "None",
+      'profession': occupation ?? "None",
+      'nominee': nominee,
+      'nominee_relation': nomineeRelation,
+      'mobile_number': customerPhoneNumber,
+      'applicant_photo': selfieToBase64,
+    };
+    String _url = AppConstants.CUSTOMER_PHOTO_UPLOAD_URI;
 
-    var request = new http.MultipartRequest("POST", uri);
-
-    // var multipart = new http.MultipartFile(
-    //   'applicant_photo',
-    //   selfieFileStream,
-    //   length,
-    //   filename: basename(selfieImage.path),
-    // );
-
-    // add file to multipart
-    // request.files.add(multipart);
-
-    //add headers
-    request.headers.addAll(headers);
-
-    //adding params
-    Map<String, String> _fields = Map();
-    if (nidInfo != null) {
-      KycRegistrationRequestModel requestModel =
-          new KycRegistrationRequestModel.fromJson({
-        'purpose': "None",
-        'additional_information': "None",
-        'nid_no': nidInfo.nidNo,
-        'dob': nidInfo.dob,
-        'applicant_name_ben': nidInfo.applicantNameBen,
-        'applicant_name_eng': nidInfo.applicantNameEng,
-        'father_name': nidInfo.fatherName,
-        'mother_name': nidInfo.motherName,
-        'spouse_name': nidInfo.spouseName,
-        'pres_address': nidInfo.address,
-        'perm_address': nidInfo.address,
-        'id_front_name': nidInfo.idFrontName,
-        'id_back_name': nidInfo.idBackName,
-        'gender': "None",
-        'profession': "None",
-        'nominee': nominee,
-        'nominee_relation': nomineeRelation,
-        'mobile_number': customerPhoneNumber,
-        'applicant_photo': selfieToBase64,
-      });
-
-      _fields.addAll(requestModel.toJson());
-    } else {
-      _fields.addAll({});
-    }
-
-    request.fields.addAll(_fields);
-
-    var response = await request.send();
-
-    return response;
+    return await apiClient.post(
+      _url,
+      body,
+      contentType: "application/x-www-form-urlencoded",
+      headers: headers,
+    );
   }
 
   List<DropdownMenuItem<String>> getGenderList() {

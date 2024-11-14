@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:agentapp/data/api/api_checker.dart';
 import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/repository/customer_onboarding_repo.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/models/kyc_registration_response_model.dart';
 import 'package:agentapp/models/nid_info_model.dart';
 import 'package:agentapp/models/reg_other_info_model.dart';
@@ -188,8 +189,6 @@ class CustomerOnboardingController extends GetxController
     http.StreamedResponse response = await repository.uploadNidPhotos(
       nidFrontImageFile!,
       nidBackImageFile!,
-      getUserToken(),
-      getAgentMobileNumber(),
       customerMobileNumber.value,
     );
 
@@ -229,12 +228,14 @@ class CustomerOnboardingController extends GetxController
     _isLoading = true;
     update();
 
-    http.StreamedResponse response = await repository.submitCustomerKycReg(
+    Response response = await repository.submitCustomerKycReg(
       nidInfoModel!,
       customerImageFile!,
       customerMobileNumber.value,
       nominee,
       nomineeRelation,
+      gender,
+      occupation,
     );
 
     _isLoading = false;
@@ -243,20 +244,18 @@ class CustomerOnboardingController extends GetxController
     if (response.statusCode == 200) {
       _isSuccess = true;
 
-      String responseByteToString = await response.stream.bytesToString();
-      Map<String, dynamic> decodeResponse = json.decode(responseByteToString);
-
       KycRegistrationResponseModel responseModel =
-          new KycRegistrationResponseModel.fromJson(decodeResponse);
+          new KycRegistrationResponseModel.fromJson(response.body);
+
+      apiResponseMessage = responseModel.message;
 
       print(responseModel.message);
     } else {
-      ApiChecker.checkApi(Response(
-          statusCode: response.statusCode,
-          statusText: '${response.statusCode}'));
+      if (response.body != null && response.body is Map)
+        apiResponseMessage = getResponseMessage(response);
+      else
+        apiResponseMessage = "something_went_wrong".tr;
       _isSuccess = false;
-
-      print(response.reasonPhrase);
     }
 
     update();

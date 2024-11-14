@@ -249,7 +249,7 @@ class CustomerRegImagePreviewScreen extends StatelessWidget {
       } else {
         Get.offNamed(
           RouteHelper.getTechnicalErrorRoute(
-            controller.apiResponseMessage,
+            controller.apiResponseMessage ?? "something_went_wrong".tr,
             'please_try_again'.tr,
             AppConstants.CUST_REG_PHOTO_STEP,
           ),
