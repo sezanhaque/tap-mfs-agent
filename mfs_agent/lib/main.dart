@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:agentapp/controller/customer_onboarding_controller.dart';
-import 'package:agentapp/controller/insurance_controller.dart';
 import 'package:agentapp/controller/localization_controller.dart';
 import 'package:agentapp/controller/registration_controller.dart';
 import 'package:agentapp/controller/sign_in_controller.dart';
@@ -21,7 +20,6 @@ import 'package:flutter_broadcasts/flutter_broadcasts.dart';
 import 'package:get/get.dart';
 import 'package:url_strategy/url_strategy.dart';
 
-import 'controller/splash_controller.dart';
 import 'helper/get_di.dart' as di;
 
 // final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
