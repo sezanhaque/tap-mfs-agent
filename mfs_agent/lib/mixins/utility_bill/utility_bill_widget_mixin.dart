@@ -32,7 +32,7 @@ mixin UtilityBillWidgetMixin {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           HeaderUnderlined(
-              title: UtilityBillService.getSearchBarHeaderName(),
+              title: UtilityBillService.getSearchBarHeaderName(type: _controller.serviceType),
               textColor: COLOR_INPUT_TEXT),
           SpaceVerticalMedium(),
           FormBuilder(
@@ -44,7 +44,7 @@ mixin UtilityBillWidgetMixin {
                 FilteringTextInputFormatter.allow(RegExp(r'^[a-zA-Z ]+$')),
               ],
               autofocus: false,
-              hintText: UtilityBillService.getSearchBarHintText(),
+              hintText: UtilityBillService.getSearchBarHintText(type: _controller.serviceType),
               onChange: (text) {
                 _controller.filterUtilityBillList();
               },
@@ -137,7 +137,7 @@ mixin UtilityBillDetailsWidgetMixin {
                         fontWeight: FontWeight.bold, color: Colors.black)),
                 TextSpan(
                     text:
-                        "৳ ${_controller.utilityBillSummary?.data!.billAmount}",
+                        "৳ ${_controller.utilityBillSummary!.data!.billAmount}",
                     style: TextStyle(
                         fontWeight: FontWeight.bold, color: ErrorColor)),
               ],

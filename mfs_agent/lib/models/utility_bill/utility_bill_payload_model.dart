@@ -10,14 +10,14 @@ class UtilityBillPayloadModel {
     required this.data,
   });
 
-  final int statusCode;
+  final String statusCode;
   final String message;
   final dynamic trxRefNo;
   final List<UtilityPayloadData> data;
 
   factory UtilityBillPayloadModel.fromJson(Map<String, dynamic> json) {
     return UtilityBillPayloadModel(
-      statusCode: json["statusCode"] ?? 0,
+      statusCode: json["statusCode"] ?? "000",
       message: json["message"] ?? "",
       trxRefNo: json["trxRefNo"],
       data: json["data"] == null

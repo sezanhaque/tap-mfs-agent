@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 enum APP_MODE { MOCK, STAGING, PRODUCTION, UAT }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.PRODUCTION;
+  static const APP_MODE app_mode = APP_MODE.STAGING;
 
   static const String APP_NAME = 'Trust And Pay Agent';
 
@@ -167,8 +167,13 @@ class AppConstants {
   static const String GET_INSURANCE_PREVIEW_PAYMENT =
       "/insurance/preview-payment";
 
+  // _____ Utility Bill Payment Apis: Start _____
+  static const String UTILITY_BILL_PREFIX = "/api";
   static const String GET_UTILITY_LIST_PAYLOAD = "/get-utility-payload";
-  static const String GET_UTILITY_BILL_DETAILS = "/get-utility-bill-details";
+  static const String FETCH_UTILITY_BILL_DETAILS = "/v1/fetch-bill";
+  static const String SUBMIT_UTILITY_PAYMENT = "/v1/pay-bill";
+
+  // _____ Utility Bill Payment Apis: End _____
 
   //bill apis
   static const String GET_UTILITIES = "/getUtility";

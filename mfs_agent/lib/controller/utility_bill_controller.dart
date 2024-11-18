@@ -1,11 +1,14 @@
 import 'dart:convert';
 
+import 'package:agentapp/controller/utility_bill_dynamic_form_controller.dart';
 import 'package:agentapp/data/repository/utility_bill_repo.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
+import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/models/utility_bill/utility_bill_dynamic_field_model.dart';
 import 'package:agentapp/models/utility_bill/utility_bill_info_model.dart';
 import 'package:agentapp/models/utility_bill/utility_bill_payload_model.dart';
+import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
@@ -37,9 +40,19 @@ class UtilityBillController extends GetxController {
 
   UtilityBillPayloadModel? utilityBillInfo;
 
+  /// Service type
+  ///
+  /// If it is:
+  /// - Insurance,
+  /// - Internet,
+  ///
+  /// so on...
+  final int serviceType = int.parse(Get.parameters['type']!);
+
   RxList<UtilityPayloadData> utilityPayloadData = <UtilityPayloadData>[].obs;
 
   RxBool isLoading = false.obs;
+  RxBool isButtonLoading = false.obs;
   TextEditingController searchTextController = TextEditingController(text: "");
   late UtilityPayloadData selectedUtilityCompany;
 
@@ -74,33 +87,7 @@ class UtilityBillController extends GetxController {
 
   /// _____ Utility Bill Details Screen: Start _____
 
-  UtilityBillInfoModel? utilityBillSummary =
-      new UtilityBillInfoModel.fromJson(json.decode("""
-{
-    "statusCode":"200",
-    "message":"",
-    "trxRefNo":"",
-    "data": {
-    "title": "Link3 Payment",
-    "minBillAmount": 10348,
-    "billAmount": 69733,
-    "payload": [
-      {
-        "sl": 1,
-        "label": "Card Account Number",
-        "value": "1105000100058098",
-        "key": "accountNumber"
-      },
-      {
-        "sl": 2,
-        "label": "Card Holder Name",
-        "value": "ZERIN TASNIM",
-        "key": "customerName"
-      }
-    ]
-  }
-}
-"""));
+  UtilityBillInfoModel? utilityBillSummary;
 
   /// _____ Utility Bill Details Screen: End _____
 
@@ -183,21 +170,46 @@ class UtilityBillController extends GetxController {
 
       /// Checking if selected biller type is self
       /// then update the notification number as current user phone number
-      if (selectedBillUserType == BillUserType.Self.index) {
-        dynamicInputFieldValues['notificationNumber'] =
-            _sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
-      }
+      String notificationNumber = "";
+      if (selectedBillUserType == BillUserType.Self.index)
+        notificationNumber =
+            _sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!;
+      else
+        notificationNumber = dynamicInputFieldValues['notificationNumber'];
+
+      /// Remove notification number from dynamic input field values
+      /// as notification number will be added outside of data object
+      if (dynamicInputFieldValues.containsKey('notificationNumber'))
+        dynamicInputFieldValues.remove('notificationNumber');
 
       Response response = await _utilityBillRepo.fetchUtilityBillDetails(
-        code: selectedUtilityCompany.billerCode,
-        fields: dynamicInputFieldValues,
-      );
+          notificationNumber: notificationNumber,
+          billerCode: selectedUtilityCompany.billerCode,
+          data: dynamicInputFieldValues,
+          serviceName: UtilityBillService.getServiceNameForFetchBill(
+              type: serviceType)!);
 
-      if (response.statusCode == 200 && response.body != null) {}
+      if (response.statusCode == 200 && response.body != null) {
+        utilityBillSummary = UtilityBillInfoModel.fromJson(response.body);
+      } else if (response.statusCode != 406 && response.statusCode != 409) {
+        print("Error fetching utility bills details");
+        showErrorDialogMessage(message: getResponseMessage(response));
+      }
     } catch (e) {
       showErrorDialogMessage();
     } finally {
       isLoading(false);
+    }
+  }
+
+  /// Method to navigate from the utility bill dynamic input screen to
+  /// - the amount input screen if the custom amount is true.
+  /// - the confirm screen if the custom amount is not true.
+  void onDynamicInputNextButtonPressed() {
+    if (UtilityBillDynamicFormController.instance.formKey.currentState!
+        .validate()) {
+      FocusManager.instance.primaryFocus?.unfocus();
+      Get.toNamed(RouteHelper.getTrnsUtilityBillConfirmScreen(serviceType));
     }
   }
 }

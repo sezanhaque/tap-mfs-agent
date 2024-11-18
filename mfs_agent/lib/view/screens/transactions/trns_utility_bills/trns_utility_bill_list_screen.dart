@@ -41,7 +41,9 @@ class TrnsUtilityBillListScreen extends StatelessWidget
           _controller.fetchUtilityListWithPayload();
         },
         builder: (_controller) => Scaffold(
-          appBar: CustomAppBar(title: UtilityBillService.getAppBarTitle()),
+          appBar: CustomAppBar(
+              title: UtilityBillService.getAppBarTitle(
+                  type: _controller.serviceType)),
           body: Padding(
             padding: EdgeInsets.only(
                 left: AppLeftPadding,
@@ -52,7 +54,8 @@ class TrnsUtilityBillListScreen extends StatelessWidget
               children: [
                 searchBar(_controller),
                 HeaderUnderlined(
-                    title: UtilityBillService.getHeaderName(),
+                    title: UtilityBillService.getHeaderName(
+                        type: _controller.serviceType),
                     textColor: COLOR_INPUT_TEXT),
                 SpaceVerticalMedium(),
                 Expanded(
@@ -103,7 +106,7 @@ class TrnsUtilityBillListScreen extends StatelessWidget
                                     _utilityCompany;
                                 Get.toNamed(RouteHelper
                                     .getTrnsUtilityBillDynamicInputScreen(
-                                        int.parse(Get.parameters['type']!)));
+                                        _controller.serviceType));
                               },
                             ),
                           );

@@ -24,7 +24,7 @@ import 'package:get/get.dart';
 /// The user can tap on the amount tag to input the amount manually.
 class TrnsUtilityBillInputAmountsScreen extends StatelessWidget
     with UtilityBillDetailsWidgetMixin {
-  final List<int> _inputAmounts = UtilityBillService.getInputAmounts();
+  late final List<int> _inputAmounts;
 
   TrnsUtilityBillInputAmountsScreen({super.key});
 
@@ -36,10 +36,17 @@ class TrnsUtilityBillInputAmountsScreen extends StatelessWidget
 
     return SafeArea(
       child: GetBuilder<UtilityBillController>(
-        initState: (_) async {},
+        initState: (_) async {
+          UtilityBillController _controller = UtilityBillController.instance;
+
+          _inputAmounts =
+              UtilityBillService.getInputAmounts(type: _controller.serviceType);
+        },
         builder: (_controller) {
           return Scaffold(
-            appBar: CustomAppBar(title: UtilityBillService.getAppBarTitle()),
+            appBar: CustomAppBar(
+                title: UtilityBillService.getAppBarTitle(
+                    type: _controller.serviceType)),
             body: Padding(
               padding: EdgeInsets.only(
                 left: AppLeftPadding,
@@ -213,15 +220,18 @@ class TrnsUtilityBillInputAmountsScreen extends StatelessWidget
                   padding: EdgeInsets.only(
                       bottom: SizeConfig.screenHeight! * FooterTextPadding),
                   child: Obx(() {
-                    if (_controller.isLoading.value)
+                    if (_controller.isButtonLoading.value)
                       return Center(child: CircularProgressIndicator());
                     else
                       return FooterButton(
-                        title: UtilityBillService
-                            .getUtilityBillInfoFooterButtonText(),
-                        onPress: _controller.isLoading.value
+                        title:
+                            UtilityBillService.getInputAmountsFooterButtonText(
+                                type: _controller.serviceType),
+                        onPress: _controller.isButtonLoading.value
                             ? null
-                            : UtilityBillService.onInputScreenToSubmitScreen,
+                            : () =>
+                                UtilityBillService.onInputScreenToSubmitScreen(
+                                    type: _controller.serviceType),
                       );
                   }),
                 )

@@ -72,7 +72,7 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
       },
       builder: (_controller) {
         return Scaffold(
-          appBar: CustomAppBar(title: UtilityBillService.getAppBarTitle()),
+          appBar: CustomAppBar(title: UtilityBillService.getAppBarTitle(type: _controller.serviceType)),
           body: Padding(
             padding: EdgeInsets.only(
                 left: AppLeftPadding,
@@ -91,7 +91,7 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
                         return Center(child: CircularProgressIndicator());
                       else if (_controller.fieldList.isEmpty)
                         return Center(child: Text("data_not_found".tr));
-              
+
                       return UtilityBillDynamicForm();
                     }),
                   ),
@@ -105,16 +105,10 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
                 padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight! * FooterTextPadding,
                 ),
-                child: Obx(() {
-                  return FooterButton(
-                    title: "next".tr,
-                    onPress: _controller.isLoading.value
-                        ? null
-                        : () =>
-                            UtilityBillService.onDynamicInputNextButtonPressed(
-                                _controller),
-                  );
-                }),
+                child: FooterButton(
+                  title: "next".tr,
+                  onPress: _controller.onDynamicInputNextButtonPressed,
+                ),
               )
             ],
           ),

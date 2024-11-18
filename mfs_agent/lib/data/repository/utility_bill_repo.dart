@@ -26,14 +26,26 @@ class UtilityBillRepo {
 
   /// Fetch Utility Bill Details
   Future<Response> fetchUtilityBillDetails(
-      {required String code, required Map<String, dynamic> fields}) async {
+      {required String notificationNumber,
+      required String billerCode,
+      required Map<String, dynamic> data,
+      required String serviceName}) async {
     String token = sharedPreferences.getString(AppConstants.TOKEN)!;
     String phoneNumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!;
 
-    var body = {"accountNumber": phoneNumber, "code": code, "fields": fields};
+    var body = {
+      "accountNumber": phoneNumber,
+      "notificationNumber": notificationNumber,
+      "billerCode": billerCode,
+      "data": data
+    };
 
-    return await apiClient.postData(AppConstants.GET_UTILITY_BILL_DETAILS, body,
+    final String uri = AppConstants.UTILITY_BILL_PREFIX +
+        serviceName +
+        AppConstants.FETCH_UTILITY_BILL_DETAILS;
+
+    return await apiClient.postData(uri, body,
         headers: {"msisdn": phoneNumber, "Authorization": "Bearer $token"});
   }
 }

@@ -223,7 +223,7 @@ class CustomerOnboardingController extends GetxController
 
   /// Function to Submit Customer KYC Registration.
   ///
-  /// returns [http.StreamedResponse]
+  /// returns [bool]
   Future<bool> submitCustomerKycReg() async {
     _isLoading = true;
     update();
