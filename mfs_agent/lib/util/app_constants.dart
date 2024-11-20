@@ -169,7 +169,8 @@ class AppConstants {
 
   // _____ Utility Bill Payment Apis: Start _____
   static const String UTILITY_BILL_PREFIX = "/api";
-  static const String GET_UTILITY_LIST_PAYLOAD = "/get-utility-payload";
+  static const String GET_UTILITY_LIST_PAYLOAD =
+      "/api/utility/v1/partners-with-config";
   static const String FETCH_UTILITY_BILL_DETAILS = "/v1/fetch-bill";
   static const String SUBMIT_UTILITY_PAYMENT = "/v1/pay-bill";
 
@@ -212,7 +213,7 @@ class AppConstants {
   static const String REBPostpaidReceipt = "/rebpo_details?transactionId=";
   static const String StatementReceipt = "/receipt_get_details";
   static const String EKPAY_BILL = "/ekpay_bill";
-  static const String EKPAY_PAYMENT = "/ekpay_payment";
+  static const String EKPAY_PAYMENT = "/api/utility/v1/ekpay_payment";
   static const String GETFEESANDCHARGES =
       "/GetFeesAndChargesWithCommissionDetail";
   static const String GET_FEES_AND_COMMISSION = "/get-fee-and-commision";

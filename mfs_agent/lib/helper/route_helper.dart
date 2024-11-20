@@ -66,6 +66,7 @@ import 'package:agentapp/view/screens/transactions/trns_utility_bills/trns_utili
 import 'package:agentapp/view/screens/transactions/trns_utility_bills/trns_utility_bill_dynamic_input_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_utility_bills/trns_utility_bill_input_amounts_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_utility_bills/trns_utility_bill_list_screen.dart';
+import 'package:agentapp/view/screens/transactions/trns_utility_bills/trns_utility_bill_submit_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_waadaa_insure_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_waadaa_insure_web_view_screen.dart';
 import 'package:get/get.dart';
@@ -181,6 +182,9 @@ class RouteHelper {
 
   static const String _trnsUtilityBillConfirmScreen =
       '/trns_utility_bill_confirm_screen';
+
+  static const String _trnsUtilityBillSubmitScreen =
+      '/trns_utility_bill_submit_screen';
 
   /// _____ Utility Bill Payment: End _____
 
@@ -362,14 +366,17 @@ class RouteHelper {
   static String getTrnsUtilityBillListScreen(int type) =>
       "$_trnsUtilityBillListScreen?type=${type}";
 
-  static String getTrnsUtilityBillDynamicInputScreen(int type) =>
-      "$_trnsUtilityBillDynamicInputScreen?type=${type}";
+  static String getTrnsUtilityBillDynamicInputScreen() =>
+      "$_trnsUtilityBillDynamicInputScreen";
 
-  static String getTrnsUtilityBillInputAmountsScreen(int type) =>
-      "$_trnsUtilityBillInputAmountsScreen?type=${type}";
+  static String getTrnsUtilityBillInputAmountsScreen() =>
+      "$_trnsUtilityBillInputAmountsScreen";
 
-  static String getTrnsUtilityBillConfirmScreen(int type) =>
-      "$_trnsUtilityBillConfirmScreen?type=${type}";
+  static String getTrnsUtilityBillConfirmScreen() =>
+      "$_trnsUtilityBillConfirmScreen";
+
+  static String getTrnsUtilityBillSubmitScreen() =>
+      "$_trnsUtilityBillSubmitScreen";
 
   /// _____ Utility Bill Payment: End _____
 
@@ -676,6 +683,10 @@ class RouteHelper {
     GetPage(
         name: _trnsUtilityBillConfirmScreen,
         page: () => TrnsUtilityBillConfirmScreen()),
+
+    GetPage(
+        name: _trnsUtilityBillSubmitScreen,
+        page: () => TrnsUtilityBillSubmitScreen()),
 
     /// _____ Utility Bill Payment: End _____
 

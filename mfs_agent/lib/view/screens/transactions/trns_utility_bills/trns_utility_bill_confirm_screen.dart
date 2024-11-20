@@ -17,92 +17,79 @@ import 'package:get/get.dart';
 class TrnsUtilityBillConfirmScreen extends StatelessWidget
     with UtilityBillDetailsWidgetMixin {
   const TrnsUtilityBillConfirmScreen({super.key});
-
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     final UtilityBillController _controller = UtilityBillController.instance;
 
-    // Fetch the utility bill details on screen initialization
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _controller.utilityBillSummary = null;
-      _controller.fetchUtilityBillDetails();
-    });
-
     return SafeArea(
-        child: GetBuilder<UtilityBillController>(
-      initState: (_) async {},
-      builder: (_controller) {
-        return Scaffold(
-          appBar: CustomAppBar(
-              title: UtilityBillService.getAppBarTitle(
-                  type: _controller.serviceType)),
-          body: Padding(
-            padding: EdgeInsets.only(
-                left: AppLeftPadding,
-                right: AppRightPadding,
-                top: AppTopPadding),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                getHeaderInfo(
-                    title: _controller.selectedUtilityCompany.billerName,
-                    imageUrl: _controller.selectedUtilityCompany.logo),
-                SpaceVerticalMedium(),
-                SingleChildScrollView(
-                  physics: BouncingScrollPhysics(),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        UtilityBillService.getUtilityBillInfoTitle(
-                            type: _controller.serviceType),
-                        style: RichTextNormaStyle,
-                      ),
-                      SpaceVerticalMedium(),
-                      horizontalLine(),
-                      SpaceVerticalMedium(),
-                      Obx(() {
-                        if (_controller.isLoading.value)
-                          return Center(child: CircularProgressIndicator());
-                        else if (_controller.utilityBillSummary?.data == null)
-                          return Center(
-                              child: Text("data_not_found".tr.toUpperCase()));
+        child: Scaffold(
+            appBar: CustomAppBar(
+                title: UtilityBillService.getAppBarTitle(
+                    type: _controller.serviceType)),
+            body: Padding(
+              padding: EdgeInsets.only(
+                  left: AppLeftPadding,
+                  right: AppRightPadding,
+                  top: AppTopPadding),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  getHeaderInfo(
+                      title: _controller.selectedUtilityCompany.billerName,
+                      imageUrl: _controller.selectedUtilityCompany.logo),
+                  SpaceVerticalMedium(),
+                  SingleChildScrollView(
+                    physics: BouncingScrollPhysics(),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          UtilityBillService.getUtilityBillInfoTitle(
+                              type: _controller.serviceType),
+                          style: RichTextNormaStyle,
+                        ),
+                        SpaceVerticalMedium(),
+                        horizontalLine(),
+                        SpaceVerticalMedium(),
+                        Obx(() {
+                          if (_controller.isLoading.value)
+                            return Container(
+                              height: MediaQuery.of(context).size.height * 0.5,
+                              child: Center(child: CircularProgressIndicator()),
+                            );
 
-                        return getUtilityBillInfo(_controller);
-                      }),
-                    ],
-                  ),
-                )
-              ],
+                          return getUtilityBillInfo(_controller);
+                        }),
+                      ],
+                    ),
+                  )
+                ],
+              ),
             ),
-          ),
-          bottomNavigationBar: BottomWidget(
-            children: [
-              Padding(
-                padding: EdgeInsets.only(
-                    bottom: SizeConfig.screenHeight! * FooterTextPadding),
-                child: Obx(() {
-                  if (_controller.isButtonLoading.value)
-                    return Center(child: CircularProgressIndicator());
-                  else
-                    return FooterButton(
-                      title:
-                          UtilityBillService.getConfirmScreenFooterButtonText(
-                              type: _controller.serviceType,
-                              shouldGoToInputAmountsScreen:
-                                  _controller.selectedUtilityCompany.customAmt),
-                      onPress: _controller.isButtonLoading.value
-                          ? null
-                          : () => UtilityBillService
-                              .onUtilityBillInfoNextButtonPressed(_controller),
-                    );
-                }),
-              )
-            ],
-          ),
-        );
-      },
-    ));
+            bottomNavigationBar: BottomWidget(
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(
+                      bottom: SizeConfig.screenHeight! * FooterTextPadding),
+                  child: Obx(() {
+                    return _controller.isButtonLoading.value
+                        ? Center(child: CircularProgressIndicator())
+                        : FooterButton(
+                            title: UtilityBillService
+                                .getConfirmScreenFooterButtonText(
+                                    type: _controller.serviceType,
+                                    shouldGoToInputAmountsScreen: _controller
+                                        .selectedUtilityCompany.customAmt),
+                            onPress: _controller.isButtonLoading.value
+                                ? null
+                                : () => UtilityBillService
+                                    .onUtilityBillInfoNextButtonPressed(
+                                        _controller),
+                          );
+                  }),
+                ),
+              ],
+            )));
   }
 }

@@ -62,7 +62,7 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
     return SafeArea(
         child: GetBuilder<UtilityBillController>(
       initState: (_) async {
-        UtilityBillController _controller = Get.find<UtilityBillController>();
+        UtilityBillController _controller = UtilityBillController.instance;
         _controller.selectedUtilityCompany.payload
             .sort((a, b) => a.sequence.compareTo(b.sequence));
 
@@ -72,7 +72,9 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
       },
       builder: (_controller) {
         return Scaffold(
-          appBar: CustomAppBar(title: UtilityBillService.getAppBarTitle(type: _controller.serviceType)),
+          appBar: CustomAppBar(
+              title: UtilityBillService.getAppBarTitle(
+                  type: _controller.serviceType)),
           body: Padding(
             padding: EdgeInsets.only(
                 left: AppLeftPadding,
@@ -105,10 +107,14 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
                 padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight! * FooterTextPadding,
                 ),
-                child: FooterButton(
-                  title: "next".tr,
-                  onPress: _controller.onDynamicInputNextButtonPressed,
-                ),
+                child: Obx(() {
+                  return _controller.isButtonLoading.value
+                      ? Center(child: CircularProgressIndicator())
+                      : FooterButton(
+                          title: "next".tr,
+                          onPress: _controller.onDynamicInputNextButtonPressed,
+                        );
+                }),
               )
             ],
           ),

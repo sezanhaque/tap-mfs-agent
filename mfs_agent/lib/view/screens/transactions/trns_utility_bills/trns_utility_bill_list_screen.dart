@@ -105,8 +105,7 @@ class TrnsUtilityBillListScreen extends StatelessWidget
                                 _controller.selectedUtilityCompany =
                                     _utilityCompany;
                                 Get.toNamed(RouteHelper
-                                    .getTrnsUtilityBillDynamicInputScreen(
-                                        _controller.serviceType));
+                                    .getTrnsUtilityBillDynamicInputScreen());
                               },
                             ),
                           );

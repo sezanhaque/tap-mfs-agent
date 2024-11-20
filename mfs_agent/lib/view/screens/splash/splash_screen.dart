@@ -52,34 +52,43 @@ class _SplashScreenState extends State<SplashScreen>
     return Scaffold(
       key: _globalKey,
       body: Container(
-        child: Center(
-          child: Padding(
-            padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Lottie.asset(
-                ImageConstants.logo_tap_lottie,
-                fit: BoxFit.scaleDown,
-                width: 200,
-                height: 250,
-                alignment: Alignment(0, 0),
-                animate: true,
-                repeat: false,
-                controller: _controller,
-                onLoaded: (composition) {
-                  // Set the duration to the Lottie's duration and play the animation
-                  _controller.duration = composition.duration;
-                  _controller.forward();
+        child: Column(
+          children: [
+            Container(
+              height: MediaQuery.of(context).size.height * 0.95,
+              child: Center(
+                child: Padding(
+                  padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+                  child: Lottie.asset(
+                    ImageConstants.logo_tap_lottie,
+                    fit: BoxFit.scaleDown,
+                    width: 200,
+                    height: 250,
+                    alignment: Alignment(0, 0),
+                    animate: true,
+                    repeat: false,
+                    controller: _controller,
+                    onLoaded: (composition) {
+                      // Set the duration to the Lottie's duration and play the animation
+                      _controller.duration = composition.duration;
+                      _controller.forward();
 
-                  // Navigate only after the animation is done playing
-                  _controller.addStatusListener((AnimationStatus status) {
-                    if (status == AnimationStatus.completed) {
-                      _route();
-                    }
-                  });
-                },
+                      // Navigate only after the animation is done playing
+                      _controller.addStatusListener((AnimationStatus status) {
+                        if (status == AnimationStatus.completed) {
+                          _route();
+                        }
+                      });
+                    },
+                  ),
+                ),
               ),
-            ]),
-          ),
+            ),
+            Text(
+              "version".tr,
+              style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
+            )
+          ],
         ),
       ),
     );

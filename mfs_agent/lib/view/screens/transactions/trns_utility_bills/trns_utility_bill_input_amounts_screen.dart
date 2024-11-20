@@ -155,7 +155,7 @@ class TrnsUtilityBillInputAmountsScreen extends StatelessWidget
                                                 ],
                                               ),
                                               Text("current_balance".tr +
-                                                  ": ৳${_controller.walletBalance}")
+                                                  ": ৳${_controller.walletBalance.value}")
                                             ],
                                           ),
                                         ),
@@ -230,8 +230,7 @@ class TrnsUtilityBillInputAmountsScreen extends StatelessWidget
                         onPress: _controller.isButtonLoading.value
                             ? null
                             : () =>
-                                UtilityBillService.onInputScreenToSubmitScreen(
-                                    type: _controller.serviceType),
+                                UtilityBillService.onInputScreenToSubmitScreen(),
                       );
                   }),
                 )

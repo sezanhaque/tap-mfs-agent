@@ -183,7 +183,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
                       child: Row(
                         children: [
                           Text(
-                            "Close",
+                            "close".tr,
                             style: TextStyle(color: PrimaryColor),
                           ),
                           Icon(
