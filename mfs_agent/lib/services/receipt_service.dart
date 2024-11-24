@@ -1,3 +1,5 @@
+import 'package:agentapp/view/screens/transactions/trns_helper.dart';
+
 /// Receipt Service enum to maintain which receipt services have been implemented.
 enum ServiceType {
   School_Payment,
@@ -36,9 +38,9 @@ extension ParseToString on ServiceType {
 /// Receipt Service class to maintain which receipt services have been implemented.
 class ReceiptService {
   /// Map of services with enum as the key and String service code as the value.
-  /// 
+  ///
   /// This map is used to map the service code to the enum key.
-  /// 
+  ///
   /// The service code is used to identify the service in the receipt.
   static final Map<ServiceType, String> _services = {
     ServiceType.School_Payment: "School Payment",
@@ -83,4 +85,23 @@ class ReceiptService {
   static String? getServiceCode(ServiceType service) {
     return _services[service];
   }
+
+  // _____ TrnsType to ServiceType mapping: Start _____
+
+  /// Map of TrnsType to Receipt ServiceType.
+  static final Map<int, ServiceType> _trnsTypeToService = {
+    // TrnsType.Insurance.index: ServiceType.School_Payment,
+  };
+
+  /// Method to check if a TrnsType is implemented in the mapping of Receipt ServiceType.
+  static bool isTrnsTypeImplemented(int trnsType) {
+    return _trnsTypeToService.containsKey(trnsType);
+  }
+
+  /// Method to get the Receipt Service code by TrnsType.
+  static String? getServiceCodeByTrnsType(int trnsType) {
+    return getServiceCode(_trnsTypeToService[trnsType]!);
+  }
+
+  // _____ TrnsType to ServiceType mapping: End _____
 }

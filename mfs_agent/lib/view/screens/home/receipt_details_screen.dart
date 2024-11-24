@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:agentapp/controller/receipt_details_controller.dart';
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/data/repository/receipt_details_repo.dart';
@@ -16,14 +18,13 @@ import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ReceiptDetailsScreen extends StatelessWidget {
-  final GlobalKey _globalKey = GlobalKey();
 
-  String? transactionId;
-  String? transactionType;
-  String? fileName;
-  dynamic argumentData = Get.arguments;
+  late final String? transactionId;
+  late final String? transactionType;
+  late final String? fileName;
+  late final dynamic argumentData = Get.arguments;
 
-  ScrollController _scrollController = ScrollController();
+  final ScrollController _scrollController = ScrollController();
 
   var isDownloading = false.obs;
   var isSharing = false.obs;
@@ -31,6 +32,48 @@ class ReceiptDetailsScreen extends StatelessWidget {
   // Enable or disable download & share button
   var isDownloadButtonEnabled = true.obs;
   var isShareButtonEnabled = true.obs;
+
+  /// On download button pressed, generate image and download it.
+  Future<void> _onDownloadButtonPressed(
+      {required ReceiptDetailsController controller}) async {
+    isDownloading.value = true;
+    isShareButtonEnabled.value = false;
+
+    try {
+      await ImageService.generateImageFromWidget(
+          context: Get.context!,
+          fileName: fileName!,
+          widget: _receiptImageWidget(Get.context!, controller),
+          option: RECEIPT_DOWNLOAD_OPTION.DOWNLOAD.index,
+          scrollController: _scrollController);
+    } catch (e) {
+      log("Error in downloading image: $e");
+    } finally {
+      isDownloading.value = false;
+      isShareButtonEnabled.value = true;
+    }
+  }
+
+  /// On share button pressed, generate image and share it.
+  Future<void> _onShareButtonPressed(
+      {required ReceiptDetailsController controller}) async {
+    isSharing.value = true;
+    isDownloadButtonEnabled.value = false;
+
+    try {
+      await ImageService.generateImageFromWidget(
+          context: Get.context!,
+          fileName: fileName!,
+          widget: _receiptImageWidget(Get.context!, controller),
+          option: RECEIPT_DOWNLOAD_OPTION.SHARE.index,
+          scrollController: _scrollController);
+    } catch (e) {
+      log("Error in sharing image: $e");
+    } finally {
+      isSharing.value = false;
+      isDownloadButtonEnabled.value = true;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -104,27 +147,9 @@ class ReceiptDetailsScreen extends StatelessWidget {
                                       loadingLabel: 'downloading'.tr,
                                       isLoading: isDownloading,
                                       isEnabled: isDownloadButtonEnabled,
-                                      onPressed: () async {
-                                        isDownloading.value = true;
-                                        isShareButtonEnabled.value = false;
-
-                                        try {
-                                          await ImageService
-                                              .generateImageFromWidget(
-                                                  context: context,
-                                                  fileName: fileName!,
-                                                  widget: _receiptImageWidget(
-                                                      context, controller),
-                                                  option:
-                                                      RECEIPT_DOWNLOAD_OPTION
-                                                          .DOWNLOAD.index,
-                                                  scrollController:
-                                                      _scrollController);
-                                        } finally {
-                                          isDownloading.value = false;
-                                          isShareButtonEnabled.value = true;
-                                        }
-                                      },
+                                      onPressed: () async =>
+                                          await _onDownloadButtonPressed(
+                                              controller: controller),
                                     ),
                                   ),
                                 ),
@@ -144,27 +169,9 @@ class ReceiptDetailsScreen extends StatelessWidget {
                                       loadingLabel: 'sharing'.tr,
                                       isLoading: isSharing,
                                       isEnabled: isShareButtonEnabled,
-                                      onPressed: () async {
-                                        isSharing.value = true;
-                                        isDownloadButtonEnabled.value = false;
-
-                                        try {
-                                          await ImageService
-                                              .generateImageFromWidget(
-                                                  context: context,
-                                                  fileName: fileName!,
-                                                  widget: _receiptImageWidget(
-                                                      context, controller),
-                                                  option:
-                                                      RECEIPT_DOWNLOAD_OPTION
-                                                          .SHARE.index,
-                                                  scrollController:
-                                                      _scrollController);
-                                        } finally {
-                                          isSharing.value = false;
-                                          isDownloadButtonEnabled.value = true;
-                                        }
-                                      },
+                                      onPressed: () async =>
+                                          await _onShareButtonPressed(
+                                              controller: controller),
                                     ),
                                   ),
                                 ),

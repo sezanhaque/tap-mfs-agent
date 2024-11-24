@@ -20,6 +20,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// This is the screen that displays the list of utility bills.
 class TrnsUtilityBillListScreen extends StatelessWidget
     with UtilityBillWidgetMixin {
+      final UtilityBillService _utilityBillService = UtilityBillService();
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -42,7 +43,7 @@ class TrnsUtilityBillListScreen extends StatelessWidget
         },
         builder: (_controller) => Scaffold(
           appBar: CustomAppBar(
-              title: UtilityBillService.getAppBarTitle(
+              title: _utilityBillService.getAppBarTitle(
                   type: _controller.serviceType)),
           body: Padding(
             padding: EdgeInsets.only(
@@ -54,7 +55,7 @@ class TrnsUtilityBillListScreen extends StatelessWidget
               children: [
                 searchBar(_controller),
                 HeaderUnderlined(
-                    title: UtilityBillService.getHeaderName(
+                    title: _utilityBillService.getHeaderName(
                         type: _controller.serviceType),
                     textColor: COLOR_INPUT_TEXT),
                 SpaceVerticalMedium(),

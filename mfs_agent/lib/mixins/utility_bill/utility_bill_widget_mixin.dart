@@ -1,24 +1,20 @@
 import 'package:agentapp/controller/utility_bill_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
-import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/models/fees_and_charges_model.dart';
 import 'package:agentapp/models/utility_bill/utility_bill_info_model.dart';
-import 'package:agentapp/services/receipt_service.dart';
 import 'package:agentapp/services/utility_bill_service.dart';
-import 'package:agentapp/util/date_time_util.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
-import 'package:agentapp/view/commonComponents/custom_download_button.dart';
 import 'package:agentapp/view/commonComponents/header_underlined.dart';
-import 'package:agentapp/view/commonComponents/info_cell.dart';
 import 'package:agentapp/view/commonComponents/shadowed_text_field.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
+
+final UtilityBillService _utilityBillService = UtilityBillService();
 
 /// Mixin for Utility Bill Widgets to inherit from.
 ///
@@ -38,7 +34,7 @@ mixin UtilityBillWidgetMixin {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           HeaderUnderlined(
-              title: UtilityBillService.getSearchBarHeaderName(
+              title: _utilityBillService.getSearchBarHeaderName(
                   type: _controller.serviceType),
               textColor: COLOR_INPUT_TEXT),
           SpaceVerticalMedium(),
@@ -51,7 +47,7 @@ mixin UtilityBillWidgetMixin {
                 FilteringTextInputFormatter.allow(RegExp(r'^[a-zA-Z ]+$')),
               ],
               autofocus: false,
-              hintText: UtilityBillService.getSearchBarHintText(
+              hintText: _utilityBillService.getSearchBarHintText(
                   type: _controller.serviceType),
               onChange: (text) {
                 _controller.filterUtilityBillList();
@@ -102,7 +98,7 @@ mixin UtilityBillDetailsWidgetMixin {
   /// Widget for Utility Bill Details Summary Info.
   ///
   /// It will generate a list of billing info based on the payload of the Utility Bill Summary.
-  Widget getUtilityBillInfo(UtilityBillController _controller) {
+  Widget getUtilityBillInfo(UtilityBillInfoModel utilityBillSummary) {
     return Column(children: [
       CardWrap(
         cardWidth: double.maxFinite,
@@ -111,7 +107,7 @@ mixin UtilityBillDetailsWidgetMixin {
           padding: const EdgeInsets.all(15.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: _controller.utilityBillSummary!.data!.payload
+            children: utilityBillSummary.data!.payload
                 .map<Widget>((UtilityBillInfoPayload item) =>
                     billingInfoList(label: item.label!, value: item.value!))
                 .toList(),
@@ -145,7 +141,7 @@ mixin UtilityBillDetailsWidgetMixin {
                         fontWeight: FontWeight.bold, color: Colors.black)),
                 TextSpan(
                     text:
-                        "৳ ${_controller.utilityBillSummary!.data!.billAmount}",
+                        "৳ ${utilityBillSummary.data!.billAmount}",
                     style: TextStyle(
                         fontWeight: FontWeight.bold, color: ErrorColor)),
               ],

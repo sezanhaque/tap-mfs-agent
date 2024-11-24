@@ -16,7 +16,9 @@ class UtilityBillInfoModel {
       statusCode: json["statusCode"] ?? "",
       message: json["message"] ?? "",
       trxRefNo: json["trxRefNo"],
-      data: json["data"] == null ? null : UtilityBillInfoData.fromJson(json["data"]),
+      data: json["data"] == null
+          ? null
+          : UtilityBillInfoData.fromJson(json["data"]),
     );
   }
 
@@ -33,12 +35,14 @@ class UtilityBillInfoData {
     required this.title,
     required this.minBillAmount,
     required this.billAmount,
+    required this.headerPayload,
     required this.payload,
   });
 
   final String? title;
   final int? minBillAmount;
   final int? billAmount;
+  final List<UtilityBillInfoPayload> headerPayload;
   final List<UtilityBillInfoPayload> payload;
 
   factory UtilityBillInfoData.fromJson(Map<String, dynamic> json) {
@@ -46,6 +50,10 @@ class UtilityBillInfoData {
       title: json["title"],
       minBillAmount: json["minBillAmount"],
       billAmount: json["billAmount"],
+      headerPayload: json["headerPayload"] == null
+          ? []
+          : List<UtilityBillInfoPayload>.from(json["headerPayload"]!
+              .map((x) => UtilityBillInfoPayload.fromJson(x))),
       payload: json["payload"] == null
           ? []
           : List<UtilityBillInfoPayload>.from(
@@ -57,6 +65,7 @@ class UtilityBillInfoData {
         "title": title,
         "minBillAmount": minBillAmount,
         "billAmount": billAmount,
+        "headerPayload": headerPayload.map((x) => x.toJson()).toList(),
         "payload": payload.map((x) => x.toJson()).toList(),
       };
 }
@@ -66,7 +75,7 @@ class UtilityBillInfoPayload {
     required this.sl,
     required this.label,
     required this.value,
-    required this.key,
+    this.key,
   });
 
   final int? sl;

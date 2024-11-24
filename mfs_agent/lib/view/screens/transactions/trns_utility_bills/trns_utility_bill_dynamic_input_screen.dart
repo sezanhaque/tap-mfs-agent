@@ -22,6 +22,7 @@ import 'package:get/get.dart';
 /// Finally, we display the dynamic form using the [UtilityBillDynamicForm] widget.
 class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
   TrnsUtilityBillDynamicInputScreen();
+  final UtilityBillService _utilityBillService = UtilityBillService();
 
   /// This function is used to create the title bar of the screen with the biller name and logo.
   ///
@@ -73,7 +74,7 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
       builder: (_controller) {
         return Scaffold(
           appBar: CustomAppBar(
-              title: UtilityBillService.getAppBarTitle(
+              title: _utilityBillService.getAppBarTitle(
                   type: _controller.serviceType)),
           body: Padding(
             padding: EdgeInsets.only(

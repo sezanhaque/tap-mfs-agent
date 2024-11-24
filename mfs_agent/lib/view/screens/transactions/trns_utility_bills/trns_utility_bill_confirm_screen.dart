@@ -16,16 +16,19 @@ import 'package:get/get.dart';
 /// If the user confirms, then it goes to the submit screen.
 class TrnsUtilityBillConfirmScreen extends StatelessWidget
     with UtilityBillDetailsWidgetMixin {
-  const TrnsUtilityBillConfirmScreen({super.key});
+  TrnsUtilityBillConfirmScreen({Key? key}) : super(key: key);
+
+  final UtilityBillController _controller = UtilityBillController.instance;
+  final UtilityBillService _utilityBillService = UtilityBillService();
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    final UtilityBillController _controller = UtilityBillController.instance;
 
     return SafeArea(
         child: Scaffold(
             appBar: CustomAppBar(
-                title: UtilityBillService.getAppBarTitle(
+                title: _utilityBillService.getAppBarTitle(
                     type: _controller.serviceType)),
             body: Padding(
               padding: EdgeInsets.only(
@@ -45,7 +48,7 @@ class TrnsUtilityBillConfirmScreen extends StatelessWidget
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          UtilityBillService.getUtilityBillInfoTitle(
+                          _utilityBillService.getUtilityBillInfoTitle(
                               type: _controller.serviceType),
                           style: RichTextNormaStyle,
                         ),
@@ -59,7 +62,8 @@ class TrnsUtilityBillConfirmScreen extends StatelessWidget
                               child: Center(child: CircularProgressIndicator()),
                             );
 
-                          return getUtilityBillInfo(_controller);
+                          return getUtilityBillInfo(
+                              _controller.utilityBillSummary!);
                         }),
                       ],
                     ),
@@ -76,14 +80,14 @@ class TrnsUtilityBillConfirmScreen extends StatelessWidget
                     return _controller.isButtonLoading.value
                         ? Center(child: CircularProgressIndicator())
                         : FooterButton(
-                            title: UtilityBillService
+                            title: _utilityBillService
                                 .getConfirmScreenFooterButtonText(
                                     type: _controller.serviceType,
                                     shouldGoToInputAmountsScreen: _controller
                                         .selectedUtilityCompany.customAmt),
                             onPress: _controller.isButtonLoading.value
                                 ? null
-                                : () => UtilityBillService
+                                : () => _utilityBillService
                                     .onUtilityBillInfoNextButtonPressed(
                                         _controller),
                           );

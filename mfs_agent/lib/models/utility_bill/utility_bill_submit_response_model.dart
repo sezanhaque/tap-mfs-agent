@@ -1,3 +1,5 @@
+import 'package:agentapp/util/date_time_util.dart';
+
 class UtilityBillSubmitResponseModel {
   UtilityBillSubmitResponseModel({
     required this.statusCode,
@@ -30,22 +32,26 @@ class UtilityBillSubmitResponseModel {
 
 class Data {
   Data({
-    required this.coreTxId,
+    required this.coreTxCode,
     required this.txDatetime,
   });
 
-  final String? coreTxId;
-  final DateTime? txDatetime;
+  final String? coreTxCode;
+  final String? txDatetime;
 
   factory Data.fromJson(Map<String, dynamic> json) {
+    // final DateTime parsedDate = DateTime.parse(json["txDatetime"]);
+    // final String formattedDate =
+    //     DateTimeUtil.formatDateToString(parsedDate, DateTimeUtil.DATE_FORMAT_1);
+
     return Data(
-      coreTxId: json["coreTxId"],
-      txDatetime: DateTime.tryParse(json["txDatetime"] ?? ""),
+      coreTxCode: json["coreTxCode"],
+      txDatetime: json["txDatetime"],
     );
   }
 
   Map<String, dynamic> toJson() => {
-        "coreTxId": coreTxId,
-        "txDatetime": txDatetime?.toIso8601String(),
+        "coreTxCode": coreTxCode,
+        "txDatetime": txDatetime,
       };
 }

@@ -1,13 +1,12 @@
 import 'package:agentapp/controller/utility_bill_controller.dart';
 import 'package:agentapp/controller/utility_bill_dynamic_form_controller.dart';
-import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
+import 'package:agentapp/models/utility_bill/utility_bill_info_model.dart';
 import 'package:agentapp/models/utility_bill/utility_bill_success_payload_model.dart';
 import 'package:agentapp/services/receipt_service.dart';
-import 'package:agentapp/util/date_time_util.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
@@ -47,7 +46,7 @@ class UtilityBillService {
   }
 
   /// Method to get the app bar title based on the transaction type.
-  static String getAppBarTitle(
+  String getAppBarTitle(
       {required int type, String overWriteTitle = "utility_bill"}) {
     if (type == TrnsType.Insurance.index) return "insurance_payment".tr;
 
@@ -55,7 +54,7 @@ class UtilityBillService {
   }
 
   /// Method to get the search bar header name based on the transaction type.
-  static String getSearchBarHeaderName(
+  String getSearchBarHeaderName(
       {required int type, String overWriteName = "utility_bill"}) {
     if (type == TrnsType.Insurance.index)
       return "search_insurance_company_name".tr;
@@ -64,8 +63,7 @@ class UtilityBillService {
   }
 
   /// Method to get search bar hint text based on the transaction type.
-  static String getSearchBarHintText(
-      {required int type, String overWriteName = ""}) {
+  String getSearchBarHintText({required int type, String overWriteName = ""}) {
     if (type == TrnsType.Insurance.index)
       return "insurance_company_name_hint".tr;
 
@@ -73,45 +71,21 @@ class UtilityBillService {
   }
 
   /// Method to get header name based on the transaction type.
-  static String getHeaderName(
+  String getHeaderName(
       {required int type, String overWriteName = "utility_bill"}) {
     if (type == TrnsType.Insurance.index) return "all_insurance_companies".tr;
 
     return overWriteName.tr;
   }
 
-  /// Method to navigate from the utility bill dynamic input screen to
-  /// - the amount input screen if the custom amount is true.
-  /// - the confirm screen if the custom amount is not true.
-  static void onDynamicInputNextButtonPressed(
-      UtilityBillController _controller) {
-    if (UtilityBillDynamicFormController.instance.formKey.currentState!
-        .validate()) {
-      FocusManager.instance.primaryFocus?.unfocus();
-      // Get.toNamed(RouteHelper.getTrnsUtilityBillInputAmountsScreen(
-      //     int.parse(Get.parameters['type']!)));
-
-      /// If the custom amount is true, then navigate to the amount input screen.
-      if (_controller.selectedUtilityCompany.customAmt) {
-        /// Reset the input amount controller.
-        _controller.inputAmountController.text = "";
-
-        Get.toNamed(RouteHelper.getTrnsUtilityBillInputAmountsScreen());
-      } else {
-        /// If the custom amount is not true, then navigate to the confirm screen.
-        Get.toNamed(RouteHelper.getTrnsUtilityBillConfirmScreen());
-      }
-    }
-  }
-
   /// Method to get the service name for requesting the api based on the transaction type.
-  static String? getServiceNameForRequestApi({required int type}) {
+  String? getServiceNameForRequestApi({required int type}) {
     if (type == TrnsType.Insurance.index) return "/insurance";
     return null;
   }
 
   /// Method to get the utility bill information title.
-  static String getUtilityBillInfoTitle(
+  String getUtilityBillInfoTitle(
       {required int type, String overWriteTitle = "billing_information"}) {
     if (type == TrnsType.Insurance.index) return "billing_information".tr;
 
@@ -123,7 +97,7 @@ class UtilityBillService {
   /// If the shouldGoToInputAmountsScreen is true, then the button text will be "next".
   ///
   /// We will decide this from customAmt value of the selected utility company.
-  static String getConfirmScreenFooterButtonText(
+  String getConfirmScreenFooterButtonText(
       {required int type,
       required bool shouldGoToInputAmountsScreen,
       String overWriteTitle = "pay_bill"}) {
@@ -138,7 +112,7 @@ class UtilityBillService {
   }
 
   /// Method to get the input amounts footer button text.
-  static String getInputAmountsFooterButtonText(
+  String getInputAmountsFooterButtonText(
       {required int type, String overWriteTitle = "pay_bill"}) {
     if (type == TrnsType.Insurance.index) return "pay_bill".tr;
 
@@ -146,7 +120,7 @@ class UtilityBillService {
   }
 
   /// on utility bill info next button pressed
-  static Future<void> onUtilityBillInfoNextButtonPressed(
+  Future<void> onUtilityBillInfoNextButtonPressed(
       UtilityBillController _controller) async {
     /// If the custom amount is true, then navigate to the amount input screen.
     if (_controller.selectedUtilityCompany.customAmt) {
@@ -154,16 +128,18 @@ class UtilityBillService {
       _controller.inputAmountController.text = "";
       _controller.isPinValid.value = false;
 
-      Get.toNamed(RouteHelper.getTrnsUtilityBillInputAmountsScreen());
+      await _controller.fetchWalletBalance().then((bool success) {
+        if (success)
+          Get.toNamed(RouteHelper.getTrnsUtilityBillInputAmountsScreen());
+      });
     } else {
       /// If the custom amount is not true, then navigate to the Submit screen.
       _controller.sufficientBalanceCheck();
-      // Get.toNamed(RouteHelper.getTrnsSubmitScreen(_controller.serviceType));
     }
   }
 
   /// Method to get the input amounts based on the transaction type.
-  static List<int> getInputAmounts({
+  List<int> getInputAmounts({
     required int type,
   }) {
     if (type == TrnsType.DESCOPrePaid.index)
@@ -173,18 +149,18 @@ class UtilityBillService {
   }
 
   /// Method to shift the cursor to the left of the text controller.
-  static void shiftCursorToLeft(TextEditingController textController) {
+  shiftCursorToLeft(TextEditingController textController) {
     textController.selection = TextSelection.fromPosition(
         TextPosition(offset: textController.text.length));
   }
 
   /// Method to go to the submit screen from the input amount screen.
-  static void onInputScreenToSubmitScreen() {
-    Get.toNamed(RouteHelper.getTrnsUtilityBillInputAmountsScreen());
+  void onInputScreenToSubmitScreen(UtilityBillController _controller) {
+    _controller.sufficientBalanceCheck();
   }
 
   /// Method to show message dialog.
-  static void getProcessingDialog({String message = "processing"}) {
+  void getProcessingDialog({String message = "processing"}) {
     Get.dialog(
         PopScope(
           canPop: false,
@@ -220,7 +196,7 @@ class UtilityBillService {
   }
 
   /// Show error dialog message
-  static void showErrorDialogMessage(
+  void showErrorDialogMessage(
       {String? message,
       bool isError = true,
       Function? footerWidgetOnTap,
@@ -274,33 +250,32 @@ class UtilityBillService {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "To: ${controller.selectedUtilityCompany.billerName}",
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_SMALL,
-                      color: PrimaryColor),
-                ),
-                Text(
-                  "Biller Number: ",
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                ),
+                ...controller.utilityBillSummary!.data!.headerPayload
+                    .map((UtilityBillInfoPayload item) {
+                  return Text(
+                    "${item.label}: ${item.value}",
+                    style: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                        color: item.sl == 1 ? PrimaryColor : Colors.black),
+                  );
+                }),
               ],
             ),
           ),
         ),
 
         /// Download Receipt Button
-        // TODO: Add Condition to render this button only when this is enable for the selected utility company.
-        payload != null
+        ReceiptService.isTrnsTypeImplemented(controller.serviceType)
             ? CustomDownloadButton(
                 text: 'download_receipt'.tr.toUpperCase(),
                 onPressed: () {
                   Get.toNamed(RouteHelper.getReceiptDetailsRoute(),
                       arguments: [
-                        {"transactionId": payload.trxRefNo},
+                        {"transactionId": payload?.trxRefNo},
                         {
-                          "transactionType": ReceiptService.getServiceCode(
-                              ServiceType.School_Payment)
+                          "transactionType":
+                              ReceiptService.getServiceCodeByTrnsType(
+                                  controller.serviceType)
                         }
                       ],
                       preventDuplicates: false);
@@ -324,11 +299,7 @@ class UtilityBillService {
                     text: "${payload.trxRefNo}",
                     enableCopy: true),
                 SpaceHorizontalMedium(),
-                InfoCell(
-                    title: "date".tr,
-                    text: DateTimeUtil.getCurrentDateTime(
-                        date: DateTime.now(),
-                        format: DateTimeUtil.DATE_TIME_FORMAT_1)),
+                InfoCell(title: "date".tr, text: payload.txDatetime),
               ],
             )
           : SizedBox.shrink(),

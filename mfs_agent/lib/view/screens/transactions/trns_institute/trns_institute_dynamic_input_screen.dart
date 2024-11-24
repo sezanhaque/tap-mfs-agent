@@ -99,15 +99,9 @@ class TrnsInstituteDynamicInputScreen extends StatelessWidget {
                   titleBarUnderline(controller),
                   SpaceVerticalMedium(),
                   Expanded(
-                    child: Obx(() {
-                      if (controller.isLoading.value) {
-                        return Center(child: CircularProgressIndicator());
-                      } else if (controller.fieldList.isEmpty) {
-                        return Center(child: Text("data_not_found".tr));
-                      } else {
-                        return DynamicForm(controller: controller);
-                      }
-                    }),
+                    child: controller.fieldList.isEmpty
+                        ? Center(child: Text("data_not_found".tr))
+                        : DynamicForm(controller: controller),
                   ),
                 ],
               ),
@@ -118,9 +112,11 @@ class TrnsInstituteDynamicInputScreen extends StatelessWidget {
                   padding: EdgeInsets.only(
                       bottom: SizeConfig.screenHeight! * FooterTextPadding),
                   child: Obx(() {
+                    if (controller.isLoading.value)
+                      return Center(child: CircularProgressIndicator());
                     return FooterButton(
                       title: 'next'.tr,
-                      onPress: controller.isLoading.value ? null : onNextTap,
+                      onPress: onNextTap,
                     );
                   }),
                 ),

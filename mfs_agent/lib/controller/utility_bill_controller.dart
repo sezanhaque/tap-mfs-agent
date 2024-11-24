@@ -4,7 +4,6 @@ import 'dart:developer';
 import 'package:agentapp/controller/utility_bill_dynamic_form_controller.dart';
 import 'package:agentapp/data/repository/utility_bill_repo.dart';
 import 'package:agentapp/helper/app_utlis.dart';
-import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
@@ -16,9 +15,7 @@ import 'package:agentapp/models/utility_bill/utility_bill_success_payload_model.
 import 'package:agentapp/services/receipt_service.dart';
 import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:agentapp/util/app_constants.dart';
-import 'package:agentapp/util/dimensions.dart';
-import 'package:agentapp/view/commonComponents/card.dart';
-import 'package:agentapp/view/commonComponents/custom_dialog.dart';
+import 'package:agentapp/util/date_time_util.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/material.dart';
@@ -44,7 +41,7 @@ class UtilityBillController extends GetxController {
   static UtilityBillController get instance =>
       Get.find<UtilityBillController>();
 
-  UtilityBillService _utilityBillService = UtilityBillService();
+  final UtilityBillService _utilityBillService = UtilityBillService();
 
   /// _____ Utility Bill List Screen: Start _____
 
@@ -172,11 +169,11 @@ class UtilityBillController extends GetxController {
         utilityPayloadData.addAll(utilityBillInfo!.data);
       } else if (response.statusCode != 406 && response.statusCode != 409) {
         log("Error fetching utility bills");
-        UtilityBillService.showErrorDialogMessage(
+        _utilityBillService.showErrorDialogMessage(
             message: getResponseMessage(response));
       }
     } catch (e) {
-      UtilityBillService.showErrorDialogMessage();
+      _utilityBillService.showErrorDialogMessage();
     } finally {
       isLoading.value = false;
     }
@@ -240,7 +237,7 @@ class UtilityBillController extends GetxController {
           notificationNumber: notificationNumber,
           billerCode: selectedUtilityCompany.billerCode,
           data: dynamicInputFieldValues,
-          serviceName: UtilityBillService.getServiceNameForRequestApi(
+          serviceName: _utilityBillService.getServiceNameForRequestApi(
               type: serviceType)!);
 
       if (response.statusCode == 200 &&
@@ -253,11 +250,11 @@ class UtilityBillController extends GetxController {
         Get.toNamed(RouteHelper.getTrnsUtilityBillConfirmScreen());
       } else if (response.statusCode != 406 && response.statusCode != 409) {
         log("Error fetching utility bills details");
-        UtilityBillService.showErrorDialogMessage(
+        _utilityBillService.showErrorDialogMessage(
             message: getResponseMessage(response));
       }
     } catch (e) {
-      UtilityBillService.showErrorDialogMessage();
+      _utilityBillService.showErrorDialogMessage();
     } finally {
       isButtonLoading.value = false;
     }
@@ -288,11 +285,11 @@ class UtilityBillController extends GetxController {
         }
       } else if (response.statusCode != 406 && response.statusCode != 409) {
         log("Error fetching fees and charges");
-        UtilityBillService.showErrorDialogMessage(
+        _utilityBillService.showErrorDialogMessage(
             message: getResponseMessage(response));
       }
     } catch (e) {
-      UtilityBillService.showErrorDialogMessage();
+      _utilityBillService.showErrorDialogMessage();
     } finally {
       isButtonLoading.value = false;
     }
@@ -315,18 +312,24 @@ class UtilityBillController extends GetxController {
   Future<void> submitUtilityBill(
       {required TextEditingController pinCodeController}) async {
     try {
-      UtilityBillService.getProcessingDialog();
+      _utilityBillService.getProcessingDialog();
+
+      late String trxAmount;
+      if (selectedUtilityCompany.customAmt)
+        trxAmount = inputAmountController.text;
+      else
+        trxAmount = utilityBillSummary!.data!.billAmount.toString();
 
       Map<String, dynamic> data = {
         "trxRefNo": utilityBillSummary!.trxRefNo,
         "isCustomAmount": selectedUtilityCompany.customAmt,
-        "trxAmount": utilityBillSummary!.data!.billAmount,
+        "trxAmount": trxAmount,
         "serviceCharge": feesAndCharges!.ChargeAmount,
         "pin": base64.encode(utf8.encode(pinCodeController.text))
       };
 
       Response response = await _utilityBillRepo.submitUtilityBill(
-          serviceName: UtilityBillService.getServiceNameForRequestApi(
+          serviceName: _utilityBillService.getServiceNameForRequestApi(
               type: serviceType)!,
           billerCode: selectedUtilityCompany.billerCode,
           data: data);
@@ -344,9 +347,10 @@ class UtilityBillController extends GetxController {
             UtilityBillSubmitResponseModel.fromJson(response.body);
 
         UtilityBillSuccessPayload payload = UtilityBillSuccessPayload(
-            trxRefNo: submitResponseModel!.data!.coreTxId!,
-            charge: feesAndCharges!.ChargeAmount!,
-            message: submitResponseModel!.message!);
+            message: submitResponseModel!.message!,
+            trxRefNo: submitResponseModel!.data!.coreTxCode!,
+            txDatetime: submitResponseModel!.data!.txDatetime!,
+            charge: feesAndCharges!.ChargeAmount!);
 
         _utilityBillService.getSuccessDialog(
             controller: this, payload: payload);
@@ -354,21 +358,22 @@ class UtilityBillController extends GetxController {
         print(submitResponseModel!.trxRefNo);
       } else if (response.statusCode != 406 && response.statusCode != 409) {
         log("Error submitting utility bill");
-        UtilityBillService.showErrorDialogMessage(
+        _utilityBillService.showErrorDialogMessage(
             message: getResponseMessage(response));
       }
     } catch (e) {
-      UtilityBillService.showErrorDialogMessage();
+      _utilityBillService.showErrorDialogMessage();
     } finally {
       pinCodeController.clear();
       isPinValid.value = false;
+      update();
     }
   }
 
   /// Fetch wallet balance
-  Future<void> fetchWalletBalance() async {
+  Future<bool> fetchWalletBalance() async {
     try {
-      isLoading.value = true;
+      isButtonLoading.value = true;
 
       Response response = await _utilityBillRepo.checkBalance();
 
@@ -379,6 +384,7 @@ class UtilityBillController extends GetxController {
             double.parse(response.body["currentBalance"]).toStringAsFixed(2));
 
         log("Wallet balance: ${walletBalance.value}");
+        return true;
       } else if (response.statusCode != 406 && response.statusCode != 409) {
         log("Error fetching wallet balance");
 
@@ -388,8 +394,9 @@ class UtilityBillController extends GetxController {
       }
     } catch (e) {
     } finally {
-      isLoading.value = false;
+      isButtonLoading.value = false;
     }
+    return false;
   }
 
   /// Method to navigate back to the dashboard screen.

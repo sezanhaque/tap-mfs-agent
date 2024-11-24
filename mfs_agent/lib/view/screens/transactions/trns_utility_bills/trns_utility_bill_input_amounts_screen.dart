@@ -25,6 +25,8 @@ import 'package:get/get.dart';
 class TrnsUtilityBillInputAmountsScreen extends StatelessWidget
     with UtilityBillDetailsWidgetMixin {
   late final List<int> _inputAmounts;
+  final UtilityBillController _controller = UtilityBillController.instance;
+  final UtilityBillService _utilityBillService = UtilityBillService();
 
   TrnsUtilityBillInputAmountsScreen({super.key});
 
@@ -37,15 +39,14 @@ class TrnsUtilityBillInputAmountsScreen extends StatelessWidget
     return SafeArea(
       child: GetBuilder<UtilityBillController>(
         initState: (_) async {
-          UtilityBillController _controller = UtilityBillController.instance;
 
           _inputAmounts =
-              UtilityBillService.getInputAmounts(type: _controller.serviceType);
+              _utilityBillService.getInputAmounts(type: _controller.serviceType);
         },
         builder: (_controller) {
           return Scaffold(
             appBar: CustomAppBar(
-                title: UtilityBillService.getAppBarTitle(
+                title: _utilityBillService.getAppBarTitle(
                     type: _controller.serviceType)),
             body: Padding(
               padding: EdgeInsets.only(
@@ -186,7 +187,7 @@ class TrnsUtilityBillInputAmountsScreen extends StatelessWidget
                                                                     .toString();
                                                                 _controller
                                                                     .update();
-                                                                UtilityBillService
+                                                                _utilityBillService
                                                                     .shiftCursorToLeft(
                                                                         _controller
                                                                             .inputAmountController);
@@ -225,12 +226,11 @@ class TrnsUtilityBillInputAmountsScreen extends StatelessWidget
                     else
                       return FooterButton(
                         title:
-                            UtilityBillService.getInputAmountsFooterButtonText(
+                            _utilityBillService.getInputAmountsFooterButtonText(
                                 type: _controller.serviceType),
                         onPress: _controller.isButtonLoading.value
                             ? null
-                            : () =>
-                                UtilityBillService.onInputScreenToSubmitScreen(),
+                            : () => _controller.sufficientBalanceCheck(),
                       );
                   }),
                 )

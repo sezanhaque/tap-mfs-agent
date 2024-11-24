@@ -65,7 +65,7 @@ class UtilityPayloadData {
               .map((x) => UtilityBillDynamicFieldModel.fromJson(x))),
       seq: json["seq"] ?? 0,
       logo: json["logo"] ?? "",
-      customAmt: json["customAmt"] ?? false,
+      customAmt: json["customAmt"],
     );
   }
 

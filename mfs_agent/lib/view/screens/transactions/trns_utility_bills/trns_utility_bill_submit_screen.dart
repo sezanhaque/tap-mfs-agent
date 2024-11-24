@@ -14,8 +14,8 @@ import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class TrnsUtilityBillSubmitScreen extends StatelessWidget {
-  final UtilityBillService _utilityBillService = UtilityBillService();
   final UtilityBillController _controller = UtilityBillController.instance;
+  final UtilityBillService _utilityBillService = UtilityBillService();
   TextEditingController pinCodeController = new TextEditingController(text: "");
 
   @override
@@ -30,7 +30,7 @@ class TrnsUtilityBillSubmitScreen extends StatelessWidget {
         },
         builder: (_controller) => Scaffold(
           appBar: CustomAppBar(
-              title: UtilityBillService.getAppBarTitle(
+              title: _utilityBillService.getAppBarTitle(
                   type: _controller.serviceType)),
           body: Padding(
             padding: EdgeInsets.only(
