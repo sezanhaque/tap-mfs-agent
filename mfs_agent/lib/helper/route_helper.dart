@@ -1,3 +1,4 @@
+import 'package:agentapp/binding/utility_bill_binding.dart';
 import 'package:agentapp/view/screens/about/about_screen.dart';
 import 'package:agentapp/view/screens/about/about_web_view_screen.dart';
 import 'package:agentapp/view/screens/auth/pin_input_screen.dart';
@@ -52,7 +53,6 @@ import 'package:agentapp/view/screens/transactions/trns_amount_input_screen.dart
 import 'package:agentapp/view/screens/transactions/trns_b2b_types_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_companies.dart';
 import 'package:agentapp/view/screens/transactions/trns_company_terms.dart';
-import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:agentapp/view/screens/transactions/trns_info_confirm_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_info_input_screen.dart';
 import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute_config_data_screen.dart';
@@ -670,7 +670,8 @@ class RouteHelper {
 
     GetPage(
         name: _trnsUtilityBillListScreen,
-        page: () => TrnsUtilityBillListScreen()),
+        page: () => TrnsUtilityBillListScreen(),
+        binding: UtilityBillBinding()),
 
     GetPage(
         name: _trnsUtilityBillDynamicInputScreen,

@@ -61,12 +61,50 @@ mixin UtilityBillWidgetMixin {
   }
 }
 
+/// Mixin for Utility Bill Dynamic Input Screen Widgets to inherit from.
+mixin UtilityBillDynamicInputWidgetMixin {
+
+  /// This Widget is used to create the title bar of the screen with the biller name and logo.
+  ///
+  /// It also includes the underline for the title bar.
+  Widget titleBarUnderline({required String title, required String logo}) {
+    return Column(
+      children: [
+        Row(
+          children: [
+            CachedNetworkImage(
+              width: Dimensions.LOGO_WIDTH,
+              height: Dimensions.LOGO_HEIGHT,
+              imageUrl: logo,
+              placeholder: (context, url) => CircularProgressIndicator(),
+              errorWidget: (context, url, error) =>
+                  Image.asset(ImageConstants.TAP_LOGO, fit: BoxFit.contain),
+            ),
+            SpaceHorizontalMedium(),
+            Expanded(
+              child: Text(
+                title,
+                textAlign: TextAlign.start,
+                style: TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
+              ),
+            ),
+          ],
+        ),
+        SpaceVerticalSmall(),
+        horizontalLine(),
+      ],
+    );
+  }
+}
+
 /// Mixin for Utility Bill Details Widgets to inherit from.
 ///
 /// This mixin provides common functionalities for all Utility Bill Details Widgets.
 ///
 /// It includes:
 /// - get header info widget
+/// - get utility bill info widget
+/// - billing info list widget
 mixin UtilityBillDetailsWidgetMixin {
   /// Widget for Utility Bill Details Header Info.
   Widget getHeaderInfo(
@@ -140,8 +178,7 @@ mixin UtilityBillDetailsWidgetMixin {
                     style: TextStyle(
                         fontWeight: FontWeight.bold, color: Colors.black)),
                 TextSpan(
-                    text:
-                        "৳ ${utilityBillSummary.data!.billAmount}",
+                    text: "৳ ${utilityBillSummary.data!.billAmount}",
                     style: TextStyle(
                         fontWeight: FontWeight.bold, color: ErrorColor)),
               ],

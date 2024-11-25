@@ -1,6 +1,4 @@
 import 'package:agentapp/controller/utility_bill_controller.dart';
-import 'package:agentapp/data/api/api_client.dart';
-import 'package:agentapp/data/repository/utility_bill_repo.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
@@ -15,30 +13,22 @@ import 'package:agentapp/mixins/utility_bill/utility_bill_widget_mixin.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 /// This is the screen that displays the list of utility bills.
 class TrnsUtilityBillListScreen extends StatelessWidget
     with UtilityBillWidgetMixin {
-      final UtilityBillService _utilityBillService = UtilityBillService();
+  TrnsUtilityBillListScreen({Key? key}) : super(key: key);
+
+  final UtilityBillController _controller = UtilityBillController.instance;
+  final UtilityBillService _utilityBillService = UtilityBillService();
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
 
-    Get.lazyPut<UtilityBillRepo>(() => UtilityBillRepo(
-          apiClient: Get.find<ApiClient>(),
-          sharedPreferences: Get.find<SharedPreferences>(),
-        ));
-
-    Get.lazyPut<UtilityBillController>(() => UtilityBillController(
-          utilityBillRepo: Get.find<UtilityBillRepo>(),
-          sharedPreferences: Get.find<SharedPreferences>(),
-        ));
-
     return SafeArea(
       child: GetBuilder<UtilityBillController>(
         initState: (_) {
-          UtilityBillController _controller = UtilityBillController.instance;
           _controller.fetchUtilityListWithPayload();
         },
         builder: (_controller) => Scaffold(
@@ -60,7 +50,8 @@ class TrnsUtilityBillListScreen extends StatelessWidget
                     textColor: COLOR_INPUT_TEXT),
                 SpaceVerticalMedium(),
                 Expanded(
-                  child: Obx(() {
+                  child: 
+                  Obx(() {
                     if (_controller.isLoading.value)
                       return Center(child: CircularProgressIndicator());
                     else if (_controller.utilityPayloadData.isEmpty)

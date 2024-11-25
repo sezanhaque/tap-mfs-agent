@@ -1,15 +1,13 @@
 import 'package:agentapp/controller/utility_bill_controller.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/mixins/utility_bill/utility_bill_widget_mixin.dart';
 import 'package:agentapp/services/utility_bill_service.dart';
-import 'package:agentapp/util/dimensions.dart';
-import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/bottom_widget.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
 import 'package:agentapp/view/commonComponents/utility_bill_dynamic_form.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -20,41 +18,12 @@ import 'package:get/get.dart';
 /// Then we initialize the field list and the field values using the selected utility company payload.
 ///
 /// Finally, we display the dynamic form using the [UtilityBillDynamicForm] widget.
-class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
-  TrnsUtilityBillDynamicInputScreen();
-  final UtilityBillService _utilityBillService = UtilityBillService();
+class TrnsUtilityBillDynamicInputScreen extends StatelessWidget
+    with UtilityBillDynamicInputWidgetMixin {
+  TrnsUtilityBillDynamicInputScreen({Key? key}) : super(key: key);
 
-  /// This function is used to create the title bar of the screen with the biller name and logo.
-  ///
-  /// It also includes the underline for the title bar.
-  Widget _titleBarUnderline(UtilityBillController _controller) {
-    return Column(
-      children: [
-        Row(
-          children: [
-            CachedNetworkImage(
-              width: Dimensions.LOGO_WIDTH,
-              height: Dimensions.LOGO_HEIGHT,
-              imageUrl: _controller.selectedUtilityCompany.logo,
-              placeholder: (context, url) => CircularProgressIndicator(),
-              errorWidget: (context, url, error) =>
-                  Image.asset(ImageConstants.TAP_LOGO, fit: BoxFit.contain),
-            ),
-            SpaceHorizontalMedium(),
-            Expanded(
-              child: Text(
-                _controller.selectedUtilityCompany.billerName,
-                textAlign: TextAlign.start,
-                style: TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
-              ),
-            ),
-          ],
-        ),
-        SpaceVerticalSmall(),
-        horizontalLine(),
-      ],
-    );
-  }
+  final UtilityBillController _controller = UtilityBillController.instance;
+  final UtilityBillService _utilityBillService = UtilityBillService();
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +32,6 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
     return SafeArea(
         child: GetBuilder<UtilityBillController>(
       initState: (_) async {
-        UtilityBillController _controller = UtilityBillController.instance;
         _controller.selectedUtilityCompany.payload
             .sort((a, b) => a.sequence.compareTo(b.sequence));
 
@@ -86,7 +54,9 @@ class TrnsUtilityBillDynamicInputScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _titleBarUnderline(_controller),
+                  titleBarUnderline(
+                      title: _controller.selectedUtilityCompany.billerName,
+                      logo: _controller.selectedUtilityCompany.logo),
                   SpaceVerticalMedium(),
                   Expanded(
                     child: Obx(() {

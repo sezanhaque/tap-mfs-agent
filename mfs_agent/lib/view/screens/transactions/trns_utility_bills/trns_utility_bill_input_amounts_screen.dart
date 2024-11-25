@@ -24,11 +24,11 @@ import 'package:get/get.dart';
 /// The user can tap on the amount tag to input the amount manually.
 class TrnsUtilityBillInputAmountsScreen extends StatelessWidget
     with UtilityBillDetailsWidgetMixin {
+  TrnsUtilityBillInputAmountsScreen({Key? key}) : super(key: key);
+  
   late final List<int> _inputAmounts;
   final UtilityBillController _controller = UtilityBillController.instance;
   final UtilityBillService _utilityBillService = UtilityBillService();
-
-  TrnsUtilityBillInputAmountsScreen({super.key});
 
   FocusNode _inputAmountFocusNode = new FocusNode();
 
@@ -39,9 +39,8 @@ class TrnsUtilityBillInputAmountsScreen extends StatelessWidget
     return SafeArea(
       child: GetBuilder<UtilityBillController>(
         initState: (_) async {
-
-          _inputAmounts =
-              _utilityBillService.getInputAmounts(type: _controller.serviceType);
+          _inputAmounts = _utilityBillService.getInputAmounts(
+              type: _controller.serviceType);
         },
         builder: (_controller) {
           return Scaffold(
