@@ -196,9 +196,9 @@ class CustomerOnboardingController extends GetxController
 
     bool _isSuccess;
 
-    if (response.statusCode == 200) {
+    Map map = jsonDecode(await response.body);
+    if (response.statusCode == 200 && map.containsKey("data")) {
       try {
-        Map map = jsonDecode(await response.body);
         print("Customer NID response after decode => " + map.toString());
 
         apiResponseMessage = map["message"];
@@ -214,7 +214,7 @@ class CustomerOnboardingController extends GetxController
       ApiChecker.checkApi(Response(
           statusCode: response.statusCode,
           statusText: '${response.statusCode} ${response.reasonPhrase}'));
-      apiResponseMessage = "something_went_wrong".tr;
+      apiResponseMessage = map["message"] ?? "something_went_wrong".tr;
       _isSuccess = false;
     }
     update();
