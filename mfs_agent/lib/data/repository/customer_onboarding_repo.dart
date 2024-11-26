@@ -104,7 +104,7 @@ class CustomerOnboardingRepo {
     return sharedPreferences.getString(AppConstants.TOKEN) ?? "";
   }
 
-  Future<http.StreamedResponse> uploadNidPhotos(
+  Future<http.Response> uploadNidPhotos(
     File nidFront,
     File nidBack,
     String customerPhoneNumber,
@@ -112,59 +112,43 @@ class CustomerOnboardingRepo {
     var uri = Uri.parse(
         '${AppConstants.BASE_URL}${AppConstants.CUSTOMER_NID_UPLOAD_URI}');
 
-    var request = new http.MultipartRequest("POST", uri);
-
-    var nidFrontStream = new http.ByteStream(
-      Stream.castFrom(nidFront.openRead()),
-    );
-
-    var nidBackStream = new http.ByteStream(
-      Stream.castFrom(nidBack.openRead()),
-    );
-
-    var nidFrontLength = await nidFront.length();
-    var nidBackLength = await nidBack.length();
-
+    // Preparing headers
     String token = sharedPreferences.getString(AppConstants.TOKEN)!;
     Map<String, String> headers = {
       "Accept": "application/json",
-      "Authorization": "Bearer $token",
       'msisdn': sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!,
+      "Authorization": "Bearer $token",
       'requestTime': DateTime.now().millisecondsSinceEpoch.toString(),
       'Content-Type': 'multipart/form-data',
     };
 
-    var nidFrontMultipart = new http.MultipartFile(
-      'id_front',
-      nidFrontStream,
-      nidFrontLength,
-      filename: basename(nidFront.path),
-    );
+    // Building multipart form data
+    var request = http.MultipartRequest('POST', uri)
+      ..headers.addAll(headers)
+      ..fields['isNewRegistration'] = 'false'
+      ..fields['msisdn'] = customerPhoneNumber
+      ..fields['purpose'] = 'None'
+      ..fields['additional_information'] = 'None'
+      ..files.add(await http.MultipartFile.fromPath(
+        'id_front',
+        nidFront.path,
+      ))
+      ..files.add(await http.MultipartFile.fromPath(
+        'id_back',
+        nidBack.path,
+      ));
 
-    var nidBackMultipart = new http.MultipartFile(
-      'id_back',
-      nidBackStream,
-      nidBackLength,
-      filename: basename(nidBack.path),
-    );
+    print("Headers: ${request.headers}");
+    print("Fields: ${request.fields}");
+    print("Files: ${request.files}");
 
-    request.files.add(nidFrontMultipart);
-    request.files.add(nidBackMultipart);
+    // Send the request and convert the streamed response to a normal response
+    http.StreamedResponse streamedResponse = await request.send();
 
-    request.headers.addAll(headers);
-
-    request.fields['isNewRegistration'] = 'false';
-    request.fields['msisdn'] = customerPhoneNumber;
-    request.fields['purpose'] = 'None';
-    request.fields['additional_information'] = 'None';
-
-    print("nid header => " + request.headers.toString());
-    print("nid fields => " + request.fields.toString());
-
-    var response = await request.send();
-
-    return response;
+    // Convert the streamed response to a normal response object
+    return await http.Response.fromStream(streamedResponse);
   }
+
 
   /// Function to Submit Customer KYC Registration.
   ///

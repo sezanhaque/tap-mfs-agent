@@ -186,7 +186,7 @@ class CustomerOnboardingController extends GetxController
     _isLoading = true;
     update();
 
-    http.StreamedResponse response = await repository.uploadNidPhotos(
+    http.Response response = await repository.uploadNidPhotos(
       nidFrontImageFile!,
       nidBackImageFile!,
       customerMobileNumber.value,
@@ -198,7 +198,7 @@ class CustomerOnboardingController extends GetxController
 
     if (response.statusCode == 200) {
       try {
-        Map map = jsonDecode(await response.stream.bytesToString());
+        Map map = jsonDecode(await response.body);
         print("Customer NID response after decode => " + map.toString());
 
         apiResponseMessage = map["message"];
