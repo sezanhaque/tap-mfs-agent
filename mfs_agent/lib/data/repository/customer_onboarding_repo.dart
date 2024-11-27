@@ -104,7 +104,7 @@ class CustomerOnboardingRepo {
     return sharedPreferences.getString(AppConstants.TOKEN) ?? "";
   }
 
-  Future<http.Response> uploadNidPhotos(
+  Future<Map<String, dynamic>> uploadNidPhotos(
     File nidFront,
     File nidBack,
     String customerPhoneNumber,
@@ -142,13 +142,21 @@ class CustomerOnboardingRepo {
     print("Fields: ${request.fields}");
     print("Files: ${request.files}");
 
-    // Send the request and convert the streamed response to a normal response
+    // Send the request and get the streamed response
     http.StreamedResponse streamedResponse = await request.send();
 
-    // Convert the streamed response to a normal response object
-    return await http.Response.fromStream(streamedResponse);
-  }
+    // Decode the response body
+    String responseBody =
+        await streamedResponse.stream.transform(utf8.decoder).join();
 
+    print('Decoded Response: $responseBody');
+
+    Map<String, dynamic> responseMap = jsonDecode(responseBody);
+
+    responseMap['statusCode'] = streamedResponse.statusCode;
+
+    return responseMap;
+  }
 
   /// Function to Submit Customer KYC Registration.
   ///

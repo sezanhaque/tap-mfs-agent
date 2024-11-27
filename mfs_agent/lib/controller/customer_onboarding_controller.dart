@@ -186,39 +186,38 @@ class CustomerOnboardingController extends GetxController
     _isLoading = true;
     update();
 
-    http.Response response = await repository.uploadNidPhotos(
-      nidFrontImageFile!,
-      nidBackImageFile!,
-      customerMobileNumber.value,
-    );
+    try {
+      Map<String, dynamic> response = await repository.uploadNidPhotos(
+        nidFrontImageFile!,
+        nidBackImageFile!,
+        customerMobileNumber.value,
+      );
 
-    _isLoading = false;
+      int statusCode = response['statusCode'];
+      Map<String, dynamic> data = response['data'];
 
-    bool _isSuccess;
+      if (statusCode == 200 && response['status'] == 'success') {
+        nidInfoModel = NidInfoModel.fromJson(data);
 
-    Map map = jsonDecode(await response.body);
-    if (response.statusCode == 200 && map.containsKey("data")) {
-      try {
-        print("Customer NID response after decode => " + map.toString());
-
-        apiResponseMessage = map["message"];
-
-        nidInfoModel = NidInfoModel.fromJson(map["data"]);
-        _isSuccess = true;
-      } catch (e) {
-        print(e);
-        apiResponseMessage = "something_went_wrong".tr;
-        _isSuccess = false;
+        _isLoading = false;
+        update();
+        return true;
+      } else {
+        ApiChecker.checkApi(Response(statusCode: statusCode));
+        apiResponseMessage = response["message"] ?? "something_went_wrong".tr;
       }
-    } else {
-      ApiChecker.checkApi(Response(
-          statusCode: response.statusCode,
-          statusText: '${response.statusCode} ${response.reasonPhrase}'));
-      apiResponseMessage = map["message"] ?? "something_went_wrong".tr;
-      _isSuccess = false;
+
+      _isLoading = false;
+      update();
+      return false;
+    } catch (e) {
+      print(e);
+      apiResponseMessage = "something_went_wrong".tr;
+
+      _isLoading = false;
+      update();
+      return false;
     }
-    update();
-    return _isSuccess;
   }
 
   /// Function to Submit Customer KYC Registration.
