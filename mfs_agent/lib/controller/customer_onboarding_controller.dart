@@ -227,38 +227,44 @@ class CustomerOnboardingController extends GetxController
     _isLoading = true;
     update();
 
-    Response response = await repository.submitCustomerKycReg(
-      nidInfoModel!,
-      customerImageFile!,
-      customerMobileNumber.value,
-      nominee,
-      nomineeRelation,
-      gender,
-      occupation,
-    );
+    try {
+      Map<String, dynamic> response = await repository.submitCustomerKycReg(
+        nidInfoModel!,
+        customerImageFile!,
+        customerMobileNumber.value,
+        nominee,
+        nomineeRelation,
+        gender,
+        occupation,
+      );
 
-    _isLoading = false;
-    bool _isSuccess;
+      int statusCode = response['statusCode'];
 
-    if (response.statusCode == 200) {
-      _isSuccess = true;
+      if (statusCode == 200 && response['status'] == 'success') {
+        KycRegistrationResponseModel responseModel =
+            new KycRegistrationResponseModel.fromJson(response);
+        apiResponseMessage = responseModel.message;
+        print(responseModel.message);
 
-      KycRegistrationResponseModel responseModel =
-          new KycRegistrationResponseModel.fromJson(response.body);
+        _isLoading = false;
+        update();
+        return true;
+      } else {
+        ApiChecker.checkApi(Response(statusCode: statusCode));
+        apiResponseMessage = response["message"] ?? "something_went_wrong".tr;
+      }
 
-      apiResponseMessage = responseModel.message;
+      _isLoading = false;
+      update();
+      return false;
+    } catch (e) {
+      print(e);
+      apiResponseMessage = "something_went_wrong".tr;
 
-      print(responseModel.message);
-    } else {
-      if (response.body != null && response.body is Map)
-        apiResponseMessage = getResponseMessage(response);
-      else
-        apiResponseMessage = "something_went_wrong".tr;
-      _isSuccess = false;
+      _isLoading = false;
+      update();
+      return false;
     }
-
-    update();
-    return _isSuccess;
   }
 
   List<DropdownMenuItem<String>> getGenderList() {

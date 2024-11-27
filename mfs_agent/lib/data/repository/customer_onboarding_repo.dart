@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:developer';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -159,25 +160,42 @@ class CustomerOnboardingRepo {
   }
 
   /// Function to Submit Customer KYC Registration.
-  ///
-  /// returns [Response]
-  Future<Response> submitCustomerKycReg(
-      NidInfoModel nidInfo,
-      File selfieImage,
-      String customerPhoneNumber,
-      String nominee,
-      String nomineeRelation,
-      String? gender,
-      String? occupation) async {
+  Future<Map<String, dynamic>> submitCustomerKycReg(
+    NidInfoModel nidInfo,
+    File selfieImage,
+    String customerPhoneNumber,
+    String nominee,
+    String nomineeRelation,
+    String? gender,
+    String? occupation,
+  ) async {
     // Read bytes from the file object
     Uint8List _bytes = await selfieImage.readAsBytes();
     String selfieToBase64 = base64.encode(_bytes);
 
+    String token = sharedPreferences.getString(AppConstants.TOKEN)!;
+
     Map<String, String> headers = {
-      'Content-Type': 'application/x-www-form-urlencoded'
+      "Accept": "application/json",
+      "Authorization": "Bearer $token",
+      "deviceId": sharedPreferences.get(AppConstants.DEVICE_ID)!.toString(),
+      'msisdn': sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!,
+      'requestTime': DateTime.now().millisecondsSinceEpoch.toString(),
+      'Content-Type': 'multipart/form-data',
     };
 
-    Map<String, String> body = {
+    var uri = Uri.parse(
+        '${AppConstants.BASE_URL}${AppConstants.CUSTOMER_PHOTO_UPLOAD_URI}');
+
+    var request = new http.MultipartRequest("POST", uri);
+
+    //add headers
+    request.headers.addAll(headers);
+
+    //adding params
+    Map<String, String> _fields = Map();
+    KycRegistrationRequestModel requestModel =
+        new KycRegistrationRequestModel.fromJson({
       'purpose': "None",
       'additional_information': "None",
       'nid_no': nidInfo.nidNo!,
@@ -197,15 +215,25 @@ class CustomerOnboardingRepo {
       'nominee_relation': nomineeRelation,
       'mobile_number': customerPhoneNumber,
       'applicant_photo': selfieToBase64,
-    };
-    String _url = AppConstants.CUSTOMER_PHOTO_UPLOAD_URI;
+    });
 
-    return await apiClient.post(
-      _url,
-      body,
-      contentType: "application/x-www-form-urlencoded",
-      headers: headers,
-    );
+    _fields.addAll(requestModel.toJson());
+
+    request.fields.addAll(_fields);
+
+    http.StreamedResponse streamedResponse = await request.send();
+
+    // Decode the response body
+    String responseBody =
+        await streamedResponse.stream.transform(utf8.decoder).join();
+
+    print('Decoded Response: $responseBody');
+
+    Map<String, dynamic> responseMap = jsonDecode(responseBody);
+
+    responseMap['statusCode'] = streamedResponse.statusCode;
+
+    return responseMap;
   }
 
   List<DropdownMenuItem<String>> getGenderList() {

@@ -1,6 +1,6 @@
 class KycRegistrationResponseModel {
   KycRegistrationResponseModel({
-    required this.code,
+    this.code,
     required this.message,
     required this.status,
     required this.statusCode,
@@ -13,7 +13,7 @@ class KycRegistrationResponseModel {
 
   factory KycRegistrationResponseModel.fromJson(Map<String, dynamic> json) {
     return KycRegistrationResponseModel(
-      code: json["code"],
+      code: json["code"] ?? "",
       message: json["message"],
       status: json["status"],
       statusCode: json["status_code"],
