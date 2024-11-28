@@ -1,5 +1,5 @@
-import 'package:agentapp/controller/utility_bill_controller.dart';
 import 'package:agentapp/controller/utility_bill_dynamic_form_controller.dart';
+import 'package:agentapp/controller/utility_bill_factory_controller.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/app_constants.dart';
@@ -42,7 +42,7 @@ class UtilityBillDynamicForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final _controller = Get.find<UtilityBillController>();
+    final _controller = UtilityBillFactoryController.instance;
 
     final UtilityBillDynamicFormController formController = Get.put(
         UtilityBillDynamicFormController(fieldList: _controller.fieldList));

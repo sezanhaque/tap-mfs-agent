@@ -1,40 +1,55 @@
-import 'package:agentapp/controller/utility_bill_controller.dart';
+import 'package:agentapp/controller/utility_bill_factory_controller.dart';
+import 'package:agentapp/data/repository/utility_bill_repo.dart';
+import 'package:agentapp/factory/interfaces/i_utility_bill.dart';
+import 'package:agentapp/factory/utility_bill_factory.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/mixins/utility_bill/utility_bill_widget_mixin.dart';
 import 'package:agentapp/models/utility_bill/utility_bill_payload_model.dart';
-import 'package:agentapp/services/utility_bill_service.dart';
+import 'package:agentapp/util/app_enums.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/header_underlined.dart';
-import 'package:agentapp/mixins/utility_bill/utility_bill_widget_mixin.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-/// This is the screen that displays the list of utility bills.
-class TrnsUtilityBillListScreen extends StatelessWidget
+class UtilityBillListScreen extends StatelessWidget
     with UtilityBillWidgetMixin {
-  TrnsUtilityBillListScreen({Key? key}) : super(key: key);
+  late final UtilityBillFactoryController _controller;
 
-  final UtilityBillController _controller = UtilityBillController.instance;
-  final UtilityBillService _utilityBillService = UtilityBillService();
+  /// The UtilityBill object is created dynamically using the UtilityFactory
+  ///
+  /// It can be any type of UtilityBill object, such as Insurance, Internet etc.
+  late final IUtilityBill utilityBill;
+
+  UtilityBillListScreen({Key? key}) : super(key: key) {
+    // Retrieve the UtilityType passed from navigation arguments
+    final UTILITY_BILL_TYPE type = Get.arguments as UTILITY_BILL_TYPE;
+
+    // Initialize the controller dynamically using the UtilityFactory
+    utilityBill = UtilityBillFactory.createUtilityBill(type);
+
+    // Inject controller
+    _controller = Get.put(UtilityBillFactoryController(
+        utilityBill: utilityBill,
+        utilityBillFactoryRepo: Get.find<UtilityBillRepo>()));
+
+    // Fetch the utility list with payload
+    _controller.fetchUtilityListWithPayload();
+  }
 
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
 
     return SafeArea(
-      child: GetBuilder<UtilityBillController>(
-        initState: (_) {
-          _controller.fetchUtilityListWithPayload();
-        },
+      child: GetBuilder<UtilityBillFactoryController>(
         builder: (_controller) => Scaffold(
-          appBar: CustomAppBar(
-              title: _utilityBillService.getAppBarTitle(
-                  type: _controller.serviceType)),
+          appBar: CustomAppBar(title: _controller.utilityBill.appBarTitle),
           body: Padding(
             padding: EdgeInsets.only(
                 left: AppLeftPadding,
@@ -45,13 +60,11 @@ class TrnsUtilityBillListScreen extends StatelessWidget
               children: [
                 searchBar(_controller),
                 HeaderUnderlined(
-                    title: _utilityBillService.getHeaderName(
-                        type: _controller.serviceType),
+                    title: _controller.utilityBill.searchBarHeaderName,
                     textColor: COLOR_INPUT_TEXT),
                 SpaceVerticalMedium(),
                 Expanded(
-                  child: 
-                  Obx(() {
+                  child: Obx(() {
                     if (_controller.isLoading.value)
                       return Center(child: CircularProgressIndicator());
                     else if (_controller.utilityPayloadData.isEmpty)
@@ -97,7 +110,7 @@ class TrnsUtilityBillListScreen extends StatelessWidget
                                 _controller.selectedUtilityCompany =
                                     _utilityCompany;
                                 Get.toNamed(RouteHelper
-                                    .getTrnsUtilityBillDynamicInputScreen());
+                                    .getTrnsUtilityBillDynamicInputFactoryScreen());
                               },
                             ),
                           );

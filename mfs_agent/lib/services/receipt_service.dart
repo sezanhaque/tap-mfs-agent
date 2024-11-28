@@ -1,3 +1,4 @@
+import 'package:agentapp/util/app_enums.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 
 /// Receipt Service enum to maintain which receipt services have been implemented.
@@ -103,5 +104,19 @@ class ReceiptService {
     return getServiceCode(_trnsTypeToService[trnsType]!);
   }
 
+  /// Map of TrnsType to Receipt ServiceType.
+  static final Map<UTILITY_BILL_TYPE, ServiceType> _utilityBillTypeToService = {
+    UTILITY_BILL_TYPE.INSURANCE: ServiceType.School_Payment,
+  };
+
+  /// Method to check if a TrnsType is implemented in the mapping of Receipt ServiceType.
+  static bool isUtilityBillTypeImplemented(UTILITY_BILL_TYPE type) {
+    return _utilityBillTypeToService.containsKey(type);
+  }
+
+  /// Method to get the Receipt Service code by TrnsType.
+  static String? getServiceCodeByUtilityBillType(UTILITY_BILL_TYPE type) {
+    return getServiceCode(_utilityBillTypeToService[type]!);
+  }
   // _____ TrnsType to ServiceType mapping: End _____
 }

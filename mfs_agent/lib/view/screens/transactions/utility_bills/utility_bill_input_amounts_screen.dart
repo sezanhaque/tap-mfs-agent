@@ -1,6 +1,6 @@
 // ignore_for_file: must_be_immutable
 
-import 'package:agentapp/controller/utility_bill_controller.dart';
+import 'package:agentapp/controller/utility_bill_factory_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
@@ -22,13 +22,16 @@ import 'package:get/get.dart';
 /// It also displays the current balance of the user's wallet.
 ///
 /// The user can tap on the amount tag to input the amount manually.
-class TrnsUtilityBillInputAmountsScreen extends StatelessWidget
+class UtilityBillInputAmountsScreen extends StatelessWidget
     with UtilityBillDetailsWidgetMixin {
-  TrnsUtilityBillInputAmountsScreen({Key? key}) : super(key: key);
-  
-  late final List<int> _inputAmounts;
-  final UtilityBillController _controller = UtilityBillController.instance;
+  final UtilityBillFactoryController _controller =
+      UtilityBillFactoryController.instance;
   final UtilityBillService _utilityBillService = UtilityBillService();
+  late final List<int> _inputAmounts;
+
+  UtilityBillInputAmountsScreen({Key? key}) : super(key: key) {
+    _inputAmounts = _controller.utilityBill.inputAmounts;
+  }
 
   FocusNode _inputAmountFocusNode = new FocusNode();
 
@@ -37,16 +40,10 @@ class TrnsUtilityBillInputAmountsScreen extends StatelessWidget
     SizeConfig().init(context);
 
     return SafeArea(
-      child: GetBuilder<UtilityBillController>(
-        initState: (_) async {
-          _inputAmounts = _utilityBillService.getInputAmounts(
-              type: _controller.serviceType);
-        },
+      child: GetBuilder<UtilityBillFactoryController>(
         builder: (_controller) {
           return Scaffold(
-            appBar: CustomAppBar(
-                title: _utilityBillService.getAppBarTitle(
-                    type: _controller.serviceType)),
+            appBar: CustomAppBar(title: _controller.utilityBill.appBarTitle),
             body: Padding(
               padding: EdgeInsets.only(
                 left: AppLeftPadding,
@@ -224,9 +221,8 @@ class TrnsUtilityBillInputAmountsScreen extends StatelessWidget
                       return Center(child: CircularProgressIndicator());
                     else
                       return FooterButton(
-                        title:
-                            _utilityBillService.getInputAmountsFooterButtonText(
-                                type: _controller.serviceType),
+                        title: _controller
+                            .utilityBill.inputAmountsFooterButtonText,
                         onPress: _controller.isButtonLoading.value
                             ? null
                             : () => _controller.sufficientBalanceCheck(),

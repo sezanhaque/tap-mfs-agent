@@ -1,4 +1,4 @@
-import 'package:agentapp/controller/utility_bill_controller.dart';
+import 'package:agentapp/controller/utility_bill_factory_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
@@ -13,25 +13,26 @@ import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
-class TrnsUtilityBillSubmitScreen extends StatelessWidget {
-  final UtilityBillController _controller = UtilityBillController.instance;
+class UtilityBillSubmitScreen extends StatelessWidget {
+  final UtilityBillFactoryController _controller =
+      UtilityBillFactoryController.instance;
   final UtilityBillService _utilityBillService = UtilityBillService();
-  TextEditingController pinCodeController = new TextEditingController(text: "");
+  final TextEditingController pinCodeController =
+      new TextEditingController(text: "");
+
+  UtilityBillSubmitScreen({Key? key}) : super(key: key) {
+    _controller.isPinValid.value = false;
+    pinCodeController.clear();
+  }
 
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
 
     return SafeArea(
-      child: GetBuilder<UtilityBillController>(
-        initState: (_) {
-          _controller.isPinValid.value = false;
-          pinCodeController.clear();
-        },
+      child: GetBuilder<UtilityBillFactoryController>(
         builder: (_controller) => Scaffold(
-          appBar: CustomAppBar(
-              title: _utilityBillService.getAppBarTitle(
-                  type: _controller.serviceType)),
+          appBar: CustomAppBar(title: _controller.utilityBill.appBarTitle),
           body: Padding(
             padding: EdgeInsets.only(
                 left: AppLeftPadding,

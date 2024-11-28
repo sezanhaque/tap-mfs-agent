@@ -1,8 +1,7 @@
-import 'package:agentapp/controller/utility_bill_controller.dart';
+import 'package:agentapp/controller/utility_bill_factory_controller.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/mixins/utility_bill/utility_bill_widget_mixin.dart';
-import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:agentapp/view/commonComponents/bottom_widget.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
@@ -18,32 +17,28 @@ import 'package:get/get.dart';
 /// Then we initialize the field list and the field values using the selected utility company payload.
 ///
 /// Finally, we display the dynamic form using the [UtilityBillDynamicForm] widget.
-class TrnsUtilityBillDynamicInputScreen extends StatelessWidget
+class UtilityBillDynamicInputScreen extends StatelessWidget
     with UtilityBillDynamicInputWidgetMixin {
-  TrnsUtilityBillDynamicInputScreen({Key? key}) : super(key: key);
+  UtilityBillDynamicInputScreen({Key? key}) : super(key: key) {
+    final UtilityBillFactoryController _controller =
+        UtilityBillFactoryController.instance;
 
-  final UtilityBillController _controller = UtilityBillController.instance;
-  final UtilityBillService _utilityBillService = UtilityBillService();
+    _controller.selectedUtilityCompany.payload
+        .sort((a, b) => a.sequence.compareTo(b.sequence));
+
+    _controller.fieldList = _controller.selectedUtilityCompany.payload;
+    _controller.initializeFieldValues(_controller.fieldList);
+    _controller.selectedBillUserType = BillUserType.Self.index;
+  }
 
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
 
-    return SafeArea(
-        child: GetBuilder<UtilityBillController>(
-      initState: (_) async {
-        _controller.selectedUtilityCompany.payload
-            .sort((a, b) => a.sequence.compareTo(b.sequence));
-
-        _controller.fieldList = _controller.selectedUtilityCompany.payload;
-        _controller.initializeFieldValues(_controller.fieldList);
-        _controller.selectedBillUserType = BillUserType.Self.index;
-      },
+    return SafeArea(child: GetBuilder<UtilityBillFactoryController>(
       builder: (_controller) {
         return Scaffold(
-          appBar: CustomAppBar(
-              title: _utilityBillService.getAppBarTitle(
-                  type: _controller.serviceType)),
+          appBar: CustomAppBar(title: _controller.utilityBill.appBarTitle),
           body: Padding(
             padding: EdgeInsets.only(
                 left: AppLeftPadding,

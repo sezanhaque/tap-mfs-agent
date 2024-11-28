@@ -1,12 +1,8 @@
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/util/app_constants.dart';
-import 'package:get/get.dart';
+import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Repository class for utility bill.
-///
-/// Currently, this is used to:
-/// * Insurance company list
 class UtilityBillRepo {
   final ApiClient apiClient;
   final SharedPreferences sharedPreferences;
@@ -36,7 +32,9 @@ class UtilityBillRepo {
 
     var body = {
       "accountNumber": phoneNumber,
-      "notificationNumber": notificationNumber,
+      "notificationNumber": notificationNumber == ""
+          ? sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)
+          : notificationNumber,
       "billerCode": billerCode,
       "data": data
     };

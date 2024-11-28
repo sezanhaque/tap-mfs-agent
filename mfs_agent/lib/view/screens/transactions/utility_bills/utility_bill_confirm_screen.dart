@@ -1,4 +1,5 @@
-import 'package:agentapp/controller/utility_bill_controller.dart';
+import 'package:agentapp/controller/utility_bill_factory_controller.dart';
+import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/mixins/utility_bill/utility_bill_widget_mixin.dart';
@@ -14,11 +15,12 @@ import 'package:get/get.dart';
 /// It shows the details and asks for confirmation to proceed.
 ///
 /// If the user confirms, then it goes to the submit screen.
-class TrnsUtilityBillConfirmScreen extends StatelessWidget
+class UtilityBillConfirmScreen extends StatelessWidget
     with UtilityBillDetailsWidgetMixin {
-  TrnsUtilityBillConfirmScreen({Key? key}) : super(key: key);
+  UtilityBillConfirmScreen({Key? key}) : super(key: key);
 
-  final UtilityBillController _controller = UtilityBillController.instance;
+  final UtilityBillFactoryController _controller =
+      UtilityBillFactoryController.instance;
   final UtilityBillService _utilityBillService = UtilityBillService();
 
   @override
@@ -27,9 +29,7 @@ class TrnsUtilityBillConfirmScreen extends StatelessWidget
 
     return SafeArea(
         child: Scaffold(
-            appBar: CustomAppBar(
-                title: _utilityBillService.getAppBarTitle(
-                    type: _controller.serviceType)),
+            appBar: CustomAppBar(title: _controller.utilityBill.appBarTitle),
             body: Padding(
               padding: EdgeInsets.only(
                   left: AppLeftPadding,
@@ -48,8 +48,7 @@ class TrnsUtilityBillConfirmScreen extends StatelessWidget
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          _utilityBillService.getUtilityBillInfoTitle(
-                              type: _controller.serviceType),
+                          _controller.utilityBill.infoTitle,
                           style: RichTextNormaStyle,
                         ),
                         SpaceVerticalMedium(),
@@ -80,15 +79,14 @@ class TrnsUtilityBillConfirmScreen extends StatelessWidget
                     return _controller.isButtonLoading.value
                         ? Center(child: CircularProgressIndicator())
                         : FooterButton(
-                            title: _utilityBillService
-                                .getConfirmScreenFooterButtonText(
-                                    type: _controller.serviceType,
+                            title: _controller.utilityBill
+                                .confirmScreenFooterButtonText(
                                     shouldGoToInputAmountsScreen: _controller
                                         .selectedUtilityCompany.customAmt),
                             onPress: _controller.isButtonLoading.value
                                 ? null
                                 : () => _utilityBillService
-                                    .onUtilityBillInfoNextButtonPressed(
+                                    .onUtilityBillInfoNextButtonPressedFactory(
                                         _controller),
                           );
                   }),

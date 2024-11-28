@@ -1,8 +1,7 @@
-import 'package:agentapp/controller/utility_bill_controller.dart';
+import 'package:agentapp/controller/utility_bill_factory_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/utility_bill/utility_bill_info_model.dart';
-import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
@@ -13,8 +12,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
-
-final UtilityBillService _utilityBillService = UtilityBillService();
 
 /// Mixin for Utility Bill Widgets to inherit from.
 ///
@@ -27,15 +24,13 @@ final UtilityBillService _utilityBillService = UtilityBillService();
 ///
 /// @email: sezansarker@gmail.com
 mixin UtilityBillWidgetMixin {
-  /// Widget for Search Bar.
-  Widget searchBar(UtilityBillController _controller) {
+  Widget searchBar(UtilityBillFactoryController _controller) {
     return Container(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           HeaderUnderlined(
-              title: _utilityBillService.getSearchBarHeaderName(
-                  type: _controller.serviceType),
+              title: _controller.utilityBill.searchBarHeaderName,
               textColor: COLOR_INPUT_TEXT),
           SpaceVerticalMedium(),
           FormBuilder(
@@ -47,8 +42,7 @@ mixin UtilityBillWidgetMixin {
                 FilteringTextInputFormatter.allow(RegExp(r'^[a-zA-Z ]+$')),
               ],
               autofocus: false,
-              hintText: _utilityBillService.getSearchBarHintText(
-                  type: _controller.serviceType),
+              hintText: _controller.utilityBill.searchBarHintText,
               onChange: (text) {
                 _controller.filterUtilityBillList();
               },
@@ -63,7 +57,6 @@ mixin UtilityBillWidgetMixin {
 
 /// Mixin for Utility Bill Dynamic Input Screen Widgets to inherit from.
 mixin UtilityBillDynamicInputWidgetMixin {
-
   /// This Widget is used to create the title bar of the screen with the biller name and logo.
   ///
   /// It also includes the underline for the title bar.

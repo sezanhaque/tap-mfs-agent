@@ -1,5 +1,3 @@
-import 'package:agentapp/util/date_time_util.dart';
-
 class UtilityBillSubmitResponseModel {
   UtilityBillSubmitResponseModel({
     required this.statusCode,

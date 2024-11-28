@@ -3,6 +3,7 @@ import 'dart:developer';
 
 import 'package:agentapp/controller/utility_bill_dynamic_form_controller.dart';
 import 'package:agentapp/data/repository/utility_bill_repo.dart';
+import 'package:agentapp/factory/interfaces/i_utility_bill.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
@@ -12,34 +13,29 @@ import 'package:agentapp/models/utility_bill/utility_bill_info_model.dart';
 import 'package:agentapp/models/utility_bill/utility_bill_payload_model.dart';
 import 'package:agentapp/models/utility_bill/utility_bill_submit_response_model.dart';
 import 'package:agentapp/models/utility_bill/utility_bill_success_payload_model.dart';
-import 'package:agentapp/services/receipt_service.dart';
 import 'package:agentapp/services/utility_bill_service.dart';
-import 'package:agentapp/util/app_constants.dart';
-import 'package:agentapp/util/date_time_util.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 /// Controller for utility bill page.
 ///
 /// @author: Sayedul Haque Sarker
 ///
 /// @email: sezansarker@gmail.com
-class UtilityBillController extends GetxController {
-  final UtilityBillRepo _utilityBillRepo;
-  final SharedPreferences _sharedPreferences;
+class UtilityBillFactoryController extends GetxController {
+  final UtilityBillRepo _utilityBillFactoryRepo;
 
-  UtilityBillController(
-      {required UtilityBillRepo utilityBillRepo,
-      required SharedPreferences sharedPreferences})
-      : _utilityBillRepo = utilityBillRepo,
-        _sharedPreferences = sharedPreferences;
+  UtilityBillFactoryController(
+      {required IUtilityBill utilityBill,
+      required UtilityBillRepo utilityBillFactoryRepo})
+      : utilityBill = utilityBill,
+        _utilityBillFactoryRepo = utilityBillFactoryRepo;
 
   /// Get the instance of the controller from anywhere in the app.
-  static UtilityBillController get instance =>
-      Get.find<UtilityBillController>();
+  static UtilityBillFactoryController get instance =>
+      Get.find<UtilityBillFactoryController>();
 
   final UtilityBillService _utilityBillService = UtilityBillService();
 
@@ -47,30 +43,20 @@ class UtilityBillController extends GetxController {
 
   UtilityBillPayloadModel? utilityBillInfo;
 
-  /// Service type
-  ///
-  /// If it is:
-  /// - Insurance,
-  /// - Internet,
-  ///
-  /// so on...
-  final int serviceType = int.parse(Get.parameters['type']!);
-
   RxList<UtilityPayloadData> utilityPayloadData = <UtilityPayloadData>[].obs;
 
   RxBool isLoading = false.obs;
-
   RxBool isButtonLoading = false.obs;
 
   TextEditingController searchTextController =
       new TextEditingController(text: "");
   late UtilityPayloadData selectedUtilityCompany;
 
-  /// _____ Utility Bill List Screen: End _____
+  // _____ Utility Bill List Screen: End _____
 
   int selectedBillUserType = BillUserType.Self.index;
 
-  /// ____ Utility Bill Dynamic Fields Screen: Start _____
+  // ____ Utility Bill Dynamic Fields Screen: Start _____
 
   Map<String, dynamic> dynamicInputFieldValues = {};
 
@@ -86,41 +72,43 @@ class UtilityBillController extends GetxController {
     dynamicInputFieldValues[fieldName] = fieldValue;
   }
 
-  /// Function to get field value from dynamic input field values
+  // Function to get field value from dynamic input field values
   dynamic getFieldValue(String fieldName) {
     return dynamicInputFieldValues[fieldName];
   }
 
   List<UtilityBillDynamicFieldModel> fieldList = [];
 
-  /// _____ Utility Bill Dynamic Fields Screen: End _____
+  // _____ Utility Bill Dynamic Fields Screen: End _____
 
-  /// _____ Utility Bill Details Screen: Start _____
+  // _____ Utility Bill Details Screen: Start _____
 
   UtilityBillInfoModel? utilityBillSummary;
 
-  /// _____ Utility Bill Details Screen: End _____
+  // _____ Utility Bill Details Screen: End _____
 
-  /// _____ Utility Bill Input Amount Screen: Start _____
+  // _____ Utility Bill Input Amount Screen: Start _____
 
   TextEditingController inputAmountController =
       new TextEditingController(text: "");
   RxDouble walletBalance = 0.0.obs;
 
-  /// _____ Utility Bill Input Amount Screen: End _____
+  // _____ Utility Bill Input Amount Screen: End _____
 
-  /// _____ Utility Bill Submit Screen: Start _____
+  // _____ Utility Bill Submit Screen: Start _____
 
   FeesAndChargesModel? feesAndCharges;
   RxBool isPinValid = false.obs;
   UtilityBillSubmitResponseModel? submitResponseModel;
 
-  /// _____ Utility Bill Submit Screen: Start _____
+  // _____ Utility Bill Factory: Start _____
 
-  /// Map to sync transaction type and service type
-  Map<TrnsType, ServiceType> trnsTypeAndServiceTypeMap = {
-    TrnsType.Insurance: ServiceType.KGDCL
-  };
+  /// The UtilityBill object is created dynamically using the UtilityFactory
+  ///
+  /// It can be any type of UtilityBill object, such as Insurance, Internet etc.
+  final IUtilityBill utilityBill;
+
+  // _____ Utility Bill Factory: End _____
 
   @override
   void onInit() {
@@ -152,7 +140,8 @@ class UtilityBillController extends GetxController {
     try {
       isLoading.value = true;
 
-      Response response = await _utilityBillRepo.fetchUtilityListWithPayload();
+      Response response =
+          await _utilityBillFactoryRepo.fetchUtilityListWithPayload();
 
       if (response.statusCode == 200 &&
           response.body != null &&
@@ -222,10 +211,7 @@ class UtilityBillController extends GetxController {
       /// Checking if selected biller type is self
       /// then update the notification number as current user phone number
       String notificationNumber = "";
-      if (selectedBillUserType == BillUserType.Self.index)
-        notificationNumber =
-            _sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!;
-      else
+      if (selectedBillUserType == BillUserType.Other.index)
         notificationNumber = dynamicInputFieldValues['notificationNumber'];
 
       /// Remove notification number from dynamic input field values
@@ -233,12 +219,11 @@ class UtilityBillController extends GetxController {
       if (dynamicInputFieldValues.containsKey('notificationNumber'))
         dynamicInputFieldValues.remove('notificationNumber');
 
-      Response response = await _utilityBillRepo.fetchUtilityBillDetails(
+      Response response = await _utilityBillFactoryRepo.fetchUtilityBillDetails(
           notificationNumber: notificationNumber,
           billerCode: selectedUtilityCompany.billerCode,
           data: dynamicInputFieldValues,
-          serviceName: _utilityBillService.getServiceNameForRequestApi(
-              type: serviceType)!);
+          serviceName: utilityBill.getServiceNameForRequestApi);
 
       if (response.statusCode == 200 &&
           response.body != null &&
@@ -247,7 +232,7 @@ class UtilityBillController extends GetxController {
 
         log("Utility bill summary fetched successfully.");
 
-        Get.toNamed(RouteHelper.getTrnsUtilityBillConfirmScreen());
+        Get.toNamed(RouteHelper.getTrnsUtilityBillConfirmFactoryScreen());
       } else if (response.statusCode != 406 && response.statusCode != 409) {
         log("Error fetching utility bills details");
         _utilityBillService.showErrorDialogMessage(
@@ -277,7 +262,7 @@ class UtilityBillController extends GetxController {
         if (feesAndCharges!.HasSufficientBalance!) {
           log("Fees and Charges fetched successfully.");
 
-          Get.toNamed(RouteHelper.getTrnsUtilityBillSubmitScreen());
+          Get.toNamed(RouteHelper.getTrnsUtilityBillSubmitFactoryScreen());
         } else {
           showSnackBar(
               message: "insufficient_funds".tr,
@@ -304,7 +289,7 @@ class UtilityBillController extends GetxController {
     else
       amount = double.parse(utilityBillSummary!.data!.billAmount!.toString());
 
-    return _utilityBillRepo.fetchFeesAndCharges(
+    return _utilityBillFactoryRepo.fetchFeesAndCharges(
         transactionType: selectedUtilityCompany.billerCode, amount: amount);
   }
 
@@ -328,9 +313,8 @@ class UtilityBillController extends GetxController {
         "pin": base64.encode(utf8.encode(pinCodeController.text))
       };
 
-      Response response = await _utilityBillRepo.submitUtilityBill(
-          serviceName: _utilityBillService.getServiceNameForRequestApi(
-              type: serviceType)!,
+      Response response = await _utilityBillFactoryRepo.submitUtilityBill(
+          serviceName: utilityBill.getServiceNameForRequestApi,
           billerCode: selectedUtilityCompany.billerCode,
           data: data);
 
@@ -375,7 +359,7 @@ class UtilityBillController extends GetxController {
     try {
       isButtonLoading.value = true;
 
-      Response response = await _utilityBillRepo.checkBalance();
+      Response response = await _utilityBillFactoryRepo.checkBalance();
 
       if (response.statusCode == 200 &&
           response.body != null &&

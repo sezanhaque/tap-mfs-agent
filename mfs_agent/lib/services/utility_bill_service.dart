@@ -1,4 +1,4 @@
-import 'package:agentapp/controller/utility_bill_controller.dart';
+import 'package:agentapp/controller/utility_bill_factory_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
@@ -12,7 +12,6 @@ import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_download_button.dart';
 import 'package:agentapp/view/commonComponents/info_cell.dart';
-import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -44,83 +43,8 @@ class UtilityBillService {
     return _instance;
   }
 
-  /// Method to get the app bar title based on the transaction type.
-  String getAppBarTitle(
-      {required int type, String overWriteTitle = "utility_bill"}) {
-    if (type == TrnsType.Insurance.index) return "insurance_payment".tr;
-
-    return overWriteTitle.tr;
-  }
-
-  /// Method to get the search bar header name based on the transaction type.
-  String getSearchBarHeaderName(
-      {required int type, String overWriteName = "utility_bill"}) {
-    if (type == TrnsType.Insurance.index)
-      return "search_insurance_company_name".tr;
-
-    return overWriteName.tr;
-  }
-
-  /// Method to get search bar hint text based on the transaction type.
-  String getSearchBarHintText({required int type, String overWriteName = ""}) {
-    if (type == TrnsType.Insurance.index)
-      return "insurance_company_name_hint".tr;
-
-    return overWriteName.tr;
-  }
-
-  /// Method to get header name based on the transaction type.
-  String getHeaderName(
-      {required int type, String overWriteName = "utility_bill"}) {
-    if (type == TrnsType.Insurance.index) return "all_insurance_companies".tr;
-
-    return overWriteName.tr;
-  }
-
-  /// Method to get the service name for requesting the api based on the transaction type.
-  String? getServiceNameForRequestApi({required int type}) {
-    if (type == TrnsType.Insurance.index) return "/insurance";
-    return null;
-  }
-
-  /// Method to get the utility bill information title.
-  String getUtilityBillInfoTitle(
-      {required int type, String overWriteTitle = "billing_information"}) {
-    if (type == TrnsType.Insurance.index) return "billing_information".tr;
-
-    return overWriteTitle.tr;
-  }
-
-  /// Method to get the utility bill information footer button text.
-  ///
-  /// If the shouldGoToInputAmountsScreen is true, then the button text will be "next".
-  ///
-  /// We will decide this from customAmt value of the selected utility company.
-  String getConfirmScreenFooterButtonText(
-      {required int type,
-      required bool shouldGoToInputAmountsScreen,
-      String overWriteTitle = "pay_bill"}) {
-    if (type == TrnsType.Insurance.index) {
-      if (shouldGoToInputAmountsScreen)
-        return "next".tr;
-      else
-        return "pay_bill".tr;
-    }
-
-    return overWriteTitle.tr;
-  }
-
-  /// Method to get the input amounts footer button text.
-  String getInputAmountsFooterButtonText(
-      {required int type, String overWriteTitle = "pay_bill"}) {
-    if (type == TrnsType.Insurance.index) return "pay_bill".tr;
-
-    return overWriteTitle.tr;
-  }
-
-  /// on utility bill info next button pressed
-  Future<void> onUtilityBillInfoNextButtonPressed(
-      UtilityBillController _controller) async {
+  Future<void> onUtilityBillInfoNextButtonPressedFactory(
+      UtilityBillFactoryController _controller) async {
     /// If the custom amount is true, then navigate to the amount input screen.
     if (_controller.selectedUtilityCompany.customAmt) {
       /// Reset the input amount controller.
@@ -129,7 +53,8 @@ class UtilityBillService {
 
       await _controller.fetchWalletBalance().then((bool success) {
         if (success)
-          Get.toNamed(RouteHelper.getTrnsUtilityBillInputAmountsScreen());
+          Get.toNamed(
+              RouteHelper.getTrnsUtilityBillInputAmountsFactoryScreen());
       });
     } else {
       /// If the custom amount is not true, then navigate to the Submit screen.
@@ -137,25 +62,10 @@ class UtilityBillService {
     }
   }
 
-  /// Method to get the input amounts based on the transaction type.
-  List<int> getInputAmounts({
-    required int type,
-  }) {
-    if (type == TrnsType.DESCOPrePaid.index)
-      return [200, 500, 1000, 2000];
-    else if (type == TrnsType.B2BREFUND.index) return [500, 800, 2500, 5000];
-    return [100, 200, 1000, 5000];
-  }
-
   /// Method to shift the cursor to the left of the text controller.
   shiftCursorToLeft(TextEditingController textController) {
     textController.selection = TextSelection.fromPosition(
         TextPosition(offset: textController.text.length));
-  }
-
-  /// Method to go to the submit screen from the input amount screen.
-  void onInputScreenToSubmitScreen(UtilityBillController _controller) {
-    _controller.sufficientBalanceCheck();
   }
 
   /// Method to show message dialog.
@@ -222,69 +132,6 @@ class UtilityBillService {
             });
   }
 
-  /// Get success dialog description text
-  ///
-  /// It will show in the Success Dialog of Utility Bill Payment.
-  String getSuccessDialogDescriptionText(
-      {required int serviceType,
-      String descText = "transferred_successfully"}) {
-    if (serviceType == TrnsType.Insurance.index)
-      descText = "${'insurance'.tr} ${'payment_collected_successfully'.tr}";
-
-    return descText.tr;
-  }
-
-  /// Widget to display the transaction summary in the Submit screen & Success Dialog.
-  Widget getTransactionSummary(
-      {required UtilityBillController controller,
-      UtilityBillSuccessPayload? payload}) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Expanded(
-          flex: 1,
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ...controller.utilityBillSummary!.data!.headerPayload
-                    .map((UtilityBillInfoPayload item) {
-                  return Text(
-                    "${item.label}: ${item.value}",
-                    style: TextStyle(
-                        fontSize: Dimensions.FONT_SIZE_SMALL,
-                        color: item.sl == 1 ? PrimaryColor : Colors.black),
-                  );
-                }),
-              ],
-            ),
-          ),
-        ),
-
-        /// Download Receipt Button
-        ReceiptService.isTrnsTypeImplemented(controller.serviceType)
-            ? CustomDownloadButton(
-                text: 'download_receipt'.tr.toUpperCase(),
-                onPressed: () {
-                  Get.toNamed(RouteHelper.getReceiptDetailsRoute(),
-                      arguments: [
-                        {"transactionId": payload?.trxRefNo},
-                        {
-                          "transactionType":
-                              ReceiptService.getServiceCodeByTrnsType(
-                                  controller.serviceType)
-                        }
-                      ],
-                      preventDuplicates: false);
-                },
-              )
-            : SizedBox.shrink(),
-      ],
-    );
-  }
-
   /// List of widgets to display the information cells in the Submit screen & Success Dialog.
   List<Widget> getInfoCells(
       {required FeesAndChargesModel feesAndCharges,
@@ -343,12 +190,64 @@ class UtilityBillService {
     ];
   }
 
+  /// Widget to display the transaction summary in the Submit screen & Success Dialog.
+  Widget getTransactionSummary(
+      {required UtilityBillFactoryController controller,
+      UtilityBillSuccessPayload? payload}) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Expanded(
+          flex: 1,
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ...controller.utilityBillSummary!.data!.headerPayload
+                    .map((UtilityBillInfoPayload item) {
+                  return Text(
+                    "${item.label}: ${item.value}",
+                    style: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                        color: item.sl == 1 ? PrimaryColor : Colors.black),
+                  );
+                }),
+              ],
+            ),
+          ),
+        ),
+
+        /// Download Receipt Button
+        payload != null &&
+                ReceiptService.isUtilityBillTypeImplemented(
+                    controller.utilityBill.type)
+            ? CustomDownloadButton(
+                text: 'download_receipt'.tr.toUpperCase(),
+                onPressed: () {
+                  Get.toNamed(RouteHelper.getReceiptDetailsRoute(),
+                      arguments: [
+                        {"transactionId": payload.trxRefNo},
+                        {
+                          "transactionType":
+                              ReceiptService.getServiceCodeByUtilityBillType(
+                                  controller.utilityBill.type)
+                        }
+                      ],
+                      preventDuplicates: false);
+                },
+              )
+            : SizedBox.shrink(),
+      ],
+    );
+  }
+
   /// Method to show success dialog.
   void getSuccessDialog(
-      {required UtilityBillController controller,
+      {required UtilityBillFactoryController controller,
       UtilityBillSuccessPayload? payload}) {
-    String descText =
-        getSuccessDialogDescriptionText(serviceType: controller.serviceType);
+    String descText = controller.utilityBill.successDialogDescriptionText;
 
     showMessageDialog(
         canPop: false,
