@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:agentapp/data/model/response/bpdb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/dpdc_postpaid_receipt_model.dart';
@@ -91,7 +90,7 @@ class StatementController extends GetxController implements GetxService {
 
     Response response = await statementRepo.BPDBPRReceipt(trxId: trxId);
 
-    if (response.statusCode == 200 && response.body!= null) {
+    if (response.statusCode == 200 && response.body != null) {
       Get.back();
       ErrorMessage = '';
       BPDBPRReceiptModel bpdbprReceiptModel =
@@ -99,8 +98,9 @@ class StatementController extends GetxController implements GetxService {
 
       generateBPDBPRPdf(bpdbprReceiptModel);
     } else if (response.statusCode != 406 && response.statusCode != 409) {
-      Get.back();
-      String errorMessage = response.body?['message'] ?? "something_went_wrong".tr;
+      Get.back(closeOverlays: true);
+      String errorMessage =
+          response.body?['message'] ?? "something_went_wrong".tr;
       that.getErrorDialog(this, '$errorMessage');
     }
     _isLoading = false;
@@ -113,15 +113,18 @@ class StatementController extends GetxController implements GetxService {
     that.getProcessingDialog();
     update();
     Response response = await statementRepo.REBPrepaidReceipt(trxId: trxId);
-    if (response.statusCode == 200) {
+    if (response.statusCode == 200 && response.body != null) {
       Get.back();
       ErrorMessage = '';
       _rebPrepaidReceiptModel = REBPrepaidReceiptModel.fromJson(response.body);
       generateREBPrepaidPdf(_rebPrepaidReceiptModel);
-    } else {
-      Get.back();
-      var errorMessage = jsonDecode(response.body['message']);
-      that.getErrorDialog(this, '${errorMessage['message']}');
+    } else if (response.statusCode != 406 && response.statusCode != 409) {
+      Get.back(closeOverlays: true);
+      that.getErrorDialog(
+          this,
+          response.body != null
+              ? getResponseMessage(response)
+              : "something_went_wrong".tr);
     }
     _isLoading = false;
     update();
@@ -134,7 +137,7 @@ class StatementController extends GetxController implements GetxService {
     update();
 
     Response response = await statementRepo.DPDCPostPaidReceipt(trxId: trxId);
-    if (response.statusCode == 200) {
+    if (response.statusCode == 200 && response.body != null) {
       ErrorMessage = '';
       DPDCPostPaidReceiptModel dpdcPostPaidReceiptModel =
           DPDCPostPaidReceiptModel.fromJson(response.body);
@@ -142,10 +145,13 @@ class StatementController extends GetxController implements GetxService {
       /// Using Generate PDF Function from Statement Controller
       await generateDPDCPostpaidPdf(dpdcPostPaidReceiptModel)
           .then((value) => Get.back());
-    } else {
-      Get.back();
-      var errorMessage = jsonDecode(response.body['message']);
-      that.getErrorDialog(this, '${errorMessage['message']}');
+    } else if (response.statusCode != 406 && response.statusCode != 409) {
+      Get.back(closeOverlays: true);
+      that.getErrorDialog(
+          this,
+          response.body != null
+              ? getResponseMessage(response)
+              : "something_went_wrong".tr);
     }
 
     _isLoading = false;
@@ -159,7 +165,7 @@ class StatementController extends GetxController implements GetxService {
     update();
 
     Response response = await statementRepo.DPDCPrepaidReceipt(trxId: trxId);
-    if (response.statusCode == 200) {
+    if (response.statusCode == 200 && response.body != null) {
       Get.back();
       ErrorMessage = '';
 
@@ -167,10 +173,13 @@ class StatementController extends GetxController implements GetxService {
           DPDCPrePaidReceiptModel.fromJson(response.body);
 
       generateDPDCPrepaidPdf(dpdcPrePaidReceiptModel);
-    } else {
-      Get.back();
-      var errorMessage = jsonDecode(response.body['message']);
-      that.getErrorDialog(this, '${errorMessage['message']}');
+    } else if (response.statusCode != 406 && response.statusCode != 409) {
+      Get.back(closeOverlays: true);
+      that.getErrorDialog(
+          this,
+          response.body != null
+              ? getResponseMessage(response)
+              : "something_went_wrong".tr);
     }
     _isLoading = false;
     update();
@@ -201,10 +210,13 @@ class StatementController extends GetxController implements GetxService {
       /// Using Generate PDF Function from Statement Controller
       Get.find<StatementController>()
           .generateREBPostpaidPdf(_rebPostpaidReceiptModel);
-    } else {
-      Get.back();
-      var errorMessage = jsonDecode(response.body['message']);
-      that.getErrorDialog(this, '${errorMessage['message']}');
+    } else if (response.statusCode != 406 && response.statusCode != 409) {
+      Get.back(closeOverlays: true);
+      that.getErrorDialog(
+          this,
+          response.body != null
+              ? getResponseMessage(response)
+              : "something_went_wrong".tr);
     }
     _isLoading = false;
     update();
@@ -217,7 +229,7 @@ class StatementController extends GetxController implements GetxService {
     update();
     Response response =
         await statementRepo.StatementReceipt(code: code, txCode: txCode);
-    if (response.statusCode == 200) {
+    if (response.statusCode == 200 && response.body != null) {
       Get.back();
       ErrorMessage = '';
       _statementReceiptDataModel =
@@ -226,10 +238,13 @@ class StatementController extends GetxController implements GetxService {
         "logo": _statementReceiptDataModel.logo,
       };
       generateStatementPdf(_statementReceiptDataModel, statementDetails);
-    } else {
-      Get.back();
-      var errorMessage = jsonDecode(response.body['message']);
-      that.getErrorDialog(this, '${errorMessage['message']}');
+    } else if (response.statusCode != 406 && response.statusCode != 409) {
+      Get.back(closeOverlays: true);
+      that.getErrorDialog(
+          this,
+          response.body != null
+              ? getResponseMessage(response)
+              : "something_went_wrong".tr);
     }
     _isLoading = false;
     update();

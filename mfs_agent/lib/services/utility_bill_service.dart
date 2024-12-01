@@ -1,4 +1,4 @@
-import 'package:agentapp/controller/utility_bill_factory_controller.dart';
+import 'package:agentapp/controller/utility_bill_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
@@ -44,7 +44,7 @@ class UtilityBillService {
   }
 
   Future<void> onUtilityBillInfoNextButtonPressedFactory(
-      UtilityBillFactoryController _controller) async {
+      UtilityBillController _controller) async {
     /// If the custom amount is true, then navigate to the amount input screen.
     if (_controller.selectedUtilityCompany.customAmt) {
       /// Reset the input amount controller.
@@ -53,8 +53,7 @@ class UtilityBillService {
 
       await _controller.fetchWalletBalance().then((bool success) {
         if (success)
-          Get.toNamed(
-              RouteHelper.getTrnsUtilityBillInputAmountsFactoryScreen());
+          Get.toNamed(RouteHelper.getTrnsUtilityBillInputAmountsScreen());
       });
     } else {
       /// If the custom amount is not true, then navigate to the Submit screen.
@@ -192,7 +191,7 @@ class UtilityBillService {
 
   /// Widget to display the transaction summary in the Submit screen & Success Dialog.
   Widget getTransactionSummary(
-      {required UtilityBillFactoryController controller,
+      {required UtilityBillController controller,
       UtilityBillSuccessPayload? payload}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -245,7 +244,7 @@ class UtilityBillService {
 
   /// Method to show success dialog.
   void getSuccessDialog(
-      {required UtilityBillFactoryController controller,
+      {required UtilityBillController controller,
       UtilityBillSuccessPayload? payload}) {
     String descText = controller.utilityBill.successDialogDescriptionText;
 

@@ -1,4 +1,4 @@
-import 'package:agentapp/controller/utility_bill_factory_controller.dart';
+import 'package:agentapp/controller/utility_bill_controller.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/mixins/utility_bill/utility_bill_widget_mixin.dart';
@@ -20,8 +20,7 @@ import 'package:get/get.dart';
 class UtilityBillDynamicInputScreen extends StatelessWidget
     with UtilityBillDynamicInputWidgetMixin {
   UtilityBillDynamicInputScreen({Key? key}) : super(key: key) {
-    final UtilityBillFactoryController _controller =
-        UtilityBillFactoryController.instance;
+    final UtilityBillController _controller = UtilityBillController.instance;
 
     _controller.selectedUtilityCompany.payload
         .sort((a, b) => a.sequence.compareTo(b.sequence));
@@ -35,7 +34,7 @@ class UtilityBillDynamicInputScreen extends StatelessWidget
   Widget build(BuildContext context) {
     SizeConfig().init(context);
 
-    return SafeArea(child: GetBuilder<UtilityBillFactoryController>(
+    return SafeArea(child: GetBuilder<UtilityBillController>(
       builder: (_controller) {
         return Scaffold(
           appBar: CustomAppBar(title: _controller.utilityBill.appBarTitle),

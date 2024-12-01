@@ -24,20 +24,25 @@ import 'package:get/get.dart';
 /// @author: Sayedul Haque Sarker
 ///
 /// @email: sezansarker@gmail.com
-class UtilityBillFactoryController extends GetxController {
-  final UtilityBillRepo _utilityBillFactoryRepo;
-
-  UtilityBillFactoryController(
-      {required IUtilityBill utilityBill,
-      required UtilityBillRepo utilityBillFactoryRepo})
-      : utilityBill = utilityBill,
-        _utilityBillFactoryRepo = utilityBillFactoryRepo;
+class UtilityBillController extends GetxController {
+  final UtilityBillRepo _utilityBillRepo;
 
   /// Get the instance of the controller from anywhere in the app.
-  static UtilityBillFactoryController get instance =>
-      Get.find<UtilityBillFactoryController>();
+  static UtilityBillController get instance =>
+      Get.find<UtilityBillController>();
 
   final UtilityBillService _utilityBillService = UtilityBillService();
+
+  /// The UtilityBill object is created dynamically using the UtilityFactory
+  ///
+  /// It can be any type of UtilityBill object, such as Insurance, Internet etc.
+  final IUtilityBill utilityBill;
+
+  UtilityBillController(
+      {required IUtilityBill utilityBill,
+      required UtilityBillRepo utilityBillRepo})
+      : utilityBill = utilityBill,
+        _utilityBillRepo = utilityBillRepo;
 
   /// _____ Utility Bill List Screen: Start _____
 
@@ -54,9 +59,9 @@ class UtilityBillFactoryController extends GetxController {
 
   // _____ Utility Bill List Screen: End _____
 
-  int selectedBillUserType = BillUserType.Self.index;
-
   // ____ Utility Bill Dynamic Fields Screen: Start _____
+
+  int selectedBillUserType = BillUserType.Self.index;
 
   Map<String, dynamic> dynamicInputFieldValues = {};
 
@@ -101,15 +106,6 @@ class UtilityBillFactoryController extends GetxController {
   RxBool isPinValid = false.obs;
   UtilityBillSubmitResponseModel? submitResponseModel;
 
-  // _____ Utility Bill Factory: Start _____
-
-  /// The UtilityBill object is created dynamically using the UtilityFactory
-  ///
-  /// It can be any type of UtilityBill object, such as Insurance, Internet etc.
-  final IUtilityBill utilityBill;
-
-  // _____ Utility Bill Factory: End _____
-
   @override
   void onInit() {
     super.onInit();
@@ -140,8 +136,7 @@ class UtilityBillFactoryController extends GetxController {
     try {
       isLoading.value = true;
 
-      Response response =
-          await _utilityBillFactoryRepo.fetchUtilityListWithPayload();
+      Response response = await _utilityBillRepo.fetchUtilityListWithPayload();
 
       if (response.statusCode == 200 &&
           response.body != null &&
@@ -219,7 +214,7 @@ class UtilityBillFactoryController extends GetxController {
       if (dynamicInputFieldValues.containsKey('notificationNumber'))
         dynamicInputFieldValues.remove('notificationNumber');
 
-      Response response = await _utilityBillFactoryRepo.fetchUtilityBillDetails(
+      Response response = await _utilityBillRepo.fetchUtilityBillDetails(
           notificationNumber: notificationNumber,
           billerCode: selectedUtilityCompany.billerCode,
           data: dynamicInputFieldValues,
@@ -232,7 +227,7 @@ class UtilityBillFactoryController extends GetxController {
 
         log("Utility bill summary fetched successfully.");
 
-        Get.toNamed(RouteHelper.getTrnsUtilityBillConfirmFactoryScreen());
+        Get.toNamed(RouteHelper.getTrnsUtilityBillConfirmScreen());
       } else if (response.statusCode != 406 && response.statusCode != 409) {
         log("Error fetching utility bills details");
         _utilityBillService.showErrorDialogMessage(
@@ -262,7 +257,7 @@ class UtilityBillFactoryController extends GetxController {
         if (feesAndCharges!.HasSufficientBalance!) {
           log("Fees and Charges fetched successfully.");
 
-          Get.toNamed(RouteHelper.getTrnsUtilityBillSubmitFactoryScreen());
+          Get.toNamed(RouteHelper.getTrnsUtilityBillSubmitScreen());
         } else {
           showSnackBar(
               message: "insufficient_funds".tr,
@@ -289,7 +284,7 @@ class UtilityBillFactoryController extends GetxController {
     else
       amount = double.parse(utilityBillSummary!.data!.billAmount!.toString());
 
-    return _utilityBillFactoryRepo.fetchFeesAndCharges(
+    return _utilityBillRepo.fetchFeesAndCharges(
         transactionType: selectedUtilityCompany.billerCode, amount: amount);
   }
 
@@ -313,7 +308,7 @@ class UtilityBillFactoryController extends GetxController {
         "pin": base64.encode(utf8.encode(pinCodeController.text))
       };
 
-      Response response = await _utilityBillFactoryRepo.submitUtilityBill(
+      Response response = await _utilityBillRepo.submitUtilityBill(
           serviceName: utilityBill.getServiceNameForRequestApi,
           billerCode: selectedUtilityCompany.billerCode,
           data: data);
@@ -359,7 +354,7 @@ class UtilityBillFactoryController extends GetxController {
     try {
       isButtonLoading.value = true;
 
-      Response response = await _utilityBillFactoryRepo.checkBalance();
+      Response response = await _utilityBillRepo.checkBalance();
 
       if (response.statusCode == 200 &&
           response.body != null &&

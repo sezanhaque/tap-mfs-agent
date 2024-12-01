@@ -349,23 +349,18 @@ class RouteHelper {
 
   /// _____ Utility Bill Payment: Start _____
 
-  static String getTrnsUtilityBillListFactoryScreen() =>
-      "$_utilityBillListScreen";
+  static String getTrnsUtilityBillListScreen() => "$_utilityBillListScreen";
 
   static String getTrnsUtilityBillDynamicInputScreen() =>
       "$_utilityBillDynamicInputScreen";
 
-  static String getTrnsUtilityBillDynamicInputFactoryScreen() =>
-      "$_utilityBillDynamicInputScreen";
-
-  static String getTrnsUtilityBillInputAmountsFactoryScreen() =>
-      "$_utilityBillInputAmountsScreen";
-
-  static String getTrnsUtilityBillConfirmFactoryScreen() =>
+  static String getTrnsUtilityBillConfirmScreen() =>
       "$_utilityBillConfirmScreen";
 
-  static String getTrnsUtilityBillSubmitFactoryScreen() =>
-      "$_utilityBillSubmitScreen";
+  static String getTrnsUtilityBillInputAmountsScreen() =>
+      "$_utilityBillInputAmountsScreen";
+
+  static String getTrnsUtilityBillSubmitScreen() => "$_utilityBillSubmitScreen";
 
   /// _____ Utility Bill Payment: End _____
 
@@ -660,12 +655,12 @@ class RouteHelper {
         page: () => UtilityBillDynamicInputScreen()),
 
     GetPage(
-        name: _utilityBillInputAmountsScreen,
-        page: () => UtilityBillInputAmountsScreen()),
-
-    GetPage(
         name: _utilityBillConfirmScreen,
         page: () => UtilityBillConfirmScreen()),
+
+    GetPage(
+        name: _utilityBillInputAmountsScreen,
+        page: () => UtilityBillInputAmountsScreen()),
 
     GetPage(
         name: _utilityBillSubmitScreen, page: () => UtilityBillSubmitScreen()),

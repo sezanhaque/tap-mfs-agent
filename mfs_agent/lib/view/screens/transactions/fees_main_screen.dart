@@ -122,7 +122,7 @@ class FeesScreen extends StatelessWidget {
             // Get.toNamed(
             //     RouteHelper.getTrnsCompaniesScreen(TrnsType.Insurance.index));
 
-            Get.toNamed(RouteHelper.getTrnsUtilityBillListFactoryScreen(),
+            Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
                 arguments: UTILITY_BILL_TYPE.INSURANCE);
           } else {
             showMessageDialog(

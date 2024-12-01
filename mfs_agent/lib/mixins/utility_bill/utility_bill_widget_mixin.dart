@@ -1,4 +1,4 @@
-import 'package:agentapp/controller/utility_bill_factory_controller.dart';
+import 'package:agentapp/controller/utility_bill_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/utility_bill/utility_bill_info_model.dart';
@@ -24,7 +24,7 @@ import 'package:get/get.dart';
 ///
 /// @email: sezansarker@gmail.com
 mixin UtilityBillWidgetMixin {
-  Widget searchBar(UtilityBillFactoryController _controller) {
+  Widget searchBar(UtilityBillController _controller) {
     return Container(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,6 +1,5 @@
-// ignore_for_file: must_be_immutable
 
-import 'package:agentapp/controller/utility_bill_factory_controller.dart';
+import 'package:agentapp/controller/utility_bill_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
@@ -24,8 +23,7 @@ import 'package:get/get.dart';
 /// The user can tap on the amount tag to input the amount manually.
 class UtilityBillInputAmountsScreen extends StatelessWidget
     with UtilityBillDetailsWidgetMixin {
-  final UtilityBillFactoryController _controller =
-      UtilityBillFactoryController.instance;
+  final UtilityBillController _controller = UtilityBillController.instance;
   final UtilityBillService _utilityBillService = UtilityBillService();
   late final List<int> _inputAmounts;
 
@@ -33,14 +31,14 @@ class UtilityBillInputAmountsScreen extends StatelessWidget
     _inputAmounts = _controller.utilityBill.inputAmounts;
   }
 
-  FocusNode _inputAmountFocusNode = new FocusNode();
+  final FocusNode _inputAmountFocusNode = new FocusNode();
 
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
 
     return SafeArea(
-      child: GetBuilder<UtilityBillFactoryController>(
+      child: GetBuilder<UtilityBillController>(
         builder: (_controller) {
           return Scaffold(
             appBar: CustomAppBar(title: _controller.utilityBill.appBarTitle),

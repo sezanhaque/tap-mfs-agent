@@ -21,4 +21,5 @@ extension ParseToString on FIELD_TYPES {
 /// Enum for Receipt Option
 enum RECEIPT_DOWNLOAD_OPTION { DOWNLOAD, SHARE }
 
+/// Enum for Utility Bill Type
 enum UTILITY_BILL_TYPE { INSURANCE, INTERNET }

@@ -1,5 +1,4 @@
-import 'package:agentapp/controller/utility_bill_factory_controller.dart';
-import 'package:agentapp/helper/route_helper.dart';
+import 'package:agentapp/controller/utility_bill_controller.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/mixins/utility_bill/utility_bill_widget_mixin.dart';
@@ -19,8 +18,7 @@ class UtilityBillConfirmScreen extends StatelessWidget
     with UtilityBillDetailsWidgetMixin {
   UtilityBillConfirmScreen({Key? key}) : super(key: key);
 
-  final UtilityBillFactoryController _controller =
-      UtilityBillFactoryController.instance;
+  final UtilityBillController _controller = UtilityBillController.instance;
   final UtilityBillService _utilityBillService = UtilityBillService();
 
   @override

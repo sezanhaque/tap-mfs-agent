@@ -1,4 +1,4 @@
-import 'package:agentapp/controller/utility_bill_factory_controller.dart';
+import 'package:agentapp/controller/utility_bill_controller.dart';
 import 'package:agentapp/data/repository/utility_bill_repo.dart';
 import 'package:agentapp/factory/interfaces/i_utility_bill.dart';
 import 'package:agentapp/factory/utility_bill_factory.dart';
@@ -17,9 +17,18 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+/// This is the screen that displays the list of utility bills.
+///
+/// It uses the UtilityBillController to fetch the list of utility bills and display them in a list view.
+///
+/// The user can select a utility bill to view the details of the bill.
+///
+/// The user can also search for a utility bill by name or code.
+///
+/// This is the entry point for the UtilityBillScreen.
 class UtilityBillListScreen extends StatelessWidget
     with UtilityBillWidgetMixin {
-  late final UtilityBillFactoryController _controller;
+  late final UtilityBillController _controller;
 
   /// The UtilityBill object is created dynamically using the UtilityFactory
   ///
@@ -31,12 +40,12 @@ class UtilityBillListScreen extends StatelessWidget
     final UTILITY_BILL_TYPE type = Get.arguments as UTILITY_BILL_TYPE;
 
     // Initialize the controller dynamically using the UtilityFactory
-    utilityBill = UtilityBillFactory.createUtilityBill(type);
+    utilityBill = UtilityBillFactory.create(type);
 
     // Inject controller
-    _controller = Get.put(UtilityBillFactoryController(
+    _controller = Get.put(UtilityBillController(
         utilityBill: utilityBill,
-        utilityBillFactoryRepo: Get.find<UtilityBillRepo>()));
+        utilityBillRepo: Get.find<UtilityBillRepo>()));
 
     // Fetch the utility list with payload
     _controller.fetchUtilityListWithPayload();
@@ -47,7 +56,7 @@ class UtilityBillListScreen extends StatelessWidget
     SizeConfig().init(context);
 
     return SafeArea(
-      child: GetBuilder<UtilityBillFactoryController>(
+      child: GetBuilder<UtilityBillController>(
         builder: (_controller) => Scaffold(
           appBar: CustomAppBar(title: _controller.utilityBill.appBarTitle),
           body: Padding(
@@ -110,7 +119,7 @@ class UtilityBillListScreen extends StatelessWidget
                                 _controller.selectedUtilityCompany =
                                     _utilityCompany;
                                 Get.toNamed(RouteHelper
-                                    .getTrnsUtilityBillDynamicInputFactoryScreen());
+                                    .getTrnsUtilityBillDynamicInputScreen());
                               },
                             ),
                           );
