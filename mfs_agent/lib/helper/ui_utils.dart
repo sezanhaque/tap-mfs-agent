@@ -6,12 +6,13 @@ import 'package:flutter/material.dart';
 const double AppLeftPadding = 20.0;
 const double AppRightPadding = 20.0;
 const double AppTopPadding = 30.0;
+const double UtilityBillTopPadding = 10.0;
 const double HomeLeftPadding = 23.0;
 const double HomeRightPadding = 23.0;
 const Color TextFieldFillColor = Colors.white;
 const Color TextFieldBorderColor = Color(0xFFC2C2C2);
 const double BtnBorderRadious = 10.0;
-const double TextFeildHeight = 0.08;
+const double TextFieldHeight = 0.08;
 const double BtnFontSize = 20.0;
 const double BtnHeight = 0.08;
 const double FooterTextPadding = 0.03;
@@ -55,6 +56,7 @@ TextStyle RichTextBoldStyle = TextStyle(
   height: 1.5,
 );
 
+Widget SpaceVerticalVerySmall() => SizedBox(height: 5);
 Widget SpaceVerticalSmall() => SizedBox(height: 10);
 Widget SpaceVerticalMedium() => SizedBox(height: 16);
 Widget SpaceVerticalLarge() => SizedBox(height: 25);
@@ -64,7 +66,7 @@ Widget SpaceHorizontalSmall() => SizedBox(width: 10);
 Widget SpaceHorizontalMedium() => SizedBox(width: 16);
 Widget SpaceHorizontalLarge() => SizedBox(width: 25);
 
-Widget SpaceCustoom(height, width) => SizedBox(
+Widget SpaceCustom(double height, double width) => SizedBox(
       height: height,
       width: width,
     );

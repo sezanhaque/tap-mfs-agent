@@ -1,0 +1,51 @@
+import 'package:agentapp/factory/interfaces/i_utility_bill.dart';
+import 'package:agentapp/util/app_enums.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
+
+/// This class represents the internet utility bill entity.
+///
+/// It implements the IUtilityBill interface.
+///
+/// It contains all the necessary properties and methods to represent an internet utility bill.
+///
+/// @author: Sayedul Haque Sarker
+///
+/// @email: sezansarker@gmail.com
+class InternetUtilityBill implements IUtilityBill {
+  @override
+  UTILITY_BILL_TYPE get type => UTILITY_BILL_TYPE.INTERNET;
+
+  @override
+  String get appBarTitle => "internet_payment".tr;
+
+  @override
+  String get searchBarHeaderName => "search_internet_company".tr;
+
+  @override
+  String get searchBarHintText => "internet_company_name_hint".tr;
+
+  @override
+  String get headerName => "all_internet_companies".tr;
+
+  @override
+  String get getServiceNameForRequestApi => "/insurance";
+
+  @override
+  List<int> get inputAmounts => [200, 500, 1000, 2000];
+
+  @override
+  String get inputAmountsFooterButtonText => "pay_bill".tr;
+
+  @override
+  String get infoTitle => "billing_information".tr;
+
+  @override
+  String confirmScreenFooterButtonText(
+      {required bool shouldGoToInputAmountsScreen}) {
+    return shouldGoToInputAmountsScreen ? "next".tr : "pay_bill".tr;
+  }
+
+  @override
+  String get successDialogDescriptionText =>
+      "${'internet'.tr} ${'payment_collected_successfully'.tr}";
+}

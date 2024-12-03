@@ -311,7 +311,7 @@ class StatementPage extends StatelessWidget {
                       color: SubTextColor),
                   textAlign: TextAlign.end,
                 ),
-                SpaceCustoom(5.0, 0.0),
+                SpaceCustom(5.0, 0.0),
                 getDownloadButton(item: item, controller: controller),
               ],
             ),

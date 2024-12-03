@@ -279,7 +279,6 @@
   "gas": "Gas",
   "water": "Water",
   "tv/dth": "TV/DTH",
-  "internet": "Internet",
   "fees": "Fees",
   "fees_payment": "Fees Payment",
   "transferred_successfully": "transferred successfully.",
@@ -290,9 +289,6 @@
 
   "refunded_successfully": "refund request collected.",
   "tuition_paid_successfully": "Tuition Fees collected successfully",
-  "insurance": "Insurance",
-  "insurance_payment": "Insurance Payment",
-  "insurance_name_hint": "Type here insurance company name",
 
   "bill": "Bill",
   "new_bill": "New Bill",
@@ -399,13 +395,26 @@
   "minimum_balance_needed": "Minimum balance needed",
   "charge_processing_error": "Charge processing error!",
 
+  "insurance": "Insurance",
   "all_insurance_companies": "All Insurance Companies",
   "insurance_bill": "Insurance Bill",
-  "search_insurance_company_name": "Search Insurance Company Name",
+  "search_insurance_company": "Search Insurance Company",
   "insurance_company_name_hint": "Type here company name / code",
+  "insurance_name_hint": "Type here insurance company name",
   "insurance_company_bill": "Insurance Company Bill",
   "invalid_insurance_company_details": "Invalid Insurance Company bill details",
+  "insurance_payment": "Insurance Payment",
 
+  "internet": "Internet",
+  "internet_bill": "Internet Bill",
+  "internet_payment": "Internet Payment",
+  "internet_name_hint": "Type here Interner company name",
+  "all_internet_companies": "All Internet Companies",
+  "search_internet_company": "Search Internet Company",
+  "internet_company_name_hint": "Type here company name / code",
+  "internet_company_bill": "Internet Company Bill",
+  "invalid_internet_company_details": "Invalid Internet Company bill details",
+  
   "insufficient_funds": "Insufficient funds",
   "error_fetching_bills": "Error fetching bills",
 

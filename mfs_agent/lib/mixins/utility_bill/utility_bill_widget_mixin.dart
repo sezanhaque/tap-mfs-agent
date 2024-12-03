@@ -29,10 +29,17 @@ mixin UtilityBillWidgetMixin {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          HeaderUnderlined(
-              title: _controller.utilityBill.searchBarHeaderName,
-              textColor: COLOR_INPUT_TEXT),
-          SpaceVerticalMedium(),
+          Container(
+            alignment: Alignment(-1, 0),
+            child: Text(
+              _controller.utilityBill.searchBarHeaderName,
+              textAlign: TextAlign.start,
+              style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                  color: COLOR_INPUT_TEXT),
+            ),
+          ),
+          SpaceVerticalVerySmall(),
           FormBuilder(
             autovalidateMode: AutovalidateMode.onUserInteraction,
             child: ShadowedTextField(
@@ -48,7 +55,12 @@ mixin UtilityBillWidgetMixin {
               },
             ),
           ),
-          SpaceVerticalMedium(),
+          SpaceVerticalSmall(),
+          Container(
+            height: .2,
+            color: SubTextColor,
+          ),
+          SpaceVerticalVerySmall(),
         ],
       ),
     );

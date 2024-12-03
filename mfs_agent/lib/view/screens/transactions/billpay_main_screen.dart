@@ -5,6 +5,8 @@ import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/system_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/utilityModel.dart';
+import 'package:agentapp/services/utility_bill_service.dart';
+import 'package:agentapp/util/app_enums.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
@@ -40,6 +42,10 @@ class BillScreen extends StatelessWidget {
           onTap: () {
             if (ImplementedBills.contains(item.categoryTitle!.toUpperCase())) {
               Get.toNamed(RouteHelper.getSubUtilitiesScreen(item.categoryId));
+            } else if (UtilityBillService.implementedUtilityBills
+                .contains(item.categoryTitle!.toUpperCase())) {
+              Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
+                  arguments: UTILITY_BILL_TYPE.INTERNET);
             } else {
               // showCustomSnackBar('Coming Soon');
               showMessageDialog(
@@ -115,12 +121,11 @@ class BillScreen extends StatelessWidget {
                                                           .spaceBetween,
                                                   crossAxisAlignment:
                                                       CrossAxisAlignment.start,
-                                                  children:
-                                                      List<Widget>.from(
-                                                          items.map((item) =>
-                                                              item is SizedBox
-                                                                  ? blackGridCard()
-                                                                  : item)),
+                                                  children: List<Widget>.from(
+                                                      items.map((item) =>
+                                                          item is SizedBox
+                                                              ? blackGridCard()
+                                                              : item)),
                                                 ),
                                                 SpaceVerticalMedium(),
                                               ],

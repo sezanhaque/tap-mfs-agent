@@ -7,6 +7,7 @@ import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/system_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/companyModel.dart';
+import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:agentapp/util/app_enums.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
@@ -116,12 +117,14 @@ class FeesScreen extends StatelessWidget {
       ),
       GestureDetector(
         onTap: () {
-          if (ImplementedBills.contains('INSURANCE')) {
-            // Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(
-            //     TrnsType.Insurance.index));
-            // Get.toNamed(
-            //     RouteHelper.getTrnsCompaniesScreen(TrnsType.Insurance.index));
-
+          // if (ImplementedBills.contains('INSURANCE')) {
+          //   // Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(
+          //   //     TrnsType.Insurance.index));
+          //   Get.toNamed(
+          //       RouteHelper.getTrnsCompaniesScreen(TrnsType.Insurance.index));
+          // }
+          if (UtilityBillService.implementedUtilityBills
+              .contains("INSURANCE")) {
             Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
                 arguments: UTILITY_BILL_TYPE.INSURANCE);
           } else {

@@ -146,12 +146,12 @@ class HomeScreen extends StatelessWidget {
                             )),
                       ],
                     ),
-                    SpaceCustoom(20.0, 0.0),
+                    SpaceCustom(20.0, 0.0),
                     Container(
                       height: .2,
                       color: SubTextColor,
                     ),
-                    SpaceCustoom(20.0, 0.0),
+                    SpaceCustom(20.0, 0.0),
                     Padding(
                       padding: EdgeInsets.only(
                           left: HomeLeftPadding, right: HomeRightPadding),

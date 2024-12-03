@@ -12,6 +12,7 @@ import 'package:agentapp/util/app_enums.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/header_underlined.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -63,15 +64,11 @@ class UtilityBillListScreen extends StatelessWidget
             padding: EdgeInsets.only(
                 left: AppLeftPadding,
                 right: AppRightPadding,
-                top: AppTopPadding),
+                top: UtilityBillTopPadding),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 searchBar(_controller),
-                HeaderUnderlined(
-                    title: _controller.utilityBill.searchBarHeaderName,
-                    textColor: COLOR_INPUT_TEXT),
-                SpaceVerticalMedium(),
                 Expanded(
                   child: Obx(() {
                     if (_controller.isLoading.value)
@@ -89,12 +86,8 @@ class UtilityBillListScreen extends StatelessWidget
                               _controller.utilityPayloadData[index];
 
                           return Container(
-                            margin: const EdgeInsets.symmetric(vertical: 8.0),
-                            decoration: BoxDecoration(
-                              border: Border.all(color: TextFieldBorderColor),
-                              borderRadius: BorderRadiusSmall,
-                            ),
                             child: ListTile(
+                              contentPadding: EdgeInsets.all(0.0),
                               title: Text(_utilityCompany.billerName),
                               subtitle: Text(_utilityCompany.billerCode),
                               trailing: Icon(

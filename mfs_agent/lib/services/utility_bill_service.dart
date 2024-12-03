@@ -43,6 +43,12 @@ class UtilityBillService {
     return _instance;
   }
 
+  /// List of implemented utility bills.
+  static final List<String> implementedUtilityBills = [
+    "INSURANCE",
+    // "INTERNET"
+  ];
+
   Future<void> onUtilityBillInfoNextButtonPressedFactory(
       UtilityBillController _controller) async {
     /// If the custom amount is true, then navigate to the amount input screen.
