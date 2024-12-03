@@ -48,7 +48,7 @@ class UserStatusController extends GetxController implements GetxService {
         response.statusCode != 406 &&
         response.statusCode != 409) {
       showSnackBar(
-          message: getResponseMessage(response.body),
+          message: getResponseMessage(response),
           type: SnackbarType.Failed.index,
           position: SnackPosition.TOP);
     }
