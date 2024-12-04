@@ -168,11 +168,11 @@ class AppConstants {
       "/insurance/preview-payment";
 
   // _____ Utility Bill Payment Apis: Start _____
-  static const String UTILITY_BILL_PREFIX = "/api";
+  static const String UTILITY_BILL_PREFIX = "/api/v1";
   static const String GET_UTILITY_LIST_PAYLOAD =
       "/api/utility/v1/partners-with-config";
-  static const String FETCH_UTILITY_BILL_DETAILS = "/v1/fetch-bill";
-  static const String SUBMIT_UTILITY_PAYMENT = "/v1/pay-bill";
+  static const String FETCH_UTILITY_BILL_DETAILS = "/fetch-bill";
+  static const String SUBMIT_UTILITY_PAYMENT = "/pay-bill";
 
   // _____ Utility Bill Payment Apis: End _____
 
