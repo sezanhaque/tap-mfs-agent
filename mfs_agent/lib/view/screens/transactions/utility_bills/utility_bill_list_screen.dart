@@ -76,6 +76,8 @@ class UtilityBillListScreen extends StatelessWidget
 
                     return ListView.builder(
                         shrinkWrap: true,
+                        keyboardDismissBehavior:
+                            ScrollViewKeyboardDismissBehavior.onDrag,
                         physics: BouncingScrollPhysics(),
                         itemCount: _controller.utilityPayloadData.length,
                         itemBuilder: (context, index) {

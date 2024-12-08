@@ -145,7 +145,7 @@ class UtilityBillDynamicForm extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 8.0),
           child: Column(
             children: [
-              SpaceVerticalMedium(),
+              // SpaceVerticalMedium(),
               LayoutBuilder(
                 builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
                     Row(
