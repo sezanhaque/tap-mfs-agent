@@ -26,9 +26,6 @@ class InsuranceUtilityBill implements IUtilityBill {
   String get searchBarHintText => "insurance_company_name_hint".tr;
 
   @override
-  String get headerName => "all_insurance_companies".tr;
-
-  @override
   String get getServiceNameForRequestApi => "/insurance";
 
   @override

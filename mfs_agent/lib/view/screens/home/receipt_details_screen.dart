@@ -26,12 +26,12 @@ class ReceiptDetailsScreen extends StatelessWidget {
 
   final ScrollController _scrollController = ScrollController();
 
-  var isDownloading = false.obs;
-  var isSharing = false.obs;
+  final RxBool isDownloading = false.obs;
+  final RxBool isSharing = false.obs;
 
   // Enable or disable download & share button
-  var isDownloadButtonEnabled = true.obs;
-  var isShareButtonEnabled = true.obs;
+  final RxBool isDownloadButtonEnabled = true.obs;
+  final RxBool isShareButtonEnabled = true.obs;
 
   /// On download button pressed, generate image and download it.
   Future<void> _onDownloadButtonPressed(

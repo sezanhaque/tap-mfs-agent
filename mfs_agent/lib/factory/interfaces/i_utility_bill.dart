@@ -20,9 +20,6 @@ abstract class IUtilityBill {
   /// Method to get the search bar hint text.
   String get searchBarHintText;
 
-  /// Method to get the header name for the utility bill screen.
-  String get headerName;
-
   /// Method to get the service name for requesting the api based on the transaction type.
   ///
   /// This will be used in utility bill list screen to get bill details.
