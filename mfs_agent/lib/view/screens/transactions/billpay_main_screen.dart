@@ -42,11 +42,13 @@ class BillScreen extends StatelessWidget {
           onTap: () {
             if (ImplementedBills.contains(item.categoryTitle!.toUpperCase())) {
               Get.toNamed(RouteHelper.getSubUtilitiesScreen(item.categoryId));
-            } else if (UtilityBillService.implementedUtilityBills
-                .contains(item.categoryTitle!.toUpperCase())) {
-              Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
-                  arguments: UTILITY_BILL_TYPE.INTERNET);
-            } else {
+            } 
+            // else if (UtilityBillService.implementedUtilityBills
+            //     .contains(item.categoryTitle!.toUpperCase())) {
+            //   Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
+            //       arguments: UTILITY_BILL_TYPE.INTERNET);
+            // }
+            else {
               // showCustomSnackBar('Coming Soon');
               showMessageDialog(
                   isError: false,

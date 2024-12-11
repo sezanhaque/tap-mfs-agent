@@ -117,17 +117,18 @@ class FeesScreen extends StatelessWidget {
       ),
       GestureDetector(
         onTap: () {
-          // if (ImplementedBills.contains('INSURANCE')) {
-          //   // Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(
-          //   //     TrnsType.Insurance.index));
-          //   Get.toNamed(
-          //       RouteHelper.getTrnsCompaniesScreen(TrnsType.Insurance.index));
+          if (ImplementedBills.contains('INSURANCE')) {
+            // Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(
+            //     TrnsType.Insurance.index));
+            Get.toNamed(
+                RouteHelper.getTrnsCompaniesScreen(TrnsType.Insurance.index));
+          }
+          // if (UtilityBillService.implementedUtilityBills
+          //     .contains("INSURANCE")) {
+          //   Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
+          //       arguments: UTILITY_BILL_TYPE.INSURANCE);
           // }
-          if (UtilityBillService.implementedUtilityBills
-              .contains("INSURANCE")) {
-            Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
-                arguments: UTILITY_BILL_TYPE.INSURANCE);
-          } else {
+           else {
             showMessageDialog(
                 isError: false,
                 bodyContent: Column(
