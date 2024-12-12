@@ -18,6 +18,7 @@ import 'package:agentapp/view/commonComponents/header_underlined.dart';
 import 'package:agentapp/view/commonComponents/shadowed_radio_button.dart';
 import 'package:agentapp/view/commonComponents/shadowed_text_field.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
@@ -143,9 +144,18 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
           ),
           SpaceHorizontalMedium(),
           Container(
-            child: Image.network(controller.selectedCompany!.iconSource!,
-                height: 40, width: 40, fit: BoxFit.contain),
-          ),
+              child: CachedNetworkImage(
+            imageUrl: controller.selectedCompany!.iconSource!,
+            height: 40,
+            width: 40,
+            fit: BoxFit.contain,
+            placeholder: (context, url) => CircularProgressIndicator(),
+            errorWidget: (context, url, error) =>
+                Image.asset(ImageConstants.TAP_LOGO, fit: BoxFit.contain),
+          )
+              // Image.network(controller.selectedCompany!.iconSource!,
+              //     height: 40, width: 40, fit: BoxFit.contain),
+              ),
         ],
       );
 

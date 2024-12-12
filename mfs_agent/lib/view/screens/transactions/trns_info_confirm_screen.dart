@@ -15,6 +15,7 @@ import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -36,9 +37,18 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         ),
         SpaceHorizontalMedium(),
         Container(
-          child: Image.network(controller.selectedCompany!.iconSource!,
-              height: 40, width: 40, fit: BoxFit.contain),
-        ),
+            child: CachedNetworkImage(
+          imageUrl: controller.selectedCompany!.iconSource!,
+          height: 40,
+          width: 40,
+          fit: BoxFit.contain,
+          placeholder: (context, url) => CircularProgressIndicator(),
+          errorWidget: (context, url, error) =>
+              Image.asset(ImageConstants.TAP_LOGO, fit: BoxFit.contain),
+        )
+            // Image.network(controller.selectedCompany!.iconSource!,
+            //     height: 40, width: 40, fit: BoxFit.contain),
+            ),
       ];
   List<Widget> nidHeaderInfo() => [
         Text(
@@ -203,40 +213,44 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
           ),
         ),
         SpaceVerticalMedium(),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            RichText(
-              text: TextSpan(
-                children: <TextSpan>[
-                  TextSpan(
-                      text: "${'bill_status'.tr}: ",
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: Colors.black)),
-                  TextSpan(
-                      text: 'Unpaid',
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: ErrorColor)),
-                ],
+
+        /// Show due amount and bill status for all companies except Bangladesh Kindergarten Society (BKS)
+        if (controller.selectedCompany?.code != "BKS") ...[
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              RichText(
+                text: TextSpan(
+                  children: <TextSpan>[
+                    TextSpan(
+                        text: "${'bill_status'.tr}: ",
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold, color: Colors.black)),
+                    TextSpan(
+                        text: 'Unpaid',
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold, color: ErrorColor)),
+                  ],
+                ),
               ),
-            ),
-            RichText(
-              text: TextSpan(
-                children: <TextSpan>[
-                  TextSpan(
-                      text: "${'due_amount'.tr}: ",
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: Colors.black)),
-                  TextSpan(
-                      text:
-                          "৳ ${controller.institutePreviewPaymentModel!.billAmount!}",
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: ErrorColor)),
-                ],
+              RichText(
+                text: TextSpan(
+                  children: <TextSpan>[
+                    TextSpan(
+                        text: "${'due_amount'.tr}: ",
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold, color: Colors.black)),
+                    TextSpan(
+                        text:
+                            "৳ ${controller.institutePreviewPaymentModel!.billAmount!}",
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold, color: ErrorColor)),
+                  ],
+                ),
               ),
-            ),
-          ],
-        ),
+            ],
+          ),
+        ]
       ],
     );
   }

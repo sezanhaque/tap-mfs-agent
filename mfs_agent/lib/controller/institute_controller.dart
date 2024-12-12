@@ -52,6 +52,10 @@ class InstituteController extends GetxController {
 
   late InstituteModel selectedInstitute;
 
+  /// This is for BKS School only.
+  /// this is the service code of selected institute.
+  late String? selectedServiceCode;
+
   List<InstituteConfigDataModel> instituteConfigDataModel = [];
 
   /// _____ Dynamic Input: Start _____
@@ -181,8 +185,12 @@ class InstituteController extends GetxController {
             sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
       }
 
+      String code = selectedInstitute.code! == "BKS"
+          ? selectedServiceCode!
+          : selectedInstitute.code!;
+
       Response response = await instituteRepo.fetchInstitutionPreviewPayment(
-          code: selectedInstitute.code!, fields: dynamicInputFieldValues);
+          code: code, fields: dynamicInputFieldValues);
 
       if (response.statusCode == 200) {
         institutePreviewPaymentModel =
