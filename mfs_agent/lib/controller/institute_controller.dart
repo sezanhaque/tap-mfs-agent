@@ -52,8 +52,8 @@ class InstituteController extends GetxController {
 
   late InstituteModel selectedInstitute;
 
-  /// This is for BKS School only.
-  /// this is the service code of selected institute.
+  /// For a institute, there will be multiple services.
+  /// So, we need to select a service for which we want to make a transaction.
   late String? selectedServiceCode;
 
   List<InstituteConfigDataModel> instituteConfigDataModel = [];
@@ -185,12 +185,8 @@ class InstituteController extends GetxController {
             sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
       }
 
-      String code = selectedInstitute.code! == "BKS"
-          ? selectedServiceCode!
-          : selectedInstitute.code!;
-
       Response response = await instituteRepo.fetchInstitutionPreviewPayment(
-          code: code, fields: dynamicInputFieldValues);
+          code: selectedServiceCode!, fields: dynamicInputFieldValues);
 
       if (response.statusCode == 200) {
         institutePreviewPaymentModel =

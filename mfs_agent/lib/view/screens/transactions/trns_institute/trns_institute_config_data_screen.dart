@@ -62,11 +62,7 @@ class TrnsInstituteConfigDataScreen extends StatelessWidget {
             title: Text(dataModel.feeTypeName),
             trailing: Icon(Icons.arrow_forward, color: Colors.green),
             onTap: () {
-              /// if selected institute is BKS then set selected service code
-              /// This is only for BKS institute
-              if (controller.selectedInstitute.code == "BKS") {
-                controller.selectedServiceCode = dataModel.code;
-              }
+              controller.selectedServiceCode = dataModel.code;
               Get.toNamed(RouteHelper.getTrnsInstituteDynamicInputScreen(),
                   arguments: [
                     {"fieldList": dataModel.fieldList}

@@ -214,8 +214,9 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         ),
         SpaceVerticalMedium(),
 
-        /// Show due amount and bill status for all companies except Bangladesh Kindergarten Society (BKS)
-        if (controller.selectedCompany?.code != "BKS") ...[
+        /// Show due amount and bill status if bill amount is greater than 0
+        if (double.parse(controller.institutePreviewPaymentModel!.billAmount!) >
+            0) ...[
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
