@@ -131,9 +131,6 @@ class TrnsInstituteListScreen extends StatelessWidget {
                                   onTap: () {
                                     controller
                                         .fetchInstitutionConfigData(institute);
-
-                                    Get.toNamed(RouteHelper
-                                        .getTrnsInstituteConfigDataScreen());
                                   },
                                 ),
                               );

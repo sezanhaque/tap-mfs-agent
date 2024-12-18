@@ -157,6 +157,17 @@ class InstituteController extends GetxController {
             : [];
 
         instituteConfigDataModel.assignAll(configDataList);
+
+        /// Here we are checking if there is only one service for the institution.
+        /// If yes, then we will navigate to dynamic input screen.
+        /// If no, then we will navigate to config data screen.
+        if (configDataList.length == 1)
+          Get.toNamed(RouteHelper.getTrnsInstituteDynamicInputScreen(),
+              arguments: [
+                {"fieldList": configDataList.first.fieldList}
+              ]);
+        else
+          Get.toNamed(RouteHelper.getTrnsInstituteConfigDataScreen());
       } else {
         showErrorDialogMessage(message: getResponseMessage(response));
       }
