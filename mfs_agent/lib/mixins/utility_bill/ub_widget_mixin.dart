@@ -1,7 +1,7 @@
 import 'package:agentapp/controller/utility_bill_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/models/utility_bill/utility_bill_info_model.dart';
+import 'package:agentapp/models/utility_bill/ub_info_model.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
@@ -22,7 +22,7 @@ import 'package:get/get.dart';
 /// @author: Sayedul Haque Sarker
 ///
 /// @email: sezansarker@gmail.com
-mixin UtilityBillWidgetMixin {
+mixin UbWidgetMixin {
   Widget searchBar(UtilityBillController _controller) {
     return Container(
       child: Column(
@@ -67,7 +67,7 @@ mixin UtilityBillWidgetMixin {
 }
 
 /// Mixin for Utility Bill Dynamic Input Screen Widgets to inherit from.
-mixin UtilityBillDynamicInputWidgetMixin {
+mixin UbDynamicInputWidgetMixin {
   /// This Widget is used to create the title bar of the screen with the biller name and logo.
   ///
   /// It also includes the underline for the title bar.
@@ -109,7 +109,7 @@ mixin UtilityBillDynamicInputWidgetMixin {
 /// - get header info widget
 /// - get utility bill info widget
 /// - billing info list widget
-mixin UtilityBillDetailsWidgetMixin {
+mixin UbDetailsWidgetMixin {
   /// Widget for Utility Bill Details Header Info.
   Widget getHeaderInfo(
       {required String title,
@@ -140,7 +140,7 @@ mixin UtilityBillDetailsWidgetMixin {
   /// Widget for Utility Bill Details Summary Info.
   ///
   /// It will generate a list of billing info based on the payload of the Utility Bill Summary.
-  Widget getUtilityBillInfo(UtilityBillInfoModel utilityBillSummary) {
+  Widget getUtilityBillInfo(UbInfoModel utilityBillSummary) {
     return Column(children: [
       CardWrap(
         cardWidth: double.maxFinite,
@@ -150,7 +150,7 @@ mixin UtilityBillDetailsWidgetMixin {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: utilityBillSummary.data!.payload
-                .map<Widget>((UtilityBillInfoPayload item) =>
+                .map<Widget>((UbInfoPayload item) =>
                     billingInfoList(label: item.label!, value: item.value!))
                 .toList(),
           ),

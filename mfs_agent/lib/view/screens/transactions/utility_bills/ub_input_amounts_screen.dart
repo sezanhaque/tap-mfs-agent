@@ -1,9 +1,8 @@
-
 import 'package:agentapp/controller/utility_bill_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/mixins/utility_bill/utility_bill_widget_mixin.dart';
+import 'package:agentapp/mixins/utility_bill/ub_widget_mixin.dart';
 import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/view/commonComponents/amount_tag.dart';
@@ -21,13 +20,12 @@ import 'package:get/get.dart';
 /// It also displays the current balance of the user's wallet.
 ///
 /// The user can tap on the amount tag to input the amount manually.
-class UtilityBillInputAmountsScreen extends StatelessWidget
-    with UtilityBillDetailsWidgetMixin {
+class UbInputAmountsScreen extends StatelessWidget with UbDetailsWidgetMixin {
   final UtilityBillController _controller = UtilityBillController.instance;
   final UtilityBillService _utilityBillService = UtilityBillService();
   late final List<int> _inputAmounts;
 
-  UtilityBillInputAmountsScreen({Key? key}) : super(key: key) {
+  UbInputAmountsScreen({Key? key}) : super(key: key) {
     _inputAmounts = _controller.utilityBill.inputAmounts;
   }
 

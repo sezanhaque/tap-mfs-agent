@@ -12,13 +12,13 @@ import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
-class UtilityBillSubmitScreen extends StatelessWidget {
+class UbSubmitScreen extends StatelessWidget {
   final UtilityBillController _controller = UtilityBillController.instance;
   final UtilityBillService _utilityBillService = UtilityBillService();
   final TextEditingController pinCodeController =
       new TextEditingController(text: "");
 
-  UtilityBillSubmitScreen({Key? key}) : super(key: key) {
+  UbSubmitScreen({Key? key}) : super(key: key) {
     _controller.isPinValid.value = false;
     pinCodeController.clear();
   }

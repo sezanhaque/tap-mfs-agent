@@ -1,4 +1,4 @@
-import 'package:agentapp/factory/interfaces/i_utility_bill.dart';
+import 'package:agentapp/factory/utility_bill/interfaces/i_utility_bill.dart';
 import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:get/get.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';

@@ -45,11 +45,11 @@ import 'package:agentapp/view/screens/registration/shop_image.dart';
 import 'package:agentapp/view/screens/splash/splash_screen.dart';
 import 'package:agentapp/view/screens/tap_limit/tap_limit_screen.dart';
 import 'package:agentapp/view/screens/transactions/billpay_main_screen.dart';
-import 'package:agentapp/view/screens/transactions/utility_bills/utility_bill_confirm_screen.dart';
-import 'package:agentapp/view/screens/transactions/utility_bills/utility_bill_dynamic_input_screen.dart';
-import 'package:agentapp/view/screens/transactions/utility_bills/utility_bill_input_amounts_screen.dart';
-import 'package:agentapp/view/screens/transactions/utility_bills/utility_bill_list_screen.dart';
-import 'package:agentapp/view/screens/transactions/utility_bills/utility_submit_screen.dart';
+import 'package:agentapp/view/screens/transactions/utility_bills/ub_confirm_screen.dart';
+import 'package:agentapp/view/screens/transactions/utility_bills/ub_dynamic_input_screen.dart';
+import 'package:agentapp/view/screens/transactions/utility_bills/ub_input_amounts_screen.dart';
+import 'package:agentapp/view/screens/transactions/utility_bills/ub_list_screen.dart';
+import 'package:agentapp/view/screens/transactions/utility_bills/ub_submit_screen.dart';
 import 'package:agentapp/view/screens/transactions/fees_main_screen.dart';
 import 'package:agentapp/view/screens/transactions/reb_prepaid_receipt.dart';
 import 'package:agentapp/view/screens/transactions/reb_prepaid_screen.dart';
@@ -647,23 +647,20 @@ class RouteHelper {
 
     GetPage(
         name: _utilityBillListScreen,
-        page: () => UtilityBillListScreen(),
+        page: () => UbListScreen(),
         binding: UtilityBillBinding()),
 
     GetPage(
         name: _utilityBillDynamicInputScreen,
-        page: () => UtilityBillDynamicInputScreen()),
+        page: () => UbDynamicInputScreen()),
 
-    GetPage(
-        name: _utilityBillConfirmScreen,
-        page: () => UtilityBillConfirmScreen()),
+    GetPage(name: _utilityBillConfirmScreen, page: () => UbConfirmScreen()),
 
     GetPage(
         name: _utilityBillInputAmountsScreen,
-        page: () => UtilityBillInputAmountsScreen()),
+        page: () => UbInputAmountsScreen()),
 
-    GetPage(
-        name: _utilityBillSubmitScreen, page: () => UtilityBillSubmitScreen()),
+    GetPage(name: _utilityBillSubmitScreen, page: () => UbSubmitScreen()),
 
     /// _____ Utility Bill Payment: End _____
 

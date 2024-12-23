@@ -1,5 +1,5 @@
-class UtilityBillSuccessPayload {
-  UtilityBillSuccessPayload(
+class UbSuccessPayload {
+  UbSuccessPayload(
       {required this.trxRefNo,
       required this.charge,
       required this.message,
@@ -19,8 +19,8 @@ class UtilityBillSuccessPayload {
     };
   }
 
-  factory UtilityBillSuccessPayload.fromJson(Map<String, dynamic> json) {
-    return UtilityBillSuccessPayload(
+  factory UbSuccessPayload.fromJson(Map<String, dynamic> json) {
+    return UbSuccessPayload(
         trxRefNo: json["trxRefNo"],
         charge: json["charge"],
         message: json["message"],

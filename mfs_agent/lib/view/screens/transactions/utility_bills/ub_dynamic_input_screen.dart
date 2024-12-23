@@ -1,7 +1,7 @@
 import 'package:agentapp/controller/utility_bill_controller.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/mixins/utility_bill/utility_bill_widget_mixin.dart';
+import 'package:agentapp/mixins/utility_bill/ub_widget_mixin.dart';
 import 'package:agentapp/view/commonComponents/bottom_widget.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
@@ -17,9 +17,10 @@ import 'package:get/get.dart';
 /// Then we initialize the field list and the field values using the selected utility company payload.
 ///
 /// Finally, we display the dynamic form using the [UtilityBillDynamicForm] widget.
-class UtilityBillDynamicInputScreen extends StatelessWidget
-    with UtilityBillDynamicInputWidgetMixin {
-  UtilityBillDynamicInputScreen({Key? key}) : super(key: key) {
+class UbDynamicInputScreen extends StatelessWidget
+    with UbDynamicInputWidgetMixin {
+      
+  UbDynamicInputScreen({Key? key}) : super(key: key) {
     final UtilityBillController _controller = UtilityBillController.instance;
 
     _controller.selectedUtilityCompany.payload

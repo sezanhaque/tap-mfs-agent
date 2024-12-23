@@ -1,12 +1,12 @@
 import 'package:agentapp/controller/utility_bill_controller.dart';
 import 'package:agentapp/data/repository/utility_bill_repo.dart';
-import 'package:agentapp/factory/interfaces/i_utility_bill.dart';
-import 'package:agentapp/factory/utility_bill_factory.dart';
+import 'package:agentapp/factory/utility_bill/interfaces/i_utility_bill.dart';
+import 'package:agentapp/factory/utility_bill/utility_bill_factory.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/mixins/utility_bill/utility_bill_widget_mixin.dart';
-import 'package:agentapp/models/utility_bill/utility_bill_payload_model.dart';
+import 'package:agentapp/mixins/utility_bill/ub_widget_mixin.dart';
+import 'package:agentapp/models/utility_bill/ub_payload_model.dart';
 import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
@@ -24,8 +24,7 @@ import 'package:get/get.dart';
 /// The user can also search for a utility bill by name or code.
 ///
 /// This is the entry point for the UtilityBillScreen.
-class UtilityBillListScreen extends StatelessWidget
-    with UtilityBillWidgetMixin {
+class UbListScreen extends StatelessWidget with UbWidgetMixin {
   late final UtilityBillController _controller;
 
   /// The UtilityBill object is created dynamically using the UtilityFactory
@@ -33,7 +32,7 @@ class UtilityBillListScreen extends StatelessWidget
   /// It can be any type of UtilityBill object, such as Insurance, Internet etc.
   late final IUtilityBill utilityBill;
 
-  UtilityBillListScreen({Key? key}) : super(key: key) {
+  UbListScreen({Key? key}) : super(key: key) {
     // Retrieve the UtilityType passed from navigation arguments
     final UTILITY_BILL_TYPE type = Get.arguments as UTILITY_BILL_TYPE;
 
@@ -81,7 +80,7 @@ class UtilityBillListScreen extends StatelessWidget
                         physics: BouncingScrollPhysics(),
                         itemCount: _controller.utilityPayloadData.length,
                         itemBuilder: (context, index) {
-                          UtilityPayloadData _utilityCompany =
+                          UbPayloadData _utilityCompany =
                               _controller.utilityPayloadData[index];
 
                           return Container(

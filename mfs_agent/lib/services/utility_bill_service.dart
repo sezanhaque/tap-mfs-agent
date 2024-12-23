@@ -3,8 +3,8 @@ import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
-import 'package:agentapp/models/utility_bill/utility_bill_info_model.dart';
-import 'package:agentapp/models/utility_bill/utility_bill_success_payload_model.dart';
+import 'package:agentapp/models/utility_bill/ub_info_model.dart';
+import 'package:agentapp/models/utility_bill/ub_success_payload_model.dart';
 import 'package:agentapp/services/receipt_service.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
@@ -94,7 +94,7 @@ class UtilityBillService {
     }
   }
 
-  Future<void> onUtilityBillInfoNextButtonPressedFactory(
+  Future<void> onUbInfoNextButtonPressed(
       UtilityBillController _controller) async {
     /// If the custom amount is true, then navigate to the amount input screen.
     if (_controller.selectedUtilityCompany.customAmt) {
@@ -185,7 +185,7 @@ class UtilityBillService {
   /// List of widgets to display the information cells in the Submit screen & Success Dialog.
   List<Widget> getInfoCells(
       {required FeesAndChargesModel feesAndCharges,
-      UtilityBillSuccessPayload? payload}) {
+      UbSuccessPayload? payload}) {
     return [
       payload != null
           ? Row(
@@ -242,8 +242,7 @@ class UtilityBillService {
 
   /// Widget to display the transaction summary in the Submit screen & Success Dialog.
   Widget getTransactionSummary(
-      {required UtilityBillController controller,
-      UtilityBillSuccessPayload? payload}) {
+      {required UtilityBillController controller, UbSuccessPayload? payload}) {
     bool enableDownloadButton = false;
     String? serviceCode;
 
@@ -269,7 +268,7 @@ class UtilityBillService {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 ...controller.utilityBillSummary!.data!.headerPayload
-                    .map((UtilityBillInfoPayload item) {
+                    .map((UbInfoPayload item) {
                   return Text(
                     "${item.label}: ${item.value}",
                     style: TextStyle(
@@ -304,8 +303,7 @@ class UtilityBillService {
 
   /// Method to show success dialog.
   void getSuccessDialog(
-      {required UtilityBillController controller,
-      UtilityBillSuccessPayload? payload}) {
+      {required UtilityBillController controller, UbSuccessPayload? payload}) {
     String descText = controller.utilityBill.successDialogDescriptionText;
 
     showMessageDialog(
