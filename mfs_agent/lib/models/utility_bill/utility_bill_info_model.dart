@@ -40,8 +40,8 @@ class UtilityBillInfoData {
   });
 
   final String? title;
-  final int? minBillAmount;
-  final int? billAmount;
+  final double? minBillAmount;
+  final double? billAmount;
   final List<UtilityBillInfoPayload> headerPayload;
   final List<UtilityBillInfoPayload> payload;
 

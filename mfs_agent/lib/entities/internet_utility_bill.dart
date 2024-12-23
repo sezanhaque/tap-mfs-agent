@@ -1,5 +1,5 @@
 import 'package:agentapp/factory/interfaces/i_utility_bill.dart';
-import 'package:agentapp/util/app_enums.dart';
+import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
 /// This class represents the internet utility bill entity.
@@ -14,6 +14,9 @@ import 'package:get/get_utils/src/extensions/internacionalization.dart';
 class InternetUtilityBill implements IUtilityBill {
   @override
   UTILITY_BILL_TYPE get type => UTILITY_BILL_TYPE.INTERNET;
+
+  @override
+  String get billerCode => "ISP";
 
   @override
   String get appBarTitle => "internet_payment".tr;

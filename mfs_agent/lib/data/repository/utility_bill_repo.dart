@@ -22,13 +22,13 @@ class UtilityBillRepo {
   UtilityBillRepo({required this.apiClient, required this.sharedPreferences});
 
   /// Fetch utility list with payload.
-  Future<Response> fetchUtilityListWithPayload() async {
+  Future<Response> fetchUtilityListWithPayload({required String billerCode}) async {
     String token = sharedPreferences.getString(AppConstants.TOKEN)!;
     String phoneNumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!;
 
     return await apiClient.postData(
-        AppConstants.GET_UTILITY_LIST_PAYLOAD, {"billerCode": "INSURANCE"},
+        AppConstants.GET_UTILITY_LIST_PAYLOAD, {"billerCode": billerCode},
         headers: {"msisdn": phoneNumber, "Authorization": "Bearer $token"});
   }
 

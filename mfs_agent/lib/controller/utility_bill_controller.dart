@@ -136,7 +136,8 @@ class UtilityBillController extends GetxController {
     try {
       isLoading.value = true;
 
-      Response response = await _utilityBillRepo.fetchUtilityListWithPayload();
+      Response response = await _utilityBillRepo.fetchUtilityListWithPayload(
+          billerCode: utilityBill.billerCode);
 
       if (response.statusCode == 200 &&
           response.body != null &&

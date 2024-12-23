@@ -7,7 +7,7 @@ import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/mixins/utility_bill/utility_bill_widget_mixin.dart';
 import 'package:agentapp/models/utility_bill/utility_bill_payload_model.dart';
-import 'package:agentapp/util/app_enums.dart';
+import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';

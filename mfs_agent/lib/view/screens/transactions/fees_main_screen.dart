@@ -1,6 +1,4 @@
 import 'package:agentapp/controller/trns_controller.dart';
-import 'package:agentapp/data/api/api_client.dart';
-import 'package:agentapp/data/repository/utility_bill_repo.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
@@ -8,7 +6,6 @@ import 'package:agentapp/helper/system_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/companyModel.dart';
 import 'package:agentapp/services/utility_bill_service.dart';
-import 'package:agentapp/util/app_enums.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
@@ -17,7 +14,6 @@ import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 // class HomeScreen extends StatefulWidget {
 //   const HomeScreen({Key key}) : super(key: key);
@@ -123,8 +119,11 @@ class FeesScreen extends StatelessWidget {
           //   Get.toNamed(
           //       RouteHelper.getTrnsCompaniesScreen(TrnsType.Insurance.index));
           // }
-          if (UtilityBillService.implementedUtilityBills
-              .contains("INSURANCE")) {
+          var utilityBillTypeResult =
+              UtilityBillService.getUtilityBillTypeIfImplemented(
+                  UTILITY_BILL_TYPE.INSURANCE.toShortString());
+
+          if (utilityBillTypeResult is UTILITY_BILL_TYPE) {
             Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
                 arguments: UTILITY_BILL_TYPE.INSURANCE);
           } else {
