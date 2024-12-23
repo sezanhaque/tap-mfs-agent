@@ -161,12 +161,6 @@ class AppConstants {
   static const String GET_INSTITUTION_FEE_CHARGE = '/fee_charge';
   static const String SUBMIT_INSTITUTE_PAYMENT = '/institute/payment';
 
-  /// Insurance Payment Apis
-  static const String GET_INSURANCE_LIST = "/institute/institution-list";
-  static const String INSURANCE_CONFIG_DATA = "/insurance/config-data";
-  static const String GET_INSURANCE_PREVIEW_PAYMENT =
-      "/insurance/preview-payment";
-
   // _____ Utility Bill Payment Apis: Start _____
   static const String UTILITY_BILL_PREFIX = "/api/v1";
   static const String GET_UTILITY_LIST_PAYLOAD =
@@ -213,7 +207,8 @@ class AppConstants {
   static const String REBPostpaidReceipt = "/rebpo_details?transactionId=";
   static const String StatementReceipt = "/receipt_get_details";
   static const String EKPAY_BILL = "/ekpay_bill";
-  static const String EKPAY_PAYMENT = "/api/v1/utility/ekpay_payment";
+  static const String EKPAY_PAYMENT =
+      UTILITY_BILL_PREFIX + "/utility/ekpay_payment";
   static const String GETFEESANDCHARGES =
       "/GetFeesAndChargesWithCommissionDetail";
   static const String GET_FEES_AND_COMMISSION = "/get-fee-and-commision";
