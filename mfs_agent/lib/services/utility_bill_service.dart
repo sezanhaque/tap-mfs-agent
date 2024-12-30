@@ -59,7 +59,8 @@ class UtilityBillService {
   /// So, we need to check them by their string key.
   static final Map<String, UTILITY_BILL_TYPE> _services = {
     "INSURANCE": UTILITY_BILL_TYPE.INSURANCE,
-    "INTERNET": UTILITY_BILL_TYPE.INTERNET,
+    "Internet": UTILITY_BILL_TYPE.INTERNET,
+    "ইন্টারনেট": UTILITY_BILL_TYPE.INTERNET,
     "Gas": UTILITY_BILL_TYPE.GAS,
     "গ্যাস": UTILITY_BILL_TYPE.GAS,
   };
