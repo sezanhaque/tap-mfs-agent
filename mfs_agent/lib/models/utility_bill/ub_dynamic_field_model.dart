@@ -32,7 +32,7 @@ class UbDynamicFieldModel {
       required: json["required"] ?? false,
       dataType: json["dataType"] ?? "",
       hint: json["hint"] ?? "",
-      maxLen: json["maxLen"] ?? "",
+      maxLen: json["maxLen"] ?? "20",
       regex: json["regex"] ?? "",
       options: json["options"] == null
           ? []
