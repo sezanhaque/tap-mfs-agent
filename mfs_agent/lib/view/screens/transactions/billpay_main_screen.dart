@@ -42,9 +42,9 @@ class BillScreen extends StatelessWidget {
           onTap: () {
             final utilityBillType = findUtilityBillType(item.categoryTitle!);
 
-            var utilityBillTypeResult =
-                UtilityBillService.getUtilityBillTypeIfImplemented(
-                    item.categoryTitle!);
+            // var utilityBillTypeResult =
+            //     UtilityBillService.getUtilityBillTypeIfImplemented(
+            //         item.categoryTitle!);
 
             if (ImplementedBills.contains(item.categoryTitle!.toUpperCase())) {
               Get.toNamed(RouteHelper.getSubUtilitiesScreen(item.categoryId));

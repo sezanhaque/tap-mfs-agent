@@ -1,4 +1,5 @@
 import 'package:agentapp/controller/trns_controller.dart';
+import 'package:agentapp/entities/insurance_utility_bill.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
@@ -113,40 +114,43 @@ class FeesScreen extends StatelessWidget {
       ),
       GestureDetector(
         onTap: () {
+            Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
+                arguments: InsuranceUtilityBill());
+                
           // if (ImplementedBills.contains('INSURANCE')) {
           //   // Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(
           //   //     TrnsType.Insurance.index));
           //   Get.toNamed(
           //       RouteHelper.getTrnsCompaniesScreen(TrnsType.Insurance.index));
           // }
-          var utilityBillTypeResult =
-              UtilityBillService.getUtilityBillTypeIfImplemented(
-                  UTILITY_BILL_TYPE.INSURANCE.toShortString());
+          // var utilityBillTypeResult =
+          //     UtilityBillService.getUtilityBillTypeIfImplemented(
+          //         UTILITY_BILL_TYPE.INSURANCE.toShortString());
 
-          if (utilityBillTypeResult is UTILITY_BILL_TYPE) {
-            Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
-                arguments: UTILITY_BILL_TYPE.INSURANCE);
-          } else {
-            showMessageDialog(
-                isError: false,
-                bodyContent: Column(
-                  children: [
-                    Text('not_available'.tr, style: RichTextNormaStyle),
-                    Text('coming_soon'.tr, style: RichTextBoldStyle)
-                  ],
-                ),
-                footerContent: Text(
-                  'back'.tr,
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_LARGE,
-                      color: BtnTextColor),
-                ),
-                footerBgColor: PrimaryColor,
-                bodyIcon: "assets/icons/ic_coming_soon.svg",
-                footerWidgetOnTap: () {
-                  Get.back();
-                });
-          }
+          // if (utilityBillTypeResult is UTILITY_BILL_TYPE) {
+          //   Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
+          //       arguments: UTILITY_BILL_TYPE.INSURANCE);
+          // } else {
+          //   showMessageDialog(
+          //       isError: false,
+          //       bodyContent: Column(
+          //         children: [
+          //           Text('not_available'.tr, style: RichTextNormaStyle),
+          //           Text('coming_soon'.tr, style: RichTextBoldStyle)
+          //         ],
+          //       ),
+          //       footerContent: Text(
+          //         'back'.tr,
+          //         style: TextStyle(
+          //             fontSize: Dimensions.FONT_SIZE_LARGE,
+          //             color: BtnTextColor),
+          //       ),
+          //       footerBgColor: PrimaryColor,
+          //       bodyIcon: "assets/icons/ic_coming_soon.svg",
+          //       footerWidgetOnTap: () {
+          //         Get.back();
+          //       });
+          // }
         },
         child: GridCardUnit(
           cardWidth: (SizeConfig.screenWidth! - 60) / 3,

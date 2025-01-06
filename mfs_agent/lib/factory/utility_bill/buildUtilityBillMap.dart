@@ -28,7 +28,7 @@ void buildUtilityBillMap() {
 }
 
 /// Finds the corresponding `UTILITY_BILL_TYPE` for a given key
-UTILITY_BILL_TYPE? findUtilityBillType(String key) {
+IUtilityBill? findUtilityBillType(String key) {
   // Ensure the map is populated
   if (utilityBillMap.isEmpty) {
     buildUtilityBillMap();
@@ -39,10 +39,12 @@ UTILITY_BILL_TYPE? findUtilityBillType(String key) {
   if (utilityBill == null) return null;
 
   // Get the annotation
-  final classMirror = utilityBillReflector.reflectType(utilityBill.runtimeType);
-  final annotation =
-      classMirror.metadata.firstWhere((meta) => meta is UtilityBillAnnotation)
-          as UtilityBillAnnotation;
+  // final classMirror = utilityBillReflector.reflectType(utilityBill.runtimeType);
+  // final annotation =
+  //     classMirror.metadata.firstWhere((meta) => meta is UtilityBillAnnotation)
+  //         as UtilityBillAnnotation;
 
-  return annotation.type;
+  // return annotation.type;
+
+  return utilityBill;
 }

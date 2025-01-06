@@ -15,7 +15,7 @@ import 'package:get/get_utils/src/extensions/internacionalization.dart';
 ///
 /// @email: sezansarker@gmail.com
 @utilityBillReflector
-@UtilityBillAnnotation(type: UTILITY_BILL_TYPE.INSURANCE, serviceKeys: ["INSURANCE"])
+@UtilityBillAnnotation(serviceKeys: ["INSURANCE"])
 class InsuranceUtilityBill implements IUtilityBill {
   @override
   UTILITY_BILL_TYPE get type => UTILITY_BILL_TYPE.INSURANCE;

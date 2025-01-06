@@ -33,11 +33,8 @@ class UbListScreen extends StatelessWidget with UbWidgetMixin {
   late final IUtilityBill utilityBill;
 
   UbListScreen({Key? key}) : super(key: key) {
-    // Retrieve the UtilityType passed from navigation arguments
-    final UTILITY_BILL_TYPE type = Get.arguments as UTILITY_BILL_TYPE;
 
-    // Initialize the controller dynamically using the UtilityFactory
-    utilityBill = UtilityBillFactory.create(type);
+    final IUtilityBill utilityBill = Get.arguments as IUtilityBill;
 
     // Inject controller
     _controller = Get.put(UtilityBillController(
