@@ -63,6 +63,7 @@ class UtilityBillService {
     "ইন্টারনেট": UTILITY_BILL_TYPE.INTERNET,
     "Gas": UTILITY_BILL_TYPE.GAS,
     "গ্যাস": UTILITY_BILL_TYPE.GAS,
+    "GOVT": UTILITY_BILL_TYPE.GOVT,
   };
 
   /// Method to check if a service Key is implemented.
