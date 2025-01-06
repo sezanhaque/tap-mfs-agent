@@ -234,43 +234,48 @@ class FeesScreen extends StatelessWidget {
       ),
       GestureDetector(
         onTap: () {
-          if (ImplementedBills.contains('LNTXE')) {
-            Get.find<TrnsController>().resetValues();
-            Get.find<TrnsController>().selectedCompany = new CompanyModel(
-                code: "LNTXE",
-                description: "LNTXE".tr,
-                iconSource: ImageConstants.LNTXE);
-            Get.toNamed(
-                RouteHelper.getTrnsInfoInputScreen(TrnsType.LNTXE.index));
-          } else {
-            // showCustomSnackBar('Coming Soon');
-            showMessageDialog(
-                isError: false,
-                bodyContent: Column(
-                  children: [
-                    Text('not_available'.tr, style: RichTextNormaStyle),
-                    Text('coming_soon'.tr, style: RichTextBoldStyle)
-                  ],
-                ),
-                footerContent: Text(
-                  'back'.tr,
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_LARGE,
-                      color: BtnTextColor),
-                ),
-                footerBgColor: PrimaryColor,
-                bodyIcon: "assets/icons/ic_coming_soon.svg",
-                footerWidgetOnTap: () {
-                  Get.back();
-                });
-          }
+          Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
+              arguments: UTILITY_BILL_TYPE.GOVT);
+
+          // if (ImplementedBills.contains('LNTXE')) {
+          //   Get.find<TrnsController>().resetValues();
+          //   Get.find<TrnsController>().selectedCompany = new CompanyModel(
+          //       code: "LNTXE",
+          //       description: "LNTXE".tr,
+          //       iconSource: ImageConstants.LNTXE);
+          //   Get.toNamed(
+          //       RouteHelper.getTrnsInfoInputScreen(TrnsType.LNTXE.index));
+          // }
+
+          // else {
+          //   // showCustomSnackBar('Coming Soon');
+          //   showMessageDialog(
+          //       isError: false,
+          //       bodyContent: Column(
+          //         children: [
+          //           Text('not_available'.tr, style: RichTextNormaStyle),
+          //           Text('coming_soon'.tr, style: RichTextBoldStyle)
+          //         ],
+          //       ),
+          //       footerContent: Text(
+          //         'back'.tr,
+          //         style: TextStyle(
+          //             fontSize: Dimensions.FONT_SIZE_LARGE,
+          //             color: BtnTextColor),
+          //       ),
+          //       footerBgColor: PrimaryColor,
+          //       bodyIcon: "assets/icons/ic_coming_soon.svg",
+          //       footerWidgetOnTap: () {
+          //         Get.back();
+          //       });
+          // }
         },
         child: GridCardUnit(
           cardWidth: (SizeConfig.screenWidth! - 60) / 3,
           cardHeight: (SizeConfig.screenWidth! - 60) / 3.6,
           color: gridColors[getGridColorIndex()],
-          cardBodyImgPath: ImageConstants.LNTXE,
-          cardFooterText: 'LNTXE'.tr,
+          cardBodyImgPath: ImageConstants.GOVT_FEES,
+          cardFooterText: 'govt'.tr,
         ),
       )
     ];

@@ -24,7 +24,7 @@ List<String> ImplementedBills = [
   "WZPDCE",
   "JALGE",
   "PASGE",
-  "LNTXE",
+  // "LNTXE",
   "BPDBPR",
   "KGDCL"
 ];

@@ -17,7 +17,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 /// Enum for Utility Bill Type
-enum UTILITY_BILL_TYPE { INSURANCE, INTERNET, GAS }
+enum UTILITY_BILL_TYPE { INSURANCE, INTERNET, GAS, GOVT }
 
 extension ParseToString on UTILITY_BILL_TYPE {
   /// Extension method for Field Types to get the name of the enum value.

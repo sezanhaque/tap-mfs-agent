@@ -423,6 +423,11 @@
   "gas_company_name_hint": "Type here company name / code",
   "gas_company_bill": "Gas Company Bill",
   "invalid_gas_company_details": "Invalid Gas Company bill details",
+
+  "govt": "Govt.",
+  "govt_fees": "Govt. Fees",
+  "search_govt_service": "Search Govt. Service",
+  "govt_service_name_hint": "Type here service name / code",
   
   "insufficient_funds": "Insufficient funds",
   "error_fetching_bills": "Error fetching bills",
