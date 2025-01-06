@@ -1,4 +1,6 @@
 import 'package:agentapp/factory/utility_bill/interfaces/i_utility_bill.dart';
+import 'package:agentapp/factory/utility_bill/utility_bill_annotation.dart';
+import 'package:agentapp/factory/utility_bill/utility_bill_reflector.dart';
 import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
@@ -11,6 +13,9 @@ import 'package:get/get_utils/src/extensions/internacionalization.dart';
 /// @author: Sayedul Haque Sarker
 ///
 /// @email: sezansarker@gmail.com
+@utilityBillReflector
+@UtilityBillAnnotation(
+    type: UTILITY_BILL_TYPE.GAS, serviceKeys: ["Gas", "গ্যাস"])
 class GasUtilityBill implements IUtilityBill {
   @override
   UTILITY_BILL_TYPE get type => UTILITY_BILL_TYPE.GAS;

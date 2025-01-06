@@ -5,8 +5,10 @@ import 'package:agentapp/controller/localization_controller.dart';
 import 'package:agentapp/controller/registration_controller.dart';
 import 'package:agentapp/controller/sign_in_controller.dart';
 import 'package:agentapp/controller/theme_controller.dart';
+import 'package:agentapp/factory/utility_bill/buildUtilityBillMap.dart';
 // import 'package:agentapp/helper/notification_helper.dart';
 import 'package:agentapp/helper/route_helper.dart';
+import 'package:agentapp/main.reflectable.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/messages.dart';
@@ -46,6 +48,8 @@ Future<void> main() async {
   //     FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
   //   }
   // } catch (e) {}
+  initializeReflectable();
+  buildUtilityBillMap();
 
   runApp(MyApp(languages: _languages, cameras: cameras));
 }

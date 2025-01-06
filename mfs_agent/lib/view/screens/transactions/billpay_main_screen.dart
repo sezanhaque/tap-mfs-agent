@@ -1,4 +1,5 @@
 import 'package:agentapp/controller/trns_controller.dart';
+import 'package:agentapp/factory/utility_bill/buildUtilityBillMap.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
@@ -39,15 +40,22 @@ class BillScreen extends StatelessWidget {
     _gridColorIndex = -1;
     return List<Widget>.from(fetchedData.map((item) => GestureDetector(
           onTap: () {
+            final utilityBillType = findUtilityBillType(item.categoryTitle!);
+
             var utilityBillTypeResult =
                 UtilityBillService.getUtilityBillTypeIfImplemented(
                     item.categoryTitle!);
 
             if (ImplementedBills.contains(item.categoryTitle!.toUpperCase())) {
               Get.toNamed(RouteHelper.getSubUtilitiesScreen(item.categoryId));
-            } else if (utilityBillTypeResult is UTILITY_BILL_TYPE) {
+            }
+            // else if (utilityBillTypeResult is UTILITY_BILL_TYPE) {
+            //   Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
+            //       arguments: utilityBillTypeResult);
+            // }
+            else if (utilityBillType != null) {
               Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
-                  arguments: utilityBillTypeResult);
+                  arguments: utilityBillType);
             } else {
               // showCustomSnackBar('Coming Soon');
               showMessageDialog(
