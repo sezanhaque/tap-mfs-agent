@@ -8,6 +8,7 @@ class UtilityBillReflector extends Reflectable {
           typingCapability,
           metadataCapability,
           reflectedTypeCapability,
+          declarationsCapability,
         );
 }
 

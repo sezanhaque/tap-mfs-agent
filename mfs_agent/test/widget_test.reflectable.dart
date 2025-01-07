@@ -44,7 +44,8 @@ final _data = <r.Reflectable, r.ReflectorData>{
             const <Object>[
               prefix0.utilityBillReflector,
               const prefix5.UtilityBillAnnotation(
-                  serviceKeys: const ["INSURANCE"])
+                  serviceKeys: const ["INSURANCE"]),
+              const pragma('vm:entry-point')
             ],
             null),
         r.NonGenericClassMirrorImpl(
@@ -83,7 +84,8 @@ final _data = <r.Reflectable, r.ReflectorData>{
             const <Object>[
               prefix0.utilityBillReflector,
               const prefix5.UtilityBillAnnotation(
-                  serviceKeys: const ["Gas", "গ্যাস"])
+                  serviceKeys: const ["Gas", "গ্যাস"]),
+              const pragma('vm:entry-point')
             ],
             null),
         r.NonGenericClassMirrorImpl(
@@ -121,7 +123,8 @@ final _data = <r.Reflectable, r.ReflectorData>{
             const <int>[],
             const <Object>[
               prefix0.utilityBillReflector,
-              const prefix5.UtilityBillAnnotation(serviceKeys: const ["GOVT"])
+              const prefix5.UtilityBillAnnotation(serviceKeys: const ["GOVT"]),
+              const pragma('vm:entry-point')
             ],
             null),
         r.NonGenericClassMirrorImpl(
@@ -160,7 +163,8 @@ final _data = <r.Reflectable, r.ReflectorData>{
             const <Object>[
               prefix0.utilityBillReflector,
               const prefix5.UtilityBillAnnotation(
-                  serviceKeys: const ['Internet', 'ইন্টারনেট'])
+                  serviceKeys: const ['Internet', 'ইন্টারনেট']),
+              const pragma('vm:entry-point')
             ],
             null)
       ],

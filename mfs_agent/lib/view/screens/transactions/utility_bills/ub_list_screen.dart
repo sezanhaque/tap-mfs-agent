@@ -7,7 +7,6 @@ import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/mixins/utility_bill/ub_widget_mixin.dart';
 import 'package:agentapp/models/utility_bill/ub_payload_model.dart';
-import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
@@ -24,6 +23,9 @@ import 'package:get/get.dart';
 /// The user can also search for a utility bill by name or code.
 ///
 /// This is the entry point for the UtilityBillScreen.
+///
+/// fvm dart run build_runner build --delete-conflicting-outputs --verbose
+/// use this command to generate the code for reflectable library
 class UbListScreen extends StatelessWidget with UbWidgetMixin {
   late final UtilityBillController _controller;
 
@@ -33,7 +35,6 @@ class UbListScreen extends StatelessWidget with UbWidgetMixin {
   late final IUtilityBill utilityBill;
 
   UbListScreen({Key? key}) : super(key: key) {
-
     final IUtilityBill utilityBill = Get.arguments as IUtilityBill;
 
     // Inject controller
