@@ -150,8 +150,8 @@ mixin UbDetailsWidgetMixin {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: utilityBillSummary.data!.payload
-                .map<Widget>((UbInfoPayload item) =>
-                    billingInfoList(label: item.label!, value: item.value!))
+                .map<Widget>((UbInfoPayload item) => billingInfoList(
+                    label: item.label!, value: item.value ?? "N/A"))
                 .toList(),
           ),
         ),
