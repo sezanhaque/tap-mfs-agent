@@ -22,7 +22,8 @@ class UtilityBillRepo {
   UtilityBillRepo({required this.apiClient, required this.sharedPreferences});
 
   /// Fetch utility list with payload.
-  Future<Response> fetchUtilityListWithPayload({required String billerCode}) async {
+  Future<Response> fetchUtilityListWithPayload(
+      {required String billerCode}) async {
     String token = sharedPreferences.getString(AppConstants.TOKEN)!;
     String phoneNumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!;
@@ -48,6 +49,7 @@ class UtilityBillRepo {
           ? sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)
           : notificationNumber,
       "billerCode": billerCode,
+      "channel": "agent",
       "data": data
     };
 
