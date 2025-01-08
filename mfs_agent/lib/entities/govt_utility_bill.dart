@@ -2,11 +2,11 @@ import 'package:agentapp/factory/utility_bill/interfaces/i_utility_bill.dart';
 import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
-/// This class represents the internet utility bill entity.
+/// This class represents the Gas utility bill entity.
 ///
 /// It implements the IUtilityBill interface.
 ///
-/// It contains all the necessary properties and methods to represent an internet utility bill.
+/// It contains all the necessary properties and methods to represent an Gas utility bill.
 ///
 /// @author: Sayedul Haque Sarker
 ///
