@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
@@ -90,6 +92,7 @@ class UtilityBillRepo {
 
     var body = {
       "billerCode": billerCode,
+      "channel": "agent",
       "data": data,
     };
 
