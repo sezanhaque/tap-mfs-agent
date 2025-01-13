@@ -20,12 +20,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 class UtilityBillRepo {
   final ApiClient apiClient;
   final SharedPreferences sharedPreferences;
+  static const String TAG = "UtilityBillRepo";
 
   UtilityBillRepo({required this.apiClient, required this.sharedPreferences});
 
   /// Fetch utility list with payload.
   Future<Response> fetchUtilityListWithPayload(
       {required String billerCode}) async {
+    log("##### fetch utility list with payload ##### \nbillerCode: $billerCode",
+        name: TAG);
+
     String token = sharedPreferences.getString(AppConstants.TOKEN)!;
     String phoneNumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!;
@@ -59,6 +63,9 @@ class UtilityBillRepo {
         serviceName +
         AppConstants.FETCH_UTILITY_BILL_DETAILS;
 
+    log("##### fetch utility bill details ##### \nnotificationNumber: $notificationNumber, \nbillerCode: $billerCode, \ndata: $data, \nserviceName: $serviceName, \nbody: $body, \nuri: $uri",
+        name: TAG);
+
     return await apiClient.postData(uri, body,
         headers: {"msisdn": phoneNumber, "Authorization": "Bearer $token"});
   }
@@ -76,6 +83,9 @@ class UtilityBillRepo {
       "transactionType": transactionType,
       "amount": amount
     };
+
+    log("##### fetch fees and charges ##### \ntransactionType: $transactionType, \namount: $amount, \nbody: $body, \nphoneNumber: $phoneNumber",
+        name: TAG);
 
     return await apiClient.postData(AppConstants.GETFEESANDCHARGES, body,
         headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'});
@@ -100,6 +110,9 @@ class UtilityBillRepo {
         serviceName +
         AppConstants.SUBMIT_UTILITY_PAYMENT;
 
+    log("##### submit utility bill ##### \nserviceName: $serviceName, \nbillerCode: $billerCode,\ndata: $data, \nuri: $uri",
+        name: TAG);
+
     return await apiClient.postData(uri, body,
         headers: {"msisdn": phoneNumber, "Authorization": "Bearer $token"});
   }
@@ -109,6 +122,9 @@ class UtilityBillRepo {
     String? token = sharedPreferences.getString(AppConstants.TOKEN);
     String phoneNumber =
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!;
+
+    log("##### check balance ##### \nphoneNumber: $phoneNumber,", name: TAG);
+
     return await apiClient.postData(
       AppConstants.BALANCE_CHECK,
       {},

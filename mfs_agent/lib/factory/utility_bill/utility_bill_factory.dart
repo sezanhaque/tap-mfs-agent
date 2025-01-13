@@ -1,7 +1,7 @@
-import 'package:agentapp/entities/gas_utility_bill.dart';
-import 'package:agentapp/entities/govt_utility_bill.dart';
-import 'package:agentapp/entities/insurance_utility_bill.dart';
-import 'package:agentapp/entities/internet_utility_bill.dart';
+import 'package:agentapp/factory/utility_bill/entities/gas_utility_bill.dart';
+import 'package:agentapp/factory/utility_bill/entities/govt_utility_bill.dart';
+import 'package:agentapp/factory/utility_bill/entities/insurance_utility_bill.dart';
+import 'package:agentapp/factory/utility_bill/entities/internet_utility_bill.dart';
 import 'package:agentapp/factory/utility_bill/interfaces/i_utility_bill.dart';
 import 'package:agentapp/services/utility_bill_service.dart';
 
