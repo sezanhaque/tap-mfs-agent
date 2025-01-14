@@ -424,6 +424,15 @@
   "gas_company_bill": "Gas Company Bill",
   "invalid_gas_company_details": "Invalid Gas Company bill details",
 
+  "water_bill": "Water Bill",
+  "water_payment": "Water Payment",
+  "water_name_hint": "Type here Water company name",
+  "all_water_companies": "All Water Companies",
+  "search_water_company": "Search Water Company",
+  "water_company_name_hint": "Type here company name / code",
+  "water_company_bill": "Water Company Bill",
+  "invalid_water_company_details": "Invalid Water Company bill details",
+
   "govt": "Govt.",
   "govt_fees": "Govt. Fees",
   "search_govt_service": "Search Govt. Service",

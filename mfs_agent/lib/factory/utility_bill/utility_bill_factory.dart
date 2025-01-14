@@ -2,6 +2,7 @@ import 'package:agentapp/factory/utility_bill/entities/gas_utility_bill.dart';
 import 'package:agentapp/factory/utility_bill/entities/govt_utility_bill.dart';
 import 'package:agentapp/factory/utility_bill/entities/insurance_utility_bill.dart';
 import 'package:agentapp/factory/utility_bill/entities/internet_utility_bill.dart';
+import 'package:agentapp/factory/utility_bill/entities/water_utility_bill.dart';
 import 'package:agentapp/factory/utility_bill/interfaces/i_utility_bill.dart';
 import 'package:agentapp/services/utility_bill_service.dart';
 
@@ -21,6 +22,8 @@ class UtilityBillFactory {
         return GasUtilityBill();
       case UTILITY_BILL_TYPE.GOVT:
         return GovtUtilityBill();
+      case UTILITY_BILL_TYPE.WATER:
+        return WaterUtilityBill();
       default:
         throw Exception("Invalid UtilityType");
     }
