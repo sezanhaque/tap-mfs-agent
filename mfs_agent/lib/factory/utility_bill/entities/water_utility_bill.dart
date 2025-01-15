@@ -19,13 +19,13 @@ class WaterUtilityBill implements IUtilityBill {
   String get billerCode => "WATER";
 
   @override
-  String get appBarTitle => "water_payment".tr;
+  String get appBarTitle => "water_bill".tr;
 
   @override
   String get searchBarHeaderName => "search_water_company".tr;
 
   @override
-  String get searchBarHintText => "water_company_name_hint".tr;
+  String get searchBarHintText => "search_bar_hint_text".tr;
 
   @override
   String get getServiceNameForRequestApi => "/water";

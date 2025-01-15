@@ -25,7 +25,7 @@ class InternetUtilityBill implements IUtilityBill {
   String get searchBarHeaderName => "search_internet_company".tr;
 
   @override
-  String get searchBarHintText => "internet_company_name_hint".tr;
+  String get searchBarHintText => "search_bar_hint_text".tr;
 
   @override
   String get getServiceNameForRequestApi => "/internet";
