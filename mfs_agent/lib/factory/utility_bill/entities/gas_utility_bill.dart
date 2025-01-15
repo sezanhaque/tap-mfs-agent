@@ -19,13 +19,13 @@ class GasUtilityBill implements IUtilityBill {
   String get billerCode => "GAS";
 
   @override
-  String get appBarTitle => "gas".tr;
+  String get appBarTitle => "gas_bill".tr;
 
   @override
-  String get searchBarHeaderName => "search_gas_company".tr;
+  String get searchBarHeaderName => "search_company".tr;
 
   @override
-  String get searchBarHintText => "search_bar_hint_text".tr;
+  String get searchBarHintText => "type_company_name_code".tr;
 
   @override
   String get getServiceNameForRequestApi => "/gas";

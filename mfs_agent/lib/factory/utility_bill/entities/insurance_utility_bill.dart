@@ -23,10 +23,10 @@ class InsuranceUtilityBill implements IUtilityBill {
   String get appBarTitle => "insurance_payment".tr;
 
   @override
-  String get searchBarHeaderName => "search_insurance_company".tr;
+  String get searchBarHeaderName => "search_company".tr;
 
   @override
-  String get searchBarHintText => "search_bar_hint_text".tr;
+  String get searchBarHintText => "type_company_name_code".tr;
 
   @override
   String get getServiceNameForRequestApi => "/insurance";

@@ -25,7 +25,7 @@ class GovtUtilityBill implements IUtilityBill {
   String get searchBarHeaderName => "search_govt_service".tr;
 
   @override
-  String get searchBarHintText => "search_bar_hint_text".tr;
+  String get searchBarHintText => "service_name_hint".tr;
 
   @override
   String get getServiceNameForRequestApi => "/govt";

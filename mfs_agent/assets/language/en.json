@@ -394,32 +394,24 @@
   "charge_processing_error": "Charge processing error!",
 
   "insurance": "Insurance",
-  "insurance_bill": "Insurance Bill",
   "insurance_payment": "Insurance Payment",
-  "search_insurance_company": "Search Insurance Company",
-  "insurance_name_hint": "Type here insurance company name",
 
   "internet": "Internet",
   "internet_bill": "Internet Bill",
-  "internet_payment": "Internet Payment",
-  "search_internet_company": "Search Internet Company",
   
   "gas": "Gas",
   "gas_bill": "Gas Bill",
-  "gas_payment": "Gas Payment",
-  "search_gas_company": "Search Gas Company",
 
   "water": "Water",
   "water_bill": "Water Bill",
-  "water_payment": "Water Payment",
-  "search_water_company": "Search Water Company",
   
   "govt": "Govt.",
   "govt_fees": "Govt. Fees",
   "search_govt_service": "Search Govt. Service",
-  "govt_service_name_hint": "Type here service name / code",
   
-  "search_bar_hint_text":  "Type here company name / code",
+  "search_company": "Search Company",
+  "service_name_hint": "Type here service name / code",
+  "type_company_name_code":  "Type here company name / code",
 
   "insufficient_funds": "Insufficient funds",
   "error_fetching_bills": "Error fetching bills",

@@ -86,6 +86,8 @@ class UbListScreen extends StatelessWidget with UbWidgetMixin {
                           return Container(
                             child: ListTile(
                               contentPadding: EdgeInsets.all(0.0),
+                              shape: const RoundedRectangleBorder(
+                                  borderRadius: BorderRadiusMedium),
                               title: Text(_utilityCompany.billerName),
                               subtitle: Text(_utilityCompany.billerCode),
                               trailing: Icon(

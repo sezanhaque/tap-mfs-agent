@@ -184,7 +184,7 @@ class TrnsCompaniesScreen extends StatelessWidget {
     if (trnsType == TrnsType.Institution.index) {
       return "institution_name_hint".tr;
     } else if (trnsType == TrnsType.Insurance.index) {
-      return "insurance_name_hint".tr;
+      return "type_company_name_code".tr;
     } else if (trnsType == TrnsType.Utilities.index) {
       return "all_organizations".tr;
     }

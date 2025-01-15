@@ -113,6 +113,8 @@ class TrnsInstituteListScreen extends StatelessWidget {
                               return Container(
                                 child: ListTile(
                                   contentPadding: EdgeInsets.all(0.0),
+                                  shape: const RoundedRectangleBorder(
+                                      borderRadius: BorderRadiusMedium),
                                   leading: CachedNetworkImage(
                                     width: Dimensions.LOGO_WIDTH,
                                     height: Dimensions.LOGO_HEIGHT,
