@@ -4,6 +4,7 @@ import 'package:agentapp/data/repository/sign_in_repo.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/services/sim_state_service.dart';
 import 'package:agentapp/services/sms_consent_service.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
@@ -153,11 +154,11 @@ class SignInController extends GetxController implements GetxService {
   }
 
   /// UnBind user from device.
-  /// 
+  ///
   /// Clear shared preferences and navigate to user mobile number input page.
-  /// 
+  ///
   /// Show error dialog message if sim card is not present.
-  /// 
+  ///
   /// If sim card is present, navigate to user mobile number input page.
   void unBindUser() {
     sharedPreferences.remove(AppConstants.USER_MOBILE_NUMBER);
@@ -187,7 +188,10 @@ class SignInController extends GetxController implements GetxService {
   ///
   /// Returns true if sim card is present, false otherwise.
   Future<bool> checkSimStatus() async {
-    return await SmsConsentService.isSimPresent();
+    Map<String, dynamic> simStates = await SimStateService.getSimStates();
+    return simStates["hasSim"] ?? false;
+    
+    // return await SmsConsentService.isSimPresent();
   }
 
   /// Show error dialog message

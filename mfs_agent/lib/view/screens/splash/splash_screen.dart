@@ -1,4 +1,5 @@
 import 'package:agentapp/controller/network_service_controller.dart';
+import 'package:agentapp/controller/sim_state_controller.dart';
 import 'package:agentapp/controller/splash_controller.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/route_helper.dart';
@@ -36,7 +37,9 @@ class _SplashScreenState extends State<SplashScreen>
   void _route() async {
     Future.delayed(Duration(seconds: 3)).then((value) async {
       Get.put(NetworkServiceController());
+      Get.put(SimStateController());
     });
+
     if (Get.find<SplashController>().shouldGoToLoginScreen()) {
       await clearToken();
       var mobileNumber = Get.find<SplashController>().getUserMobileNumber();

@@ -3,22 +3,30 @@ package com.trustaxiatapay.agentapp
 import android.os.Bundle
 import io.flutter.embedding.android.FlutterFragmentActivity;
 
+import android.content.IntentFilter
 import android.net.Uri
 import android.graphics.BitmapFactory
 import android.os.Build
-import androidx.annotation.NonNull
 import androidx.annotation.RequiresApi
+import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import java.util.Date
 
 import com.trustaxiatapay.agentapp.service.ImageService
 import com.trustaxiatapay.agentapp.service.SmsConsentService
+import com.trustaxiatapay.agentapp.service.SimStateReceiver
+import com.trustaxiatapay.agentapp.service.SimStateHandler
 
 
 class MainActivity : FlutterFragmentActivity() {
 
-    private val IMAGE_SERVICE_CHANNEL = "com.trustaxiatapay.agentapp/image_service"
+    private val PACKAGE_NAME = "com.trustaxiatapay.agentapp"
     private val ALBUM_NAME: String = "TAP"
+
+    private val IMAGE_SERVICE_CHANNEL = "$PACKAGE_NAME/image_service"
+    private val SIM_STATE_CHANNEL = "sim_state_listener"
+    private lateinit var simStateReceiver: SimStateReceiver
+
     private lateinit var imageService: ImageService
 
     @RequiresApi(Build.VERSION_CODES.FROYO)
@@ -86,16 +94,46 @@ class MainActivity : FlutterFragmentActivity() {
                 else -> result.notImplemented()
             }
         }
+
+        /**
+         * Sim State Listener
+         * */
+        val simStateMethodChannel =
+            MethodChannel(flutterEngine.dartExecutor.binaryMessenger, SIM_STATE_CHANNEL)
+        SimStateHandler.channel = simStateMethodChannel
+
+        simStateMethodChannel.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "getSimStates" -> {
+                    val simStates = simStateReceiver.getSimStates(applicationContext)
+                    result.success(simStates)
+                }
+
+                else -> result.notImplemented()
+            }
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Register Sim State BroadcastReceiver dynamically
+        simStateReceiver = SimStateReceiver()
+        val intentFilter = IntentFilter("android.intent.action.SIM_STATE_CHANGED")
+        registerReceiver(simStateReceiver, intentFilter)
 
 //        val telephonyManager = getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
 //        if (telephonyManager != null) {
 //            val monitor = StateMonitor()
 //            telephonyManager.listen(monitor, LISTEN_SERVICE_STATE)
 //        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        
+        // Clean up the channel to avoid memory leaks
+        SimStateHandler.channel = null
     }
 
 //    private val tag = "STATE_MONITOR"

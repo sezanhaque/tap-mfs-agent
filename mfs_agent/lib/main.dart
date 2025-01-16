@@ -54,16 +54,16 @@ class MyApp extends StatelessWidget {
   final Map<String, Map<String, String>>? languages;
   final List<CameraDescription> cameras;
 
-  final BroadcastReceiver receiver = BroadcastReceiver(
-    names: <String>["android.intent.action.SIM_STATE_CHANGED"],
-  );
+  // final BroadcastReceiver receiver = BroadcastReceiver(
+  //   names: <String>["android.intent.action.SIM_STATE_CHANGED"],
+  // );
 
   /// Keep track of the last known SIM state.
   String? _lastSimState;
 
   MyApp({required this.languages, required this.cameras}) {
-    receiver.messages.listen(onSimStateChange);
-    receiver.start();
+    // receiver.messages.listen(onSimStateChange);
+    // receiver.start();
   }
 
   /// Callback function to handle the SIM state change event.
