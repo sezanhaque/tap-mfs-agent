@@ -366,13 +366,6 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
-  flutter_broadcasts:
-    dependency: "direct main"
-    description:
-      path: "plugins/flutter_broadcasts-0.4.0"
-      relative: true
-    source: path
-    version: "0.4.0"
   flutter_cache_manager:
     dependency: transitive
     description:
