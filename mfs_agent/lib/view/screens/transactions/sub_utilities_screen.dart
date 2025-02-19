@@ -46,6 +46,10 @@ class SubUtilitiesScreen extends StatelessWidget {
       } else if (controller.selectedCompany!.code == 'REBPO') {
         Get.toNamed(
             RouteHelper.getTrnsInfoInputScreen(TrnsType.REBPostpaid.index));
+      } else if (controller.selectedCompany!.code == 'REBJ') {
+        Get.toNamed(RouteHelper.getTrnsInfoInputScreen(TrnsType.REBJ.index));
+      } else if (controller.selectedCompany!.code == 'REBF') {
+        Get.toNamed(RouteHelper.getTrnsInfoInputScreen(TrnsType.REBF.index));
       } else if (controller.selectedCompany!.code == 'WASADE') {
         Get.toNamed(RouteHelper.getTrnsInfoInputScreen(TrnsType.WASADE.index));
       } else if (controller.selectedCompany!.code == 'WASAKE') {
@@ -99,8 +103,7 @@ class SubUtilitiesScreen extends StatelessWidget {
             cardWidth: (SizeConfig.screenWidth! - 60) / 3,
             cardHeight: (SizeConfig.screenWidth! - 60) / 3.6,
             color: COLOR_INPUT_TEXT_BACKGROUND,
-            cardBodyImgPath:
-                company.iconSource,
+            cardBodyImgPath: company.iconSource,
             cardFooterText: company.description,
           ),
         )));

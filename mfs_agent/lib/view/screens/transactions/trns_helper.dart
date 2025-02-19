@@ -11,6 +11,8 @@ enum TrnsType {
   DESCOPostPaid,
   REBPrepaid,
   REBPostpaid,
+  REBJ,
+  REBF,
   B2BREFUND,
   MerchantPayment,
   NESCOPrepaid,
@@ -28,6 +30,7 @@ enum TrnsType {
 }
 
 enum BillUserType { Self, Other }
+
 String? getTrnsAppBarTitle(
     {required int? transactionType, String? overWriteTitle = ''}) {
   // if (overWriteTitle != '') return overWriteTitle;

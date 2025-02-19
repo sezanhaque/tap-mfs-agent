@@ -426,5 +426,8 @@
   "sim_not_present": "Sim not present or ready!",
   "please_enter_valid_qr_code": "Please scan a valid QR code.",
 
+  "ref": "Ref",
+  "tracking_number": "Tracking Number",
+
   "version": "Version 1.0.36, Build 36"
 }

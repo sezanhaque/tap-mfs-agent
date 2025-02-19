@@ -5,8 +5,6 @@ import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/system_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/utilityModel.dart';
-import 'package:agentapp/services/utility_bill_service.dart';
-import 'package:agentapp/util/app_enums.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';

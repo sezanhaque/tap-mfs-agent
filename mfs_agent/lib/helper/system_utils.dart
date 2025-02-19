@@ -1,4 +1,3 @@
-
 List<String> ImplementedBills = [
   'NID',
   'INSURANCE',
@@ -10,6 +9,8 @@ List<String> ImplementedBills = [
   'DESPR',
   'REBPR',
   'REBPO',
+  "REBJ",
+  "REBF",
   'B2BREFUND',
   "বিদ্যুৎ",
   "NESCO",

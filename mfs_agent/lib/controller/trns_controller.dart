@@ -545,7 +545,7 @@ class TrnsController extends GetxController implements GetxService {
 
   /// Fetch Bill Fee & Charge.
   ///
-  /// Currently, this function is used for getting bill fee charge for 
+  /// Currently, this function is used for getting bill fee charge for
   /// * Insurance Payment
   ///
   /// It can be used for Institution Fee Charge as well.
@@ -2739,10 +2739,6 @@ class TrnsController extends GetxController implements GetxService {
       if (rebpostpaidfetchmodal!.responseType == "success") {
         Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
             int.parse(Get.parameters['trnsType']!)));
-
-        // print("REB Post paid bill: ${rebpostpaidfetchmodal.billAmount}");
-        // print("REB Post paid payload: ${rebpostpaidfetchmodal.payload}");
-        // print("REB Post paid date: ${rebpostpaidfetchmodal.date}");
       } else if (rebpostpaidfetchmodal!.responseType == "info") {
         showMessageDialog(
             isDismissible: true,
