@@ -29,6 +29,11 @@
 
     <!-- For Sim State permission -->
 
+    <!-- Forcefully declaring these permissions should be ignored -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" tools:node="remove" />
+
     <application
         android:name=".Application"
         android:label="tap Agent"
