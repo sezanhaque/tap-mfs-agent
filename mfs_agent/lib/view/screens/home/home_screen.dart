@@ -4,12 +4,10 @@ import 'package:agentapp/helper/route_controller.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:agentapp/view/screens/home/side_menu.dart';
-import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -17,6 +15,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
+    
     return SafeArea(
       child: GetBuilder<HomeController>(
         builder: (homeController) {
@@ -153,126 +152,29 @@ class HomeScreen extends StatelessWidget {
                     ),
                     SpaceCustom(20.0, 0.0),
                     Padding(
-                      padding: EdgeInsets.only(
-                          left: HomeLeftPadding, right: HomeRightPadding),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          GestureDetector(
-                            onTap: () {
-                              Get.toNamed(
-                                RouteHelper.getCustomerRegMobileNumberRoute(),
-                              );
-                              // Get.toNamed(
-                              //   RouteHelper.getCustomerRegNidCameraRoute(
-                              //     AppConstants.REG_IMAGE_TYPE_NID_FRONT,
-                              //   ),
-                              // );
-                            },
+                      padding: EdgeInsets.only(left: 15, right: 15),
+                      child: GridView.builder(
+                        physics: NeverScrollableScrollPhysics(),
+                        shrinkWrap: true,
+                        itemCount: homeController.cardGridItems.length,
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          childAspectRatio: 1.2,
+                        ),
+                        itemBuilder: (context, index) {
+                          final item = homeController.cardGridItems[index];
+                          return GestureDetector(
+                            onTap: item.onTap,
                             child: GridCardUnit(
-                              cardWidth: (SizeConfig.screenWidth! - 97) / 2,
+                              color: item.color,
+                              cardBodyText: item.title,
+                              cardBodyImgPath: item.imagePath,
                               cardHeight:
                                   ((SizeConfig.screenWidth! - 97) / 2) / 1.2,
-                              color: GridColor1,
-                              cardBodyImgPath: ImageConstants.customer_reg,
-                              cardBodyText: 'customer_registration'.tr,
-                            ),
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
-                                  TrnsType.CashIn.index));
-                            },
-                            child: GridCardUnit(
                               cardWidth: (SizeConfig.screenWidth! - 97) / 2,
-                              cardHeight:
-                                  ((SizeConfig.screenWidth! - 97) / 2) / 1.2,
-                              color: GridColor2,
-                              cardBodyImgPath: ImageConstants.cashin,
-                              cardBodyText: 'cash_in'.tr,
                             ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    SpaceVerticalMedium(),
-                    Padding(
-                      padding: EdgeInsets.only(
-                          left: HomeLeftPadding, right: HomeRightPadding),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          GestureDetector(
-                            onTap: () {
-                              Get.toNamed(
-                                RouteHelper.getB2bTypesScreen(),
-                              );
-                            },
-                            child: GridCardUnit(
-                              cardWidth: (SizeConfig.screenWidth! - 97) / 2,
-                              cardHeight:
-                                  ((SizeConfig.screenWidth! - 97) / 2) / 1.2,
-                              color: GridColor3,
-                              cardBodyImgPath: ImageConstants.b2b,
-                              cardBodyText: 'b2b'.tr,
-                            ),
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              Get.toNamed(
-                                  RouteHelper.getBillpayMainScreeenRoute());
-                            },
-                            child: GridCardUnit(
-                              cardWidth: (SizeConfig.screenWidth! - 97) / 2,
-                              cardHeight:
-                                  ((SizeConfig.screenWidth! - 97) / 2) / 1.2,
-                              color: GridColor4,
-                              cardBodyImgPath: ImageConstants.bill_pay,
-                              cardBodyText: 'bill_pay'.tr,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    SpaceVerticalMedium(),
-                    Padding(
-                      padding: EdgeInsets.only(
-                          left: HomeLeftPadding, right: HomeRightPadding),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          GestureDetector(
-                            onTap: () {
-                              Get.toNamed(
-                                  RouteHelper.getfeesMainScreeenRoute());
-                            },
-                            child: GridCardUnit(
-                              cardWidth: (SizeConfig.screenWidth! - 97) / 2,
-                              cardHeight:
-                                  ((SizeConfig.screenWidth! - 97) / 2) / 1.2,
-                              color: GridColor4,
-                              cardBodyImgPath: ImageConstants.bill_pay,
-                              cardBodyText: 'fees'.tr,
-                            ),
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
-                                  TrnsType.MerchantPayment.index));
-                            },
-                            child: GridCardUnit(
-                              cardWidth: (SizeConfig.screenWidth! - 97) / 2,
-                              cardHeight:
-                                  ((SizeConfig.screenWidth! - 97) / 2) / 1.2,
-                              color: GridColor2,
-                              cardBodyImgPath: ImageConstants.merchant_payment,
-                              cardBodyText: 'b2b_collection'.tr,
-                            ),
-                          ),
-                        ],
+                          );
+                        },
                       ),
                     ),
                   ],
@@ -282,172 +184,6 @@ class HomeScreen extends StatelessWidget {
           );
         },
       ),
-    );
-  }
-}
-
-class SmallerGridUnit extends StatelessWidget {
-  final String? text;
-  final Color? color;
-  final String? path;
-  final Function? onTap;
-
-  const SmallerGridUnit({
-    Key? key,
-    this.color,
-    this.path,
-    this.text,
-    this.onTap,
-  }) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      child: Column(
-        children: [
-          Container(
-            height: (SizeConfig.screenWidth! - 100) / 3 - 20,
-            width: (SizeConfig.screenWidth! - 100) / 3,
-            decoration: BoxDecoration(
-              color: color,
-              borderRadius: BorderRadius.all(Radius.circular(10)),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Container(
-                  height: 40,
-                  width: 40,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                    image: DecorationImage(
-                        image: AssetImage(path!), fit: BoxFit.scaleDown),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(
-            height: 10,
-          ),
-          TitleText(
-            text: text,
-            fontHeight: 1,
-            fontSize: 14,
-          ),
-        ],
-      ),
-      onTap: onTap as void Function()?,
-    );
-  }
-}
-
-class GridRow extends StatelessWidget {
-  final String? text1;
-  final String? text2;
-  final Color? color1;
-  final Color? color2;
-  final String? path1;
-  final String? path2;
-
-  final Function? onTap1;
-  final Function? onTap2;
-
-  const GridRow({
-    Key? key,
-    this.color1,
-    this.color2,
-    this.text1,
-    this.text2,
-    this.path1,
-    this.path2,
-    this.onTap1,
-    this.onTap2,
-  }) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        GestureDetector(
-          child: Container(
-            height: (SizeConfig.screenWidth! - 90) / 2 - 20,
-            width: (SizeConfig.screenWidth! - 90) / 2,
-            decoration: BoxDecoration(
-              color: color1,
-              borderRadius: BorderRadius.all(Radius.circular(10)),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Container(
-                  height: 50,
-                  width: 50,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                    image: DecorationImage(
-                        image: AssetImage(path1!), fit: BoxFit.scaleDown),
-                  ),
-                ),
-                SizedBox(
-                  height: 15,
-                ),
-                Center(
-                  child: TitleText(
-                    text: text1,
-                    textAlign: TextAlign.center,
-                    fontHeight: 1,
-                    fontSize: 14,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          onTap: onTap1 as void Function()?,
-        ),
-        GestureDetector(
-          child: Container(
-            height: (SizeConfig.screenWidth! - 90) / 2 - 20,
-            width: (SizeConfig.screenWidth! - 90) / 2,
-            decoration: BoxDecoration(
-              color: color2,
-              borderRadius: BorderRadius.all(Radius.circular(10)),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Container(
-                  height: 50,
-                  width: 50,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                    image: DecorationImage(
-                        image: AssetImage(path2!), fit: BoxFit.scaleDown),
-                  ),
-                ),
-                SizedBox(
-                  height: 15,
-                ),
-                TitleText(
-                  text: text2,
-                  textAlign: TextAlign.center,
-                  fontHeight: 1,
-                  fontSize: 14,
-                ),
-              ],
-            ),
-          ),
-          onTap: onTap2 as void Function()?,
-        ),
-      ],
     );
   }
 }
