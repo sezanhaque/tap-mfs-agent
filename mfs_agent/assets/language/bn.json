@@ -423,6 +423,7 @@
   "sim_not_present": "সিম উপস্থিত অথবা প্রস্তুত না!",
   "please_enter_valid_qr_code": "সঠিক QR কোড স্ক্যান করুন।",
   "bank_transfer": "ব্যাংক ট্রান্সফার",
+  "add_money_from_bank": "ব্যাংক থেকে টাকা যোগ করুন",
 
   "version": "ভার্সন ১.০.৪০, বিল্ড ৪০"
 }

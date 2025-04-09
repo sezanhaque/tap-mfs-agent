@@ -176,6 +176,12 @@ class AppConstants {
 
   // _____ Utility Bill Payment Apis: End _____
 
+
+  /// _____ Bank Transfer Apis: Start _____
+  static const String GET_BANK_TRANSFER_LIST = "/getBankTransferList";
+
+  /// _____ Bank Transfer Apis: End _____
+
   //bill apis
   static const String GET_UTILITIES = "/getUtility";
   static const String GET_INSURANCE_COMPANIES = "/getInsurance";

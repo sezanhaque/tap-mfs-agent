@@ -24,56 +24,45 @@ class HomeController extends GetxController implements GetxService {
       title: 'customer_registration'.tr,
       color: GridColor1,
       imagePath: ImageConstants.customer_reg,
-      onTap: () {
-        Get.toNamed(RouteHelper.getCustomerRegMobileNumberRoute());
-      },
+      onTap: () => Get.toNamed(RouteHelper.getCustomerRegMobileNumberRoute()),
     ),
     CardGridItem(
       title: 'cash_in'.tr,
       color: GridColor2,
       imagePath: ImageConstants.cashin,
-      onTap: () {
-        Get.toNamed(RouteHelper.getTrnsInfoInputScreen(TrnsType.CashIn.index));
-      },
+      onTap: () => Get.toNamed(
+          RouteHelper.getTrnsInfoInputScreen(TrnsType.CashIn.index)),
     ),
     CardGridItem(
       title: 'b2b'.tr,
       color: GridColor3,
       imagePath: ImageConstants.b2b,
-      onTap: () {
-        Get.toNamed(RouteHelper.getB2bTypesScreen());
-      },
+      onTap: () => Get.toNamed(RouteHelper.getB2bTypesScreen()),
     ),
     CardGridItem(
       title: 'bill_pay'.tr,
       color: GridColor4,
       imagePath: ImageConstants.bill_pay,
-      onTap: () {
-        Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
-      },
+      onTap: () => Get.toNamed(RouteHelper.getBillpayMainScreeenRoute()),
     ),
     CardGridItem(
       title: 'fees'.tr,
       color: GridColor4,
       imagePath: ImageConstants.bill_pay,
-      onTap: () {
-        Get.toNamed(RouteHelper.getfeesMainScreeenRoute());
-      },
+      onTap: () => Get.toNamed(RouteHelper.getfeesMainScreeenRoute()),
     ),
     CardGridItem(
       title: 'b2b_collection'.tr,
       color: GridColor2,
       imagePath: ImageConstants.merchant_payment,
-      onTap: () {
-        Get.toNamed(
-            RouteHelper.getTrnsInfoInputScreen(TrnsType.MerchantPayment.index));
-      },
+      onTap: () => Get.toNamed(
+          RouteHelper.getTrnsInfoInputScreen(TrnsType.MerchantPayment.index)),
     ),
     CardGridItem(
       title: 'bank_transfer'.tr,
       color: GridColor1,
       imagePath: ImageConstants.cashin,
-      onTap: () {},
+      onTap: () => Get.toNamed(RouteHelper.getBankTransferList()),
     ),
   ];
 

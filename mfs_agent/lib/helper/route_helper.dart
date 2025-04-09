@@ -1,3 +1,4 @@
+import 'package:agentapp/binding/bank_transfer_binding.dart';
 import 'package:agentapp/binding/utility_bill_binding.dart';
 import 'package:agentapp/view/screens/about/about_screen.dart';
 import 'package:agentapp/view/screens/about/about_web_view_screen.dart';
@@ -34,6 +35,7 @@ import 'package:agentapp/view/screens/customer_registration/customer_reg_photo_i
 import 'package:agentapp/view/screens/customer_registration/customer_reg_second_step_complete_screen.dart';
 import 'package:agentapp/view/screens/customer_registration/customer_reg_terms_conditions_screen.dart';
 import 'package:agentapp/view/screens/dashboard/dashboard_screen.dart';
+import 'package:agentapp/view/screens/home/bank_transfer/bt_list_screen.dart';
 import 'package:agentapp/view/screens/home/notification.dart';
 import 'package:agentapp/view/screens/home/qrcode_screen.dart';
 import 'package:agentapp/view/screens/home/receipt_details_screen.dart';
@@ -179,6 +181,12 @@ class RouteHelper {
       '/trns_utility_bill_submit_screen';
 
   /// _____ Utility Bill Payment: End _____
+
+  /// _____ Bank Transfer Apis: Start _____
+
+  static const String _bank_transfer_list = "/bank_transfer_list";
+
+  /// _____ Bank Transfer Apis: End _____
 
   static const String _receiptDetails = '/receipt_details';
 
@@ -363,6 +371,12 @@ class RouteHelper {
   static String getTrnsUtilityBillSubmitScreen() => "$_utilityBillSubmitScreen";
 
   /// _____ Utility Bill Payment: End _____
+
+  /// _____ Bank Transfer Apis: Start _____
+
+  static String getBankTransferList() => _bank_transfer_list;
+
+  /// _____ Bank Transfer Apis: End _____
 
   static List<GetPage> routes = [
     GetPage(
@@ -666,6 +680,16 @@ class RouteHelper {
         name: _utilityBillSubmitScreen, page: () => UtilityBillSubmitScreen()),
 
     /// _____ Utility Bill Payment: End _____
+
+    /// _____ Bank Transfer Apis: Start _____
+
+    GetPage(
+      name: _bank_transfer_list,
+      page: () => BankTransferListScreen(),
+      binding: BankTransferBinding(),
+    ),
+
+    /// _____ Bank Transfer Apis: End _____
 
     GetPage(name: _receiptDetails, page: () => ReceiptDetailsScreen()),
 

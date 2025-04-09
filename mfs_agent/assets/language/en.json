@@ -427,6 +427,7 @@
   "please_enter_valid_qr_code": "Please scan a valid QR code.",
 
   "bank_transfer": "Bank Transfer",
+  "add_money_from_bank": "Add Money from Bank",
 
   "version": "Version 1.0.40, Build 40"
 }
