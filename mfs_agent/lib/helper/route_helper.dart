@@ -1,3 +1,4 @@
+import 'package:agentapp/binding/token_history_binding.dart';
 import 'package:agentapp/binding/utility_bill_binding.dart';
 import 'package:agentapp/view/screens/about/about_screen.dart';
 import 'package:agentapp/view/screens/about/about_web_view_screen.dart';
@@ -44,6 +45,7 @@ import 'package:agentapp/view/screens/registration/nid_info_complete.dart';
 import 'package:agentapp/view/screens/registration/shop_image.dart';
 import 'package:agentapp/view/screens/splash/splash_screen.dart';
 import 'package:agentapp/view/screens/tap_limit/tap_limit_screen.dart';
+import 'package:agentapp/view/screens/token_history/token_history_list_screen.dart';
 import 'package:agentapp/view/screens/transactions/billpay_main_screen.dart';
 import 'package:agentapp/view/screens/transactions/utility_bills/utility_bill_confirm_screen.dart';
 import 'package:agentapp/view/screens/transactions/utility_bills/utility_bill_dynamic_input_screen.dart';
@@ -179,6 +181,11 @@ class RouteHelper {
       '/trns_utility_bill_submit_screen';
 
   /// _____ Utility Bill Payment: End _____
+
+  // _____ Token History: Stard _____
+  static const String _tokenHistory = '/token-history';
+  static String getTokenHistoryRoute() => _tokenHistory;
+  // _____ Token History: End _____
 
   static const String _receiptDetails = '/receipt_details';
 
@@ -668,6 +675,12 @@ class RouteHelper {
     /// _____ Utility Bill Payment: End _____
 
     GetPage(name: _receiptDetails, page: () => ReceiptDetailsScreen()),
+
+    GetPage(
+      name: _tokenHistory,
+      page: () => TokenHistoryListScreen(),
+      binding: TokenHistoryBinding(),
+    )
 
     /*GetPage(
       name: _qrCodeReader,

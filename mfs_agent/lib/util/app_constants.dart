@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 enum APP_MODE { MOCK, STAGING, PRODUCTION, UAT }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.STAGING;
+  static const APP_MODE app_mode = APP_MODE.PRODUCTION;
 
   static const String APP_NAME = 'Trust And Pay Agent';
 
@@ -16,7 +16,7 @@ class AppConstants {
           ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.8-TESTING"
           : app_mode == APP_MODE.UAT
               ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
-              : "https://api.bdkepler.com/agent_middleware-0.0.8-RELEASE";
+              : "https://api.bdkepler.com/agent_middleware-0.0.9-RELEASE";
 
   static String TERMS_AND_CONDITIONS_URL = AppConstants
               .languages[Get.find<LocalizationController>().selectedIndex]
@@ -174,6 +174,11 @@ class AppConstants {
   static const String FETCH_UTILITY_BILL_DETAILS = "/fetch-bill";
   static const String SUBMIT_UTILITY_PAYMENT = "/pay-bill";
 
+  // _____ Utility Bill Payment Apis: End _____
+
+
+  // _____ Utility Bill Payment Apis: Start _____
+  static const String FETCH_TOKENS = "/fetchTokens";
   // _____ Utility Bill Payment Apis: End _____
 
   //bill apis

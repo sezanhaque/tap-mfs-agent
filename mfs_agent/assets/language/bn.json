@@ -423,6 +423,8 @@
   "sim_not_present": "সিম উপস্থিত অথবা প্রস্তুত না!",
   "please_enter_valid_qr_code": "সঠিক QR কোড স্ক্যান করুন।",
   "bank_transfer": "ব্যাংক ট্রান্সফার",
+  "token_history": "টোকেন ইতিহাস",
+  "error_fetching_tokens": "টোকেন খোঁজ করতে ব্যর্থ হয়েছে।",
 
   "version": "ভার্সন ১.০.৪০, বিল্ড ৪০"
 }

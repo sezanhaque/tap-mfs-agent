@@ -1,7 +1,8 @@
 import 'package:agentapp/controller/token_history_controller.dart';
-import 'package:agentapp/helper/route_helper.dart';
+import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/models/tokens/token_item_model.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
@@ -9,17 +10,22 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class TokenHistoryOrgListScreen extends StatefulWidget {
-  TokenHistoryOrgListScreen({Key? key}) : super(key: key);
-
-  final TokenHistoryController _controller = Get.put(TokenHistoryController());
+class TokenHistoryListScreen extends StatefulWidget {
+  TokenHistoryListScreen({Key? key}) : super(key: key);
 
   @override
-  State<TokenHistoryOrgListScreen> createState() =>
-      _TokenHistoryOrgListScreenState();
+  State<TokenHistoryListScreen> createState() => _TokenHistoryListScreenState();
 }
 
-class _TokenHistoryOrgListScreenState extends State<TokenHistoryOrgListScreen> {
+class _TokenHistoryListScreenState extends State<TokenHistoryListScreen> {
+  final TokenHistoryController _controller = Get.find<TokenHistoryController>();
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.fetchTokens();
+  }
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -27,7 +33,7 @@ class _TokenHistoryOrgListScreenState extends State<TokenHistoryOrgListScreen> {
     return SafeArea(
       child: GetBuilder<TokenHistoryController>(
         builder: (_controller) => Scaffold(
-          appBar: CustomAppBar(title: "token".tr),
+          appBar: CustomAppBar(title: "token_history".tr),
           body: Padding(
             padding: EdgeInsets.only(
               left: AppLeftPadding,
@@ -37,14 +43,30 @@ class _TokenHistoryOrgListScreenState extends State<TokenHistoryOrgListScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Container(
+                  alignment: Alignment(-1, 0),
+                  child: Text(
+                    'all_organizations'.tr,
+                    textAlign: TextAlign.start,
+                    style: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                        color: COLOR_INPUT_TEXT),
+                  ),
+                ),
+                SpaceVerticalSmall(),
+                Container(
+                  height: .2,
+                  color: SubTextColor,
+                ),
+                SpaceVerticalVerySmall(),
                 Expanded(
                   child: Obx(() {
                     if (_controller.isLoading.value)
                       return Center(child: CircularProgressIndicator());
 
-                    if (_controller.orgList.isEmpty)
+                    if (_controller.tokenItemList.isEmpty)
                       return Center(
-                        child: Text("no_data_found".tr),
+                        child: Text("data_not_found".tr),
                       );
 
                     return ListView.builder(
@@ -52,15 +74,16 @@ class _TokenHistoryOrgListScreenState extends State<TokenHistoryOrgListScreen> {
                         keyboardDismissBehavior:
                             ScrollViewKeyboardDismissBehavior.onDrag,
                         physics: BouncingScrollPhysics(),
-                        itemCount: _controller.orgList.length,
+                        itemCount: _controller.tokenItemList.length,
                         itemBuilder: (context, index) {
-                          Map<String, dynamic> _org = _controller.orgList[index];
+                          TokenItemModel tokenItem =
+                              _controller.tokenItemList[index];
 
                           return Container(
                             child: ListTile(
                               contentPadding: EdgeInsets.all(0.0),
-                              title: Text(_org),
-                              subtitle: Text(_org),
+                              title: Text(tokenItem.description ?? "N/A"),
+                              subtitle: Text(tokenItem.code ?? "N/A"),
                               trailing: Icon(
                                 Icons.arrow_forward,
                                 color: Colors.green,
@@ -68,7 +91,7 @@ class _TokenHistoryOrgListScreenState extends State<TokenHistoryOrgListScreen> {
                               leading: CachedNetworkImage(
                                 width: Dimensions.LOGO_WIDTH,
                                 height: Dimensions.LOGO_HEIGHT,
-                                imageUrl: _org,
+                                imageUrl: tokenItem.iconSource ?? "",
                                 fit: BoxFit.contain,
                                 placeholder: (context, url) =>
                                     CircularProgressIndicator(),
@@ -80,9 +103,9 @@ class _TokenHistoryOrgListScreenState extends State<TokenHistoryOrgListScreen> {
                               ),
                               onTap: () {
                                 FocusManager.instance.primaryFocus?.unfocus();
-                                _controller.selectedOrg = _org;
-                                Get.toNamed(RouteHelper
-                                    .getTrnsUtilityBillDynamicInputScreen());
+                                _controller.selectedTokenItem = tokenItem;
+                                // Get.toNamed(RouteHelper
+                                //     .getTrnsUtilityBillDynamicInputScreen());
                               },
                             ),
                           );

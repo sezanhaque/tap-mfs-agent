@@ -162,6 +162,11 @@ Widget SideMenuList(UserStatusController controller) {
       //   },
       // ),
       GestureDetector(
+        onTap: () => Get.toNamed(RouteHelper.getTokenHistoryRoute()),
+        child: SideMenuItem(
+            icon: ImageConstants.ICON_TOKEN_HISTORY, text: "token_history".tr),
+      ),
+      GestureDetector(
         onTap: () => Get.toNamed(RouteHelper.getAbout()),
         child: SideMenuItem(
             icon: "assets/icons/ic_about.svg", text: "about_us".tr),

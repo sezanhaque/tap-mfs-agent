@@ -102,6 +102,11 @@ Future<Map<String, Map<String, String>>> init() async {
         sharedPreferences: Get.find(),
       ));
 
+  // Get.lazyPut(() =>
+  //     TokenHistoryRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
+  // Get.lazyPut(() => TokenHistoryController(
+  //     tokenHistoryRepo: Get.find(), sharedPreferences: Get.find()));
+
   // Retrieving localized data
   Map<String, Map<String, String>> _languages = Map();
 

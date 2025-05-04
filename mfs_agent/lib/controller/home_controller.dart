@@ -69,12 +69,12 @@ class HomeController extends GetxController implements GetxService {
             RouteHelper.getTrnsInfoInputScreen(TrnsType.MerchantPayment.index));
       },
     ),
-    CardGridItem(
-      title: 'bank_transfer'.tr,
-      color: GridColor1,
-      imagePath: ImageConstants.cashin,
-      onTap: () {},
-    ),
+    // CardGridItem(
+    //   title: 'bank_transfer'.tr,
+    //   color: GridColor1,
+    //   imagePath: ImageConstants.cashin,
+    //   onTap: () {},
+    // ),
   ];
 
   Future<ResponseModel> checkBalance() async {

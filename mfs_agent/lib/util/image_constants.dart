@@ -61,6 +61,7 @@ class ImageConstants {
   static const String restaurant = 'assets/image/restaurant.png';
   static const String transaction = 'assets/image/transaction.png';
   static const String wallet = 'assets/image/wallet.png';
+  static const String ICON_TOKEN_HISTORY = 'assets/icons/ic_token_history.svg';
 
   static const ICON_SHOW_PASSWORD = "assets/icons/ic_show_password.svg";
   static const ICON_HIDE_PASSWORD = "assets/icons/ic_hide_password.svg";

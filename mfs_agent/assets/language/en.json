@@ -428,5 +428,8 @@
 
   "bank_transfer": "Bank Transfer",
 
+  "token_history": "Token History",
+  "error_fetching_tokens": "Error fetching tokens",
+
   "version": "Version 1.0.40, Build 40"
 }
