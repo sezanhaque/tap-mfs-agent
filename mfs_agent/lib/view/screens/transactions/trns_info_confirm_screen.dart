@@ -1090,7 +1090,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
   /// Set footer button text.
   String setFooterButtonText() {
     if (int.parse(Get.parameters['trnsType']!) == TrnsType.Institution.index) {
-      return "next".tr;
+      return "next_step".tr;
     }
     return 'pay_bill'.tr;
   }

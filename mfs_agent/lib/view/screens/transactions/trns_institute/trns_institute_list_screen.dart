@@ -112,6 +112,7 @@ class TrnsInstituteListScreen extends StatelessWidget {
                               var institute =
                                   controller.filteredInstitutes[index];
                               return Container(
+                                margin: const EdgeInsets.only(bottom: 5),
                                 child: ListTile(
                                   contentPadding: EdgeInsets.all(0.0),
                                   leading: CachedNetworkImage(
@@ -135,6 +136,9 @@ class TrnsInstituteListScreen extends StatelessWidget {
                                     Get.toNamed(RouteHelper
                                         .getTrnsInstituteConfigDataScreen());
                                   },
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(5),
+                                  ),
                                 ),
                               );
                             },

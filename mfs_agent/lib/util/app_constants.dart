@@ -176,9 +176,9 @@ class AppConstants {
 
   // _____ Utility Bill Payment Apis: End _____
 
-
   // _____ Utility Bill Payment Apis: Start _____
-  static const String FETCH_TOKENS = "/fetchTokens";
+  static const String FETCH_TOKEN_SERVICE_LIST = "/fetchTokens";
+  static const String FETCH_PREPAID_TOKENS = "/api/v1/prepaid-token/fetch";
   // _____ Utility Bill Payment Apis: End _____
 
   //bill apis

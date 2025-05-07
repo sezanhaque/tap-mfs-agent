@@ -128,54 +128,30 @@ Widget SideMenuList(UserStatusController controller) {
   return Expanded(
       child: ListView(
     children: [
-      // SideMenuItem(
-      //   icon: "assets/icons/ic_tap_limit.svg",
-      //   text: "text_side_menu_tap_limit".tr,
-      //   onTap: () {
-      //     Get.toNamed(RouteHelper.getTapLimit());
-      //   },
-      // ),
-      // SideMenuItem(
-      //     icon: "assets/icons/ic_tap_report_transaction.svg",
-      //     text: "text_side_menu_report_transaction".tr),
       SideMenuItem(
         icon: "assets/icons/ic_change_pin.svg",
         text: "text_change_pin".tr,
-        onTap: () {
-          //Navigator.pushNamed(context, '/pin-change');
-          Get.toNamed(RouteHelper.getPinChange());
-        },
+        onTap: () => Get.toNamed(RouteHelper.getPinChange()),
       ),
       SideMenuItem(
-          onTap: () => launch("tel://16733"),
+          onTap: () => launchUrl(Uri.parse("tel://16733"),
+              mode: LaunchMode.externalApplication),
           icon: "assets/icons/ic_customer_care.svg",
           text: "text_side_menu_customer_care".tr),
-      // SideMenuItem(
-      //     icon: "assets/icons/ic_helpdesk.svg",
-      //     text: "text_side_menu_help_desk_support".tr),
-      // SideMenuItem(
-      //   icon: "assets/icons/ic_about.svg",
-      //   text: "text_side_menu_about".tr,
-      //   onTap: () {
-      //     //Navigator.pushNamed(context, '/pin-change');
-      //     Get.toNamed(RouteHelper.getAbout());
-      //   },
-      // ),
-      GestureDetector(
-        onTap: () => Get.toNamed(RouteHelper.getTokenHistoryRoute()),
-        child: SideMenuItem(
-            icon: ImageConstants.ICON_TOKEN_HISTORY, text: "token_history".tr),
+      SideMenuItem(
+        icon: ImageConstants.ICON_TOKEN_HISTORY,
+        text: "token_history".tr,
+        onTap: () => Get.toNamed(RouteHelper.getTokenServiceListRoute()),
       ),
-      GestureDetector(
+      SideMenuItem(
+        icon: "assets/icons/ic_about.svg",
+        text: "about_us".tr,
         onTap: () => Get.toNamed(RouteHelper.getAbout()),
-        child: SideMenuItem(
-            icon: "assets/icons/ic_about.svg", text: "about_us".tr),
       ),
-      GestureDetector(
+      SideMenuItem(
+        icon: "assets/icons/ic_logout.svg",
+        text: "text_side_menu_logout".tr,
         onTap: () => controller.logout(),
-        child: SideMenuItem(
-            icon: "assets/icons/ic_logout.svg",
-            text: "text_side_menu_logout".tr),
       ),
     ],
   ));

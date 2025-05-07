@@ -1,4 +1,4 @@
-import 'package:agentapp/models/tokens/token_item_model.dart';
+import 'package:agentapp/models/tokens/token_service/token_item_model.dart';
 
 class TokenServiceListModel {
   final int? categoryId;

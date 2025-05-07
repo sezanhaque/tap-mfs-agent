@@ -16,9 +16,6 @@ Widget HeaderUnderlined({required title, textColor = SubTextColor}) => Column(
           ),
         ),
         SpaceVerticalSmall(),
-        Container(
-          height: .2,
-          color: SubTextColor,
-        ),
+        horizontalLine(),
       ],
     );

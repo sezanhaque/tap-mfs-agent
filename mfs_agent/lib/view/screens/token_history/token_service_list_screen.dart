@@ -2,28 +2,29 @@ import 'package:agentapp/controller/token_history_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/models/tokens/token_item_model.dart';
+import 'package:agentapp/models/tokens/token_service/token_item_model.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
+import 'package:agentapp/view/commonComponents/header_underlined.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class TokenHistoryListScreen extends StatefulWidget {
-  TokenHistoryListScreen({Key? key}) : super(key: key);
+class TokenServiceListScreen extends StatefulWidget {
+  TokenServiceListScreen({Key? key}) : super(key: key);
 
   @override
-  State<TokenHistoryListScreen> createState() => _TokenHistoryListScreenState();
+  State<TokenServiceListScreen> createState() => _TokenServiceListScreenState();
 }
 
-class _TokenHistoryListScreenState extends State<TokenHistoryListScreen> {
+class _TokenServiceListScreenState extends State<TokenServiceListScreen> {
   final TokenHistoryController _controller = Get.find<TokenHistoryController>();
 
   @override
   void initState() {
     super.initState();
-    _controller.fetchTokens();
+    _controller.fetchTokenServiceList();
   }
 
   @override
@@ -38,26 +39,13 @@ class _TokenHistoryListScreenState extends State<TokenHistoryListScreen> {
             padding: EdgeInsets.only(
               left: AppLeftPadding,
               right: AppLeftPadding,
-              top: UtilityBillTopPadding,
+              top: AppTopPadding,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  alignment: Alignment(-1, 0),
-                  child: Text(
-                    'all_organizations'.tr,
-                    textAlign: TextAlign.start,
-                    style: TextStyle(
-                        fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-                        color: COLOR_INPUT_TEXT),
-                  ),
-                ),
-                SpaceVerticalSmall(),
-                Container(
-                  height: .2,
-                  color: SubTextColor,
-                ),
+                HeaderUnderlined(
+                    title: "all_organizations".tr, textColor: COLOR_INPUT_TEXT),
                 SpaceVerticalVerySmall(),
                 Expanded(
                   child: Obx(() {
@@ -80,6 +68,7 @@ class _TokenHistoryListScreenState extends State<TokenHistoryListScreen> {
                               _controller.tokenItemList[index];
 
                           return Container(
+                            margin: const EdgeInsets.only(bottom: 5),
                             child: ListTile(
                               contentPadding: EdgeInsets.all(0.0),
                               title: Text(tokenItem.description ?? "N/A"),
@@ -101,12 +90,13 @@ class _TokenHistoryListScreenState extends State<TokenHistoryListScreen> {
                                   fit: BoxFit.contain,
                                 ),
                               ),
-                              onTap: () {
-                                FocusManager.instance.primaryFocus?.unfocus();
-                                _controller.selectedTokenItem = tokenItem;
-                                // Get.toNamed(RouteHelper
-                                //     .getTrnsUtilityBillDynamicInputScreen());
-                              },
+                              onTap: () =>
+                                  _controller.onServiceScreenNextTap(tokenItem),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                              style: ListTileStyle.list,
+                              visualDensity: VisualDensity.compact,
                             ),
                           );
                         });

@@ -76,7 +76,7 @@ class UtilityBillDynamicInputScreen extends StatelessWidget
                   return _controller.isButtonLoading.value
                       ? Center(child: CircularProgressIndicator())
                       : FooterButton(
-                          title: "next".tr,
+                          title: "next_step".tr,
                           onPress: _controller.onDynamicInputNextButtonPressed,
                         );
                 }),

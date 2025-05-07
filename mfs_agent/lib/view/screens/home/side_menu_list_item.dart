@@ -18,7 +18,7 @@ class SideMenuItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       child: Container(
-        //height: 20,
+        decoration: BoxDecoration(),
         margin: EdgeInsets.symmetric().copyWith(
           bottom: 20,
         ),

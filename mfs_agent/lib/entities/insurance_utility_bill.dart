@@ -40,7 +40,7 @@ class InsuranceUtilityBill implements IUtilityBill {
   @override
   String confirmScreenFooterButtonText(
       {required bool shouldGoToInputAmountsScreen}) {
-    return shouldGoToInputAmountsScreen ? "next".tr : "pay_bill".tr;
+    return shouldGoToInputAmountsScreen ? "next_step".tr : "pay_bill".tr;
   }
 
   @override

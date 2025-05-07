@@ -151,10 +151,7 @@ class CustomerOnboardingController extends GetxController
       lastName,
       getGenderValue(),
       "GENERAL",
-      DateTimeUtil.formatDateToString(
-        DateTime.now(),
-        DateTimeUtil.DATE_FORMAT_1,
-      ),
+      DateTimeUtil.formatDateToString(date: DateTime.now()),
       occupation,
       mno,
     );

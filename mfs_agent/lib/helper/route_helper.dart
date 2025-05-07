@@ -45,7 +45,9 @@ import 'package:agentapp/view/screens/registration/nid_info_complete.dart';
 import 'package:agentapp/view/screens/registration/shop_image.dart';
 import 'package:agentapp/view/screens/splash/splash_screen.dart';
 import 'package:agentapp/view/screens/tap_limit/tap_limit_screen.dart';
-import 'package:agentapp/view/screens/token_history/token_history_list_screen.dart';
+import 'package:agentapp/view/screens/token_history/token_input_screen.dart';
+import 'package:agentapp/view/screens/token_history/token_list_screen.dart';
+import 'package:agentapp/view/screens/token_history/token_service_list_screen.dart';
 import 'package:agentapp/view/screens/transactions/billpay_main_screen.dart';
 import 'package:agentapp/view/screens/transactions/utility_bills/utility_bill_confirm_screen.dart';
 import 'package:agentapp/view/screens/transactions/utility_bills/utility_bill_dynamic_input_screen.dart';
@@ -183,8 +185,14 @@ class RouteHelper {
   /// _____ Utility Bill Payment: End _____
 
   // _____ Token History: Stard _____
-  static const String _tokenHistory = '/token-history';
-  static String getTokenHistoryRoute() => _tokenHistory;
+  static const String _tokenServiceList = '/token-service-list';
+  static String getTokenServiceListRoute() => _tokenServiceList;
+
+  static const String _tokenInputScreen = '/token-input-screen';
+  static String getTokenInputScreenRoute() => '$_tokenInputScreen';
+
+  static const String _tokenListScreen = '/token-list-screen';
+  static String getTokenListScreenRoute() => '$_tokenListScreen';
   // _____ Token History: End _____
 
   static const String _receiptDetails = '/receipt_details';
@@ -677,10 +685,20 @@ class RouteHelper {
     GetPage(name: _receiptDetails, page: () => ReceiptDetailsScreen()),
 
     GetPage(
-      name: _tokenHistory,
-      page: () => TokenHistoryListScreen(),
+      name: _tokenServiceList,
+      page: () => TokenServiceListScreen(),
       binding: TokenHistoryBinding(),
-    )
+    ),
+
+    GetPage(
+      name: _tokenInputScreen,
+      page: () => TokenInputScreen(),
+    ),
+
+    GetPage(
+      name: _tokenListScreen,
+      page: () => TokenListScreen(),
+    ),
 
     /*GetPage(
       name: _qrCodeReader,

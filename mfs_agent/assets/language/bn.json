@@ -6,7 +6,8 @@
   "please_try_again": "পুনরায় চেষ্টা করুন",
   "language_toggle": "English",
   "forgot_pin": "পিন ভুলে  গেছেন?",
-  "next": "পরবর্তী ধাপ",
+  "next": "পরবর্তী",
+  "next_step": "পরবর্তী ধাপ",
   "mobile_number": "মোবাইল নাম্বার",
   "merchant_mobile_number": "মার্চেন্ট মোবাইল নাম্বার",
   "merchant_not_found": "মার্চেন্ট খুঁজে পাওয়া যায়নি",
@@ -220,7 +221,7 @@
   "insurance_name_hint": "বীমা কোম্পানির নাম লিখুন",
   "electric_bill": "Electric Bill",
   "all_companies": "All Companies",
-  "all_organizations": "All Organizations",
+  "all_organizations": "সকল প্রতিষ্ঠান",
   "shop_name_error": "Enter shop name!",
   "shop_type_error": "Select shop type!",
   "shop_address_error": "Enter shop address!",
@@ -322,13 +323,10 @@
   "lock": "লক",
   "device_locked": "আপনার ডিভাইস লক হয়েছে",
   "tariffProgram": "ট্যারিফ প্রোগ্রাম",
-
   "no_internet": "ইন্টারনেট সংযোগ নেই!",
   "no_internet_message": "আপনি ইন্টারনেটের সাথে সংযুক্ত আছেন তা নিশ্চিত করুন। ধন্যবাদ!",
-
   "nid_name_english": "নাম (ইংলিশ)",
   "nid_name_bangla": "নাম (বাংলা)",
-
   "REBPrepaid": "পল্লীবিদ্যুৎ (প্রিপেইড)",
   "REBPostpaid": "পল্লীবিদ্যুৎ (পোস্ট পেইড)",
   "sms_account_number": "এসএমএস অ্যাকাউন্ট নাম্বার",
@@ -354,7 +352,6 @@
   "types_of_payment": "Types of payment",
   "invalid_nid_number": "এনআইডি নাম্বারটি সঠিক নয়",
   "invalid_dpdc_details": "ডিপিডিসি বিল নাম্বারটি সঠিক নয়",
-
   "NESCO_Prepaid": "নেসকো প্রি-পেইড",
   "NESCO_Postpaid": "নেসকো পোস্ট পেইড",
   "BPDB_Prepaid": "বিপিডিবি প্রিপেইড",
@@ -376,20 +373,17 @@
   "account_name": "অ্যাকাউন্ট নাম",
   "retry": "আবার চেষ্টা করুন",
   "data_not_found": "তথ্য পাওয়া যায়নি।",
-
   "institution_bill": "প্রাতিষ্ঠানিক বিল",
   "institution_name_hint": "স্কুলের নাম / কোড লিখুন",
   "all_institutions": "সকল প্রতিষ্ঠান",
   "invalid_institution_details": "প্রতিষ্ঠানের বিল নাম্বারটি সঠিক নয়",
   "search_institution_name": "প্রতিষ্ঠানের নাম অনুসন্ধান করুন",
-
   "all_insurance_companies": "সকল বীমা প্রতিষ্ঠান",
   "insurance_bill": "বীমা বিল",
   "search_insurance_company": "বীমা প্রতিষ্ঠানের নাম অনুসন্ধান করুন",
   "insurance_company_name_hint": "বীমা প্রতিষ্ঠানের নাম / কোড লিখুন",
   "insurance_company_bill": "বীমা প্রতিষ্ঠান বিল",
   "invalid_insurance_company_details": "বীমা প্রতিষ্ঠানের বিল নাম্বারটি সঠিক নয়",
-  
   "internet": "ইন্টারনেট",
   "internet_bill": "ইন্টারনেট বিল",
   "internet_payment": "ইন্টারনেট বিল",
@@ -399,7 +393,6 @@
   "internet_company_name_hint": "ইন্টারনেট প্রতিষ্ঠানের নাম / কোড লিখুন",
   "internet_company_bill": "ইন্টারনেট প্রতিষ্ঠান বিল",
   "invalid_internet_company_details": "ইন্টারনেট প্রতিষ্ঠানের বিল নাম্বারটি সঠিক নয়",
-
   "minimum_balance_needed": "ন্যূনতম ব্যালেন্স প্রয়োজন",
   "charge_processing_error": "চার্জ প্রক্রিয়াকরণ ব্যর্থ হয়েছে!",
   "failed_to_capture_image": "ইমেজ ক্যাপচার করতে ব্যর্থ হয়েছে।",
@@ -414,7 +407,6 @@
   "error_requesting_permission": "অনুমতি প্রেরণ করতে ত্রুটি হয়েছে।",
   "insufficient_funds": "অপর্যাপ্ত তহবিল",
   "error_fetching_bills": "বিল আনার সময় ব্যর্থ হয়েছে",
-
   "utility_bill": "ইউটিলিটি বিল",
   "unpaid": "অপরিশোধিত",
   "vpn_detected": "ভিপিএন সক্রিয় আছে। লগইন করতে ভিপিএন বন্ধ করুন।",
@@ -425,6 +417,11 @@
   "bank_transfer": "ব্যাংক ট্রান্সফার",
   "token_history": "টোকেন ইতিহাস",
   "error_fetching_tokens": "টোকেন খোঁজ করতে ব্যর্থ হয়েছে।",
-
+  "please_enter_meter_number": "মিটার নাম্বার লিখুন।",
+  "last_four_tokens": "TAP পেমেন্ট দ্বারা তৈরি শেষ ৪টি টোকেন",
+  "token_copied": "টোকেন কপি করা হয়েছে।",
+  "copied_to_clipboard": "ক্লিপবোর্ডে কপি করা হয়েছে।",
+  "sequence": "সিকুয়েন্স",
+  "bdt": "বিডিটি",
   "version": "ভার্সন ১.০.৪০, বিল্ড ৪০"
 }

@@ -6,9 +6,7 @@ import 'package:get/get.dart';
 class TokenHistoryBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut(() =>
-        TokenHistoryRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
-    Get.lazyPut(() => TokenHistoryController(
-        tokenHistoryRepo: Get.find(), sharedPreferences: Get.find()));
+    Get.lazyPut(() => TokenHistoryRepo(apiClient: Get.find()));
+    Get.lazyPut(() => TokenHistoryController(tokenHistoryRepo: Get.find()));
   }
 }

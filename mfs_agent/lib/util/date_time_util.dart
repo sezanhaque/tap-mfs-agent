@@ -5,6 +5,9 @@ class DateTimeUtil {
   static const String DATE_FORMAT_2 = 'yyyy/MM/dd';
   static const String DATE_TIME_FORMAT_1 = 'dd/MM/yyyy h:mm a';
   static const String DATE_TIME_FORMAT_2 = 'yyyy-MM-dd h:mm a';
+
+  /// Ex: 06 Mar 2024 02:48 PM
+  static const String DATE_TIME_FORMAT_3 = 'dd MMM yyyy hh:mm a';
   static const String TIME_FORMAT_1 = 'jm';
 
   static String formatDate(String dateStr, String toFormat, String fromFormat) {
@@ -21,9 +24,10 @@ class DateTimeUtil {
     }
   }
 
-  static String formatDateToString(DateTime date, String format) {
+  static String formatDateToString(
+      {required DateTime date, String format = DATE_FORMAT_1}) {
     try {
-      final DateFormat formatter = DateFormat(DATE_FORMAT_1);
+      final DateFormat formatter = DateFormat(format);
       final String formatted = formatter.format(date);
       print("Formatted Date => $formatted");
       return formatted;
