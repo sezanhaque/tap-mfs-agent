@@ -60,6 +60,16 @@ android {
         main.java.srcDirs += 'src/main/kotlin'
     }
 
+    // After upgrading from minSDKVersion from 21 to 23 the apk size
+    // becomes bigger as it does not compress native libraries (.so)
+    // to improve  runtime performance.
+    // So we are forcing legacy packaging to compress.
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging true
+        }
+    }
+
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
