@@ -226,14 +226,9 @@ class _StatementPageState extends State<StatementPage> {
   }
 }
 
-class ManualReceiptWdiget extends StatefulWidget {
+class ManualReceiptWdiget extends StatelessWidget {
   ManualReceiptWdiget({Key? key}) : super(key: key);
-
-  @override
-  _ManualReceiptWdigetState createState() => _ManualReceiptWdigetState();
-}
-
-class _ManualReceiptWdigetState extends State<ManualReceiptWdiget> {
+  
   final StatementController controller = Get.find<StatementController>();
 
   @override

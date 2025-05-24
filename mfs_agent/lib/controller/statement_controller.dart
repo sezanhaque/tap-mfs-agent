@@ -59,7 +59,7 @@ class StatementController extends GetxController implements GetxService {
       statements = List<StatementModel>.from(response.body['statement']
           .map(((item) => new StatementModel.fromJson(item))));
 
-      addTempStatement();
+      // addTempStatement();
 
       // Get Receipt Config Data Model
       Response receiptResponse = await statementRepo.getReceiptConfigData();
