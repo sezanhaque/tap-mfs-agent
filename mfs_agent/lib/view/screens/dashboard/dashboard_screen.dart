@@ -1,5 +1,7 @@
+import 'package:agentapp/controller/statement_controller.dart';
 import 'package:agentapp/view/screens/home/home_screen.dart';
 import 'package:agentapp/view/screens/home/statement_screen.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_svg/svg.dart';
@@ -28,17 +30,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
     _pageController = PageController(initialPage: widget.pageIndex);
 
     _screens = [
-      //HomeScreen(navigateTo: (int pageIndex) => _setPage(pageIndex)),
       HomeScreen(),
       StatementPage(),
-      // Offer(),
-      // OrderRequestScreen(),
-      // OrderScreen(),
-      // ProfileScreen(),
-      // Container(),
-      //Container(),
-      //Container(),
-      //Container(),
     ];
 
     var androidInitialize = AndroidInitializationSettings('notification_icon');
@@ -49,14 +42,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
     flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
     flutterLocalNotificationsPlugin.initialize(initializationSettings);
-
-    /*FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      print("onMessage: ${message.data}");
-      NotificationHelper.showNotification(message.data, flutterLocalNotificationsPlugin);
-      Get.find<OrderController>().getLatestOrders();
-      Get.find<OrderController>().getAllOrders();
-      Get.find<OrderController>().getCurrentOrders();
-    });*/
   }
 
   @override
@@ -89,41 +74,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       backgroundColor: Colors.green.shade500,
                       activeIcon: SvgPicture.asset(
                           "assets/icons/ic_statement_selected.svg")),
-                  // BottomNavigationBarItem(
-                  //     icon: SvgPicture.asset("assets/icons/ic_offer.svg"),
-                  //     label: "offer".tr,
-                  //     backgroundColor: Colors.green.shade500,
-                  //     activeIcon: SvgPicture.asset(
-                  //         "assets/icons/ic_offer_selected.svg"))
                 ],
               ),
-        // BottomAppBar(
-        //     elevation: 5,
-        //     notchMargin: 5,
-        //     shape: CircularNotchedRectangle(),
-        //     child: Padding(
-        //       padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
-        //       child: Row(
-        //         children: [
-        //           BottomNavItem(
-        //               iconData: Icons.home,
-        //               isSelected: _pageIndex == 0,
-        //               onTap: () => _setPage(0)),
-        //           BottomNavItem(
-        //               iconData: Icons.list_alt_rounded,
-        //               isSelected: _pageIndex == 1,
-        //               onTap: () => _setPage(1)),
-        //           BottomNavItem(
-        //               iconData: Icons.shopping_bag,
-        //               isSelected: _pageIndex == 2,
-        //               onTap: () => _setPage(2)),
-        //           BottomNavItem(
-        //               iconData: Icons.person,
-        //               isSelected: _pageIndex == 3,
-        //               onTap: () => _setPage(3)),
-        //         ],
-        //       ),
-        //     ),
         //   ),
         body: PageView.builder(
           controller: _pageController,
@@ -138,7 +90,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   void _setPage(int pageIndex) {
-    // if (pageIndex == 1) return;
+    // Reset the statement page when debug mode is on
+    // this is for manual receipt download in debug mode
+    if (kDebugMode && pageIndex == 1) {
+      Get.find<StatementController>().resetThisPage();
+    }
+    
     setState(() {
       _pageController!.jumpToPage(pageIndex);
       _pageIndex = pageIndex;

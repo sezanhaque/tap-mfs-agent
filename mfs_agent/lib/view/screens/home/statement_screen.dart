@@ -7,171 +7,39 @@ import 'package:agentapp/models/statement_model.dart';
 import 'package:agentapp/services/receipt_service.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
-import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
-import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_download_button.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
-import 'package:agentapp/view/screens/home/receipt_config_data_model.dart';
+import 'package:agentapp/view/commonComponents/shadowed_dropdown_field.dart';
+import 'package:agentapp/view/commonComponents/shadowed_text_field.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-// import 'package:screenshot/screenshot.dart';
 
-class StatementPage extends StatelessWidget {
+class StatementPage extends StatefulWidget {
   StatementPage({Key? key}) : super(key: key);
-  List<StatementModel> statements = [];
-  List<ReceiptConfigDataModel> receiptConfigList = [];
-  bool isLoading = false;
 
-  bool isSameDate(DateTime other) {
-    var currentDate = DateTime.now();
-    return currentDate.year == other.year &&
-        currentDate.month == other.month &&
-        currentDate.day == other.day;
+  @override
+  _StatementPageState createState() => _StatementPageState();
+}
+
+class _StatementPageState extends State<StatementPage> {
+  @override
+  void initState() {
+    super.initState();
+    controller.getStatement();
   }
 
-  void getProcessingDialog({String message = ""}) {
-    message = message.isEmpty ? "processing".tr : message;
+  StatementController controller = Get.find<StatementController>();
 
-    Get.dialog(
-        PopScope(
-          onPopInvokedWithResult: (didPop, result) => () async {
-            if (didPop) {
-              return;
-            }
-          },
-          child: AppDialog(
-            isDismissible: false,
-            child: Center(
-              child: (Column(
-                children: [
-                  Container(
-                    height: 83,
-                    width: 83,
-                    decoration: BoxDecoration(
-                        color: Colors.white,
-                        // shape: BoxShape.circle,
-                        borderRadius: BorderRadius.all(Radius.circular(100)),
-                        border: Border.all(width: 4, color: PrimaryColor)),
-                    child: Center(child: CircularProgressIndicator()),
-                  ),
-                  SpaceVerticalMedium(),
-                  Text("${'$message'.tr}"),
-                  SpaceVerticalMedium(),
-                ],
-              )),
-            ),
-          ),
-        ),
-        barrierDismissible: false);
-  }
-
-  void getErrorDialog(StatementController controller, String errorText) {
-    Get.dialog(
-        PopScope(
-          onPopInvokedWithResult: (didPop, result) => () async {
-            if (didPop) {
-              Get.back();
-              controller.update();
-              return;
-            }
-          },
-          child: AppDialog(
-            isDismissible: false,
-            padding: EdgeInsets.only(top: 10),
-            child: Container(
-              child: Container(
-                constraints: BoxConstraints(
-                  minHeight: 100,
-                  minWidth: double.infinity,
-                ),
-                child: Container(
-                    // color: Colors.red,
-                    child: Column(
-                  children: [
-                    Container(
-                        // color: Colors.pink,
-                        child: SvgPicture.asset(
-                      ImageConstants.TRNS_ALERT,
-                      height: 125,
-                      fit: BoxFit.fitHeight,
-                    )),
-                    SpaceVerticalMedium(),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Text(
-                        errorText,
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                    SpaceVerticalMedium(),
-                    GestureDetector(
-                      onTap: () {
-                        Get.back();
-                        resetThisPage(controller);
-                        // controller.update();
-                      },
-                      child: CardWrap(
-                        cardWidth: double.maxFinite,
-                        cardHeight: 51,
-                        color: ErrorColor,
-                        child: Container(
-                          child: Center(
-                              child: Text(
-                            "please_try_again".tr,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                                fontSize: Dimensions.FONT_SIZE_LARGE,
-                                color: BtnTextColor),
-                          )),
-                        ),
-                      ),
-                    )
-                  ],
-                )),
-              ),
-            ),
-          ),
-        ),
-        barrierDismissible: false);
-  }
-
-  void resetThisPage(StatementController controller) {
-    controller.isLoading = false;
-    controller.ErrorMessage = '';
-  }
-
-  /// This method is used to check if transaction type is
-  /// implemented on config data from server
-  bool checkReceiptConfigData({String? transactionType}) {
-    for (var i = 0; i < receiptConfigList.length; i++) {
-      if (receiptConfigList[i].code == transactionType) {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  /// Determine what should do on PDF Button pressed in Statement Widget
-  /// Here we are checking if statement transactionType is equal to our
-  /// enum 'statementPDFType' and we are converting enum to string to compare it
-  void onPDFDownloadButtonPressed(
-      {required StatementModel item, StatementController? controller}) {
-    if (item.transactionType == "BPDB Prepaid" ||
-        item.transactionType == "BPDBPR") {
-      controller!.BPDBPRReceipt(that: this, trxId: item.txCode!);
-    } else if (item.transactionType == "Palli Bidyut Prepaid") {
-      controller!.REBPrepaidReceipt(that: this, trxId: item.txCode!);
-    } else if (item.transactionType == "Palli Bidyut Postpaid") {
-      controller!.REBPostpaidReceipt(that: this, trxId: item.txCode!);
-    } else if (item.transactionType == "DPDC Postpaid") {
-      controller!.DPDCPostpaidReceipt(that: this, trxId: item.txCode!);
-    } else if (item.transactionType == "DPDC Prepaid") {
-      controller!.DPDCPrepaidReceipt(that: this, trxId: item.txCode!);
-    }
+  @override
+  void dispose() {
+    super.dispose();
   }
 
   /// Widget to get PDF Download button for statement screen
@@ -182,16 +50,13 @@ class StatementPage extends StatelessWidget {
     if (implementedPDFStatement.contains(item.transactionType)) {
       return CustomDownloadButton(
           text: 'download_receipt'.tr.toUpperCase(),
-          onPressed: () {
-            onPDFDownloadButtonPressed(item: item, controller: controller);
-          });
-    } else if (checkReceiptConfigData(transactionType: item.transactionType)) {
+          onPressed: () => controller?.onPDFDownloadButtonPressed(item: item));
+    } else if (controller!
+        .checkReceiptConfigData(transactionType: item.transactionType)) {
       return CustomDownloadButton(
           text: 'download_receipt'.tr.toUpperCase(),
-          onPressed: () {
-            controller?.StatementReceipt(
-                that: this, code: item.transactionType, txCode: item.txCode);
-          });
+          onPressed: () => controller.StatementReceipt(
+              code: item.transactionType, txCode: item.txCode));
     }
 
     /// For Dynamic Receipt
@@ -210,15 +75,12 @@ class StatementPage extends StatelessWidget {
     }
   }
 
-  Widget ListTile(StatementModel item, StatementController controller) {
+  Widget getListTile(StatementModel item, StatementController controller) {
     DateTime dateData = DateTime.parse(item.transactionDate!);
-    String dateText = '';
+    String dateText = controller.isSameDate(dateData)
+        ? 'today'.tr
+        : DateFormat('dd/MM/yyyy').format(dateData);
     String timeText = DateFormat.jm().format(dateData);
-    if (isSameDate(dateData)) {
-      dateText = 'today'.tr;
-    } else {
-      dateText = DateFormat('dd/MM/yyyy').format(dateData);
-    }
     String? userName = '';
     if (item.actionType == 'DEBIT')
       userName = item.receiverName! +
@@ -227,22 +89,23 @@ class StatementPage extends StatelessWidget {
       userName = item.senderName != null
           ? item.senderName!
           : '' + (item.senderNumber != null ? ' (${item.senderNumber})' : '');
-    return GestureDetector(
+
+    return InkWell(
       onTap: () {
         Clipboard.setData(ClipboardData(text: item.txCode ?? ""));
-        showSnackBar(
-            message: 'transaction_number_copied'.tr,
-            type: SnackbarType.Information.index);
+        if (!Get.isSnackbarOpen)
+          showSnackBar(
+              message: 'transaction_number_copied'.tr,
+              type: SnackbarType.Information.index);
       },
+      splashColor: PrimaryColor.withOpacity(0.1),
+      highlightColor: PrimaryColor.withOpacity(0.1),
       child: Container(
-        // padding: EdgeInsets.symmetric(vertical: 13),
         padding: EdgeInsets.only(
             left: AppLeftPadding, right: AppRightPadding, top: 10, bottom: 10),
         decoration: BoxDecoration(
             border: Border(bottom: BorderSide(color: RadiusColor))),
-
         child: Row(
-          // mainAxisSize: MainAxisSize.min,
           children: [
             Container(
               height: 40,
@@ -321,67 +184,151 @@ class StatementPage extends StatelessWidget {
     );
   }
 
-  /// Add a temporary statement for testing purpose
-  void addTempStatement() {
-    StatementModel _tempStatement = new StatementModel.fromJson({
-      "transactionType": "NESWS",
-      "amount": 1000.00,
-      "transactionDate": "2024-03-15T12:00:00.000Z",
-      "txCode": "NESWSOXQI26W2YG",
-      "senderNumber": 01711111111,
-      "receiverNumber": 01711111111,
-      "senderName": "Sender Name",
-      "receiverName": "Receiver Name",
-      "actionType": "DEBIT"
-    });
-
-    statements.insert(0, _tempStatement);
-  }
-
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-        child: GetBuilder<StatementController>(initState: (_) async {
-      StatementController controller = Get.find<StatementController>();
-      isLoading = true;
-      Response response = await controller.getStatement();
-      if (response.statusCode == 200) {
-        statements = List<StatementModel>.from(response.body['statement']
-            .map(((item) => new StatementModel.fromJson(item))));
-
-        // addTempStatement();
-
-        // Get Receipt Config Data Model
-        Response receiptResponse = await controller.getReceiptConfigData();
-        if (receiptResponse.statusCode == 200) {
-          receiptConfigList = List<ReceiptConfigDataModel>.from(receiptResponse
-              .body
-              .map(((item) => ReceiptConfigDataModel.fromJson(item))));
-        }
-      }
-      isLoading = false;
-      controller.update();
-    }, builder: (controller) {
-      return Scaffold(
-        appBar: CustomAppBar(
-          title: 'statement'.tr,
-          showLeadingIcon: false,
-          actionButtons: [],
-        ),
-        body: isLoading
-            ? Container(
-                child: Center(
-                  child: CircularProgressIndicator(),
-                ),
-              )
-            : SingleChildScrollView(
-                child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
+      child: GetBuilder<StatementController>(
+        builder: (controller) {
+          return Scaffold(
+            appBar: CustomAppBar(
+              title: 'statement'.tr,
+              showLeadingIcon: false,
+              actionButtons: [],
+            ),
+            body: controller.isLoading
+                ? Container(
+                    child: Center(
+                      child: CircularProgressIndicator(),
+                    ),
+                  )
+                : Column(
                     children: [
-                    ...statements.map((item) => ListTile(item, controller))
-                  ])),
-      );
-    }));
+                      if (kDebugMode) ManualReceiptWdiget(),
+                      Expanded(
+                        child: ListView.builder(
+                          itemCount: controller.statements.length,
+                          shrinkWrap: true,
+                          physics: AlwaysScrollableScrollPhysics(),
+                          itemBuilder: (context, index) {
+                            return getListTile(
+                              controller.statements[index],
+                              controller,
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class ManualReceiptWdiget extends StatefulWidget {
+  ManualReceiptWdiget({Key? key}) : super(key: key);
+
+  @override
+  _ManualReceiptWdigetState createState() => _ManualReceiptWdigetState();
+}
+
+class _ManualReceiptWdigetState extends State<ManualReceiptWdiget> {
+  final StatementController controller = Get.find<StatementController>();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.only(
+          left: AppLeftPadding, right: AppRightPadding, top: 10, bottom: 10),
+      decoration:
+          BoxDecoration(border: Border(bottom: BorderSide(color: RadiusColor))),
+      child: FormBuilder(
+        key: controller.statementFormKey,
+        autovalidateMode: AutovalidateMode.disabled,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(
+              child: ShadowedDropDownField(
+                value: controller.serviceCode,
+                validator:
+                    FormBuilderValidators.required(errorText: "required".tr),
+                onChange: (val) {
+                  controller.serviceCode = val;
+
+                  if (controller.statementFormKey
+                      .currentState!.fields['serviceTypeSelector']!.hasError) {
+                    controller.statementFormKey
+                        .currentState!.fields['serviceTypeSelector']!
+                        .reset();
+                    controller.statementFormKey
+                        .currentState!.fields['serviceTypeSelector']!
+                        .didChange(val);
+                    controller.update();
+                  }
+                },
+                formControlName: 'serviceTypeSelector',
+                list: List<DropdownMenuItem<String>>.from(
+                  controller.serviceCodesForDropdown.map(
+                    (item) => DropdownMenuItem<String>(
+                      value: item,
+                      child: Text(
+                        item,
+                        style: TextStyle(color: Colors.black),
+                      ),
+                    ),
+                  ),
+                ),
+                hintText: 'services'.tr,
+                keyboardType: TextInputType.name,
+              ),
+            ),
+            SpaceHorizontalSmall(),
+            Expanded(
+              flex: 2,
+              child: Container(
+                height: 55,
+                child: ShadowedTextField(
+                  focusNode: controller.statementTrxIdFocusNode,
+                  ctrl: controller.statementTrxIdController,
+                  keyboardType: TextInputType.text,
+                  autofocus: false,
+                  hintText: 'transaction_id'.tr,
+                  formControlName: 'transactionId',
+                  onChange: (text) => controller.statementTrxId = text,
+                  validator:
+                      FormBuilderValidators.required(errorText: "required".tr),
+                ),
+              ),
+            ),
+            SpaceHorizontalSmall(),
+            IconButton.outlined(
+              onPressed: () {
+                FocusScope.of(context).unfocus();
+                controller.statementTrxIdFocusNode.unfocus();
+                if (controller.statementFormKey.currentState!.validate()) {
+                  controller.downloadManualStatement(
+                      controller.serviceCode, controller.statementTrxIdController.text);
+                }
+              },
+              icon: Icon(Icons.download),
+              visualDensity: VisualDensity.compact,
+              style: OutlinedButton.styleFrom(
+                iconColor: PrimaryColor.withOpacity(0.8),
+                minimumSize: Size(50, 55),
+                backgroundColor: Colors.white,
+                side: BorderSide(
+                  color: PrimaryColor,
+                  width: 1,
+                ),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(5)),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

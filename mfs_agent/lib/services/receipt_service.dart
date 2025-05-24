@@ -71,6 +71,13 @@ class ReceiptService {
     // NESCO Electricity Bill: End
   };
 
+  /// Method to get list of services with enum as the key and String service code as the value.
+  static List<Map<ServiceType, String>> get servicesList {
+    return _services.entries
+        .map((e) => {e.key: e.value})
+        .toList(growable: false);
+  }
+
   /// Method to check if a service Key is implemented.
   static bool isServiceKeyImplemented(ServiceType service) {
     return _services.containsKey(service);
