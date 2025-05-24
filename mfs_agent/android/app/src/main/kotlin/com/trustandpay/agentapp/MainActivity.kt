@@ -1,4 +1,4 @@
-package com.trustaxiatapay.agentapp
+package com.trustandpay.agentapp
 
 import android.os.Bundle
 import io.flutter.embedding.android.FlutterFragmentActivity;
@@ -12,15 +12,15 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import java.util.Date
 
-import com.trustaxiatapay.agentapp.service.ImageService
-import com.trustaxiatapay.agentapp.service.SmsConsentService
-import com.trustaxiatapay.agentapp.service.SimStateReceiver
-import com.trustaxiatapay.agentapp.service.SimStateHandler
+import com.trustandpay.agentapp.service.ImageService
+import com.trustandpay.agentapp.service.SmsConsentService
+import com.trustandpay.agentapp.service.SimStateReceiver
+import com.trustandpay.agentapp.service.SimStateHandler
 
 
 class MainActivity : FlutterFragmentActivity() {
 
-    private val PACKAGE_NAME = "com.trustaxiatapay.agentapp"
+    private val PACKAGE_NAME = "com.trustandpay.agentapp"
     private val ALBUM_NAME: String = "TAP"
 
     private val IMAGE_SERVICE_CHANNEL = "$PACKAGE_NAME/image_service"

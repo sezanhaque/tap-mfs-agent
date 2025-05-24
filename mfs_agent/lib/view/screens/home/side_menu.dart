@@ -138,11 +138,11 @@ Widget SideMenuList(UserStatusController controller) {
               mode: LaunchMode.externalApplication),
           icon: "assets/icons/ic_customer_care.svg",
           text: "text_side_menu_customer_care".tr),
-      SideMenuItem(
-        icon: ImageConstants.ICON_TOKEN_HISTORY,
-        text: "token_history".tr,
-        onTap: () => Get.toNamed(RouteHelper.getTokenServiceListRoute()),
-      ),
+      // SideMenuItem(
+      //   icon: ImageConstants.ICON_TOKEN_HISTORY,
+      //   text: "token_history".tr,
+      //   onTap: () => Get.toNamed(RouteHelper.getTokenServiceListRoute()),
+      // ),
       SideMenuItem(
         icon: "assets/icons/ic_about.svg",
         text: "about_us".tr,

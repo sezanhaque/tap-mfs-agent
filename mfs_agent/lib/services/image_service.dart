@@ -381,7 +381,7 @@ class ImageService {
   }
 
   static const _channel =
-      MethodChannel('com.trustaxiatapay.agentapp/image_service');
+      MethodChannel('com.trustandpay.agentapp/image_service');
 
   // Method to save the image using Method Channel
   static Future<String?> saveImageMethodChannel(

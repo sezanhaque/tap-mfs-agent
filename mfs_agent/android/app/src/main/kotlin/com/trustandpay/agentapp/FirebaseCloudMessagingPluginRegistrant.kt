@@ -1,4 +1,4 @@
-package com.trustaxiatapay.agentapp
+package com.trustandpay.agentapp
 
 import io.flutter.plugin.common.PluginRegistry
 import io.flutter.plugins.firebase.messaging.FlutterFirebaseMessagingPlugin
