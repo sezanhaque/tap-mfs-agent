@@ -1,5 +1,5 @@
-import 'package:agentapp/factory/interfaces/i_utility_bill.dart';
-import 'package:agentapp/util/app_enums.dart';
+import 'package:agentapp/factory/utility_bill/interfaces/i_utility_bill.dart';
+import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:get/get.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
@@ -17,13 +17,16 @@ class InsuranceUtilityBill implements IUtilityBill {
   UTILITY_BILL_TYPE get type => UTILITY_BILL_TYPE.INSURANCE;
 
   @override
+  String get billerCode => "INSURANCE";
+
+  @override
   String get appBarTitle => "insurance_payment".tr;
 
   @override
-  String get searchBarHeaderName => "search_insurance_company".tr;
+  String get searchBarHeaderName => "search_company".tr;
 
   @override
-  String get searchBarHintText => "insurance_company_name_hint".tr;
+  String get searchBarHintText => "type_company_name_code".tr;
 
   @override
   String get getServiceNameForRequestApi => "/insurance";

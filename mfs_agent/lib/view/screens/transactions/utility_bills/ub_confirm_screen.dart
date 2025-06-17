@@ -1,7 +1,7 @@
 import 'package:agentapp/controller/utility_bill_controller.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/mixins/utility_bill/utility_bill_widget_mixin.dart';
+import 'package:agentapp/mixins/utility_bill/ub_widget_mixin.dart';
 import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:agentapp/view/commonComponents/bottom_widget.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
@@ -14,9 +14,8 @@ import 'package:get/get.dart';
 /// It shows the details and asks for confirmation to proceed.
 ///
 /// If the user confirms, then it goes to the submit screen.
-class UtilityBillConfirmScreen extends StatelessWidget
-    with UtilityBillDetailsWidgetMixin {
-  UtilityBillConfirmScreen({Key? key}) : super(key: key);
+class UbConfirmScreen extends StatelessWidget with UbDetailsWidgetMixin {
+  UbConfirmScreen({Key? key}) : super(key: key);
 
   final UtilityBillController _controller = UtilityBillController.instance;
   final UtilityBillService _utilityBillService = UtilityBillService();
@@ -84,8 +83,7 @@ class UtilityBillConfirmScreen extends StatelessWidget
                             onPress: _controller.isButtonLoading.value
                                 ? null
                                 : () => _utilityBillService
-                                    .onUtilityBillInfoNextButtonPressedFactory(
-                                        _controller),
+                                    .onUbInfoNextButtonPressed(_controller),
                           );
                   }),
                 ),

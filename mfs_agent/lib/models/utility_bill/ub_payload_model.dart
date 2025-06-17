@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-import 'package:agentapp/models/utility_bill/utility_bill_dynamic_field_model.dart';
+import 'package:agentapp/models/utility_bill/ub_dynamic_field_model.dart';
 
-class UtilityBillPayloadModel {
-  UtilityBillPayloadModel({
+class UbPayloadModel {
+  UbPayloadModel({
     required this.statusCode,
     required this.message,
     required this.trxRefNo,
@@ -13,17 +13,17 @@ class UtilityBillPayloadModel {
   final String statusCode;
   final String message;
   final dynamic trxRefNo;
-  final List<UtilityPayloadData> data;
+  final List<UbPayloadData> data;
 
-  factory UtilityBillPayloadModel.fromJson(Map<String, dynamic> json) {
-    return UtilityBillPayloadModel(
+  factory UbPayloadModel.fromJson(Map<String, dynamic> json) {
+    return UbPayloadModel(
       statusCode: json["statusCode"] ?? "000",
       message: json["message"] ?? "",
       trxRefNo: json["trxRefNo"],
       data: json["data"] == null
           ? []
-          : List<UtilityPayloadData>.from(
-              json["data"]!.map((x) => UtilityPayloadData.fromJson(x))),
+          : List<UbPayloadData>.from(
+              json["data"]!.map((x) => UbPayloadData.fromJson(x))),
     );
   }
 
@@ -35,8 +35,8 @@ class UtilityBillPayloadModel {
       };
 }
 
-class UtilityPayloadData {
-  UtilityPayloadData({
+class UbPayloadData {
+  UbPayloadData({
     required this.billerCode,
     required this.billerName,
     required this.utilityType,
@@ -49,20 +49,20 @@ class UtilityPayloadData {
   final String billerCode;
   final String billerName;
   final String utilityType;
-  final List<UtilityBillDynamicFieldModel> payload;
+  final List<UbDynamicFieldModel> payload;
   final int seq;
   final String logo;
   final bool customAmt;
 
-  factory UtilityPayloadData.fromJson(Map<String, dynamic> json) {
-    return UtilityPayloadData(
+  factory UbPayloadData.fromJson(Map<String, dynamic> json) {
+    return UbPayloadData(
       billerCode: json["billerCode"] ?? "",
       billerName: json["billerName"] ?? "",
       utilityType: json["utilityType"] ?? "",
       payload: json["payload"] == null
           ? []
-          : List<UtilityBillDynamicFieldModel>.from(jsonDecode(json["payload"])
-              .map((x) => UtilityBillDynamicFieldModel.fromJson(x))),
+          : List<UbDynamicFieldModel>.from(jsonDecode(json["payload"])
+              .map((x) => UbDynamicFieldModel.fromJson(x))),
       seq: json["seq"] ?? 0,
       logo: json["logo"] ?? "",
       customAmt: json["customAmt"],

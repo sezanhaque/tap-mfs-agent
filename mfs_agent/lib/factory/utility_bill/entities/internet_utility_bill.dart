@@ -1,5 +1,5 @@
-import 'package:agentapp/factory/interfaces/i_utility_bill.dart';
-import 'package:agentapp/util/app_enums.dart';
+import 'package:agentapp/factory/utility_bill/interfaces/i_utility_bill.dart';
+import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
 /// This class represents the internet utility bill entity.
@@ -16,16 +16,19 @@ class InternetUtilityBill implements IUtilityBill {
   UTILITY_BILL_TYPE get type => UTILITY_BILL_TYPE.INTERNET;
 
   @override
-  String get appBarTitle => "internet_payment".tr;
+  String get billerCode => "ISP";
 
   @override
-  String get searchBarHeaderName => "search_internet_company".tr;
+  String get appBarTitle => "internet_bill".tr;
 
   @override
-  String get searchBarHintText => "internet_company_name_hint".tr;
+  String get searchBarHeaderName => "search_company".tr;
 
   @override
-  String get getServiceNameForRequestApi => "/insurance";
+  String get searchBarHintText => "type_company_name_code".tr;
+
+  @override
+  String get getServiceNameForRequestApi => "/internet";
 
   @override
   List<int> get inputAmounts => [200, 500, 1000, 2000];

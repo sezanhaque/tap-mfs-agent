@@ -6,7 +6,6 @@ import 'package:agentapp/helper/system_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/utilityModel.dart';
 import 'package:agentapp/services/utility_bill_service.dart';
-import 'package:agentapp/util/app_enums.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
@@ -40,9 +39,17 @@ class BillScreen extends StatelessWidget {
     _gridColorIndex = -1;
     return List<Widget>.from(fetchedData.map((item) => GestureDetector(
           onTap: () {
+            // var utilityBillTypeResult =
+            //     UtilityBillService.getUtilityBillTypeIfImplemented(
+            //         item.categoryTitle!);
+
             if (ImplementedBills.contains(item.categoryTitle!.toUpperCase())) {
               Get.toNamed(RouteHelper.getSubUtilitiesScreen(item.categoryId));
             } 
+            // else if (utilityBillTypeResult is UTILITY_BILL_TYPE) {
+            //   Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
+            //       arguments: utilityBillTypeResult);
+            // }
             // else if (UtilityBillService.implementedUtilityBills
             //     .contains(item.categoryTitle!.toUpperCase())) {
             //   Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),

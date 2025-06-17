@@ -1,5 +1,5 @@
-class UtilityBillDynamicFieldModel {
-  UtilityBillDynamicFieldModel({
+class UbDynamicFieldModel {
+  UbDynamicFieldModel({
     required this.sequence,
     required this.name,
     required this.label,
@@ -23,8 +23,8 @@ class UtilityBillDynamicFieldModel {
   final String regex;
   final List<FieldOption> options;
 
-  factory UtilityBillDynamicFieldModel.fromJson(Map<String, dynamic> json) {
-    return UtilityBillDynamicFieldModel(
+  factory UbDynamicFieldModel.fromJson(Map<String, dynamic> json) {
+    return UbDynamicFieldModel(
       sequence: json["sequence"] ?? "",
       name: json["name"] ?? "",
       label: json["label"] ?? "",
@@ -32,11 +32,12 @@ class UtilityBillDynamicFieldModel {
       required: json["required"] ?? false,
       dataType: json["dataType"] ?? "",
       hint: json["hint"] ?? "",
-      maxLen: json["maxLen"] ?? "",
+      maxLen: json["maxLen"] ?? "20",
       regex: json["regex"] ?? "",
       options: json["options"] == null
           ? []
-          : List<FieldOption>.from(json["options"]!.map((x) => FieldOption.fromJson(x))),
+          : List<FieldOption>.from(
+              json["options"]!.map((x) => FieldOption.fromJson(x))),
     );
   }
 

@@ -1,4 +1,4 @@
-import 'package:agentapp/util/app_enums.dart';
+import 'package:agentapp/services/utility_bill_service.dart';
 
 /// Interface for utility bill service.
 ///
@@ -10,6 +10,9 @@ import 'package:agentapp/util/app_enums.dart';
 abstract class IUtilityBill {
   /// Method to get the utility bill type.
   UTILITY_BILL_TYPE get type;
+
+  /// Get utility billerCode for requesting /api/v1/utility/partners-with-config
+  String get billerCode;
 
   /// Method to get the app bar title for the utility bill screen.
   String get appBarTitle;

@@ -1,5 +1,5 @@
-class UtilityBillSubmitResponseModel {
-  UtilityBillSubmitResponseModel({
+class UbSubmitResponseModel {
+  UbSubmitResponseModel({
     required this.statusCode,
     required this.message,
     required this.trxRefNo,
@@ -11,8 +11,8 @@ class UtilityBillSubmitResponseModel {
   final dynamic trxRefNo;
   final Data? data;
 
-  factory UtilityBillSubmitResponseModel.fromJson(Map<String, dynamic> json) {
-    return UtilityBillSubmitResponseModel(
+  factory UbSubmitResponseModel.fromJson(Map<String, dynamic> json) {
+    return UbSubmitResponseModel(
       statusCode: json["statusCode"],
       message: json["message"],
       trxRefNo: json["trxRefNo"],

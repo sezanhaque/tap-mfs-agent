@@ -1,14 +1,10 @@
 import 'package:agentapp/controller/trns_controller.dart';
-import 'package:agentapp/data/api/api_client.dart';
-import 'package:agentapp/data/repository/utility_bill_repo.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/system_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/models/companyModel.dart';
 import 'package:agentapp/services/utility_bill_service.dart';
-import 'package:agentapp/util/app_enums.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
@@ -17,14 +13,6 @@ import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-
-// class HomeScreen extends StatefulWidget {
-//   const HomeScreen({Key key}) : super(key: key);
-
-//   @override
-//   _HomeScreenState createState() => _HomeScreenState();
-// }
 
 class FeesScreen extends StatelessWidget {
   // List<Color> gridColors = [GridColor3, Green100, GridColor1, GridColor2];
@@ -43,33 +31,13 @@ class FeesScreen extends StatelessWidget {
   List<Widget> makeStaticGridItems() {
     _gridColorIndex = -1;
     List<Widget> staticGridItems = [
+      /// NID
       GestureDetector(
         onTap: () {
           if (ImplementedBills.contains('NID')) {
             Get.toNamed(
                 RouteHelper.getTrnsInfoInputScreen(TrnsType.NIDFees.index));
-          } else {
-            // showCustomSnackBar('Coming Soon');
-            showMessageDialog(
-                isError: false,
-                bodyContent: Column(
-                  children: [
-                    Text('not_available'.tr, style: RichTextNormaStyle),
-                    Text('coming_soon'.tr, style: RichTextBoldStyle)
-                  ],
-                ),
-                footerContent: Text(
-                  'back'.tr,
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_LARGE,
-                      color: BtnTextColor),
-                ),
-                footerBgColor: PrimaryColor,
-                bodyIcon: "assets/icons/ic_coming_soon.svg",
-                footerWidgetOnTap: () {
-                  Get.back();
-                });
-          }
+          } else {}
         },
         child: GridCardUnit(
           cardWidth: (SizeConfig.screenWidth! - 60) / 3,
@@ -79,33 +47,15 @@ class FeesScreen extends StatelessWidget {
           cardFooterText: 'nid'.tr,
         ),
       ),
+
+      /// Passport
       GestureDetector(
         onTap: () {
           if (ImplementedBills.contains('PASSPORT')) {
             Get.toNamed(
                 RouteHelper.getTrnsInfoInputScreen(TrnsType.NIDFees.index));
-          } else {
-            // showCustomSnackBar('Coming Soon');
-            showMessageDialog(
-                isError: false,
-                bodyContent: Column(
-                  children: [
-                    Text('not_available'.tr, style: RichTextNormaStyle),
-                    Text('coming_soon'.tr, style: RichTextBoldStyle)
-                  ],
-                ),
-                footerContent: Text(
-                  'back'.tr,
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_LARGE,
-                      color: BtnTextColor),
-                ),
-                footerBgColor: PrimaryColor,
-                bodyIcon: "assets/icons/ic_coming_soon.svg",
-                footerWidgetOnTap: () {
-                  Get.back();
-                });
-          }
+          } else
+            showComingSoonDialog();
         },
         child: GridCardUnit(
           cardWidth: (SizeConfig.screenWidth! - 60) / 3,
@@ -115,40 +65,32 @@ class FeesScreen extends StatelessWidget {
           cardFooterText: 'passport_fee'.tr,
         ),
       ),
+
+      /// Insurance
       GestureDetector(
         onTap: () {
+          // var utilityBillTypeResult =
+          //     UtilityBillService.getUtilityBillTypeIfImplemented(
+          //         UTILITY_BILL_TYPE.INSURANCE.toShortString());
+
+          // if (utilityBillTypeResult is UTILITY_BILL_TYPE) {
+          //   Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
+          //       arguments: utilityBillTypeResult);
+          // }
+          // if (UtilityBillService.implementedUtilityBills
+          //     .contains("INSURANCE")) {
+          //   Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
+          //       arguments: UTILITY_BILL_TYPE.INSURANCE);
+          // }
+
           if (ImplementedBills.contains('INSURANCE')) {
             // Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(
             //     TrnsType.Insurance.index));
             Get.toNamed(
                 RouteHelper.getTrnsCompaniesScreen(TrnsType.Insurance.index));
           }
-          // if (UtilityBillService.implementedUtilityBills
-          //     .contains("INSURANCE")) {
-          //   Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
-          //       arguments: UTILITY_BILL_TYPE.INSURANCE);
-          // }
-           else {
-            showMessageDialog(
-                isError: false,
-                bodyContent: Column(
-                  children: [
-                    Text('not_available'.tr, style: RichTextNormaStyle),
-                    Text('coming_soon'.tr, style: RichTextBoldStyle)
-                  ],
-                ),
-                footerContent: Text(
-                  'back'.tr,
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_LARGE,
-                      color: BtnTextColor),
-                ),
-                footerBgColor: PrimaryColor,
-                bodyIcon: "assets/icons/ic_coming_soon.svg",
-                footerWidgetOnTap: () {
-                  Get.back();
-                });
-          }
+           else
+            showComingSoonDialog();
         },
         child: GridCardUnit(
           cardWidth: (SizeConfig.screenWidth! - 60) / 3,
@@ -158,36 +100,14 @@ class FeesScreen extends StatelessWidget {
           cardFooterText: 'insurance'.tr,
         ),
       ),
+
+      /// Institutions
       GestureDetector(
         onTap: () {
           if (ImplementedBills.contains('INSTITUTIONS')) {
-            // Get.find<TrnsController>().resetValues();
-            // Get.toNamed(
-            //     RouteHelper.getTrnsCompaniesScreen(TrnsType.Institution.index));
-
             Get.toNamed(RouteHelper.getTrnsInstituteListScreen());
-          } else {
-            // showCustomSnackBar('Coming Soon');
-            showMessageDialog(
-                isError: false,
-                bodyContent: Column(
-                  children: [
-                    Text('not_available'.tr, style: RichTextNormaStyle),
-                    Text('coming_soon'.tr, style: RichTextBoldStyle)
-                  ],
-                ),
-                footerContent: Text(
-                  'back'.tr,
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_LARGE,
-                      color: BtnTextColor),
-                ),
-                footerBgColor: PrimaryColor,
-                bodyIcon: "assets/icons/ic_coming_soon.svg",
-                footerWidgetOnTap: () {
-                  Get.back();
-                });
-          }
+          } else
+            showComingSoonDialog();
         },
         child: GridCardUnit(
           cardWidth: (SizeConfig.screenWidth! - 60) / 3,
@@ -197,34 +117,16 @@ class FeesScreen extends StatelessWidget {
           cardFooterText: 'institution_bill'.tr,
         ),
       ),
+
+      /// Donation
       GestureDetector(
         onTap: () {
           if (ImplementedBills.contains('DONATION')) {
             Get.find<TrnsController>().resetValues();
             Get.toNamed(
                 RouteHelper.getTrnsCompaniesScreen(TrnsType.Institution.index));
-          } else {
-            // showCustomSnackBar('Coming Soon');
-            showMessageDialog(
-                isError: false,
-                bodyContent: Column(
-                  children: [
-                    Text('not_available'.tr, style: RichTextNormaStyle),
-                    Text('coming_soon'.tr, style: RichTextBoldStyle)
-                  ],
-                ),
-                footerContent: Text(
-                  'back'.tr,
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_LARGE,
-                      color: BtnTextColor),
-                ),
-                footerBgColor: PrimaryColor,
-                bodyIcon: "assets/icons/ic_coming_soon.svg",
-                footerWidgetOnTap: () {
-                  Get.back();
-                });
-          }
+          } else
+            showComingSoonDialog();
         },
         child: GridCardUnit(
           cardWidth: (SizeConfig.screenWidth! - 60) / 3,
@@ -234,50 +136,50 @@ class FeesScreen extends StatelessWidget {
           cardFooterText: 'donation'.tr,
         ),
       ),
+
+      /// Govt Fees
       GestureDetector(
         onTap: () {
-          if (ImplementedBills.contains('LNTXE')) {
-            Get.find<TrnsController>().resetValues();
-            Get.find<TrnsController>().selectedCompany = new CompanyModel(
-                code: "LNTXE",
-                description: "LNTXE".tr,
-                iconSource: ImageConstants.LNTXE);
-            Get.toNamed(
-                RouteHelper.getTrnsInfoInputScreen(TrnsType.LNTXE.index));
-          } else {
-            // showCustomSnackBar('Coming Soon');
-            showMessageDialog(
-                isError: false,
-                bodyContent: Column(
-                  children: [
-                    Text('not_available'.tr, style: RichTextNormaStyle),
-                    Text('coming_soon'.tr, style: RichTextBoldStyle)
-                  ],
-                ),
-                footerContent: Text(
-                  'back'.tr,
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_LARGE,
-                      color: BtnTextColor),
-                ),
-                footerBgColor: PrimaryColor,
-                bodyIcon: "assets/icons/ic_coming_soon.svg",
-                footerWidgetOnTap: () {
-                  Get.back();
-                });
-          }
+          var utilityBillTypeResult =
+              UtilityBillService.getUtilityBillTypeIfImplemented(
+                  UTILITY_BILL_TYPE.GOVT.toShortString());
+
+          if (utilityBillTypeResult is UTILITY_BILL_TYPE) {
+            Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
+                arguments: utilityBillTypeResult);
+          } else
+            showComingSoonDialog();
         },
         child: GridCardUnit(
           cardWidth: (SizeConfig.screenWidth! - 60) / 3,
           cardHeight: (SizeConfig.screenWidth! - 60) / 3.6,
           color: gridColors[getGridColorIndex()],
-          cardBodyImgPath: ImageConstants.LNTXE,
-          cardFooterText: 'LNTXE'.tr,
+          cardBodyImgPath: ImageConstants.GOVT_FEES,
+          cardFooterText: 'govt'.tr,
         ),
       )
     ];
     return staticGridItems;
   }
+
+  void showComingSoonDialog() => showMessageDialog(
+      isError: false,
+      bodyContent: Column(
+        children: [
+          Text('not_available'.tr, style: RichTextNormaStyle),
+          Text('coming_soon'.tr, style: RichTextBoldStyle)
+        ],
+      ),
+      footerContent: Text(
+        'back'.tr,
+        style: TextStyle(
+            fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+      ),
+      footerBgColor: PrimaryColor,
+      bodyIcon: "assets/icons/ic_coming_soon.svg",
+      footerWidgetOnTap: () {
+        Get.back();
+      });
 
   @override
   Widget build(BuildContext context) {

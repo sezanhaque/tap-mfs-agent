@@ -1,5 +1,5 @@
-class UtilityBillInfoModel {
-  UtilityBillInfoModel({
+class UbInfoModel {
+  UbInfoModel({
     required this.statusCode,
     required this.message,
     required this.trxRefNo,
@@ -9,16 +9,14 @@ class UtilityBillInfoModel {
   final String? statusCode;
   final String? message;
   final String? trxRefNo;
-  final UtilityBillInfoData? data;
+  final UbInfoData? data;
 
-  factory UtilityBillInfoModel.fromJson(Map<String, dynamic> json) {
-    return UtilityBillInfoModel(
+  factory UbInfoModel.fromJson(Map<String, dynamic> json) {
+    return UbInfoModel(
       statusCode: json["statusCode"] ?? "",
       message: json["message"] ?? "",
       trxRefNo: json["trxRefNo"],
-      data: json["data"] == null
-          ? null
-          : UtilityBillInfoData.fromJson(json["data"]),
+      data: json["data"] == null ? null : UbInfoData.fromJson(json["data"]),
     );
   }
 
@@ -30,8 +28,8 @@ class UtilityBillInfoModel {
       };
 }
 
-class UtilityBillInfoData {
-  UtilityBillInfoData({
+class UbInfoData {
+  UbInfoData({
     required this.title,
     required this.minBillAmount,
     required this.billAmount,
@@ -40,24 +38,24 @@ class UtilityBillInfoData {
   });
 
   final String? title;
-  final int? minBillAmount;
-  final int? billAmount;
-  final List<UtilityBillInfoPayload> headerPayload;
-  final List<UtilityBillInfoPayload> payload;
+  final double? minBillAmount;
+  final double? billAmount;
+  final List<UbInfoPayload> headerPayload;
+  final List<UbInfoPayload> payload;
 
-  factory UtilityBillInfoData.fromJson(Map<String, dynamic> json) {
-    return UtilityBillInfoData(
+  factory UbInfoData.fromJson(Map<String, dynamic> json) {
+    return UbInfoData(
       title: json["title"],
       minBillAmount: json["minBillAmount"],
       billAmount: json["billAmount"],
       headerPayload: json["headerPayload"] == null
           ? []
-          : List<UtilityBillInfoPayload>.from(json["headerPayload"]!
-              .map((x) => UtilityBillInfoPayload.fromJson(x))),
+          : List<UbInfoPayload>.from(
+              json["headerPayload"]!.map((x) => UbInfoPayload.fromJson(x))),
       payload: json["payload"] == null
           ? []
-          : List<UtilityBillInfoPayload>.from(
-              json["payload"]!.map((x) => UtilityBillInfoPayload.fromJson(x))),
+          : List<UbInfoPayload>.from(
+              json["payload"]!.map((x) => UbInfoPayload.fromJson(x))),
     );
   }
 
@@ -70,8 +68,8 @@ class UtilityBillInfoData {
       };
 }
 
-class UtilityBillInfoPayload {
-  UtilityBillInfoPayload({
+class UbInfoPayload {
+  UbInfoPayload({
     required this.sl,
     required this.label,
     required this.value,
@@ -83,8 +81,8 @@ class UtilityBillInfoPayload {
   final String? value;
   final String? key;
 
-  factory UtilityBillInfoPayload.fromJson(Map<String, dynamic> json) {
-    return UtilityBillInfoPayload(
+  factory UbInfoPayload.fromJson(Map<String, dynamic> json) {
+    return UbInfoPayload(
       sl: json["sl"],
       label: json["label"],
       value: json["value"],

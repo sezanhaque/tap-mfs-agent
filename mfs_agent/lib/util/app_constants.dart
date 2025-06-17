@@ -6,14 +6,14 @@ import 'package:get/get.dart';
 enum APP_MODE { MOCK, STAGING, PRODUCTION, UAT }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.PRODUCTION;
+  static const APP_MODE app_mode = APP_MODE.STAGING;
 
   static const String APP_NAME = 'Trust And Pay Agent';
 
   static String BASE_URL = app_mode == APP_MODE.MOCK
       ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
       : app_mode == APP_MODE.STAGING
-          ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.8-TESTING"
+          ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.10-TESTING"
           : app_mode == APP_MODE.UAT
               ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
               : "https://api.bdkepler.com/agent_middleware-0.0.9-RELEASE";
@@ -161,16 +161,10 @@ class AppConstants {
   static const String GET_INSTITUTION_FEE_CHARGE = '/fee_charge';
   static const String SUBMIT_INSTITUTE_PAYMENT = '/institute/payment';
 
-  /// Insurance Payment Apis
-  static const String GET_INSURANCE_LIST = "/institute/institution-list";
-  static const String INSURANCE_CONFIG_DATA = "/insurance/config-data";
-  static const String GET_INSURANCE_PREVIEW_PAYMENT =
-      "/insurance/preview-payment";
-
   // _____ Utility Bill Payment Apis: Start _____
   static const String UTILITY_BILL_PREFIX = "/api/v1";
   static const String GET_UTILITY_LIST_PAYLOAD =
-      "/api/utility/v1/partners-with-config";
+      UTILITY_BILL_PREFIX + "/utility/partners-with-config";
   static const String FETCH_UTILITY_BILL_DETAILS = "/fetch-bill";
   static const String SUBMIT_UTILITY_PAYMENT = "/pay-bill";
 
@@ -218,7 +212,8 @@ class AppConstants {
   static const String REBPostpaidReceipt = "/rebpo_details?transactionId=";
   static const String StatementReceipt = "/receipt_get_details";
   static const String EKPAY_BILL = "/ekpay_bill";
-  static const String EKPAY_PAYMENT = "/api/utility/v1/ekpay_payment";
+  static const String EKPAY_PAYMENT =
+      UTILITY_BILL_PREFIX + "/utility/ekpay_payment";
   static const String GETFEESANDCHARGES =
       "/GetFeesAndChargesWithCommissionDetail";
   static const String GET_FEES_AND_COMMISSION = "/get-fee-and-commision";

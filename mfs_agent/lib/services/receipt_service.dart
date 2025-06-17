@@ -1,4 +1,4 @@
-import 'package:agentapp/util/app_enums.dart';
+import 'package:agentapp/services/utility_bill_service.dart';
 
 /// Receipt Service enum to maintain which receipt services have been implemented.
 enum ServiceType {
@@ -8,12 +8,16 @@ enum ServiceType {
 
   DHAKA_WASA,
   KHULNA_WASA,
-  BAKHRE,
   WEST_ZONE_POSTPAID,
-  PASGE,
   LNTXE,
+
+  // Gas Service: Start
   JALGE,
+  PASGE,
+  BAKHRE,
   KGDCL,
+  // Gas Service: End
+
   RWASA,
   EPORCHA,
   EMUT,
@@ -27,6 +31,9 @@ enum ServiceType {
   NESWS
   // NESCO Electricity Bill: End
 }
+
+/// Enum for Receipt Option
+enum RECEIPT_DOWNLOAD_OPTION { DOWNLOAD, SHARE }
 
 extension ParseToString on ServiceType {
   /// Extension method for Field Types to get the name of the enum value.
@@ -84,45 +91,65 @@ class ReceiptService {
   }
 
   /// Method to check if a service Value is implemented.
+  ///
+  /// It is used in Receipt Screen to check if the service is implemented.
   static bool isServiceValueImplemented(String value) {
     return _services.containsValue(value);
   }
 
   /// Method to get the service code by enum ServiceType key.
+  ///
+  /// It is used for static hardcoded values in the code.
   static String? getServiceCode(ServiceType service) {
     return _services[service];
   }
 
   // _____ TrnsType to ServiceType mapping: Start _____
 
-  /// Map of TrnsType to Receipt ServiceType.
-  static final Map<int, ServiceType> _trnsTypeToService = {
-    // TrnsType.Insurance.index: ServiceType.School_Payment,
+  /// Map of UTILITY_BILL_TYPE to corresponding Receipt Services (ServiceType)
+  /// 
+  /// We are mapping the Utility Bill Type to the Receipt Service Type.
+  /// 
+  /// Because we have parent Utility Service and child Receipt Service, 
+  /// we need to map the Utility Bill Type to the Receipt Service Type.
+  static final Map<UTILITY_BILL_TYPE, List<ServiceType>>
+      _utilityToReceiptMapping = {
+    UTILITY_BILL_TYPE.GAS: [
+      ServiceType.JALGE,
+      ServiceType.PASGE,
+      ServiceType.BAKHRE,
+      ServiceType.KGDCL,
+    ],
+    UTILITY_BILL_TYPE.INSURANCE: [
+      // Add corresponding ServiceType for INSURANCE here
+    ],
+    UTILITY_BILL_TYPE.INTERNET: [
+      // Add corresponding ServiceType for INTERNET here
+    ],
   };
 
-  /// Method to check if a TrnsType is implemented in the mapping of Receipt ServiceType.
-  static bool isTrnsTypeImplemented(int trnsType) {
-    return _trnsTypeToService.containsKey(trnsType);
+  /// Function to get the ServiceType from Utility Bill Type and Service Name
+  ///
+  /// Returns the ServiceType if found, otherwise returns null.
+  static dynamic getServiceTypeFromUtilityMap(
+      UTILITY_BILL_TYPE utilityType, String serviceTypeName) {
+    // Check if the utility bill type exists in the mapping
+    if (_utilityToReceiptMapping.containsKey(utilityType)) {
+      // Get the list of ServiceType for the given utility type
+      List<ServiceType>? serviceTypes = _utilityToReceiptMapping[utilityType];
+
+      if (serviceTypes != null) {
+        // Find the ServiceType that matches the passed string
+        for (var serviceType in serviceTypes) {
+          if (serviceType.toString().split('.').last == serviceTypeName) {
+            return serviceTypeName;
+          }
+        }
+      }
+    }
+    // Return null if not found
+    return null;
   }
 
-  /// Method to get the Receipt Service code by TrnsType.
-  static String? getServiceCodeByTrnsType(int trnsType) {
-    return getServiceCode(_trnsTypeToService[trnsType]!);
-  }
-
-  /// Map of TrnsType to Receipt ServiceType.
-  static final Map<UTILITY_BILL_TYPE, ServiceType> _utilityBillTypeToService = {
-    // UTILITY_BILL_TYPE.INSURANCE: ServiceType.School_Payment,
-  };
-
-  /// Method to check if a TrnsType is implemented in the mapping of Receipt ServiceType.
-  static bool isUtilityBillTypeImplemented(UTILITY_BILL_TYPE type) {
-    return _utilityBillTypeToService.containsKey(type);
-  }
-
-  /// Method to get the Receipt Service code by TrnsType.
-  static String? getServiceCodeByUtilityBillType(UTILITY_BILL_TYPE type) {
-    return getServiceCode(_utilityBillTypeToService[type]!);
-  }
   // _____ TrnsType to ServiceType mapping: End _____
 }

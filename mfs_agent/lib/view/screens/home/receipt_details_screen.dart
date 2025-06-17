@@ -9,7 +9,7 @@ import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/receipt_details/bill_details_model.dart';
 import 'package:agentapp/models/receipt_details/billing_data_model.dart';
 import 'package:agentapp/services/image_service.dart';
-import 'package:agentapp/util/app_enums.dart';
+import 'package:agentapp/services/receipt_service.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:cached_network_image/cached_network_image.dart';

@@ -3,16 +3,16 @@ import 'dart:developer';
 
 import 'package:agentapp/controller/utility_bill_dynamic_form_controller.dart';
 import 'package:agentapp/data/repository/utility_bill_repo.dart';
-import 'package:agentapp/factory/interfaces/i_utility_bill.dart';
+import 'package:agentapp/factory/utility_bill/interfaces/i_utility_bill.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
-import 'package:agentapp/models/utility_bill/utility_bill_dynamic_field_model.dart';
-import 'package:agentapp/models/utility_bill/utility_bill_info_model.dart';
-import 'package:agentapp/models/utility_bill/utility_bill_payload_model.dart';
-import 'package:agentapp/models/utility_bill/utility_bill_submit_response_model.dart';
-import 'package:agentapp/models/utility_bill/utility_bill_success_payload_model.dart';
+import 'package:agentapp/models/utility_bill/ub_dynamic_field_model.dart';
+import 'package:agentapp/models/utility_bill/ub_info_model.dart';
+import 'package:agentapp/models/utility_bill/ub_payload_model.dart';
+import 'package:agentapp/models/utility_bill/ub_submit_response_model.dart';
+import 'package:agentapp/models/utility_bill/ub_success_payload_model.dart';
 import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
@@ -46,16 +46,16 @@ class UtilityBillController extends GetxController {
 
   /// _____ Utility Bill List Screen: Start _____
 
-  UtilityBillPayloadModel? utilityBillInfo;
+  UbPayloadModel? utilityBillInfo;
 
-  RxList<UtilityPayloadData> utilityPayloadData = <UtilityPayloadData>[].obs;
+  RxList<UbPayloadData> utilityPayloadData = <UbPayloadData>[].obs;
 
   RxBool isLoading = false.obs;
   RxBool isButtonLoading = false.obs;
 
   TextEditingController searchTextController =
       new TextEditingController(text: "");
-  late UtilityPayloadData selectedUtilityCompany;
+  late UbPayloadData selectedUtilityCompany;
 
   // _____ Utility Bill List Screen: End _____
 
@@ -66,8 +66,8 @@ class UtilityBillController extends GetxController {
   Map<String, dynamic> dynamicInputFieldValues = {};
 
   /// Initialize dynamic input field values based on UtilityBillDynamicFieldModel
-  void initializeFieldValues(List<UtilityBillDynamicFieldModel> dynamicFields) {
-    dynamicFields.forEach((UtilityBillDynamicFieldModel dynamicField) {
+  void initializeFieldValues(List<UbDynamicFieldModel> dynamicFields) {
+    dynamicFields.forEach((UbDynamicFieldModel dynamicField) {
       dynamicInputFieldValues[dynamicField.name] = "";
     });
   }
@@ -82,13 +82,13 @@ class UtilityBillController extends GetxController {
     return dynamicInputFieldValues[fieldName];
   }
 
-  List<UtilityBillDynamicFieldModel> fieldList = [];
+  List<UbDynamicFieldModel> fieldList = [];
 
   // _____ Utility Bill Dynamic Fields Screen: End _____
 
   // _____ Utility Bill Details Screen: Start _____
 
-  UtilityBillInfoModel? utilityBillSummary;
+  UbInfoModel? utilityBillSummary;
 
   // _____ Utility Bill Details Screen: End _____
 
@@ -104,7 +104,7 @@ class UtilityBillController extends GetxController {
 
   FeesAndChargesModel? feesAndCharges;
   RxBool isPinValid = false.obs;
-  UtilityBillSubmitResponseModel? submitResponseModel;
+  UbSubmitResponseModel? submitResponseModel;
 
   @override
   void onInit() {
@@ -113,6 +113,8 @@ class UtilityBillController extends GetxController {
 
   @override
   void onClose() {
+    super.onClose();
+    
     isLoading.value = false;
     isButtonLoading.value = false;
     isPinValid.value = false;
@@ -127,8 +129,6 @@ class UtilityBillController extends GetxController {
     utilityPayloadData.clear();
     dynamicInputFieldValues.clear();
     fieldList.clear();
-
-    super.onClose();
   }
 
   /// Fetch utility bills with payload
@@ -136,12 +136,13 @@ class UtilityBillController extends GetxController {
     try {
       isLoading.value = true;
 
-      Response response = await _utilityBillRepo.fetchUtilityListWithPayload();
+      Response response = await _utilityBillRepo.fetchUtilityListWithPayload(
+          billerCode: utilityBill.billerCode);
 
       if (response.statusCode == 200 &&
           response.body != null &&
           response.body["data"] != null) {
-        utilityBillInfo = UtilityBillPayloadModel.fromJson(response.body);
+        utilityBillInfo = UbPayloadModel.fromJson(response.body);
 
         utilityPayloadData.clear();
 
@@ -171,7 +172,7 @@ class UtilityBillController extends GetxController {
       utilityPayloadData.value = utilityBillInfo!.data;
     } else {
       utilityPayloadData.value =
-          utilityBillInfo!.data.where((UtilityPayloadData utility) {
+          utilityBillInfo!.data.where((UbPayloadData utility) {
         final String billerName = utility.billerName.toLowerCase();
         final String billerCode = utility.billerCode.toLowerCase();
 
@@ -223,7 +224,7 @@ class UtilityBillController extends GetxController {
       if (response.statusCode == 200 &&
           response.body != null &&
           response.body["data"] != null) {
-        utilityBillSummary = UtilityBillInfoModel.fromJson(response.body);
+        utilityBillSummary = UbInfoModel.fromJson(response.body);
 
         log("Utility bill summary fetched successfully.");
 
@@ -322,12 +323,11 @@ class UtilityBillController extends GetxController {
           response.body["data"] != null) {
         log("Utility bill submitted successfully.");
 
-        submitResponseModel =
-            UtilityBillSubmitResponseModel.fromJson(response.body);
+        submitResponseModel = UbSubmitResponseModel.fromJson(response.body);
 
-        UtilityBillSuccessPayload payload = UtilityBillSuccessPayload(
+        UbSuccessPayload payload = UbSuccessPayload(
             message: submitResponseModel!.message!,
-            trxRefNo: submitResponseModel!.data!.coreTxCode!,
+            trxRefNo: submitResponseModel!.data!.coreTxCode ?? "",
             txDatetime: submitResponseModel!.data!.txDatetime!,
             charge: feesAndCharges!.ChargeAmount!);
 

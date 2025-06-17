@@ -3,8 +3,8 @@ import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
-import 'package:agentapp/models/utility_bill/utility_bill_info_model.dart';
-import 'package:agentapp/models/utility_bill/utility_bill_success_payload_model.dart';
+import 'package:agentapp/models/utility_bill/ub_info_model.dart';
+import 'package:agentapp/models/utility_bill/ub_success_payload_model.dart';
 import 'package:agentapp/services/receipt_service.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
@@ -15,7 +15,16 @@ import 'package:agentapp/view/commonComponents/info_cell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:get/get_utils/src/extensions/internacionalization.dart';
+
+/// Enum for Utility Bill Type
+enum UTILITY_BILL_TYPE { INSURANCE, INTERNET, GAS, GOVT, WATER }
+
+extension ParseToString on UTILITY_BILL_TYPE {
+  /// Extension method for Field Types to get the name of the enum value.
+  String toShortString() {
+    return this.toString().split('.').last;
+  }
+}
 
 /// Class to handle utility bill related operations.
 ///
@@ -43,13 +52,53 @@ class UtilityBillService {
     return _instance;
   }
 
-  /// List of implemented utility bills.
-  static final List<String> implementedUtilityBills = [
-    "INSURANCE",
-    // "INTERNET"
-  ];
+  /// Map of Utility Bill Services with the service code as key and the enum value as value.
+  ///
+  /// We're using by string key because our services could be in different languages.
+  ///
+  /// So, we need to check them by their string key.
+  static final Map<String, UTILITY_BILL_TYPE> _services = {
+    "INSURANCE": UTILITY_BILL_TYPE.INSURANCE,
+    "Internet": UTILITY_BILL_TYPE.INTERNET,
+    "ইন্টারনেট": UTILITY_BILL_TYPE.INTERNET,
+    "Gas": UTILITY_BILL_TYPE.GAS,
+    "গ্যাস": UTILITY_BILL_TYPE.GAS,
+    "GOVT": UTILITY_BILL_TYPE.GOVT,
+    "Water": UTILITY_BILL_TYPE.WATER,
+    "পানি": UTILITY_BILL_TYPE.WATER,
+  };
 
-  Future<void> onUtilityBillInfoNextButtonPressedFactory(
+  /// Method to check if a service Key is implemented.
+  static bool isServiceKeyImplemented(String service) {
+    return _services.containsKey(service);
+  }
+
+  /// Method to check if a UTILITY_BILL_TYPE Value is implemented.
+  static bool isServiceValueImplemented(UTILITY_BILL_TYPE value) {
+    return _services.containsValue(value);
+  }
+
+  /// Method to get the service code by enum ServiceType key.
+  static UTILITY_BILL_TYPE? getServiceCode(String service) {
+    return _services[service];
+  }
+
+  /// Method to get utility bill type by service code.
+  ///
+  /// Returns false if the value is not found in the map.
+  ///
+  /// We're using this method to check if the service code is implemented or not.
+  static dynamic getUtilityBillTypeIfImplemented(String value) {
+    try {
+      // Check if the value exists in the map and return the corresponding key
+      return _services.entries.firstWhere((entry) => entry.key == value).value;
+    } catch (e) {
+      // If no match is found, return false
+      return null;
+    }
+  }
+
+  Future<void> onUbInfoNextButtonPressed(
       UtilityBillController _controller) async {
     /// If the custom amount is true, then navigate to the amount input screen.
     if (_controller.selectedUtilityCompany.customAmt) {
@@ -140,7 +189,7 @@ class UtilityBillService {
   /// List of widgets to display the information cells in the Submit screen & Success Dialog.
   List<Widget> getInfoCells(
       {required FeesAndChargesModel feesAndCharges,
-      UtilityBillSuccessPayload? payload}) {
+      UbSuccessPayload? payload}) {
     return [
       payload != null
           ? Row(
@@ -197,8 +246,20 @@ class UtilityBillService {
 
   /// Widget to display the transaction summary in the Submit screen & Success Dialog.
   Widget getTransactionSummary(
-      {required UtilityBillController controller,
-      UtilityBillSuccessPayload? payload}) {
+      {required UtilityBillController controller, UbSuccessPayload? payload}) {
+    bool enableDownloadButton = false;
+    String? serviceCode;
+
+    if (payload != null) {
+      serviceCode = ReceiptService.getServiceTypeFromUtilityMap(
+          controller.utilityBill.type,
+          controller.selectedUtilityCompany.billerCode);
+
+      if (serviceCode is String) {
+        enableDownloadButton = true;
+      }
+    }
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -211,7 +272,7 @@ class UtilityBillService {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 ...controller.utilityBillSummary!.data!.headerPayload
-                    .map((UtilityBillInfoPayload item) {
+                    .map((UbInfoPayload item) {
                   return Text(
                     "${item.label}: ${item.value}",
                     style: TextStyle(
@@ -225,9 +286,7 @@ class UtilityBillService {
         ),
 
         /// Download Receipt Button
-        payload != null &&
-                ReceiptService.isUtilityBillTypeImplemented(
-                    controller.utilityBill.type)
+        payload != null && enableDownloadButton
             ? CustomDownloadButton(
                 text: 'download_receipt'.tr.toUpperCase(),
                 onPressed: () {
@@ -235,9 +294,7 @@ class UtilityBillService {
                       arguments: [
                         {"transactionId": payload.trxRefNo},
                         {
-                          "transactionType":
-                              ReceiptService.getServiceCodeByUtilityBillType(
-                                  controller.utilityBill.type)
+                          "transactionType": serviceCode,
                         }
                       ],
                       preventDuplicates: false);
@@ -250,8 +307,7 @@ class UtilityBillService {
 
   /// Method to show success dialog.
   void getSuccessDialog(
-      {required UtilityBillController controller,
-      UtilityBillSuccessPayload? payload}) {
+      {required UtilityBillController controller, UbSuccessPayload? payload}) {
     String descText = controller.utilityBill.successDialogDescriptionText;
 
     showMessageDialog(
@@ -303,7 +359,7 @@ class UtilityBillService {
             SvgPicture.asset(
               ImageConstants.home_solid,
               width: 30,
-              color: PrimaryColor,
+              colorFilter: ColorFilter.mode(PrimaryColor, BlendMode.srcIn),
             ),
             Text(
               'home'.tr,
