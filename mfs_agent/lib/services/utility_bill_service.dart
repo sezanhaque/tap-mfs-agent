@@ -251,18 +251,37 @@ class UtilityBillService {
     String? serviceCode;
 
     if (payload != null) {
-      serviceCode = ReceiptService.getServiceTypeFromUtilityMap(
-          controller.utilityBill.type,
-          controller.selectedUtilityCompany.billerCode);
+      /**
+       * We have commented out the code below because we are not using this method right now.
+       * We will use this method if we have different biller code and differernt service code for each biller.
+       * 
+       * Here, we are mapping the dynamic utility bill service code to the dynamic receipt service code so that if this scenerio happens in the future,
+       * we can easily map the biller code to the service code.
+       */
+      // serviceCode = ReceiptService.getServiceTypeFromUtilityMap(
+      //     controller.utilityBill.type,
+      //     controller.selectedUtilityCompany.billerCode);
 
-      if (serviceCode is String) {
+      // if (serviceCode is String) {
+      //   enableDownloadButton = true;
+      // }
+
+      /**
+       * Here, for simple solution, we are assuming that 
+       * the dynamic utility bill service biller code is same as Dynamic Receipt service code.
+       * So, we are checking if the biller code is implemented or not.
+       * If it is implemented, then we enable the download button.
+       */
+      if (ReceiptService.isServiceValueImplemented(
+          controller.selectedUtilityCompany.billerCode)) {
         enableDownloadButton = true;
+        serviceCode = controller.selectedUtilityCompany.billerCode;
       }
     }
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      crossAxisAlignment: CrossAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         Expanded(
           flex: 1,

@@ -28,8 +28,16 @@ enum ServiceType {
   // NESCO Electricity Bill: Start
   NESCO_PREPAID,
   NESCO_POSTPAID,
-  NESWS
+  NESWS,
   // NESCO Electricity Bill: End
+
+  // GOVT Fees: Start
+  DNCC_TRADE_LICENSE,
+  DNCC_HOLDING_TAX,
+  LAND_TAX,
+  // GOVT Fees: End
+
+  UNKNOWN
 }
 
 /// Enum for Receipt Option
@@ -76,6 +84,14 @@ class ReceiptService {
     ServiceType.NESWS: "NESWS",
 
     // NESCO Electricity Bill: End
+
+    // GOVT Fees: Start
+    ServiceType.DNCC_TRADE_LICENSE: "DNCCTradeLicense",
+    ServiceType.DNCC_HOLDING_TAX: "DNCCHoldingTax",
+    ServiceType.LAND_TAX: "LNTX",
+    // GOVT Fees: End
+
+    ServiceType.UNKNOWN: "Unknown Service",
   };
 
   /// Method to get list of services with enum as the key and String service code as the value.
@@ -104,13 +120,24 @@ class ReceiptService {
     return _services[service];
   }
 
+  /// Method to get the ServiceType from the service code.
+  ///
+  /// It is used to map the service code to the ServiceType enum.
+  static ServiceType? getServiceTypeFromValue(String value) {
+    final MapEntry<ServiceType, String> match = _services.entries.firstWhere(
+      (entry) => entry.value == value,
+      orElse: () => const MapEntry(ServiceType.UNKNOWN, ""),
+    );
+    return match.value == value ? match.key : null;
+  }
+
   // _____ TrnsType to ServiceType mapping: Start _____
 
   /// Map of UTILITY_BILL_TYPE to corresponding Receipt Services (ServiceType)
-  /// 
+  ///
   /// We are mapping the Utility Bill Type to the Receipt Service Type.
-  /// 
-  /// Because we have parent Utility Service and child Receipt Service, 
+  ///
+  /// Because we have parent Utility Service and child Receipt Service,
   /// we need to map the Utility Bill Type to the Receipt Service Type.
   static final Map<UTILITY_BILL_TYPE, List<ServiceType>>
       _utilityToReceiptMapping = {
@@ -126,6 +153,11 @@ class ReceiptService {
     UTILITY_BILL_TYPE.INTERNET: [
       // Add corresponding ServiceType for INTERNET here
     ],
+    UTILITY_BILL_TYPE.GOVT: [
+      ServiceType.DNCC_TRADE_LICENSE,
+      ServiceType.DNCC_HOLDING_TAX,
+      ServiceType.LAND_TAX
+    ],
   };
 
   /// Function to get the ServiceType from Utility Bill Type and Service Name
@@ -135,16 +167,11 @@ class ReceiptService {
       UTILITY_BILL_TYPE utilityType, String serviceTypeName) {
     // Check if the utility bill type exists in the mapping
     if (_utilityToReceiptMapping.containsKey(utilityType)) {
-      // Get the list of ServiceType for the given utility type
-      List<ServiceType>? serviceTypes = _utilityToReceiptMapping[utilityType];
+      ServiceType? serviceType = getServiceTypeFromValue(serviceTypeName);
 
-      if (serviceTypes != null) {
-        // Find the ServiceType that matches the passed string
-        for (var serviceType in serviceTypes) {
-          if (serviceType.toString().split('.').last == serviceTypeName) {
-            return serviceTypeName;
-          }
-        }
+      // If the service code is found, return the service code
+      if (serviceType != null && serviceType != ServiceType.UNKNOWN) {
+        return getServiceCode(serviceType);
       }
     }
     // Return null if not found
