@@ -64,12 +64,16 @@ class ReceiptService {
 
     ServiceType.DHAKA_WASA: "Dhaka WASA",
     ServiceType.KHULNA_WASA: "Khulna WASA",
-    ServiceType.BAKHRE: "BAKHRE",
     ServiceType.WEST_ZONE_POSTPAID: "West Zone Postpaid",
-    ServiceType.PASGE: "PASGE",
     ServiceType.LNTXE: "LNTXE",
+
+    // Gas Service: Start
     ServiceType.JALGE: "JALGE",
+    ServiceType.PASGE: "PASGE",
+    ServiceType.BAKHRE: "BAKHRE",
     ServiceType.KGDCL: "KGDCL",
+    // Gas Service: End
+
     ServiceType.RWASA: "RWASA",
     ServiceType.EPORCHA: "EPORCHA",
     ServiceType.EMUT: "EMUT",

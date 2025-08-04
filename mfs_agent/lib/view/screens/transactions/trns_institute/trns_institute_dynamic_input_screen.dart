@@ -224,28 +224,34 @@ class DynamicForm extends StatelessWidget {
           );
         }).toList();
 
-        formFields.add(ShadowedDropDownField(
-          hintText: field.label,
-          formControlName: field.name,
-          isError: formController.checkFieldHasError(field.name),
-          ctrl: formController.controllers[field.name],
-          list: dropdownItems,
-          value: dropdownItems.any((item) => item.value == currentValue) == true
-              ? currentValue
-              : null,
-          validator: field.required
-              ? FormBuilderValidators.required(errorText: "required".tr)
-              : null,
-          onChange: (value) {
-            controller.updateFieldValue(field.name, value);
+        formFields.add(Column(
+          children: [
+            ShadowedDropDownField(
+              hintText: field.label,
+              formControlName: field.name,
+              isError: formController.checkFieldHasError(field.name),
+              ctrl: formController.controllers[field.name],
+              list: dropdownItems,
+              value: dropdownItems.any((item) => item.value == currentValue) ==
+                      true
+                  ? currentValue
+                  : null,
+              validator: field.required
+                  ? FormBuilderValidators.required(errorText: "required".tr)
+                  : null,
+              onChange: (value) {
+                controller.updateFieldValue(field.name, value);
 
-            if (formController
-                .formKey.currentState!.fields[field.name]!.hasError) {
-              formController.formKey.currentState!.fields[field.name]!
-                  .validate();
-              formController.update();
-            }
-          },
+                if (formController
+                    .formKey.currentState!.fields[field.name]!.hasError) {
+                  formController.formKey.currentState!.fields[field.name]!
+                      .validate();
+                  formController.update();
+                }
+              },
+            ),
+            SpaceVerticalMedium(),
+          ],
         ));
       } else if (field.type ==
           enumToString(value: FIELD_TYPES.noficationWidget)) {

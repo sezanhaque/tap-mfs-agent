@@ -39,17 +39,17 @@ class BillScreen extends StatelessWidget {
     _gridColorIndex = -1;
     return List<Widget>.from(fetchedData.map((item) => GestureDetector(
           onTap: () {
-            // var utilityBillTypeResult =
-            //     UtilityBillService.getUtilityBillTypeIfImplemented(
-            //         item.categoryTitle!);
+            var utilityBillTypeResult =
+                UtilityBillService.getUtilityBillTypeIfImplemented(
+                    item.categoryTitle!);
 
             if (ImplementedBills.contains(item.categoryTitle!.toUpperCase())) {
               Get.toNamed(RouteHelper.getSubUtilitiesScreen(item.categoryId));
             } 
-            // else if (utilityBillTypeResult is UTILITY_BILL_TYPE) {
-            //   Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
-            //       arguments: utilityBillTypeResult);
-            // }
+            else if (utilityBillTypeResult is UTILITY_BILL_TYPE) {
+              Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
+                  arguments: utilityBillTypeResult);
+            }
             // else if (UtilityBillService.implementedUtilityBills
             //     .contains(item.categoryTitle!.toUpperCase())) {
             //   Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),

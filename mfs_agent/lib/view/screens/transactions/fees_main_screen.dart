@@ -83,14 +83,17 @@ class FeesScreen extends StatelessWidget {
           //       arguments: UTILITY_BILL_TYPE.INSURANCE);
           // }
 
-          if (ImplementedBills.contains('INSURANCE')) {
-            // Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(
-            //     TrnsType.Insurance.index));
-            Get.toNamed(
-                RouteHelper.getTrnsCompaniesScreen(TrnsType.Insurance.index));
-          }
-           else
-            showComingSoonDialog();
+          Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
+              arguments: UTILITY_BILL_TYPE.INSURANCE);
+
+          // if (ImplementedBills.contains('INSURANCE')) {
+          //   // Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(
+          //   //     TrnsType.Insurance.index));
+          //   Get.toNamed(
+          //       RouteHelper.getTrnsCompaniesScreen(TrnsType.Insurance.index));
+          // }
+          //  else
+          //   showComingSoonDialog();
         },
         child: GridCardUnit(
           cardWidth: (SizeConfig.screenWidth! - 60) / 3,
