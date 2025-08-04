@@ -1,3 +1,4 @@
+import 'package:agentapp/binding/army_recrt_fees_binding.dart';
 import 'package:agentapp/binding/token_history_binding.dart';
 import 'package:agentapp/binding/utility_bill_binding.dart';
 import 'package:agentapp/view/screens/about/about_screen.dart';
@@ -48,6 +49,7 @@ import 'package:agentapp/view/screens/tap_limit/tap_limit_screen.dart';
 import 'package:agentapp/view/screens/token_history/token_input_screen.dart';
 import 'package:agentapp/view/screens/token_history/token_list_screen.dart';
 import 'package:agentapp/view/screens/token_history/token_service_list_screen.dart';
+import 'package:agentapp/view/screens/transactions/army_recruitment_fees/army_recrt_fees_list_screen.dart';
 import 'package:agentapp/view/screens/transactions/billpay_main_screen.dart';
 import 'package:agentapp/view/screens/transactions/utility_bills/utility_bill_confirm_screen.dart';
 import 'package:agentapp/view/screens/transactions/utility_bills/utility_bill_dynamic_input_screen.dart';
@@ -194,6 +196,14 @@ class RouteHelper {
   static const String _tokenListScreen = '/token-list-screen';
   static String getTokenListScreenRoute() => '$_tokenListScreen';
   // _____ Token History: End _____
+
+  // Army Recruitment Fees: Start
+  static const String _armyRecruitmentFeesListScreen =
+      '/army-recruitment-fees-list-screen';
+
+  static String getArmyRecruitmentFeesListScreenRoute() =>
+      '$_armyRecruitmentFeesListScreen';
+  // Army Recruitment Fees: End
 
   static const String _receiptDetails = '/receipt_details';
 
@@ -699,6 +709,14 @@ class RouteHelper {
       name: _tokenListScreen,
       page: () => TokenListScreen(),
     ),
+
+    // Army Recruitment Fees: Start
+
+    GetPage(
+        name: _armyRecruitmentFeesListScreen,
+        page: () => ArmyRecrtFeesListScreen(),
+        binding: ArmyRecrtFeesBinding()),
+    // Army Recruitment Fees: End
 
     /*GetPage(
       name: _qrCodeReader,

@@ -71,6 +71,9 @@ class ImageConstants {
   static const DONATION = "assets/icons/tap_donation.svg";
   static const LNTXE =
       "https://mwstaging.tadlbd.com/images/biller-icon/ic_bhumi.png";
+  // static const ARMY_RECRUITMENT =
+  //     "https://mwstaging.tadlbd.com/images/biller-icon/ic_recruitment.png";
+  static const ARMY_RECRUITMENT = "assets/icons/ic_recruitment.svg";
   static const TRNS_ALERT = "assets/icons/tap_trns_alert.svg";
   static const COPY = "assets/icons/ic_copy.svg";
   static const INSURANCE = "assets/icons/tap_insurance.svg";

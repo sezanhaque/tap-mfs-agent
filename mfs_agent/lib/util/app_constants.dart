@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 enum APP_MODE { MOCK, STAGING, PRODUCTION, UAT }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.PRODUCTION;
+  static const APP_MODE app_mode = APP_MODE.STAGING;
 
   static const String APP_NAME = 'Trust And Pay Agent';
 
@@ -237,6 +237,10 @@ class AppConstants {
 
   static const int CHECK_USER_OTP_TIMEOUT = 180;
   static const String RECEIPT_IMAGE_ALBUM_NAME = "TAP";
+
+  // Army Recruitment Fees API
+  static const String GET_ARMY_RECRUIT_FEES_LIST =
+      "/army-recruitment-fees-list";
 
   //regex
   static var BD_PHONE_REGEX = RegExp(r'(^(01){1}[3456789]{1}(\d){8})$');
