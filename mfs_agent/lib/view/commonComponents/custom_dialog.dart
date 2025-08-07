@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
+import '../../util/dimensions.dart';
 import 'card.dart';
 
 class AppDialog extends StatelessWidget {
@@ -288,4 +289,33 @@ void showMessageDialog(
         ),
       ),
       barrierDismissible: false);
+}
+
+void showErrorDialogMessage(
+    {String? message,
+    bool isError = true,
+    Function? footerWidgetOnTap,
+    Function? onClose,
+    bool isDismissible = true}) {
+  showMessageDialog(
+      isError: isError,
+      isDismissible: isDismissible,
+      onClose: onClose ??
+          () {
+            Get.back();
+            Get.back();
+          },
+      bodyContent: Text(message ?? 'something_went_wrong'.tr,
+          textAlign: TextAlign.center),
+      footerContent: Text(
+        'back'.tr,
+        style: TextStyle(
+            fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+      ),
+      footerBgColor: ErrorColor,
+      footerWidgetOnTap: footerWidgetOnTap ??
+          () {
+            Get.back();
+            Get.back();
+          });
 }

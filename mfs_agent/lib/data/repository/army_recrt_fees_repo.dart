@@ -17,7 +17,7 @@ class ArmyRecrtFeesRepo {
         sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!;
 
     return await apiClient.postData(
-        AppConstants.GET_ARMY_RECRUIT_FEES_LIST, {},
+        AppConstants.POST_ARMY_RECRUIT_FEES_LIST, {},
         headers: {"msisdn": phoneNumber, "Authorization": "Bearer $token"});
   }
 }

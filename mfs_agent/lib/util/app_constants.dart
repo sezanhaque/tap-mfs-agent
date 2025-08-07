@@ -225,6 +225,14 @@ class AppConstants {
   static const String GET_DESCO_FEES_AND_CHARGES = "/fee_charge";
   static const String MERCHANT_PAYMENT = "/merchant_payment";
 
+  // API for Army Recruitment Fees: Start
+
+  static const String ARMY_RECRUITMENT_FEES = "/recruitment";
+  static const String POST_ARMY_RECRUIT_FEES_LIST =
+      ARMY_RECRUITMENT_FEES + "/get-circular-list";
+
+  // API for Army Recruitment Fees: End
+
   static const String MINI_STATEMENT = "/mini_statement";
   static const String GET_RECEIPT_CONFIG_DATA = "/receipt_get_config_data";
 
@@ -237,10 +245,6 @@ class AppConstants {
 
   static const int CHECK_USER_OTP_TIMEOUT = 180;
   static const String RECEIPT_IMAGE_ALBUM_NAME = "TAP";
-
-  // Army Recruitment Fees API
-  static const String GET_ARMY_RECRUIT_FEES_LIST =
-      "/army-recruitment-fees-list";
 
   //regex
   static var BD_PHONE_REGEX = RegExp(r'(^(01){1}[3456789]{1}(\d){8})$');
