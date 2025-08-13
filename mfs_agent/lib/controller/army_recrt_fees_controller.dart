@@ -1,5 +1,6 @@
 // ignore_for_file: constant_pattern_never_matches_value_type
 
+import 'dart:convert';
 import 'dart:developer';
 
 import 'package:agentapp/helper/app_utlis.dart';
@@ -273,7 +274,7 @@ class ArmyRecrtFeesController extends GetxController {
       ArmyRecrtPayBillRequestModel requestModel = ArmyRecrtPayBillRequestModel(
         data: ArmyRecrtPayBillDataRequestModel(
           applicationCode: applicationCodeController.text.trim(),
-          pin: pin,
+          pin: base64.encode(utf8.encode(pin)),
           trxRefNo: applicationCodeController.text.trim(),
           isCustomAmount: false,
           trxAmount: billDetails!.amountToPay!,
