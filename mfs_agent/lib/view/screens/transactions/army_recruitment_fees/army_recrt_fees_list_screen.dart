@@ -3,7 +3,6 @@ import 'package:agentapp/helper/size_config.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
 import '../../../../helper/ui_utils.dart';
 import '../../../../util/dimensions.dart';
@@ -25,7 +24,6 @@ class _ArmyRecrtFeesListScreenState extends State<ArmyRecrtFeesListScreen> {
   @override
   void initState() {
     super.initState();
-    // _controller.fetchArmyRecrtFeesList();
   }
 
   @override
@@ -73,7 +71,6 @@ class _ArmyRecrtFeesListScreenState extends State<ArmyRecrtFeesListScreen> {
                                 title: Text(_controller.armyRecrtFeesList[index]
                                         .circularName ??
                                     ''),
-                                // subtitle: Text(_utilityCompany.billerCode),
                                 trailing: Icon(
                                   Icons.arrow_forward,
                                   color: Colors.green,
@@ -93,9 +90,10 @@ class _ArmyRecrtFeesListScreenState extends State<ArmyRecrtFeesListScreen> {
                                     fit: BoxFit.contain,
                                   ),
                                 ),
-                                onTap: () {
-                                  FocusManager.instance.primaryFocus?.unfocus();
-                                },
+                                onTap: () => _controller.onCircularTap(index),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(5),
+                                ),
                               ),
                             );
                           },

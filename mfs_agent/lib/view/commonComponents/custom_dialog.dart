@@ -1,8 +1,6 @@
 import 'package:agentapp/helper/colors_utils.dart';
-import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/image_constants.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -96,124 +94,7 @@ class AppDialog extends StatelessWidget {
   }
 }
 
-void showProcessingDialog({String bodyText = 'Processing'}) {
-  Get.dialog(
-      PopScope(
-        onPopInvokedWithResult: (didPop, result) => () async {
-          if (didPop) {
-            return;
-          }
-        },
-        child: AppDialog(
-          isDismissible: false,
-          child: Center(
-            child: (Column(
-              children: [
-                Container(
-                  height: 83,
-                  width: 83,
-                  child: Center(
-                      child: CupertinoActivityIndicator(
-                    radius: 50,
-                  )),
-                ),
-                SpaceVerticalExtraLarge(),
-                Text(bodyText),
-                SpaceVerticalExtraLarge(),
-              ],
-            )),
-          ),
-        ),
-      ),
-      barrierDismissible: false);
-}
-
-void showSuccessDialog(Widget content) {
-  Get.dialog(
-      PopScope(
-        onPopInvokedWithResult: (didPop, result) => () async {
-          if (didPop) {
-            Get.offAllNamed(RouteHelper.getDashboardRoute())
-                ?.then((value) => value as bool);
-
-            return true;
-          }
-        },
-        child: AppDialog(
-          isDismissible: true,
-          onClose: () => Get.back(),
-          // Get.offAllNamed(RouteHelper.getDashboardRoute()),
-          child: Container(
-            child: LayoutBuilder(
-              builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
-                  Container(
-                color: Colors.pink,
-                // constraints: BoxConstraints(
-                //     minHeight: 100,
-                //     minWidth: double.infinity,
-                //     maxHeight: lcontext.height - 117),
-                // height: ,
-                child: Column(
-                  children: [
-                    Container(
-                      height: 83,
-                      width: 83,
-                      decoration: BoxDecoration(
-                          color: Colors.white,
-                          // shape: BoxShape.circle,
-                          borderRadius: BorderRadius.all(Radius.circular(100)),
-                          border: Border.all(width: 4, color: PrimaryColor)),
-                      child: Icon(
-                        Icons.done,
-                        color: PrimaryColor,
-                        size: 48,
-                      ),
-                    ),
-                    ListView(
-                      shrinkWrap: true,
-                      children: [
-                        SpaceVerticalMedium(),
-                        content,
-                        content,
-                        content,
-                        content,
-                        // content,
-                        // content,
-                        // content,
-                        // content,
-                        // content,
-                        // content,
-                        // content,
-                        // content,
-                        // content,
-                        // content,
-                        // content,
-                        // content,
-                        // content,
-                        // content,
-                        // content,
-                        // content,
-                        SpaceVerticalMedium(),
-                      ],
-                    ),
-                    Container(
-                      alignment: Alignment.bottomCenter,
-                      child: Icon(
-                        Icons.home,
-                        color: PrimaryColor,
-                        size: 36,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-      barrierDismissible: false);
-}
-
+/// Shows a message dialog with a custom footer and body content.
 void showMessageDialog(
     {bool isError = false,
     Color? footerBgColor,
@@ -291,6 +172,52 @@ void showMessageDialog(
       barrierDismissible: false);
 }
 
+/// Shows a success dialog with a custom footer and body content.
+///
+/// This dialog is used to indicate successful operations, such as transactions.
+///
+/// @param [onClose] Callback function to execute when the dialog is closed.
+///
+/// @param [bodyContent] The content to display in the body of the dialog.
+///
+/// @param [footerContent] The content to display in the footer of the dialog.
+///
+/// @param [footerWidgetOnTap] Callback function for the footer widget tap event.
+///
+/// @author [Sayedul Haque Sarker] [sezansarker@gmail.com]
+void showSuccessDialog(
+    {required VoidCallback onClose,
+    required Widget bodyContent,
+    Widget? footerContent,
+    Function? footerWidgetOnTap}) {
+  showMessageDialog(
+      canPop: false,
+      onClose: onClose,
+      isDismissible: false,
+      isError: false,
+      isTrnsactionSuccess: true,
+      bodyContent: bodyContent,
+      footerContent: footerContent ??
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SvgPicture.asset(
+                ImageConstants.home_solid,
+                width: 30,
+                colorFilter: ColorFilter.mode(PrimaryColor, BlendMode.srcIn),
+              ),
+              Text(
+                'home'.tr,
+                style: TextStyle(
+                    fontSize: Dimensions.FONT_SIZE_LARGE, color: PrimaryColor),
+              ),
+              SpaceVerticalSmall()
+            ],
+          ),
+      footerWidgetOnTap: footerWidgetOnTap ?? onClose);
+}
+
+/// Shows an error dialog with a custom message and footer.
 void showErrorDialogMessage(
     {String? message,
     bool isError = true,
@@ -302,7 +229,6 @@ void showErrorDialogMessage(
       isDismissible: isDismissible,
       onClose: onClose ??
           () {
-            Get.back();
             Get.back();
           },
       bodyContent: Text(message ?? 'something_went_wrong'.tr,
@@ -316,6 +242,45 @@ void showErrorDialogMessage(
       footerWidgetOnTap: footerWidgetOnTap ??
           () {
             Get.back();
-            Get.back();
           });
+}
+
+/// Shows a processing dialog with a circular progress indicator.
+///
+/// @param [message] The message to display in the dialog.
+///
+/// @author [Sayedul Haque Sarker] [sezansarker@gmail.com]
+void showtProcessingDialog({String message = "processing"}) {
+  Get.dialog(
+      PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, result) => () async {
+          if (didPop) {
+            return;
+          }
+        },
+        child: AppDialog(
+          isDismissible: false,
+          child: Center(
+            child: (Column(
+              children: [
+                Container(
+                  height: 83,
+                  width: 83,
+                  decoration: BoxDecoration(
+                      color: Colors.white,
+                      // shape: BoxShape.circle,
+                      borderRadius: BorderRadius.all(Radius.circular(100)),
+                      border: Border.all(width: 4, color: PrimaryColor)),
+                  child: Center(child: CircularProgressIndicator()),
+                ),
+                SpaceVerticalMedium(),
+                Text("${'$message'.tr}"),
+                SpaceVerticalMedium(),
+              ],
+            )),
+          ),
+        ),
+      ),
+      barrierDismissible: false);
 }

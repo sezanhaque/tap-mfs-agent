@@ -1,15 +1,31 @@
+// ignore_for_file: constant_pattern_never_matches_value_type
+
 import 'dart:developer';
 
 import 'package:agentapp/helper/app_utlis.dart';
+import 'package:agentapp/models/army_recruitment_fees/get_bill/request/army_recrt_get_bill_data_request_model.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 
 import '../data/repository/army_recrt_fees_repo.dart';
-import '../models/army_recruitment_fees/circular_list_data_model.dart';
-import '../models/army_recruitment_fees/circular_list_model.dart';
+import '../helper/route_helper.dart';
+import '../helper/ui_utils.dart';
+import '../models/army_recruitment_fees/get_bill/request/army_recrt_get_bill_request_model.dart';
+import '../models/army_recruitment_fees/get_bill/response/army_recrt_get_bill_data_response_model.dart';
+import '../models/army_recruitment_fees/get_bill/response/army_recrt_get_bill_response_model.dart';
+import '../models/army_recruitment_fees/list/army_recrt_circular_list_data_model.dart';
+import '../models/army_recruitment_fees/list/army_recrt_circular_list_model.dart';
+import '../models/army_recruitment_fees/payment/request/army_recrt_pay_bill_data_request_model.dart';
+import '../models/army_recruitment_fees/payment/request/army_recrt_pay_bill_request_model.dart';
+import '../models/army_recruitment_fees/payment/response/army_recrt_pay_bill_data_response_model.dart';
+import '../models/army_recruitment_fees/payment/response/army_recrt_pay_bill_response_model.dart';
 import '../models/fees_and_charges_model.dart';
+import '../services/army_recrt_widget_service.dart';
+import '../util/response_enum.dart';
 import '../view/commonComponents/custom_dialog.dart';
+import '../view/commonComponents/custom_snackbar.dart';
 
 class ArmyRecrtFeesController extends GetxController {
   final ArmyRecrtFeesRepo armyRecrtFeesRepo;
@@ -18,50 +34,63 @@ class ArmyRecrtFeesController extends GetxController {
 
   ArmyRecrtFeesController({required this.armyRecrtFeesRepo});
 
-  CircularListModel? circularListModel;
-  //  = CircularListModel(
-  //   statusCode: 200,
-  //   message: "Success",
-  //   trxRefNo: null,
-  //   data: [
-  //     CircularListDataModel(
-  //         circularName: "MODC Sainik Recruitment 2025",
-  //         circularDetails: "234.234.Govt.201.Agriculture Mins",
-  //         circularId: 1,
-  //         circularDocUrl: null,
-  //         circularDocName: "circular_modc",
-  //         logo:
-  //             "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Seal_of_Ministry_of_Defence_Constabulary_%28MODC%29.svg/900px-Seal_of_Ministry_of_Defence_Constabulary_%28MODC%29.svg.png?20240204150445",
-  //         isActive: true),
-  //   ],
-  // );
+  final ArmyRecrtWidgetService _widgetService = ArmyRecrtWidgetService();
 
-  RxList<CircularListDataModel> armyRecrtFeesList =
-      <CircularListDataModel>[].obs;
+  RxList<ArmyRecrtCircularListDataModel> armyRecrtFeesList =
+      <ArmyRecrtCircularListDataModel>[].obs;
+  ArmyRecrtCircularListModel? circularListModel;
+  ArmyRecrtCircularListDataModel selectedArmyRecrtFees =
+      ArmyRecrtCircularListDataModel();
 
+  ArmyRecrtGetBillDataResponseModel? selectedBillDetails;
+
+  GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
   int selectedBillUserType = BillUserType.Self.index;
-  Map<String, dynamic> dynamicInputFieldValues = {};
-  RxDouble walletBalance = 0.0.obs;
+
   RxBool isLoading = false.obs;
   RxBool isButtonLoading = false.obs;
-  FeesAndChargesModel? feesAndCharges;
   RxBool isPinValid = false.obs;
-  final TextEditingController searchController = TextEditingController();
+
+  FeesAndChargesModel? feesAndCharges;
+
+  final TextEditingController searchController =
+      new TextEditingController(text: '');
+
+  final TextEditingController applicationCodeController =
+      new TextEditingController(text: '');
+  final FocusNode applicationCodeFocusNode = FocusNode();
+
+  final TextEditingController notificationNumberController =
+      new TextEditingController(text: '');
+  final FocusNode notificationNumberFocusNode = FocusNode();
+
+  ArmyRecrtGetBillDataResponseModel? billDetails;
+  ArmyRecrtPayBillResponseModel? payBillResponse;
+  ArmyRecrtPayBillDataResponseModel? payBillDetails;
 
   @override
   void onInit() async {
     super.onInit();
-    // Initialize the controller and fetch the initial data
-    await fetchArmyRecrtFeesList();
+    await getList();
   }
 
   @override
   void onClose() {
     super.onClose();
-    dynamicInputFieldValues.clear();
     isLoading.value = false;
     isButtonLoading.value = false;
     isPinValid.value = false;
+  }
+
+  bool checkFieldHasError({required String formControlName}) {
+    final FormBuilderState? currentState = formKey.currentState;
+
+    if (currentState != null &&
+        currentState.fields.containsKey(formControlName)) {
+      return currentState.fields[formControlName]?.hasError ?? false;
+    }
+
+    return false;
   }
 
   /// Filter Army Recruitment Fees List by search text
@@ -74,24 +103,24 @@ class ArmyRecrtFeesController extends GetxController {
     } else {
       // Filter the list based on the search text
       armyRecrtFeesList.value =
-          armyRecrtFeesList.where((CircularListDataModel item) {
+          armyRecrtFeesList.where((ArmyRecrtCircularListDataModel item) {
         return item.circularName?.toLowerCase().contains(searchText) == true;
       }).toList();
     }
-    update(); // Update the UI
+    update();
   }
 
   /// Fetch Army Recruitment Fees List
-  Future<void> fetchArmyRecrtFeesList() async {
+  Future<void> getList() async {
     try {
       isLoading.value = true;
 
-      Response response = await armyRecrtFeesRepo.fetchArmyRecrtFeesList();
+      Response response = await armyRecrtFeesRepo.getList();
 
       if (response.statusCode == 200 &&
           response.body != null &&
           response.body["data"] != null) {
-        circularListModel = CircularListModel.fromJson(response.body);
+        circularListModel = ArmyRecrtCircularListModel.fromJson(response.body);
         armyRecrtFeesList.value = circularListModel?.data ?? [];
       } else if (response.statusCode != 406 && response.statusCode != 409) {
         showErrorDialogMessage(message: getResponseMessage(response));
@@ -102,5 +131,206 @@ class ArmyRecrtFeesController extends GetxController {
     } finally {
       isLoading.value = false;
     }
+  }
+
+  void clearInputScreenValues() {
+    applicationCodeController.text = '';
+    notificationNumberController.text = '';
+    selectedBillUserType = BillUserType.Self.index;
+    isButtonLoading.value = false;
+  }
+
+  void onCircularTap(int index) {
+    FocusManager.instance.primaryFocus?.unfocus();
+    selectedArmyRecrtFees = armyRecrtFeesList[index];
+
+    Get.toNamed(RouteHelper.getArmyRecruitmentFeesInputScreenRoute());
+  }
+
+  void onApplicationCodeChange(String value) {
+    applicationCodeController.value = TextEditingValue(
+        text: value,
+        selection: TextSelection(
+            baseOffset: value.length, extentOffset: value.length));
+
+    if (formKey.currentState!.fields["applicationCode"]!.hasError) {
+      formKey.currentState!.fields["applicationCode"]!.validate();
+      update();
+    }
+  }
+
+  void updateSelectedBillUserType(int value) {
+    selectedBillUserType = value;
+    notificationNumberController.text = '';
+    update();
+  }
+
+  void onNotificationNumberChange(String value) {
+    notificationNumberController.value = TextEditingValue(
+        text: value,
+        selection: TextSelection(
+            baseOffset: value.length, extentOffset: value.length));
+
+    if (formKey.currentState!.fields["notificationNumber"]!.hasError) {
+      formKey.currentState!.fields["notificationNumber"]!.validate();
+      update();
+    }
+  }
+
+  void onInputScreenNextTap() {
+    FocusManager.instance.primaryFocus?.unfocus();
+
+    if (formKey.currentState!.validate()) {
+      formKey.currentState!.save();
+
+      fetchBillDetails();
+    }
+  }
+
+  Future<void> fetchBillDetails() async {
+    try {
+      isButtonLoading.value = true;
+
+      ArmyRecrtGetBillRequestModel requestModel = ArmyRecrtGetBillRequestModel(
+        data: ArmyRecrtGetBillDataRequestModel(
+          applicationCode: applicationCodeController.text.trim(),
+          channel: "Bank",
+        ),
+        processId: null,
+      );
+
+      Response response = await armyRecrtFeesRepo.fetchBill(requestModel);
+
+      if (response.statusCode == 200 &&
+          response.body != null &&
+          response.body["data"] != null) {
+        ArmyRecrtGetBillResponseModel responseModel =
+            ArmyRecrtGetBillResponseModel.fromJson(response.body);
+
+        final statusCode = StatusCode.parse(responseModel.statusCode!);
+
+        switch (statusCode) {
+          case StatusCode.success:
+            log("Bill fetched successfully: ${responseModel.data}");
+            billDetails = responseModel.data;
+
+            Get.toNamed(RouteHelper.getArmyRecruitmentFeesConfigScreenRoute());
+            break;
+
+          case StatusCode.error:
+            log("Error fetching bill: ${responseModel.message}");
+            showErrorDialogMessage(message: getResponseMessage(response));
+            break;
+        }
+        // Process the response and update UI accordingly
+        log("Fetched Bill Details: ${response.body}");
+        // You can navigate to a new screen or show a dialog with bill details
+      } else if (response.statusCode != 406 && response.statusCode != 409) {
+        showErrorDialogMessage(message: getResponseMessage(response));
+      }
+    } catch (e) {
+      log("Error fetching bill details: $e");
+      showErrorDialogMessage();
+    } finally {
+      isButtonLoading.value = false;
+    }
+  }
+
+  Future<void> sufficientBalanceCheck() async {
+    try {
+      isButtonLoading.value = true;
+
+      Response response = await armyRecrtFeesRepo.fetchFeesAndCharges(
+          transactionType: "MODC", amount: billDetails!.amountToPay!);
+
+      if (response.statusCode == 200 && response.body != null) {
+        feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
+
+        if (feesAndCharges!.HasSufficientBalance!) {
+          log("Fees and Charges fetched successfully.");
+
+          Get.toNamed(RouteHelper.getArmyRecruitmentFeesSubmitScreenRoute());
+        } else {
+          showSnackBar(
+              message: "insufficient_funds".tr,
+              type: SnackbarType.Failed.index);
+        }
+      } else if (response.statusCode != 406 && response.statusCode != 409) {
+        log("Error fetching fees and charges");
+        showErrorDialogMessage(message: getResponseMessage(response));
+      }
+    } catch (e) {
+      showErrorDialogMessage();
+    } finally {
+      isButtonLoading.value = false;
+    }
+  }
+
+  Future<void> payBill({required String pin}) async {
+    try {
+      showtProcessingDialog();
+
+      ArmyRecrtPayBillRequestModel requestModel = ArmyRecrtPayBillRequestModel(
+        data: ArmyRecrtPayBillDataRequestModel(
+          applicationCode: applicationCodeController.text.trim(),
+          pin: pin,
+          trxRefNo: applicationCodeController.text.trim(),
+          isCustomAmount: false,
+          trxAmount: billDetails!.amountToPay!,
+          serviceCharge: feesAndCharges!.ChargeAmount!,
+          applicantPostId: billDetails!.applicantPostId!,
+        ),
+        processId: null,
+      );
+
+      Response response = await armyRecrtFeesRepo.payBill(requestModel);
+
+      // Close the processing dialog
+      if (Get.isDialogOpen!) {
+        Get.back();
+      }
+
+      if (response.statusCode == 200 &&
+          response.body != null &&
+          response.body["data"] != null) {
+        log("Payment successful: ${response.body}");
+
+        payBillResponse = ArmyRecrtPayBillResponseModel.fromJson(response.body);
+
+        final statusCode = StatusCode.parse(payBillResponse!.statusCode!);
+
+        switch (statusCode) {
+          case StatusCode.success:
+            log("Payment successful: ${payBillResponse!.message}");
+            payBillDetails = payBillResponse!.data;
+
+            showSuccessDialog(
+                bodyContent: _widgetService.successDialogBodyContent(
+                  controller: this,
+                  payload: payBillResponse!,
+                  descText:
+                      "${billDetails!.circularName! + " " + 'payment_collected_successfully'.tr}",
+                ),
+                footerContent: _widgetService.successDialogFooterContent(),
+                onClose: () => backToDashboard(),
+                footerWidgetOnTap: () => backToDashboard());
+            break;
+
+          case StatusCode.error:
+            log("Error paying bill: ${payBillResponse!.message}");
+            showErrorDialogMessage(message: getResponseMessage(response));
+            break;
+        }
+      } else if (response.statusCode != 406 && response.statusCode != 409) {
+        showErrorDialogMessage(message: getResponseMessage(response));
+      }
+    } catch (e) {
+      log("Error paying bill: $e");
+      showErrorDialogMessage();
+    }
+  }
+
+  void backToDashboard() {
+    Get.offAllNamed(RouteHelper.getDashboardRoute());
   }
 }

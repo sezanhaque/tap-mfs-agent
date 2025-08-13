@@ -425,6 +425,14 @@
   "services": "Services",
 
   "recruitment": "Recruitment",
+  "application_code": "Application Code",
+  "invalid_application_code": "Invalid Application Code",
+  "applicant_name": "Applicant Name",
+  "fathers_name": "Father's Name",
+  "circular_name": "Circular Name",
+  "post_name": "Post Name",
+  "fee_amount": "Fee Amount",
+  "confirm_pay": "Confirm Pay",
 
   "version": "Version 2.0.1, Build 1"
 }

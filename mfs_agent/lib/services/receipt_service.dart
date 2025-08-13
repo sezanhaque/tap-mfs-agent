@@ -24,8 +24,12 @@ enum ServiceType {
   // NESCO Electricity Bill: Start
   NESCO_PREPAID,
   NESCO_POSTPAID,
-  NESWS
+  NESWS,
   // NESCO Electricity Bill: End
+
+  // Army Recruitment Fees: Start
+  MODC,
+  // Army Recruitment Fees: End
 }
 
 extension ParseToString on ServiceType {
@@ -69,6 +73,10 @@ class ReceiptService {
     ServiceType.NESWS: "NESWS",
 
     // NESCO Electricity Bill: End
+
+    // Army Recruitment Fees: Start
+    ServiceType.MODC: "MODC",
+    // Army Recruitment Fees: End
   };
 
   /// Method to get list of services with enum as the key and String service code as the value.

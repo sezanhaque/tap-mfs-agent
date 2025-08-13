@@ -76,6 +76,10 @@ import 'package:agentapp/view/screens/transactions/trns_waadaa_insure_screen.dar
 import 'package:agentapp/view/screens/transactions/trns_waadaa_insure_web_view_screen.dart';
 import 'package:get/get.dart';
 
+import '../view/screens/transactions/army_recruitment_fees/army_recrt_fees_confirm_screen.dart';
+import '../view/screens/transactions/army_recruitment_fees/army_recrt_fees_input_screen.dart';
+import '../view/screens/transactions/army_recruitment_fees/army_recrt_fees_submit_screen.dart';
+
 class RouteHelper {
   static const String _initial = '/';
   static const String _splash = '/splash';
@@ -203,6 +207,24 @@ class RouteHelper {
 
   static String getArmyRecruitmentFeesListScreenRoute() =>
       '$_armyRecruitmentFeesListScreen';
+
+  static const String _armyRecruitmentFeesInputScreen =
+      '/army-recruitment-fees-input-screen';
+
+  static String getArmyRecruitmentFeesInputScreenRoute() =>
+      '$_armyRecruitmentFeesInputScreen';
+
+  static const String _armyRecruitmentFeesConfigScreen =
+      '/army-recruitment-fees-config-screen';
+
+  static String getArmyRecruitmentFeesConfigScreenRoute() =>
+      '$_armyRecruitmentFeesConfigScreen';
+
+  static const String _armyRecruitmentFeesSubmitScreen =
+      '/army-recruitment-fees-submit-screen';
+
+  static String getArmyRecruitmentFeesSubmitScreenRoute() =>
+      '$_armyRecruitmentFeesSubmitScreen';
   // Army Recruitment Fees: End
 
   static const String _receiptDetails = '/receipt_details';
@@ -713,9 +735,25 @@ class RouteHelper {
     // Army Recruitment Fees: Start
 
     GetPage(
-        name: _armyRecruitmentFeesListScreen,
-        page: () => ArmyRecrtFeesListScreen(),
-        binding: ArmyRecrtFeesBinding()),
+      name: _armyRecruitmentFeesListScreen,
+      page: () => ArmyRecrtFeesListScreen(),
+      binding: ArmyRecrtFeesBinding(),
+    ),
+
+    GetPage(
+      name: _armyRecruitmentFeesInputScreen,
+      page: () => ArmyRecrtFeesInputScreen(),
+    ),
+
+    GetPage(
+      name: _armyRecruitmentFeesConfigScreen,
+      page: () => ArmyRecrtFeesConfirmScreen(),
+    ),
+
+    GetPage(
+      name: _armyRecruitmentFeesSubmitScreen,
+      page: () => ArmyRecrtFeesSubmitScreen(),
+    ),
     // Army Recruitment Fees: End
 
     /*GetPage(

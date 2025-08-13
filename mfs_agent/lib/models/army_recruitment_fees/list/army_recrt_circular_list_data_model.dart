@@ -1,4 +1,4 @@
-class CircularListDataModel {
+class ArmyRecrtCircularListDataModel {
   final String? circularName;
   final String? circularDetails;
   final int? circularId;
@@ -7,7 +7,7 @@ class CircularListDataModel {
   final String? logo;
   final bool? isActive;
 
-  CircularListDataModel({
+  ArmyRecrtCircularListDataModel({
     this.circularName,
     this.circularDetails,
     this.circularId,
@@ -17,7 +17,8 @@ class CircularListDataModel {
     this.isActive,
   });
 
-  factory CircularListDataModel.fromJson(Map<String, dynamic> json) => CircularListDataModel(
+  factory ArmyRecrtCircularListDataModel.fromJson(Map<String, dynamic> json) =>
+      ArmyRecrtCircularListDataModel(
         circularName: json["circularName"],
         circularDetails: json["circularDetails"],
         circularId: json["circularId"],

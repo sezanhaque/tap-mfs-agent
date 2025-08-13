@@ -24,7 +24,7 @@ class PinChangeController extends GetxController implements GetxService {
     _isLoading = true;
     update();
 
-    showProcessingDialog(bodyText: 'confirming_new_pin'.tr);
+    showtProcessingDialog(message: 'confirming_new_pin');
     Response response = await menuRepo.pinUpdate(currentPin, newPin);
     if (response.statusCode == 200) {
       Get.back();

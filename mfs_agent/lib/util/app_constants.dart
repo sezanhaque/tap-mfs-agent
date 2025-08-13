@@ -13,7 +13,7 @@ class AppConstants {
   static String BASE_URL = app_mode == APP_MODE.MOCK
       ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
       : app_mode == APP_MODE.STAGING
-          ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.8-TESTING"
+          ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.10-TESTING"
           : app_mode == APP_MODE.UAT
               ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
               : "https://api.bdkepler.com/agent_middleware-0.0.9-RELEASE";
@@ -228,8 +228,12 @@ class AppConstants {
   // API for Army Recruitment Fees: Start
 
   static const String ARMY_RECRUITMENT_FEES = "/recruitment";
-  static const String POST_ARMY_RECRUIT_FEES_LIST =
+  static const String GET_ARMY_RECRUIT_FEES_LIST =
       ARMY_RECRUITMENT_FEES + "/get-circular-list";
+  static const String FETCH_ARMY_RECRUIT_BILL =
+      ARMY_RECRUITMENT_FEES + "/get-bill";
+  static const String POST_ARMY_RECRUIT_PAY_BILL = 
+      ARMY_RECRUITMENT_FEES + "/pay-bill";
 
   // API for Army Recruitment Fees: End
 

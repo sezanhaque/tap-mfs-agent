@@ -426,6 +426,14 @@
   "services": "সেবাসমূহ",
 
   "recruitment": "নিয়োগ",
+  "application_code": "আবেদনকারীর কোড",
+  "invalid_application_code": "অবৈধ অ্যাপ্লিকেশন কোড",
+  "applicant_name": "আবেদনকারীর নাম",
+  "fathers_name": "বাবার নাম",
+  "circular_name": "বিজ্ঞপ্তির নাম",
+  "post_name": "পদের নাম",
+  "fee_amount": "ফি এর পরিমাণ",
+  "confirm_pay": "পেমেন্ট নিশ্চিত করুন",
 
   "version": "ভার্সন ২.০.১, বিল্ড ১"
 }

@@ -1,26 +1,27 @@
-import 'circular_list_data_model.dart';
+import 'army_recrt_circular_list_data_model.dart';
 
-class CircularListModel {
-  final int? statusCode;
+class ArmyRecrtCircularListModel {
+  final String? statusCode;
   final String? message;
-  final dynamic trxRefNo;
-  final List<CircularListDataModel>? data;
+  final String? trxRefNo;
+  final List<ArmyRecrtCircularListDataModel>? data;
 
-  CircularListModel({
+  ArmyRecrtCircularListModel({
     this.statusCode,
     this.message,
     this.trxRefNo,
     this.data,
   });
 
-  factory CircularListModel.fromJson(Map<String, dynamic> json) =>
-      CircularListModel(
+  factory ArmyRecrtCircularListModel.fromJson(Map<String, dynamic> json) =>
+      ArmyRecrtCircularListModel(
         statusCode: json["statusCode"],
         message: json["message"],
         trxRefNo: json["trxRefNo"],
         data: json["data"] == null
             ? []
-            : List<CircularListDataModel>.from(json["data"]!.map((x) => CircularListDataModel.fromJson(x))),
+            : List<ArmyRecrtCircularListDataModel>.from(json["data"]!
+                .map((x) => ArmyRecrtCircularListDataModel.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
