@@ -281,6 +281,7 @@ class ArmyRecrtFeesController extends GetxController {
           serviceCharge: feesAndCharges!.ChargeAmount!,
           applicantPostId: billDetails!.applicantPostId!,
         ),
+        notificationNo: notificationNumberController.text.trim(),
         processId: null,
       );
 
