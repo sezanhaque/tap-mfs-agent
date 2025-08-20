@@ -37,6 +37,10 @@ enum ServiceType {
   LAND_TAX,
   // GOVT Fees: End
 
+  // Army Recruitment Fees: Start
+  MODC,
+  // Army Recruitment Fees: End
+
   UNKNOWN
 }
 
@@ -94,6 +98,10 @@ class ReceiptService {
     ServiceType.DNCC_HOLDING_TAX: "DNCCHoldingTax",
     ServiceType.LAND_TAX: "LNTX",
     // GOVT Fees: End
+
+    // Army Recruitment Fees: Start
+    ServiceType.MODC: "MODC",
+    // Army Recruitment Fees: End
 
     ServiceType.UNKNOWN: "Unknown Service",
   };

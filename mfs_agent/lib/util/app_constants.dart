@@ -16,7 +16,7 @@ class AppConstants {
           ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.10-TESTING"
           : app_mode == APP_MODE.UAT
               ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
-              : "https://api.bdkepler.com/agent_middleware-0.0.9-RELEASE";
+              : "https://api.bdkepler.com/agent_middleware-0.0.10-RELEASE";
 
   static String TERMS_AND_CONDITIONS_URL = AppConstants
               .languages[Get.find<LocalizationController>().selectedIndex]
@@ -219,6 +219,18 @@ class AppConstants {
   static const String GET_FEES_AND_COMMISSION = "/get-fee-and-commision";
   static const String GET_DESCO_FEES_AND_CHARGES = "/fee_charge";
   static const String MERCHANT_PAYMENT = "/merchant_payment";
+
+  // API for Army Recruitment Fees: Start
+
+  static const String ARMY_RECRUITMENT_FEES = "/recruitment";
+  static const String GET_ARMY_RECRUIT_FEES_LIST =
+      ARMY_RECRUITMENT_FEES + "/get-circular-list";
+  static const String FETCH_ARMY_RECRUIT_BILL =
+      ARMY_RECRUITMENT_FEES + "/get-bill";
+  static const String POST_ARMY_RECRUIT_PAY_BILL = 
+      ARMY_RECRUITMENT_FEES + "/pay-bill";
+
+  // API for Army Recruitment Fees: End
 
   static const String MINI_STATEMENT = "/mini_statement";
   static const String GET_RECEIPT_CONFIG_DATA = "/receipt_get_config_data";

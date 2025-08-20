@@ -419,6 +419,7 @@
   "sequence": "সিকুয়েন্স",
   "bdt": "বিডিটি",
   "services": "সেবাসমূহ",
+  
   "insurance": "বীমা",
   "insurance_payment": "বীমা পেমেন্ট",
   "gas": "গ্যাস",
@@ -431,5 +432,16 @@
   "search_company": "প্রতিষ্ঠান অনুসন্ধান করুন",
   "service_name_hint": "পরিষেবার নাম / কোড টাইপ করুন",
   "type_company_name_code": "প্রতিষ্ঠানের নাম / কোড লিখুন",
-  "version": "ভার্সন ২.০.১, বিল্ড ১"
+
+  "recruitment": "নিয়োগ",
+  "application_code": "আবেদনকারীর কোড",
+  "invalid_application_code": "অবৈধ অ্যাপ্লিকেশন কোড",
+  "applicant_name": "আবেদনকারীর নাম",
+  "fathers_name": "বাবার নাম",
+  "circular_name": "বিজ্ঞপ্তির নাম",
+  "post_name": "পদের নাম",
+  "fee_amount": "ফি এর পরিমাণ",
+  "confirm_pay": "পেমেন্ট নিশ্চিত করুন",
+
+  "version": "ভার্সন ২.০.২, বিল্ড ২"
 }

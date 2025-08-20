@@ -160,6 +160,41 @@ class FeesScreen extends StatelessWidget {
           cardBodyImgPath: ImageConstants.GOVT_FEES,
           cardFooterText: 'govt'.tr,
         ),
+      ),
+      GestureDetector(
+        onTap: () {
+          if (ImplementedBills.contains('ARMY_RECRUITMENT')) {
+            Get.toNamed(RouteHelper.getArmyRecruitmentFeesListScreenRoute());
+          } else {
+            // showCustomSnackBar('Coming Soon');
+            showMessageDialog(
+                isError: false,
+                bodyContent: Column(
+                  children: [
+                    Text('not_available'.tr, style: RichTextNormaStyle),
+                    Text('coming_soon'.tr, style: RichTextBoldStyle)
+                  ],
+                ),
+                footerContent: Text(
+                  'back'.tr,
+                  style: TextStyle(
+                      fontSize: Dimensions.FONT_SIZE_LARGE,
+                      color: BtnTextColor),
+                ),
+                footerBgColor: PrimaryColor,
+                bodyIcon: "assets/icons/ic_coming_soon.svg",
+                footerWidgetOnTap: () {
+                  Get.back();
+                });
+          }
+        },
+        child: GridCardUnit(
+          cardWidth: (SizeConfig.screenWidth! - 60) / 3,
+          cardHeight: (SizeConfig.screenWidth! - 60) / 3.6,
+          color: gridColors[getGridColorIndex()],
+          cardBodyImgPath: ImageConstants.ARMY_RECRUITMENT,
+          cardFooterText: 'recruitment'.tr,
+        ),
       )
     ];
     return staticGridItems;

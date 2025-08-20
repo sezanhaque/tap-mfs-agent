@@ -6,8 +6,8 @@ class BillDetailsModel {
 
   factory BillDetailsModel.fromJson(Map<String, dynamic> json) {
     return BillDetailsModel(
-      label: json['label'] ?? "N/A",
-      value: json['value'] ?? "N/A",
+      label: json['label'] ?? 'N/A',
+      value: json['value'] ?? 'N/A',
     );
   }
 
