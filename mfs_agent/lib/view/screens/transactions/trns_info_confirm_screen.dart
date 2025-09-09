@@ -809,12 +809,6 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
   }
 
   Widget REBPostPaidSummaryInfo(TrnsController controller) {
-    // String billingDate =
-    //     "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
-    String billingMonth =
-        controller.rebpostpaidfetchmodal!.date!.split("/").elementAt(1).trim();
-    String billingYear =
-        controller.rebpostpaidfetchmodal!.date!.split("/").last.trim();
 
     return Column(
       children: [
@@ -832,15 +826,15 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
                 Text(
-                  "bill_month".tr + ": ${billingMonth ?? ""}",
+                  "bill_month".tr + ": ${controller.rebpostpaidfetchmodal!.billMonth ?? ""}",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
                 Text(
-                  "bill_year".tr + ": ${billingYear ?? ""}",
+                  "bill_year".tr + ": ${controller.rebpostpaidfetchmodal!.billYear ?? ""}",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
                 Text(
-                  "due_date".tr + ": ${controller.rebpostpaidfetchmodal!.date}",
+                  "due_date".tr + ": ${controller.rebpostpaidfetchmodal!.date ?? ""}",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
               ],
