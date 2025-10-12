@@ -16,7 +16,7 @@ class AppConstants {
           ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.10-TESTING"
           : app_mode == APP_MODE.UAT
               ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
-              : "https://api.bdkepler.com/agent_middleware-0.0.10-RELEASE";
+              : "https://api.bdkepler.com/agent_middleware-0.0.11-RELEASE";
 
   static String TERMS_AND_CONDITIONS_URL = AppConstants
               .languages[Get.find<LocalizationController>().selectedIndex]
@@ -162,9 +162,9 @@ class AppConstants {
   static const String SUBMIT_INSTITUTE_PAYMENT = '/institute/payment';
 
   // _____ Utility Bill Payment Apis: Start _____
-  static const String UTILITY_BILL_PREFIX = "/api/v1";
+  static const String UTILITY_BILL_PREFIX = "/api/utility/v1";
   static const String GET_UTILITY_LIST_PAYLOAD =
-      UTILITY_BILL_PREFIX + "/utility/partners-with-config";
+      UTILITY_BILL_PREFIX + "/partners-with-config";
   static const String FETCH_UTILITY_BILL_DETAILS = "/fetch-bill";
   static const String SUBMIT_UTILITY_PAYMENT = "/pay-bill";
 
