@@ -10,6 +10,9 @@ class AppConstants {
 
   static const String APP_NAME = 'Trust And Pay Agent';
 
+  /// Mostly used this package name for calling platform specific code
+  static const String APP_PACKAGE_NAME = 'com.trustandpay.agentapp';
+
   static String BASE_URL = app_mode == APP_MODE.MOCK
       ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
       : app_mode == APP_MODE.STAGING
