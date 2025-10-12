@@ -19,9 +19,10 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
-import 'package:agentapp/util/security_utils.dart';
+import 'package:root/root.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -2489,7 +2490,7 @@ Future<DeviceInfo> getDeviceInfo() async {
       ')';
   deviceInfo.manufacturer = androidDeviceInfo.manufacturer;
   deviceInfo.modelName = androidDeviceInfo.model;
-  deviceInfo.rootDevice = (await SecurityUtils.isRooted()) == true ? 1 : 0;
+  deviceInfo.rootDevice = (await Root.isRooted()) == true ? 1 : 0;
   // deviceInfo.firebaseDeviceToken = await FirebaseMessaging.instance.getToken();
   deviceInfo.osName = 'android';
   return deviceInfo;

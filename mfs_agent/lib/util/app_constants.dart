@@ -10,9 +10,6 @@ class AppConstants {
 
   static const String APP_NAME = 'Trust And Pay Agent';
 
-  /// Mostly used this package name for calling platform specific code
-  static const String APP_PACKAGE_NAME = 'com.trustandpay.agentapp';
-
   static String BASE_URL = app_mode == APP_MODE.MOCK
       ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
       : app_mode == APP_MODE.STAGING
@@ -165,9 +162,9 @@ class AppConstants {
   static const String SUBMIT_INSTITUTE_PAYMENT = '/institute/payment';
 
   // _____ Utility Bill Payment Apis: Start _____
-  static const String UTILITY_BILL_PREFIX = "/api/utility/v1";
+  static const String UTILITY_BILL_PREFIX = "/api/v1";
   static const String GET_UTILITY_LIST_PAYLOAD =
-      UTILITY_BILL_PREFIX + "/partners-with-config";
+      UTILITY_BILL_PREFIX + "/utility/partners-with-config";
   static const String FETCH_UTILITY_BILL_DETAILS = "/fetch-bill";
   static const String SUBMIT_UTILITY_PAYMENT = "/pay-bill";
 
