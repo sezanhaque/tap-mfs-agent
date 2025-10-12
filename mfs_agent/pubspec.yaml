@@ -44,7 +44,6 @@ dependencies:
   open_filex: ^4.5.0
   pdf: ^3.11.1
   device_info_plus: ^10.1.2
-  root: ^2.0.4
   permission_handler: ^11.3.1
   cached_network_image: ^3.2.0
   share_plus: ^10.0.2
