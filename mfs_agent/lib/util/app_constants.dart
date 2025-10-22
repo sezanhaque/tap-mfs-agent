@@ -6,14 +6,14 @@ import 'package:get/get.dart';
 enum APP_MODE { MOCK, STAGING, PRODUCTION, UAT }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.PRODUCTION;
+  static const APP_MODE app_mode = APP_MODE.STAGING;
 
   static const String APP_NAME = 'Trust And Pay Agent';
 
   static String BASE_URL = app_mode == APP_MODE.MOCK
       ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
       : app_mode == APP_MODE.STAGING
-          ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.10-TESTING"
+          ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.11-TESTING"
           : app_mode == APP_MODE.UAT
               ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
               : "https://api.bdkepler.com/agent_middleware-0.0.11-RELEASE";
@@ -170,10 +170,12 @@ class AppConstants {
 
   // _____ Utility Bill Payment Apis: End _____
 
-  // _____ Utility Bill Payment Apis: Start _____
+  // _____ Token History Apis: Start _____
+
   static const String FETCH_TOKEN_SERVICE_LIST = "/fetchTokens";
   static const String FETCH_PREPAID_TOKENS = "/api/v1/prepaid-token/fetch";
-  // _____ Utility Bill Payment Apis: End _____
+  
+  // _____ Token History Apis: End _____
 
   //bill apis
   static const String GET_UTILITIES = "/getUtility";
@@ -212,8 +214,7 @@ class AppConstants {
   static const String REBPostpaidReceipt = "/rebpo_details?transactionId=";
   static const String StatementReceipt = "/receipt_get_details";
   static const String EKPAY_BILL = "/ekpay_bill";
-  static const String EKPAY_PAYMENT =
-      UTILITY_BILL_PREFIX + "/utility/ekpay_payment";
+  static const String EKPAY_PAYMENT = "/api/utility/v1/ekpay_payment";
   static const String GETFEESANDCHARGES =
       "/GetFeesAndChargesWithCommissionDetail";
   static const String GET_FEES_AND_COMMISSION = "/get-fee-and-commision";

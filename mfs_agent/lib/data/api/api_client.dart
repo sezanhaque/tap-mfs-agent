@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:agentapp/controller/network_service_controller.dart';
 import 'package:agentapp/controller/user_status_controller.dart';
@@ -42,6 +43,8 @@ class ApiClient extends GetConnect implements GetxService {
         request.headers['Content-Type'] = 'application/json; charset=UTF-8';
       }
       request.headers['Api-Key'] = AppConstants.API_KEY;
+
+      request.headers.remove(HttpHeaders.contentTypeHeader);
 
       // request.headers['Api-Key'] = AppConstants.API_KEY;
       // if (!request.headers.containsKey('Content-Type')) {

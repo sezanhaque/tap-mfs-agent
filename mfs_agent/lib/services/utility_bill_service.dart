@@ -17,7 +17,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 /// Enum for Utility Bill Type
-enum UTILITY_BILL_TYPE { INSURANCE, INTERNET, GAS, GOVT, WATER }
+enum UTILITY_BILL_TYPE { INSURANCE, INTERNET, GAS, GOVT, WATER, ELECTRICITY }
 
 extension ParseToString on UTILITY_BILL_TYPE {
   /// Extension method for Field Types to get the name of the enum value.
@@ -66,6 +66,8 @@ class UtilityBillService {
     "GOVT": UTILITY_BILL_TYPE.GOVT,
     "Water": UTILITY_BILL_TYPE.WATER,
     "পানি": UTILITY_BILL_TYPE.WATER,
+    "Electricity": UTILITY_BILL_TYPE.ELECTRICITY,
+    "বিদ্যুৎ": UTILITY_BILL_TYPE.ELECTRICITY,
   };
 
   /// Method to check if a service Key is implemented.

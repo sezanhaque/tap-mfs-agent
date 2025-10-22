@@ -22,6 +22,9 @@ class UtilityBillRepo {
   final SharedPreferences sharedPreferences;
   static const String TAG = "UtilityBillRepo";
 
+  /// API version used to construct endpoint URLs.
+  final String API_VERSION = "/api/v1";
+
   UtilityBillRepo({required this.apiClient, required this.sharedPreferences});
 
   /// Fetch utility list with payload.
@@ -59,9 +62,8 @@ class UtilityBillRepo {
       "data": data
     };
 
-    final String uri = AppConstants.UTILITY_BILL_PREFIX +
-        serviceName +
-        AppConstants.FETCH_UTILITY_BILL_DETAILS;
+    final String uri =
+        API_VERSION + serviceName + AppConstants.FETCH_UTILITY_BILL_DETAILS;
 
     log("##### fetch utility bill details ##### \nnotificationNumber: $notificationNumber, \nbillerCode: $billerCode, \ndata: $data, \nserviceName: $serviceName, \nbody: $body, \nuri: $uri",
         name: TAG);
@@ -106,9 +108,8 @@ class UtilityBillRepo {
       "data": data,
     };
 
-    final String uri = AppConstants.UTILITY_BILL_PREFIX +
-        serviceName +
-        AppConstants.SUBMIT_UTILITY_PAYMENT;
+    final String uri =
+        API_VERSION + serviceName + AppConstants.SUBMIT_UTILITY_PAYMENT;
 
     log("##### submit utility bill ##### \nserviceName: $serviceName, \nbillerCode: $billerCode,\ndata: $data, \nuri: $uri",
         name: TAG);
