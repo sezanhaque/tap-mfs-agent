@@ -37,8 +37,10 @@ class InstituteController extends GetxController {
   final InstituteRepo instituteRepo;
   final SharedPreferences sharedPreferences;
 
-  InstituteController(
-      {required this.instituteRepo, required this.sharedPreferences});
+  InstituteController({
+    required this.instituteRepo,
+    required this.sharedPreferences,
+  });
 
   /// Get the instance of the controller from anywhere in the app.
   static InstituteController get instance => Get.find<InstituteController>();
@@ -115,7 +117,8 @@ class InstituteController extends GetxController {
       if (response.statusCode == 200) {
         List<InstituteModel> instituteList = response.body != null
             ? List<InstituteModel>.from(
-                response.body.map((e) => InstituteModel.fromJson(e)).toList())
+                response.body.map((e) => InstituteModel.fromJson(e)).toList(),
+              )
             : [];
 
         institutes.assignAll(instituteList);
@@ -147,13 +150,16 @@ class InstituteController extends GetxController {
     try {
       isLoading(true);
       Response response = await instituteRepo.fetchInstitutionConfigData(
-          instituteId: institute.id!);
+        instituteId: institute.id!,
+      );
 
       if (response.statusCode == 200) {
         List<InstituteConfigDataModel> configDataList = response.body != null
-            ? List<InstituteConfigDataModel>.from(response.body
-                .map((e) => InstituteConfigDataModel.fromJson(e))
-                .toList())
+            ? List<InstituteConfigDataModel>.from(
+                response.body
+                    .map((e) => InstituteConfigDataModel.fromJson(e))
+                    .toList(),
+              )
             : [];
 
         instituteConfigDataModel.assignAll(configDataList);
@@ -162,10 +168,12 @@ class InstituteController extends GetxController {
         /// If yes, then we will navigate to dynamic input screen.
         /// If no, then we will navigate to config data screen.
         if (configDataList.length == 1)
-          Get.toNamed(RouteHelper.getTrnsInstituteDynamicInputScreen(),
-              arguments: [
-                {"fieldList": configDataList.first.fieldList}
-              ]);
+          Get.toNamed(
+            RouteHelper.getTrnsInstituteDynamicInputScreen(),
+            arguments: [
+              {"fieldList": configDataList.first.fieldList},
+            ],
+          );
         else
           Get.toNamed(RouteHelper.getTrnsInstituteConfigDataScreen());
       } else {
@@ -192,12 +200,14 @@ class InstituteController extends GetxController {
       /// Checking if selected biller type is self
       /// then update the notification number as current user phone number
       if (selectedBillUserType == BillUserType.Self.index) {
-        dynamicInputFieldValues['notificationNumber'] =
-            sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+        dynamicInputFieldValues['notificationNumber'] = sharedPreferences
+            .getString(AppConstants.USER_MOBILE_NUMBER);
       }
 
       Response response = await instituteRepo.fetchInstitutionPreviewPayment(
-          code: selectedServiceCode!, fields: dynamicInputFieldValues);
+        code: selectedServiceCode!,
+        fields: dynamicInputFieldValues,
+      );
 
       if (response.statusCode == 200) {
         institutePreviewPaymentModel =
@@ -222,9 +232,10 @@ class InstituteController extends GetxController {
               institutePreviewPaymentModel;
 
           trnsController.selectedCompany = new CompanyModel(
-              code: selectedInstitute.code,
-              description: selectedInstitute.name,
-              iconSource: selectedInstitute.logo);
+            code: selectedInstitute.code,
+            description: selectedInstitute.name,
+            iconSource: selectedInstitute.logo,
+          );
 
           trnsController.recipientPhoneNumberController.text =
               dynamicInputFieldValues["billNumber"];
@@ -237,130 +248,157 @@ class InstituteController extends GetxController {
           /// For flow 3 isCustomAmount is true
           if (!trnsController.institutePreviewPaymentModel!.isCustomAmount) {
             Response instituteFee = await trnsController.fetchInstituteFee(
-                code: selectedInstitute.code!);
+              code: selectedInstitute.code!,
+            );
 
             if (instituteFee.statusCode == 200) {
               trnsController.institutePreviewPaymentModel!.payload?.add(
-                  new Payload(
-                      key: "chargeAmount",
-                      label: "Charge",
-                      value: "৳ ${instituteFee.body["chargeAmount"]}"));
+                new Payload(
+                  key: "chargeAmount",
+                  label: "Charge",
+                  value: "৳ ${instituteFee.body["chargeAmount"]}",
+                ),
+              );
 
               trnsController.institutePreviewPaymentModel!.chargeAmount =
                   instituteFee.body["chargeAmount"];
 
               institutePreviewPaymentModel.totalAmount =
                   double.parse(institutePreviewPaymentModel.billAmount!) +
-                      double.parse(institutePreviewPaymentModel.chargeAmount!);
+                  double.parse(institutePreviewPaymentModel.chargeAmount!);
 
-              Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-                  TrnsType.Institution.index));
+              Get.toNamed(
+                RouteHelper.getTrnsInfoConfirmationScreen(
+                  TrnsType.Institution.index,
+                ),
+              );
             } else {
               showSnackBar(
-                  message: instituteFee.body["message"],
-                  type: SnackbarType.Failed.index);
+                message: instituteFee.body["message"],
+                type: SnackbarType.Failed.index,
+              );
             }
           }
-
           /// else go to Bill confirm screen
           /// For flow 3 where isCustomAmount is true
           else {
-            Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-                TrnsType.Institution.index));
+            Get.toNamed(
+              RouteHelper.getTrnsInfoConfirmationScreen(
+                TrnsType.Institution.index,
+              ),
+            );
           }
         } else if (institutePreviewPaymentModel.response?.responseType!
                 .toLowerCase() ==
             enumToString(value: ResponseType.info)) {
           showMessageDialog(
-              isDismissible: true,
-              isError: false,
-              bodyContent: Column(
-                children: [
-                  Text(
-                    'bill_already_paid'.tr,
-                    style: TextStyle(
-                        fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-                        color: PrimaryColor),
-                  )
-                ],
+            isDismissible: true,
+            isError: false,
+            bodyContent: Column(
+              children: [
+                Text(
+                  'bill_already_paid'.tr,
+                  style: TextStyle(
+                    fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                    color: PrimaryColor,
+                  ),
+                ),
+              ],
+            ),
+            bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+            footerBgColor: PrimaryColor,
+            footerContent: Text(
+              'home'.tr,
+              style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_LARGE,
+                color: BtnTextColor,
               ),
-              bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
-              footerBgColor: PrimaryColor,
-              footerContent: Text(
-                'home'.tr,
-                style: TextStyle(
-                    fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-              ),
-              onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
-              footerWidgetOnTap: () =>
-                  Get.offAllNamed(RouteHelper.getDashboardRoute()));
+            ),
+            onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+            footerWidgetOnTap: () =>
+                Get.offAllNamed(RouteHelper.getDashboardRoute()),
+          );
         } else if (institutePreviewPaymentModel.response?.responseType ==
             enumToString(value: ResponseType.error)) {
           showErrorDialogMessage(
-              message: institutePreviewPaymentModel.getResponseMessage(),
-              onClose: () {
-                Get.back();
-              },
-              footerWidgetOnTap: () {
-                Get.back();
-              });
-        }
-      } else if (response.statusCode == 400 || response.statusCode == 404) {
-        showErrorDialogMessage(
-            message: getResponseMessage(response),
-            onClose: () {
-              Get.back();
-            },
-            footerWidgetOnTap: () {
-              Get.back();
-            });
-      } else {
-        showErrorDialogMessage(
             message: institutePreviewPaymentModel.getResponseMessage(),
             onClose: () {
               Get.back();
             },
             footerWidgetOnTap: () {
               Get.back();
-            });
+            },
+          );
+        }
+      } else if (response.statusCode == 400 || response.statusCode == 404) {
+        showErrorDialogMessage(
+          message: getResponseMessage(response),
+          onClose: () {
+            Get.back();
+          },
+          footerWidgetOnTap: () {
+            Get.back();
+          },
+        );
+      } else {
+        showErrorDialogMessage(
+          message: institutePreviewPaymentModel.getResponseMessage(),
+          onClose: () {
+            Get.back();
+          },
+          footerWidgetOnTap: () {
+            Get.back();
+          },
+        );
       }
     } catch (e) {
-      showErrorDialogMessage(onClose: () {
-        Get.back();
-      }, footerWidgetOnTap: () {
-        Get.back();
-      });
+      showErrorDialogMessage(
+        onClose: () {
+          Get.back();
+        },
+        footerWidgetOnTap: () {
+          Get.back();
+        },
+      );
     } finally {
       isLoading(false);
     }
   }
 
   /// Show error dialog message
-  void showErrorDialogMessage(
-      {String? message,
-      bool isError = true,
-      Function? footerWidgetOnTap,
-      Function? onClose}) {
+  void showErrorDialogMessage({
+    String? message,
+    bool isError = true,
+    Function? footerWidgetOnTap,
+    Function? onClose,
+  }) {
     showMessageDialog(
-        isError: isError,
-        isDismissible: true,
-        onClose: onClose ??
-            () {
-              Get.back();
-              Get.back();
-            },
-        bodyContent: Text(message ?? 'something_went_wrong'.tr,
-            textAlign: TextAlign.center),
-        footerContent: Text(
-          'back'.tr,
-          style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+      isError: isError,
+      isDismissible: true,
+      onClose:
+          onClose ??
+          () {
+            Get.back();
+            Get.back();
+          },
+      bodyContent: Text(
+        message ?? 'something_went_wrong'.tr,
+        textAlign: TextAlign.center,
+      ),
+      footerContent: Text(
+        'back'.tr,
+        style: TextStyle(
+          fontSize: Dimensions.FONT_SIZE_LARGE,
+          color: BtnTextColor,
         ),
-        footerBgColor: ErrorColor,
-        footerWidgetOnTap: footerWidgetOnTap ??
-            () {
-              Get.back();
-              Get.back();
-            });
+      ),
+      footerBgColor: ErrorColor,
+      footerWidgetOnTap:
+          footerWidgetOnTap ??
+          () {
+            Get.back();
+            Get.back();
+          },
+    );
   }
 }

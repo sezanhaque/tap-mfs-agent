@@ -1,5 +1,7 @@
 import 'package:flutter/services.dart';
 
+import '../helper/app_utlis.dart';
+
 /// Service to handle SMS consent for OTP autofill.
 ///
 /// It uses MethodChannel to communicate with platform specific code.
@@ -44,8 +46,9 @@ import 'package:flutter/services.dart';
 ///
 /// @author [Sayedul Haque Sarker] <sezansarker@gmail.com>
 class SmsConsentService {
-  static const MethodChannel _channel =
-      const MethodChannel('sms_consent_service');
+  static const MethodChannel _channel = const MethodChannel(
+    'sms_consent_service',
+  );
 
   Function? _smsListener;
   String? _receivedSms;
@@ -55,10 +58,11 @@ class SmsConsentService {
   String? _selectedPhoneNumber;
   String? get selectedPhoneNumber => _selectedPhoneNumber;
 
-  SmsConsentService(
-      {Function? phoneNumberListener,
-      Function? smsListener,
-      Function? onSmsConsentDenied}) {
+  SmsConsentService({
+    Function? phoneNumberListener,
+    Function? smsListener,
+    Function? onSmsConsentDenied,
+  }) {
     _smsListener = smsListener;
 
     /// Register a listener to receive SMS messages.
@@ -93,10 +97,14 @@ class SmsConsentService {
   /// [regexPattern] is the regular expression pattern to match the SMS message.
   ///
   /// The default pattern is '\\d{4,6}' which matches 4 to 6 digits.
-  Future<void> requestSmsConsent(
-      {String? senderPhoneNumber, String regexPattern = '\\d{4,6}'}) async {
-    await _channel.invokeMethod('requestSms',
-        {"senderPhoneNumber": senderPhoneNumber, "regexPattern": regexPattern});
+  Future<void> requestSmsConsent({
+    String? senderPhoneNumber,
+    String regexPattern = '\\d{4,6}',
+  }) async {
+    await _channel.invokeMethod('requestSms', {
+      "senderPhoneNumber": senderPhoneNumber,
+      "regexPattern": regexPattern,
+    });
   }
 
   /// Update SMS listener.
@@ -127,7 +135,7 @@ class SmsConsentService {
   }
 
   /// Check if SIM card is present.
-  /// 
+  ///
   /// Returns true if SIM card is present, false otherwise.
   static Future<bool> isSimPresent() async {
     try {

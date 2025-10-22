@@ -12,46 +12,22 @@ import 'package:http/http.dart' as http;
 import 'package:path/path.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../helper/app_utlis.dart';
+
 class RegistrationRepo {
   final ApiClient apiClient;
   final SharedPreferences sharedPreferences;
 
-  RegistrationRepo({
-    required this.apiClient,
-    required this.sharedPreferences,
-  });
-
-  /*Future<Response> registerUser(
-    String mobileNumber,
-    String pin,
-    String firstName,
-    String lastName,
-    String gender,
-    String accountType,
-    String occupation,
-    String mno,
-  ) async {
-    return await apiClient.postData(
-      AppConstants.REGISTRATION_URI,
-      {
-        "mobileNumber": mobileNumber,
-        "pin": base64.encode(utf8.encode(pin)),
-        "firstName": firstName,
-        "lastName": lastName,
-        "gender": gender,
-        "accountType": accountType,
-        "occupation": occupation,
-        "mno": mno,
-      },
-    );
-  }*/
+  RegistrationRepo({required this.apiClient, required this.sharedPreferences});
 
   Future<http.StreamedResponse> uploadNidPhotos(
-      File nidFront, File nidBack, String userPhoneNumber) async {
-    var nidFrontStream = new http.ByteStream(Stream.castFrom(
-        nidFront.openRead())); //DelegatingStream.typed(imageFile.openRead())
-    var nidBackStream =
-        new http.ByteStream(Stream.castFrom(nidBack.openRead()));
+    File nidFront,
+    File nidBack,
+    String userPhoneNumber,
+  ) async {
+    var nidFrontStream = http.ByteStream(Stream.castFrom(nidFront.openRead()));
+
+    var nidBackStream = http.ByteStream(Stream.castFrom(nidBack.openRead()));
 
     // get file length
     var length = await nidFront.length();
@@ -66,19 +42,20 @@ class RegistrationRepo {
     };
 
     var uri = Uri.parse(
-        '${AppConstants.BASE_URL}${AppConstants.AGENT_NID_UPLOAD_URI}');
+      '${AppConstants.BASE_URL}${AppConstants.AGENT_NID_UPLOAD_URI}',
+    );
 
     // create multipart request
-    var request = new http.MultipartRequest("POST", uri);
+    var request = http.MultipartRequest("POST", uri);
 
     // multipart that takes file
-    var nidFrontMultipart = new http.MultipartFile(
+    var nidFrontMultipart = http.MultipartFile(
       'id_front',
       nidFrontStream,
       length,
       filename: basename(nidFront.path),
     );
-    var nidBackMultipart = new http.MultipartFile(
+    var nidBackMultipart = http.MultipartFile(
       'id_back',
       nidBackStream,
       length2,
@@ -101,9 +78,9 @@ class RegistrationRepo {
     // send
     var response = await request.send();
 
-    print("nid header => " + request.headers.toString());
-    print("nid fields => " + request.fields.toString());
-    print("nid response => " + response.statusCode.toString());
+    print("nid header => ${request.headers}");
+    print("nid fields => ${request.fields}");
+    print("nid response => ${response.statusCode}");
 
     return response;
   }
@@ -114,13 +91,13 @@ class RegistrationRepo {
     File tinImage,
     File shopImage,
     File selfieImage,
-    String gender,
+    String? gender,
     String token,
     String userPhoneNumber,
     String pin,
-    String mno,
-    String nominee,
-    String nomineeRelation,
+    String? mno,
+    String? nominee,
+    String? nomineeRelation,
     RegOtherInfo otherInfo,
   ) async {
     Map<String, String> headers = {
@@ -131,54 +108,55 @@ class RegistrationRepo {
       'Content-Type': 'multipart/form-data',
     };
 
-    var uri =
-        Uri.parse('${AppConstants.BASE_URL}${AppConstants.REG_AGENT_URI}');
+    var uri = Uri.parse(
+      '${AppConstants.BASE_URL}${AppConstants.REG_AGENT_URI}',
+    );
 
-    var request = new http.MultipartRequest("POST", uri);
+    var request = http.MultipartRequest("POST", uri);
 
-    var tradeStream =
-        new http.ByteStream(Stream.castFrom(tradeLicImage.openRead()));
-    var tinStream = new http.ByteStream(Stream.castFrom(tinImage.openRead()));
-    var shopStream = new http.ByteStream(Stream.castFrom(shopImage.openRead()));
-    var selfieStream =
-        new http.ByteStream(Stream.castFrom(selfieImage.openRead()));
+    var tradeStream = http.ByteStream(
+      Stream.castFrom(tradeLicImage.openRead()),
+    );
+    var tinStream = http.ByteStream(Stream.castFrom(tinImage.openRead()));
+    var shopStream = http.ByteStream(Stream.castFrom(shopImage.openRead()));
+    var selfieStream = http.ByteStream(Stream.castFrom(selfieImage.openRead()));
 
     var tradeLength = await tradeLicImage.length();
     var tinLength = await tinImage.length();
     var shopLength = await shopImage.length();
     var selfieLength = await selfieImage.length();
 
-    var tradeMultipart = new http.MultipartFile(
+    var tradeMultipart = http.MultipartFile(
       'trade_license',
       tradeStream,
       tradeLength,
       filename: basename(tradeLicImage.path),
     );
 
-    var tinMultipart = new http.MultipartFile(
+    var tinMultipart = http.MultipartFile(
       'tin_certificate',
       tinStream,
       tinLength,
       filename: basename(tinImage.path),
     );
 
-    var shopMultipart = new http.MultipartFile(
+    var shopMultipart = http.MultipartFile(
       'agent_shop_image',
       shopStream,
       shopLength,
       filename: basename(shopImage.path),
     );
 
-    var agentSelfieMultipart = new http.MultipartFile(
+    var agentSelfieMultipart = http.MultipartFile(
       'agent_selfie',
       selfieStream,
       selfieLength,
       filename: basename(selfieImage.path),
     );
 
-    Map<String, String> _fields = Map();
-    if (nidInfo != null)
-      _fields.addAll(<String, String>{
+    Map<String, String> fields = {};
+    if (nidInfo != null) {
+      fields.addAll(<String, String>{
         'agent_number': userPhoneNumber,
         'nid_no': nidInfo.nidNo ?? "",
         'nid_dob': DateTimeUtil.formatDate(
@@ -211,21 +189,22 @@ class RegistrationRepo {
         'agent_trade_license_number': otherInfo.tradeLicenceNumber ?? "",
         'agent_tin_number': otherInfo.tinNumber ?? "",
       });
+    }
 
     request.headers.addAll(headers);
     request.files.add(tradeMultipart);
     request.files.add(tinMultipart);
     request.files.add(shopMultipart);
     request.files.add(agentSelfieMultipart);
-    request.fields.addAll(_fields);
+    request.fields.addAll(fields);
 
-    print("document header => " + request.headers.toString());
-    print("document fields => " + request.fields.toString());
-    print("document files => " + request.files.toString());
+    print("document header => ${request.headers}");
+    print("document fields => ${request.fields}");
+    print("document files => ${request.files}");
 
     var response = await request.send();
 
-    print("document response => " + response.statusCode.toString());
+    print("document response => ${response.statusCode}");
 
     return response;
   }
@@ -247,10 +226,7 @@ class RegistrationRepo {
     return shopTypes.map((item) {
       return DropdownMenuItem<String>(
         value: item,
-        child: Text(
-          item,
-          style: TextStyle(color: Colors.black),
-        ),
+        child: Text(item, style: TextStyle(color: Colors.black)),
       );
     }).toList();
   }
@@ -264,15 +240,12 @@ class RegistrationRepo {
       "Mymensingh",
       "Rajshahi",
       "Rangpur",
-      "Sylhet"
+      "Sylhet",
     ];
     return divisionList.map((item) {
       return DropdownMenuItem<String>(
         value: item,
-        child: Text(
-          item,
-          style: TextStyle(color: Colors.black),
-        ),
+        child: Text(item, style: TextStyle(color: Colors.black)),
       );
     }).toList();
   }
@@ -286,15 +259,12 @@ class RegistrationRepo {
       "Mymensingh",
       "Rajshahi",
       "Rangpur",
-      "Sylhet"
+      "Sylhet",
     ];
     return divisionList.map((item) {
       return DropdownMenuItem<String>(
         value: item,
-        child: Text(
-          item,
-          style: TextStyle(color: Colors.black),
-        ),
+        child: Text(item, style: TextStyle(color: Colors.black)),
       );
     }).toList();
   }
@@ -308,15 +278,12 @@ class RegistrationRepo {
       "Mymensingh",
       "Rajshahi",
       "Rangpur",
-      "Sylhet"
+      "Sylhet",
     ];
     return divisionList.map((item) {
       return DropdownMenuItem<String>(
         value: item,
-        child: Text(
-          item,
-          style: TextStyle(color: Colors.black),
-        ),
+        child: Text(item, style: TextStyle(color: Colors.black)),
       );
     }).toList();
   }
@@ -330,15 +297,12 @@ class RegistrationRepo {
       "Mymensingh",
       "Rajshahi",
       "Rangpur",
-      "Sylhet"
+      "Sylhet",
     ];
     return divisionList.map((item) {
       return DropdownMenuItem<String>(
         value: item,
-        child: Text(
-          item,
-          style: TextStyle(color: Colors.black),
-        ),
+        child: Text(item, style: TextStyle(color: Colors.black)),
       );
     }).toList();
   }

@@ -14,6 +14,7 @@ import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
+
 // import 'package:gallery_saver/gallery_saver.dart';
 // import 'package:image_gallery_saver/image_gallery_saver.dart';
 
@@ -30,13 +31,17 @@ class ImageService {
   /// Use GlobalKey key property for RepaintBoundary key parameter.
   ///
   /// Save image or share depending on option.
-  static Future<void> generateImage(
-      {required BuildContext context,
-      required GlobalKey key,
-      required String fileName,
-      required int option}) async {
-    await captureFullScrollView(context: context, key: key, fileName: fileName)
-        .then((String filePath) async {
+  static Future<void> generateImage({
+    required BuildContext context,
+    required GlobalKey key,
+    required String fileName,
+    required int option,
+  }) async {
+    await captureFullScrollView(
+      context: context,
+      key: key,
+      fileName: fileName,
+    ).then((String filePath) async {
       if (option == RECEIPT_DOWNLOAD_OPTION.DOWNLOAD.index) {
         // await saveImage(filePath: filePath);
       } else if (option == RECEIPT_DOWNLOAD_OPTION.SHARE.index) {
@@ -60,18 +65,23 @@ class ImageService {
         key.currentContext?.findRenderObject() as RenderRepaintBoundary;
 
     final ui.Image image = await boundary.toImage(pixelRatio: pixelRatio);
-    final ByteData? byteData =
-        await image.toByteData(format: ui.ImageByteFormat.png);
+    final ByteData? byteData = await image.toByteData(
+      format: ui.ImageByteFormat.png,
+    );
 
     if (byteData != null) {
       File file = await createFile(
-          fileName: fileName, imageBytes: byteData.buffer.asUint8List());
+        fileName: fileName,
+        imageBytes: byteData.buffer.asUint8List(),
+      );
 
       return file.path;
     }
 
     showSnackBar(
-        message: 'failed_to_capture_image'.tr, type: SnackbarType.Failed.index);
+      message: 'failed_to_capture_image'.tr,
+      type: SnackbarType.Failed.index,
+    );
 
     return "";
   }
@@ -163,11 +173,12 @@ class ImageService {
     // await Future.delayed(Duration(milliseconds: 100));
 
     // Calculate the total height of the scrollable content
-    double totalHeight = scrollController.position.maxScrollExtent +
+    double totalHeight =
+        scrollController.position.maxScrollExtent +
         scrollController.position.viewportDimension;
 
     // Capture the widget offscreen
-    final Uint8List? imageBytes = await screenshotController.captureFromWidget(
+    final Uint8List imageBytes = await screenshotController.captureFromWidget(
       widget,
       context: context,
       pixelRatio: pixelRatio,
@@ -175,41 +186,42 @@ class ImageService {
     );
 
     // if image capture successfully
-    if (imageBytes != null) {
-      final File file =
-          await createFile(fileName: fileName, imageBytes: imageBytes);
+    final File file = await createFile(
+      fileName: fileName,
+      imageBytes: imageBytes,
+    );
 
-      // If file created successfully
-      if (await file.exists()) {
-        if (option == RECEIPT_DOWNLOAD_OPTION.DOWNLOAD.index) {
-          try {
-            // Save Image
-            await Gal.putImage(file.path,
-                album: AppConstants.RECEIPT_IMAGE_ALBUM_NAME);
+    // If file created successfully
+    if (await file.exists()) {
+      if (option == RECEIPT_DOWNLOAD_OPTION.DOWNLOAD.index) {
+        try {
+          // Save Image
+          await Gal.putImage(
+            file.path,
+            album: AppConstants.RECEIPT_IMAGE_ALBUM_NAME,
+          );
 
-            // Open Image
-            await openFile(file: file);
+          // Open Image
+          await openFile(file: file);
 
-            // Force media scan to show the image in the gallery
-            await scanFile(file.uri.toString());
-          } on GalException catch (e) {
-            showSnackBar(
-                message: e.type.message, type: SnackbarType.Failed.index);
-          }
-        } else if (option == RECEIPT_DOWNLOAD_OPTION.SHARE.index) {
-          await shareFile(file: file);
+          // Force media scan to show the image in the gallery
+          await scanFile(file.uri.toString());
+        } on GalException catch (e) {
+          showSnackBar(
+            message: e.type.message,
+            type: SnackbarType.Failed.index,
+          );
         }
-      } else {
-        showSnackBar(
-            message: 'failed_to_create_file'.tr,
-            type: SnackbarType.Failed.index);
+      } else if (option == RECEIPT_DOWNLOAD_OPTION.SHARE.index) {
+        await shareFile(file: file, text: fileName, title: 'share_text'.tr);
       }
     } else {
       showSnackBar(
-          message: 'failed_to_capture_image'.tr,
-          type: SnackbarType.Failed.index);
+        message: 'failed_to_create_file'.tr,
+        type: SnackbarType.Failed.index,
+      );
     }
-  }
+    }
 
   /// Capture Widget using Screenshot Package and then generate an image from that widget.
   ///
@@ -267,14 +279,14 @@ class ImageService {
   // }
 
   /// Create a file as per fileName and image bytes.
-  static Future<File> createFile(
-      {required String fileName,
-      required Uint8List imageBytes,
-      String extension = '.jpg'}) async {
+  static Future<File> createFile({
+    required String fileName,
+    required Uint8List imageBytes,
+    String extension = '.jpg',
+  }) async {
     final String directory = (await getApplicationDocumentsDirectory()).path;
-    final String filePath = '$directory/$fileName' +
-        '_${DateTime.now().microsecondsSinceEpoch.toString()}' +
-        extension;
+    final String filePath =
+        '$directory/$fileName + "_" + ${DateTime.now().microsecondsSinceEpoch.toString()}$extension';
     final File file = File(filePath);
 
     await file.writeAsBytes(imageBytes);
@@ -358,13 +370,26 @@ class ImageService {
   /// Share generated image.
   ///
   /// Delete the file after share.
-  static Future<void> shareFile({required File file}) async {
-    await Share.shareXFiles([XFile(file.path)])
+  static Future<void> shareFile({
+    required File file,
+    String text = '',
+    String title = '',
+  }) async {
+
+    await SharePlus.instance
+        .share(
+          ShareParams(
+            files: [XFile(file.path)],
+            text: text,
+            title: title,
+            previewThumbnail: XFile(file.path),
+          ),
+        )
         .then((ShareResult result) async {
-      if (result.status == ShareResultStatus.success) {
-        await file.delete();
-      }
-    });
+          if (result.status == ShareResultStatus.success) {
+            await file.delete();
+          }
+        });
   }
 
   /// Sometimes, the media scanner does not pick up new files immediately.
@@ -376,16 +401,19 @@ class ImageService {
       '-a',
       'android.intent.action.MEDIA_SCANNER_SCAN_FILE',
       '-d',
-      fileUri
+      fileUri,
     ]);
   }
 
-  static const _channel =
-      MethodChannel('com.trustandpay.agentapp/image_service');
+  static const _channel = MethodChannel(
+    '${AppConstants.APP_PACKAGE_NAME}/image_service',
+  );
 
   // Method to save the image using Method Channel
   static Future<String?> saveImageMethodChannel(
-      Uint8List bytes, String fileName) async {
+    Uint8List bytes,
+    String fileName,
+  ) async {
     try {
       final String? imagePath = await _channel.invokeMethod('saveImage', {
         'imageBytes': bytes,
@@ -435,8 +463,9 @@ class ImageService {
   /// Get File Path from Uri using Method Channel
   static Future<String?> getFilePathFromUri(String contentUri) async {
     try {
-      final String? filePath =
-          await _channel.invokeMethod('getFilePath', {'uri': contentUri});
+      final String? filePath = await _channel.invokeMethod('getFilePath', {
+        'uri': contentUri,
+      });
       return filePath;
     } on PlatformException catch (e) {
       print('Failed to get file path: ${e.message}');

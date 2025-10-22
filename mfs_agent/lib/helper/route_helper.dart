@@ -1,84 +1,83 @@
-import 'package:agentapp/binding/army_recrt_fees_binding.dart';
-import 'package:agentapp/binding/token_history_binding.dart';
-import 'package:agentapp/binding/utility_bill_binding.dart';
-import 'package:agentapp/view/screens/about/about_screen.dart';
-import 'package:agentapp/view/screens/about/about_web_view_screen.dart';
-import 'package:agentapp/view/screens/auth/pin_input_screen.dart';
-import 'package:agentapp/view/screens/auth/registration/reg_circular_success_screen.dart';
-import 'package:agentapp/view/screens/auth/registration/reg_document_camera_screen.dart';
-import 'package:agentapp/view/screens/auth/registration/reg_document_photo_selection_screen.dart';
-import 'package:agentapp/view/screens/auth/registration/reg_document_preview_screen.dart';
-import 'package:agentapp/view/screens/auth/registration/reg_image_preview_screen.dart';
-import 'package:agentapp/view/screens/auth/registration/reg_nid_camera_screen.dart';
-import 'package:agentapp/view/screens/auth/registration/reg_nid_info_screen.dart';
-import 'package:agentapp/view/screens/auth/registration/reg_nid_instructions.dart';
-import 'package:agentapp/view/screens/auth/registration/reg_other_info_screen.dart';
-import 'package:agentapp/view/screens/auth/registration/reg_pin_input_screen.dart';
-import 'package:agentapp/view/screens/auth/registration/reg_second_step_start_screen.dart';
-import 'package:agentapp/view/screens/auth/registration/reg_selfie_camera_screen.dart';
-import 'package:agentapp/view/screens/auth/registration/reg_selfie_instruction_screen.dart';
-import 'package:agentapp/view/screens/auth/registration/reg_shop_camera_screen.dart';
-import 'package:agentapp/view/screens/auth/registration/registration_complete_screen.dart';
-import 'package:agentapp/view/screens/auth/registration/technical_error_screen.dart';
-import 'package:agentapp/view/screens/auth/sign-in/sign_in_screen.dart';
-import 'package:agentapp/view/screens/auth/usercheck/otp_input_screen.dart';
-import 'package:agentapp/view/screens/auth/usercheck/terms_conditions_screen.dart';
-import 'package:agentapp/view/screens/auth/usercheck/user_on_boarding_screen.dart';
-import 'package:agentapp/view/screens/auth/usercheck/user_status_mobile_number_input_screen.dart';
-import 'package:agentapp/view/screens/customer_registration/customer_reg_image_preview_screen.dart';
-import 'package:agentapp/view/screens/customer_registration/customer_reg_mobile_number_input_screen.dart';
-import 'package:agentapp/view/screens/customer_registration/customer_reg_nid_camera_screen.dart';
-import 'package:agentapp/view/screens/customer_registration/customer_reg_nid_info_screen.dart';
-import 'package:agentapp/view/screens/customer_registration/customer_reg_other_info_screen.dart';
-import 'package:agentapp/view/screens/customer_registration/customer_reg_otp_input_screen.dart';
-import 'package:agentapp/view/screens/customer_registration/customer_reg_photo_camera_screen.dart';
-import 'package:agentapp/view/screens/customer_registration/customer_reg_photo_instruction_screen.dart';
-import 'package:agentapp/view/screens/customer_registration/customer_reg_second_step_complete_screen.dart';
-import 'package:agentapp/view/screens/customer_registration/customer_reg_terms_conditions_screen.dart';
-import 'package:agentapp/view/screens/dashboard/dashboard_screen.dart';
-import 'package:agentapp/view/screens/home/notification.dart';
-import 'package:agentapp/view/screens/home/qrcode_screen.dart';
-import 'package:agentapp/view/screens/home/receipt_details_screen.dart';
-import 'package:agentapp/view/screens/pin_change/pin_change_screen.dart';
-import 'package:agentapp/view/screens/registration/forget_pin.dart';
-import 'package:agentapp/view/screens/registration/info_extract.dart';
-import 'package:agentapp/view/screens/registration/nid_info_complete.dart';
-import 'package:agentapp/view/screens/registration/shop_image.dart';
-import 'package:agentapp/view/screens/splash/splash_screen.dart';
-import 'package:agentapp/view/screens/tap_limit/tap_limit_screen.dart';
-import 'package:agentapp/view/screens/token_history/token_input_screen.dart';
-import 'package:agentapp/view/screens/token_history/token_list_screen.dart';
-import 'package:agentapp/view/screens/token_history/token_service_list_screen.dart';
-import 'package:agentapp/view/screens/transactions/army_recruitment_fees/army_recrt_fees_list_screen.dart';
-import 'package:agentapp/view/screens/transactions/billpay_main_screen.dart';
-import 'package:agentapp/view/screens/transactions/utility_bills/ub_confirm_screen.dart';
-import 'package:agentapp/view/screens/transactions/utility_bills/ub_dynamic_input_screen.dart';
-import 'package:agentapp/view/screens/transactions/utility_bills/ub_input_amounts_screen.dart';
-import 'package:agentapp/view/screens/transactions/utility_bills/ub_list_screen.dart';
-import 'package:agentapp/view/screens/transactions/utility_bills/ub_submit_screen.dart';
-import 'package:agentapp/view/screens/transactions/fees_main_screen.dart';
-import 'package:agentapp/view/screens/transactions/reb_prepaid_receipt.dart';
-import 'package:agentapp/view/screens/transactions/reb_prepaid_screen.dart';
-import 'package:agentapp/view/screens/transactions/sub_utilities_screen.dart';
-import 'package:agentapp/view/screens/transactions/trns_amount_input_screen.dart';
-import 'package:agentapp/view/screens/transactions/trns_b2b_types_screen.dart';
-import 'package:agentapp/view/screens/transactions/trns_companies.dart';
-import 'package:agentapp/view/screens/transactions/trns_company_terms.dart';
-import 'package:agentapp/view/screens/transactions/trns_info_confirm_screen.dart';
-import 'package:agentapp/view/screens/transactions/trns_info_input_screen.dart';
-import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute_config_data_screen.dart';
-import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute_confirm_screen.dart';
-import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute_dynamic_input_screen.dart';
-import 'package:agentapp/view/screens/transactions/trns_institute/trns_institute_list_screen.dart';
-import 'package:agentapp/view/screens/transactions/trns_otp_confirmation_screen.dart';
-import 'package:agentapp/view/screens/transactions/trns_submit_screen.dart';
-import 'package:agentapp/view/screens/transactions/trns_waadaa_insure_screen.dart';
-import 'package:agentapp/view/screens/transactions/trns_waadaa_insure_web_view_screen.dart';
 import 'package:get/get.dart';
 
+import '../binding/army_recrt_fees_binding.dart';
+import '../binding/token_history_binding.dart';
+import '../binding/utility_bill_binding.dart';
+import '../view/screens/about/about_screen.dart';
+import '../view/screens/about/about_web_view_screen.dart';
+import '../view/screens/auth/pin_input_screen.dart';
+import '../view/screens/auth/registration/reg_circular_success_screen.dart';
+import '../view/screens/auth/registration/reg_document_camera_screen.dart';
+import '../view/screens/auth/registration/reg_document_photo_selection_screen.dart';
+import '../view/screens/auth/registration/reg_document_preview_screen.dart';
+import '../view/screens/auth/registration/reg_image_preview_screen.dart';
+import '../view/screens/auth/registration/reg_nid_camera_screen.dart';
+import '../view/screens/auth/registration/reg_nid_info_screen.dart';
+import '../view/screens/auth/registration/reg_nid_instructions.dart';
+import '../view/screens/auth/registration/reg_other_info_screen.dart';
+import '../view/screens/auth/registration/reg_pin_input_screen.dart';
+import '../view/screens/auth/registration/reg_second_step_start_screen.dart';
+import '../view/screens/auth/registration/reg_selfie_camera_screen.dart';
+import '../view/screens/auth/registration/reg_selfie_instruction_screen.dart';
+import '../view/screens/auth/registration/reg_shop_camera_screen.dart';
+import '../view/screens/auth/registration/registration_complete_screen.dart';
+import '../view/screens/auth/registration/technical_error_screen.dart';
+import '../view/screens/auth/sign-in/sign_in_screen.dart';
+import '../view/screens/auth/usercheck/otp_input_screen.dart';
+import '../view/screens/auth/usercheck/terms_conditions_screen.dart';
+import '../view/screens/auth/usercheck/user_on_boarding_screen.dart';
+import '../view/screens/auth/usercheck/user_status_mobile_number_input_screen.dart';
+import '../view/screens/customer_registration/customer_reg_image_preview_screen.dart';
+import '../view/screens/customer_registration/customer_reg_mobile_number_input_screen.dart';
+import '../view/screens/customer_registration/customer_reg_nid_camera_screen.dart';
+import '../view/screens/customer_registration/customer_reg_nid_info_screen.dart';
+import '../view/screens/customer_registration/customer_reg_other_info_screen.dart';
+import '../view/screens/customer_registration/customer_reg_otp_input_screen.dart';
+import '../view/screens/customer_registration/customer_reg_photo_camera_screen.dart';
+import '../view/screens/customer_registration/customer_reg_photo_instruction_screen.dart';
+import '../view/screens/customer_registration/customer_reg_second_step_complete_screen.dart';
+import '../view/screens/customer_registration/customer_reg_terms_conditions_screen.dart';
+import '../view/screens/dashboard/dashboard_screen.dart';
+import '../view/screens/home/notification.dart';
+import '../view/screens/home/qrcode_screen.dart';
+import '../view/screens/home/receipt_details_screen.dart';
+import '../view/screens/pin_change/pin_change_screen.dart';
+import '../view/screens/registration/forget_pin.dart';
+import '../view/screens/registration/nid_info_complete.dart';
+import '../view/screens/registration/shop_image.dart';
+import '../view/screens/splash/splash_screen.dart';
+import '../view/screens/tap_limit/tap_limit_screen.dart';
+import '../view/screens/token_history/token_input_screen.dart';
+import '../view/screens/token_history/token_list_screen.dart';
+import '../view/screens/token_history/token_service_list_screen.dart';
 import '../view/screens/transactions/army_recruitment_fees/army_recrt_fees_confirm_screen.dart';
 import '../view/screens/transactions/army_recruitment_fees/army_recrt_fees_input_screen.dart';
+import '../view/screens/transactions/army_recruitment_fees/army_recrt_fees_list_screen.dart';
 import '../view/screens/transactions/army_recruitment_fees/army_recrt_fees_submit_screen.dart';
+import '../view/screens/transactions/billpay_main_screen.dart';
+import '../view/screens/transactions/fees_main_screen.dart';
+import '../view/screens/transactions/reb_prepaid_receipt.dart';
+import '../view/screens/transactions/reb_prepaid_screen.dart';
+import '../view/screens/transactions/sub_utilities_screen.dart';
+import '../view/screens/transactions/trns_amount_input_screen.dart';
+import '../view/screens/transactions/trns_b2b_types_screen.dart';
+import '../view/screens/transactions/trns_companies.dart';
+import '../view/screens/transactions/trns_company_terms.dart';
+import '../view/screens/transactions/trns_info_confirm_screen.dart';
+import '../view/screens/transactions/trns_info_input_screen.dart';
+import '../view/screens/transactions/trns_institute/trns_institute_config_data_screen.dart';
+import '../view/screens/transactions/trns_institute/trns_institute_confirm_screen.dart';
+import '../view/screens/transactions/trns_institute/trns_institute_dynamic_input_screen.dart';
+import '../view/screens/transactions/trns_institute/trns_institute_list_screen.dart';
+import '../view/screens/transactions/trns_otp_confirmation_screen.dart';
+import '../view/screens/transactions/trns_submit_screen.dart';
+import '../view/screens/transactions/trns_waadaa_insure_screen.dart';
+import '../view/screens/transactions/trns_waadaa_insure_web_view_screen.dart';
+import '../view/screens/transactions/utility_bills/ub_confirm_screen.dart';
+import '../view/screens/transactions/utility_bills/ub_dynamic_input_screen.dart';
+import '../view/screens/transactions/utility_bills/ub_input_amounts_screen.dart';
+import '../view/screens/transactions/utility_bills/ub_list_screen.dart';
+import '../view/screens/transactions/utility_bills/ub_submit_screen.dart';
 
 class RouteHelper {
   static const String _initial = '/';
@@ -119,7 +118,6 @@ class RouteHelper {
   static const String _otherInformation = '/other-information';
   static const String _regDocumentPhotoSelection = '/document-photo-selection';
   static const String _showImage = '/show-image';
-  static const String _infoExtract = '/info-extract';
   static const String _qrCode = '/qr-code';
 
   //static const String _qrCodeReader = '/qr-code-reader';
@@ -195,10 +193,10 @@ class RouteHelper {
   static String getTokenServiceListRoute() => _tokenServiceList;
 
   static const String _tokenInputScreen = '/token-input-screen';
-  static String getTokenInputScreenRoute() => '$_tokenInputScreen';
+  static String getTokenInputScreenRoute() => _tokenInputScreen;
 
   static const String _tokenListScreen = '/token-list-screen';
-  static String getTokenListScreenRoute() => '$_tokenListScreen';
+  static String getTokenListScreenRoute() => _tokenListScreen;
   // _____ Token History: End _____
 
   // Army Recruitment Fees: Start
@@ -206,67 +204,66 @@ class RouteHelper {
       '/army-recruitment-fees-list-screen';
 
   static String getArmyRecruitmentFeesListScreenRoute() =>
-      '$_armyRecruitmentFeesListScreen';
+      _armyRecruitmentFeesListScreen;
 
   static const String _armyRecruitmentFeesInputScreen =
       '/army-recruitment-fees-input-screen';
 
   static String getArmyRecruitmentFeesInputScreenRoute() =>
-      '$_armyRecruitmentFeesInputScreen';
+      _armyRecruitmentFeesInputScreen;
 
   static const String _armyRecruitmentFeesConfigScreen =
       '/army-recruitment-fees-config-screen';
 
   static String getArmyRecruitmentFeesConfigScreenRoute() =>
-      '$_armyRecruitmentFeesConfigScreen';
+      _armyRecruitmentFeesConfigScreen;
 
   static const String _armyRecruitmentFeesSubmitScreen =
       '/army-recruitment-fees-submit-screen';
 
   static String getArmyRecruitmentFeesSubmitScreenRoute() =>
-      '$_armyRecruitmentFeesSubmitScreen';
+      _armyRecruitmentFeesSubmitScreen;
   // Army Recruitment Fees: End
 
   static const String _receiptDetails = '/receipt_details';
 
   static String getReceiptDetailsRoute() => _receiptDetails;
 
-  static String getInitialRoute() => '$_initial';
+  static String getInitialRoute() => _initial;
 
-  static String getSplashRoute() => '$_splash';
+  static String getSplashRoute() => _splash;
 
   static String getSignInRoute(String? userMobileNumber) =>
       '$_signIn?mobile=$userMobileNumber';
 
-  static String getDashboardRoute() => '$_dashboard';
+  static String getDashboardRoute() => _dashboard;
 
   static String getUserMobileNumberInputRoute() =>
-      '$_userStatusMobileNumberInput';
+      _userStatusMobileNumberInput;
 
   static String getOtpInputRoute() {
-    return '$_otpInput';
+    return _otpInput;
   }
 
-  static String getPinInputRoute() => '$_pinInput';
+  static String getPinInputRoute() => _pinInput;
 
-  static String getTermsConditionsRoute() => '$_termsConditions';
+  static String getTermsConditionsRoute() => _termsConditions;
 
-  static String getForgotPinRoute() => '$_forgotPin';
+  static String getForgotPinRoute() => _forgotPin;
 
-  static String getPinChange() => '$_pinChange';
+  static String getPinChange() => _pinChange;
 
-  static String getTapLimit() => '$_tapLimit';
+  static String getTapLimit() => _tapLimit;
 
-  static String getAbout() => '$_about';
-  static String getAboutWebView() => '$_aboutWebView';
-
-  static String getPinInputForRegRoute() => '$_pinInputForRegistration';
+  static String getAbout() => _about;
+  static String getAboutWebView() => _aboutWebView;
+  static String getPinInputForRegRoute() => '_pinInputForRegistration';
 
   static String getRegSuccessScreenRoute(String message, String buttonTitle,
           String fromPage, String userPin) =>
       '$_regSuccessScreen?message=$message&buttonTitle=$buttonTitle&fromPage=$fromPage&userPin=$userPin';
 
-  static String getRegSecondStepStartScreen() => '$_registrationStart';
+  static String getRegSecondStepStartScreen() => '_registrationStart';
 
   static String getRegNidCameraRoute(String? imageType) =>
       '$_registrationNidCamera?imageType=$imageType';
@@ -280,45 +277,43 @@ class RouteHelper {
   static String getRegDocumentPreviewRoute(String? imageType) =>
       '$_regDocumentCameraPreview?imageType=$imageType';
 
-  static String getRegSelfieCaptureRoute() => '$_regSelfieCapture';
+  static String getRegSelfieCaptureRoute() => _regSelfieCapture;
 
-  static String getRegistrationNidPinRoute() => '$_registrationNidInstruction';
+  static String getRegistrationNidPinRoute() => _registrationNidInstruction;
 
   static String getTechnicalErrorRoute(
           String? message, String buttonTitle, String fromPage) =>
       '$_technicalError?message=$message&buttonTitle=$buttonTitle&fromPage=$fromPage';
 
-  static String getNidInfoRoute() => '$_nidInfo';
+  static String getNidInfoRoute() => _nidInfo;
 
-  static String getSelfieInstructionRoute() => '$_regSelfieInstruction';
+  static String getSelfieInstructionRoute() => _regSelfieInstruction;
 
-  static String getNidInfoCompleteRoute() => '$_nidInfoComplete';
+  static String getNidInfoCompleteRoute() => _nidInfoComplete;
 
-  static String getRegistrationCompleteRoute() => '$_registrationComplete';
+  static String getRegistrationCompleteRoute() => _registrationComplete;
 
-  static String getOtherInformationRoute() => '$_otherInformation';
+  static String getOtherInformationRoute() => _otherInformation;
 
-  static String getRegShopCameraRoute() => '$_regShopCameraScreen';
+  static String getRegShopCameraRoute() => _regShopCameraScreen;
 
-  static String getOnBoardingRoute() => '$_onBoardingScreen';
+  static String getOnBoardingRoute() => _onBoardingScreen;
 
   static String getRegDocumentPhotoSelectionRoute(String imageType) =>
       '$_regDocumentPhotoSelection?imageType=$imageType';
 
-  static String getShowImageRoute() => '$_showImage';
-
-  static String getInfoExtractRoute() => '$_infoExtract';
+  static String getShowImageRoute() => _showImage;
 
   static String getQrCodeRoute(String businessName, String phoneNumber) =>
       '$_qrCode?businessName=$businessName&phoneNumber=$phoneNumber';
 
   //static String getQrReaderRoute() => '$_qrCodeReader';
 
-  static String getNotificationRoute() => '$_notification';
+  static String getNotificationRoute() => _notification;
 
-  static String getBillpayMainScreeenRoute() => '$_billpayMainScreeen';
+  static String getBillpayMainScreeenRoute() => _billpayMainScreeen;
 
-  static String getfeesMainScreeenRoute() => '$_feesMainScreeen';
+  static String getfeesMainScreeenRoute() => _feesMainScreeen;
 
   static String getTrnsInfoInputScreen(int trnsType) =>
       '$_trnsInfoInputScreen?trnsType=$trnsType';
@@ -341,19 +336,19 @@ class RouteHelper {
   static String getSubUtilitiesScreen(int? categoryID) =>
       '$_subUtilitiesScreen?categoryID=$categoryID';
 
-  static String getB2bTypesScreen() => '$_b2bTypesScreen';
+  static String getB2bTypesScreen() => _b2bTypesScreen;
 
   static String getTrnsSubmitScreen(int trnsType) =>
       '$_trnsSubmitScreen?trnsType=$trnsType';
 
   static String getCustomerRegMobileNumberRoute() =>
-      '$_customerRegMobileNumberInput';
+      _customerRegMobileNumberInput;
 
-  static String getCustomerRegOtpInputRoute() => '$_customerRegOtpInput';
+  static String getCustomerRegOtpInputRoute() => _customerRegOtpInput;
 
-  static String getCustomerRegTermsRoute() => '$_customerRegTerms';
+  static String getCustomerRegTermsRoute() => _customerRegTerms;
 
-  static String getCustomerRegOtherInfoRoute() => '$_customerRegOtherInfo';
+  static String getCustomerRegOtherInfoRoute() => _customerRegOtherInfo;
 
   static String getCustomerRegNidCameraRoute(String imageType) =>
       '$_customerRegNidCamera?imageType=$imageType';
@@ -361,15 +356,15 @@ class RouteHelper {
   static String getCustomerRegImagePreviewRoute(String? imageType) =>
       '$_customerRegImagePreview?imageType=$imageType';
 
-  static String getCustomerRegNidInfoRoute() => '$_customerRegNidInfo';
+  static String getCustomerRegNidInfoRoute() => _customerRegNidInfo;
 
   static String getCustomerRegPhotoInstructionRoute() =>
-      '$_customerRegPhotoInstruction';
+      _customerRegPhotoInstruction;
 
-  static String getCustomerRegPhotoCameraRoute() => '$_customerRegPhotoCamera';
+  static String getCustomerRegPhotoCameraRoute() => _customerRegPhotoCamera;
 
   static String getCustomerRegSecondStepCompleteRoute() =>
-      '$_customerRegSecondStepComplete';
+      _customerRegSecondStepComplete;
 
   static String getREBPrepaidRoute(int trnsType) =>
       '$_rebPrepaid?trnsType=$trnsType';
@@ -396,18 +391,18 @@ class RouteHelper {
 
   /// _____ Utility Bill Payment: Start _____
 
-  static String getTrnsUtilityBillListScreen() => "$_utilityBillListScreen";
+  static String getTrnsUtilityBillListScreen() => _utilityBillListScreen;
 
   static String getTrnsUtilityBillDynamicInputScreen() =>
-      "$_utilityBillDynamicInputScreen";
+      _utilityBillDynamicInputScreen;
 
   static String getTrnsUtilityBillConfirmScreen() =>
-      "$_utilityBillConfirmScreen";
+      _utilityBillConfirmScreen;
 
   static String getTrnsUtilityBillInputAmountsScreen() =>
-      "$_utilityBillInputAmountsScreen";
+      _utilityBillInputAmountsScreen;
 
-  static String getTrnsUtilityBillSubmitScreen() => "$_utilityBillSubmitScreen";
+  static String getTrnsUtilityBillSubmitScreen() => _utilityBillSubmitScreen;
 
   /// _____ Utility Bill Payment: End _____
 
@@ -542,10 +537,6 @@ class RouteHelper {
     GetPage(
       name: _showImage,
       page: () => ShopImage(),
-    ),
-    GetPage(
-      name: _infoExtract,
-      page: () => InfoExtract(),
     ),
     GetPage(
       name: _qrCode,

@@ -24,46 +24,49 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
   FeesAndChargesModel feesAndCharges = new FeesAndChargesModel();
 
   List<Widget> companyHeaderInfo(TrnsController controller) => [
-        Text(
-          "to".tr + ': ',
-          style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-        ),
-        SpaceHorizontalMedium(),
-        Expanded(
-          child: Text(
-            controller.selectedCompany!.description!,
-            style: TextStyle(color: SubTextColor),
-          ),
-        ),
-        SpaceHorizontalMedium(),
-        Container(
-            child: CachedNetworkImage(
-          imageUrl: controller.selectedCompany!.iconSource!,
-          height: 40,
-          width: 40,
-          fit: BoxFit.contain,
-          placeholder: (context, url) => CircularProgressIndicator(),
-          errorWidget: (context, url, error) =>
-              Image.asset(ImageConstants.TAP_LOGO, fit: BoxFit.contain),
-        )
-            // Image.network(controller.selectedCompany!.iconSource!,
-            //     height: 40, width: 40, fit: BoxFit.contain),
-            ),
-      ];
+    Text(
+      "to".tr + ': ',
+      style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+    ),
+    SpaceHorizontalMedium(),
+    Expanded(
+      child: Text(
+        controller.selectedCompany!.description!,
+        style: TextStyle(color: SubTextColor),
+      ),
+    ),
+    SpaceHorizontalMedium(),
+    Container(
+      child: CachedNetworkImage(
+        imageUrl: controller.selectedCompany!.iconSource!,
+        height: 40,
+        width: 40,
+        fit: BoxFit.contain,
+        placeholder: (context, url) => CircularProgressIndicator(),
+        errorWidget: (context, url, error) =>
+            Image.asset(ImageConstants.TAP_LOGO, fit: BoxFit.contain),
+      ),
+      // Image.network(controller.selectedCompany!.iconSource!,
+      //     height: 40, width: 40, fit: BoxFit.contain),
+    ),
+  ];
   List<Widget> nidHeaderInfo() => [
-        Text(
-          "nid_fees".tr,
-          style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
-        ),
-        Container(
-            child: SvgPicture.asset(
-          ImageConstants.nidSvg,
-          height: 23,
-          fit: BoxFit.fitHeight,
-          color: PrimaryColor,
-        )),
-      ];
+    Text(
+      "nid_fees".tr,
+      style: TextStyle(
+        fontSize: Dimensions.FONT_SIZE_DEFAULT,
+        color: SubTextColor,
+      ),
+    ),
+    Container(
+      child: SvgPicture.asset(
+        ImageConstants.nidSvg,
+        height: 23,
+        fit: BoxFit.fitHeight,
+        color: PrimaryColor,
+      ),
+    ),
+  ];
 
   Widget getHeaderInfo(controller) {
     List<Widget> contents = [SizedBox.shrink()];
@@ -105,9 +108,10 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     }
 
     return Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: contents);
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: contents,
+    );
   }
 
   Widget InstitutionSummaryInfo(TrnsController controller) {
@@ -143,7 +147,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                         ' : ${controller.noOfMonths.toString()}',
                     style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                   ),
-                ]
+                ],
               ],
             ),
           ),
@@ -156,13 +160,19 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               text: TextSpan(
                 children: <TextSpan>[
                   TextSpan(
-                      text: "${'bill_status'.tr}: ",
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: Colors.black)),
+                    text: "${'bill_status'.tr}: ",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
                   TextSpan(
-                      text: 'Unpaid',
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: ErrorColor)),
+                    text: 'Unpaid',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: ErrorColor,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -170,13 +180,19 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               text: TextSpan(
                 children: <TextSpan>[
                   TextSpan(
-                      text: "${'due_amount'.tr}: ",
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: Colors.black)),
+                    text: "${'due_amount'.tr}: ",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
                   TextSpan(
-                      text: "৳ ${controller.amountTextController.text}",
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: ErrorColor)),
+                    text: "৳ ${controller.amountTextController.text}",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: ErrorColor,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -191,7 +207,8 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     return payload
         .where((item) => item.key != "hasCustomAmount")
         .map<Widget>(
-            (item) => billingInfoList(key: item.label!, value: item.value!))
+          (item) => billingInfoList(key: item.label!, value: item.value!),
+        )
         .toList();
   }
 
@@ -207,7 +224,8 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: generateDynamicWidgets(
-                  controller.institutePreviewPaymentModel!.payload!),
+                controller.institutePreviewPaymentModel!.payload!,
+              ),
               // Generate from here
             ),
           ),
@@ -224,13 +242,19 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                 text: TextSpan(
                   children: <TextSpan>[
                     TextSpan(
-                        text: "${'bill_status'.tr}: ",
-                        style: TextStyle(
-                            fontWeight: FontWeight.bold, color: Colors.black)),
+                      text: "${'bill_status'.tr}: ",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black,
+                      ),
+                    ),
                     TextSpan(
-                        text: 'Unpaid',
-                        style: TextStyle(
-                            fontWeight: FontWeight.bold, color: ErrorColor)),
+                      text: 'Unpaid',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: ErrorColor,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -238,20 +262,26 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                 text: TextSpan(
                   children: <TextSpan>[
                     TextSpan(
-                        text: "${'due_amount'.tr}: ",
-                        style: TextStyle(
-                            fontWeight: FontWeight.bold, color: Colors.black)),
+                      text: "${'due_amount'.tr}: ",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black,
+                      ),
+                    ),
                     TextSpan(
-                        text:
-                            "৳ ${controller.institutePreviewPaymentModel!.billAmount!}",
-                        style: TextStyle(
-                            fontWeight: FontWeight.bold, color: ErrorColor)),
+                      text:
+                          "৳ ${controller.institutePreviewPaymentModel!.billAmount!}",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: ErrorColor,
+                      ),
+                    ),
                   ],
                 ),
               ),
             ],
           ),
-        ]
+        ],
       ],
     );
   }
@@ -285,11 +315,11 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                       ": ${controller.locationCodeController.text}",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
+
                 // Text(
                 //   "bill_month".tr + ": ${billingDate}",
                 //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 // ),
-
                 Text(
                   "bill_month".tr + ": $billingMonth",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
@@ -315,13 +345,19 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               text: TextSpan(
                 children: <TextSpan>[
                   TextSpan(
-                      text: "${'bill_status'.tr}: ",
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: Colors.black)),
+                    text: "${'bill_status'.tr}: ",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
                   TextSpan(
-                      text: 'Unpaid',
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: ErrorColor)),
+                    text: 'Unpaid',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: ErrorColor,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -329,13 +365,19 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               text: TextSpan(
                 children: <TextSpan>[
                   TextSpan(
-                      text: "${'due_amount_2'.tr}: ",
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: Colors.black)),
+                    text: "${'due_amount_2'.tr}: ",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
                   TextSpan(
-                      text: "৳ ${controller.amountTextController.text}",
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: ErrorColor)),
+                    text: "৳ ${controller.amountTextController.text}",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: ErrorColor,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -382,7 +424,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               ],
             ),
           ),
-        )
+        ),
       ],
     );
   }
@@ -404,15 +446,16 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                 Text(
                   "Breakup for Tk ${controller.amountTextController.text ?? ""}",
                   style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_SMALL,
-                      color: PrimaryColor),
+                    fontSize: Dimensions.FONT_SIZE_SMALL,
+                    color: PrimaryColor,
+                  ),
                 ),
                 ...parts.map(
                   (e) => Text(
                     e.trim(),
                     style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                   ),
-                )
+                ),
               ],
             ),
           ),
@@ -471,13 +514,19 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               text: TextSpan(
                 children: <TextSpan>[
                   TextSpan(
-                      text: "${'bill_status'.tr}: ",
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: Colors.black)),
+                    text: "${'bill_status'.tr}: ",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
                   TextSpan(
-                      text: 'Unpaid',
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: ErrorColor)),
+                    text: 'Unpaid',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: ErrorColor,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -485,13 +534,19 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               text: TextSpan(
                 children: <TextSpan>[
                   TextSpan(
-                      text: "${'due_amount'.tr}: ",
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: Colors.black)),
+                    text: "${'due_amount'.tr}: ",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
                   TextSpan(
-                      text: "৳ ${controller.amountTextController.text}",
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: ErrorColor)),
+                    text: "৳ ${controller.amountTextController.text}",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: ErrorColor,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -631,10 +686,11 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
                 Expanded(
-                    child: Text(
-                  value,
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                ))
+                  child: Text(
+                    value,
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
+                ),
               ],
             ),
           ),
@@ -647,18 +703,24 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
   List<Widget> KGDCLSummary(TrnsController controller) {
     return [
       billingInfoList(
-          key: "account_number".tr,
-          value: controller.customerNumberController.text),
+        key: "account_number".tr,
+        value: controller.customerNumberController.text,
+      ),
       billingInfoList(
-          key: "mobile_number".tr,
-          value: controller.ekPayMobileNumberController.text),
+        key: "mobile_number".tr,
+        value: controller.ekPayMobileNumberController.text,
+      ),
       if (controller.customerName != null && controller.customerName != '')
         billingInfoList(
-            key: "customer_name".tr, value: controller.customerName!),
+          key: "customer_name".tr,
+          value: controller.customerName!,
+        ),
       if (controller.ekPayDueDate != null && controller.ekPayDueDate != '')
         billingInfoList(key: "due_date".tr, value: controller.ekPayDueDate!),
       billingInfoList(
-          key: "total".tr, value: controller.amountTextController.text),
+        key: "total".tr,
+        value: controller.amountTextController.text,
+      ),
     ];
   }
 
@@ -750,7 +812,7 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                   ...PASGESummary(controller)
                 else if (int.parse(Get.parameters['trnsType']!) ==
                     TrnsType.LNTXE.index)
-                  ...LNTXESummary(controller)
+                  ...LNTXESummary(controller),
               ],
             ),
           ),
@@ -763,11 +825,16 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               text: TextSpan(
                 children: <TextSpan>[
                   TextSpan(
-                      text: "${'bill_status'.tr}: ", style: RichTextNormaStyle),
+                    text: "${'bill_status'.tr}: ",
+                    style: RichTextNormaStyle,
+                  ),
                   TextSpan(
-                      text: 'Unpaid',
-                      style: TextStyle(
-                          fontWeight: FontWeight.w400, color: ErrorColor)),
+                    text: 'Unpaid',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w400,
+                      color: ErrorColor,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -775,11 +842,16 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               text: TextSpan(
                 children: <TextSpan>[
                   TextSpan(
-                      text: "${'due_amount'.tr}: ", style: RichTextNormaStyle),
+                    text: "${'due_amount'.tr}: ",
+                    style: RichTextNormaStyle,
+                  ),
                   TextSpan(
-                      text: "৳ ${controller.amountTextController.text}",
-                      style: TextStyle(
-                          fontWeight: FontWeight.w400, color: ErrorColor)),
+                    text: "৳ ${controller.amountTextController.text}",
+                    style: TextStyle(
+                      fontWeight: FontWeight.w400,
+                      color: ErrorColor,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -826,10 +898,14 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
   Widget REBPostPaidSummaryInfo(TrnsController controller) {
     // String billingDate =
     //     "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
-    String billingMonth =
-        controller.rebpostpaidfetchmodal!.date!.split("/").elementAt(1).trim();
-    String billingYear =
-        controller.rebpostpaidfetchmodal!.date!.split("/").last.trim();
+    String billingMonth = controller.rebpostpaidfetchmodal!.date!
+        .split("/")
+        .elementAt(1)
+        .trim();
+    String billingYear = controller.rebpostpaidfetchmodal!.date!
+        .split("/")
+        .last
+        .trim();
 
     return Column(
       children: [
@@ -870,13 +946,19 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               text: TextSpan(
                 children: <TextSpan>[
                   TextSpan(
-                      text: "${'bill_status'.tr}: ",
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: Colors.black)),
+                    text: "${'bill_status'.tr}: ",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
                   TextSpan(
-                      text: 'Unpaid',
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: ErrorColor)),
+                    text: 'Unpaid',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: ErrorColor,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -884,13 +966,19 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
               text: TextSpan(
                 children: <TextSpan>[
                   TextSpan(
-                      text: "${'due_amount_2'.tr}: ",
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: Colors.black)),
+                    text: "${'due_amount_2'.tr}: ",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
                   TextSpan(
-                      text: "৳ ${controller.rebpostpaidfetchmodal!.billAmount}",
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: ErrorColor)),
+                    text: "৳ ${controller.rebpostpaidfetchmodal!.billAmount}",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: ErrorColor,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -1005,32 +1093,42 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
     TrnsController controller = Get.find<TrnsController>();
     controller.isNextLoading = true;
     controller.update();
-    controller.fetchFeesAndCharges(code).then((response) {
-      controller.isNextLoading = false;
-      controller.update();
+    controller
+        .fetchFeesAndCharges(code)
+        .then((response) {
+          controller.isNextLoading = false;
+          controller.update();
 
-      if (response.statusCode == 200) {
-        feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
-        if (feesAndCharges.HasSufficientBalance!) {
-          Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-              int.parse(Get.parameters['trnsType']!)));
-        } else {
+          if (response.statusCode == 200) {
+            feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
+            if (feesAndCharges.HasSufficientBalance!) {
+              Get.toNamed(
+                RouteHelper.getTrnsSubmitScreen(
+                  int.parse(Get.parameters['trnsType']!),
+                ),
+              );
+            } else {
+              showSnackBar(
+                message: "insufficient_funds".tr,
+                type: SnackbarType.Failed.index,
+              );
+            }
+          } else if (response.statusCode != 406 && response.statusCode != 409) {
+            showSnackBar(
+              message: getResponseMessage(response),
+              type: SnackbarType.Failed.index,
+            );
+          }
+        })
+        .catchError((error) {
+          controller.isNextLoading = false;
+          controller.update();
           showSnackBar(
-              message: "insufficient_funds".tr,
-              type: SnackbarType.Failed.index);
-        }
-      } else if (response.statusCode != 406 && response.statusCode != 409) {
-        showSnackBar(
-            message: getResponseMessage(response),
-            type: SnackbarType.Failed.index);
-      }
-    }).catchError((error) {
-      controller.isNextLoading = false;
-      controller.update();
-      showSnackBar(
-          message: 'something_went_wrong'.tr, type: SnackbarType.Failed.index);
-      print(error);
-    });
+            message: 'something_went_wrong'.tr,
+            type: SnackbarType.Failed.index,
+          );
+          print(error);
+        });
   }
 
   Future<void> onNext() async {
@@ -1070,23 +1168,27 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
         (int.parse(Get.parameters['trnsType']!) == TrnsType.KGDCL.index) ||
         (int.parse(Get.parameters['trnsType']!) == TrnsType.PASGE.index) ||
         (int.parse(Get.parameters['trnsType']!) == TrnsType.LNTXE.index)) {
-      sufficientBalanceCheck(TrnsType
-          .values[int.parse(Get.parameters["trnsType"]!)]
-          .toString()
-          .split('.')
-          .last);
+      sufficientBalanceCheck(
+        TrnsType.values[int.parse(Get.parameters["trnsType"]!)]
+            .toString()
+            .split('.')
+            .last,
+      );
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.BPDBPR.index)) {
       // controller.getFeesAndCommision('BPDBPR', '8801622873320');
-      Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-          int.parse(Get.parameters['trnsType']!)));
+      Get.toNamed(
+        RouteHelper.getTrnsSubmitScreen(int.parse(Get.parameters['trnsType']!)),
+      );
     } else if (int.parse(Get.parameters['trnsType']!) ==
         TrnsType.Institution.index) {
       await controller.instituteFlowDirection(
-          code: controller.selectedCompany!.code);
+        code: controller.selectedCompany!.code,
+      );
     } else {
-      Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-          int.parse(Get.parameters['trnsType']!)));
+      Get.toNamed(
+        RouteHelper.getTrnsSubmitScreen(int.parse(Get.parameters['trnsType']!)),
+      );
     }
   }
 
@@ -1115,82 +1217,85 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     return SafeArea(
-        child: GetBuilder<TrnsController>(initState: (_) async {
-      TrnsController controller = Get.find<TrnsController>();
+      child: GetBuilder<TrnsController>(
+        initState: (_) async {
+          TrnsController controller = Get.find<TrnsController>();
 
-      controller.billBreakdown = '';
-      if (int.parse(Get.parameters['trnsType']!) ==
-          TrnsType.DESCOPrePaid.index) {
-        controller.isLoading = true;
+          controller.billBreakdown = '';
+          if (int.parse(Get.parameters['trnsType']!) ==
+              TrnsType.DESCOPrePaid.index) {
+            controller.isLoading = true;
 
-        controller.fetchDescoPrepaidConfirmationBreakdown();
-      } else if (int.parse(Get.parameters['trnsType']!) ==
-          TrnsType.NESCOPrepaid.index) {
-        controller.isLoading = true;
-        controller.fetchNescoPrepaidConfirmationBreakdown();
-      } else if (int.parse(Get.parameters['trnsType']!) ==
-          TrnsType.NIDFees.index) {
-        fetchNidCharges();
-      } else {
-        controller.isLoading = false;
-      }
-    }, builder: (controller) {
-      return Scaffold(
-        bottomNavigationBar: BottomWidget(
-          children: [
-            Padding(
-              padding: EdgeInsets.only(
-                  bottom: SizeConfig.screenHeight! * FooterTextPadding),
-              child: controller.isNextLoading
-                  ? Container(
-                      child: Center(
-                        child: CircularProgressIndicator(),
-                      ),
-                    )
-                  : FooterButton(
-                      title: setFooterButtonText(),
-                      onPress: controller.isLoading ? null : () => onNext()),
-            ),
-          ],
-        ),
-        appBar: CustomAppBar(
-            title: getTrnsAppBarTitle(
-                transactionType: int.parse(Get.parameters['trnsType']!),
-                overWriteTitle: controller.companyAppBarTitle())),
-        body: controller.isLoading
-            ? Container(
-                child: Center(
-                  child: CircularProgressIndicator(),
-                ),
-              )
-            : SingleChildScrollView(
-                child: Padding(
+            controller.fetchDescoPrepaidConfirmationBreakdown();
+          } else if (int.parse(Get.parameters['trnsType']!) ==
+              TrnsType.NESCOPrepaid.index) {
+            controller.isLoading = true;
+            controller.fetchNescoPrepaidConfirmationBreakdown();
+          } else if (int.parse(Get.parameters['trnsType']!) ==
+              TrnsType.NIDFees.index) {
+            fetchNidCharges();
+          } else {
+            controller.isLoading = false;
+          }
+        },
+        builder: (controller) {
+          return Scaffold(
+            bottomNavigationBar: BottomWidget(
+              children: [
+                Padding(
                   padding: EdgeInsets.only(
-                      left: AppLeftPadding, right: AppRightPadding, top: 30),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      getHeaderInfo(controller),
-                      SpaceVerticalMedium(),
-                      Text(
-                        getSummaryHeadText(),
-                        style: TextStyle(
-                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                            fontWeight: FontWeight.w400),
-                      ),
-                      SpaceVerticalMedium(),
-                      Container(
-                        height: .2,
-                        color: SubTextColor,
-                      ),
-                      SpaceVerticalMedium(),
-                      getSummaryInfo(controller)
-                    ],
+                    bottom: SizeConfig.screenHeight! * FooterTextPadding,
                   ),
+                  child: controller.isNextLoading
+                      ? Container(
+                          child: Center(child: CircularProgressIndicator()),
+                        )
+                      : FooterButton(
+                          title: setFooterButtonText(),
+                          onPress: controller.isLoading ? null : () => onNext(),
+                        ),
                 ),
+              ],
+            ),
+            appBar: CustomAppBar(
+              title: getTrnsAppBarTitle(
+                transactionType: int.parse(Get.parameters['trnsType']!),
+                overWriteTitle: controller.companyAppBarTitle(),
               ),
-      );
-    }));
+            ),
+            body: controller.isLoading
+                ? Container(child: Center(child: CircularProgressIndicator()))
+                : SingleChildScrollView(
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        left: AppLeftPadding,
+                        right: AppRightPadding,
+                        top: 30,
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          getHeaderInfo(controller),
+                          SpaceVerticalMedium(),
+                          Text(
+                            getSummaryHeadText(),
+                            style: TextStyle(
+                              fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                          SpaceVerticalMedium(),
+                          Container(height: .2, color: SubTextColor),
+                          SpaceVerticalMedium(),
+                          getSummaryInfo(controller),
+                        ],
+                      ),
+                    ),
+                  ),
+          );
+        },
+      ),
+    );
   }
 }

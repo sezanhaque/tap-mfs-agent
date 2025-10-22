@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:developer';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -13,8 +12,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:http/http.dart' as http;
-import 'package:path/path.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../helper/app_utlis.dart';
 
 class CustomerOnboardingRepo {
   final ApiClient apiClient;
@@ -33,28 +33,23 @@ class CustomerOnboardingRepo {
   }
 
   Future<Response> generateOtp(String deviceType, String phoneNumber) async {
-    return await apiClient.postData(
-      AppConstants.GENERATE_OTP_URI,
-      {
-        "serviceName": AppConstants.REGISTRATION_SERVICE_NAME,
-        "deviceType": deviceType,
-        "receiverInfo": phoneNumber,
-      },
-      headers: {},
-    );
+    return await apiClient.postData(AppConstants.GENERATE_OTP_URI, {
+      "serviceName": AppConstants.REGISTRATION_SERVICE_NAME,
+      "deviceType": deviceType,
+      "receiverInfo": phoneNumber,
+    }, headers: {});
   }
 
   Future<Response> validateOtp(
-      String otp, String? otpReferenceId, String phoneNumber) async {
-    return await apiClient.postData(
-      AppConstants.VALIDATE_OTP_URI,
-      {
-        "otp": otp,
-        "otpReferenceId": otpReferenceId,
-        "receiverInfo": phoneNumber
-      },
-      headers: {},
-    );
+    String otp,
+    String? otpReferenceId,
+    String phoneNumber,
+  ) async {
+    return await apiClient.postData(AppConstants.VALIDATE_OTP_URI, {
+      "otp": otp,
+      "otpReferenceId": otpReferenceId,
+      "receiverInfo": phoneNumber,
+    }, headers: {});
   }
 
   Future<Response> registerCustomerFirstStep(
@@ -86,10 +81,7 @@ class CustomerOnboardingRepo {
     return await apiClient.postData(
       AppConstants.CUSTOMER_REGISTRATION_URI,
       body,
-      headers: {
-        "Authorization": "Bearer $token",
-        'msisdn': agentMobileNumber,
-      },
+      headers: {"Authorization": "Bearer $token", 'msisdn': agentMobileNumber},
     );
   }
 
@@ -111,7 +103,8 @@ class CustomerOnboardingRepo {
     String customerPhoneNumber,
   ) async {
     var uri = Uri.parse(
-        '${AppConstants.BASE_URL}${AppConstants.CUSTOMER_NID_UPLOAD_URI}');
+      '${AppConstants.BASE_URL}${AppConstants.CUSTOMER_NID_UPLOAD_URI}',
+    );
 
     // Preparing headers
     String token = sharedPreferences.getString(AppConstants.TOKEN)!;
@@ -130,14 +123,8 @@ class CustomerOnboardingRepo {
       ..fields['msisdn'] = customerPhoneNumber
       ..fields['purpose'] = 'None'
       ..fields['additional_information'] = 'None'
-      ..files.add(await http.MultipartFile.fromPath(
-        'id_front',
-        nidFront.path,
-      ))
-      ..files.add(await http.MultipartFile.fromPath(
-        'id_back',
-        nidBack.path,
-      ));
+      ..files.add(await http.MultipartFile.fromPath('id_front', nidFront.path))
+      ..files.add(await http.MultipartFile.fromPath('id_back', nidBack.path));
 
     print("Headers: ${request.headers}");
     print("Fields: ${request.fields}");
@@ -147,8 +134,9 @@ class CustomerOnboardingRepo {
     http.StreamedResponse streamedResponse = await request.send();
 
     // Decode the response body
-    String responseBody =
-        await streamedResponse.stream.transform(utf8.decoder).join();
+    String responseBody = await streamedResponse.stream
+        .transform(utf8.decoder)
+        .join();
 
     print('Decoded Response: $responseBody');
 
@@ -170,8 +158,8 @@ class CustomerOnboardingRepo {
     String? occupation,
   ) async {
     // Read bytes from the file object
-    Uint8List _bytes = await selfieImage.readAsBytes();
-    String selfieToBase64 = base64.encode(_bytes);
+    Uint8List bytes = await selfieImage.readAsBytes();
+    String selfieToBase64 = base64.encode(bytes);
 
     String token = sharedPreferences.getString(AppConstants.TOKEN)!;
 
@@ -185,47 +173,49 @@ class CustomerOnboardingRepo {
     };
 
     var uri = Uri.parse(
-        '${AppConstants.BASE_URL}${AppConstants.CUSTOMER_PHOTO_UPLOAD_URI}');
+      '${AppConstants.BASE_URL}${AppConstants.CUSTOMER_PHOTO_UPLOAD_URI}',
+    );
 
-    var request = new http.MultipartRequest("POST", uri);
+    var request = http.MultipartRequest("POST", uri);
 
     //add headers
     request.headers.addAll(headers);
 
     //adding params
-    Map<String, String> _fields = Map();
+    Map<String, String> fields = {};
     KycRegistrationRequestModel requestModel =
-        new KycRegistrationRequestModel.fromJson({
-      'purpose': "None",
-      'additional_information': "None",
-      'nid_no': nidInfo.nidNo!,
-      'dob': nidInfo.dob!,
-      'applicant_name_ben': nidInfo.applicantNameBen!,
-      'applicant_name_eng': nidInfo.applicantNameEng!,
-      'father_name': nidInfo.fatherName!,
-      'mother_name': nidInfo.motherName!,
-      'spouse_name': nidInfo.spouseName!,
-      'pres_address': nidInfo.address!,
-      'perm_address': nidInfo.address!,
-      'id_front_name': nidInfo.idFrontName!,
-      'id_back_name': nidInfo.idBackName!,
-      'gender': gender ?? "None",
-      'profession': occupation ?? "None",
-      'nominee': nominee,
-      'nominee_relation': nomineeRelation,
-      'mobile_number': customerPhoneNumber,
-      'applicant_photo': selfieToBase64,
-    });
+        KycRegistrationRequestModel.fromJson({
+          'purpose': "None",
+          'additional_information': "None",
+          'nid_no': nidInfo.nidNo!,
+          'dob': nidInfo.dob!,
+          'applicant_name_ben': nidInfo.applicantNameBen!,
+          'applicant_name_eng': nidInfo.applicantNameEng!,
+          'father_name': nidInfo.fatherName!,
+          'mother_name': nidInfo.motherName!,
+          'spouse_name': nidInfo.spouseName!,
+          'pres_address': nidInfo.address!,
+          'perm_address': nidInfo.address!,
+          'id_front_name': nidInfo.idFrontName!,
+          'id_back_name': nidInfo.idBackName!,
+          'gender': gender ?? "None",
+          'profession': occupation ?? "None",
+          'nominee': nominee,
+          'nominee_relation': nomineeRelation,
+          'mobile_number': customerPhoneNumber,
+          'applicant_photo': selfieToBase64,
+        });
 
-    _fields.addAll(requestModel.toJson());
+    fields.addAll(requestModel.toJson());
 
-    request.fields.addAll(_fields);
+    request.fields.addAll(fields);
 
     http.StreamedResponse streamedResponse = await request.send();
 
     // Decode the response body
-    String responseBody =
-        await streamedResponse.stream.transform(utf8.decoder).join();
+    String responseBody = await streamedResponse.stream
+        .transform(utf8.decoder)
+        .join();
 
     print('Decoded Response: $responseBody');
 
@@ -241,10 +231,7 @@ class CustomerOnboardingRepo {
     return genderValues.map((item) {
       return DropdownMenuItem<String>(
         value: item,
-        child: Text(
-          item,
-          style: TextStyle(color: Colors.black),
-        ),
+        child: Text(item, style: TextStyle(color: Colors.black)),
       );
     }).toList();
   }
@@ -265,15 +252,12 @@ class CustomerOnboardingRepo {
       "Air Force",
       "BGB",
       "Police",
-      "Others"
+      "Others",
     ];
     return occupationValues.map((item) {
       return DropdownMenuItem<String>(
         value: item,
-        child: Text(
-          item,
-          style: TextStyle(color: Colors.black),
-        ),
+        child: Text(item, style: TextStyle(color: Colors.black)),
       );
     }).toList();
   }

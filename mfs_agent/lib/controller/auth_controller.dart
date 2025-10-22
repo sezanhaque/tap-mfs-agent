@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:agentapp/data/api/api_checker.dart';
 import 'package:agentapp/data/model/response/profile_model.dart';
 import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/repository/auth_repo.dart';
@@ -46,8 +45,6 @@ class AuthController extends GetxController implements GetxService {
     Response response = await authRepo.getProfileInfo();
     if (response.statusCode == 200) {
       _profileModel = ProfileModel.fromJson(response.body);
-    } else {
-      ApiChecker.checkApi(response);
     }
     update();
   }
@@ -59,21 +56,18 @@ class AuthController extends GetxController implements GetxService {
     http.StreamedResponse response =
         await authRepo.updateProfile(updateUserModel, _pickedFile, token);
     _isLoading = false;
-    bool _isSuccess;
+    bool isSuccess;
     if (response.statusCode == 200) {
       Map map = jsonDecode(await response.stream.bytesToString());
       String? message = map["message"];
       _profileModel = updateUserModel;
       showCustomSnackBar(message, isError: false);
-      _isSuccess = true;
+      isSuccess = true;
     } else {
-      ApiChecker.checkApi(Response(
-          statusCode: response.statusCode,
-          statusText: '${response.statusCode} ${response.reasonPhrase}'));
-      _isSuccess = false;
+      isSuccess = false;
     }
     update();
-    return _isSuccess;
+    return isSuccess;
   }
 
   void pickImage() async {
@@ -85,20 +79,19 @@ class AuthController extends GetxController implements GetxService {
       ProfileModel updatedUserModel, String password) async {
     _isLoading = true;
     update();
-    bool _isSuccess;
+    bool isSuccess;
     Response response =
         await authRepo.changePassword(updatedUserModel, password);
     _isLoading = false;
     if (response.statusCode == 200) {
       String? message = response.body["message"];
       showCustomSnackBar(message, isError: false);
-      _isSuccess = true;
+      isSuccess = true;
     } else {
-      ApiChecker.checkApi(response);
-      _isSuccess = false;
+      isSuccess = false;
     }
     update();
-    return _isSuccess;
+    return isSuccess;
   }
 
   Future<ResponseModel> forgetPassword(String email) async {

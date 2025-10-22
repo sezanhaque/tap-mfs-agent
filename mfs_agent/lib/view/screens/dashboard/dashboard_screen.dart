@@ -3,13 +3,12 @@ import 'package:agentapp/view/screens/home/home_screen.dart';
 import 'package:agentapp/view/screens/home/statement_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 class DashboardScreen extends StatefulWidget {
   final int pageIndex;
-  DashboardScreen({required this.pageIndex});
+  const DashboardScreen({super.key, required this.pageIndex});
 
   @override
   _DashboardScreenState createState() => _DashboardScreenState();
@@ -19,7 +18,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
   PageController? _pageController;
   int _pageIndex = 0;
   late List<Widget> _screens;
-  late FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin;
 
   @override
   void initState() {
@@ -33,15 +31,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
       HomeScreen(),
       StatementPage(),
     ];
-
-    var androidInitialize = AndroidInitializationSettings('notification_icon');
-    var iOSInitialize = DarwinInitializationSettings();
-    var initializationSettings = InitializationSettings(
-      android: androidInitialize,
-      iOS: iOSInitialize,
-    );
-    flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
-    flutterLocalNotificationsPlugin.initialize(initializationSettings);
   }
 
   @override

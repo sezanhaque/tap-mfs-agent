@@ -12,6 +12,8 @@ import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
+import '../../../../helper/app_utlis.dart';
+
 class UbSubmitScreen extends StatefulWidget {
   const UbSubmitScreen({Key? key}) : super(key: key);
 
@@ -22,13 +24,14 @@ class UbSubmitScreen extends StatefulWidget {
 class _UbSubmitScreenState extends State<UbSubmitScreen> {
   final UtilityBillController _controller = UtilityBillController.instance;
   final UtilityBillService _utilityBillService = UtilityBillService();
-  final TextEditingController pinCodeController =
-      new TextEditingController(text: "");
+  final TextEditingController pinCodeController = new TextEditingController(
+    text: "",
+  );
 
   @override
   void initState() {
     super.initState();
-    
+
     _controller.isPinValid.value = false;
     pinCodeController.clear();
   }
@@ -45,41 +48,39 @@ class _UbSubmitScreenState extends State<UbSubmitScreen> {
             physics: BouncingScrollPhysics(),
             child: Padding(
               padding: EdgeInsets.only(
-                  left: AppLeftPadding,
-                  right: AppRightPadding,
-                  top: AppTopPadding),
+                left: AppLeftPadding,
+                right: AppRightPadding,
+                top: AppTopPadding,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Center(
                     child: Text(
                       "transaction_summary".tr,
-                      style:
-                          TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
+                      style: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                      ),
                     ),
                   ),
                   SpaceVerticalMedium(),
                   CardWrap(
-                    boxConstraints: new BoxConstraints(
-                      minHeight: 63.0,
-                    ),
+                    boxConstraints: new BoxConstraints(minHeight: 63.0),
                     cardWidth: double.maxFinite,
                     color: COLOR_INPUT_TEXT_BACKGROUND,
                     child: Padding(
                       padding: const EdgeInsets.all(15.0),
                       child: _utilityBillService.getTransactionSummary(
-                          controller: _controller),
+                        controller: _controller,
+                      ),
                     ),
                   ),
                   SpaceVerticalMedium(),
                   ..._utilityBillService.getInfoCells(
-                      feesAndCharges: _controller.feesAndCharges!),
-                  SpaceVerticalMedium(),
-                  Center(
-                    child: Text(
-                      "enter_your_pin_correctly".tr,
-                    ),
+                    feesAndCharges: _controller.feesAndCharges!,
                   ),
+                  SpaceVerticalMedium(),
+                  Center(child: Text("enter_your_pin_correctly".tr)),
                   SpaceVerticalMedium(),
                   PinCodeTextField(
                     controller: pinCodeController,
@@ -121,27 +122,29 @@ class _UbSubmitScreenState extends State<UbSubmitScreen> {
           ),
           bottomNavigationBar: Padding(
             padding: EdgeInsets.only(
-                left: AppLeftPadding,
-                right: AppRightPadding,
-                bottom: SizeConfig.screenHeight! * FooterTextPadding),
+              left: AppLeftPadding,
+              right: AppRightPadding,
+              bottom: SizeConfig.screenHeight! * FooterTextPadding,
+            ),
             child: LayoutBuilder(
               builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
                   Container(
-                width: lconstraints.maxWidth,
-                decoration: BoxDecoration(
-                  // shape: BoxShape.circle,
-                  borderRadius: BorderRadius.all(Radius.circular(100)),
-                ),
-                child: ConfirmationSlider(
-                  disabled: !_controller.isPinValid.value,
-                  text: 'slide_to_pay'.tr,
-                  backgroundColorEnd: Colors.green,
-                  onConfirmation: () {
-                    _controller.submitUtilityBill(
-                        pinCodeController: pinCodeController);
-                  },
-                ),
-              ),
+                    width: lconstraints.maxWidth,
+                    decoration: BoxDecoration(
+                      // shape: BoxShape.circle,
+                      borderRadius: BorderRadius.all(Radius.circular(100)),
+                    ),
+                    child: ConfirmationSlider(
+                      disabled: !_controller.isPinValid.value,
+                      text: 'slide_to_pay'.tr,
+                      backgroundColorEnd: Colors.green,
+                      onConfirmation: () {
+                        _controller.submitUtilityBill(
+                          pinCodeController: pinCodeController,
+                        );
+                      },
+                    ),
+                  ),
             ),
           ),
         ),

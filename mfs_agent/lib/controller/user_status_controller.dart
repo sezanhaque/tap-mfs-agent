@@ -38,8 +38,9 @@ class UserStatusController extends GetxController implements GetxService {
   Future<CheckUser?> checkUserStatus() async {
     _isLoading = true;
     update();
-    Response response =
-        await userStatusRepo.checkUserStatus(mobileNumber.value);
+    Response response = await userStatusRepo.checkUserStatus(
+      mobileNumber.value,
+    );
     if (response.statusCode == 200 && response.body != null) {
       checkUser = CheckUser.fromJson(response.body);
     }
@@ -48,9 +49,10 @@ class UserStatusController extends GetxController implements GetxService {
         response.statusCode != 406 &&
         response.statusCode != 409) {
       showSnackBar(
-          message: getResponseMessage(response),
-          type: SnackbarType.Failed.index,
-          position: SnackPosition.TOP);
+        message: getResponseMessage(response),
+        type: SnackbarType.Failed.index,
+        position: SnackPosition.TOP,
+      );
     }
     _isLoading = false;
     update();
@@ -68,8 +70,10 @@ class UserStatusController extends GetxController implements GetxService {
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       otpReferenceId = response.body["otpReferenceId"];
-      responseModel =
-          ResponseModel(true, response.body["message"] ?? 'Successful');
+      responseModel = ResponseModel(
+        true,
+        response.body["message"] ?? 'Successful',
+      );
     } else {
       responseModel = ResponseModel(false, response.statusText ?? "Failed!");
     }
@@ -83,15 +87,20 @@ class UserStatusController extends GetxController implements GetxService {
     update();
 
     Response response = await userStatusRepo.deviceValidateOtp(
-        otp.value, otpReferenceId, mobileNumber.value, "Login");
+      otp.value,
+      otpReferenceId,
+      mobileNumber.value,
+      "Login",
+    );
 
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       print("JWT Token: ${response.body["jwt"]}");
       userStatusRepo.saveUserToken(response.body["jwt"]);
 
-      Get.find<SignInController>()
-          .saveUserName(response.body["userLoginInfo"]["userName"]);
+      Get.find<SignInController>().saveUserName(
+        response.body["userLoginInfo"]["userName"],
+      );
       Get.find<SignInController>().saveUserMobileNumber(mobileNumber.value);
 
       responseModel = ResponseModel(true, response.body["message"] ?? "");
@@ -135,12 +144,16 @@ class UserStatusController extends GetxController implements GetxService {
   Future<ResponseModel> verifyToken(String email) async {
     _isLoading = true;
     update();
-    Response response =
-        await userStatusRepo.verifyToken(email, _verificationCode);
+    Response response = await userStatusRepo.verifyToken(
+      email,
+      _verificationCode,
+    );
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      responseModel =
-          ResponseModel(true, response.body["message"] ?? "Successful");
+      responseModel = ResponseModel(
+        true,
+        response.body["message"] ?? "Successful",
+      );
     } else {
       responseModel = ResponseModel(false, response.statusText ?? "Failed!");
     }
@@ -166,8 +179,9 @@ class UserStatusController extends GetxController implements GetxService {
     //String pattern = r'^(?:\+?88)?01[13-9]\d{8}$';
     //r'(^(?:[+0]88)?[0-9]{11}$)';
     // r'\+?(88)?0?1[3456789][0-9]{8}\b';
-    RegExp regExp =
-        RegExp(r'(^(01){1}[3456789]{1}(\d){8})$'); //new RegExp(pattern);
+    RegExp regExp = RegExp(
+      r'(^(01){1}[3456789]{1}(\d){8})$',
+    ); //new RegExp(pattern);
 
     if (mobileNumber.value.length != 11 ||
         !regExp.hasMatch(mobileNumber.value)) {
@@ -204,7 +218,7 @@ class UserStatusController extends GetxController implements GetxService {
 
   void logout() async {
     _isLoading = true;
-    if (getUserToken() != '' || getUserToken() != null) {
+    if (getUserToken() != '' || getUserToken().isNotEmpty) {
       await userStatusRepo.logoutUser();
       await Get.find<SignInController>().clearSharedData();
     }

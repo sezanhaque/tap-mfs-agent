@@ -5,48 +5,48 @@ import 'package:agentapp/controller/localization_controller.dart';
 import 'package:agentapp/controller/registration_controller.dart';
 import 'package:agentapp/controller/sign_in_controller.dart';
 import 'package:agentapp/controller/theme_controller.dart';
-// import 'package:agentapp/helper/notification_helper.dart';
+import 'package:agentapp/firebase_options.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/messages.dart';
 import 'package:camera/camera.dart';
-// import 'package:firebase_core/firebase_core.dart';
-// import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-// import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
-import 'package:url_strategy/url_strategy.dart';
 
 import 'helper/get_di.dart' as di;
-
-// final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-//     FlutterLocalNotificationsPlugin();
+import 'services/firebase_notification_service.dart';
 
 Future<void> main() async {
-  setPathUrlStrategy();
   WidgetsFlutterBinding.ensureInitialized();
-  SystemChrome.setPreferredOrientations(
-      [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
+
+  // Initialize Firebase FIRST
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  // Register background FCM handler as early as possible to avoid race conditions.
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+
+  await FirebaseNotificationService.instance.initNotifications();
+
+  SystemChrome.setSystemUIOverlayStyle(
+    SystemUiOverlayStyle(
+      statusBarColor: Colors.green,
+      statusBarBrightness: Brightness.light,
+      statusBarIconBrightness: Brightness.light,
+    ),
+  );
+
+  SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
   final cameras = await availableCameras();
-  // await Firebase.initializeApp();
-  Map<String, Map<String, String>> _languages = await di.init();
+  Map<String, Map<String, String>> languages = await di.init();
 
-  // try {
-  //   if (GetPlatform.isMobile) {
-  //     final NotificationAppLaunchDetails? notificationAppLaunchDetails =
-  //         await flutterLocalNotificationsPlugin
-  //             .getNotificationAppLaunchDetails();
-  //     if (notificationAppLaunchDetails?.didNotificationLaunchApp ?? false) {
-  //       //_orderID = notificationAppLaunchDetails.payload != null ? int.parse(notificationAppLaunchDetails.payload) : null;
-  //     }
-  //     await NotificationHelper.initialize(flutterLocalNotificationsPlugin);
-  //     FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
-  //   }
-  // } catch (e) {}
-
-  runApp(MyApp(languages: _languages, cameras: cameras));
+  runApp(MyApp(languages: languages, cameras: cameras));
 }
 
 class MyApp extends StatelessWidget {
@@ -72,7 +72,7 @@ class MyApp extends StatelessWidget {
   /// If the SIM state is ABSENT, it will unbind the user from the current session.
   ///
   /// Otherwise, it will update the last known SIM state.
-  void onSimStateChange(event) {
+  void onSimStateChange(dynamic event) {
     final currentSimState = event.data['ss'];
 
     // Check if the state has actually changed
@@ -166,44 +166,50 @@ class MyApp extends StatelessWidget {
                   ),
                 ),
 
-                // Set global text theme with updated names
-                textTheme: TextTheme(
-                  bodyLarge: TextStyle(
-                      fontSize:
-                          Dimensions.FONT_SIZE_DEFAULT), // Reduced font size
-                  bodyMedium: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                  // labelLarge: TextStyle(color: Colors.green), // Button text color
-                ),
-
-                buttonTheme: ButtonThemeData(
-                  buttonColor:
-                      Colors.green, // Background color (orange in my case).
-                  textTheme: ButtonTextTheme.accent,
-                  colorScheme: Theme.of(context)
-                      .colorScheme
-                      .copyWith(secondary: Colors.white), // Text color
-                ),
-
-                textButtonTheme: TextButtonThemeData(
-                  style: ButtonStyle(
-                    foregroundColor: WidgetStateProperty.resolveWith<Color?>(
-                      (Set<WidgetState> states) {
-                        if (states.contains(WidgetState.pressed)) {
-                          return Colors.green.withOpacity(0.5);
-                        }
-                        return Colors.green; // Use the component's default.
-                      },
+                    // Set global text theme with updated names
+                    textTheme: TextTheme(
+                      bodyLarge: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                      ), // Reduced font size
+                      bodyMedium: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                      ),
+                      // labelLarge: TextStyle(color: Colors.green), // Button text color
                     ),
-                    backgroundColor: WidgetStateProperty.resolveWith<Color?>(
-                      (Set<WidgetState> states) {
-                        if (states.contains(WidgetState.pressed)) {
-                          return Colors.white.withOpacity(0.5);
-                        }
-                        return Colors.white; // Use the component's default.
-                      },
+
+                    buttonTheme: ButtonThemeData(
+                      buttonColor:
+                          Colors.green, // Background color (orange in my case).
+                      textTheme: ButtonTextTheme.accent,
+                      colorScheme: Theme.of(context).colorScheme.copyWith(
+                        secondary: Colors.white,
+                      ), // Text color
                     ),
-                  ),
-                ),
+
+                    textButtonTheme: TextButtonThemeData(
+                      style: ButtonStyle(
+                        foregroundColor:
+                            WidgetStateProperty.resolveWith<Color?>((
+                              Set<WidgetState> states,
+                            ) {
+                              if (states.contains(WidgetState.pressed)) {
+                                return Colors.green.withOpacity(0.5);
+                              }
+                              return Colors
+                                  .green; // Use the component's default.
+                            }),
+                        backgroundColor:
+                            WidgetStateProperty.resolveWith<Color?>((
+                              Set<WidgetState> states,
+                            ) {
+                              if (states.contains(WidgetState.pressed)) {
+                                return Colors.white.withOpacity(0.5);
+                              }
+                              return Colors
+                                  .white; // Use the component's default.
+                            }),
+                      ),
+                    ),
 
                 // Progress Indicator
                 progressIndicatorTheme: ProgressIndicatorThemeData(
@@ -239,9 +245,7 @@ class MyApp extends StatelessWidget {
               initialRoute: RouteHelper.getSplashRoute(),
               getPages: RouteHelper.routes,
               defaultTransition: Transition.topLevel,
-              transitionDuration: Duration(
-                milliseconds: 500,
-              ),
+              transitionDuration: Duration(milliseconds: 500),
             );
           },
         );

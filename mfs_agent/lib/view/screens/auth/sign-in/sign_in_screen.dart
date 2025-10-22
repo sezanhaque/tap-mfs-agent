@@ -14,12 +14,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
+import '../../../../helper/app_utlis.dart';
+
 class SignInScreen extends StatefulWidget {
   String? userPhoneNumber;
 
-  SignInScreen({
-    required this.userPhoneNumber,
-  });
+  SignInScreen({required this.userPhoneNumber});
 
   @override
   _SignInScreenState createState() => _SignInScreenState();
@@ -45,8 +45,8 @@ class _SignInScreenState extends State<SignInScreen> {
         },
         builder: (signinController) {
           if (widget.userPhoneNumber.isBlank!) {
-            signinController.mobileNumber =
-                signinController.getUserMobileNumber();
+            signinController.mobileNumber = signinController
+                .getUserMobileNumber();
             ctrl0.text = signinController.mobileNumber!;
           } else {
             signinController.mobileNumber = widget.userPhoneNumber;
@@ -59,23 +59,25 @@ class _SignInScreenState extends State<SignInScreen> {
               children: [
                 Padding(
                   padding: EdgeInsets.only(
-                      bottom: SizeConfig.screenHeight! * FooterTextPadding),
+                    bottom: SizeConfig.screenHeight! * FooterTextPadding,
+                  ),
                   child: !Get.find<SignInController>().isLoading
                       ? FooterButton(
                           title: 'sign_in'.tr,
                           onPress: signinController.isInputsValid()
                               ? () {
                                   signinController.mobileNumber = ctrl0.text;
-                                  signinController
-                                      .checkUserStatus()
-                                      .then((checkUser) async {
+                                  signinController.checkUserStatus().then((
+                                    checkUser,
+                                  ) async {
                                     if (checkUser.isSuccess) {
-                                      signinController
-                                          .login()
-                                          .then((loginStatus) async {
+                                      signinController.login().then((
+                                        loginStatus,
+                                      ) async {
                                         if (loginStatus.isSuccess) {
                                           Get.offAllNamed(
-                                              RouteHelper.getDashboardRoute());
+                                            RouteHelper.getDashboardRoute(),
+                                          );
                                         }
                                       });
                                     }
@@ -111,9 +113,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                   .toggleLanguage();
                             },
                           ),
-                          SizedBox(
-                            height: 30,
-                          ),
+                          SizedBox(height: 30),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -140,36 +140,33 @@ class _SignInScreenState extends State<SignInScreen> {
                                 width: getProportionateScreenHeight(70),
                                 decoration: BoxDecoration(
                                   color: Colors.white,
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(10)),
+                                  borderRadius: BorderRadius.all(
+                                    Radius.circular(10),
+                                  ),
                                   image: DecorationImage(
-                                      image:
-                                          AssetImage(ImageConstants.logo_tap),
-                                      fit: BoxFit.scaleDown),
+                                    image: AssetImage(ImageConstants.logo_tap),
+                                    fit: BoxFit.scaleDown,
+                                  ),
                                 ),
                               ),
                             ],
                           ),
-                          SizedBox(
-                            height: 36,
-                          ),
+                          SizedBox(height: 36),
                           Text(
                             'sign_in_to_tap_agent_account'.tr,
                             style: TextStyle(
-                                fontSize: 18, fontWeight: FontWeight.w300),
+                              fontSize: 18,
+                              fontWeight: FontWeight.w300,
+                            ),
                           ),
-                          SizedBox(
-                            height: 20,
-                          ),
+                          SizedBox(height: 20),
                           TitleText(
                             text: 'mobile_number'.tr,
                             fontSize: 18,
                             fontWeight: FontWeight.w300,
                             color: SubTextColor,
                           ),
-                          SizedBox(
-                            height: 10,
-                          ),
+                          SizedBox(height: 10),
                           ShadowedTextField(
                             canEdit: false,
                             ctrl: ctrl0,
@@ -179,23 +176,20 @@ class _SignInScreenState extends State<SignInScreen> {
                             },
                           ),
                           //),
-                          SizedBox(
-                            height: 15,
-                          ),
+                          SizedBox(height: 15),
                           Obx(
                             () => signinController.shouldShowError.value
                                 ? Text(
                                     signinController.errorMessage.value,
                                     style: TextStyle(
-                                        color: ErrorColor,
-                                        fontWeight: FontWeight.w300,
-                                        fontSize: 16),
+                                      color: ErrorColor,
+                                      fontWeight: FontWeight.w300,
+                                      fontSize: 16,
+                                    ),
                                   )
                                 : SizedBox(height: 10),
                           ),
-                          SizedBox(
-                            height: 30,
-                          ),
+                          SizedBox(height: 30),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -221,9 +215,7 @@ class _SignInScreenState extends State<SignInScreen> {
                               ),
                             ],
                           ),
-                          SizedBox(
-                            height: 10,
-                          ),
+                          SizedBox(height: 10),
                           Obx(
                             () => PinCodeTextField(
                               obscureText: signinController.obscurePin.value,
@@ -269,25 +261,23 @@ class _SignInScreenState extends State<SignInScreen> {
                               },
                             ),
                           ),
-                          SizedBox(
-                            height: 25,
-                          ),
+                          SizedBox(height: 25),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Container(
                                 padding: EdgeInsets.symmetric(
-                                    vertical: 5, horizontal: 0),
+                                  vertical: 5,
+                                  horizontal: 0,
+                                ),
                                 child: Icon(
                                   Icons.phone,
                                   color: PrimaryColor,
                                   size: 16,
                                 ),
                               ),
-                              SizedBox(
-                                width: 5,
-                              ),
+                              SizedBox(width: 5),
                               Flexible(
                                 child: TitleText(
                                   textAlign: TextAlign.center,
@@ -297,7 +287,8 @@ class _SignInScreenState extends State<SignInScreen> {
                                   onPress: () {
                                     //Navigator.pushNamed(context, '/forget-pin');
                                     Get.toNamed(
-                                        RouteHelper.getForgotPinRoute());
+                                      RouteHelper.getForgotPinRoute(),
+                                    );
                                   },
                                 ),
                               ),

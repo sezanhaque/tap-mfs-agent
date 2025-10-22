@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:agentapp/data/api/api_checker.dart';
 import 'package:agentapp/data/repository/registration_repo.dart';
 import 'package:agentapp/models/nid_info_model.dart';
 import 'package:agentapp/models/reg_other_info_model.dart';
@@ -51,40 +50,7 @@ class RegistrationController extends GetxController implements GetxService {
   var isShopSelectedFromCamera = false.obs;
 
   NidInfoModel? nidInfoModel;
-  RegOtherInfo regOtherInfo = new RegOtherInfo();
-
-  /*Future<ResponseModel> registerUserFirstStep(
-    String mobileNumber,
-    String pin,
-    String firstName,
-    String lastName,
-    String gender,
-    String accountType,
-    String occupation,
-    String mno,
-  ) async {
-    _isLoading = true;
-    update();
-    Response response = await regRepo.registerUser(
-      mobileNumber,
-      pin,
-      firstName,
-      lastName,
-      gender,
-      accountType,
-      occupation,
-      mno,
-    );
-    ResponseModel responseModel;
-    if (response.statusCode == 200) {
-      responseModel = ResponseModel(true, 'successful');
-    } else {
-      responseModel = ResponseModel(false, response.statusText);
-    }
-    _isLoading = false;
-    update();
-    return responseModel;
-  }*/
+  RegOtherInfo regOtherInfo = RegOtherInfo();
 
   String getUserMobileNumber() {
     return regRepo.getUserMobileNumber();
@@ -110,10 +76,10 @@ class RegistrationController extends GetxController implements GetxService {
 
     _isLoading = false;
 
-    bool _isSuccess;
+    bool isSuccess;
 
     Map? map = jsonDecode(await response.stream.bytesToString());
-    print("nid response after decode => " + map.toString());
+    print("nid response after decode => $map");
 
     if (response.statusCode == 200) {
       try {
@@ -123,16 +89,13 @@ class RegistrationController extends GetxController implements GetxService {
       }
       String? message = map!["message"];
       showCustomSnackBar(message, isError: false);
-      _isSuccess = true;
+      isSuccess = true;
     } else {
-      ApiChecker.checkApi(Response(
-          statusCode: response.statusCode,
-          statusText: '${response.statusCode} ${response.reasonPhrase}'));
       showCustomSnackBar(response.reasonPhrase, isError: true);
-      _isSuccess = false;
+      isSuccess = false;
     }
     update();
-    return _isSuccess;
+    return isSuccess;
   }
 
   Future<bool> uploadData() async {
@@ -157,9 +120,9 @@ class RegistrationController extends GetxController implements GetxService {
 
     _isLoading = false;
 
-    bool _isSuccess;
+    bool isSuccess;
     Map? map = jsonDecode(await response.stream.bytesToString());
-    print("document response after decode => " + map.toString());
+    print("document response after decode => $map");
 
     if (response.statusCode == 200) {
       try {
@@ -168,19 +131,13 @@ class RegistrationController extends GetxController implements GetxService {
       } catch (e) {
         print(e);
       }
-      _isSuccess = true;
+      isSuccess = true;
     } else {
-      ApiChecker.checkApi(
-        Response(
-          statusCode: response.statusCode,
-          statusText: '${response.statusCode} ${response.reasonPhrase}',
-        ),
-      );
       showCustomSnackBar(response.reasonPhrase, isError: true);
-      _isSuccess = false;
+      isSuccess = false;
     }
     update();
-    return _isSuccess;
+    return isSuccess;
   }
 
   List<DropdownMenuItem<String>> getShopTypes() {
@@ -298,12 +255,12 @@ class RegistrationController extends GetxController implements GetxService {
   }
 
   bool isEmailValid() {
-    if (regOtherInfo.contactNumber.isBlank!)
+    if (regOtherInfo.contactNumber.isBlank!) {
       return true;
-    else {
-      if (regOtherInfo.email!.isEmail)
+    } else {
+      if (regOtherInfo.email!.isEmail) {
         return true;
-      else {
+      } else {
         showCustomSnackBar('invalid_email_error'.tr, isError: true);
         return false;
       }

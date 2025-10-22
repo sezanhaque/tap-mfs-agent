@@ -6,6 +6,8 @@ import 'package:get/get.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../helper/app_utlis.dart';
+
 class HomeRepo {
   final ApiClient apiClient;
   final SharedPreferences sharedPreferences;
@@ -14,8 +16,9 @@ class HomeRepo {
 
   Future<Response> balanceCheck() async {
     String? token = sharedPreferences.getString(AppConstants.TOKEN);
-    String phonenumber =
-        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!;
+    String phonenumber = sharedPreferences.getString(
+      AppConstants.USER_MOBILE_NUMBER,
+    )!;
 
     print("Check balance Token: ${token}");
     print("Phone number: ${phonenumber}");

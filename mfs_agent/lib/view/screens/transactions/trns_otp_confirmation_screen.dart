@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
+import '../../../helper/app_utlis.dart';
+
 class TrnsOtpConfirmationScreen extends StatefulWidget {
   TrnsOtpConfirmationScreen({Key? key, this.onComplete}) : super(key: key);
   final onComplete;
@@ -138,114 +140,128 @@ class _TrnsOtpConfirmationScreenState extends State<TrnsOtpConfirmationScreen> {
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     return SafeArea(
-        child: GetBuilder(initState: (_) {
-      resetThisPage();
-    }, builder: (dynamic _) {
-      return Scaffold(
-        bottomNavigationBar: Padding(
-          padding: const EdgeInsets.only(
-              left: AppLeftPadding,
-              right: AppRightPadding,
-              bottom: FooterButtonPadding),
-          child: LayoutBuilder(
-            builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
-                Container(
-              width: lconstraints.maxWidth,
-              decoration: BoxDecoration(
-                // shape: BoxShape.circle,
-                borderRadius: BorderRadius.all(Radius.circular(100)),
+      child: GetBuilder(
+        initState: (_) {
+          resetThisPage();
+        },
+        builder: (dynamic _) {
+          return Scaffold(
+            bottomNavigationBar: Padding(
+              padding: const EdgeInsets.only(
+                left: AppLeftPadding,
+                right: AppRightPadding,
+                bottom: FooterButtonPadding,
               ),
-              child: ConfirmationSlider(
-                disabled: !controller.pinValid,
-                text: 'slide_to_pay'.tr,
-                backgroundColorEnd: Colors.green,
-                onConfirmation: () {
-                  controller.transactionSubmit(
-                      this, int.parse(Get.parameters['trnsType']!));
-                },
+              child: LayoutBuilder(
+                builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
+                    Container(
+                      width: lconstraints.maxWidth,
+                      decoration: BoxDecoration(
+                        // shape: BoxShape.circle,
+                        borderRadius: BorderRadius.all(Radius.circular(100)),
+                      ),
+                      child: ConfirmationSlider(
+                        disabled: !controller.pinValid,
+                        text: 'slide_to_pay'.tr,
+                        backgroundColorEnd: Colors.green,
+                        onConfirmation: () {
+                          controller.transactionSubmit(
+                            this,
+                            int.parse(Get.parameters['trnsType']!),
+                          );
+                        },
+                      ),
+                    ),
               ),
             ),
-          ),
-        ),
-        appBar: CustomAppBar(
-            title: getTrnsAppBarTitle(
+            appBar: CustomAppBar(
+              title: getTrnsAppBarTitle(
                 transactionType: int.parse(Get.parameters['trnsType']!),
                 overWriteTitle: controller.selectedCompany != null
                     ? controller.selectedCompany.description
-                    : '')),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.only(
-                left: AppLeftPadding, right: AppRightPadding, top: 30),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                  child: Text(
-                    "trns_confirm_otp_text".tr,
-                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                  ),
-                ),
-                SpaceVerticalMedium(),
-                PinCodeTextField(
-                  controller: pinCodeController,
-                  obscureText: true,
-                  appContext: context,
-                  length: 6,
-                  // obscureText: signinController.obscurePin.value,
-                  animationType: AnimationType.fade,
-                  pinTheme: PinTheme(
-                    shape: PinCodeFieldShape.box,
-                    borderRadius: BorderRadius.circular(5),
-                    fieldHeight: SizeConfig.screenHeight! * 0.07,
-                    fieldWidth: (SizeConfig.screenWidth! - (40 + 120)) / 4,
-                    activeColor: Colors.grey.withOpacity(.5),
-                    selectedColor: PrimaryColor,
-                    inactiveColor: Colors.grey.withOpacity(.5),
-                    inactiveFillColor: Colors.white,
-                    activeFillColor: Colors.white,
-                    selectedFillColor: Colors.white,
-                  ),
-                  animationDuration: Duration(milliseconds: 300),
-                  backgroundColor: Colors.white,
-                  enableActiveFill: true,
-
-                  keyboardType: TextInputType.number,
-                  boxShadows: [ShadowMedium],
-                  //errorAnimationController: errorController,
-                  // controller: ctrl1,
-                  onCompleted: (v) {
-                    print("Completed");
-                    controller.pinValid = true;
-                    controller.update();
-                  },
-                  onChanged: (value) {
-                    // if (value.length == 4) {
-                    //   controller.pinValid = true;
-                    // }
-                    print(value);
-                    controller.pinValid = false;
-                  },
-                  beforeTextPaste: (text) {
-                    print("Allowing to paste $text");
-                    //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
-                    //but you can show anything you want here, like your pop up saying wrong paste format or etc
-                    return false;
-                  },
-                ),
-                SpaceVerticalMedium(),
-                CountdownTimer(
-                  startFrom: 12,
-                  onComplete: () async {
-                    print('tpp');
-                  },
-                ),
-              ],
+                    : '',
+              ),
             ),
-          ),
-        ),
-      );
-    }));
+            body: SingleChildScrollView(
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: AppLeftPadding,
+                  right: AppRightPadding,
+                  top: 30,
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Center(
+                      child: Text(
+                        "trns_confirm_otp_text".tr,
+                        style: TextStyle(
+                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                        ),
+                      ),
+                    ),
+                    SpaceVerticalMedium(),
+                    PinCodeTextField(
+                      controller: pinCodeController,
+                      obscureText: true,
+                      appContext: context,
+                      length: 6,
+                      // obscureText: signinController.obscurePin.value,
+                      animationType: AnimationType.fade,
+                      pinTheme: PinTheme(
+                        shape: PinCodeFieldShape.box,
+                        borderRadius: BorderRadius.circular(5),
+                        fieldHeight: SizeConfig.screenHeight! * 0.07,
+                        fieldWidth: (SizeConfig.screenWidth! - (40 + 120)) / 4,
+                        activeColor: Colors.grey.withOpacity(.5),
+                        selectedColor: PrimaryColor,
+                        inactiveColor: Colors.grey.withOpacity(.5),
+                        inactiveFillColor: Colors.white,
+                        activeFillColor: Colors.white,
+                        selectedFillColor: Colors.white,
+                      ),
+                      animationDuration: Duration(milliseconds: 300),
+                      backgroundColor: Colors.white,
+                      enableActiveFill: true,
+
+                      keyboardType: TextInputType.number,
+                      boxShadows: [ShadowMedium],
+                      //errorAnimationController: errorController,
+                      // controller: ctrl1,
+                      onCompleted: (v) {
+                        print("Completed");
+                        controller.pinValid = true;
+                        controller.update();
+                      },
+                      onChanged: (value) {
+                        // if (value.length == 4) {
+                        //   controller.pinValid = true;
+                        // }
+                        print(value);
+                        controller.pinValid = false;
+                      },
+                      beforeTextPaste: (text) {
+                        print("Allowing to paste $text");
+                        //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
+                        //but you can show anything you want here, like your pop up saying wrong paste format or etc
+                        return false;
+                      },
+                    ),
+                    SpaceVerticalMedium(),
+                    CountdownTimer(
+                      startFrom: 12,
+                      onComplete: () async {
+                        print('tpp');
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
   }
 }

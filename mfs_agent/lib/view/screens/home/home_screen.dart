@@ -15,7 +15,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    
+
     return SafeArea(
       child: GetBuilder<HomeController>(
         builder: (homeController) {
@@ -48,8 +48,10 @@ class HomeScreen extends StatelessWidget {
                     color: Color(0xFFB4B3B3),
                   ),
                   onPressed: () {
-                    Navigator.push(context,
-                        EnterFromRight(exitPage: this, enterPage: SideMenu()));
+                    Navigator.push(
+                      context,
+                      EnterFromRight(exitPage: this, enterPage: SideMenu()),
+                    );
                   },
                 ),
               ],
@@ -58,7 +60,10 @@ class HomeScreen extends StatelessWidget {
             body: SingleChildScrollView(
               child: Padding(
                 padding: EdgeInsets.only(
-                    left: AppLeftPadding, right: AppRightPadding, top: 30),
+                  left: AppLeftPadding,
+                  right: AppRightPadding,
+                  top: 30,
+                ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -67,9 +72,12 @@ class HomeScreen extends StatelessWidget {
                       children: [
                         InkWell(
                           onTap: () {
-                            Get.toNamed(RouteHelper.getQrCodeRoute(
+                            Get.toNamed(
+                              RouteHelper.getQrCodeRoute(
                                 homeController.getUserName(),
-                                homeController.getUserPhoneNumber()));
+                                homeController.getUserPhoneNumber(),
+                              ),
+                            );
                             /*
                             todo get the data from qr reader like this
                             String data = await Get.to(QrReaderScreen());
@@ -102,54 +110,61 @@ class HomeScreen extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Obx(() => homeController.showBalance.value
-                                  ? Obx(() => TitleText(
-                                        text:
-                                            "৳ ${double.parse(homeController.availableBalance.toString()).toStringAsFixed(2)}",
+                              Obx(
+                                () => homeController.showBalance.value
+                                    ? Obx(
+                                        () => TitleText(
+                                          text:
+                                              "৳ ${double.parse(homeController.availableBalance.toString()).toStringAsFixed(2)}",
+                                          fontSize: 22,
+                                          fontHeight: 1,
+                                        ),
+                                      )
+                                    : TitleText(
+                                        text: homeController.getUserName(),
                                         fontSize: 22,
                                         fontHeight: 1,
-                                      ))
-                                  : TitleText(
-                                      text: homeController.getUserName(),
-                                      fontSize: 22,
-                                      fontHeight: 1,
-                                    )),
-                              Obx(() => TitleText(
-                                    text: homeController.showBalance.value
-                                        ? 'available_balance_today'.tr
-                                        : 'tap_here_balance'.tr,
-                                    fontSize: 14,
-                                    fontHeight: 1,
-                                    color: SubTextColor,
-                                  )),
+                                      ),
+                              ),
+                              Obx(
+                                () => TitleText(
+                                  text: homeController.showBalance.value
+                                      ? 'available_balance_today'.tr
+                                      : 'tap_here_balance'.tr,
+                                  fontSize: 14,
+                                  fontHeight: 1,
+                                  color: SubTextColor,
+                                ),
+                              ),
                             ],
                           ),
                         ),
-                        Obx(() => GestureDetector(
-                              child: Container(
-                                height: 40,
-                                width: 40,
-                                decoration: BoxDecoration(
-                                  image: DecorationImage(
-                                      image: AssetImage(
-                                          homeController.showBalance.value
-                                              ? ImageConstants.click_border
-                                              : ImageConstants.click),
-                                      fit: BoxFit.scaleDown),
+                        Obx(
+                          () => GestureDetector(
+                            child: Container(
+                              height: 40,
+                              width: 40,
+                              decoration: BoxDecoration(
+                                image: DecorationImage(
+                                  image: AssetImage(
+                                    homeController.showBalance.value
+                                        ? ImageConstants.click_border
+                                        : ImageConstants.click,
+                                  ),
+                                  fit: BoxFit.scaleDown,
                                 ),
                               ),
-                              onTap: () {
-                                // generatePdf()
-                                homeController.viewBalance();
-                              },
-                            )),
+                            ),
+                            onTap: () {
+                              // generatePdf()
+                              homeController.viewBalance();
+                            },
+                          ),
+                        ),
                       ],
                     ),
                     SpaceCustom(20.0, 0.0),
-                    Container(
-                      height: .2,
-                      color: SubTextColor,
-                    ),
+                    Container(height: .2, color: SubTextColor),
                     SpaceCustom(20.0, 0.0),
                     Padding(
                       padding: EdgeInsets.only(left: 15, right: 15),

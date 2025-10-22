@@ -1,44 +1,45 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:agentapp/controller/statement_controller.dart';
-import 'package:agentapp/data/model/body/dpdc_postpaid_body.dart';
-import 'package:agentapp/data/model/response/bpdb_prepaid_receipt_model.dart';
-import 'package:agentapp/data/model/response/dpdc_postpaid_receipt_model.dart';
-import 'package:agentapp/data/model/response/dpdc_prepaid_receipt_model.dart';
-import 'package:agentapp/data/model/response/nid_service_model.dart';
-import 'package:agentapp/data/model/response/reb_postpaid_receipt_model.dart';
-import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
-import 'package:agentapp/data/model/response/reb_prepaid_service_model.dart';
-import 'package:agentapp/data/model/response/response_model.dart';
-import 'package:agentapp/helper/app_utlis.dart';
-import 'package:agentapp/data/repository/trns_repo.dart';
-import 'package:agentapp/helper/colors_utils.dart';
-import 'package:agentapp/helper/route_helper.dart';
-import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/models/institute/Institute_Preview_Payment_Model.dart';
-import 'package:agentapp/models/bpdb_prepaid_fetch_model.dart';
-import 'package:agentapp/models/companyModel.dart';
-import 'package:agentapp/models/dpdc_fetch_model.dart';
-import 'package:agentapp/models/fees_and_charges_model.dart';
-import 'package:agentapp/models/fees_and_commission_model.dart';
-import 'package:agentapp/models/insurance/insurance_Preview_Payment_Model.dart';
-import 'package:agentapp/models/merchant_model.dart';
-import 'package:agentapp/models/reb_postpaid_fetch_model.dart';
-import 'package:agentapp/models/utilityModel.dart';
-import 'package:agentapp/util/app_constants.dart';
-import 'package:agentapp/util/dimensions.dart';
-import 'package:agentapp/util/image_constants.dart';
-import 'package:agentapp/view/commonComponents/custom_dialog.dart';
-import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
-import 'package:agentapp/view/screens/transactions/reb_prepaid_screen.dart';
-import 'package:agentapp/view/screens/transactions/trns_helper.dart';
-import 'package:agentapp/view/screens/transactions/trns_submit_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../data/model/body/dpdc_postpaid_body.dart';
+import '../data/model/response/bpdb_prepaid_receipt_model.dart';
+import '../data/model/response/dpdc_postpaid_receipt_model.dart';
+import '../data/model/response/dpdc_prepaid_receipt_model.dart';
+import '../data/model/response/nid_service_model.dart';
+import '../data/model/response/reb_postpaid_receipt_model.dart';
+import '../data/model/response/reb_prepaid_receipt_model.dart';
+import '../data/model/response/reb_prepaid_service_model.dart';
+import '../data/model/response/response_model.dart';
+import '../data/repository/trns_repo.dart';
+import '../helper/app_utlis.dart';
+import '../helper/colors_utils.dart';
+import '../helper/route_helper.dart';
+import '../helper/ui_utils.dart';
+import '../models/bpdb_prepaid_fetch_model.dart';
+import '../models/companyModel.dart';
+import '../models/dpdc_fetch_model.dart';
+import '../models/fees_and_charges_model.dart';
+import '../models/fees_and_commission_model.dart';
+import '../models/institute/Institute_Preview_Payment_Model.dart';
+import '../models/insurance/insurance_Preview_Payment_Model.dart';
+import '../models/merchant_model.dart';
+import '../models/reb_postpaid_fetch_model.dart';
+import '../models/utilityModel.dart';
+import '../util/app_constants.dart';
+import '../util/dimensions.dart';
+import '../util/image_constants.dart';
+import '../view/commonComponents/custom_dialog.dart';
+import '../view/commonComponents/custom_snackbar.dart';
+import '../view/screens/transactions/reb_prepaid_screen.dart';
+import '../view/screens/transactions/trns_helper.dart';
+import '../view/screens/transactions/trns_submit_screen.dart';
+import 'statement_controller.dart';
 
 class TrnsController extends GetxController implements GetxService {
   final TrnsRepo trnsRepo;
@@ -52,13 +53,14 @@ class TrnsController extends GetxController implements GetxService {
   String selectedEkPayBillerType = "";
   String? ekPayTransactionId = "";
   String? ekPayDueDate = "";
-  TextEditingController ekPayMobileNumberController =
-      TextEditingController(text: "");
+  TextEditingController ekPayMobileNumberController = TextEditingController(
+    text: "",
+  );
 
   /// ____Ek Pay____
 
   late REBPrepaidReceiptModel _rebPrepaidReceiptModel;
-  REBPrepaidReceiptModel get rebPrepaidReceiptModel => rebPrepaidReceiptModel;
+  REBPrepaidReceiptModel get rebPrepaidReceiptModel => _rebPrepaidReceiptModel;
   REBPOSTPAIDFETCHMODAL? rebpostpaidfetchmodal;
   BPDBPRFetchModel? bpdbprFetchModel;
   REBPostpaidReceiptModel? _rebPostpaidReceiptModel;
@@ -75,7 +77,7 @@ class TrnsController extends GetxController implements GetxService {
   bool _isLoading = false;
   bool _isNextLoading = false;
   bool pinValid = false;
-  String ErrorMessage = "";
+  String errorMessage = "";
   int selectedBillUserType = BillUserType.Self.index;
   double chargeAmount = 0;
   double walletBalance = 0;
@@ -84,45 +86,51 @@ class TrnsController extends GetxController implements GetxService {
   String? customerNumber = "";
 
   NidServiceModel? selectedCorrectionType;
-  String? selectedPolicyType = null;
-  int? selectedBillMonth = null;
-  int? selectedBillYear = null;
+  String? selectedPolicyType;
+  int? selectedBillMonth;
+  int? selectedBillYear;
   GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
   String? billBreakdown = '';
   String? billType = '';
   String? billTransactionId = '';
-  String DPDCPostPaidBillMonth = '';
-  String? DPDCPostPaidtrxId = '';
-  FeesAndCommissionModel? BPDBFeesAndCommission = new FeesAndCommissionModel();
-  FeesAndCommissionModel? feesAndCommissionModel = new FeesAndCommissionModel();
-  DPDCFetchModal? dpdcFetchModal = new DPDCFetchModal();
+  String dpdcPostPaidBillMonth = '';
+  String? dpdcPostPaidtrxId = '';
+  FeesAndCommissionModel? bpdbFeesAndCommission = FeesAndCommissionModel();
+  FeesAndCommissionModel? feesAndCommissionModel = FeesAndCommissionModel();
+  DPDCFetchModal? dpdcFetchModal = DPDCFetchModal();
   String? lastDateOfPayment = "";
-  TextEditingController recipientPhoneNumberController =
-      new TextEditingController(text: "");
-  TextEditingController billingMonthController =
-      new TextEditingController(text: "");
+  TextEditingController recipientPhoneNumberController = TextEditingController(
+    text: "",
+  );
+  TextEditingController billingMonthController = TextEditingController(
+    text: "",
+  );
   // TextEditingController pinCodeController = new TextEditingController(text: "");
-  TextEditingController policyNumberController =
-      new TextEditingController(text: "");
-  TextEditingController recipientShortName =
-      new TextEditingController(text: "");
-  TextEditingController amountTextController =
-      new TextEditingController(text: "");
-  TextEditingController nidNumberTextController =
-      new TextEditingController(text: "");
+  TextEditingController policyNumberController = TextEditingController(
+    text: "",
+  );
+  TextEditingController recipientShortName = TextEditingController(text: "");
+  TextEditingController amountTextController = TextEditingController(text: "");
+  TextEditingController nidNumberTextController = TextEditingController(
+    text: "",
+  );
   bool isRefundDSR = true;
-  TextEditingController customerNumberController =
-      new TextEditingController(text: "");
-  TextEditingController locationCodeController =
-      new TextEditingController(text: "");
+  TextEditingController customerNumberController = TextEditingController(
+    text: "",
+  );
+  TextEditingController locationCodeController = TextEditingController(
+    text: "",
+  );
   List<CompanyModel> companies = [];
   List<CompanyModel> foundCompanies = [];
   List<REBPrepaidServiceModel> rebPrepaidServiceList = [];
   MerchantModel merchant = MerchantModel();
-  TextEditingController merchantNameController =
-      new TextEditingController(text: "");
-  TextEditingController merchantPurposeInputController =
-      TextEditingController(text: "1");
+  TextEditingController merchantNameController = TextEditingController(
+    text: "",
+  );
+  TextEditingController merchantPurposeInputController = TextEditingController(
+    text: "1",
+  );
   bool merchantFormFieldError = false;
   // List<InsuranceCompanyModel> insuranceCompanies = [];
   DPDCPostPaidBody? dpdcPostPaidBody;
@@ -150,14 +158,16 @@ class TrnsController extends GetxController implements GetxService {
 
   /// Make the grid data into 3 by 3 grid and the blank part into SizeBox
   /// so that it will show 3 rows in a row.
-  List getChunks(data) {
+  List getChunks(List data) {
     List chunks = [];
     for (var i = 0; i < data.length; i += 3) {
       chunks.add(data.sublist(i, i + 3 > data.length ? data.length : i + 3));
     }
-    if (chunks.length > 0 && chunks[chunks.length - 1].length < 3) {
-      var nulls = List.generate(3 - chunks[chunks.length - 1].length as int,
-          (index) => SizedBox.shrink());
+    if (chunks.isNotEmpty && chunks[chunks.length - 1].length < 3) {
+      var nulls = List.generate(
+        3 - chunks[chunks.length - 1].length as int,
+        (index) => SizedBox.shrink(),
+      );
       chunks[chunks.length - 1].addAll(nulls);
     }
     return chunks;
@@ -172,15 +182,17 @@ class TrnsController extends GetxController implements GetxService {
 
     // Loop through the list and create chunks of 3
     for (var i = 0; i < data.length; i += 3) {
-      chunks.add(data
-          .sublist(i, i + 3 > data.length ? data.length : i + 3)
-          .cast<T?>());
+      chunks.add(
+        data.sublist(i, i + 3 > data.length ? data.length : i + 3).cast<T?>(),
+      );
     }
 
     // If the last chunk has less than 3 items, fill it with SizedBox.shrink()
     if (chunks.isNotEmpty && chunks.last.length < 3) {
       var fillers = List.generate(
-          3 - chunks.last.length, (index) => SizedBox.shrink() as T);
+        3 - chunks.last.length,
+        (index) => SizedBox.shrink() as T,
+      );
       chunks.last.addAll(fillers);
     }
 
@@ -200,12 +212,12 @@ class TrnsController extends GetxController implements GetxService {
     return false;
   }
 
-  backToHome({TextEditingController? pinCodeController = null}) {
+  void backToHome({TextEditingController? pinCodeController}) {
     resetValues(pinCodeController: pinCodeController);
     Get.offAllNamed(RouteHelper.getDashboardRoute());
   }
 
-  resetValues({TextEditingController? pinCodeController = null}) {
+  void resetValues({TextEditingController? pinCodeController}) {
     _isLoading = false;
     selectedPolicyType = null;
     _isNextLoading = false;
@@ -213,7 +225,7 @@ class TrnsController extends GetxController implements GetxService {
     selectedBillMonth = null;
     selectedBillYear = null;
     pinValid = false;
-    ErrorMessage = '';
+    errorMessage = '';
     selectedBillUserType = BillUserType.Self.index;
     chargeAmount = 0;
     walletBalance = 0;
@@ -232,14 +244,14 @@ class TrnsController extends GetxController implements GetxService {
     selectedEkPayBillerType = "";
     ekPayTransactionId = "";
     ekPayMobileNumberController.text = "";
-    DPDCPostPaidBillMonth = "";
+    dpdcPostPaidBillMonth = "";
     institutionBillMonth = "";
     billMonths = {};
     customerName = "";
     customerNumber = "";
-    DPDCPostPaidtrxId = "";
+    dpdcPostPaidtrxId = "";
     lastDateOfPayment = "";
-    BPDBFeesAndCommission = null;
+    bpdbFeesAndCommission = null;
     feesAndCommissionModel = null;
     dpdcFetchModal = null;
     rebpostpaidfetchmodal = null;
@@ -247,41 +259,20 @@ class TrnsController extends GetxController implements GetxService {
     _rebPostpaidReceiptModel = null;
     institutePreviewPaymentModel = null;
   }
-  //
-  // fetchCharge() async {
-  //   isLoading = true;
-  //   Response response = await trnsRepo.getPaymentCharge(
-  //       transactionType: getTrnsFeeType(int.parse(Get.parameters['trnsType'])),
-  //       toUserNumber: recipientPhoneNumberController.text,
-  //       amount: double.parse(amountTextController.text));
-  //   if (response.statusCode != 200) {
-  //     ErrorMessage = 'something_went_wrong'.tr;
-  //   } else {
-  //     ErrorMessage = '';
-  //     chargeAmount = double.parse(response.body["chargeAmount"]);
-  //     print(response.body);
-  //   }
-  //   _isLoading = false;
-  //   update();
-  // }
 
-  Future<void> checkBalanceAndFetchCharges({setLoading = true, screen}) async {
+  Future<void> checkBalanceAndFetchCharges({
+    bool setLoading = true,
+    screen,
+  }) async {
     if (!isLoading && setLoading) isLoading = true;
     String? transactionType = '';
-    // if ((int.parse(Get.parameters['trnsType']) == TrnsType.NIDFees.index)) {
-    //   transactionType = 'NID';
-    // } else
+
     if ((int.parse(Get.parameters['trnsType']!) == TrnsType.CashIn.index)) {
       transactionType = 'DP';
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.NIDFees.index)) {
       transactionType = 'NID';
-    }
-    // else if ((int.parse(Get.parameters['trnsType']) ==
-    //     TrnsType.DPDCPostPaid.index)) {
-    //   transactionType = 'DPDC';
-    // }
-    else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.DPDCPrePaid.index)) {
       transactionType = 'DPDCPR';
     } else if ((int.parse(Get.parameters['trnsType']!) ==
@@ -335,21 +326,17 @@ class TrnsController extends GetxController implements GetxService {
         TrnsType.LNTXE.index)) {
       transactionType = "LNTXE";
     }
-    // else if ((int.parse(Get.parameters['trnsType']) ==
-    //     TrnsType.Insurance.index)) {
-    //   transactionType = selectedCompany.code;
-    // }
     var actions = [trnsRepo.balanceCheck()];
     if (transactionType != '') {
-      actions.add(fetchFeesAndCharges(transactionType));
+      actions.add(fetchFeesAndCharges(transactionType!));
     }
     List<Response> responses = await Future.wait(actions);
     if (responses.any((element) => element.statusCode != 200)) {
     } else {
       walletBalance = double.parse(responses[0].body["currentBalance"]);
-      if (responses.length > 1 && screen != null)
-        screen.feesAndCharges =
-            new FeesAndChargesModel.fromJson(responses[1].body);
+      if (responses.length > 1 && screen != null) {
+        screen.feesAndCharges = FeesAndChargesModel.fromJson(responses[1].body);
+      }
 
       // chargeAmount = double.parse(responses[1].body["chargeAmount"]);
       chargeAmount = 2.0;
@@ -374,7 +361,8 @@ class TrnsController extends GetxController implements GetxService {
     Response response = await trnsRepo.getUtilities();
     if (response.statusCode == 200) {
       utilities = List<UtilityModel>.from(
-          response.body.map((e) => UtilityModel.fromJson(e)).toList());
+        response.body.map((e) => UtilityModel.fromJson(e)).toList(),
+      );
     }
     isLoading = false;
     update();
@@ -399,10 +387,12 @@ class TrnsController extends GetxController implements GetxService {
     /// so, user can input custom bill amount
     /// then go to amount input screen
     if (institutePreviewPaymentModel!.isCustomAmount) {
-      Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-          int.parse(Get.parameters['trnsType']!)));
+      Get.toNamed(
+        RouteHelper.getTrnsAmountInputScreen(
+          int.parse(Get.parameters['trnsType']!),
+        ),
+      );
     }
-
     /// Else fetch current balance for flow 1, 2
     /// where bill amount is fixed from api response.
     else {
@@ -414,17 +404,22 @@ class TrnsController extends GetxController implements GetxService {
         /// Check if user has sufficient balance
         if (institutePreviewPaymentModel!.totalAmount! > walletBalance) {
           showSnackBar(
-              message: 'minimum_balance_needed'.tr +
-                  ' ৳${institutePreviewPaymentModel!.totalAmount}.',
-              type: SnackbarType.Failed.index);
+            message:
+                '${'minimum_balance_needed'.tr} ৳${institutePreviewPaymentModel!.totalAmount}.',
+            type: SnackbarType.Failed.index,
+          );
         } else {
-          Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-              int.parse(Get.parameters['trnsType']!)));
+          Get.toNamed(
+            RouteHelper.getTrnsSubmitScreen(
+              int.parse(Get.parameters['trnsType']!),
+            ),
+          );
         }
       } else {
         showSnackBar(
-            message: getResponseMessage(response),
-            type: SnackbarType.Failed.index);
+          message: getResponseMessage(response),
+          type: SnackbarType.Failed.index,
+        );
       }
     }
 
@@ -433,8 +428,9 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   /// Fetch Institution Fees & Charges for custom amount input.
-  Future<void> fetchInstitutionFeesForAmountInput(
-      {required String code}) async {
+  Future<void> fetchInstitutionFeesForAmountInput({
+    required String code,
+  }) async {
     if (!isLoading) {
       isLoading = true;
       update();
@@ -448,24 +444,30 @@ class TrnsController extends GetxController implements GetxService {
 
       institutePreviewPaymentModel!.totalAmount =
           double.parse(amountTextController.text) +
-              double.parse(institutePreviewPaymentModel!.chargeAmount!);
+          double.parse(institutePreviewPaymentModel!.chargeAmount!);
 
       if (institutePreviewPaymentModel!.totalAmount! > walletBalance) {
         showSnackBar(
-            message: 'minimum_balance_needed'.tr +
-                ' ৳${institutePreviewPaymentModel!.totalAmount}.',
-            type: SnackbarType.Failed.index);
+          message:
+              '${'minimum_balance_needed'.tr} ৳${institutePreviewPaymentModel!.totalAmount}.',
+          type: SnackbarType.Failed.index,
+        );
       } else {
-        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-            int.parse(Get.parameters['trnsType']!)));
+        Get.toNamed(
+          RouteHelper.getTrnsSubmitScreen(
+            int.parse(Get.parameters['trnsType']!),
+          ),
+        );
       }
     } else {
       showSnackBar(
-          message: (response.body['message'] != null &&
-                  response.body['message']! != "")
-              ? response.body['message']
-              : "charge_processing_error".tr,
-          type: SnackbarType.Failed.index);
+        message:
+            (response.body['message'] != null &&
+                response.body['message']! != "")
+            ? response.body['message']
+            : "charge_processing_error".tr,
+        type: SnackbarType.Failed.index,
+      );
     }
 
     isLoading = false;
@@ -479,26 +481,31 @@ class TrnsController extends GetxController implements GetxService {
         : institutePreviewPaymentModel!.billAmount;
 
     Response response = await trnsRepo.getInstitutionFeeCharge(
-        toUserNumber: recipientPhoneNumberController.text,
-        transactionType: code,
-        amount: double.parse(billAmount!));
+      toUserNumber: recipientPhoneNumberController.text,
+      transactionType: code,
+      amount: double.parse(billAmount!),
+    );
 
     if (response.statusCode == 200 &&
         (response.body["chargeAmount"] != null ||
             response.body["chargeAmount"] != "")) {
-      return new Response(
-          body: {"chargeAmount": response.body["chargeAmount"]},
-          statusText: "success",
-          statusCode: 200);
+      return Response(
+        body: {"chargeAmount": response.body["chargeAmount"]},
+        statusText: "success",
+        statusCode: 200,
+      );
     }
 
     String message =
         (response.body['message'] != null && response.body['message'] != "")
-            ? response.body['message']
-            : "charge_processing_error".tr;
+        ? response.body['message']
+        : "charge_processing_error".tr;
 
-    return new Response(
-        body: {"message": message}, statusText: "failed", statusCode: 400);
+    return Response(
+      body: {"message": message},
+      statusText: "failed",
+      statusCode: 400,
+    );
   }
 
   /// Function to submit Dynamic Institute Payment.
@@ -508,36 +515,37 @@ class TrnsController extends GetxController implements GetxService {
 
     await trnsRepo
         .dynamicInstitutionPaymentSubmit(
-            amount: institutePreviewPaymentModel!.isCustomAmount
-                ? amountTextController.text
-                : institutePreviewPaymentModel!.billAmount!,
-            transactionId:
-                institutePreviewPaymentModel!.response!.transactionId!,
-            pin: base64.encode(utf8.encode(that.pinCodeController.text)))
+          amount: institutePreviewPaymentModel!.isCustomAmount
+              ? amountTextController.text
+              : institutePreviewPaymentModel!.billAmount!,
+          transactionId: institutePreviewPaymentModel!.response!.transactionId!,
+          pin: base64.encode(utf8.encode(that.pinCodeController.text)),
+        )
         .then((Response response) async {
-      if (response.statusCode == 200) {
-        var payload = {
-          'trxId': response.body['transactionId'] != null
-              ? response.body['transactionId']
-              : getTrxID(response.body['message'].toString()),
-          'charge': institutePreviewPaymentModel!.chargeAmount,
-          'message': response.body['message']
-        };
+          if (response.statusCode == 200) {
+            var payload = {
+              'trxId':
+                  response.body['transactionId'] ??
+                  getTrxID(response.body['message'].toString()),
+              'charge': institutePreviewPaymentModel!.chargeAmount,
+              'message': response.body['message'],
+            };
 
-        await fetchBalance();
-        Get.back();
-        that.getSuccessDialog(this, payload);
-      } else if (response.statusCode == 400) {
-        Get.back();
-        that.getErrorDialog(this, response.body['message']);
-      } else {
-        Get.back();
-        that.getErrorDialog(this, 'something_went_wrong'.tr);
-      }
-    }).catchError((onError) {
-      Get.back();
-      that.getErrorDialog(this, 'something_went_wrong'.tr);
-    });
+            await fetchBalance();
+            Get.back();
+            that.getSuccessDialog(this, payload);
+          } else if (response.statusCode == 400) {
+            Get.back();
+            that.getErrorDialog(this, response.body['message']);
+          } else {
+            Get.back();
+            that.getErrorDialog(this, 'something_went_wrong'.tr);
+          }
+        })
+        .catchError((onError) {
+          Get.back();
+          that.getErrorDialog(this, 'something_went_wrong'.tr);
+        });
 
     _isLoading = false;
     update();
@@ -545,7 +553,7 @@ class TrnsController extends GetxController implements GetxService {
 
   /// Fetch Bill Fee & Charge.
   ///
-  /// Currently, this function is used for getting bill fee charge for 
+  /// Currently, this function is used for getting bill fee charge for
   /// * Insurance Payment
   ///
   /// It can be used for Institution Fee Charge as well.
@@ -557,39 +565,47 @@ class TrnsController extends GetxController implements GetxService {
         : institutePreviewPaymentModel!.billAmount;
 
     Response response = await trnsRepo.getBillFeeCharge(
-        toUserNumber: recipientPhoneNumberController.text,
-        transactionType: code,
-        amount: double.parse(billAmount!));
+      toUserNumber: recipientPhoneNumberController.text,
+      transactionType: code,
+      amount: double.parse(billAmount!),
+    );
 
     if (response.statusCode == 200 &&
         (response.body["chargeAmount"] != null ||
             response.body["chargeAmount"] != "")) {
-      return new Response(
-          body: {"chargeAmount": response.body["chargeAmount"]},
-          statusText: "success",
-          statusCode: 200);
+      return Response(
+        body: {"chargeAmount": response.body["chargeAmount"]},
+        statusText: "success",
+        statusCode: 200,
+      );
     }
 
     String message =
         (response.body['message'] != null && response.body['message'] != "")
-            ? response.body['message']
-            : "charge_processing_error".tr;
+        ? response.body['message']
+        : "charge_processing_error".tr;
 
-    return new Response(
-        body: {"message": message}, statusText: "failed", statusCode: 400);
+    return Response(
+      body: {"message": message},
+      statusText: "failed",
+      statusCode: 400,
+    );
   }
 
   /// get Response Message from list of responses
   /// If we find any message from a list then return
   /// the first message
-  String getMessagesFromListResponse(List<Response> responses,
-      {String key = 'message'}) {
-    responses.forEach((response) {
-      if (response.body[key] != null || response.body[key] != "")
-        return response.body[key];
-      else if (response.body[key] != null || response.body[key] != "")
-        return response.body[key];
-    });
+  String getMessagesFromListResponse(
+    List<Response> responses, {
+    String key = 'message',
+  }) {
+    for (var response in responses) {
+      if (response.body[key] != null || response.body[key] != "") {
+        continue;
+      } else if (response.body[key] != null || response.body[key] != "") {
+        continue;
+      }
+    }
 
     return 'something_went_wrong'.tr;
   }
@@ -610,32 +626,33 @@ class TrnsController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       companies = response.body != null
           ? List<CompanyModel>.from(
-              response.body.map((e) => CompanyModel.fromJson(e)).toList())
+              response.body.map((e) => CompanyModel.fromJson(e)).toList(),
+            )
           : [];
 
-      // Manually adding Wada Insurance
-      // companies.add(CompanyModel(
-      //     code: "WI",
-      //     description: "Waadaa Insure",
-      //     iconSource: AppConstants.WADA_INSURANCE["ICON"]));
       foundCompanies = companies;
     } else {
       showMessageDialog(
-          isError: true,
-          isDismissible: true,
-          onClose: () {},
-          bodyContent:
-              Text(response.body['message'], textAlign: TextAlign.center),
-          footerContent: Text(
-            'back'.tr,
-            style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+        isError: true,
+        isDismissible: true,
+        onClose: () {},
+        bodyContent: Text(
+          response.body['message'],
+          textAlign: TextAlign.center,
+        ),
+        footerContent: Text(
+          'back'.tr,
+          style: TextStyle(
+            fontSize: Dimensions.FONT_SIZE_LARGE,
+            color: BtnTextColor,
           ),
-          footerBgColor: ErrorColor,
-          footerWidgetOnTap: () {
-            Get.back();
-            Get.back();
-          });
+        ),
+        footerBgColor: ErrorColor,
+        footerWidgetOnTap: () {
+          Get.back();
+          Get.back();
+        },
+      );
     }
     isLoading = false;
     update();
@@ -649,111 +666,115 @@ class TrnsController extends GetxController implements GetxService {
       update();
     }
     final response = await http.get(Uri.parse(link));
-    MerchantModel merchant = new MerchantModel();
+    MerchantModel merchant = MerchantModel();
     bool isFetched = false;
 
     if (response.statusCode == 200) {
       merchant = MerchantModel.fromJson(jsonDecode(response.body));
-      String _phoneNumber = merchant.accountNumber.toString();
-      if (_phoneNumber.startsWith('8')) {
-        _phoneNumber = _phoneNumber.substring(2);
+      String phoneNumber = merchant.accountNumber.toString();
+
+      if (phoneNumber.startsWith('8')) {
+        phoneNumber = phoneNumber.substring(2);
       }
-      recipientPhoneNumberController.text = _phoneNumber;
+
+      recipientPhoneNumberController.text = phoneNumber;
       merchantNameController.text = merchant.accountName!;
       isFetched = true;
     } else {
       isFetched = false;
       showMessageDialog(
-          isError: true,
-          isDismissible: true,
-          onClose: () {},
-          bodyContent: Text("Please try again.", textAlign: TextAlign.center),
-          footerContent: Text(
-            'back'.tr,
-            style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+        isError: true,
+        isDismissible: true,
+        onClose: () {},
+        bodyContent: Text("Please try again.", textAlign: TextAlign.center),
+        footerContent: Text(
+          'back'.tr,
+          style: TextStyle(
+            fontSize: Dimensions.FONT_SIZE_LARGE,
+            color: BtnTextColor,
           ),
-          footerBgColor: ErrorColor,
-          footerWidgetOnTap: () {
-            Get.back();
-          });
+        ),
+        footerBgColor: ErrorColor,
+        footerWidgetOnTap: () {
+          Get.back();
+        },
+      );
     }
     isLoading = false;
     update();
     return isFetched;
   }
 
-  void setBalanceFromResponse(response) {
+  void setBalanceFromResponse(Response response) {
     walletBalance = double.parse(
-        double.parse(response.body["currentBalance"]).toStringAsFixed(2));
+      double.parse(response.body["currentBalance"]).toStringAsFixed(2),
+    );
   }
 
   Future<Response> fetchConfigData() {
     return trnsRepo.fetchConfigData();
   }
 
-  Future<Response> fetchFeesAndCharges(code) {
+  Future<Response> fetchFeesAndCharges(String code) {
     return trnsRepo.fetchFeesAndCharges(
-        ToUserNumber: recipientPhoneNumberController.text,
-        TransactionType: code,
-        Amount: amountTextController.text == ''
-            ? null
-            : double.parse(amountTextController.text));
+      ToUserNumber: recipientPhoneNumberController.text,
+      TransactionType: code,
+      Amount: amountTextController.text == ''
+          ? null
+          : double.parse(amountTextController.text),
+    );
   }
 
-  Future<Response> getFeesAndCommission(String code, String ToUserNumber) {
+  Future<Response> getFeesAndCommission(String code, String toUserNumber) {
     return trnsRepo.getFeesAndCommission(
-        ToUserNumber: ToUserNumber.isEmpty
-            ? recipientPhoneNumberController.text
-            : ToUserNumber,
-        TransactionType: code,
-        Amount: amountTextController.text == ''
-            ? null
-            : double.parse(amountTextController.text));
+      ToUserNumber: toUserNumber.isEmpty
+          ? recipientPhoneNumberController.text
+          : toUserNumber,
+      TransactionType: code,
+      Amount: amountTextController.text == ''
+          ? null
+          : double.parse(amountTextController.text),
+    );
   }
 
   /// For all of the Services sufficientBalanceCheck function used to check sufficient balance, fees & charges.
   /// But for BPDB Prepaid, DPDC Postpaid for some backend reason we have to get fees & commission separately.
   /// So, here we are we are getting fees & commission and current balance and then
   /// checking if total fees is smaller than current balance or not.
-  void getFeesAndCommision(String code, String ToUserNumber) async {
+  void getFeesAndCommision(String code, String toUserNumber) async {
     isNextLoading = true;
     update();
 
     var actions = [
-      getFeesAndCommission(code, ToUserNumber),
-      fetchCurrentBalance()
+      getFeesAndCommission(code, toUserNumber),
+      fetchCurrentBalance(),
     ];
 
     List<Response> responses = await Future.wait(actions);
 
     if (responses.any((element) => element.statusCode != 200)) {
-      // String message = "";
-
-      // if (responses[0]?.body['message'] != null ||
-      //     responses[0]?.body['message'] != "")
-      //   message = responses[0]?.body['message'];
-      // else if (responses[1]?.body['message'] != null ||
-      //     responses[0]?.body['message'] != "")
-      //   message = responses[1]?.body['message'];
-      // else
-      //   message = 'Something went wrong. Try later.';
-
       showSnackBar(
-          message: 'Something went wrong. Try later.',
-          type: SnackbarType.Failed.index);
+        message: 'Something went wrong. Try later.',
+        type: SnackbarType.Failed.index,
+      );
     } else {
       setBalanceFromResponse(responses[1]);
 
-      feesAndCommissionModel =
-          new FeesAndCommissionModel.fromJson(jsonDecode(responses[0].body));
+      feesAndCommissionModel = FeesAndCommissionModel.fromJson(
+        jsonDecode(responses[0].body),
+      );
 
       if (feesAndCommissionModel!.totalAmount > walletBalance) {
         showSnackBar(
-            message: "insufficient_funds".tr, type: SnackbarType.Failed.index);
+          message: "insufficient_funds".tr,
+          type: SnackbarType.Failed.index,
+        );
       } else {
-        Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-            int.parse(Get.parameters['trnsType']!)));
+        Get.toNamed(
+          RouteHelper.getTrnsSubmitScreen(
+            int.parse(Get.parameters['trnsType']!),
+          ),
+        );
       }
     }
 
@@ -762,85 +783,105 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   Future<void> getFeesAndCommissionForBPDB(
-      String code, String ToUserNumber) async {
+    String code,
+    String toUserNumber,
+  ) async {
     isNextLoading = true;
     update();
 
-    await getFeesAndCommission(code, ToUserNumber).then((response) async {
-      if (response.statusCode != 200) {
-        showSnackBar(
-            message: response.body['message']
-                ? response.body['message']
-                : 'something_went_wrong'.tr,
-            type: SnackbarType.Failed.index);
-      } else {
-        feesAndCommissionModel =
-            new FeesAndCommissionModel.fromJson(jsonDecode(response.body));
-
-        if (feesAndCommissionModel!.totalAmount > walletBalance) {
-          showSnackBar(
-              message: "insufficient_funds".tr,
-              type: SnackbarType.Failed.index);
-        } else {
-          await trnsRepo
-              .fetchBPDBBill(
-                  meterNumber: customerNumberController.text,
-                  billAmount: amountTextController.text,
-                  notificationNumber: recipientPhoneNumberController.text)
-              .then((response) {
-            if (response.statusCode != 200) {
-              String message = response.body.containsKey('message')
+    await getFeesAndCommission(code, toUserNumber)
+        .then((response) async {
+          if (response.statusCode != 200) {
+            showSnackBar(
+              message: response.body['message']
                   ? response.body['message']
-                  : 'something_went_wrong'.tr;
-              showModalErrorMessage(message);
-            } else if (response.statusCode == 200) {
-              bpdbprFetchModel = new BPDBPRFetchModel.fromJson(response.body);
+                  : 'something_went_wrong'.tr,
+              type: SnackbarType.Failed.index,
+            );
+          } else {
+            feesAndCommissionModel = FeesAndCommissionModel.fromJson(
+              jsonDecode(response.body),
+            );
 
-              if (bpdbprFetchModel!.responseType == "success") {
-                Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-                    int.parse(Get.parameters['trnsType']!)));
-              } else if (bpdbprFetchModel!.responseType == "info") {
-                showMessageDialog(
-                    isDismissible: true,
-                    isError: false,
-                    bodyContent: Column(
-                      children: [
-                        Text(
-                          'bill_already_paid'.tr,
-                          style: TextStyle(
-                              fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-                              color: PrimaryColor),
-                        )
-                      ],
-                    ),
-                    bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
-                    footerBgColor: PrimaryColor,
-                    footerContent: Text(
-                      'home'.tr,
-                      style: TextStyle(
-                          fontSize: Dimensions.FONT_SIZE_LARGE,
-                          color: BtnTextColor),
-                    ),
-                    onClose: () =>
-                        Get.offAllNamed(RouteHelper.getDashboardRoute()),
-                    footerWidgetOnTap: () =>
-                        Get.offAllNamed(RouteHelper.getDashboardRoute()));
-              } else if (bpdbprFetchModel!.responseType == "error") {
-                showModalErrorMessage(bpdbprFetchModel!.responseMessage);
-              }
+            if (feesAndCommissionModel!.totalAmount > walletBalance) {
+              showSnackBar(
+                message: "insufficient_funds".tr,
+                type: SnackbarType.Failed.index,
+              );
+            } else {
+              await trnsRepo
+                  .fetchBPDBBill(
+                    meterNumber: customerNumberController.text,
+                    billAmount: amountTextController.text,
+                    notificationNumber: recipientPhoneNumberController.text,
+                  )
+                  .then((response) {
+                    if (response.statusCode != 200) {
+                      String message = response.body.containsKey('message')
+                          ? response.body['message']
+                          : 'something_went_wrong'.tr;
+                      showModalErrorMessage(message);
+                    } else if (response.statusCode == 200) {
+                      bpdbprFetchModel = BPDBPRFetchModel.fromJson(
+                        response.body,
+                      );
+
+                      if (bpdbprFetchModel!.responseType == "success") {
+                        Get.toNamed(
+                          RouteHelper.getTrnsInfoConfirmationScreen(
+                            int.parse(Get.parameters['trnsType']!),
+                          ),
+                        );
+                      } else if (bpdbprFetchModel!.responseType == "info") {
+                        showMessageDialog(
+                          isDismissible: true,
+                          isError: false,
+                          bodyContent: Column(
+                            children: [
+                              Text(
+                                'bill_already_paid'.tr,
+                                style: TextStyle(
+                                  fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                                  color: PrimaryColor,
+                                ),
+                              ),
+                            ],
+                          ),
+                          bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+                          footerBgColor: PrimaryColor,
+                          footerContent: Text(
+                            'home'.tr,
+                            style: TextStyle(
+                              fontSize: Dimensions.FONT_SIZE_LARGE,
+                              color: BtnTextColor,
+                            ),
+                          ),
+                          onClose: () =>
+                              Get.offAllNamed(RouteHelper.getDashboardRoute()),
+                          footerWidgetOnTap: () =>
+                              Get.offAllNamed(RouteHelper.getDashboardRoute()),
+                        );
+                      } else if (bpdbprFetchModel!.responseType == "error") {
+                        showModalErrorMessage(
+                          bpdbprFetchModel!.responseMessage,
+                        );
+                      }
+                    }
+                  })
+                  .catchError((error) {
+                    showModalErrorMessage('something_went_wrong'.tr);
+                    print(error);
+                  });
             }
-          }).catchError((error) {
-            showModalErrorMessage('something_went_wrong'.tr);
-            print(error);
-          });
-        }
-      }
-    }).catchError((error) {
-      showSnackBar(
-          message: 'Something went wrong. Try later.',
-          type: SnackbarType.Failed.index);
-      print(error);
-    });
+          }
+        })
+        .catchError((error) {
+          showSnackBar(
+            message: 'Something went wrong. Try later.',
+            type: SnackbarType.Failed.index,
+          );
+          print(error);
+        });
 
     isNextLoading = false;
     update();
@@ -863,49 +904,54 @@ class TrnsController extends GetxController implements GetxService {
     //   recipientPhoneNumberController.text = '';
     //   actions.add(trnsRepo.fetchDSONumber());
     // }
-    Future.wait(actions).then((responses) {
-      setBalanceFromResponse(responses[0]);
-      // if (trnsType == TrnsType.B2BREFUND.index) {
-      //   if (responses[1].body != null &&
-      //       responses[1].body?.containsKey('dsrNumber')) {
-      //     recipientPhoneNumberController.text = responses[1].body['dsrNumber'];
-      //   } else {
-      //     showMessageDialog(
-      //         onClose: () => backToHome(),
-      //         isError: true,
-      //         bodyContent: Text(
-      //           'dso_error_text'.tr,
-      //           textAlign: TextAlign.center,
-      //         ),
-      //         footerContent: Text(
-      //           'home'.tr,
-      //           style: TextStyle(
-      //               fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-      //         ),
-      //         footerBgColor: ErrorColor,
-      //         footerWidgetOnTap: () => backToHome());
-      //   }
-      // }
-      isLoading = false;
-      update();
-    }).catchError((err) {
-      showMessageDialog(
-          onClose: () => backToHome(),
-          isError: true,
-          bodyContent: Text(
-            'something_went_wrong'.tr,
-            textAlign: TextAlign.center,
-          ),
-          footerContent: Text(
-            'home'.tr,
-            style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-          ),
-          footerBgColor: ErrorColor,
-          footerWidgetOnTap: () => backToHome());
-      isLoading = false;
-      update();
-    });
+    Future.wait(actions)
+        .then((responses) {
+          setBalanceFromResponse(responses[0]);
+          // if (trnsType == TrnsType.B2BREFUND.index) {
+          //   if (responses[1].body != null &&
+          //       responses[1].body?.containsKey('dsrNumber')) {
+          //     recipientPhoneNumberController.text = responses[1].body['dsrNumber'];
+          //   } else {
+          //     showMessageDialog(
+          //         onClose: () => backToHome(),
+          //         isError: true,
+          //         bodyContent: Text(
+          //           'dso_error_text'.tr,
+          //           textAlign: TextAlign.center,
+          //         ),
+          //         footerContent: Text(
+          //           'home'.tr,
+          //           style: TextStyle(
+          //               fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+          //         ),
+          //         footerBgColor: ErrorColor,
+          //         footerWidgetOnTap: () => backToHome());
+          //   }
+          // }
+          isLoading = false;
+          update();
+        })
+        .catchError((err) {
+          showMessageDialog(
+            onClose: () => backToHome(),
+            isError: true,
+            bodyContent: Text(
+              'something_went_wrong'.tr,
+              textAlign: TextAlign.center,
+            ),
+            footerContent: Text(
+              'home'.tr,
+              style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_LARGE,
+                color: BtnTextColor,
+              ),
+            ),
+            footerBgColor: ErrorColor,
+            footerWidgetOnTap: () => backToHome(),
+          );
+          isLoading = false;
+          update();
+        });
   }
 
   Future<Response> fetchCurrentBalance() {
@@ -916,11 +962,12 @@ class TrnsController extends GetxController implements GetxService {
     walletBalance = 0.00;
     Response response = await trnsRepo.balanceCheck();
     if (response.statusCode != 200) {
-      ErrorMessage = 'something_went_wrong'.tr;
+      errorMessage = 'something_went_wrong'.tr;
     } else {
-      ErrorMessage = '';
+      errorMessage = '';
       walletBalance = double.parse(
-          double.parse(response.body["currentBalance"]).toStringAsFixed(2));
+        double.parse(response.body["currentBalance"]).toStringAsFixed(2),
+      );
       print(response.body);
     }
     isLoading = false;
@@ -930,12 +977,16 @@ class TrnsController extends GetxController implements GetxService {
 
   Future<Response> fetchDescoPrepaidBreakdown() async {
     return trnsRepo.descoPrepaidConfirmBreakdown(
-        customerNumberController.text, amountTextController.text);
+      customerNumberController.text,
+      amountTextController.text,
+    );
   }
 
   Future<Response> fetchNescoPrepaidBreakdown() async {
     return trnsRepo.nescoPrepaidConfirmBreakdown(
-        customerNumberController.text, amountTextController.text);
+      customerNumberController.text,
+      amountTextController.text,
+    );
   }
 
   void fetchDescoPrepaidConfirmationBreakdown() async {
@@ -945,45 +996,58 @@ class TrnsController extends GetxController implements GetxService {
     }
     trnsRepo
         .descoPrepaidConfirmBreakdown(
-            customerNumberController.text, amountTextController.text)
+          customerNumberController.text,
+          amountTextController.text,
+        )
         .then((response) {
-      if (response.statusCode == 200) {
-        billBreakdown = response.body['message'];
-        billType = response.body['billType'];
-        billTransactionId = response.body['transactionId'];
-      } else {
-        showMessageDialog(
+          if (response.statusCode == 200) {
+            billBreakdown = response.body['message'];
+            billType = response.body['billType'];
+            billTransactionId = response.body['transactionId'];
+          } else {
+            showMessageDialog(
+              isError: true,
+              isDismissible: true,
+              onClose: () {},
+              bodyContent: Text(
+                response.body['message'],
+                textAlign: TextAlign.center,
+              ),
+              footerContent: Text(
+                'back'.tr,
+                style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE,
+                  color: BtnTextColor,
+                ),
+              ),
+              footerBgColor: ErrorColor,
+              footerWidgetOnTap: () => Get.back(),
+            );
+          }
+          _isLoading = false;
+          update();
+        })
+        .catchError((err) {
+          showMessageDialog(
             isError: true,
             isDismissible: true,
-            onClose: () {},
-            bodyContent:
-                Text(response.body['message'], textAlign: TextAlign.center),
+            bodyContent: Text(
+              'something_went_wrong'.tr,
+              textAlign: TextAlign.center,
+            ),
             footerContent: Text(
               'back'.tr,
               style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+                fontSize: Dimensions.FONT_SIZE_LARGE,
+                color: BtnTextColor,
+              ),
             ),
             footerBgColor: ErrorColor,
-            footerWidgetOnTap: () => Get.back());
-      }
-      _isLoading = false;
-      update();
-    }).catchError((err) {
-      showMessageDialog(
-          isError: true,
-          isDismissible: true,
-          bodyContent:
-              Text('something_went_wrong'.tr, textAlign: TextAlign.center),
-          footerContent: Text(
-            'back'.tr,
-            style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-          ),
-          footerBgColor: ErrorColor,
-          footerWidgetOnTap: () => Get.back());
-      _isLoading = false;
-      update();
-    });
+            footerWidgetOnTap: () => Get.back(),
+          );
+          _isLoading = false;
+          update();
+        });
   }
 
   void fetchNidServices() async {
@@ -993,18 +1057,19 @@ class TrnsController extends GetxController implements GetxService {
     }
     Response response = await trnsRepo.getNidServicesList();
     if (response.statusCode == 200) {
-      ErrorMessage = '';
+      errorMessage = '';
       _nidServices = List<NidServiceModel>.from(
-          response.body.map((e) => NidServiceModel.fromJson(e)).toList());
+        response.body.map((e) => NidServiceModel.fromJson(e)).toList(),
+      );
     } else {
-      ErrorMessage = 'something_went_wrong'.tr;
+      errorMessage = 'something_went_wrong'.tr;
     }
 
     _isLoading = false;
     update();
   }
 
-  void updateSelectedBillUserType(value) {
+  void updateSelectedBillUserType(int value) {
     selectedBillUserType = value;
     if (selectedBillUserType != BillUserType.Self.index) {
       recipientPhoneNumberController.text = "";
@@ -1013,11 +1078,12 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   void updateCorrectionType(int value) {
-    selectedCorrectionType =
-        _nidServices!.firstWhere((element) => element.id == value);
+    selectedCorrectionType = _nidServices!.firstWhere(
+      (element) => element.id == value,
+    );
   }
 
-  transactionSubmit(that, int trnsType) {
+  void transactionSubmit(TrnsSubmitScreen that, int trnsType) {
     pinValid = false;
     if (trnsType == TrnsType.NIDFees.index) {
       nidFeesSubmit(that);
@@ -1068,12 +1134,13 @@ class TrnsController extends GetxController implements GetxService {
     update();
     // await checkBalanceAndFetchCharges();
     Response response = await trnsRepo.institutionPaymentSubmit(
-        regNo: recipientPhoneNumberController.text,
-        numberOfMonth: noOfMonths.toString(),
-        shortName: recipientShortName.text,
-        institutionCode: selectedCompany!.code,
-        flow: selectedCompany!.flow,
-        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+      regNo: recipientPhoneNumberController.text,
+      numberOfMonth: noOfMonths.toString(),
+      shortName: recipientShortName.text,
+      institutionCode: selectedCompany!.code,
+      flow: selectedCompany!.flow,
+      pin: base64.encode(utf8.encode(that.pinCodeController.text)),
+    );
 
     if (response.statusCode == 200) {
       var trxId = getTrxID(response.body['message'].toString());
@@ -1086,7 +1153,7 @@ class TrnsController extends GetxController implements GetxService {
       var payload = {
         'trxId': trxId,
         'charge': chargeAmount,
-        'message': response.body['message']
+        'message': response.body['message'],
       };
 
       await fetchBalance();
@@ -1112,12 +1179,13 @@ class TrnsController extends GetxController implements GetxService {
     update();
     // await checkBalanceAndFetchCharges();
     Response response = await trnsRepo.insurancePaymentSubmit(
-        policyNo: policyNumberController.text,
-        policyType: selectedPolicyType,
-        amount: double.parse(amountTextController.text),
-        code: selectedCompany!.code,
-        notificationNumber: recipientPhoneNumberController.text,
-        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+      policyNo: policyNumberController.text,
+      policyType: selectedPolicyType,
+      amount: double.parse(amountTextController.text),
+      code: selectedCompany!.code,
+      notificationNumber: recipientPhoneNumberController.text,
+      pin: base64.encode(utf8.encode(that.pinCodeController.text)),
+    );
 
     if (response.statusCode == 200) {
       var trxId = getTrxID(response.body['message'].toString());
@@ -1150,11 +1218,12 @@ class TrnsController extends GetxController implements GetxService {
     update();
     // await checkBalanceAndFetchCharges();
     Response response = await trnsRepo.descoPostpaidSubmit(
-        notificationNumber: recipientPhoneNumberController.text,
-        billNumber: customerNumberController.text,
-        pin: base64.encode(utf8.encode(that.pinCodeController.text)),
-        billAmount: amountTextController.text,
-        transactionId: billTransactionId);
+      notificationNumber: recipientPhoneNumberController.text,
+      billNumber: customerNumberController.text,
+      pin: base64.encode(utf8.encode(that.pinCodeController.text)),
+      billAmount: amountTextController.text,
+      transactionId: billTransactionId,
+    );
 
     if (response.statusCode == 200) {
       var trxId = getTrxID(response.body['message'].toString());
@@ -1182,12 +1251,13 @@ class TrnsController extends GetxController implements GetxService {
     update();
     // await checkBalanceAndFetchCharges();
     Response response = await trnsRepo.descoPrepaidSubmit(
-        notificationNumber: recipientPhoneNumberController.text,
-        billNumber: customerNumberController.text,
-        billType: billType,
-        transactionId: billTransactionId,
-        amount: amountTextController.text,
-        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+      notificationNumber: recipientPhoneNumberController.text,
+      billNumber: customerNumberController.text,
+      billType: billType,
+      transactionId: billTransactionId,
+      amount: amountTextController.text,
+      pin: base64.encode(utf8.encode(that.pinCodeController.text)),
+    );
 
     if (response.statusCode == 200) {
       var trxId = getTrxID(response.body['message'].toString());
@@ -1217,44 +1287,57 @@ class TrnsController extends GetxController implements GetxService {
     }
     trnsRepo
         .nescoPrepaidConfirmBreakdown(
-            customerNumberController.text, amountTextController.text)
+          customerNumberController.text,
+          amountTextController.text,
+        )
         .then((response) {
-      if (response.statusCode == 200) {
-        billBreakdown = response.body['message'];
-        billTransactionId = response.body['transactionId'];
-      } else {
-        showMessageDialog(
+          if (response.statusCode == 200) {
+            billBreakdown = response.body['message'];
+            billTransactionId = response.body['transactionId'];
+          } else {
+            showMessageDialog(
+              isError: true,
+              isDismissible: true,
+              onClose: () {},
+              bodyContent: Text(
+                response.body['message'],
+                textAlign: TextAlign.center,
+              ),
+              footerContent: Text(
+                'back'.tr,
+                style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE,
+                  color: BtnTextColor,
+                ),
+              ),
+              footerBgColor: ErrorColor,
+              footerWidgetOnTap: () => Get.back(),
+            );
+          }
+          _isLoading = false;
+          update();
+        })
+        .catchError((err) {
+          showMessageDialog(
             isError: true,
             isDismissible: true,
-            onClose: () {},
-            bodyContent:
-                Text(response.body['message'], textAlign: TextAlign.center),
+            bodyContent: Text(
+              'something_went_wrong'.tr,
+              textAlign: TextAlign.center,
+            ),
             footerContent: Text(
               'back'.tr,
               style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+                fontSize: Dimensions.FONT_SIZE_LARGE,
+                color: BtnTextColor,
+              ),
             ),
             footerBgColor: ErrorColor,
-            footerWidgetOnTap: () => Get.back());
-      }
-      _isLoading = false;
-      update();
-    }).catchError((err) {
-      showMessageDialog(
-          isError: true,
-          isDismissible: true,
-          bodyContent:
-              Text('something_went_wrong'.tr, textAlign: TextAlign.center),
-          footerContent: Text(
-            'back'.tr,
-            style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-          ),
-          footerBgColor: ErrorColor,
-          footerWidgetOnTap: () => Get.back());
-      _isLoading = false;
-      update();
-    });
+            footerWidgetOnTap: () => Get.back(),
+          );
+          _isLoading = false;
+          update();
+        });
   }
 
   void nescoPrepaidSubmit(TrnsSubmitScreen that) async {
@@ -1263,11 +1346,12 @@ class TrnsController extends GetxController implements GetxService {
     update();
     // await checkBalanceAndFetchCharges();
     Response response = await trnsRepo.nescoPrepaidSubmit(
-        notificationNumber: recipientPhoneNumberController.text,
-        billNumber: customerNumberController.text,
-        transactionId: billTransactionId,
-        amount: amountTextController.text,
-        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+      notificationNumber: recipientPhoneNumberController.text,
+      billNumber: customerNumberController.text,
+      transactionId: billTransactionId,
+      amount: amountTextController.text,
+      pin: base64.encode(utf8.encode(that.pinCodeController.text)),
+    );
 
     if (response.statusCode == 200) {
       var trxId = getTrxID(response.body['message'].toString());
@@ -1290,72 +1374,20 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
-  // Future<ResponseModel> nescoPostpaidBillCheck() async {
-  //   isNextLoading = true;
-  //   update();
-  //   final DateTime now = DateTime.now();
-  //   String month = now.year.toString();
-  //   month += (now.month - 1).toString().length == 1
-  //       ? '0' + (now.month - 1).toString()
-  //       : now.month.toString();
-  //   billingMonthController.text = month;
-  //   Response response =
-  //       await trnsRepo.NESCOPostPaidDueCheck(customerNumberController.text);
-  //   ResponseModel responseModel;
-  //   if (response.statusCode == 200) {
-  //     if (double.parse(response.body["billAmount"]) > 0) {
-  //       amountTextController.text = (response.body["billAmount"]);
-  //       Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-  //           int.parse(Get.parameters['trnsType'])));
-  //     } else {
-  //       showMessageDialog(
-  //           isError: false,
-  //           bodyContent: Column(
-  //             children: [
-  //               Text(
-  //                 'Bill Already Paid!',
-  //                 style: TextStyle(
-  //                     fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-  //                     color: PrimaryColor),
-  //               ),
-  //               Text(
-  //                 'Customer Number: ${customerNumberController.text}',
-  //                 style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-  //               ),
-  //             ],
-  //           ),
-  //           footerContent: Text(
-  //             'home'.tr,
-  //             style: TextStyle(
-  //                 fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-  //           ),
-  //           bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
-  //           footerBgColor: PrimaryColor,
-  //           onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
-  //           footerWidgetOnTap: () =>
-  //               Get.offAllNamed(RouteHelper.getDashboardRoute()));
-  //     }
-  //   } else {
-  //     showCustomSnackBar('something_went_wrong'.tr);
-  //   }
-  //   isNextLoading = false;
-  //   update();
-  //   return responseModel;
-  // }
-
   void nescoPostpaidSubmit(TrnsSubmitScreen that) async {
     // _isLoading = true;
     that.getProcessingDialog();
     update();
     // await checkBalanceAndFetchCharges();
     Response response = await trnsRepo.nescoPostpaidSubmit(
-        notificationNumber: recipientPhoneNumberController.text,
-        billNumber: customerNumberController.text,
-        billMonth: selectedBillMonth! + 1,
-        billYear: selectedBillYear,
-        billAmount: int.parse(amountTextController.text),
-        transactionId: billTransactionId,
-        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+      notificationNumber: recipientPhoneNumberController.text,
+      billNumber: customerNumberController.text,
+      billMonth: selectedBillMonth! + 1,
+      billYear: selectedBillYear,
+      billAmount: int.parse(amountTextController.text),
+      transactionId: billTransactionId,
+      pin: base64.encode(utf8.encode(that.pinCodeController.text)),
+    );
 
     if (response.statusCode == 200) {
       var trxId = getTrxID(response.body['message'].toString());
@@ -1383,12 +1415,13 @@ class TrnsController extends GetxController implements GetxService {
     update();
 
     Response response = await trnsRepo.dpdcPostpaidSubmit(
-        notificationNumber: recipientPhoneNumberController.text,
-        accountNumber: customerNumberController.text,
-        // locationCode: locationCodeController.text,
-        trxId: DPDCPostPaidtrxId,
-        billMonth: billingMonthController.text,
-        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+      notificationNumber: recipientPhoneNumberController.text,
+      accountNumber: customerNumberController.text,
+      // locationCode: locationCodeController.text,
+      trxId: dpdcPostPaidtrxId,
+      billMonth: billingMonthController.text,
+      pin: base64.encode(utf8.encode(that.pinCodeController.text)),
+    );
 
     if (response.statusCode == 200) {
       var trxId = getTrxID(response.body['message'].toString());
@@ -1413,8 +1446,9 @@ class TrnsController extends GetxController implements GetxService {
 
   Future<Response> DPDCPrePaidFetch() async {
     return trnsRepo.DPDCPrePaidFetch(
-        customerNo: customerNumberController.text,
-        amount: amountTextController.text);
+      customerNo: customerNumberController.text,
+      amount: amountTextController.text,
+    );
   }
 
   void DPDCPrePaidSubmit(TrnsSubmitScreen that) async {
@@ -1423,11 +1457,12 @@ class TrnsController extends GetxController implements GetxService {
     update();
 
     Response response = await trnsRepo.DPDCPrePaidSubmit(
-        customerNo: customerNumberController.text,
-        billAmount: amountTextController.text,
-        notificationNumber: recipientPhoneNumberController.text,
-        transactionId: dpdcFetchModal!.transactionId,
-        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+      customerNo: customerNumberController.text,
+      billAmount: amountTextController.text,
+      notificationNumber: recipientPhoneNumberController.text,
+      transactionId: dpdcFetchModal!.transactionId,
+      pin: base64.encode(utf8.encode(that.pinCodeController.text)),
+    );
 
     if (response.statusCode == 200) {
       var trxId = getTrxID(response.body['message'].toString());
@@ -1456,9 +1491,10 @@ class TrnsController extends GetxController implements GetxService {
     update();
     // await checkBalanceAndFetchCharges();
     Response response = await trnsRepo.b2bRefundSubmit(
-        amount: double.parse(amountTextController.text),
-        recipientNumber: recipientPhoneNumberController.text,
-        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+      amount: double.parse(amountTextController.text),
+      recipientNumber: recipientPhoneNumberController.text,
+      pin: base64.encode(utf8.encode(that.pinCodeController.text)),
+    );
 
     if (response.statusCode == 200) {
       var trxId = getTrxID(response.body['message'].toString());
@@ -1487,9 +1523,10 @@ class TrnsController extends GetxController implements GetxService {
     update();
     // await checkBalanceAndFetchCharges(screen: that);
     Response response = await trnsRepo.cashinSubmit(
-        amount: double.parse(amountTextController.text),
-        recipientNumber: recipientPhoneNumberController.text,
-        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+      amount: double.parse(amountTextController.text),
+      recipientNumber: recipientPhoneNumberController.text,
+      pin: base64.encode(utf8.encode(that.pinCodeController.text)),
+    );
     // {message: An amount of Tk. 1000.0 deposited from 8801812345238.Your current balance is Tk. 78197.0. Fees: Received TK. 0.41 Paid TK. 1000.0. TxID: 4602ff2b-d3b1-46af-85da-89ebcea00fd7}
     if (response.statusCode == 200) {
       var trxId = getTrxID(response.body['message'].toString());
@@ -1517,10 +1554,11 @@ class TrnsController extends GetxController implements GetxService {
     that.getProcessingDialog(message: "${'making_payment'.tr}");
     update();
     Response response = await trnsRepo.REBPrepaidSubmit(
-        notificationNumber: recipientPhoneNumberController.text,
-        meterNumber: customerNumberController.text,
-        amount: amountTextController.text,
-        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+      notificationNumber: recipientPhoneNumberController.text,
+      meterNumber: customerNumberController.text,
+      amount: amountTextController.text,
+      pin: base64.encode(utf8.encode(that.pinCodeController.text)),
+    );
 
     if (response.statusCode == 200) {
       var trxId = getTrxID(response.body['message'].toString());
@@ -1549,11 +1587,12 @@ class TrnsController extends GetxController implements GetxService {
     update();
 
     Response response = await trnsRepo.BPDBPRSubmit(
-        meterNumber: customerNumberController.text,
-        billAmount: amountTextController.text,
-        notificationNumber: recipientPhoneNumberController.text,
-        transactionId: bpdbprFetchModel!.transactionId,
-        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+      meterNumber: customerNumberController.text,
+      billAmount: amountTextController.text,
+      notificationNumber: recipientPhoneNumberController.text,
+      transactionId: bpdbprFetchModel!.transactionId,
+      pin: base64.encode(utf8.encode(that.pinCodeController.text)),
+    );
 
     if (response.statusCode == 200) {
       var trxId = getTrxID(response.body['message'].toString());
@@ -1602,27 +1641,33 @@ class TrnsController extends GetxController implements GetxService {
     print("response.body: ${response.body}");
     if (response.statusCode == 200) {
       rebPrepaidServiceList = response.body != null
-          ? List<REBPrepaidServiceModel>.from(response
-              .body['rebPendingTransactionList']
-              .map((e) => REBPrepaidServiceModel.fromJson(e))
-              .toList())
+          ? List<REBPrepaidServiceModel>.from(
+              response.body['rebPendingTransactionList']
+                  .map((e) => REBPrepaidServiceModel.fromJson(e))
+                  .toList(),
+            )
           : [];
     } else {
       showMessageDialog(
-          isError: true,
-          isDismissible: true,
-          onClose: () {},
-          bodyContent:
-              Text(response.body['message'], textAlign: TextAlign.center),
-          footerContent: Text(
-            'back'.tr,
-            style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+        isError: true,
+        isDismissible: true,
+        onClose: () {},
+        bodyContent: Text(
+          response.body['message'],
+          textAlign: TextAlign.center,
+        ),
+        footerContent: Text(
+          'back'.tr,
+          style: TextStyle(
+            fontSize: Dimensions.FONT_SIZE_LARGE,
+            color: BtnTextColor,
           ),
-          footerBgColor: ErrorColor,
-          footerWidgetOnTap: () {
-            Get.back();
-          });
+        ),
+        footerBgColor: ErrorColor,
+        footerWidgetOnTap: () {
+          Get.back();
+        },
+      );
     }
     _isLoading = false;
     update();
@@ -1633,8 +1678,9 @@ class TrnsController extends GetxController implements GetxService {
   void REBPrepaidRetry(REBPrepaidScreen that, String transactionId) async {
     that.getProcessingDialog(message: "${'making_payment'.tr}");
     update();
-    Response response =
-        await trnsRepo.REBPrepaidRetry(transactionId: transactionId);
+    Response response = await trnsRepo.REBPrepaidRetry(
+      transactionId: transactionId,
+    );
 
     if (response.statusCode == 200) {
       var payload = response.body['message'].toString().replaceAll(';', '\n');
@@ -1643,7 +1689,7 @@ class TrnsController extends GetxController implements GetxService {
     } else if (response.statusCode == 400) {
       Get.back();
       that.getErrorDialog(this, response.body['message']);
-      ErrorMessage = 'something_went_wrong'.tr;
+      errorMessage = 'something_went_wrong'.tr;
     } else {
       Get.back();
       that.getErrorDialog(this, 'something_went_wrong'.tr);
@@ -1657,50 +1703,62 @@ class TrnsController extends GetxController implements GetxService {
   void sufficientBalanceCheck(String code) {
     isNextLoading = true;
     update();
-    fetchFeesAndCharges(code).then((response) {
-      isNextLoading = false;
-      update();
-      if (response.statusCode == 200) {
-        FeesAndChargesModel feesAndCharges =
-            new FeesAndChargesModel.fromJson(response.body);
-        if (feesAndCharges.HasSufficientBalance!) {
-          Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-              int.parse(Get.parameters['trnsType']!)));
-        } else {
+    fetchFeesAndCharges(code)
+        .then((response) {
+          isNextLoading = false;
+          update();
+          if (response.statusCode == 200) {
+            FeesAndChargesModel feesAndCharges = FeesAndChargesModel.fromJson(
+              response.body,
+            );
+            if (feesAndCharges.HasSufficientBalance!) {
+              Get.toNamed(
+                RouteHelper.getTrnsSubmitScreen(
+                  int.parse(Get.parameters['trnsType']!),
+                ),
+              );
+            } else {
+              showSnackBar(
+                message: "insufficient_funds".tr,
+                type: SnackbarType.Failed.index,
+              );
+            }
+          } else {
+            showSnackBar(
+              message: 'Something went wrong. Try later.',
+              type: SnackbarType.Failed.index,
+            );
+          }
+        })
+        .catchError((error) {
+          isNextLoading = false;
+          update();
           showSnackBar(
-              message: "insufficient_funds".tr,
-              type: SnackbarType.Failed.index);
-        }
-      } else {
-        showSnackBar(
             message: 'Something went wrong. Try later.',
-            type: SnackbarType.Failed.index);
-      }
-    }).catchError((error) {
-      isNextLoading = false;
-      update();
-      showSnackBar(
-          message: 'Something went wrong. Try later.',
-          type: SnackbarType.Failed.index);
-      print(error);
-    });
+            type: SnackbarType.Failed.index,
+          );
+          print(error);
+        });
   }
 
   /// Get Polli Bidyut Prepaid Receipt
-  void REBPrepaidReceipt(
-      {required TrnsSubmitScreen that, required String trxId}) async {
+  void REBPrepaidReceipt({
+    required TrnsSubmitScreen that,
+    required String trxId,
+  }) async {
     that.getProcessingDialog();
     update();
     Response response = await trnsRepo.REBPrepaidReceipt(trxId: trxId);
     if (response.statusCode == 200) {
       Get.back();
-      ErrorMessage = '';
+      this.errorMessage = '';
       _rebPrepaidReceiptModel = REBPrepaidReceiptModel.fromJson(response.body);
       // generateREBPrepaidPdf(_rebPrepaidReceiptModel);
 
       /// Using Generate PDF Function from Statement Controller
-      Get.find<StatementController>()
-          .generateREBPrepaidPdf(_rebPrepaidReceiptModel);
+      Get.find<StatementController>().generateREBPrepaidPdf(
+        _rebPrepaidReceiptModel,
+      );
 
       // Get.toNamed(RouteHelper.getREBPrepaidReceipt(
       //     int.parse(Get.parameters['trnsType'])));
@@ -1714,21 +1772,24 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   /// Get DPDC Postpaid Receipt
-  void DPDCPostpaidReceipt(
-      {required TrnsSubmitScreen that, required String trxId}) async {
+  void DPDCPostpaidReceipt({
+    required TrnsSubmitScreen that,
+    required String trxId,
+  }) async {
     that.getProcessingDialog();
     update();
 
     Response response = await trnsRepo.DPDCPostPaidReceipt(trxId: trxId);
     if (response.statusCode == 200) {
       Get.back();
-      ErrorMessage = '';
+      this.errorMessage = '';
       DPDCPostPaidReceiptModel dpdcPostPaidReceiptModel =
           DPDCPostPaidReceiptModel.fromJson(response.body);
 
       /// Using Generate PDF Function from Statement Controller
-      Get.find<StatementController>()
-          .generateDPDCPostpaidPdf(dpdcPostPaidReceiptModel);
+      Get.find<StatementController>().generateDPDCPostpaidPdf(
+        dpdcPostPaidReceiptModel,
+      );
     } else {
       Get.back();
       var errorMessage = jsonDecode(response.body['message']);
@@ -1740,17 +1801,20 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   /// Get BPDBPR Receipt
-  void BPDBPRReceipt(
-      {required TrnsSubmitScreen that, required String trxId}) async {
+  void BPDBPRReceipt({
+    required TrnsSubmitScreen that,
+    required String trxId,
+  }) async {
     that.getProcessingDialog();
     update();
 
     Response response = await trnsRepo.BPDBPRReceipt(trxId: trxId);
     if (response.statusCode == 200) {
       Get.back();
-      ErrorMessage = '';
-      BPDBPRReceiptModel bpdbprReceiptModel =
-          BPDBPRReceiptModel.fromJson(response.body);
+      this.errorMessage = '';
+      BPDBPRReceiptModel bpdbprReceiptModel = BPDBPRReceiptModel.fromJson(
+        response.body,
+      );
 
       /// Using Generate PDF Function from Statement Controller
       Get.find<StatementController>().generateBPDBPRPdf(bpdbprReceiptModel);
@@ -1792,8 +1856,10 @@ class TrnsController extends GetxController implements GetxService {
   // }
 
   /// Get DPDC Prepaid Receipt
-  void DPDCPrepaidReceipt(
-      {required TrnsSubmitScreen that, required String trxId}) async {
+  void DPDCPrepaidReceipt({
+    required TrnsSubmitScreen that,
+    required String trxId,
+  }) async {
     that.getProcessingDialog();
     update();
 
@@ -1801,14 +1867,15 @@ class TrnsController extends GetxController implements GetxService {
     // print("Response Status Code: ${response.statusCode}");
     if (response.statusCode == 200) {
       Get.back();
-      ErrorMessage = '';
+      this.errorMessage = '';
 
       DPDCPrePaidReceiptModel dpdcPrePaidReceiptModel =
           DPDCPrePaidReceiptModel.fromJson(response.body);
 
       /// Using Generate PDF Function from Statement Controller
-      Get.find<StatementController>()
-          .generateDPDCPrepaidPdf(dpdcPrePaidReceiptModel);
+      Get.find<StatementController>().generateDPDCPrepaidPdf(
+        dpdcPrePaidReceiptModel,
+      );
     } else {
       Get.back();
       var errorMessage = jsonDecode(response.body['message']);
@@ -1824,12 +1891,14 @@ class TrnsController extends GetxController implements GetxService {
     update();
     // await checkBalanceAndFetchCharges();
     Response response = await trnsRepo.merchantPaymentSubmit(
-        recipientNumber: recipientPhoneNumberController.text,
-        amount: double.parse(amountTextController.text),
-        notificationNumber:
-            sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER),
-        purpose: merchantPurposeInputController.text,
-        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+      recipientNumber: recipientPhoneNumberController.text,
+      amount: double.parse(amountTextController.text),
+      notificationNumber: sharedPreferences.getString(
+        AppConstants.USER_MOBILE_NUMBER,
+      ),
+      purpose: merchantPurposeInputController.text,
+      pin: base64.encode(utf8.encode(that.pinCodeController.text)),
+    );
     Get.back();
     if (response.statusCode == 200) {
       var trxId = response.body['message'].toString().split('TxID:')[1].trim();
@@ -1848,7 +1917,9 @@ class TrnsController extends GetxController implements GetxService {
       // ErrorMessage = 'something_went_wrong'.tr;
     } else {
       that.getErrorDialog(
-          this, 'Something went wrong. Please try again later.');
+        this,
+        'Something went wrong. Please try again later.',
+      );
     }
 
     _isLoading = false;
@@ -1858,8 +1929,9 @@ class TrnsController extends GetxController implements GetxService {
 
   Future<Response> getNidCharges() async {
     return trnsRepo.nidCharges(
-        nidNo: nidNumberTextController.text,
-        correctionType: selectedCorrectionType!.id);
+      nidNo: nidNumberTextController.text,
+      correctionType: selectedCorrectionType!.id,
+    );
   }
 
   void nidFeesSubmit(TrnsSubmitScreen that) async {
@@ -1868,14 +1940,15 @@ class TrnsController extends GetxController implements GetxService {
     update();
     // await checkBalanceAndFetchCharges();
     Response response = await trnsRepo.nidFeePayment(
-        nidNo: nidNumberTextController.text,
-        correctionType: selectedCorrectionType!.id,
-        notificationNumber: recipientPhoneNumberController.text,
-        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+      nidNo: nidNumberTextController.text,
+      correctionType: selectedCorrectionType!.id,
+      notificationNumber: recipientPhoneNumberController.text,
+      pin: base64.encode(utf8.encode(that.pinCodeController.text)),
+    );
 
     if (response.statusCode == 200) {
       Get.back();
-      ErrorMessage = '';
+      errorMessage = '';
       var trxId = response.body['message'].toString().split('TxID:')[1].trim();
       var payload = {'trxId': trxId, 'message': response.body['message']};
       // await checkBalanceAndFetchCharges();
@@ -1899,69 +1972,87 @@ class TrnsController extends GetxController implements GetxService {
       if (Get.parameters['trnsType'] == TrnsType.CashIn.index.toString()) {
         isNextLoading = true;
         update();
-        checkUserType(recipientPhoneNumberController.text).then((response) {
-          isNextLoading = false;
-          update();
-          if (response.statusCode == 200 &&
-              response.body.containsKey('userType')) {
-            if (response.body['userType'] == 'User')
-              Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-                  int.parse(Get.parameters['trnsType']!)));
-            else {
-              showMessageDialog(
+        checkUserType(recipientPhoneNumberController.text)
+            .then((response) {
+              isNextLoading = false;
+              update();
+              if (response.statusCode == 200 &&
+                  response.body.containsKey('userType')) {
+                if (response.body['userType'] == 'User') {
+                  Get.toNamed(
+                    RouteHelper.getTrnsAmountInputScreen(
+                      int.parse(Get.parameters['trnsType']!),
+                    ),
+                  );
+                } else {
+                  showMessageDialog(
+                    isError: true,
+                    isDismissible: true,
+                    onClose: () {},
+                    bodyContent: Text(
+                      'user_not_found'.tr,
+                      textAlign: TextAlign.center,
+                    ),
+                    footerContent: Text(
+                      'back'.tr,
+                      style: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_LARGE,
+                        color: BtnTextColor,
+                      ),
+                    ),
+                    footerBgColor: ErrorColor,
+                    footerWidgetOnTap: () {
+                      Get.back();
+                    },
+                  );
+                }
+              } else {
+                showMessageDialog(
                   isError: true,
                   isDismissible: true,
                   onClose: () {},
-                  bodyContent:
-                      Text('user_not_found'.tr, textAlign: TextAlign.center),
+                  bodyContent: Text(
+                    'something_went_wrong'.tr,
+                    textAlign: TextAlign.center,
+                  ),
                   footerContent: Text(
                     'back'.tr,
                     style: TextStyle(
-                        fontSize: Dimensions.FONT_SIZE_LARGE,
-                        color: BtnTextColor),
+                      fontSize: Dimensions.FONT_SIZE_LARGE,
+                      color: BtnTextColor,
+                    ),
                   ),
                   footerBgColor: ErrorColor,
                   footerWidgetOnTap: () {
                     Get.back();
-                  });
-            }
-          } else {
-            showMessageDialog(
+                  },
+                );
+              }
+            })
+            .catchError((error) {
+              isNextLoading = false;
+              update();
+              showMessageDialog(
                 isError: true,
                 isDismissible: true,
                 onClose: () {},
-                bodyContent: Text('something_went_wrong'.tr,
-                    textAlign: TextAlign.center),
+                bodyContent: Text(
+                  'something_went_wrong'.tr,
+                  textAlign: TextAlign.center,
+                ),
                 footerContent: Text(
                   'back'.tr,
                   style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_LARGE,
-                      color: BtnTextColor),
+                    fontSize: Dimensions.FONT_SIZE_LARGE,
+                    color: BtnTextColor,
+                  ),
                 ),
                 footerBgColor: ErrorColor,
                 footerWidgetOnTap: () {
                   Get.back();
-                });
-          }
-        }).catchError((error) {
-          isNextLoading = false;
-          update();
-          showMessageDialog(
-              isError: true,
-              isDismissible: true,
-              onClose: () {},
-              bodyContent:
-                  Text('something_went_wrong'.tr, textAlign: TextAlign.center),
-              footerContent: Text(
-                'back'.tr,
-                style: TextStyle(
-                    fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-              ),
-              footerBgColor: ErrorColor,
-              footerWidgetOnTap: () {
-                Get.back();
-              });
-        });
+                },
+              );
+            });
         // checkUserStatus();
         // Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
         //     int.parse(Get.parameters['trnsType'])));
@@ -1970,8 +2061,11 @@ class TrnsController extends GetxController implements GetxService {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
-        Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-            int.parse(Get.parameters['trnsType']!)));
+        Get.toNamed(
+          RouteHelper.getTrnsAmountInputScreen(
+            int.parse(Get.parameters['trnsType']!),
+          ),
+        );
       } else if (Get.parameters['trnsType'] ==
           TrnsType.DPDCPostPaid.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
@@ -1983,15 +2077,21 @@ class TrnsController extends GetxController implements GetxService {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
-        Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-            int.parse(Get.parameters['trnsType']!)));
+        Get.toNamed(
+          RouteHelper.getTrnsAmountInputScreen(
+            int.parse(Get.parameters['trnsType']!),
+          ),
+        );
       } else if (Get.parameters['trnsType'] ==
           TrnsType.DESCOPrePaid.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
-        Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-            int.parse(Get.parameters['trnsType']!)));
+        Get.toNamed(
+          RouteHelper.getTrnsAmountInputScreen(
+            int.parse(Get.parameters['trnsType']!),
+          ),
+        );
       } else if (Get.parameters['trnsType'] ==
           TrnsType.DESCOPostPaid.index.toString()) {
         if (selectedBillUserType == BillUserType.Self.index) {
@@ -2009,8 +2109,11 @@ class TrnsController extends GetxController implements GetxService {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
-        Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-            int.parse(Get.parameters['trnsType']!)));
+        Get.toNamed(
+          RouteHelper.getTrnsAmountInputScreen(
+            int.parse(Get.parameters['trnsType']!),
+          ),
+        );
       }
       // else if (Get.parameters['trnsType'] ==
       //     TrnsType.NESCOPostpaid.index.toString()) {
@@ -2024,8 +2127,11 @@ class TrnsController extends GetxController implements GetxService {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
-        Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-            int.parse(Get.parameters['trnsType']!)));
+        Get.toNamed(
+          RouteHelper.getTrnsAmountInputScreen(
+            int.parse(Get.parameters['trnsType']!),
+          ),
+        );
         // Get.toNamed(RouteHelper.getREBPrepaidRoute(
         //     int.parse(Get.parameters['trnsType'])));
       }
@@ -2046,73 +2152,91 @@ class TrnsController extends GetxController implements GetxService {
           TrnsType.MerchantPayment.index.toString()) {
         isNextLoading = true;
         update();
-        checkUserType(recipientPhoneNumberController.text).then((response) {
-          isNextLoading = false;
-          merchantNameController.text = "";
-          update();
-          if (response.statusCode == 200 &&
-              response.body.containsKey('userType')) {
-            if (response.body['userType'] == 'Merchant') {
-              merchantNameController.text == ""
-                  ? merchantNameController.text = response.body['userName']
-                  : "";
-              Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-                  int.parse(Get.parameters['trnsType']!)));
-            } else {
-              showMessageDialog(
+        checkUserType(recipientPhoneNumberController.text)
+            .then((response) {
+              isNextLoading = false;
+              merchantNameController.text = "";
+              update();
+              if (response.statusCode == 200 &&
+                  response.body.containsKey('userType')) {
+                if (response.body['userType'] == 'Merchant') {
+                  merchantNameController.text == ""
+                      ? merchantNameController.text = response.body['userName']
+                      : "";
+                  Get.toNamed(
+                    RouteHelper.getTrnsAmountInputScreen(
+                      int.parse(Get.parameters['trnsType']!),
+                    ),
+                  );
+                } else {
+                  showMessageDialog(
+                    isError: true,
+                    isDismissible: true,
+                    onClose: () {},
+                    bodyContent: Text(
+                      'merchant_not_found'.tr,
+                      textAlign: TextAlign.center,
+                    ),
+                    footerContent: Text(
+                      'back'.tr,
+                      style: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_LARGE,
+                        color: BtnTextColor,
+                      ),
+                    ),
+                    footerBgColor: ErrorColor,
+                    footerWidgetOnTap: () {
+                      Get.back();
+                    },
+                  );
+                }
+              } else {
+                showMessageDialog(
                   isError: true,
                   isDismissible: true,
                   onClose: () {},
-                  bodyContent: Text('merchant_not_found'.tr,
-                      textAlign: TextAlign.center),
+                  bodyContent: Text(
+                    'something_went_wrong'.tr,
+                    textAlign: TextAlign.center,
+                  ),
                   footerContent: Text(
                     'back'.tr,
                     style: TextStyle(
-                        fontSize: Dimensions.FONT_SIZE_LARGE,
-                        color: BtnTextColor),
+                      fontSize: Dimensions.FONT_SIZE_LARGE,
+                      color: BtnTextColor,
+                    ),
                   ),
                   footerBgColor: ErrorColor,
                   footerWidgetOnTap: () {
                     Get.back();
-                  });
-            }
-          } else {
-            showMessageDialog(
+                  },
+                );
+              }
+            })
+            .catchError((error) {
+              isNextLoading = false;
+              update();
+              showMessageDialog(
                 isError: true,
                 isDismissible: true,
                 onClose: () {},
-                bodyContent: Text('something_went_wrong'.tr,
-                    textAlign: TextAlign.center),
+                bodyContent: Text(
+                  'something_went_wrong'.tr,
+                  textAlign: TextAlign.center,
+                ),
                 footerContent: Text(
                   'back'.tr,
                   style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_LARGE,
-                      color: BtnTextColor),
+                    fontSize: Dimensions.FONT_SIZE_LARGE,
+                    color: BtnTextColor,
+                  ),
                 ),
                 footerBgColor: ErrorColor,
                 footerWidgetOnTap: () {
                   Get.back();
-                });
-          }
-        }).catchError((error) {
-          isNextLoading = false;
-          update();
-          showMessageDialog(
-              isError: true,
-              isDismissible: true,
-              onClose: () {},
-              bodyContent:
-                  Text('something_went_wrong'.tr, textAlign: TextAlign.center),
-              footerContent: Text(
-                'back'.tr,
-                style: TextStyle(
-                    fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-              ),
-              footerBgColor: ErrorColor,
-              footerWidgetOnTap: () {
-                Get.back();
-              });
-        });
+                },
+              );
+            });
 
         // Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
         //     int.parse(Get.parameters['trnsType'])));
@@ -2135,19 +2259,25 @@ class TrnsController extends GetxController implements GetxService {
         if (selectedBillUserType == BillUserType.Self.index) {
           recipientPhoneNumberController.text = trnsRepo.getUserMobile();
         }
-        Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-            int.parse(Get.parameters['trnsType']!)));
+        Get.toNamed(
+          RouteHelper.getTrnsAmountInputScreen(
+            int.parse(Get.parameters['trnsType']!),
+          ),
+        );
       } else if (Get.parameters['trnsType'] ==
           TrnsType.NIDFees.index.toString()) {
         TrnsController controller = Get.find<TrnsController>();
         if (controller.formKey.currentState?.fields['nidNumber']?.isValid ==
                 true &&
-            controller.formKey.currentState?.fields['serviceTypeSelector']
+            controller
+                    .formKey
+                    .currentState
+                    ?.fields['serviceTypeSelector']
                     ?.isValid ==
                 true) {
           if (controller.selectedBillUserType == BillUserType.Self.index) {
-            controller.recipientPhoneNumberController.text =
-                controller.trnsRepo.getUserMobile();
+            controller.recipientPhoneNumberController.text = controller.trnsRepo
+                .getUserMobile();
           }
           fetchNidCharges();
         }
@@ -2170,21 +2300,27 @@ class TrnsController extends GetxController implements GetxService {
         }
         controller.update();
         showMessageDialog(
-            onClose: () => Get.back(),
-            isError: true,
-            bodyContent: Text(message!, textAlign: TextAlign.center),
-            footerContent: Text(
-              'try_again'.tr,
-              style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+          onClose: () => Get.back(),
+          isError: true,
+          bodyContent: Text(message!, textAlign: TextAlign.center),
+          footerContent: Text(
+            'try_again'.tr,
+            style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_LARGE,
+              color: BtnTextColor,
             ),
-            footerBgColor: ErrorColor,
-            footerWidgetOnTap: () => Get.back());
+          ),
+          footerBgColor: ErrorColor,
+          footerWidgetOnTap: () => Get.back(),
+        );
       } else {
         controller.isNextLoading = false;
         controller.update();
-        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType']!)));
+        Get.toNamed(
+          RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType']!),
+          ),
+        );
       }
     });
   }
@@ -2195,61 +2331,74 @@ class TrnsController extends GetxController implements GetxService {
     update();
     billingMonthController.text = institutionBillMonth;
     Response response = await trnsRepo.InstitutionDueFetch(
-        regNo: recipientPhoneNumberController.text,
-        billDate: institutionBillMonth,
-        institutionCode: selectedCompany!.code);
+      regNo: recipientPhoneNumberController.text,
+      billDate: institutionBillMonth,
+      institutionCode: selectedCompany!.code,
+    );
     ResponseModel? responseModel;
     if (response.statusCode == 200) {
       var processedRes = jsonDecode(response.body["billAmount"]);
       if (processedRes != '' && processedRes > 0) {
         amountTextController.text = (response.body["billAmount"]);
-        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType']!)));
+        Get.toNamed(
+          RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType']!),
+          ),
+        );
       } else if (response.body["billAmount"].contains("\"\"")) {
         showMessageDialog(
-            onClose: () => Get.back(),
-            isError: true,
-            bodyContent: Text('invalid_institution_details'.tr,
-                textAlign: TextAlign.center),
-            footerContent: Text(
-              'try_again'.tr,
-              style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+          onClose: () => Get.back(),
+          isError: true,
+          bodyContent: Text(
+            'invalid_institution_details'.tr,
+            textAlign: TextAlign.center,
+          ),
+          footerContent: Text(
+            'try_again'.tr,
+            style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_LARGE,
+              color: BtnTextColor,
             ),
-            footerBgColor: ErrorColor,
-            footerWidgetOnTap: () => Get.back());
+          ),
+          footerBgColor: ErrorColor,
+          footerWidgetOnTap: () => Get.back(),
+        );
       } else {
         showMessageDialog(
-            isDismissible: true,
-            isError: false,
-            bodyContent: Column(
-              children: [
-                Text(
-                  'Bill Already Paid!',
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-                      color: PrimaryColor),
+          isDismissible: true,
+          isError: false,
+          bodyContent: Column(
+            children: [
+              Text(
+                'Bill Already Paid!',
+                style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                  color: PrimaryColor,
                 ),
-                Text(
-                  'Student ID: ${recipientPhoneNumberController.text}',
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                ),
-                Text(
-                  'bill_month'.tr + ' : ${billMonths[institutionBillMonth]}',
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                ),
-              ],
+              ),
+              Text(
+                'Student ID: ${recipientPhoneNumberController.text}',
+                style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+              ),
+              Text(
+                '${'bill_month'.tr} : ${billMonths[institutionBillMonth]}',
+                style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+              ),
+            ],
+          ),
+          bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+          footerBgColor: PrimaryColor,
+          footerContent: Text(
+            'home'.tr,
+            style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_LARGE,
+              color: BtnTextColor,
             ),
-            bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
-            footerBgColor: PrimaryColor,
-            footerContent: Text(
-              'home'.tr,
-              style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-            ),
-            onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
-            footerWidgetOnTap: () =>
-                Get.offAllNamed(RouteHelper.getDashboardRoute()));
+          ),
+          onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+          footerWidgetOnTap: () =>
+              Get.offAllNamed(RouteHelper.getDashboardRoute()),
+        );
       }
     } else {
       String message = response.body.containsKey('message')
@@ -2277,13 +2426,16 @@ class TrnsController extends GetxController implements GetxService {
     //     : newDate.month.toString();
     // billingMonthController.text = month;
 
-    billingMonthController.text = DPDCPostPaidBillMonth;
-    Response response = await trnsRepo.DPDCDueFetch(billingMonthController.text,
-        customerNumberController.text, recipientPhoneNumberController.text);
+    billingMonthController.text = dpdcPostPaidBillMonth;
+    Response response = await trnsRepo.DPDCDueFetch(
+      billingMonthController.text,
+      customerNumberController.text,
+      recipientPhoneNumberController.text,
+    );
     ResponseModel? responseModel;
 
     if (response.statusCode == 200) {
-      dynamic billAmount = null;
+      dynamic billAmount;
 
       // check if bill amount is not null then assign
       if (response.body["billAmount"] != null) {
@@ -2296,19 +2448,23 @@ class TrnsController extends GetxController implements GetxService {
       /// so we need to handle the issue this way!
       if (billAmount == null || billAmount.toString().contains("\"\"")) {
         showMessageDialog(
-            onClose: () => Get.back(),
-            isError: true,
-            bodyContent:
-                Text('invalid_dpdc_details'.tr, textAlign: TextAlign.center),
-            footerContent: Text(
-              'try_again'.tr,
-              style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+          onClose: () => Get.back(),
+          isError: true,
+          bodyContent: Text(
+            'invalid_dpdc_details'.tr,
+            textAlign: TextAlign.center,
+          ),
+          footerContent: Text(
+            'try_again'.tr,
+            style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_LARGE,
+              color: BtnTextColor,
             ),
-            footerBgColor: ErrorColor,
-            footerWidgetOnTap: () => Get.back());
+          ),
+          footerBgColor: ErrorColor,
+          footerWidgetOnTap: () => Get.back(),
+        );
       }
-
       /// else if bill amount is not null and not empty and greater than 0
       /// it means we have a bill to pay.
       else if (billAmount != '' && billAmount != null && billAmount > 0) {
@@ -2317,51 +2473,57 @@ class TrnsController extends GetxController implements GetxService {
 
         locationCodeController.text = (response.body["locationCode"]);
         amountTextController.text = (response.body["billAmount"]);
-        DPDCPostPaidtrxId = response.body["transactionId"];
+        dpdcPostPaidtrxId = response.body["transactionId"];
         lastDateOfPayment = response.body["lastPayDate"];
-        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType']!)));
+        Get.toNamed(
+          RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType']!),
+          ),
+        );
       }
-
       /// else if bill amount is equal to or less than 0
       /// it means we have already paid the bill
       else if (billAmount <= 0) {
         showMessageDialog(
-            isDismissible: true,
-            isError: false,
-            bodyContent: Column(
-              children: [
-                Text(
-                  'Bill Already Paid!',
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-                      color: PrimaryColor),
+          isDismissible: true,
+          isError: false,
+          bodyContent: Column(
+            children: [
+              Text(
+                'Bill Already Paid!',
+                style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                  color: PrimaryColor,
                 ),
-                Text(
-                  'Customer Number: ${customerNumberController.text}',
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                ),
-                // Text(
-                //   'Location Code: ${locationCodeController.text}',
-                //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                // ),
-                Text(
-                  // 'Bill Month: ${AppConstants.Months[now.month - 1]} ${now.year}',
-                  'bill_month'.tr + ': ${billMonths[DPDCPostPaidBillMonth]}',
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                ),
-              ],
+              ),
+              Text(
+                'Customer Number: ${customerNumberController.text}',
+                style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+              ),
+              // Text(
+              //   'Location Code: ${locationCodeController.text}',
+              //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+              // ),
+              Text(
+                // 'Bill Month: ${AppConstants.Months[now.month - 1]} ${now.year}',
+                '${'bill_month'.tr}: ${billMonths[dpdcPostPaidBillMonth]}',
+                style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+              ),
+            ],
+          ),
+          bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+          footerBgColor: PrimaryColor,
+          footerContent: Text(
+            'home'.tr,
+            style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_LARGE,
+              color: BtnTextColor,
             ),
-            bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
-            footerBgColor: PrimaryColor,
-            footerContent: Text(
-              'home'.tr,
-              style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-            ),
-            onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
-            footerWidgetOnTap: () =>
-                Get.offAllNamed(RouteHelper.getDashboardRoute()));
+          ),
+          onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+          footerWidgetOnTap: () =>
+              Get.offAllNamed(RouteHelper.getDashboardRoute()),
+        );
       }
     } else {
       String message = response.body.containsKey('message')
@@ -2383,44 +2545,52 @@ class TrnsController extends GetxController implements GetxService {
     //     ? '0' + (now.month - 1).toString()
     //     : now.month.toString();
     // billingMonthController.text = month;
-    billingMonthController.text = DPDCPostPaidBillMonth;
-    Response response =
-        await trnsRepo.DESCOPostPaidDueCheck(customerNumberController.text);
+    billingMonthController.text = dpdcPostPaidBillMonth;
+    Response response = await trnsRepo.DESCOPostPaidDueCheck(
+      customerNumberController.text,
+    );
     ResponseModel? responseModel;
     if (response.statusCode == 200) {
       if (double.parse(response.body["billAmount"]) > 0) {
         amountTextController.text = (response.body["billAmount"]);
         billTransactionId = response.body['transactionId'];
 
-        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType']!)));
+        Get.toNamed(
+          RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType']!),
+          ),
+        );
       } else {
         showMessageDialog(
-            isError: false,
-            bodyContent: Column(
-              children: [
-                Text(
-                  'Bill Already Paid!',
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-                      color: PrimaryColor),
+          isError: false,
+          bodyContent: Column(
+            children: [
+              Text(
+                'Bill Already Paid!',
+                style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                  color: PrimaryColor,
                 ),
-                Text(
-                  'Customer Number: ${customerNumberController.text}',
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                ),
-              ],
+              ),
+              Text(
+                'Customer Number: ${customerNumberController.text}',
+                style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+              ),
+            ],
+          ),
+          footerContent: Text(
+            'home'.tr,
+            style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_LARGE,
+              color: BtnTextColor,
             ),
-            footerContent: Text(
-              'home'.tr,
-              style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-            ),
-            bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
-            footerBgColor: PrimaryColor,
-            onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
-            footerWidgetOnTap: () =>
-                Get.offAllNamed(RouteHelper.getDashboardRoute()));
+          ),
+          bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+          footerBgColor: PrimaryColor,
+          onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+          footerWidgetOnTap: () =>
+              Get.offAllNamed(RouteHelper.getDashboardRoute()),
+        );
       }
     } else {
       String message = response.body.containsKey('message')
@@ -2435,15 +2605,18 @@ class TrnsController extends GetxController implements GetxService {
 
   void showModalErrorMessage(message) {
     showMessageDialog(
-        isError: true,
-        bodyContent: Text(message, textAlign: TextAlign.center),
-        footerContent: Text(
-          'try_again'.tr,
-          style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+      isError: true,
+      bodyContent: Text(message, textAlign: TextAlign.center),
+      footerContent: Text(
+        'try_again'.tr,
+        style: TextStyle(
+          fontSize: Dimensions.FONT_SIZE_LARGE,
+          color: BtnTextColor,
         ),
-        footerBgColor: ErrorColor,
-        footerWidgetOnTap: () => Get.back());
+      ),
+      footerBgColor: ErrorColor,
+      footerWidgetOnTap: () => Get.back(),
+    );
   }
 
   Future<ResponseModel?> NESCOPostPaidBillCheck() async {
@@ -2452,48 +2625,56 @@ class TrnsController extends GetxController implements GetxService {
     final DateTime now = DateTime.now();
     String month = now.year.toString();
     month += (now.month - 1).toString().length == 1
-        ? '0' + (now.month - 1).toString()
+        ? '0${now.month - 1}'
         : now.month.toString();
     billingMonthController.text = month;
     Response response = await trnsRepo.NESCOPostPaidDueCheck(
-        customerNumberController.text,
-        selectedBillMonth! + 1,
-        selectedBillYear);
+      customerNumberController.text,
+      selectedBillMonth! + 1,
+      selectedBillYear,
+    );
     ResponseModel? responseModel;
     if (response.statusCode == 200) {
       if (double.parse(response.body["billAmount"]) > 0) {
         amountTextController.text = (response.body["billAmount"]);
         billTransactionId = response.body['transactionId'];
         customerName = response.body['customerName'];
-        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType']!)));
+        Get.toNamed(
+          RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType']!),
+          ),
+        );
       } else {
         showMessageDialog(
-            isError: false,
-            bodyContent: Column(
-              children: [
-                Text(
-                  'Bill Already Paid!',
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-                      color: PrimaryColor),
+          isError: false,
+          bodyContent: Column(
+            children: [
+              Text(
+                'Bill Already Paid!',
+                style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                  color: PrimaryColor,
                 ),
-                Text(
-                  'Customer Number: ${customerNumberController.text}',
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                ),
-              ],
+              ),
+              Text(
+                'Customer Number: ${customerNumberController.text}',
+                style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+              ),
+            ],
+          ),
+          footerContent: Text(
+            'home'.tr,
+            style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_LARGE,
+              color: BtnTextColor,
             ),
-            footerContent: Text(
-              'home'.tr,
-              style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-            ),
-            bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
-            footerBgColor: PrimaryColor,
-            onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
-            footerWidgetOnTap: () =>
-                Get.offAllNamed(RouteHelper.getDashboardRoute()));
+          ),
+          bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+          footerBgColor: PrimaryColor,
+          onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+          footerWidgetOnTap: () =>
+              Get.offAllNamed(RouteHelper.getDashboardRoute()),
+        );
       }
     } else {
       String message = response.body.containsKey('message')
@@ -2508,7 +2689,7 @@ class TrnsController extends GetxController implements GetxService {
 
   void resetCompanyValues() {
     isLoading = false;
-    ErrorMessage = '';
+    errorMessage = '';
     recipientPhoneNumberController.text = '';
     recipientShortName.text = '';
     noOfMonths = 1;
@@ -2516,8 +2697,11 @@ class TrnsController extends GetxController implements GetxService {
 
   void nextPageFromCompanies() {
     isLoading = false;
-    Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
-        int.parse(Get.parameters['trnsType']!)));
+    Get.toNamed(
+      RouteHelper.getTrnsInfoInputScreen(
+        int.parse(Get.parameters['trnsType']!),
+      ),
+    );
   }
 
   void onTryAgainTap(pinCodeController) {
@@ -2525,23 +2709,29 @@ class TrnsController extends GetxController implements GetxService {
     Get.back();
     var trnsType = int.parse(Get.parameters['trnsType']!);
     if (trnsType == TrnsType.NIDFees.index) {
-      Get.offAllNamed(RouteHelper.getTrnsInfoInputScreen(trnsType),
-          predicate: (route) {
-        return (route.settings.name ==
-            RouteHelper.getBillpayMainScreeenRoute());
-      });
+      Get.offAllNamed(
+        RouteHelper.getTrnsInfoInputScreen(trnsType),
+        predicate: (route) {
+          return (route.settings.name ==
+              RouteHelper.getBillpayMainScreeenRoute());
+        },
+      );
     } else if (trnsType == TrnsType.CashIn.index) {
-      Get.offAllNamed(RouteHelper.getTrnsInfoInputScreen(trnsType),
-          predicate: (route) {
-        return (route.settings.name == RouteHelper.getDashboardRoute());
-      });
+      Get.offAllNamed(
+        RouteHelper.getTrnsInfoInputScreen(trnsType),
+        predicate: (route) {
+          return (route.settings.name == RouteHelper.getDashboardRoute());
+        },
+      );
     } else if (trnsType == TrnsType.Institution.index ||
         trnsType == TrnsType.Insurance.index) {
-      Get.offAllNamed(RouteHelper.getTrnsCompaniesScreen(trnsType),
-          predicate: (route) {
-        return (route.settings.name ==
-            RouteHelper.getBillpayMainScreeenRoute());
-      });
+      Get.offAllNamed(
+        RouteHelper.getTrnsCompaniesScreen(trnsType),
+        predicate: (route) {
+          return (route.settings.name ==
+              RouteHelper.getBillpayMainScreeenRoute());
+        },
+      );
     }
   }
 
@@ -2571,21 +2761,21 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   /// This function is called whenever the text field changes
-  onSearchTextChanged(String enteredKeyword) {
-    List<CompanyModel> _searchResults = [];
+  void onSearchTextChanged(String enteredKeyword) {
+    List<CompanyModel> searchResults = [];
 
     enteredKeyword.isEmpty
-        ? _searchResults = companies
-        : _searchResults = companies.where((company) {
-            return company.description!
-                    .toLowerCase()
-                    .contains(enteredKeyword.toLowerCase()) ||
-                company.code!
-                    .toLowerCase()
-                    .contains(enteredKeyword.toLowerCase());
+        ? searchResults = companies
+        : searchResults = companies.where((company) {
+            return company.description!.toLowerCase().contains(
+                  enteredKeyword.toLowerCase(),
+                ) ||
+                company.code!.toLowerCase().contains(
+                  enteredKeyword.toLowerCase(),
+                );
           }).toList();
 
-    foundCompanies = _searchResults;
+    foundCompanies = searchResults;
     update();
   }
 
@@ -2602,10 +2792,11 @@ class TrnsController extends GetxController implements GetxService {
     update();
     print(selectedEkPayBillType);
     Response response = await trnsRepo.EkPayDueCheck(
-        billNo: customerNumberController.text,
-        billerType: selectedEkPayBillerType.toString(),
-        billType: selectedEkPayBillType,
-        billMobileNo: ekPayMobileNumberController.text);
+      billNo: customerNumberController.text,
+      billerType: selectedEkPayBillerType.toString(),
+      billType: selectedEkPayBillType,
+      billMobileNo: ekPayMobileNumberController.text,
+    );
 
     ResponseModel? responseModel;
     if (response.statusCode == 200) {
@@ -2616,49 +2807,53 @@ class TrnsController extends GetxController implements GetxService {
         response.body['customerName'] != null
             ? customerName = response.body['customerName']
             : customerName = '';
-        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType']!)));
+        Get.toNamed(
+          RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType']!),
+          ),
+        );
       } else {
         showMessageDialog(
-            isError: false,
-            bodyContent: Column(
-              children: [
-                Text(
-                  "bill_already_paid".tr,
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-                      color: PrimaryColor),
+          isError: false,
+          bodyContent: Column(
+            children: [
+              Text(
+                "bill_already_paid".tr,
+                style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                  color: PrimaryColor,
                 ),
-                int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index
-                    ? Text(
-                        '${"customer_online_code".tr + ": " + customerNumberController.text}',
-                        style:
-                            TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                      )
-                    : int.parse(Get.parameters['trnsType']!) ==
-                            TrnsType.WZPDCE.index
-                        ? Text(
-                            '${"account_number".tr + ": " + customerNumberController.text}',
-                            style: TextStyle(
-                                fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                          )
-                        : Text(
-                            '${"bill_number".tr + ": " + customerNumberController.text}',
-                            style: TextStyle(
-                                fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                          ),
-              ],
+              ),
+              int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index
+                  ? Text(
+                      '${"${"customer_online_code".tr}: ${customerNumberController.text}"}',
+                      style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                    )
+                  : int.parse(Get.parameters['trnsType']!) ==
+                        TrnsType.WZPDCE.index
+                  ? Text(
+                      '${"${"account_number".tr}: ${customerNumberController.text}"}',
+                      style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                    )
+                  : Text(
+                      '${"${"bill_number".tr}: ${customerNumberController.text}"}',
+                      style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                    ),
+            ],
+          ),
+          footerContent: Text(
+            'home'.tr,
+            style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_LARGE,
+              color: BtnTextColor,
             ),
-            footerContent: Text(
-              'home'.tr,
-              style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-            ),
-            bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
-            footerBgColor: PrimaryColor,
-            onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
-            footerWidgetOnTap: () =>
-                Get.offAllNamed(RouteHelper.getDashboardRoute()));
+          ),
+          bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+          footerBgColor: PrimaryColor,
+          onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+          footerWidgetOnTap: () =>
+              Get.offAllNamed(RouteHelper.getDashboardRoute()),
+        );
       }
     } else {
       String message = response.body.containsKey('message')
@@ -2678,15 +2873,16 @@ class TrnsController extends GetxController implements GetxService {
     update();
 
     Response response = await trnsRepo.EkPaySubmit(
-        billerType: selectedEkPayBillerType,
-        billNo: customerNumberController.text,
-        billType: selectedEkPayBillType,
-        billMobileNo: ekPayMobileNumberController.text,
-        billAmount: amountTextController.text,
-        transactionId: ekPayTransactionId,
-        fee: chargeAmount.toString(),
-        notificationNumber: recipientPhoneNumberController.text,
-        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+      billerType: selectedEkPayBillerType,
+      billNo: customerNumberController.text,
+      billType: selectedEkPayBillType,
+      billMobileNo: ekPayMobileNumberController.text,
+      billAmount: amountTextController.text,
+      transactionId: ekPayTransactionId,
+      fee: chargeAmount.toString(),
+      notificationNumber: recipientPhoneNumberController.text,
+      pin: base64.encode(utf8.encode(that.pinCodeController.text)),
+    );
 
     if (response.statusCode == 200) {
       var trxId = getTrxID(response.body['message'].toString());
@@ -2725,8 +2921,9 @@ class TrnsController extends GetxController implements GetxService {
     update();
 
     Response response = await trnsRepo.fetchREBPostpaidBill(
-        billerId: billerId,
-        notificationNumber: "88" + recipientPhoneNumberController.text);
+      billerId: billerId,
+      notificationNumber: "88${recipientPhoneNumberController.text}",
+    );
 
     if (response.statusCode != 200) {
       String message = response.body.containsKey('message')
@@ -2734,44 +2931,52 @@ class TrnsController extends GetxController implements GetxService {
           : 'something_went_wrong'.tr;
       showModalErrorMessage(message);
     } else if (response.statusCode == 200) {
-      rebpostpaidfetchmodal = new REBPOSTPAIDFETCHMODAL.fromJson(response.body);
+      rebpostpaidfetchmodal = REBPOSTPAIDFETCHMODAL.fromJson(response.body);
 
       if (rebpostpaidfetchmodal!.responseType == "success") {
-        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType']!)));
+        Get.toNamed(
+          RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType']!),
+          ),
+        );
 
         // print("REB Post paid bill: ${rebpostpaidfetchmodal.billAmount}");
         // print("REB Post paid payload: ${rebpostpaidfetchmodal.payload}");
         // print("REB Post paid date: ${rebpostpaidfetchmodal.date}");
       } else if (rebpostpaidfetchmodal!.responseType == "info") {
         showMessageDialog(
-            isDismissible: true,
-            isError: false,
-            bodyContent: Column(
-              children: [
-                Text(
-                  'bill_already_paid'.tr,
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-                      color: PrimaryColor),
-                )
-              ],
+          isDismissible: true,
+          isError: false,
+          bodyContent: Column(
+            children: [
+              Text(
+                'bill_already_paid'.tr,
+                style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                  color: PrimaryColor,
+                ),
+              ),
+            ],
+          ),
+          bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
+          footerBgColor: PrimaryColor,
+          footerContent: Text(
+            'home'.tr,
+            style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_LARGE,
+              color: BtnTextColor,
             ),
-            bodyIcon: ImageConstants.BILL_PAY_SUCCESS,
-            footerBgColor: PrimaryColor,
-            footerContent: Text(
-              'home'.tr,
-              style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-            ),
-            onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
-            footerWidgetOnTap: () =>
-                Get.offAllNamed(RouteHelper.getDashboardRoute()));
+          ),
+          onClose: () => Get.offAllNamed(RouteHelper.getDashboardRoute()),
+          footerWidgetOnTap: () =>
+              Get.offAllNamed(RouteHelper.getDashboardRoute()),
+        );
       } else if (rebpostpaidfetchmodal!.responseType == "error") {
         showModalErrorMessage(rebpostpaidfetchmodal!.responseMessage);
       }
       print(
-          "REB Post paid response: ${rebpostpaidfetchmodal!.responseMessage}");
+        "REB Post paid response: ${rebpostpaidfetchmodal!.responseMessage}",
+      );
     }
     isNextLoading = false;
     update();
@@ -2787,10 +2992,11 @@ class TrnsController extends GetxController implements GetxService {
     update();
 
     Response response = await trnsRepo.REBPostpaidSubmit(
-        billerId: rebpostpaidfetchmodal!.billerCode,
-        transactionId: rebpostpaidfetchmodal!.transactionId,
-        notificationNumber: "88" + recipientPhoneNumberController.text,
-        pin: base64.encode(utf8.encode(that.pinCodeController.text)));
+      billerId: rebpostpaidfetchmodal!.billerCode,
+      transactionId: rebpostpaidfetchmodal!.transactionId,
+      notificationNumber: "88${recipientPhoneNumberController.text}",
+      pin: base64.encode(utf8.encode(that.pinCodeController.text)),
+    );
 
     if (response.statusCode == 200) {
       print("REB Postpaid Submit: ${response.body}");
@@ -2808,10 +3014,11 @@ class TrnsController extends GetxController implements GetxService {
     } else if (response.statusCode == 400) {
       Get.back();
       that.getErrorDialog(
-          this,
-          response.body.containsKey('message')
-              ? response.body['message']
-              : 'something_went_wrong'.tr);
+        this,
+        response.body.containsKey('message')
+            ? response.body['message']
+            : 'something_went_wrong'.tr,
+      );
     } else {
       Get.back();
       that.getErrorDialog(this, 'something_went_wrong'.tr);
@@ -2823,21 +3030,25 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   /// Get REB Postpaid Receipt
-  void REBPostpaidReceipt(
-      {required TrnsSubmitScreen that, required String trxId}) async {
+  void REBPostpaidReceipt({
+    required TrnsSubmitScreen that,
+    required String trxId,
+  }) async {
     that.getProcessingDialog();
     update();
 
     Response response = await trnsRepo.REBPostpaidReceipt(trxId: trxId);
     if (response.statusCode == 200) {
       Get.back();
-      ErrorMessage = '';
-      _rebPostpaidReceiptModel =
-          REBPostpaidReceiptModel.fromJson(response.body);
+      this.errorMessage = '';
+      _rebPostpaidReceiptModel = REBPostpaidReceiptModel.fromJson(
+        response.body,
+      );
 
       /// Using Generate PDF Function from Statement Controller
-      Get.find<StatementController>()
-          .generateREBPostpaidPdf(_rebPostpaidReceiptModel!);
+      Get.find<StatementController>().generateREBPostpaidPdf(
+        _rebPostpaidReceiptModel!,
+      );
     } else {
       Get.back();
       var errorMessage = jsonDecode(response.body['message']);

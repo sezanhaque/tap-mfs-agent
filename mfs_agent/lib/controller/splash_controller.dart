@@ -1,4 +1,3 @@
-import 'package:agentapp/data/api/api_checker.dart';
 import 'package:agentapp/data/model/response/config_model.dart';
 import 'package:agentapp/data/repository/splash_repo.dart';
 import 'package:get/get.dart';
@@ -9,7 +8,7 @@ class SplashController extends GetxController implements GetxService {
   SplashController({required this.splashRepo});
 
   ConfigModel? _configModel;
-  DateTime _currentTime = DateTime.now();
+  final DateTime _currentTime = DateTime.now();
   bool _firstTimeConnectionCheck = true;
 
   ConfigModel? get configModel => _configModel;
@@ -18,16 +17,15 @@ class SplashController extends GetxController implements GetxService {
 
   Future<bool> getConfigData() async {
     Response response = await splashRepo.getConfigData();
-    bool _isSuccess = false;
+    bool isSuccess = false;
     if (response.statusCode == 200) {
       _configModel = ConfigModel.fromJson(response.body);
-      _isSuccess = true;
+      isSuccess = true;
     } else {
-      ApiChecker.checkApi(response);
-      _isSuccess = false;
+      isSuccess = false;
     }
     update();
-    return _isSuccess;
+    return isSuccess;
   }
 
   Future<bool> initSharedData() {
@@ -59,16 +57,16 @@ class SplashController extends GetxController implements GetxService {
   }
 
   bool isRestaurantClosed() {
-    DateTime _open = DateFormat('hh:mm').parse('');
-    DateTime _close = DateFormat('hh:mm').parse('');
-    DateTime _openTime = DateTime(_currentTime.year, _currentTime.month,
-        _currentTime.day, _open.hour, _open.minute);
-    DateTime _closeTime = DateTime(_currentTime.year, _currentTime.month,
-        _currentTime.day, _close.hour, _close.minute);
-    if (_closeTime.isBefore(_openTime)) {
-      _closeTime = _closeTime.add(Duration(days: 1));
+    DateTime open = DateFormat('hh:mm').parse('');
+    DateTime close = DateFormat('hh:mm').parse('');
+    DateTime openTime = DateTime(_currentTime.year, _currentTime.month,
+        _currentTime.day, open.hour, open.minute);
+    DateTime closeTime = DateTime(_currentTime.year, _currentTime.month,
+        _currentTime.day, close.hour, close.minute);
+    if (closeTime.isBefore(openTime)) {
+      closeTime = closeTime.add(Duration(days: 1));
     }
-    if (_currentTime.isAfter(_openTime) && _currentTime.isBefore(_closeTime)) {
+    if (_currentTime.isAfter(openTime) && _currentTime.isBefore(closeTime)) {
       return false;
     } else {
       return true;

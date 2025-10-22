@@ -1,3 +1,5 @@
+// ignore_for_file: constant_identifier_names, camel_case_types, non_constant_identifier_names
+
 import 'package:agentapp/controller/localization_controller.dart';
 import 'package:agentapp/data/model/response/language_model.dart';
 import 'package:agentapp/util/image_constants.dart';
@@ -10,15 +12,19 @@ class AppConstants {
 
   static const String APP_NAME = 'Trust And Pay Agent';
 
+  /// Mostly used this package name for calling platform specific code
+  static const String APP_PACKAGE_NAME = 'com.trustandpay.agentapp';
+
   static String BASE_URL = app_mode == APP_MODE.MOCK
       ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
       : app_mode == APP_MODE.STAGING
-          ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.10-TESTING"
-          : app_mode == APP_MODE.UAT
-              ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
-              : "https://api.bdkepler.com/agent_middleware-0.0.10-RELEASE";
+      ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.10-TESTING"
+      : app_mode == APP_MODE.UAT
+      ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
+      : "https://api.bdkepler.com/agent_middleware-0.0.10-RELEASE";
 
-  static String TERMS_AND_CONDITIONS_URL = AppConstants
+  static String TERMS_AND_CONDITIONS_URL =
+      AppConstants
               .languages[Get.find<LocalizationController>().selectedIndex]
               .languageCode ==
           "en"
@@ -41,12 +47,13 @@ class AppConstants {
     "HEALTH_AND_LIFE_URL":
         "https://www.waadaa.insure/buy?policy_for=tapagent&pay_method=tap",
     "POLICY_CLAIM_URL": "https://www.waadaa.insure/claim",
-    "TRACK_CLAIM": "https://www.waadaa.insure/track-claim"
+    "TRACK_CLAIM": "https://www.waadaa.insure/track-claim",
   };
 
   static const String ABOUT_LINK = "https://trustaxiatapay.com/about-us/";
   static const String VISIT_WEB_SITE_LINK = "https://trustaxiatapay.com";
-  static String PRIVACY_POLICY_LINK = AppConstants
+  static String PRIVACY_POLICY_LINK =
+      AppConstants
               .languages[Get.find<LocalizationController>().selectedIndex]
               .languageCode ==
           "en"
@@ -162,9 +169,9 @@ class AppConstants {
   static const String SUBMIT_INSTITUTE_PAYMENT = '/institute/payment';
 
   // _____ Utility Bill Payment Apis: Start _____
-  static const String UTILITY_BILL_PREFIX = "/api/v1";
+  static const String UTILITY_BILL_PREFIX = "/api/utility/v1";
   static const String GET_UTILITY_LIST_PAYLOAD =
-      UTILITY_BILL_PREFIX + "/utility/partners-with-config";
+      "$UTILITY_BILL_PREFIX/partners-with-config";
   static const String FETCH_UTILITY_BILL_DETAILS = "/fetch-bill";
   static const String SUBMIT_UTILITY_PAYMENT = "/pay-bill";
 
@@ -213,7 +220,7 @@ class AppConstants {
   static const String StatementReceipt = "/receipt_get_details";
   static const String EKPAY_BILL = "/ekpay_bill";
   static const String EKPAY_PAYMENT =
-      UTILITY_BILL_PREFIX + "/utility/ekpay_payment";
+      "$UTILITY_BILL_PREFIX/utility/ekpay_payment";
   static const String GETFEESANDCHARGES =
       "/GetFeesAndChargesWithCommissionDetail";
   static const String GET_FEES_AND_COMMISSION = "/get-fee-and-commision";
@@ -224,11 +231,11 @@ class AppConstants {
 
   static const String ARMY_RECRUITMENT_FEES = "/recruitment";
   static const String GET_ARMY_RECRUIT_FEES_LIST =
-      ARMY_RECRUITMENT_FEES + "/get-circular-list";
+      "$ARMY_RECRUITMENT_FEES/get-circular-list";
   static const String FETCH_ARMY_RECRUIT_BILL =
-      ARMY_RECRUITMENT_FEES + "/get-bill";
-  static const String POST_ARMY_RECRUIT_PAY_BILL = 
-      ARMY_RECRUITMENT_FEES + "/pay-bill";
+      "$ARMY_RECRUITMENT_FEES/get-bill";
+  static const String POST_ARMY_RECRUIT_PAY_BILL =
+      "$ARMY_RECRUITMENT_FEES/pay-bill";
 
   // API for Army Recruitment Fees: End
 
@@ -259,19 +266,21 @@ class AppConstants {
     'September',
     'October',
     'November',
-    'December'
+    'December',
   ];
   static List<LanguageModel> languages = [
     LanguageModel(
-        imageUrl: ImageConstants.english,
-        languageName: 'English',
-        countryCode: 'US',
-        languageCode: 'en'),
+      imageUrl: ImageConstants.english,
+      languageName: 'English',
+      countryCode: 'US',
+      languageCode: 'en',
+    ),
     LanguageModel(
-        imageUrl: ImageConstants.arabic,
-        languageName: 'Bengali',
-        countryCode: 'BN',
-        languageCode: 'bn'),
+      imageUrl: ImageConstants.arabic,
+      languageName: 'Bengali',
+      countryCode: 'BN',
+      languageCode: 'bn',
+    ),
   ];
   static List<String> MAPolicyTypes = [
     "Premium",
@@ -280,14 +289,16 @@ class AppConstants {
     "Repayment of APL",
     "Reinstatement (Auto surrender)",
     "Reinstatement (Lapse)",
-    "Balance Premium"
+    "Balance Premium",
   ];
+  
   static String getDeviceTypeString() {
-    if (GetPlatform.isAndroid)
+    if (GetPlatform.isAndroid) {
       return "ANDROID";
-    else if (GetPlatform.isIOS)
+    } else if (GetPlatform.isIOS) {
       return "IOS";
-    else
+    } else {
       return "";
+    }
   }
 }

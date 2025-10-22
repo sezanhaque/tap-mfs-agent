@@ -56,8 +56,11 @@ class StatementController extends GetxController implements GetxService {
     Response response = await statementRepo.getStatementData();
 
     if (response.statusCode == 200) {
-      statements = List<StatementModel>.from(response.body['statement']
-          .map(((item) => new StatementModel.fromJson(item))));
+      statements = List<StatementModel>.from(
+        response.body['statement'].map(
+          ((item) => new StatementModel.fromJson(item)),
+        ),
+      );
 
       // addTempStatement();
 
@@ -67,9 +70,11 @@ class StatementController extends GetxController implements GetxService {
         receiptConfigList.clear();
         serviceCodesForDropdown.clear();
 
-        receiptConfigList = List<ReceiptConfigDataModel>.from(receiptResponse
-            .body
-            .map(((item) => ReceiptConfigDataModel.fromJson(item))));
+        receiptConfigList = List<ReceiptConfigDataModel>.from(
+          receiptResponse.body.map(
+            ((item) => ReceiptConfigDataModel.fromJson(item)),
+          ),
+        );
 
         receiptConfigList.forEach((element) {
           serviceCodesForDropdown.add(element.code!);
@@ -102,10 +107,13 @@ class StatementController extends GetxController implements GetxService {
     } else if (checkReceiptConfigData(transactionType: transactionType)) {
       StatementReceipt(code: transactionType, txCode: trxCode);
     } else if (ReceiptService.isServiceValueImplemented(transactionType)) {
-      Get.toNamed(RouteHelper.getReceiptDetailsRoute(), arguments: [
-        {"transactionId": trxCode},
-        {"transactionType": transactionType}
-      ]);
+      Get.toNamed(
+        RouteHelper.getReceiptDetailsRoute(),
+        arguments: [
+          {"transactionId": trxCode},
+          {"transactionType": transactionType},
+        ],
+      );
     }
   }
 
@@ -134,7 +142,7 @@ class StatementController extends GetxController implements GetxService {
       "receiverNumber": 01711111111,
       "senderName": "Sender Name",
       "receiverName": "Receiver Name",
-      "actionType": "DEBIT"
+      "actionType": "DEBIT",
     });
 
     statements.insert(0, _tempStatement);
@@ -159,24 +167,22 @@ class StatementController extends GetxController implements GetxService {
   /// Generate REBPR PDF
   generateREBPrepaidPdf(REBPrepaidReceiptModel model) async {
     pw.Widget pdfcontent = REBPrepaidReceiptPDF(model);
-    Map statementDetails = {
-      "code": "REBPR",
-    };
+    Map statementDetails = {"code": "REBPR"};
     generateReceiptPdf(pdfcontent, statementDetails);
   }
 
   /// Generate REB Postpaid PDF
   generateREBPostpaidPdf(REBPostpaidReceiptModel model) async {
     pw.Widget pdfcontent = REBPostpaidReceiptPDF(model);
-    Map statementDetails = {
-      "code": "Palli Bidyut Postpaid",
-    };
+    Map statementDetails = {"code": "Palli Bidyut Postpaid"};
     generateReceiptPdf(pdfcontent, statementDetails);
   }
 
   /// Generate Statement PDF
   generateStatementPdf(
-      StatementReceiptDataModel model, Map statementDetails) async {
+    StatementReceiptDataModel model,
+    Map statementDetails,
+  ) async {
     pw.Widget pdfcontent = StatementReceiptPDF(model);
     generateReceiptPdf(pdfcontent, statementDetails);
   }
@@ -184,18 +190,14 @@ class StatementController extends GetxController implements GetxService {
   /// Generate DPDC Postpaid PDF
   Future<void> generateDPDCPostpaidPdf(DPDCPostPaidReceiptModel model) async {
     pw.Widget pdfcontent = DPDCPostpaidReceiptPDF(model);
-    Map statementDetails = {
-      "code": "DPDCPO",
-    };
+    Map statementDetails = {"code": "DPDCPO"};
     generateReceiptPdf(pdfcontent, statementDetails);
   }
 
   /// Generate BPDBPR PDF
   generateBPDBPRPdf(BPDBPRReceiptModel model) async {
     pw.Widget pdfcontent = BPDBPRReceiptPDF(model);
-    Map statementDetails = {
-      "logo": model.logo,
-    };
+    Map statementDetails = {"logo": model.logo};
     generateReceiptPdf(pdfcontent, statementDetails);
   }
 
@@ -209,8 +211,9 @@ class StatementController extends GetxController implements GetxService {
     if (response.statusCode == 200 && response.body != null) {
       Get.back();
       ErrorMessage = '';
-      BPDBPRReceiptModel bpdbprReceiptModel =
-          BPDBPRReceiptModel.fromJson(response.body);
+      BPDBPRReceiptModel bpdbprReceiptModel = BPDBPRReceiptModel.fromJson(
+        response.body,
+      );
 
       generateBPDBPRPdf(bpdbprReceiptModel);
     } else if (response.statusCode != 406 && response.statusCode != 409) {
@@ -236,10 +239,11 @@ class StatementController extends GetxController implements GetxService {
     } else if (response.statusCode != 406 && response.statusCode != 409) {
       Get.back(closeOverlays: true);
       getErrorDialog(
-          this,
-          response.body != null
-              ? getResponseMessage(response)
-              : "something_went_wrong".tr);
+        this,
+        response.body != null
+            ? getResponseMessage(response)
+            : "something_went_wrong".tr,
+      );
     }
     _isLoading = false;
     update();
@@ -257,15 +261,17 @@ class StatementController extends GetxController implements GetxService {
           DPDCPostPaidReceiptModel.fromJson(response.body);
 
       /// Using Generate PDF Function from Statement Controller
-      await generateDPDCPostpaidPdf(dpdcPostPaidReceiptModel)
-          .then((value) => Get.back());
+      await generateDPDCPostpaidPdf(
+        dpdcPostPaidReceiptModel,
+      ).then((value) => Get.back());
     } else if (response.statusCode != 406 && response.statusCode != 409) {
       Get.back(closeOverlays: true);
       getErrorDialog(
-          this,
-          response.body != null
-              ? getResponseMessage(response)
-              : "something_went_wrong".tr);
+        this,
+        response.body != null
+            ? getResponseMessage(response)
+            : "something_went_wrong".tr,
+      );
     }
 
     _isLoading = false;
@@ -289,10 +295,11 @@ class StatementController extends GetxController implements GetxService {
     } else if (response.statusCode != 406 && response.statusCode != 409) {
       Get.back(closeOverlays: true);
       getErrorDialog(
-          this,
-          response.body != null
-              ? getResponseMessage(response)
-              : "something_went_wrong".tr);
+        this,
+        response.body != null
+            ? getResponseMessage(response)
+            : "something_went_wrong".tr,
+      );
     }
     _isLoading = false;
     update();
@@ -301,9 +308,7 @@ class StatementController extends GetxController implements GetxService {
   /// Generate DPDC Prepaid PDF
   generateDPDCPrepaidPdf(DPDCPrePaidReceiptModel model) async {
     pw.Widget pdfcontent = DPDCPrepaidReceiptPDF(model);
-    Map statementDetails = {
-      "code": "DPDCPR",
-    };
+    Map statementDetails = {"code": "DPDCPR"};
     generateReceiptPdf(pdfcontent, statementDetails);
   }
 
@@ -316,19 +321,22 @@ class StatementController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       Get.back();
       ErrorMessage = '';
-      _rebPostpaidReceiptModel =
-          REBPostpaidReceiptModel.fromJson(response.body);
+      _rebPostpaidReceiptModel = REBPostpaidReceiptModel.fromJson(
+        response.body,
+      );
 
       /// Using Generate PDF Function from Statement Controller
-      Get.find<StatementController>()
-          .generateREBPostpaidPdf(_rebPostpaidReceiptModel);
+      Get.find<StatementController>().generateREBPostpaidPdf(
+        _rebPostpaidReceiptModel,
+      );
     } else if (response.statusCode != 406 && response.statusCode != 409) {
       Get.back(closeOverlays: true);
       getErrorDialog(
-          this,
-          response.body != null
-              ? getResponseMessage(response)
-              : "something_went_wrong".tr);
+        this,
+        response.body != null
+            ? getResponseMessage(response)
+            : "something_went_wrong".tr,
+      );
     }
     _isLoading = false;
     update();
@@ -338,24 +346,26 @@ class StatementController extends GetxController implements GetxService {
   void StatementReceipt({String? code, String? txCode}) async {
     getProcessingDialog();
     update();
-    Response response =
-        await statementRepo.StatementReceipt(code: code, txCode: txCode);
+    Response response = await statementRepo.StatementReceipt(
+      code: code,
+      txCode: txCode,
+    );
     if (response.statusCode == 200 && response.body != null) {
       Get.back(closeOverlays: true);
       ErrorMessage = '';
-      _statementReceiptDataModel =
-          StatementReceiptDataModel.fromJson(response.body);
-      Map statementDetails = {
-        "logo": _statementReceiptDataModel.logo,
-      };
+      _statementReceiptDataModel = StatementReceiptDataModel.fromJson(
+        response.body,
+      );
+      Map statementDetails = {"logo": _statementReceiptDataModel.logo};
       generateStatementPdf(_statementReceiptDataModel, statementDetails);
     } else if (response.statusCode != 406 && response.statusCode != 409) {
       Get.back(closeOverlays: true);
       getErrorDialog(
-          this,
-          response.body != null
-              ? getResponseMessage(response)
-              : "something_went_wrong".tr);
+        this,
+        response.body != null
+            ? getResponseMessage(response)
+            : "something_went_wrong".tr,
+      );
     }
     _isLoading = false;
     update();
@@ -383,75 +393,75 @@ class StatementController extends GetxController implements GetxService {
     message = message.isEmpty ? "processing".tr : message;
 
     Get.dialog(
-        PopScope(
-          onPopInvokedWithResult: (didPop, result) => () async {
-            if (didPop) {
-              return;
-            }
-          },
-          child: AppDialog(
-            isDismissible: false,
-            child: Center(
-              child: (Column(
-                children: [
-                  Container(
-                    height: 83,
-                    width: 83,
-                    decoration: BoxDecoration(
-                        color: Colors.white,
-                        // shape: BoxShape.circle,
-                        borderRadius: BorderRadius.all(Radius.circular(100)),
-                        border: Border.all(width: 4, color: PrimaryColor)),
-                    child: Center(child: CircularProgressIndicator()),
+      PopScope(
+        onPopInvokedWithResult: (didPop, result) => () async {
+          if (didPop) {
+            return;
+          }
+        },
+        child: AppDialog(
+          isDismissible: false,
+          child: Center(
+            child: (Column(
+              children: [
+                Container(
+                  height: 83,
+                  width: 83,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    // shape: BoxShape.circle,
+                    borderRadius: BorderRadius.all(Radius.circular(100)),
+                    border: Border.all(width: 4, color: PrimaryColor),
                   ),
-                  SpaceVerticalMedium(),
-                  Text("${'$message'.tr}"),
-                  SpaceVerticalMedium(),
-                ],
-              )),
-            ),
+                  child: Center(child: CircularProgressIndicator()),
+                ),
+                SpaceVerticalMedium(),
+                Text("${'$message'.tr}"),
+                SpaceVerticalMedium(),
+              ],
+            )),
           ),
         ),
-        barrierDismissible: false);
+      ),
+      barrierDismissible: false,
+    );
   }
 
   void getErrorDialog(StatementController controller, String errorText) {
     Get.dialog(
-        PopScope(
-          onPopInvokedWithResult: (didPop, result) => () async {
-            if (didPop) {
-              Get.back();
-              controller.update();
-              return;
-            }
-          },
-          child: AppDialog(
-            isDismissible: false,
-            padding: EdgeInsets.only(top: 10),
+      PopScope(
+        onPopInvokedWithResult: (didPop, result) => () async {
+          if (didPop) {
+            Get.back();
+            controller.update();
+            return;
+          }
+        },
+        child: AppDialog(
+          isDismissible: false,
+          padding: EdgeInsets.only(top: 10),
+          child: Container(
             child: Container(
+              constraints: BoxConstraints(
+                minHeight: 100,
+                minWidth: double.infinity,
+              ),
               child: Container(
-                constraints: BoxConstraints(
-                  minHeight: 100,
-                  minWidth: double.infinity,
-                ),
-                child: Container(
-                    // color: Colors.red,
-                    child: Column(
+                // color: Colors.red,
+                child: Column(
                   children: [
                     Container(
-                        // color: Colors.pink,
-                        child: SvgPicture.asset(
-                      ImageConstants.TRNS_ALERT,
-                      height: 125,
-                      fit: BoxFit.fitHeight,
-                    )),
+                      // color: Colors.pink,
+                      child: SvgPicture.asset(
+                        ImageConstants.TRNS_ALERT,
+                        height: 125,
+                        fit: BoxFit.fitHeight,
+                      ),
+                    ),
                     SpaceVerticalMedium(),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Text(
-                        errorText,
-                        textAlign: TextAlign.center,
-                      ),
+                      child: Text(errorText, textAlign: TextAlign.center),
                     ),
                     SpaceVerticalMedium(),
                     GestureDetector(
@@ -466,23 +476,27 @@ class StatementController extends GetxController implements GetxService {
                         color: ErrorColor,
                         child: Container(
                           child: Center(
-                              child: Text(
-                            "please_try_again".tr,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
+                            child: Text(
+                              "please_try_again".tr,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
                                 fontSize: Dimensions.FONT_SIZE_LARGE,
-                                color: BtnTextColor),
-                          )),
+                                color: BtnTextColor,
+                              ),
+                            ),
+                          ),
                         ),
                       ),
-                    )
+                    ),
                   ],
-                )),
+                ),
               ),
             ),
           ),
         ),
-        barrierDismissible: false);
+      ),
+      barrierDismissible: false,
+    );
   }
 
   void resetThisPage() {

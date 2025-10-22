@@ -1,10 +1,7 @@
-import 'dart:convert';
 import 'dart:io';
 
-import 'package:agentapp/data/api/api_checker.dart';
 import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/repository/customer_onboarding_repo.dart';
-import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/models/kyc_registration_response_model.dart';
 import 'package:agentapp/models/nid_info_model.dart';
 import 'package:agentapp/models/reg_other_info_model.dart';
@@ -15,7 +12,6 @@ import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CustomerOnboardingController extends GetxController
@@ -24,8 +20,10 @@ class CustomerOnboardingController extends GetxController
   final SharedPreferences sharedPreferences;
   List<CameraDescription>? cameras;
 
-  CustomerOnboardingController(
-      {required this.repository, required this.sharedPreferences});
+  CustomerOnboardingController({
+    required this.repository,
+    required this.sharedPreferences,
+  });
 
   bool _isLoading = false;
 
@@ -68,8 +66,8 @@ class CustomerOnboardingController extends GetxController
   var isShopSelectedFromGallery = false.obs;
   var isShopSelectedFromCamera = false.obs;
 
-  NidInfoModel? nidInfoModel = new NidInfoModel();
-  RegOtherInfo regOtherInfo = new RegOtherInfo();
+  NidInfoModel? nidInfoModel = NidInfoModel();
+  RegOtherInfo regOtherInfo = RegOtherInfo();
 
   Future<ResponseModel> checkUserStatus() async {
     _isLoading = true;
@@ -82,8 +80,10 @@ class CustomerOnboardingController extends GetxController
       customerFlag = getCustomerFlag(response);
       responseModel = ResponseModel(true, response.toString());
     } else {
-      responseModel =
-          ResponseModel(false, response.body["message"] ?? "Failed!");
+      responseModel = ResponseModel(
+        false,
+        response.body["message"] ?? "Failed!",
+      );
     }
     _isLoading = false;
     update();
@@ -93,13 +93,17 @@ class CustomerOnboardingController extends GetxController
   Future<ResponseModel> generateOtp(String deviceType) async {
     _isLoading = true;
     update();
-    Response response =
-        await repository.generateOtp(deviceType, customerMobileNumber.value);
+    Response response = await repository.generateOtp(
+      deviceType,
+      customerMobileNumber.value,
+    );
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       otpReferenceId = response.body["otpReferenceId"];
-      responseModel =
-          ResponseModel(true, response.body["message"] ?? 'Successful');
+      responseModel = ResponseModel(
+        true,
+        response.body["message"] ?? 'Successful',
+      );
     } else {
       responseModel = ResponseModel(false, response.statusText ?? "Failed!");
     }
@@ -112,13 +116,18 @@ class CustomerOnboardingController extends GetxController
     _isLoading = true;
     update();
     Response response = await repository.validateOtp(
-        pin.value, otpReferenceId, customerMobileNumber.value);
+      pin.value,
+      otpReferenceId,
+      customerMobileNumber.value,
+    );
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       /*userStatusRepo.saveUserToken(response.body["token"]);
       await userStatusRepo.updateToken();*/
-      responseModel =
-          ResponseModel(true, response.body["message"] ?? 'Successful');
+      responseModel = ResponseModel(
+        true,
+        response.body["message"] ?? 'Successful',
+      );
     } else {
       responseModel = ResponseModel(false, response.statusText ?? "Failed!");
     }
@@ -159,8 +168,10 @@ class CustomerOnboardingController extends GetxController
     if (response.statusCode == 200) {
       responseModel = ResponseModel(true, 'Successful');
     } else {
-      responseModel =
-          ResponseModel(false, response.body["message"] ?? "Failed!");
+      responseModel = ResponseModel(
+        false,
+        response.body["message"] ?? "Failed!",
+      );
     }
     _isLoading = false;
     update();
@@ -200,7 +211,6 @@ class CustomerOnboardingController extends GetxController
         update();
         return true;
       } else {
-        ApiChecker.checkApi(Response(statusCode: statusCode));
         apiResponseMessage = response["message"] ?? "something_went_wrong".tr;
       }
 
@@ -239,7 +249,7 @@ class CustomerOnboardingController extends GetxController
 
       if (statusCode == 200 && response['status'] == 'success') {
         KycRegistrationResponseModel responseModel =
-            new KycRegistrationResponseModel.fromJson(response);
+            KycRegistrationResponseModel.fromJson(response);
         apiResponseMessage = responseModel.message;
         print(responseModel.message);
 
@@ -247,7 +257,6 @@ class CustomerOnboardingController extends GetxController
         update();
         return true;
       } else {
-        ApiChecker.checkApi(Response(statusCode: statusCode));
         apiResponseMessage = response["message"] ?? "something_went_wrong".tr;
       }
 
@@ -274,7 +283,7 @@ class CustomerOnboardingController extends GetxController
 
   bool isMobileNumberValid() {
     String pattern = r'\+?(88)?0?1[3456789][0-9]{8}\b';
-    RegExp regExp = new RegExp(pattern);
+    RegExp regExp = RegExp(pattern);
 
     if (customerMobileNumber.value.length != 11 ||
         !regExp.hasMatch(customerMobileNumber.value)) {
@@ -289,9 +298,9 @@ class CustomerOnboardingController extends GetxController
 
   String getGenderValue() {
     var newValue;
-    if (gender.isEmpty)
+    if (gender.isEmpty) {
       newValue = "";
-    else if (gender == "Male")
+    } else if (gender == "Male")
       newValue = "M";
     else if (gender == "Female")
       newValue = "F";
@@ -347,13 +356,14 @@ class CustomerOnboardingController extends GetxController
     print("Status of customer ---> $status");
     print("Status of customer ---> $userType");
 
-    if (status == "EKYCCOMPLETED")
+    if (status == "EKYCCOMPLETED") {
       return CustomerStatus.ExistingWithKyc;
-    else if (status == "EKYCNOTCOMPLETED") {
-      if (userType.toLowerCase() == "user")
+    } else if (status == "EKYCNOTCOMPLETED") {
+      if (userType.toLowerCase() == "user") {
         return CustomerStatus.ExistingWithoutKyc;
-      else
+      } else {
         return CustomerStatus.InvalidUserType;
+      }
     } else if (status == "NOTFOUND")
       return CustomerStatus.NewUser;
     else
@@ -396,7 +406,7 @@ class CustomerOnboardingController extends GetxController
     isShopSelectedFromCamera = false.obs;
 
     nidInfoModel = null;
-    regOtherInfo = new RegOtherInfo();
+    regOtherInfo = RegOtherInfo();
   }
 
   void toggleAgreeToTerms() {
@@ -411,9 +421,10 @@ class CustomerOnboardingController extends GetxController
 
   String getTermsUrl() {
     var languageCode = sharedPreferences.getString(AppConstants.LANGUAGE_CODE);
-    if (languageCode == "bn")
+    if (languageCode == "bn") {
       return AppConstants.CUSTOMER_REG_TERMS_BN;
-    else
+    } else {
       return AppConstants.CUSTOMER_REG_TERMS_EN;
+    }
   }
 }

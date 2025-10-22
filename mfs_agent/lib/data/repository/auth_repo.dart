@@ -20,8 +20,10 @@ class AuthRepo {
   AuthRepo({required this.apiClient, required this.sharedPreferences});
 
   Future<Response> login(String email, String password) async {
-    return await apiClient.postData(
-        AppConstants.LOGIN_URI, {"email": email, "password": password});
+    return await apiClient.postData(AppConstants.LOGIN_URI, {
+      "email": email,
+      "password": password,
+    });
   }
 
   Future<Response> getProfileInfo() async {
@@ -29,52 +31,65 @@ class AuthRepo {
   }
 
   Future<http.StreamedResponse> updateProfile(
-      ProfileModel userInfoModel, XFile? data, String token) async {
+    ProfileModel userInfoModel,
+    XFile? data,
+    String token,
+  ) async {
     http.MultipartRequest request = http.MultipartRequest(
-        'POST',
-        Uri.parse(
-            '${AppConstants.BASE_URL}${AppConstants.UPDATE_PROFILE_URI}'));
+      'POST',
+      Uri.parse('${AppConstants.BASE_URL}${AppConstants.UPDATE_PROFILE_URI}'),
+    );
     request.headers.addAll(<String, String>{'Authorization': 'Bearer $token'});
     if (GetPlatform.isMobile && data != null) {
-      File _file = File(data.path);
-      request.files.add(http.MultipartFile(
-          'image', _file.readAsBytes().asStream(), _file.lengthSync(),
-          filename: _file.path.split('/').last));
+      File file = File(data.path);
+      request.files.add(
+        http.MultipartFile(
+          'image',
+          file.readAsBytes().asStream(),
+          file.lengthSync(),
+          filename: file.path.split('/').last,
+        ),
+      );
     } else if (GetPlatform.isWeb && data != null) {
-      Uint8List _list = await data.readAsBytes();
+      Uint8List list = await data.readAsBytes();
       var part = http.MultipartFile(
-          'image', data.readAsBytes().asStream(), _list.length,
-          filename: basename(data.path),
-          contentType: MediaType('image', 'jpg'));
+        'image',
+        data.readAsBytes().asStream(),
+        list.length,
+        filename: basename(data.path),
+        contentType: MediaType('image', 'jpg'),
+      );
       request.files.add(part);
     }
-    Map<String, String> _fields = Map();
-    _fields.addAll(<String, String>{
+    Map<String, String> fields = {};
+    fields.addAll(<String, String>{
       '_method': 'put',
       'f_name': userInfoModel.fName!,
       'l_name': userInfoModel.lName!,
       'email': userInfoModel.email!,
-      'token': getUserToken()
+      'token': getUserToken(),
     });
-    request.fields.addAll(_fields);
+    request.fields.addAll(fields);
     http.StreamedResponse response = await request.send();
     return response;
   }
 
   Future<Response> changePassword(
-      ProfileModel userInfoModel, String password) async {
+    ProfileModel userInfoModel,
+    String password,
+  ) async {
     return await apiClient.postData(AppConstants.UPDATE_PROFILE_URI, {
       '_method': 'put',
       'f_name': userInfoModel.fName,
       'l_name': userInfoModel.lName,
       'email': userInfoModel.email,
       'password': password,
-      'token': getUserToken()
+      'token': getUserToken(),
     });
   }
 
   Future<Response> updateToken() async {
-    String? _deviceToken;
+    String? deviceToken;
     if (GetPlatform.isIOS) {
       // NotificationSettings settings =
       //     await FirebaseMessaging.instance.requestPermission(
@@ -90,46 +105,53 @@ class AuthRepo {
       //   _deviceToken = await _saveDeviceToken();
       // }
     } else {
-      _deviceToken = await _saveDeviceToken();
+      deviceToken = await _saveDeviceToken();
     }
     if (!GetPlatform.isWeb) {
       // FirebaseMessaging.instance.subscribeToTopic(AppConstants.TOPIC);
     }
-    return await apiClient.postData(AppConstants.TOKEN_URI,
-        {"_method": "put", "token": getUserToken(), "fcm_token": _deviceToken});
+    return await apiClient.postData(AppConstants.TOKEN_URI, {
+      "_method": "put",
+      "token": getUserToken(),
+      "fcm_token": deviceToken,
+    });
   }
 
   Future<String?> _saveDeviceToken() async {
-    String? _deviceToken = '';
+    String? deviceToken = '';
     if (!GetPlatform.isWeb) {
       // _deviceToken = (await FirebaseMessaging.instance.getToken())!;
     }
-    print('--------Device Token---------- ' + _deviceToken);
-      return _deviceToken;
+    print('--------Device Token---------- $deviceToken');
+    return deviceToken;
   }
 
   Future<Response> forgetPassword(String phone) async {
-    return await apiClient
-        .postData(AppConstants.FORGET_PASSWORD_URI, {"phone": phone});
+    return await apiClient.postData(AppConstants.FORGET_PASSWORD_URI, {
+      "phone": phone,
+    });
   }
 
   Future<Response> verifyToken(String phone, String token) async {
-    return await apiClient.postData(
-        AppConstants.VERIFY_TOKEN_URI, {"phone": phone, "reset_token": token});
+    return await apiClient.postData(AppConstants.VERIFY_TOKEN_URI, {
+      "phone": phone,
+      "reset_token": token,
+    });
   }
 
-  Future<Response> resetPassword(String resetToken, String phone,
-      String password, String confirmPassword) async {
-    return await apiClient.postData(
-      AppConstants.RESET_PASSWORD_URI,
-      {
-        "_method": "put",
-        "phone": phone,
-        "reset_token": resetToken,
-        "password": password,
-        "confirm_password": confirmPassword
-      },
-    );
+  Future<Response> resetPassword(
+    String resetToken,
+    String phone,
+    String password,
+    String confirmPassword,
+  ) async {
+    return await apiClient.postData(AppConstants.RESET_PASSWORD_URI, {
+      "_method": "put",
+      "phone": phone,
+      "reset_token": resetToken,
+      "password": password,
+      "confirm_password": confirmPassword,
+    });
   }
 
   Future<bool> saveUserToken(String token) async {
@@ -158,7 +180,7 @@ class AuthRepo {
       await sharedPreferences.setString(AppConstants.USER_PASSWORD, password);
       await sharedPreferences.setString(AppConstants.USER_NUMBER, number);
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 

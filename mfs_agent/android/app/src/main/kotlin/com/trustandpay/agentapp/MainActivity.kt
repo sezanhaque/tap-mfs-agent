@@ -8,14 +8,19 @@ import android.net.Uri
 import android.graphics.BitmapFactory
 import android.os.Build
 import androidx.annotation.RequiresApi
+import androidx.lifecycle.lifecycleScope
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import java.util.Date
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 import com.trustandpay.agentapp.service.ImageService
 import com.trustandpay.agentapp.service.SmsConsentService
 import com.trustandpay.agentapp.service.SimStateReceiver
 import com.trustandpay.agentapp.service.SimStateHandler
+import com.trustandpay.agentapp.service.SecurityUtilsService
 
 
 class MainActivity : FlutterFragmentActivity() {
@@ -25,6 +30,8 @@ class MainActivity : FlutterFragmentActivity() {
 
     private val IMAGE_SERVICE_CHANNEL = "$PACKAGE_NAME/image_service"
     private val SIM_STATE_CHANNEL = "sim_state_listener"
+    
+    // SecurityUtilsService plugin channel handled internally
     private lateinit var simStateReceiver: SimStateReceiver
 
     private lateinit var imageService: ImageService
@@ -35,6 +42,9 @@ class MainActivity : FlutterFragmentActivity() {
 
         // Register the SmsConsentService plugin
         flutterEngine.plugins.add(SmsConsentService())
+
+        // Register security utils plugin
+        flutterEngine.plugins.add(SecurityUtilsService())
 
         imageService = ImageService(applicationContext)
 
@@ -121,31 +131,12 @@ class MainActivity : FlutterFragmentActivity() {
         simStateReceiver = SimStateReceiver()
         val intentFilter = IntentFilter("android.intent.action.SIM_STATE_CHANGED")
         registerReceiver(simStateReceiver, intentFilter)
-
-//        val telephonyManager = getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
-//        if (telephonyManager != null) {
-//            val monitor = StateMonitor()
-//            telephonyManager.listen(monitor, LISTEN_SERVICE_STATE)
-//        }
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        
+
         // Clean up the channel to avoid memory leaks
         SimStateHandler.channel = null
     }
-
-//    private val tag = "STATE_MONITOR"
-//
-//    private inner class StateMonitor : PhoneStateListener() {
-//        @Deprecated("Deprecated in Java")
-//        override fun onCallStateChanged(state: Int, phoneNumber: String?) {
-//            when (state) {
-//                TelephonyManager.CALL_STATE_IDLE -> Log.d(tag, "IDLE")
-//                TelephonyManager.CALL_STATE_OFFHOOK -> Log.d(tag, "OFF-HOOK")
-//                TelephonyManager.CALL_STATE_RINGING -> Log.d(tag, "RINGING")
-//            }
-//        }
-//    }
 }

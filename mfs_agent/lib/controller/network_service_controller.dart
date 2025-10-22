@@ -22,7 +22,7 @@ class NetworkServiceController extends GetxController implements GetxService {
   bool isDialogOpen = false;
 
   Timer? _timer;
-  final Connectivity connectivity = new Connectivity();
+  final Connectivity connectivity = Connectivity();
   Socket? socket;
 
   /// This Timer is for Socket timeout and Time period
@@ -57,8 +57,9 @@ class NetworkServiceController extends GetxController implements GetxService {
   void _startMonitoring() {
     print("On _startMonitoring ${DateTime.now()}");
 
-    connectivity.onConnectivityChanged
-        .listen((List<ConnectivityResult> result) async {
+    connectivity.onConnectivityChanged.listen((
+      List<ConnectivityResult> result,
+    ) async {
       await _checkInternetConnection();
     });
   }
@@ -72,9 +73,9 @@ class NetworkServiceController extends GetxController implements GetxService {
   /// actually connected to the internet by opening a socket request to
   /// google public DNS 8.8.8.8
   Future<void> _checkInternetConnection() async {
-    await connectivity
-        .checkConnectivity()
-        .then((List<ConnectivityResult> connectivityResult) async {
+    await connectivity.checkConnectivity().then((
+      List<ConnectivityResult> connectivityResult,
+    ) async {
       print("Result: $connectivityResult");
 
       if (connectivityResult.contains(ConnectivityResult.none)) {
@@ -92,7 +93,8 @@ class NetworkServiceController extends GetxController implements GetxService {
           Get.back();
         }
         print(
-            "Checking if it has internet from checkInternetConnection ${DateTime.now()}");
+          "Checking if it has internet from checkInternetConnection ${DateTime.now()}",
+        );
         _getHost();
       }
     });
@@ -183,10 +185,7 @@ class NetworkServiceController extends GetxController implements GetxService {
             child: Center(
               child: (Column(
                 children: [
-                  Image.asset(
-                    ImageConstants.NO_INTERNET,
-                    fit: BoxFit.fitWidth,
-                  ),
+                  Image.asset(ImageConstants.NO_INTERNET, fit: BoxFit.fitWidth),
                   SpaceVerticalSmall(),
                   Text("no_internet".tr),
                   SpaceVerticalSmall(),
@@ -234,7 +233,7 @@ class NetworkServiceController extends GetxController implements GetxService {
                   ),
                   SpaceVerticalSmall(),
                   Text("vpn_detected".tr),
-                  SpaceVerticalMedium()
+                  SpaceVerticalMedium(),
                 ],
               )),
             ),
@@ -259,7 +258,8 @@ class NetworkServiceController extends GetxController implements GetxService {
     _timer = Timer.periodic(TIMER_DURATION, (timer) async {
       if (!isConnected) {
         print(
-            "trying to _getHost from _timer ${timer.hashCode} ${DateTime.now()}");
+          "trying to _getHost from _timer ${timer.hashCode} ${DateTime.now()}",
+        );
         _getHost();
       } else {
         _connectedToInternet();

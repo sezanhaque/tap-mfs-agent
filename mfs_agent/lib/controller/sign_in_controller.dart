@@ -1,18 +1,18 @@
-import 'package:agentapp/controller/user_status_controller.dart';
-import 'package:agentapp/data/model/response/response_model.dart';
-import 'package:agentapp/data/repository/sign_in_repo.dart';
-import 'package:agentapp/helper/colors_utils.dart';
-import 'package:agentapp/helper/route_helper.dart';
-import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/services/sim_state_service.dart';
-import 'package:agentapp/services/sms_consent_service.dart';
-import 'package:agentapp/util/app_constants.dart';
-import 'package:agentapp/util/dimensions.dart';
-import 'package:agentapp/view/commonComponents/custom_dialog.dart';
-import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../data/model/response/response_model.dart';
+import '../data/repository/sign_in_repo.dart';
+import '../helper/colors_utils.dart';
+import '../helper/route_helper.dart';
+import '../helper/ui_utils.dart';
+import '../services/sim_state_service.dart';
+import '../util/app_constants.dart';
+import '../util/dimensions.dart';
+import '../view/commonComponents/custom_dialog.dart';
+import '../view/commonComponents/custom_snackbar.dart';
+import 'user_status_controller.dart';
 
 class SignInController extends GetxController implements GetxService {
   final SignInRepo signInRepo;
@@ -43,12 +43,13 @@ class SignInController extends GetxController implements GetxService {
       String? userStatus = response.body["userStatus"];
       String? verificationStatus = response.body["verificationStatus"];
 
-      if (shouldAllowLogin(userStatus, verificationStatus))
+      if (shouldAllowLogin(userStatus, verificationStatus)) {
         responseModel =
             ResponseModel(true, response.body["message"] ?? 'Successful');
-      else
+      } else {
         responseModel =
             ResponseModel(false, response.body["message"] ?? 'No Agent Found!');
+      }
     } else if (response.statusCode != 406 && response.statusCode != 409) {
       responseModel = ResponseModel(false, response.statusText ?? "Failed!");
 
@@ -97,10 +98,11 @@ class SignInController extends GetxController implements GetxService {
 
   Future<bool> saveUserMobileNumber(String? phoneNumber) async {
     String? newPhoneNumber;
-    if (phoneNumber == null || phoneNumber.isEmpty)
+    if (phoneNumber == null || phoneNumber.isEmpty) {
       newPhoneNumber = mobileNumber;
-    else
+    } else {
       newPhoneNumber = phoneNumber;
+    }
     return await sharedPreferences.setString(
         AppConstants.USER_MOBILE_NUMBER, newPhoneNumber!);
   }
@@ -113,7 +115,7 @@ class SignInController extends GetxController implements GetxService {
   bool isInputsValid() {
     String pattern = r'^(?:\+?88)?01[13-9]\d{8}$';
     // r'\+?(88)?0?1[3456789][0-9]{8}\b';
-    RegExp regExp = new RegExp(pattern);
+    RegExp regExp = RegExp(pattern);
 
     if (mobileNumber == null) {
       errorMessage.value = 'mobile_number_error_msg'.tr;

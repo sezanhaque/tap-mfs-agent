@@ -43,12 +43,12 @@ class TokenHistoryController extends GetxController {
             .toList()
             .cast<TokenItemModel>();
       } else {
-        debugPrint("Error fetching tokens: ${response.statusCode}");
+        print("Error fetching tokens: ${response.statusCode}");
 
         showErrorDialogMessage(message: "error_fetching_tokens".tr);
       }
     } catch (e) {
-      debugPrint("Exception: $e");
+      print("Exception: $e");
       showErrorDialogMessage(message: "something_went_wrong".tr);
     } finally {
       isLoading.value = false;
@@ -63,8 +63,10 @@ class TokenHistoryController extends GetxController {
   }
 
   /// On tap of next button in the input screen, fetch the tokens for the given meter number and service code.
-  Future<void> onInputScreenNextTap(
-      {required String meterNumber, required String serviceCode}) async {
+  Future<void> onInputScreenNextTap({
+    required String meterNumber,
+    required String serviceCode,
+  }) async {
     FocusManager.instance.primaryFocus?.unfocus();
     isLoading.value = true;
 
@@ -90,12 +92,12 @@ class TokenHistoryController extends GetxController {
           Get.toNamed(RouteHelper.getTokenListScreenRoute());
         }
       } else {
-        debugPrint("Error fetching tokens: ${response.body}");
+        print("Error fetching tokens: ${response.body}");
 
         showErrorDialogMessage(message: "error_fetching_tokens".tr);
       }
     } catch (e) {
-      debugPrint("Exception: $e");
+      print("Exception: $e");
 
       showErrorDialogMessage(message: "something_went_wrong".tr);
     } finally {
@@ -103,22 +105,27 @@ class TokenHistoryController extends GetxController {
     }
   }
 
-  void showErrorDialogMessage(
-      {String? message,
-      bool isError = true,
-      Function? footerWidgetOnTap,
-      Function? onClose,
-      bool isDismissible = true}) {
+  void showErrorDialogMessage({
+    String? message,
+    bool isError = true,
+    Function? footerWidgetOnTap,
+    Function? onClose,
+    bool isDismissible = true,
+  }) {
     showMessageDialog(
       isError: isError,
       isDismissible: isDismissible,
       onClose: onClose ?? () => Get.back(),
-      bodyContent: Text(message ?? 'something_went_wrong'.tr,
-          textAlign: TextAlign.center),
+      bodyContent: Text(
+        message ?? 'something_went_wrong'.tr,
+        textAlign: TextAlign.center,
+      ),
       footerContent: Text(
         'back'.tr,
         style: TextStyle(
-            fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+          fontSize: Dimensions.FONT_SIZE_LARGE,
+          color: BtnTextColor,
+        ),
       ),
       footerBgColor: ErrorColor,
       footerWidgetOnTap: footerWidgetOnTap ?? () => Get.back(),

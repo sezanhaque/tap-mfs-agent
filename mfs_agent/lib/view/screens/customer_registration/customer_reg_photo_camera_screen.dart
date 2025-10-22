@@ -55,45 +55,53 @@ class _CustomerRegPhotoCameraScreenState
             false;
       });
     } else if (_cameraPermissionStatus.isDenied) {
-      getCameraDisclosure(onAccept: () async {
-        await Permission.camera.request().then((PermissionStatus status) {
-          if (status.isGranted) {
-            Get.back();
-            _controller = CameraController(
-              widget.cameras![cameraIndex],
-              ResolutionPreset.veryHigh,
-              enableAudio: false,
-            );
+      getCameraDisclosure(
+        onAccept: () async {
+          await Permission.camera.request().then((PermissionStatus status) {
+            if (status.isGranted) {
+              Get.back();
+              _controller = CameraController(
+                widget.cameras![cameraIndex],
+                ResolutionPreset.veryHigh,
+                enableAudio: false,
+              );
 
-            _initializeControllerFuture = _controller!.initialize();
-            setState(() {
-              Get.find<CustomerOnboardingController>().isCameraInProcess.value =
-                  false;
-            });
-          } else if (status.isDenied) {
-            Get.back(closeOverlays: true);
-            showSnackBar(
+              _initializeControllerFuture = _controller!.initialize();
+              setState(() {
+                Get.find<CustomerOnboardingController>()
+                        .isCameraInProcess
+                        .value =
+                    false;
+              });
+            } else if (status.isDenied) {
+              Get.back(closeOverlays: true);
+              showSnackBar(
                 message: "camera_permission_denied".tr,
                 type: SnackbarType.Failed.index,
-                position: SnackPosition.TOP);
-          } else if (status.isPermanentlyDenied) {
-            Get.back(closeOverlays: true);
-            showSnackBar(
+                position: SnackPosition.TOP,
+              );
+            } else if (status.isPermanentlyDenied) {
+              Get.back(closeOverlays: true);
+              showSnackBar(
                 message: "camera_permission_permanently_denied".tr,
                 type: SnackbarType.Failed.index,
-                position: SnackPosition.TOP);
-          }
-        });
-      }, onDecline: () {
-        Get.back(closeOverlays: true);
-      });
+                position: SnackPosition.TOP,
+              );
+            }
+          });
+        },
+        onDecline: () {
+          Get.back(closeOverlays: true);
+        },
+      );
     } else if (_cameraPermissionStatus.isPermanentlyDenied) {
       Get.back();
 
       showSnackBar(
-          message: "camera_permission_permanently_denied".tr,
-          type: SnackbarType.Failed.index,
-          position: SnackPosition.TOP);
+        message: "camera_permission_permanently_denied".tr,
+        type: SnackbarType.Failed.index,
+        position: SnackPosition.TOP,
+      );
     }
   }
 
@@ -143,7 +151,8 @@ class _CustomerRegPhotoCameraScreenState
                         } else {
                           // Otherwise, display a loading indicator.
                           return const Center(
-                              child: CircularProgressIndicator());
+                            child: CircularProgressIndicator(),
+                          );
                         }
                       },
                     ),
@@ -187,16 +196,12 @@ class _CustomerRegPhotoCameraScreenState
                           color: Colors.transparent,
                           child: Column(
                             children: [
-                              SizedBox(
-                                height: SizeConfig.screenWidth! * 0.2,
-                              ),
+                              SizedBox(height: SizeConfig.screenWidth! * 0.2),
                               TitleText(
                                 text: 'tap_to_focus'.tr,
                                 color: Colors.white,
                               ),
-                              SizedBox(
-                                height: SizeConfig.screenWidth! * 0.7,
-                              ),
+                              SizedBox(height: SizeConfig.screenWidth! * 0.7),
                               TitleText(
                                 text: 'position_face'.tr,
                                 color: Colors.white,
@@ -228,10 +233,12 @@ class _CustomerRegPhotoCameraScreenState
                                           captureImage(onboardController);
                                         },
                                         child: Container(
-                                          height:
-                                              getProportionateScreenHeight(70),
-                                          width:
-                                              getProportionateScreenHeight(70),
+                                          height: getProportionateScreenHeight(
+                                            70,
+                                          ),
+                                          width: getProportionateScreenHeight(
+                                            70,
+                                          ),
                                           padding: EdgeInsets.all(1.5),
                                           decoration: BoxDecoration(
                                             color: Colors.red,
@@ -245,9 +252,7 @@ class _CustomerRegPhotoCameraScreenState
                                         ),
                                       ),
                               ),
-                              SizedBox(
-                                height: 10,
-                              ),
+                              SizedBox(height: 10),
                               Flexible(
                                 flex: 1,
                                 child: TitleText(
@@ -272,112 +277,138 @@ class _CustomerRegPhotoCameraScreenState
 
   captureImage(CustomerOnboardingController onboardController) {
     onboardController.isCameraInProcess.value = true;
-    _controller!.takePicture().then(
-      (file) async {
-        //we need height and width of the image, that is why we convert it to a
-        // image object from file
+    _controller!.takePicture().then((file) async {
+      //we need height and width of the image, that is why we convert it to a
+      // image object from file
 
-        final bytes = await File(file.path).readAsBytes();
-        final img.Image? capturedImage = img.decodeImage(bytes);
+      final bytes = await File(file.path).readAsBytes();
+      final img.Image? capturedImage = img.decodeImage(bytes);
 
-        // Get image properties using EXIF data
-        final data = await readExifFromBytes(bytes);
-        int height = capturedImage!.height;
-        int width = capturedImage.width;
+      // Get image properties using EXIF data
+      final data = await readExifFromBytes(bytes);
+      int height = capturedImage!.height;
+      int width = capturedImage.width;
 
-        // Print image dimensions and check for orientation
-        print("Image height: $height -- Image width: $width");
+      // Print image dimensions and check for orientation
+      print("Image height: $height -- Image width: $width");
 
-        // Save the cropped image to a temporary file
-        final tempDir = await getTemporaryDirectory();
-        File croppedFile = File(
-            '${tempDir.path}/cropped_image_${DateTime.now().millisecondsSinceEpoch}.jpg');
+      // Save the cropped image to a temporary file
+      final tempDir = await getTemporaryDirectory();
+      File croppedFile = File(
+        '${tempDir.path}/cropped_image_${DateTime.now().millisecondsSinceEpoch}.jpg',
+      );
 
-        bool isInverted = false;
+      bool isInverted = false;
 
-        // Determine orientation
-        final orientation = data['Orientation']?.values.firstAsInt();
+      // Determine orientation
+      final orientation = data['Orientation']?.values.firstAsInt();
 
-        if (orientation == 3 || orientation == 6 || orientation == 8) {
-          isInverted = true;
-        }
+      if (orientation == 3 || orientation == 6 || orientation == 8) {
+        isInverted = true;
+      }
 
-        // then we calculate new origin points from where we'll start cropping and
-        // the width and height of the portion to crop. we have to do this
-        // calculation because all cameras don't produce 1080p photos,
+      // then we calculate new origin points from where we'll start cropping and
+      // the width and height of the portion to crop. we have to do this
+      // calculation because all cameras don't produce 1080p photos,
 
-        if (isInverted) {
-          int originX =
-              ImageUtil.getOriginX(_initialOriginX, capturedImage.height);
-          int originY =
-              ImageUtil.getOriginY(_initialOriginY, capturedImage.width);
-          int newWidth =
-              ImageUtil.getNewWidth(_initialWidth, capturedImage.height);
-          int newHeight =
-              ImageUtil.getNewHeight(_initialHeight, capturedImage.width);
-
-          if (originX + newWidth > capturedImage.height)
-            newWidth = capturedImage.height - originX;
-
-          if (originY + newHeight > capturedImage.width)
-            newHeight = capturedImage.width - originY;
-
-          // Crop the image using the image package
-          img.Image croppedImage = img.copyCrop(capturedImage,
-              x: originX, y: originY, width: newWidth, height: newHeight);
-
-          // Convert the cropped image back to bytes
-          final croppedBytes = img.encodeJpg(croppedImage);
-
-          await croppedFile.writeAsBytes(croppedBytes);
-        } else {
-          _initialOriginX = 180;
-          _initialOriginY = 280;
-          _initialWidth = 700;
-          _initialHeight = 700;
-
-          int originX = ImageUtil.getOriginX(
-              _initialOriginX, capturedImage.width,
-              inverted: false);
-          int originY = ImageUtil.getOriginY(
-              _initialOriginY, capturedImage.height,
-              inverted: false);
-          int newWidth = ImageUtil.getNewWidth(
-              _initialWidth, capturedImage.width,
-              inverted: false);
-          int newHeight = ImageUtil.getNewHeight(
-              _initialHeight, capturedImage.height,
-              inverted: false);
-
-          if (originX + newWidth > capturedImage.width)
-            newWidth = capturedImage.width - originX;
-
-          if (originY + newHeight > capturedImage.height)
-            newHeight = capturedImage.height - originY;
-
-          // Crop the image using the image package
-          img.Image croppedImage = img.copyCrop(capturedImage,
-              x: originX, y: originY, width: newWidth, height: newHeight);
-
-          // Convert the cropped image back to bytes
-          final croppedBytes = img.encodeJpg(croppedImage);
-
-          await croppedFile.writeAsBytes(croppedBytes);
-        }
-
-        onboardController.customerImageFile = croppedFile;
-        onboardController.isCameraInProcess.value = false;
-        Get.offNamed(
-          RouteHelper.getCustomerRegImagePreviewRoute(
-            AppConstants.REG_IMAGE_TYPE_CUSTOMER,
-          ),
+      if (isInverted) {
+        int originX = ImageUtil.getOriginX(
+          _initialOriginX,
+          capturedImage.height,
+        );
+        int originY = ImageUtil.getOriginY(
+          _initialOriginY,
+          capturedImage.width,
+        );
+        int newWidth = ImageUtil.getNewWidth(
+          _initialWidth,
+          capturedImage.height,
+        );
+        int newHeight = ImageUtil.getNewHeight(
+          _initialHeight,
+          capturedImage.width,
         );
 
-        /*
+        if (originX + newWidth > capturedImage.height)
+          newWidth = capturedImage.height - originX;
+
+        if (originY + newHeight > capturedImage.width)
+          newHeight = capturedImage.width - originY;
+
+        // Crop the image using the image package
+        img.Image croppedImage = img.copyCrop(
+          capturedImage,
+          x: originX,
+          y: originY,
+          width: newWidth,
+          height: newHeight,
+        );
+
+        // Convert the cropped image back to bytes
+        final croppedBytes = img.encodeJpg(croppedImage);
+
+        await croppedFile.writeAsBytes(croppedBytes);
+      } else {
+        _initialOriginX = 180;
+        _initialOriginY = 280;
+        _initialWidth = 700;
+        _initialHeight = 700;
+
+        int originX = ImageUtil.getOriginX(
+          _initialOriginX,
+          capturedImage.width,
+          inverted: false,
+        );
+        int originY = ImageUtil.getOriginY(
+          _initialOriginY,
+          capturedImage.height,
+          inverted: false,
+        );
+        int newWidth = ImageUtil.getNewWidth(
+          _initialWidth,
+          capturedImage.width,
+          inverted: false,
+        );
+        int newHeight = ImageUtil.getNewHeight(
+          _initialHeight,
+          capturedImage.height,
+          inverted: false,
+        );
+
+        if (originX + newWidth > capturedImage.width)
+          newWidth = capturedImage.width - originX;
+
+        if (originY + newHeight > capturedImage.height)
+          newHeight = capturedImage.height - originY;
+
+        // Crop the image using the image package
+        img.Image croppedImage = img.copyCrop(
+          capturedImage,
+          x: originX,
+          y: originY,
+          width: newWidth,
+          height: newHeight,
+        );
+
+        // Convert the cropped image back to bytes
+        final croppedBytes = img.encodeJpg(croppedImage);
+
+        await croppedFile.writeAsBytes(croppedBytes);
+      }
+
+      onboardController.customerImageFile = croppedFile;
+      onboardController.isCameraInProcess.value = false;
+      Get.offNamed(
+        RouteHelper.getCustomerRegImagePreviewRoute(
+          AppConstants.REG_IMAGE_TYPE_CUSTOMER,
+        ),
+      );
+
+      /*
         * This portion takes the cropped imageFile and converts it to an image,
         * then flips the image. */
 
-        /*final croppedBytes = await File(croppedFile.path).readAsBytes();
+      /*final croppedBytes = await File(croppedFile.path).readAsBytes();
         final img.Image croppedImage = img.decodeImage(croppedBytes);
 
         final img.Image flippedImage = img.flip(
@@ -409,8 +440,7 @@ class _CustomerRegPhotoCameraScreenState
             );
           },
         );*/
-      },
-    );
+    });
   }
 }
 
@@ -422,7 +452,8 @@ class InvertedCircleClipper extends CustomClipper<Path> {
       //     center: new Offset(size.width / 2, size.height / 2),
       //     radius: size.width * 0.45))
       ..addRect(
-          new Rect.fromLTWH(80, 150, size.width - 160, (size.width - 160)))
+        new Rect.fromLTWH(80, 150, size.width - 160, (size.width - 160)),
+      )
       ..addRect(new Rect.fromLTWH(0.0, 0.0, size.width, size.height))
       ..fillType = PathFillType.evenOdd;
   }

@@ -1,4 +1,3 @@
-import 'package:agentapp/data/api/api_checker.dart';
 import 'package:agentapp/data/model/body/update_status_body.dart';
 import 'package:agentapp/data/model/response/order_details_model.dart';
 import 'package:agentapp/data/model/response/order_model.dart';
@@ -28,8 +27,6 @@ class OrderController extends GetxController implements GetxService {
       _allOrderList = [];
       response.body
           .forEach((order) => _allOrderList!.add(OrderModel.fromJson(order)));
-    } else {
-      ApiChecker.checkApi(response);
     }
     update();
   }
@@ -40,8 +37,6 @@ class OrderController extends GetxController implements GetxService {
       _currentOrderList = [];
       response.body.forEach(
           (order) => _currentOrderList!.add(OrderModel.fromJson(order)));
-    } else {
-      ApiChecker.checkApi(response);
     }
     update();
   }
@@ -52,8 +47,6 @@ class OrderController extends GetxController implements GetxService {
       _latestOrderList = [];
       response.body
           .forEach((order) => _latestOrderList!.add(OrderModel.fromJson(order)));
-    } else {
-      ApiChecker.checkApi(response);
     }
     update();
   }
@@ -68,8 +61,6 @@ class OrderController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       _currentOrderList![index].orderStatus = status;
       showCustomSnackBar(response.body['message'], isError: false);
-    } else {
-      ApiChecker.checkApi(response);
     }
     _isLoading = false;
     update();
@@ -82,8 +73,6 @@ class OrderController extends GetxController implements GetxService {
       _orderDetailsModel = [];
       response.body.forEach((orderDetails) =>
           _orderDetailsModel!.add(OrderDetailsModel.fromJson(orderDetails)));
-    } else {
-      ApiChecker.checkApi(response);
     }
     update();
   }

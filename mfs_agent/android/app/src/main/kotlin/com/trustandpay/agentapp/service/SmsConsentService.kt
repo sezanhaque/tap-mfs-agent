@@ -2,9 +2,6 @@ package com.trustandpay.agentapp.service
 
 import android.app.Activity
 import android.content.*
-import com.google.android.gms.auth.api.credentials.Credential
-import com.google.android.gms.auth.api.credentials.Credentials
-import com.google.android.gms.auth.api.credentials.HintRequest
 import com.google.android.gms.auth.api.phone.SmsRetriever
 import com.google.android.gms.common.api.CommonStatusCodes
 import com.google.android.gms.common.api.Status
@@ -104,8 +101,7 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
             "requestSms" -> {
                 val senderPhoneNumber: String? = call.argument("senderPhoneNumber")
                 val getRegexPattern: String = call.argument<String>("regexPattern").toString()
-                if (getRegexPattern != "")
-                    regexPattern = getRegexPattern
+                if (getRegexPattern != "") regexPattern = getRegexPattern
 
                 // Log.d(TAG, "$NAME: Requesting SMS consent for $senderPhoneNumber, regex: $regexPattern")
                 try {
@@ -152,8 +148,11 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
 
             "requestPhoneNumber" -> {
                 Log.d(TAG, "$NAME: Requesting phone number")
-                requestHint()
-                result.success(null)
+
+                // Using device telephony info instead of deprecated Credentials API
+                val phoneNumber = getDevicePhoneNumber()
+                channel.invokeMethod("selectedPhoneNumber", phoneNumber)
+                result.success(phoneNumber)
             }
 
             "isSimPresent" -> {
@@ -190,17 +189,6 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
          * */
         binding.addActivityResultListener { requestCode, resultCode, data ->
             when (requestCode) {
-                CREDENTIAL_PICKER_REQUEST_CODE -> {// Obtain the phone number from the result
-                    if (resultCode == Activity.RESULT_OK && data != null) {
-                        channel.invokeMethod(
-                            "selectedPhoneNumber",
-                            data.getParcelableExtra<Credential>(Credential.EXTRA_KEY)?.id
-                        )
-                    } else {
-                        channel.invokeMethod("selectedPhoneNumber", null)
-                    }
-                    true
-                }
 
                 /**
                  * If resultCode is RESULT_OK,
@@ -274,34 +262,26 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
     }
 
     /**
-     * Construct a request for phone numbers and show the picker.
-     * */
-    @RequiresApi(Build.VERSION_CODES.ECLAIR)
-    private fun requestHint() {
-        val activity = mActivity ?: return  // Local non-null reference to mActivity
-        try {
-            val hintRequest = HintRequest.Builder()
-                .setPhoneNumberIdentifierSupported(true)
-                .build()
-
-            val intentSender = Credentials.getClient(activity)
-                .getHintPickerIntent(hintRequest)
-                .intentSender
-
-            activity.startIntentSenderForResult(
-                intentSender,
-                CREDENTIAL_PICKER_REQUEST_CODE,
-                null,
-                0,
-                0,
-                0
-            )
+     * Get device phone number using TelephonyManager (requires READ_PHONE_STATE permission)
+     * Alternative approach to deprecated Credentials API
+     */
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun getDevicePhoneNumber(): String? {
+        return try {
+            val telephonyManager = mActivity?.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                // For Android 12 and above, use the new method
+                telephonyManager.line1Number?.takeIf { it.isNotBlank() }
+            } else {
+                @Suppress("DEPRECATION")
+                telephonyManager.line1Number?.takeIf { it.isNotBlank() }
+            }
+        } catch (e: SecurityException) {
+            Log.w(TAG, "READ_PHONE_STATE permission not granted")
+            null
         } catch (e: Exception) {
-            Log.e(TAG, "$NAME: Error requesting hint picker", e)
-            channel.invokeMethod(
-                "hintRequestError",
-                "Error requesting hint picker: ${e.localizedMessage}"
-            )
+            Log.e(TAG, "Error getting phone number", e)
+            null
         }
     }
 

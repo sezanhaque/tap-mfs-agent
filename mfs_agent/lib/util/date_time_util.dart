@@ -1,5 +1,7 @@
 import 'package:intl/intl.dart';
 
+import '../helper/app_utlis.dart';
+
 class DateTimeUtil {
   static const String DATE_FORMAT_1 = 'yyyy-MM-dd';
   static const String DATE_FORMAT_2 = 'yyyy/MM/dd';
@@ -24,8 +26,10 @@ class DateTimeUtil {
     }
   }
 
-  static String formatDateToString(
-      {required DateTime date, String format = DATE_FORMAT_1}) {
+  static String formatDateToString({
+    required DateTime date,
+    String format = DATE_FORMAT_1,
+  }) {
     try {
       final DateFormat formatter = DateFormat(format);
       final String formatted = formatter.format(date);
@@ -49,7 +53,7 @@ class DateTimeUtil {
     'September',
     'October',
     'November',
-    'December'
+    'December',
   ];
 
   /// * String getCurrentDateTime

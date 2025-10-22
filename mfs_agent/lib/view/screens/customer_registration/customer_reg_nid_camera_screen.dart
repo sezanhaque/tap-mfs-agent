@@ -58,45 +58,53 @@ class _CustomerRegNidCameraScreenState
             false;
       });
     } else if (_cameraPermissionStatus.isDenied) {
-      getCameraDisclosure(onAccept: () async {
-        await Permission.camera.request().then((PermissionStatus status) {
-          if (status.isGranted) {
-            Get.back();
-            _controller = CameraController(
-              widget.cameras![cameraIndex],
-              ResolutionPreset.veryHigh,
-              enableAudio: false,
-            );
+      getCameraDisclosure(
+        onAccept: () async {
+          await Permission.camera.request().then((PermissionStatus status) {
+            if (status.isGranted) {
+              Get.back();
+              _controller = CameraController(
+                widget.cameras![cameraIndex],
+                ResolutionPreset.veryHigh,
+                enableAudio: false,
+              );
 
-            _initializeControllerFuture = _controller!.initialize();
-            setState(() {
-              Get.find<CustomerOnboardingController>().isCameraInProcess.value =
-                  false;
-            });
-          } else if (status.isDenied) {
-            Get.back(closeOverlays: true);
-            showSnackBar(
+              _initializeControllerFuture = _controller!.initialize();
+              setState(() {
+                Get.find<CustomerOnboardingController>()
+                        .isCameraInProcess
+                        .value =
+                    false;
+              });
+            } else if (status.isDenied) {
+              Get.back(closeOverlays: true);
+              showSnackBar(
                 message: "camera_permission_denied".tr,
                 type: SnackbarType.Failed.index,
-                position: SnackPosition.TOP);
-          } else if (status.isPermanentlyDenied) {
-            Get.back(closeOverlays: true);
-            showSnackBar(
+                position: SnackPosition.TOP,
+              );
+            } else if (status.isPermanentlyDenied) {
+              Get.back(closeOverlays: true);
+              showSnackBar(
                 message: "camera_permission_permanently_denied".tr,
                 type: SnackbarType.Failed.index,
-                position: SnackPosition.TOP);
-          }
-        });
-      }, onDecline: () {
-        Get.back(closeOverlays: true);
-      });
+                position: SnackPosition.TOP,
+              );
+            }
+          });
+        },
+        onDecline: () {
+          Get.back(closeOverlays: true);
+        },
+      );
     } else if (_cameraPermissionStatus.isPermanentlyDenied) {
       Get.back();
 
       showSnackBar(
-          message: "camera_permission_permanently_denied".tr,
-          type: SnackbarType.Failed.index,
-          position: SnackPosition.TOP);
+        message: "camera_permission_permanently_denied".tr,
+        type: SnackbarType.Failed.index,
+        position: SnackPosition.TOP,
+      );
     }
   }
 
@@ -146,7 +154,8 @@ class _CustomerRegNidCameraScreenState
                         } else {
                           // Otherwise, display a loading indicator.
                           return const Center(
-                              child: CircularProgressIndicator());
+                            child: CircularProgressIndicator(),
+                          );
                         }
                       },
                     ),
@@ -155,9 +164,9 @@ class _CustomerRegNidCameraScreenState
                     child: new ClipPath(
                       clipper: new InvertedCircleClipper(),
                       child: new Container(
-                          color:
-                              Colors.black // new Color.fromRGBO(0, 0, 0, 0.5),
-                          ),
+                        color:
+                            Colors.black, // new Color.fromRGBO(0, 0, 0, 0.5),
+                      ),
                     ),
                   ),
                   /*Align(
@@ -190,9 +199,7 @@ class _CustomerRegNidCameraScreenState
                           color: Colors.transparent,
                           child: Column(
                             children: [
-                              SizedBox(
-                                height: SizeConfig.screenWidth! * 0.2,
-                              ),
+                              SizedBox(height: SizeConfig.screenWidth! * 0.2),
                               Container(
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(6),
@@ -204,7 +211,8 @@ class _CustomerRegNidCameraScreenState
                                 ),
                                 child: RichText(
                                   text: TextSpan(
-                                    text: widget.imageType ==
+                                    text:
+                                        widget.imageType ==
                                             AppConstants
                                                 .REG_IMAGE_TYPE_NID_FRONT
                                         ? 'Step 1: Take a photo of the\n'
@@ -212,7 +220,8 @@ class _CustomerRegNidCameraScreenState
                                     style: RichTextNormaStyle,
                                     children: [
                                       TextSpan(
-                                        text: widget.imageType ==
+                                        text:
+                                            widget.imageType ==
                                                 AppConstants
                                                     .REG_IMAGE_TYPE_NID_FRONT
                                             ? 'front portion '
@@ -227,16 +236,12 @@ class _CustomerRegNidCameraScreenState
                                   ),
                                 ),
                               ),
-                              SizedBox(
-                                height: 30,
-                              ),
+                              SizedBox(height: 30),
                               TitleText(
                                 text: 'tap_to_focus'.tr,
                                 color: Colors.white,
                               ),
-                              SizedBox(
-                                height: SizeConfig.screenWidth! * 0.7,
-                              ),
+                              SizedBox(height: SizeConfig.screenWidth! * 0.7),
                               TitleText(
                                 text: 'camera_nid_instruction'.tr,
                                 color: Colors.white,
@@ -268,10 +273,12 @@ class _CustomerRegNidCameraScreenState
                                           captureImage(onboardController);
                                         },
                                         child: Container(
-                                          height:
-                                              getProportionateScreenHeight(70),
-                                          width:
-                                              getProportionateScreenHeight(70),
+                                          height: getProportionateScreenHeight(
+                                            70,
+                                          ),
+                                          width: getProportionateScreenHeight(
+                                            70,
+                                          ),
                                           padding: EdgeInsets.all(1.5),
                                           decoration: BoxDecoration(
                                             color: Colors.red,
@@ -285,9 +292,7 @@ class _CustomerRegNidCameraScreenState
                                         ),
                                       ),
                               ),
-                              SizedBox(
-                                height: 10,
-                              ),
+                              SizedBox(height: 10),
                               Flexible(
                                 flex: 1,
                                 child: TitleText(
@@ -330,7 +335,8 @@ class _CustomerRegNidCameraScreenState
       // Save the cropped image to a temporary file
       final tempDir = await getTemporaryDirectory();
       File croppedFile = File(
-          '${tempDir.path}/cropped_image_${DateTime.now().millisecondsSinceEpoch}.jpg');
+        '${tempDir.path}/cropped_image_${DateTime.now().millisecondsSinceEpoch}.jpg',
+      );
 
       bool isInverted = false;
 
@@ -347,14 +353,22 @@ class _CustomerRegNidCameraScreenState
 
       // Calculate new origin points for cropping based on orientation
       if (isInverted) {
-        int originX =
-            ImageUtil.getOriginX(_initialOriginX, capturedImage.height);
-        int originY =
-            ImageUtil.getOriginY(_initialOriginY, capturedImage.width);
-        int newWidth =
-            ImageUtil.getNewWidth(_initialWidth, capturedImage.height);
-        int newHeight =
-            ImageUtil.getNewHeight(_initialHeight, capturedImage.width);
+        int originX = ImageUtil.getOriginX(
+          _initialOriginX,
+          capturedImage.height,
+        );
+        int originY = ImageUtil.getOriginY(
+          _initialOriginY,
+          capturedImage.width,
+        );
+        int newWidth = ImageUtil.getNewWidth(
+          _initialWidth,
+          capturedImage.height,
+        );
+        int newHeight = ImageUtil.getNewHeight(
+          _initialHeight,
+          capturedImage.width,
+        );
 
         if (originX + newWidth > capturedImage.height)
           newWidth = capturedImage.height - originX;
@@ -363,8 +377,13 @@ class _CustomerRegNidCameraScreenState
           newHeight = capturedImage.width - originY;
 
         // Crop the image using the image package
-        img.Image croppedImage = img.copyCrop(capturedImage,
-            x: originX, y: originY, width: newWidth, height: newHeight);
+        img.Image croppedImage = img.copyCrop(
+          capturedImage,
+          x: originX,
+          y: originY,
+          width: newWidth,
+          height: newHeight,
+        );
 
         // Convert the cropped image back to bytes
         final croppedBytes = img.encodeJpg(croppedImage);
@@ -376,16 +395,26 @@ class _CustomerRegNidCameraScreenState
         _initialWidth = 950;
         _initialHeight = 650;
 
-        int originX = ImageUtil.getOriginX(_initialOriginX, capturedImage.width,
-            inverted: false);
+        int originX = ImageUtil.getOriginX(
+          _initialOriginX,
+          capturedImage.width,
+          inverted: false,
+        );
         int originY = ImageUtil.getOriginY(
-            _initialOriginY, capturedImage.height,
-            inverted: false);
-        int newWidth = ImageUtil.getNewWidth(_initialWidth, capturedImage.width,
-            inverted: false);
+          _initialOriginY,
+          capturedImage.height,
+          inverted: false,
+        );
+        int newWidth = ImageUtil.getNewWidth(
+          _initialWidth,
+          capturedImage.width,
+          inverted: false,
+        );
         int newHeight = ImageUtil.getNewHeight(
-            _initialHeight, capturedImage.height,
-            inverted: false);
+          _initialHeight,
+          capturedImage.height,
+          inverted: false,
+        );
 
         if (originX + newWidth > capturedImage.width)
           newWidth = capturedImage.width - originX;
@@ -394,8 +423,13 @@ class _CustomerRegNidCameraScreenState
           newHeight = capturedImage.height - originY;
 
         // Crop the image using the image package
-        img.Image croppedImage = img.copyCrop(capturedImage,
-            x: originX, y: originY, width: newWidth, height: newHeight);
+        img.Image croppedImage = img.copyCrop(
+          capturedImage,
+          x: originX,
+          y: originY,
+          width: newWidth,
+          height: newHeight,
+        );
 
         // Convert the cropped image back to bytes
         final croppedBytes = img.encodeJpg(croppedImage);
@@ -412,7 +446,8 @@ class _CustomerRegNidCameraScreenState
 
       onboardController.isCameraInProcess.value = false;
       Get.offNamed(
-          RouteHelper.getCustomerRegImagePreviewRoute(widget.imageType));
+        RouteHelper.getCustomerRegImagePreviewRoute(widget.imageType),
+      );
     });
   }
 
@@ -420,9 +455,7 @@ class _CustomerRegNidCameraScreenState
     if (AppConstants.REG_IMAGE_TYPE_NID_FRONT == widget.imageType) {
       // controller.resetData();
       // Get.close(2);
-      Get.offNamed(
-        RouteHelper.getDashboardRoute(),
-      );
+      Get.offNamed(RouteHelper.getDashboardRoute());
       // Get.offNamed(
       //   RouteHelper.getCustomerRegOtherInfoRoute(),
       // );
@@ -443,8 +476,9 @@ class InvertedCircleClipper extends CustomClipper<Path> {
       // ..addOval(new Rect.fromCircle(
       //     center: new Offset(size.width / 2, size.height / 2),
       //     radius: size.width * 0.45))
-      ..addRect(new Rect.fromLTWH(
-          50, 250, size.width - 100, (size.width - 100) * 0.7))
+      ..addRect(
+        new Rect.fromLTWH(50, 250, size.width - 100, (size.width - 100) * 0.7),
+      )
       ..addRect(new Rect.fromLTWH(0.0, 0.0, size.width, size.height))
       ..fillType = PathFillType.evenOdd;
   }

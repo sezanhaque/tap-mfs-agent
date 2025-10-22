@@ -5,6 +5,8 @@ import 'package:exif/exif.dart';
 import 'package:image/image.dart' as img;
 import 'package:path_provider/path_provider.dart';
 
+import '../helper/app_utlis.dart';
+
 class ImageUtil {
   static int getOriginX(int initialX, int width, {bool inverted = true}) {
     int value;
@@ -42,8 +44,11 @@ class ImageUtil {
     return value;
   }
 
-  static int getNewHeight(int initialHeight, int height,
-      {bool inverted = true}) {
+  static int getNewHeight(
+    int initialHeight,
+    int height, {
+    bool inverted = true,
+  }) {
     int value;
 
     if (inverted)

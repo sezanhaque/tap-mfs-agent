@@ -45,7 +45,8 @@ class UtilityBillDynamicForm extends StatelessWidget {
     final _controller = UtilityBillController.instance;
 
     final UtilityBillDynamicFormController formController = Get.put(
-        UtilityBillDynamicFormController(fieldList: _controller.fieldList));
+      UtilityBillDynamicFormController(fieldList: _controller.fieldList),
+    );
     List<Widget> formFields = [];
 
     for (var field in formController.fieldList) {
@@ -71,30 +72,39 @@ class UtilityBillDynamicForm extends StatelessWidget {
                 validator: FormBuilderValidators.compose([
                   if (field.required)
                     FormBuilderValidators.required(errorText: "required".tr),
-                  FormBuilderValidators.minLength(minLength,
-                      errorText: 'Minimum $minLength characters required'),
-                  FormBuilderValidators.maxLength(maxLength,
-                      errorText: 'Maximum $maxLength characters allowed'),
+                  FormBuilderValidators.minLength(
+                    minLength,
+                    errorText: 'Minimum $minLength characters required',
+                  ),
+                  FormBuilderValidators.maxLength(
+                    maxLength,
+                    errorText: 'Maximum $maxLength characters allowed',
+                  ),
                 ]),
                 onChange: (value) {
                   print("on change value: $value");
                   formController.controllers[field.name]!.value =
                       TextEditingValue(
-                          text: value,
-                          selection: TextSelection(
-                              baseOffset: value.length,
-                              extentOffset: value.length));
+                        text: value,
+                        selection: TextSelection(
+                          baseOffset: value.length,
+                          extentOffset: value.length,
+                        ),
+                      );
 
                   _controller.updateFieldValue(field.name, value);
                   if (formController
-                      .formKey.currentState!.fields[field.name]!.hasError) {
+                      .formKey
+                      .currentState!
+                      .fields[field.name]!
+                      .hasError) {
                     formController.formKey.currentState!.fields[field.name]!
                         .validate();
                     formController.update();
                   }
                 },
               ),
-              SpaceVerticalMedium()
+              SpaceVerticalMedium(),
             ],
           ),
         );
@@ -110,104 +120,125 @@ class UtilityBillDynamicForm extends StatelessWidget {
           );
         }).toList();
 
-        formFields.add(Column(
-          children: [
-            ShadowedDropDownField(
-              hintText: field.hint,
-              formControlName: field.name,
-              isError: formController.checkFieldHasError(field.name),
-              ctrl: formController.controllers[field.name],
-              focusNode: formController.focusNodes[field.name],
-              list: dropdownItems,
-              value: dropdownItems.any((item) => item.value == currentValue) ==
-                      true
-                  ? currentValue
-                  : null,
-              validator: field.required
-                  ? FormBuilderValidators.required(errorText: "required".tr)
-                  : null,
-              onChange: (value) {
-                _controller.updateFieldValue(field.name, value);
-                if (formController
-                    .formKey.currentState!.fields[field.name]!.hasError) {
-                  formController.formKey.currentState!.fields[field.name]!
-                      .validate();
-                  formController.update();
-                }
-              },
-            ),
-            SpaceVerticalMedium(),
-          ],
-        ));
-      } else if (field.type ==
-          enumToString(value: FIELD_TYPES.noficationWidget)) {
-        formFields.add(Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8.0),
-          child: Column(
+        formFields.add(
+          Column(
             children: [
-              // SpaceVerticalMedium(),
-              LayoutBuilder(
-                builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
-                    Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: BillUserType.values
-                            .map((e) => ShadowedRadioButton(
-                                  width: ((lconstraints.maxWidth) / 2) - 12.5,
-                                  leadingImagePath: e.index == 0
-                                      ? ImageConstants.USER
-                                      : ImageConstants.USERS,
-                                  text: "${e.toString().split('.')[1]}".tr,
-                                  value: e.index,
-                                  groupValue: _controller.selectedBillUserType,
-                                  onChange: (value) => _controller
-                                      .updateSelectedBillUserType(value),
-                                ))
-                            .toList()),
+              ShadowedDropDownField(
+                hintText: field.hint,
+                formControlName: field.name,
+                isError: formController.checkFieldHasError(field.name),
+                ctrl: formController.controllers[field.name],
+                focusNode: formController.focusNodes[field.name],
+                list: dropdownItems,
+                value:
+                    dropdownItems.any((item) => item.value == currentValue) ==
+                        true
+                    ? currentValue
+                    : null,
+                validator: field.required
+                    ? FormBuilderValidators.required(errorText: "required".tr)
+                    : null,
+                onChange: (value) {
+                  _controller.updateFieldValue(field.name, value);
+                  if (formController
+                      .formKey
+                      .currentState!
+                      .fields[field.name]!
+                      .hasError) {
+                    formController.formKey.currentState!.fields[field.name]!
+                        .validate();
+                    formController.update();
+                  }
+                },
               ),
               SpaceVerticalMedium(),
-              _controller.selectedBillUserType == BillUserType.Other.index
-                  ? ShadowedTextField(
-                      hintText: field.label,
-                      formControlName: field.name,
-                      ctrl: formController.controllers[field.name],
-                      focusNode: formController.focusNodes[field.name],
-                      maxLength: 11,
-                      keyboardType: TextInputType.number,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
-                      ],
-                      validator: (value) {
-                        if (field.required &&
-                            (value == null || value.trim() == ""))
-                          return "required".tr;
-                        else if (!AppConstants.BD_PHONE_REGEX
-                            .hasMatch(value ?? ""))
-                          return "invalid_phone_message".tr;
-                        else
-                          return null;
-                      },
-                      onChange: (value) {
-                        formController.controllers[field.name]!.value =
-                            TextEditingValue(
-                                text: value,
-                                selection: TextSelection(
-                                    baseOffset: value.length,
-                                    extentOffset: value.length));
-
-                        _controller.updateFieldValue(field.name, value);
-                        if (formController.formKey.currentState!
-                            .fields[field.name]!.hasError) {
-                          formController
-                              .formKey.currentState!.fields[field.name]!
-                              .validate();
-                          formController.update();
-                        }
-                      },
-                    )
-                  : SizedBox.shrink(),
             ],
           ),
-        ));
+        );
+      } else if (field.type ==
+          enumToString(value: FIELD_TYPES.noficationWidget)) {
+        formFields.add(
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8.0),
+            child: Column(
+              children: [
+                // SpaceVerticalMedium(),
+                LayoutBuilder(
+                  builder:
+                      (BuildContext lcontext, BoxConstraints lconstraints) =>
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: BillUserType.values
+                                .map(
+                                  (e) => ShadowedRadioButton(
+                                    width: ((lconstraints.maxWidth) / 2) - 12.5,
+                                    leadingImagePath: e.index == 0
+                                        ? ImageConstants.USER
+                                        : ImageConstants.USERS,
+                                    text: "${e.toString().split('.')[1]}".tr,
+                                    value: e.index,
+                                    groupValue:
+                                        _controller.selectedBillUserType,
+                                    onChange: (value) => _controller
+                                        .updateSelectedBillUserType(value),
+                                  ),
+                                )
+                                .toList(),
+                          ),
+                ),
+                SpaceVerticalMedium(),
+                _controller.selectedBillUserType == BillUserType.Other.index
+                    ? ShadowedTextField(
+                        hintText: field.label,
+                        formControlName: field.name,
+                        ctrl: formController.controllers[field.name],
+                        focusNode: formController.focusNodes[field.name],
+                        maxLength: 11,
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                        ],
+                        validator: (value) {
+                          if (field.required &&
+                              (value == null || value.trim() == ""))
+                            return "required".tr;
+                          else if (!AppConstants.BD_PHONE_REGEX.hasMatch(
+                            value ?? "",
+                          ))
+                            return "invalid_phone_message".tr;
+                          else
+                            return null;
+                        },
+                        onChange: (value) {
+                          formController.controllers[field.name]!.value =
+                              TextEditingValue(
+                                text: value,
+                                selection: TextSelection(
+                                  baseOffset: value.length,
+                                  extentOffset: value.length,
+                                ),
+                              );
+
+                          _controller.updateFieldValue(field.name, value);
+                          if (formController
+                              .formKey
+                              .currentState!
+                              .fields[field.name]!
+                              .hasError) {
+                            formController
+                                .formKey
+                                .currentState!
+                                .fields[field.name]!
+                                .validate();
+                            formController.update();
+                          }
+                        },
+                      )
+                    : SizedBox.shrink(),
+              ],
+            ),
+          ),
+        );
       }
     }
 
@@ -215,9 +246,7 @@ class UtilityBillDynamicForm extends StatelessWidget {
       child: FormBuilder(
         key: formController.formKey,
         autovalidateMode: AutovalidateMode.disabled,
-        child: Column(
-          children: formFields,
-        ),
+        child: Column(children: formFields),
       ),
     );
   }

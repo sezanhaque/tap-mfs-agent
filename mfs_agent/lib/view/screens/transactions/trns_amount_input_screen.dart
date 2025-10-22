@@ -25,6 +25,8 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
+import '../../../helper/app_utlis.dart';
+
 class TrnsAmountInputScreen extends StatefulWidget {
   @override
   _TrnsAmountInputScreenState createState() => _TrnsAmountInputScreenState();
@@ -32,168 +34,185 @@ class TrnsAmountInputScreen extends StatefulWidget {
 
 class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
   GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
-  var amountFocusNode = new FocusNode();
-  TextEditingController dsrPhoneNumberController =
-      new TextEditingController(text: "");
+  var amountFocusNode = FocusNode();
+  TextEditingController dsrPhoneNumberController = TextEditingController(
+    text: "",
+  );
   TextEditingController destributorPhoneNumberController =
-      new TextEditingController(text: "");
+      TextEditingController(text: "");
   bool isDsrSelected = true;
-  FeesAndChargesModel feesAndCharges = new FeesAndChargesModel();
+  FeesAndChargesModel feesAndCharges = FeesAndChargesModel();
   Widget nidHeaderInfo() => Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Text(
-            "nid_fees".tr,
-            style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
-          ),
-          SvgPicture.asset(
-            ImageConstants.nidSvg,
-            height: 23,
-            fit: BoxFit.fitHeight,
-            color: PrimaryColor,
-          )
-        ],
-      );
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    crossAxisAlignment: CrossAxisAlignment.center,
+    children: [
+      Text(
+        "nid_fees".tr,
+        style: TextStyle(
+          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+          color: SubTextColor,
+        ),
+      ),
+      SvgPicture.asset(
+        ImageConstants.nidSvg,
+        height: 23,
+        fit: BoxFit.fitHeight,
+        color: PrimaryColor,
+      ),
+    ],
+  );
 
   Widget cashInHeaderInfo(String recipientNumber) => Row(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Text(
-            "To:",
-            style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
-          ),
-          SpaceHorizontalSmall(),
-          Text(
-            recipientNumber,
-            style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
-          ),
-        ],
-      );
+    mainAxisAlignment: MainAxisAlignment.start,
+    crossAxisAlignment: CrossAxisAlignment.center,
+    children: [
+      Text(
+        "To:",
+        style: TextStyle(
+          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+          color: SubTextColor,
+        ),
+      ),
+      SpaceHorizontalSmall(),
+      Text(
+        recipientNumber,
+        style: TextStyle(
+          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+          color: SubTextColor,
+        ),
+      ),
+    ],
+  );
   Widget b2bRefundHeaderInfo(String recipientNumber) =>
       dsrPhoneNumberController.text != '' &&
-              destributorPhoneNumberController.text != ''
-          ? LayoutBuilder(
-              builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
-                  Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: BillUserType.values
-                          .map((e) => Column(
-                                children: [
-                                  ShadowedRadioButton(
-                                    text:
-                                        // '${e.index == 0 ? 'DSO' : 'Distributor'} (${recipientNumber})',
-                                        '${e.index == 0 ? 'DSO (${dsrPhoneNumberController.text})' : 'Distributor (${destributorPhoneNumberController.text})'}',
-                                    value: e.index == 0 ? true : false,
-                                    groupValue: isDsrSelected,
-                                    onChange: (value) {
-                                      print(value);
-                                      isDsrSelected = value;
-                                      TrnsController controller =
-                                          Get.find<TrnsController>();
-                                      controller.isRefundDSR = value;
-                                      controller.update();
-                                    },
-                                  ),
-                                  e.index == 0
-                                      ? SpaceVerticalSmall()
-                                      : SizedBox.shrink()
-                                ],
-                              ))
-                          .toList()),
-            )
-          : Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Text(
-                  "To:",
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                      color: SubTextColor),
-                ),
-                SpaceHorizontalSmall(),
-                Text(
-                  recipientNumber != ''
-                      ? '${isDsrSelected ? 'DSO' : 'Distributor'} (${recipientNumber})'
-                      : 'Not Found',
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                      color: SubTextColor),
-                ),
-              ],
-            );
-  Widget insuranceHeaderInfo(TrnsController controller) => Row(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Text(
-            "to".tr + ': ',
-            style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+          destributorPhoneNumberController.text != ''
+      ? LayoutBuilder(
+          builder: (BuildContext lcontext, BoxConstraints lconstraints) => Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: BillUserType.values
+                .map(
+                  (e) => Column(
+                    children: [
+                      ShadowedRadioButton(
+                        text:
+                            // '${e.index == 0 ? 'DSO' : 'Distributor'} (${recipientNumber})',
+                            '${e.index == 0 ? 'DSO (${dsrPhoneNumberController.text})' : 'Distributor (${destributorPhoneNumberController.text})'}',
+                        value: e.index == 0 ? true : false,
+                        groupValue: isDsrSelected,
+                        onChange: (value) {
+                          print(value);
+                          isDsrSelected = value;
+                          TrnsController controller =
+                              Get.find<TrnsController>();
+                          controller.isRefundDSR = value;
+                          controller.update();
+                        },
+                      ),
+                      e.index == 0 ? SpaceVerticalSmall() : SizedBox.shrink(),
+                    ],
+                  ),
+                )
+                .toList(),
           ),
-          SpaceHorizontalMedium(),
-          Expanded(
-            child: Text(
-              controller.selectedCompany!.description!,
-              style: TextStyle(color: SubTextColor),
-            ),
-          ),
-          SpaceHorizontalMedium(),
-          Container(
-              child: CachedNetworkImage(
-            imageUrl: controller.selectedCompany!.iconSource!,
-            height: 40,
-            width: 40,
-            fit: BoxFit.contain,
-            placeholder: (context, url) => CircularProgressIndicator(),
-            errorWidget: (context, url, error) =>
-                Image.asset(ImageConstants.TAP_LOGO, fit: BoxFit.contain),
-          )
-              // Image.network(controller.selectedCompany!.iconSource!,
-              //     height: 40, width: 40, fit: BoxFit.contain),
+        )
+      : Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text(
+              "To:",
+              style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                color: SubTextColor,
               ),
-        ],
-      );
+            ),
+            SpaceHorizontalSmall(),
+            Text(
+              recipientNumber != ''
+                  ? '${isDsrSelected ? 'DSO' : 'Distributor'} (${recipientNumber})'
+                  : 'Not Found',
+              style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                color: SubTextColor,
+              ),
+            ),
+          ],
+        );
+  Widget insuranceHeaderInfo(TrnsController controller) => Row(
+    mainAxisAlignment: MainAxisAlignment.start,
+    crossAxisAlignment: CrossAxisAlignment.center,
+    children: [
+      Text(
+        "to".tr + ': ',
+        style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+      ),
+      SpaceHorizontalMedium(),
+      Expanded(
+        child: Text(
+          controller.selectedCompany!.description!,
+          style: TextStyle(color: SubTextColor),
+        ),
+      ),
+      SpaceHorizontalMedium(),
+      Container(
+        child: CachedNetworkImage(
+          imageUrl: controller.selectedCompany!.iconSource!,
+          height: 40,
+          width: 40,
+          fit: BoxFit.contain,
+          placeholder: (context, url) => CircularProgressIndicator(),
+          errorWidget: (context, url, error) =>
+              Image.asset(ImageConstants.TAP_LOGO, fit: BoxFit.contain),
+        ),
+        // Image.network(controller.selectedCompany!.iconSource!,
+        //     height: 40, width: 40, fit: BoxFit.contain),
+      ),
+    ],
+  );
 
   Widget merchantPaymentHeaderInfo(TrnsController controller) => Row(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Text(
-            "To:",
-            style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
-          ),
-          SpaceHorizontalSmall(),
-          Text(
-            controller.merchantNameController.text,
-            style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
-          ),
-        ],
-      );
+    mainAxisAlignment: MainAxisAlignment.start,
+    crossAxisAlignment: CrossAxisAlignment.center,
+    children: [
+      Text(
+        "To:",
+        style: TextStyle(
+          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+          color: SubTextColor,
+        ),
+      ),
+      SpaceHorizontalSmall(),
+      Text(
+        controller.merchantNameController.text,
+        style: TextStyle(
+          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+          color: SubTextColor,
+        ),
+      ),
+    ],
+  );
 
   Widget baseHeaderInfo(TrnsController controller, String label) => Row(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Text(
-            "To:",
-            style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
-          ),
-          SpaceHorizontalSmall(),
-          Text(
-            label,
-            style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
-          ),
-        ],
-      );
+    mainAxisAlignment: MainAxisAlignment.start,
+    crossAxisAlignment: CrossAxisAlignment.center,
+    children: [
+      Text(
+        "To:",
+        style: TextStyle(
+          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+          color: SubTextColor,
+        ),
+      ),
+      SpaceHorizontalSmall(),
+      Text(
+        label,
+        style: TextStyle(
+          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+          color: SubTextColor,
+        ),
+      ),
+    ],
+  );
 
   Widget getHeaderInfo({payload, TrnsController? controller}) {
     if ((int.parse(Get.parameters['trnsType']!) == TrnsType.NIDFees.index)) {
@@ -210,9 +229,11 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.B2BREFUND.index)) {
       // controller.recipientPhoneNumberController.text = '017111111111';
-      return b2bRefundHeaderInfo(isDsrSelected
-          ? dsrPhoneNumberController.text
-          : destributorPhoneNumberController.text);
+      return b2bRefundHeaderInfo(
+        isDsrSelected
+            ? dsrPhoneNumberController.text
+            : destributorPhoneNumberController.text,
+      );
     } else if ((int.parse(Get.parameters['trnsType']!) ==
             TrnsType.REBPrepaid.index) ||
         (int.parse(Get.parameters['trnsType']!) ==
@@ -237,105 +258,125 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     // List<ConfigDataModel> configDataList = [];
     controller.isNextLoading = true;
     controller.update();
-    controller.fetchConfigData().then((Response response) {
-      controller.isNextLoading = false;
-      controller.update();
-      if (response.statusCode == 200) {
-        ConfigDataModel configDataModel =
-            ConfigDataModel.fromJson(response.body);
+    controller
+        .fetchConfigData()
+        .then((Response response) {
+          controller.isNextLoading = false;
+          controller.update();
+          if (response.statusCode == 200) {
+            ConfigDataModel configDataModel = ConfigDataModel.fromJson(
+              response.body,
+            );
 
-        FeaturesConfigList? feature = configDataModel.featuresConfigList
-            .firstWhereOrNull((f) => f.code == code);
+            FeaturesConfigList? feature = configDataModel.featuresConfigList
+                .firstWhereOrNull((f) => f.code == code);
 
-        bool exceedMaxAmount = false;
-        bool exceedMinAmount = false;
+            bool exceedMaxAmount = false;
+            bool exceedMinAmount = false;
 
-        if (feature!.maxAmount != -1 &&
-            double.parse(controller.amountTextController.text) >
-                feature.maxAmount!) {
-          exceedMaxAmount = true;
-        }
-        if (feature.minAmount != -1 &&
-            double.parse(controller.amountTextController.text) <
-                feature.minAmount!) {
-          exceedMinAmount = true;
-        }
+            if (feature!.maxAmount != -1 &&
+                double.parse(controller.amountTextController.text) >
+                    feature.maxAmount!) {
+              exceedMaxAmount = true;
+            }
+            if (feature.minAmount != -1 &&
+                double.parse(controller.amountTextController.text) <
+                    feature.minAmount!) {
+              exceedMinAmount = true;
+            }
 
-        if (exceedMinAmount || exceedMaxAmount) {
-          String errorText =
-              'Amount can not be less than ৳${feature.minAmount}';
-          if (exceedMaxAmount) {
-            errorText = 'Amount can not be more than ৳${feature.maxAmount}';
+            if (exceedMinAmount || exceedMaxAmount) {
+              String errorText =
+                  'Amount can not be less than ৳${feature.minAmount}';
+              if (exceedMaxAmount) {
+                errorText = 'Amount can not be more than ৳${feature.maxAmount}';
+              }
+              showMessageDialog(
+                isError: true,
+                bodyContent: Text(errorText, textAlign: TextAlign.center),
+                footerContent: Text(
+                  'try_again'.tr,
+                  style: TextStyle(
+                    fontSize: Dimensions.FONT_SIZE_LARGE,
+                    color: BtnTextColor,
+                  ),
+                ),
+                footerBgColor: ErrorColor,
+                footerWidgetOnTap: () => Get.back(),
+              );
+            } else {
+              if (int.parse(Get.parameters['trnsType']!) ==
+                  TrnsType.CashIn.index) {
+                sufficientBalanceCheck(code);
+              } else if (int.parse(Get.parameters['trnsType']!) ==
+                  TrnsType.B2BREFUND.index) {
+                sufficientBalanceCheck(code);
+              } else if (int.parse(Get.parameters['trnsType']!) ==
+                  TrnsType.Insurance.index) {
+                sufficientBalanceCheck(controller.selectedCompany!.code!);
+              } else if (int.parse(Get.parameters['trnsType']!) ==
+                  TrnsType.MerchantPayment.index) {
+                sufficientBalanceCheck(code);
+              } else {
+                Get.toNamed(
+                  RouteHelper.getTrnsSubmitScreen(
+                    int.parse(Get.parameters['trnsType']!),
+                  ),
+                );
+              }
+            }
           }
-          showMessageDialog(
-              isError: true,
-              bodyContent: Text(errorText, textAlign: TextAlign.center),
-              footerContent: Text(
-                'try_again'.tr,
-                style: TextStyle(
-                    fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-              ),
-              footerBgColor: ErrorColor,
-              footerWidgetOnTap: () => Get.back());
-        } else {
-          if (int.parse(Get.parameters['trnsType']!) == TrnsType.CashIn.index) {
-            sufficientBalanceCheck(code);
-          } else if (int.parse(Get.parameters['trnsType']!) ==
-              TrnsType.B2BREFUND.index) {
-            sufficientBalanceCheck(code);
-          } else if (int.parse(Get.parameters['trnsType']!) ==
-              TrnsType.Insurance.index) {
-            sufficientBalanceCheck(controller.selectedCompany!.code);
-          } else if (int.parse(Get.parameters['trnsType']!) ==
-              TrnsType.MerchantPayment.index) {
-            sufficientBalanceCheck(code);
-          } else {
-            Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-                int.parse(Get.parameters['trnsType']!)));
-          }
-        }
-      }
-    }).catchError((value) {
-      controller.isNextLoading = false;
-      controller.update();
-    });
+        })
+        .catchError((value) {
+          controller.isNextLoading = false;
+          controller.update();
+        });
   }
 
-  void sufficientBalanceCheck(String? code) {
+  void sufficientBalanceCheck(String code) {
     TrnsController controller = Get.find<TrnsController>();
     controller.isNextLoading = true;
     controller.update();
-    controller.fetchFeesAndCharges(code).then((response) {
-      controller.isNextLoading = false;
-      controller.update();
-      if (response.statusCode == 200) {
-        feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
-        if (feesAndCharges.HasSufficientBalance!) {
-          if ((int.parse(Get.parameters['trnsType']!) ==
-              TrnsType.MerchantPayment.index)) {
-            merchantPurposePopup();
+    controller
+        .fetchFeesAndCharges(code)
+        .then((response) {
+          controller.isNextLoading = false;
+          controller.update();
+          if (response.statusCode == 200) {
+            feesAndCharges = FeesAndChargesModel.fromJson(response.body);
+            if (feesAndCharges.HasSufficientBalance!) {
+              if ((int.parse(Get.parameters['trnsType']!) ==
+                  TrnsType.MerchantPayment.index)) {
+                merchantPurposePopup();
+              } else {
+                Get.toNamed(
+                  RouteHelper.getTrnsSubmitScreen(
+                    int.parse(Get.parameters['trnsType']!),
+                  ),
+                );
+              }
+            } else {
+              showSnackBar(
+                message: "insufficient_funds".tr,
+                type: SnackbarType.Failed.index,
+              );
+            }
           } else {
-            Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-                int.parse(Get.parameters['trnsType']!)));
+            showSnackBar(
+              message: 'Something went wrong. Try later.',
+              type: SnackbarType.Failed.index,
+            );
           }
-        } else {
+        })
+        .catchError((error) {
+          controller.isNextLoading = false;
+          controller.update();
           showSnackBar(
-              message: "insufficient_funds".tr,
-              type: SnackbarType.Failed.index);
-        }
-      } else {
-        showSnackBar(
             message: 'Something went wrong. Try later.',
-            type: SnackbarType.Failed.index);
-      }
-    }).catchError((error) {
-      controller.isNextLoading = false;
-      controller.update();
-      showSnackBar(
-          message: 'Something went wrong. Try later.',
-          type: SnackbarType.Failed.index);
-      print(error);
-    });
+            type: SnackbarType.Failed.index,
+          );
+          print(error);
+        });
   }
 
   void DPDCPrepaidFetch() async {
@@ -345,7 +386,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
 
     var actions = [
       controller.DPDCPrePaidFetch(),
-      controller.fetchCurrentBalance()
+      controller.fetchCurrentBalance(),
     ];
 
     List<Response> responses = await Future.wait(actions);
@@ -366,16 +407,20 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     } else {
       controller.setBalanceFromResponse(responses[1]);
 
-      controller.dpdcFetchModal =
-          new DPDCFetchModal.fromJson(responses[0].body);
+      controller.dpdcFetchModal = DPDCFetchModal.fromJson(responses[0].body);
 
       if (double.parse(controller.amountTextController.text) >
           controller.walletBalance) {
         showSnackBar(
-            message: "insufficient_funds".tr, type: SnackbarType.Failed.index);
+          message: "insufficient_funds".tr,
+          type: SnackbarType.Failed.index,
+        );
       } else {
-        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType']!)));
+        Get.toNamed(
+          RouteHelper.getTrnsInfoConfirmationScreen(
+            int.parse(Get.parameters['trnsType']!),
+          ),
+        );
       }
     }
 
@@ -390,48 +435,63 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     if (int.parse(Get.parameters['trnsType']!) == TrnsType.NESCOPrepaid.index) {
       action = controller.fetchNescoPrepaidBreakdown;
     }
-    action().then((response) {
-      controller.isNextLoading = false;
-      controller.update();
-      if (response.statusCode == 200) {
-        Get.toNamed(RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType']!)));
-      } else {
-        showMessageDialog(
+    action()
+        .then((response) {
+          controller.isNextLoading = false;
+          controller.update();
+          if (response.statusCode == 200) {
+            Get.toNamed(
+              RouteHelper.getTrnsInfoConfirmationScreen(
+                int.parse(Get.parameters['trnsType']!),
+              ),
+            );
+          } else {
+            showMessageDialog(
+              isError: true,
+              isDismissible: true,
+              onClose: () {},
+              bodyContent: Text(
+                response.body['message'],
+                textAlign: TextAlign.center,
+              ),
+              footerContent: Text(
+                'back'.tr,
+                style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE,
+                  color: BtnTextColor,
+                ),
+              ),
+              footerBgColor: ErrorColor,
+              footerWidgetOnTap: () => Get.back(),
+            );
+          }
+        })
+        .catchError((err) {
+          controller.isNextLoading = false;
+          controller.update();
+          showMessageDialog(
             isError: true,
             isDismissible: true,
-            onClose: () {},
-            bodyContent:
-                Text(response.body['message'], textAlign: TextAlign.center),
+            bodyContent: Text(
+              'something_went_wrong'.tr,
+              textAlign: TextAlign.center,
+            ),
             footerContent: Text(
               'back'.tr,
               style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+                fontSize: Dimensions.FONT_SIZE_LARGE,
+                color: BtnTextColor,
+              ),
             ),
             footerBgColor: ErrorColor,
-            footerWidgetOnTap: () => Get.back());
-      }
-    }).catchError((err) {
-      controller.isNextLoading = false;
-      controller.update();
-      showMessageDialog(
-          isError: true,
-          isDismissible: true,
-          bodyContent:
-              Text('something_went_wrong'.tr, textAlign: TextAlign.center),
-          footerContent: Text(
-            'back'.tr,
-            style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-          ),
-          footerBgColor: ErrorColor,
-          footerWidgetOnTap: () => Get.back());
-    });
+            footerWidgetOnTap: () => Get.back(),
+          );
+        });
   }
 
   void gotoNextScreen(TrnsController controller) {
     // controller.checkBalanceAndFetchCharges(setLoading: false);
-    controller.ErrorMessage = '';
+    controller.errorMessage = '';
     controller.pinValid = false;
     if (int.parse(Get.parameters['trnsType']!) == TrnsType.DESCOPrePaid.index) {
       checkAmountThreshold(controller);
@@ -468,10 +528,12 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     } else if (int.parse(Get.parameters['trnsType']!) ==
         TrnsType.Institution.index) {
       controller.fetchInstitutionFeesForAmountInput(
-          code: controller.selectedCompany!.code!);
+        code: controller.selectedCompany!.code!,
+      );
     } else {
-      Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-          int.parse(Get.parameters['trnsType']!)));
+      Get.toNamed(
+        RouteHelper.getTrnsSubmitScreen(int.parse(Get.parameters['trnsType']!)),
+      );
     }
   }
 
@@ -489,7 +551,9 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 HeaderUnderlined(
-                    title: "Counter/Purpose", textColor: COLOR_INPUT_TEXT),
+                  title: "Counter/Purpose",
+                  textColor: COLOR_INPUT_TEXT,
+                ),
               ],
             ),
             SpaceVerticalLarge(),
@@ -519,9 +583,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
               disabledTextColor: BtnTextColor,
               color: PrimaryColor,
               textColor: BtnTextColor,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadiusMedium,
-              ),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadiusMedium),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
@@ -533,21 +595,21 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                       color: Colors.white,
                     ),
                   ),
-                  Icon(
-                    Icons.arrow_forward,
-                    color: Colors.white,
-                  )
+                  Icon(Icons.arrow_forward, color: Colors.white),
                 ],
               ),
               onPressed: () {
                 if (formKey.currentState != null &&
                     formKey.currentState!.validate()) {
                   Navigator.pop(context);
-                  Get.toNamed(RouteHelper.getTrnsSubmitScreen(
-                      int.parse(Get.parameters['trnsType']!)));
+                  Get.toNamed(
+                    RouteHelper.getTrnsSubmitScreen(
+                      int.parse(Get.parameters['trnsType']!),
+                    ),
+                  );
                 }
               },
-            )
+            ),
           ],
         ),
       ),
@@ -568,7 +630,8 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
 
   void shiftCursorToLeft(TextEditingController textController) {
     textController.selection = TextSelection.fromPosition(
-        TextPosition(offset: textController.text.length));
+      TextPosition(offset: textController.text.length),
+    );
   }
 
   List<int> getAmounts() {
@@ -588,15 +651,17 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     controller.isLoading = true;
     List<Future<Response>> actions = [
       controller.fetchRefundNumbers(),
-      controller.fetchCurrentBalance()
+      controller.fetchCurrentBalance(),
     ];
     List<Response> responses = await Future.wait(actions);
     Response response = responses[0];
-    bool numberExists = response.body != null &&
+    bool numberExists =
+        response.body != null &&
         response.body?.containsKey('dsrNumber') &&
         response.body['dsrNumber'] != null &&
         response.body['dsrNumber'] != '';
-    numberExists = numberExists ||
+    numberExists =
+        numberExists ||
         (response.body != null &&
             response.body?.containsKey('distributorNumber') &&
             response.body['distributorNumber'] != null &&
@@ -614,39 +679,42 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
             response.body['distributorNumber'];
       if (responses[1].statusCode == 200) {
         controller.walletBalance = double.parse(
-            double.parse(responses[1].body["currentBalance"])
-                .toStringAsFixed(2));
+          double.parse(responses[1].body["currentBalance"]).toStringAsFixed(2),
+        );
       } else {
         showMessageDialog(
-            onClose: () => controller.backToHome(),
-            isError: true,
-            bodyContent: Text(
-              'something_went_wrong'.tr,
-              textAlign: TextAlign.center,
-            ),
-            footerContent: Text(
-              'home'.tr,
-              style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-            ),
-            footerBgColor: ErrorColor,
-            footerWidgetOnTap: () => controller.backToHome());
-      }
-    } else {
-      showMessageDialog(
           onClose: () => controller.backToHome(),
           isError: true,
           bodyContent: Text(
-            'dso_error_text'.tr,
+            'something_went_wrong'.tr,
             textAlign: TextAlign.center,
           ),
           footerContent: Text(
             'home'.tr,
             style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+              fontSize: Dimensions.FONT_SIZE_LARGE,
+              color: BtnTextColor,
+            ),
           ),
           footerBgColor: ErrorColor,
-          footerWidgetOnTap: () => controller.backToHome());
+          footerWidgetOnTap: () => controller.backToHome(),
+        );
+      }
+    } else {
+      showMessageDialog(
+        onClose: () => controller.backToHome(),
+        isError: true,
+        bodyContent: Text('dso_error_text'.tr, textAlign: TextAlign.center),
+        footerContent: Text(
+          'home'.tr,
+          style: TextStyle(
+            fontSize: Dimensions.FONT_SIZE_LARGE,
+            color: BtnTextColor,
+          ),
+        ),
+        footerBgColor: ErrorColor,
+        footerWidgetOnTap: () => controller.backToHome(),
+      );
     }
     controller.isLoading = false;
     controller.update();
@@ -657,205 +725,229 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     List<int> amounts = getAmounts();
     SizeConfig().init(context);
     return SafeArea(
-        child: GetBuilder<TrnsController>(initState: (_) {
-      if (int.parse(Get.parameters['trnsType']!) != TrnsType.B2BREFUND.index) {
-        Get.find<TrnsController>().initializeAmountInputScreen();
-      } else {
-        getRefundNumbers();
-      }
-    }, builder: (controller) {
-      return Scaffold(
-        bottomNavigationBar: BottomWidget(
-          children: [
-            Padding(
-              padding: EdgeInsets.only(
-                  bottom: SizeConfig.screenHeight! * FooterTextPadding),
-              child: controller.isNextLoading
-                  ? Container(
-                      child: Center(
-                        child: CircularProgressIndicator(),
-                      ),
-                    )
-                  : FooterButton(
-                      title: 'next'.tr,
-                      onPress: controller.amountTextController.text == ""
-                          ? null
-                          : () => gotoNextScreen(controller)),
-            ),
-          ],
-        ),
-        appBar: CustomAppBar(
-          title: getTrnsAppBarTitle(
-              transactionType: int.parse(Get.parameters['trnsType']!),
-              overWriteTitle: controller.companyAppBarTitle()),
-        ),
-        body: controller.isLoading
-            ? Container(
-                child: Center(
-                  child: CircularProgressIndicator(),
+      child: GetBuilder<TrnsController>(
+        initState: (_) {
+          if (int.parse(Get.parameters['trnsType']!) !=
+              TrnsType.B2BREFUND.index) {
+            Get.find<TrnsController>().initializeAmountInputScreen();
+          } else {
+            getRefundNumbers();
+          }
+        },
+        builder: (controller) {
+          return Scaffold(
+            bottomNavigationBar: BottomWidget(
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(
+                    bottom: SizeConfig.screenHeight! * FooterTextPadding,
+                  ),
+                  child: controller.isNextLoading
+                      ? Container(
+                          child: Center(child: CircularProgressIndicator()),
+                        )
+                      : FooterButton(
+                          title: 'next'.tr,
+                          onPress: controller.amountTextController.text == ""
+                              ? null
+                              : () => gotoNextScreen(controller),
+                        ),
                 ),
-              )
-            : Column(
-                children: [
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () {
-                        FocusScope.of(context).unfocus();
-                        // SystemChannels.textInput.invokeMethod('TextInput.hide');
-                      },
-                      child: SingleChildScrollView(
-                        child: Padding(
-                          padding: EdgeInsets.only(
-                              left: AppLeftPadding,
-                              right: AppRightPadding,
-                              top: 30),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              getHeaderInfo(payload: {
-                                'recipientNumber': controller
-                                    .recipientPhoneNumberController.text
-                              }, controller: controller),
-                              SpaceVerticalMedium(),
-                              GestureDetector(
-                                onTap: () {
-                                  FocusScope.of(context)
-                                      .requestFocus(amountFocusNode);
-                                },
-                                child: Container(
-                                  height: 176,
-                                  decoration: BoxDecoration(
-                                      border: Border.all(
-                                          color: RadiusColor, width: 1),
-                                      borderRadius: BorderRadiusSmall),
-                                  child: Column(
-                                    children: [
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            Row(
+              ],
+            ),
+            appBar: CustomAppBar(
+              title: getTrnsAppBarTitle(
+                transactionType: int.parse(Get.parameters['trnsType']!),
+                overWriteTitle: controller.companyAppBarTitle(),
+              ),
+            ),
+            body: controller.isLoading
+                ? Container(child: Center(child: CircularProgressIndicator()))
+                : Column(
+                    children: [
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () {
+                            FocusScope.of(context).unfocus();
+                            // SystemChannels.textInput.invokeMethod('TextInput.hide');
+                          },
+                          child: SingleChildScrollView(
+                            child: Padding(
+                              padding: EdgeInsets.only(
+                                left: AppLeftPadding,
+                                right: AppRightPadding,
+                                top: 30,
+                              ),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  getHeaderInfo(
+                                    payload: {
+                                      'recipientNumber': controller
+                                          .recipientPhoneNumberController
+                                          .text,
+                                    },
+                                    controller: controller,
+                                  ),
+                                  SpaceVerticalMedium(),
+                                  GestureDetector(
+                                    onTap: () {
+                                      FocusScope.of(
+                                        context,
+                                      ).requestFocus(amountFocusNode);
+                                    },
+                                    child: Container(
+                                      height: 176,
+                                      decoration: BoxDecoration(
+                                        border: Border.all(
+                                          color: RadiusColor,
+                                          width: 1,
+                                        ),
+                                        borderRadius: BorderRadiusSmall,
+                                      ),
+                                      child: Column(
+                                        children: [
+                                          Expanded(
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.center,
                                               mainAxisAlignment:
                                                   MainAxisAlignment.center,
                                               children: [
-                                                Text(
-                                                  "৳ ",
-                                                  style: TextStyle(
-                                                      fontSize: Dimensions
-                                                          .FONT_SIZE_EXTRA_OVER_LARGE),
-                                                ),
-                                                ConstrainedBox(
-                                                  constraints: BoxConstraints(
-                                                      minWidth: 10,
-                                                      maxWidth: SizeConfig
-                                                              .screenWidth! -
-                                                          120),
-                                                  child: IntrinsicWidth(
-                                                    child: TextField(
-                                                      // autofocus: true,
-                                                      focusNode:
-                                                          amountFocusNode,
-                                                      maxLength: 40,
-                                                      inputFormatters: [
-                                                        FilteringTextInputFormatter
-                                                            .allow(RegExp(
-                                                                r'[0-9]')),
-                                                      ],
-                                                      controller: controller
-                                                          .amountTextController,
+                                                Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      "৳ ",
                                                       style: TextStyle(
-                                                          fontSize: Dimensions
-                                                              .FONT_SIZE_EXTRA_OVER_LARGE),
-                                                      keyboardType:
-                                                          TextInputType.number,
-                                                      decoration:
-                                                          new InputDecoration(
-                                                        counterText: "",
-                                                        prefixIconConstraints:
-                                                            BoxConstraints(
-                                                          minWidth: 5,
-                                                          minHeight: 5,
-                                                        ),
-                                                        border:
-                                                            InputBorder.none,
-                                                        focusedBorder:
-                                                            InputBorder.none,
-                                                        enabledBorder:
-                                                            InputBorder.none,
-                                                        errorBorder:
-                                                            InputBorder.none,
-                                                        disabledBorder:
-                                                            InputBorder.none,
-                                                        contentPadding:
-                                                            EdgeInsets.zero,
-                                                        //hintText: "Amount",
+                                                        fontSize: Dimensions
+                                                            .FONT_SIZE_EXTRA_OVER_LARGE,
                                                       ),
                                                     ),
-                                                  ),
+                                                    ConstrainedBox(
+                                                      constraints: BoxConstraints(
+                                                        minWidth: 10,
+                                                        maxWidth:
+                                                            SizeConfig
+                                                                .screenWidth! -
+                                                            120,
+                                                      ),
+                                                      child: IntrinsicWidth(
+                                                        child: TextField(
+                                                          // autofocus: true,
+                                                          focusNode:
+                                                              amountFocusNode,
+                                                          maxLength: 40,
+                                                          inputFormatters: [
+                                                            FilteringTextInputFormatter.allow(
+                                                              RegExp(r'[0-9]'),
+                                                            ),
+                                                          ],
+                                                          controller: controller
+                                                              .amountTextController,
+                                                          style: TextStyle(
+                                                            fontSize: Dimensions
+                                                                .FONT_SIZE_EXTRA_OVER_LARGE,
+                                                          ),
+                                                          keyboardType:
+                                                              TextInputType
+                                                                  .number,
+                                                          decoration: InputDecoration(
+                                                            counterText: "",
+                                                            prefixIconConstraints:
+                                                                BoxConstraints(
+                                                                  minWidth: 5,
+                                                                  minHeight: 5,
+                                                                ),
+                                                            border: InputBorder
+                                                                .none,
+                                                            focusedBorder:
+                                                                InputBorder
+                                                                    .none,
+                                                            enabledBorder:
+                                                                InputBorder
+                                                                    .none,
+                                                            errorBorder:
+                                                                InputBorder
+                                                                    .none,
+                                                            disabledBorder:
+                                                                InputBorder
+                                                                    .none,
+                                                            contentPadding:
+                                                                EdgeInsets.zero,
+                                                            //hintText: "Amount",
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                                Text(
+                                                  "current_balance".tr +
+                                                      ": ৳${controller.walletBalance}",
                                                 ),
                                               ],
                                             ),
-                                            Text("current_balance".tr +
-                                                ": ৳${controller.walletBalance}")
-                                          ],
-                                        ),
-                                      ),
-                                      Container(
-                                        height: 43,
-                                        decoration: BoxDecoration(
-                                          color: Green100,
-                                          // border: Border.all(color: RadiusColor, width: 1),
-                                          borderRadius: BorderRadius.only(
-                                              bottomLeft: Radius.circular(8),
-                                              bottomRight: Radius.circular(8)),
-                                        ),
-                                        child: ListView(
-                                            scrollDirection: Axis.horizontal,
-                                            children: [
-                                              ...List.generate(
+                                          ),
+                                          Container(
+                                            height: 43,
+                                            decoration: BoxDecoration(
+                                              color: Green100,
+                                              // border: Border.all(color: RadiusColor, width: 1),
+                                              borderRadius: BorderRadius.only(
+                                                bottomLeft: Radius.circular(8),
+                                                bottomRight: Radius.circular(8),
+                                              ),
+                                            ),
+                                            child: ListView(
+                                              scrollDirection: Axis.horizontal,
+                                              children: [
+                                                ...List.generate(
                                                   4,
                                                   (index) => Row(
-                                                        children: [
-                                                          SpaceHorizontalMedium(),
-                                                          GestureDetector(
-                                                            onTap: () {
-                                                              controller
-                                                                  .amountTextController
-                                                                  .text = amounts[
-                                                                      index]
-                                                                  .toString();
-                                                              controller
-                                                                  .update();
-                                                              shiftCursorToLeft(
-                                                                  controller
-                                                                      .amountTextController);
-                                                            },
-                                                            child: AmountTag(
-                                                                amount: amounts[
-                                                                    index]),
-                                                          )
-                                                        ],
-                                                      )),
-                                              SpaceHorizontalMedium(),
-                                            ]),
+                                                    children: [
+                                                      SpaceHorizontalMedium(),
+                                                      GestureDetector(
+                                                        onTap: () {
+                                                          controller
+                                                              .amountTextController
+                                                              .text = amounts[index]
+                                                              .toString();
+                                                          controller.update();
+                                                          shiftCursorToLeft(
+                                                            controller
+                                                                .amountTextController,
+                                                          );
+                                                        },
+                                                        child: AmountTag(
+                                                          amount:
+                                                              amounts[index],
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                                SpaceHorizontalMedium(),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                    ],
+                                    ),
                                   ),
-                                ),
+                                ],
                               ),
-                            ],
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  )
-                ],
-              ),
-      );
-    }));
+                    ],
+                  ),
+          );
+        },
+      ),
+    );
   }
 }

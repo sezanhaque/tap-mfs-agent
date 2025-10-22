@@ -10,6 +10,8 @@ import 'package:get/get.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
+import '../../../../helper/app_utlis.dart';
+
 class RegPinInputScreen extends StatefulWidget {
   RegPinInputScreen({Key? key}) : super(key: key);
 
@@ -90,9 +92,7 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                                   Get.back();
                                 },
                               ),
-                              SizedBox(
-                                height: 40,
-                              ),
+                              SizedBox(height: 40),
                               Center(
                                 child: Text(
                                   'enter_your_desired_pin'.tr,
@@ -103,9 +103,7 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                                   textAlign: TextAlign.center,
                                 ),
                               ),
-                              SizedBox(
-                                height: 60,
-                              ),
+                              SizedBox(height: 60),
                               Row(
                                 children: [
                                   Expanded(
@@ -120,20 +118,24 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                                         borderRadius: BorderRadius.circular(5),
                                         fieldHeight:
                                             SizeConfig.screenHeight! * 0.07,
-                                        fieldWidth: (SizeConfig.screenWidth! -
+                                        fieldWidth:
+                                            (SizeConfig.screenWidth! -
                                                 (40 + 120)) /
                                             4,
-                                        activeColor:
-                                            Colors.grey.withOpacity(.5),
+                                        activeColor: Colors.grey.withOpacity(
+                                          .5,
+                                        ),
                                         selectedColor: PrimaryColor,
-                                        inactiveColor:
-                                            Colors.grey.withOpacity(.5),
+                                        inactiveColor: Colors.grey.withOpacity(
+                                          .5,
+                                        ),
                                         inactiveFillColor: Colors.white,
                                         activeFillColor: Colors.white,
                                         selectedFillColor: Colors.white,
                                       ),
-                                      animationDuration:
-                                          Duration(milliseconds: 300),
+                                      animationDuration: Duration(
+                                        milliseconds: 300,
+                                      ),
                                       backgroundColor: Colors.white,
                                       enableActiveFill: true,
 
@@ -163,18 +165,21 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                             ],
                           ),
                           Padding(
-                              padding: EdgeInsets.only(
-                                  bottom: SizeConfig.screenHeight! *
-                                      FooterTextPadding),
-                              child: FooterButton(
-                                title: 'next'.tr,
-                                onPress: controller.isPinValid()
-                                    ? () {
-                                        Get.offAllNamed(RouteHelper
-                                            .getRegSecondStepStartScreen());
-                                      }
-                                    : null,
-                              )),
+                            padding: EdgeInsets.only(
+                              bottom:
+                                  SizeConfig.screenHeight! * FooterTextPadding,
+                            ),
+                            child: FooterButton(
+                              title: 'next'.tr,
+                              onPress: controller.isPinValid()
+                                  ? () {
+                                      Get.offAllNamed(
+                                        RouteHelper.getRegSecondStepStartScreen(),
+                                      );
+                                    }
+                                  : null,
+                            ),
+                          ),
                         ],
                       ),
                     ),

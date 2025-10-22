@@ -6,6 +6,8 @@ import 'package:agentapp/util/app_constants.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../helper/app_utlis.dart';
+
 class UserStatusRepo {
   final ApiClient apiClient;
   final SharedPreferences sharedPreferences;
@@ -14,13 +16,14 @@ class UserStatusRepo {
 
   Future<Response> checkUserStatus(String phoneNumber) async {
     // print("Device ID: ${sharedPreferences.getString(AppConstants.DEVICE_ID)}");
-    return await apiClient
-        .postData(AppConstants.REG_USER_PRESENCE_CHECK_URI_V2 + phoneNumber, {
-      'msisdn': phoneNumber,
-    }, headers: {
-      // 'deviceId': "device1",
-      'deviceId': sharedPreferences.getString(AppConstants.DEVICE_ID)!,
-    });
+    return await apiClient.postData(
+      AppConstants.REG_USER_PRESENCE_CHECK_URI_V2 + phoneNumber,
+      {'msisdn': phoneNumber},
+      headers: {
+        // 'deviceId': "device1",
+        'deviceId': sharedPreferences.getString(AppConstants.DEVICE_ID)!,
+      },
+    );
   }
 
   Future<Response> generateOtp(String deviceType, String phoneNumber) async {
@@ -31,8 +34,12 @@ class UserStatusRepo {
     });
   }
 
-  Future<Response> deviceValidateOtp(String otp, String? otpReferenceId,
-      String phoneNumber, String serviceName) async {
+  Future<Response> deviceValidateOtp(
+    String otp,
+    String? otpReferenceId,
+    String phoneNumber,
+    String serviceName,
+  ) async {
     return await apiClient.postData(AppConstants.DEVICE_VALIDATE_OTP_URI, {
       "otp": otp,
       "otpReferenceId": otpReferenceId,
@@ -78,8 +85,11 @@ class UserStatusRepo {
     if (!GetPlatform.isWeb) {
       // FirebaseMessaging.instance.subscribeToTopic(AppConstants.TOPIC);
     }
-    return await apiClient.postData(AppConstants.TOKEN_URI,
-        {"_method": "put", "token": getUserToken(), "fcm_token": _deviceToken});
+    return await apiClient.postData(AppConstants.TOKEN_URI, {
+      "_method": "put",
+      "token": getUserToken(),
+      "fcm_token": _deviceToken,
+    });
   }
 
   Future<String?> _saveDeviceToken() async {
@@ -88,12 +98,14 @@ class UserStatusRepo {
       // _deviceToken = (await FirebaseMessaging.instance.getToken())!;
     }
     print('--------Device Token---------- ' + _deviceToken);
-      return _deviceToken;
+    return _deviceToken;
   }
 
   Future<Response> verifyToken(String phone, String token) async {
-    return await apiClient.postData(
-        AppConstants.VERIFY_TOKEN_URI, {"phone": phone, "reset_token": token});
+    return await apiClient.postData(AppConstants.VERIFY_TOKEN_URI, {
+      "phone": phone,
+      "reset_token": token,
+    });
   }
 
   String getUserToken() {
@@ -106,7 +118,9 @@ class UserStatusRepo {
 
   Future<bool> saveUserMobileNumber(String mobileNumber) async {
     return await sharedPreferences.setString(
-        AppConstants.USER_MOBILE_NUMBER, mobileNumber);
+      AppConstants.USER_MOBILE_NUMBER,
+      mobileNumber,
+    );
   }
 
   Future<bool> saveUserMno(String mno) async {
@@ -116,7 +130,7 @@ class UserStatusRepo {
   Future<Response> logoutUser() async {
     return await apiClient.postData(AppConstants.SIGN_OUT, {
       "phone": sharedPreferences.getString(AppConstants.USER_MNO),
-      "reset_token": getUserToken()
+      "reset_token": getUserToken(),
     });
   }
 

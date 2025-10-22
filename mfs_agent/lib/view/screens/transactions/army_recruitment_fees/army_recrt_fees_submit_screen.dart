@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 import '../../../../controller/army_recrt_fees_controller.dart';
+import '../../../../helper/app_utlis.dart';
 import '../../../../helper/colors_utils.dart';
 import '../../../../helper/size_config.dart';
 import '../../../../helper/ui_utils.dart';
@@ -23,8 +24,9 @@ class ArmyRecrtFeesSubmitScreen extends StatefulWidget {
 class _ArmyRecrtFeesSubmitScreenState extends State<ArmyRecrtFeesSubmitScreen> {
   final ArmyRecrtWidgetService _widgetService = ArmyRecrtWidgetService();
 
-  final TextEditingController _pinController =
-      new TextEditingController(text: '');
+  final TextEditingController _pinController = new TextEditingController(
+    text: '',
+  );
 
   @override
   void initState() {
@@ -41,46 +43,44 @@ class _ArmyRecrtFeesSubmitScreenState extends State<ArmyRecrtFeesSubmitScreen> {
     return SafeArea(
       child: GetBuilder<ArmyRecrtFeesController>(
         builder: (_controller) => Scaffold(
-          appBar: CustomAppBar(
-            title: "recruitment".tr,
-          ),
+          appBar: CustomAppBar(title: "recruitment".tr),
           body: SingleChildScrollView(
             physics: BouncingScrollPhysics(),
             child: Padding(
               padding: EdgeInsets.only(
-                  left: AppLeftPadding,
-                  right: AppRightPadding,
-                  top: AppTopPadding),
+                left: AppLeftPadding,
+                right: AppRightPadding,
+                top: AppTopPadding,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Center(
                     child: Text(
                       "transaction_summary".tr,
-                      style:
-                          TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
+                      style: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                      ),
                     ),
                   ),
                   SpaceVerticalMedium(),
                   CardWrap(
-                    boxConstraints: new BoxConstraints(
-                      minHeight: 63.0,
-                    ),
+                    boxConstraints: new BoxConstraints(minHeight: 63.0),
                     cardWidth: double.maxFinite,
                     color: COLOR_INPUT_TEXT_BACKGROUND,
                     child: Padding(
                       padding: const EdgeInsets.all(15.0),
-                      child: _widgetService.getTransactionSummary(controller: _controller),
+                      child: _widgetService.getTransactionSummary(
+                        controller: _controller,
+                      ),
                     ),
                   ),
                   SpaceVerticalMedium(),
-                  ..._widgetService.getTransactionInfoCells(controller: _controller),
-                  SpaceVerticalMedium(),
-                  Center(
-                    child: Text(
-                      "enter_your_pin_correctly".tr,
-                    ),
+                  ..._widgetService.getTransactionInfoCells(
+                    controller: _controller,
                   ),
+                  SpaceVerticalMedium(),
+                  Center(child: Text("enter_your_pin_correctly".tr)),
                   SpaceVerticalMedium(),
                   PinCodeTextField(
                     controller: _pinController,
@@ -122,25 +122,26 @@ class _ArmyRecrtFeesSubmitScreenState extends State<ArmyRecrtFeesSubmitScreen> {
           ),
           bottomNavigationBar: Padding(
             padding: EdgeInsets.only(
-                left: AppLeftPadding,
-                right: AppRightPadding,
-                bottom: SizeConfig.screenHeight! * FooterTextPadding),
+              left: AppLeftPadding,
+              right: AppRightPadding,
+              bottom: SizeConfig.screenHeight! * FooterTextPadding,
+            ),
             child: LayoutBuilder(
               builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
                   Container(
-                width: lconstraints.maxWidth,
-                decoration: BoxDecoration(
-                  // shape: BoxShape.circle,
-                  borderRadius: BorderRadius.all(Radius.circular(100)),
-                ),
-                child: ConfirmationSlider(
-                  disabled: !_controller.isPinValid.value,
-                  text: 'slide_to_pay'.tr,
-                  backgroundColorEnd: Colors.green,
-                  onConfirmation: () =>
-                      _controller.payBill(pin: _pinController.text),
-                ),
-              ),
+                    width: lconstraints.maxWidth,
+                    decoration: BoxDecoration(
+                      // shape: BoxShape.circle,
+                      borderRadius: BorderRadius.all(Radius.circular(100)),
+                    ),
+                    child: ConfirmationSlider(
+                      disabled: !_controller.isPinValid.value,
+                      text: 'slide_to_pay'.tr,
+                      backgroundColorEnd: Colors.green,
+                      onConfirmation: () =>
+                          _controller.payBill(pin: _pinController.text),
+                    ),
+                  ),
             ),
           ),
         ),

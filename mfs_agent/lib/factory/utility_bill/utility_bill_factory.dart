@@ -24,8 +24,6 @@ class UtilityBillFactory {
         return GovtUtilityBill();
       case UTILITY_BILL_TYPE.WATER:
         return WaterUtilityBill();
-      default:
-        throw Exception("Invalid UtilityType");
-    }
+      }
   }
 }

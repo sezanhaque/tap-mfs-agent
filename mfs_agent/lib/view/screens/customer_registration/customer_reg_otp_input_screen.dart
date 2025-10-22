@@ -15,6 +15,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
+import '../../../helper/app_utlis.dart';
+
 class CustomerRegOtpInputScreen extends StatefulWidget {
   CustomerRegOtpInputScreen({Key? key}) : super(key: key);
 
@@ -35,27 +37,22 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
 
   void startTimer() {
     const oneSec = const Duration(seconds: 1);
-    _timer = new Timer.periodic(
-      oneSec,
-      (Timer timer) {
-        if (mounted) {
-          setState(
-            () {
-              if (_start < 1) {
-                timer.cancel();
-                isTimeOut = false;
-                _start = 0;
-                isValid = false;
-                isSuccess = false;
-              } else {
-                _start = _start - 1;
-              }
-            },
-          );
-        }
-        ;
-      },
-    );
+    _timer = new Timer.periodic(oneSec, (Timer timer) {
+      if (mounted) {
+        setState(() {
+          if (_start < 1) {
+            timer.cancel();
+            isTimeOut = false;
+            _start = 0;
+            isValid = false;
+            isSuccess = false;
+          } else {
+            _start = _start - 1;
+          }
+        });
+      }
+      ;
+    });
   }
 
   @override
@@ -105,9 +102,7 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
                           ),
                           textAlign: TextAlign.center,
                         ),
-                        SizedBox(
-                          height: 20,
-                        ),
+                        SizedBox(height: 20),
                         PinCodeTextField(
                           obscureText: false,
                           appContext: context,
@@ -151,22 +146,16 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
                             return false;
                           },
                         ),
-                        SizedBox(
-                          height: 35,
-                        ),
+                        SizedBox(height: 35),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Text(
                               _start < 10 ? "00:0${_start}" : "00:${_start}",
-                              style: TextStyle(
-                                fontSize: 16,
-                              ),
+                              style: TextStyle(fontSize: 16),
                             ),
-                            SizedBox(
-                              width: 10,
-                            ),
+                            SizedBox(width: 10),
                             _start > 0
                                 ? SizedBox(
                                     height: 14,
@@ -174,24 +163,21 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
                                     child: CircularProgressIndicator(
                                       strokeWidth: 2,
                                       valueColor: AlwaysStoppedAnimation<Color>(
-                                          PrimaryColor),
+                                        PrimaryColor,
+                                      ),
                                     ),
                                   )
                                 : SizedBox(),
                           ],
                         ),
-                        SizedBox(
-                          height: 30,
-                        ),
+                        SizedBox(height: 30),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Text(
                               'didnt_receive_otp'.tr + " ",
-                              style: TextStyle(
-                                fontSize: 18,
-                              ),
+                              style: TextStyle(fontSize: 18),
                             ),
                             TitleText(
                               text: 'resend_otp'.tr,
@@ -203,20 +189,23 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
                                   ? null
                                   : () {
                                       onboardController
-                                          .generateOtp(AppConstants
-                                              .getDeviceTypeString())
+                                          .generateOtp(
+                                            AppConstants.getDeviceTypeString(),
+                                          )
                                           .then((status) async {
-                                        if (status.isSuccess) {
-                                          setState(() {
-                                            isTimeOut = true;
-                                            _timer.cancel();
-                                            _start = 20;
+                                            if (status.isSuccess) {
+                                              setState(() {
+                                                isTimeOut = true;
+                                                _timer.cancel();
+                                                _start = 20;
+                                              });
+                                              startTimer();
+                                            } else {
+                                              showCustomSnackBar(
+                                                status.message,
+                                              );
+                                            }
                                           });
-                                          startTimer();
-                                        } else {
-                                          showCustomSnackBar(status.message);
-                                        }
-                                      });
                                     },
                             ),
                           ],
@@ -225,15 +214,16 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
                     ),
                     Padding(
                       padding: EdgeInsets.only(
-                          bottom: SizeConfig.screenHeight! * FooterTextPadding),
+                        bottom: SizeConfig.screenHeight! * FooterTextPadding,
+                      ),
                       child: !onboardController.isLoading
                           ? FooterButton(
                               title: 'next'.tr,
                               onPress: onboardController.isOtpValid()
                                   ? () {
-                                      onboardController
-                                          .validateOtp()
-                                          .then((status) async {
+                                      onboardController.validateOtp().then((
+                                        status,
+                                      ) async {
                                         if (status.isSuccess) {
                                           onboardController.pin.value = "";
                                           goToRoute(onboardController);
@@ -261,13 +251,12 @@ class _CustomerRegOtpInputScreenState extends State<CustomerRegOtpInputScreen> {
       case CustomerStatus.ExistingWithoutKyc:
         Get.toNamed(
           RouteHelper.getCustomerRegNidCameraRoute(
-              AppConstants.REG_IMAGE_TYPE_NID_FRONT),
+            AppConstants.REG_IMAGE_TYPE_NID_FRONT,
+          ),
         );
         break;
       case CustomerStatus.NewUser:
-        Get.toNamed(
-          RouteHelper.getCustomerRegTermsRoute(),
-        );
+        Get.toNamed(RouteHelper.getCustomerRegTermsRoute());
         break;
       case CustomerStatus.ExistingWithKyc:
       case CustomerStatus.Default:

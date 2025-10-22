@@ -45,8 +45,10 @@ class _PinInputScreenState extends State<PinInputScreen> {
         signInController.pin.value = "";
         ctrl1.clear();
 
-        Get.toNamed(RouteHelper.getOtpInputRoute(),
-            parameters: {"disableOtpAutoread": disableOtpAutoread ? '1' : '0'});
+        Get.toNamed(
+          RouteHelper.getOtpInputRoute(),
+          parameters: {"disableOtpAutoread": disableOtpAutoread ? '1' : '0'},
+        );
       } else if (response.statusCode != 401 &&
           response.statusCode != 406 &&
           response.statusCode != 409) {
@@ -77,7 +79,8 @@ class _PinInputScreenState extends State<PinInputScreen> {
                 children: [
                   Padding(
                     padding: EdgeInsets.only(
-                        bottom: SizeConfig.screenHeight! * FooterTextPadding),
+                      bottom: SizeConfig.screenHeight! * FooterTextPadding,
+                    ),
                     child: !Get.find<SignInController>().isLoading
                         ? FooterButton(
                             title: 'next'.tr,
@@ -111,7 +114,9 @@ class _PinInputScreenState extends State<PinInputScreen> {
                               child: Text(
                                 "enter_your_pin_correctly".tr,
                                 style: TextStyle(
-                                    fontSize: 18, fontWeight: FontWeight.w300),
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w300,
+                                ),
                               ),
                             ),
                             SpaceVerticalMedium(),
@@ -120,15 +125,14 @@ class _PinInputScreenState extends State<PinInputScreen> {
                                   ? Text(
                                       signInController.errorMessage.value,
                                       style: TextStyle(
-                                          color: ErrorColor,
-                                          fontWeight: FontWeight.w300,
-                                          fontSize: 16),
+                                        color: ErrorColor,
+                                        fontWeight: FontWeight.w300,
+                                        fontSize: 16,
+                                      ),
                                     )
                                   : SizedBox(height: 10),
                             ),
-                            SizedBox(
-                              height: 30,
-                            ),
+                            SizedBox(height: 30),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -154,9 +158,7 @@ class _PinInputScreenState extends State<PinInputScreen> {
                                 ),
                               ],
                             ),
-                            SizedBox(
-                              height: 10,
-                            ),
+                            SizedBox(height: 10),
                             Obx(
                               () => PinCodeTextField(
                                 obscureText: signInController.obscurePin.value,
@@ -170,7 +172,7 @@ class _PinInputScreenState extends State<PinInputScreen> {
                                   fieldHeight: SizeConfig.screenHeight! * 0.07,
                                   fieldWidth:
                                       (SizeConfig.screenWidth! - (40 + 120)) /
-                                          4,
+                                      4,
                                   activeColor: Colors.grey.withOpacity(.5),
                                   selectedColor: PrimaryColor,
                                   inactiveColor: Colors.grey.withOpacity(.5),
@@ -203,25 +205,23 @@ class _PinInputScreenState extends State<PinInputScreen> {
                                 },
                               ),
                             ),
-                            SizedBox(
-                              height: 25,
-                            ),
+                            SizedBox(height: 25),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Container(
                                   padding: EdgeInsets.symmetric(
-                                      vertical: 5, horizontal: 0),
+                                    vertical: 5,
+                                    horizontal: 0,
+                                  ),
                                   child: Icon(
                                     Icons.phone,
                                     color: PrimaryColor,
                                     size: 16,
                                   ),
                                 ),
-                                SizedBox(
-                                  width: 5,
-                                ),
+                                SizedBox(width: 5),
                                 Flexible(
                                   child: TitleText(
                                     textAlign: TextAlign.center,
@@ -231,7 +231,8 @@ class _PinInputScreenState extends State<PinInputScreen> {
                                     onPress: () {
                                       //Navigator.pushNamed(context, '/forget-pin');
                                       Get.toNamed(
-                                          RouteHelper.getForgotPinRoute());
+                                        RouteHelper.getForgotPinRoute(),
+                                      );
                                     },
                                   ),
                                 ),

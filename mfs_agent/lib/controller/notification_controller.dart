@@ -1,4 +1,3 @@
-import 'package:agentapp/data/api/api_checker.dart';
 import 'package:agentapp/data/model/response/notification_model.dart';
 import 'package:agentapp/data/repository/notification_repo.dart';
 import 'package:get/get.dart';
@@ -17,8 +16,6 @@ class NotificationController extends GetxController implements GetxService {
       List<dynamic> _notifications = response.body.reversed.toList();
       _notifications.forEach((notification) =>
           _notificationList!.add(NotificationModel.fromJson(notification)));
-    } else {
-      ApiChecker.checkApi(response);
     }
     update();
   }

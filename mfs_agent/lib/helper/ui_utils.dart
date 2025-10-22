@@ -20,13 +20,15 @@ const double AppBottomPadding = 0.05;
 const double FooterButtonPadding = 48;
 
 const TextStyle TextFieldTextStyle = TextStyle(
-    color: Colors.black,
-    fontSize: Dimensions.FONT_SIZE_DEFAULT,
-    fontWeight: FontWeight.w400);
+  color: Colors.black,
+  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+  fontWeight: FontWeight.w400,
+);
 const TextStyle TextFieldPlaceholderStyle = TextStyle(
-    color: Color(0xFF909090),
-    fontSize: Dimensions.FONT_SIZE_DEFAULT,
-    fontWeight: FontWeight.w400);
+  color: Color(0xFF909090),
+  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+  fontWeight: FontWeight.w400,
+);
 const double TextfieldHorizontalPadding = 10;
 const double TextfieldVerticalPadding = 17;
 const double DropdownVerticalPadding = 13;
@@ -56,38 +58,38 @@ TextStyle RichTextBoldStyle = TextStyle(
   height: 1.5,
 );
 
-Widget SpaceVerticalVerySmall() => SizedBox(height: 5);
-Widget SpaceVerticalSmall() => SizedBox(height: 10);
-Widget SpaceVerticalMedium() => SizedBox(height: 16);
-Widget SpaceVerticalLarge() => SizedBox(height: 25);
-Widget SpaceVerticalExtraLarge() => SizedBox(height: 32);
+Widget SpaceVerticalVerySmall() => const SizedBox(height: 5);
+Widget SpaceVerticalSmall() => const SizedBox(height: 10);
+Widget SpaceVerticalMedium() => const SizedBox(height: 16);
+Widget SpaceVerticalLarge() => const SizedBox(height: 25);
+Widget SpaceVerticalExtraLarge() => const SizedBox(height: 32);
 
-Widget SpaceHorizontalSmall() => SizedBox(width: 10);
-Widget SpaceHorizontalMedium() => SizedBox(width: 16);
-Widget SpaceHorizontalLarge() => SizedBox(width: 25);
+Widget SpaceHorizontalSmall() => const SizedBox(width: 10);
+Widget SpaceHorizontalMedium() => const SizedBox(width: 16);
+Widget SpaceHorizontalLarge() => const SizedBox(width: 25);
 
-Widget SpaceCustom(double height, double width) => SizedBox(
-      height: height,
-      width: width,
-    );
+Widget SpaceCustom(double height, double width) =>
+    SizedBox(height: height, width: width);
 
 const BorderRadius BorderRadiusMedium = BorderRadius.all(Radius.circular(10));
 const BorderRadius BorderRadiusSmall = BorderRadius.all(Radius.circular(8));
-const BorderRadius BorderRadiusExtraSmall =
-    BorderRadius.all(Radius.circular(4));
+const BorderRadius BorderRadiusExtraSmall = BorderRadius.all(
+  Radius.circular(4),
+);
 
-Widget IconCircular(
-        {required String iconPath, double height = 50, double width = 50}) =>
-    Container(
-      height: height,
-      width: width,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        shape: BoxShape.circle,
-        image:
-            DecorationImage(image: AssetImage(iconPath), fit: BoxFit.scaleDown),
-      ),
-    );
+Widget IconCircular({
+  required String iconPath,
+  double height = 50,
+  double width = 50,
+}) => Container(
+  height: height,
+  width: width,
+  decoration: BoxDecoration(
+    color: Colors.white,
+    shape: BoxShape.circle,
+    image: DecorationImage(image: AssetImage(iconPath), fit: BoxFit.scaleDown),
+  ),
+);
 const BoxShadow ShadowMedium = BoxShadow(
   color: const Color(0x29000000),
   offset: Offset(0, 3),
@@ -95,23 +97,23 @@ const BoxShadow ShadowMedium = BoxShadow(
 );
 
 Widget inputShadowBox({color, child}) => Container(
-      child: child,
-      height: 50,
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(TextFieldBorderRadious),
-          bottom: Radius.circular(TextFieldBorderRadious),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: TextFieldBorderColor.withOpacity(.5),
-            blurRadius: 3,
-            offset: const Offset(0, 0),
-          ),
-        ],
+  child: child,
+  height: 50,
+  decoration: BoxDecoration(
+    color: color,
+    borderRadius: BorderRadius.vertical(
+      top: Radius.circular(TextFieldBorderRadious),
+      bottom: Radius.circular(TextFieldBorderRadious),
+    ),
+    boxShadow: [
+      BoxShadow(
+        color: TextFieldBorderColor.withOpacity(.5),
+        blurRadius: 3,
+        offset: const Offset(0, 0),
       ),
-    );
+    ],
+  ),
+);
 
 /// * Use this enum on Snackbar / Toasts / Notification /Message Box
 enum SnackbarType { Success, Information, Warning, Failed }
@@ -125,7 +127,4 @@ Widget blackGridCard() {
 }
 
 /// Widget to render horizontal line
-Widget horizontalLine() => Container(
-      height: .2,
-      color: SubTextColor,
-    );
+Widget horizontalLine() => Container(height: .2, color: SubTextColor);

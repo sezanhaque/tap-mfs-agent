@@ -23,8 +23,9 @@ class ApiClient extends GetConnect implements GetxService {
     httpClient.addRequestModifier<void>((request) {
       String? token = sharedPreferences.getString(AppConstants.TOKEN);
       String? deviceId = sharedPreferences.getString(AppConstants.DEVICE_ID);
-      String? msisdn =
-          sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER);
+      String? msisdn = sharedPreferences.getString(
+        AppConstants.USER_MOBILE_NUMBER,
+      );
 
       // Add token, msisdn and device id to headers if available in shared preferences
       if (token != null) {
@@ -103,7 +104,8 @@ class ApiClient extends GetConnect implements GetxService {
         print("====> Query $query");
         print("====> Header ${headers}");
         print(
-            '====> GetX Response: [${response.statusCode}] $uri\n${response.body}');
+          '====> GetX Response: [${response.statusCode}] $uri\n${response.body}',
+        );
       }
       return response;
     } catch (e) {
@@ -136,7 +138,8 @@ class ApiClient extends GetConnect implements GetxService {
       response = handleResponse(response);
       if (Foundation.kDebugMode) {
         print(
-            '====> GetX Response: [${response.statusCode}] $uri\n${response.body}');
+          '====> GetX Response: [${response.statusCode}] $uri\n${response.body}',
+        );
       }
       return response;
     } catch (e) {
@@ -169,7 +172,8 @@ class ApiClient extends GetConnect implements GetxService {
       response = handleResponse(response);
       if (Foundation.kDebugMode) {
         print(
-            '====> GetX Response: [${response.statusCode}] $uri\n${response.body}');
+          '====> GetX Response: [${response.statusCode}] $uri\n${response.body}',
+        );
       }
       return response;
     } catch (e) {
@@ -196,7 +200,8 @@ class ApiClient extends GetConnect implements GetxService {
       response = handleResponse(response);
       if (Foundation.kDebugMode) {
         print(
-            '====> GetX Response: [${response.statusCode}] $uri\n${response.body}');
+          '====> GetX Response: [${response.statusCode}] $uri\n${response.body}',
+        );
       }
       return response;
     } catch (e) {
@@ -212,14 +217,16 @@ class ApiClient extends GetConnect implements GetxService {
       if (_response.body.toString().startsWith('{errors: [{code:')) {
         ErrorResponse _errorResponse = ErrorResponse.fromJson(_response.body);
         _response = Response(
-            statusCode: _response.statusCode,
-            body: _response.body,
-            statusText: _errorResponse.errors![0].message);
+          statusCode: _response.statusCode,
+          body: _response.body,
+          statusText: _errorResponse.errors![0].message,
+        );
       } else if (_response.body.toString().startsWith('{message')) {
         _response = Response(
-            statusCode: _response.statusCode,
-            body: _response.body,
-            statusText: _response.body['message']);
+          statusCode: _response.statusCode,
+          body: _response.body,
+          statusText: _response.body['message'],
+        );
       }
     } else if (_response.hasError && _response.body == null) {
       // Get.find<InternetController>().isOnline = false;
@@ -228,9 +235,10 @@ class ApiClient extends GetConnect implements GetxService {
       Get.find<NetworkServiceController>().updateInternetConnection();
 
       _response = Response(
-          statusCode: 0,
-          statusText:
-              'Connection to API server failed due to internet connection');
+        statusCode: 0,
+        statusText:
+            'Connection to API server failed due to internet connection',
+      );
     }
     return _response;
   }
