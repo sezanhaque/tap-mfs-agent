@@ -2,7 +2,6 @@ import 'package:agentapp/controller/utility_bill_controller.dart';
 import 'package:agentapp/data/repository/utility_bill_repo.dart';
 import 'package:agentapp/factory/utility_bill/interfaces/i_utility_bill.dart';
 import 'package:agentapp/factory/utility_bill/utility_bill_factory.dart';
-import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/mixins/utility_bill/ub_widget_mixin.dart';
@@ -119,14 +118,8 @@ class _UbListScreenState extends State<UbListScreen> with UbWidgetMixin {
                                         fit: BoxFit.contain,
                                       ),
                                     ),
-                                    onTap: () {
-                                      FocusManager.instance.primaryFocus
-                                          ?.unfocus();
-                                      _controller.selectedUtilityCompany =
-                                          _utilityCompany;
-                                      Get.toNamed(RouteHelper
-                                          .getTrnsUtilityBillDynamicInputScreen());
-                                    },
+                                    onTap: () => _controller
+                                        .onServiceSelected(_utilityCompany),
                                   ),
                                 );
                               },

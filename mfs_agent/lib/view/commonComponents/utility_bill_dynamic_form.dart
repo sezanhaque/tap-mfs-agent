@@ -3,7 +3,6 @@ import 'package:agentapp/controller/utility_bill_controller.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/app_constants.dart';
-import 'package:agentapp/util/app_enums.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/shadowed_dropdown_field.dart';
 import 'package:agentapp/view/commonComponents/shadowed_radio_button.dart';
@@ -14,6 +13,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
+
+import '../../services/utility_bill_service.dart';
 
 class UtilityBillDynamicForm extends StatelessWidget {
   UtilityBillDynamicForm();
@@ -54,7 +55,7 @@ class UtilityBillDynamicForm extends StatelessWidget {
       final maxLength = parsedPattern["maxLength"];
       final charPattern = parsedPattern["charPattern"];
 
-      if (field.type == enumToString(value: FIELD_TYPES.text)) {
+      if (field.type == enumToString(value: UTILITY_BILL_FIELD_TYPES.text)) {
         formFields.add(
           Column(
             children: [
@@ -98,7 +99,8 @@ class UtilityBillDynamicForm extends StatelessWidget {
             ],
           ),
         );
-      } else if (field.type == enumToString(value: FIELD_TYPES.select)) {
+      } else if (field.type ==
+          enumToString(value: UTILITY_BILL_FIELD_TYPES.select)) {
         final currentValue = _controller.getFieldValue(field.name);
         final dropdownItems = field.options.map((option) {
           return DropdownMenuItem<String>(
@@ -140,7 +142,7 @@ class UtilityBillDynamicForm extends StatelessWidget {
           ],
         ));
       } else if (field.type ==
-          enumToString(value: FIELD_TYPES.noficationWidget)) {
+          enumToString(value: UTILITY_BILL_FIELD_TYPES.noficationWidget)) {
         formFields.add(Padding(
           padding: const EdgeInsets.symmetric(vertical: 8.0),
           child: Column(
@@ -208,6 +210,10 @@ class UtilityBillDynamicForm extends StatelessWidget {
             ],
           ),
         ));
+      } else if (field.type ==
+          enumToString(value: UTILITY_BILL_FIELD_TYPES.prepaidWidget)) {
+        _controller.isPrepaidWidgetEnabled = true;
+        _controller.prepaidWidgetKey = field.name;
       }
     }
 

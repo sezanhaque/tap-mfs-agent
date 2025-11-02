@@ -2776,3 +2776,11 @@ String enumToString<T>({required T value}) {
   else
     return '';
 }
+
+/// Method to shift the cursor to the left of the text controller.
+/// 
+/// @param textController The [TextEditingController] to shift the cursor in.
+void shiftCursorToLeft(TextEditingController textController) {
+  textController.selection = TextSelection.fromPosition(
+      TextPosition(offset: textController.text.length));
+}

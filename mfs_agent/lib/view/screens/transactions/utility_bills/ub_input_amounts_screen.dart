@@ -3,7 +3,6 @@ import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/mixins/utility_bill/ub_widget_mixin.dart';
-import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/view/commonComponents/amount_tag.dart';
 import 'package:agentapp/view/commonComponents/bottom_widget.dart';
@@ -12,6 +11,8 @@ import 'package:agentapp/view/commonComponents/footer_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+
+import '../../../../helper/app_utlis.dart';
 
 /// This is the amount input screen for utility bills.
 ///
@@ -30,7 +31,6 @@ class UbInputAmountsScreen extends StatefulWidget {
 class _UbInputAmountsScreenState extends State<UbInputAmountsScreen>
     with UbDetailsWidgetMixin {
   final UtilityBillController _controller = UtilityBillController.instance;
-  final UtilityBillService _utilityBillService = UtilityBillService();
   late final List<int> _inputAmounts;
 
   @override
@@ -189,8 +189,7 @@ class _UbInputAmountsScreenState extends State<UbInputAmountsScreen>
                                                                     .toString();
                                                                 _controller
                                                                     .update();
-                                                                _utilityBillService
-                                                                    .shiftCursorToLeft(
+                                                                    shiftCursorToLeft(
                                                                         _controller
                                                                             .inputAmountController);
                                                               },
@@ -231,7 +230,7 @@ class _UbInputAmountsScreenState extends State<UbInputAmountsScreen>
                             .utilityBill.inputAmountsFooterButtonText,
                         onPress: _controller.isButtonLoading.value
                             ? null
-                            : () => _controller.sufficientBalanceCheck(),
+                            : _controller.onInputAmountNextButtonPressed,
                       );
                   }),
                 )
