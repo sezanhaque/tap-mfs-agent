@@ -69,3 +69,6 @@
 -keep class io.flutter.app.FlutterPlayStoreSplitApplication { *; }
 -keep class io.flutter.embedding.engine.deferredcomponents.** { *; }
 -dontwarn io.flutter.embedding.engine.deferredcomponents.**
+-dontwarn com.google.android.play.core.splitinstall.**
+-dontwarn java.awt.**
+-dontwarn javax.imageio.ImageIO
