@@ -11,13 +11,13 @@ import 'package:agentapp/data/model/response/reb_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/statement_receipt_data_model.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
+import 'package:agentapp/services/device_identifier_service.dart';
 import 'package:agentapp/services/image_service.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:device_info_plus/device_info_plus.dart';
-// import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -2675,9 +2675,7 @@ Future<DeviceInfo> getDeviceInfo() async {
   final deviceInfoPlugin = DeviceInfoPlugin();
   AndroidDeviceInfo androidDeviceInfo = await deviceInfoPlugin.androidInfo;
 
-  deviceInfo.deviceId = (await SharedPreferences.getInstance()).getString(
-    AppConstants.DEVICE_ID,
-  );
+  deviceInfo.deviceId = await DeviceIdentifierService.getId();
   deviceInfo.osVersion =
       '${androidDeviceInfo.version.release}(Sdk ${androidDeviceInfo.version.sdkInt})';
   deviceInfo.manufacturer = androidDeviceInfo.manufacturer;

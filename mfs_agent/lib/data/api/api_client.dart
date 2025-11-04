@@ -8,7 +8,7 @@ import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
-import 'package:flutter/foundation.dart' as Foundation;
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -100,7 +100,7 @@ class ApiClient extends GetConnect implements GetxService {
         decoder: decoder,
       );
       response = handleResponse(response);
-      if (Foundation.kDebugMode) {
+      if (kDebugMode) {
         print("====> Query $query");
         print("====> Header ${headers}");
         print(
@@ -123,7 +123,7 @@ class ApiClient extends GetConnect implements GetxService {
     Function(double)? uploadProgress,
   }) async {
     try {
-      if (Foundation.kDebugMode) {
+      if (kDebugMode) {
         print('====> GetX Body: $body');
       }
       Response response = await post(
@@ -136,7 +136,7 @@ class ApiClient extends GetConnect implements GetxService {
         uploadProgress: uploadProgress,
       );
       response = handleResponse(response);
-      if (Foundation.kDebugMode) {
+      if (kDebugMode) {
         print(
           '====> GetX Response: [${response.statusCode}] $uri\n${response.body}',
         );
@@ -157,7 +157,7 @@ class ApiClient extends GetConnect implements GetxService {
     Function(double)? uploadProgress,
   }) async {
     try {
-      if (Foundation.kDebugMode) {
+      if (kDebugMode) {
         print('====> GetX Body: $body');
       }
       Response response = await put(
@@ -170,7 +170,7 @@ class ApiClient extends GetConnect implements GetxService {
         uploadProgress: uploadProgress,
       );
       response = handleResponse(response);
-      if (Foundation.kDebugMode) {
+      if (kDebugMode) {
         print(
           '====> GetX Response: [${response.statusCode}] $uri\n${response.body}',
         );
@@ -189,7 +189,7 @@ class ApiClient extends GetConnect implements GetxService {
     Function(dynamic)? decoder,
   }) async {
     try {
-      if (Foundation.kDebugMode) {}
+      if (kDebugMode) {}
       Response response = await delete(
         uri,
         headers: headers,
@@ -198,7 +198,7 @@ class ApiClient extends GetConnect implements GetxService {
         decoder: decoder,
       );
       response = handleResponse(response);
-      if (Foundation.kDebugMode) {
+      if (kDebugMode) {
         print(
           '====> GetX Response: [${response.statusCode}] $uri\n${response.body}',
         );

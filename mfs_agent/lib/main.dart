@@ -18,6 +18,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import 'helper/get_di.dart' as di;
+import 'services/device_identifier_service.dart';
 import 'services/firebase_notification_service.dart';
 
 Future<void> main() async {
@@ -45,6 +46,7 @@ Future<void> main() async {
   ]);
   final cameras = await availableCameras();
   Map<String, Map<String, String>> languages = await di.init();
+  await DeviceIdentifierService.getId();
 
   runApp(MyApp(languages: languages, cameras: cameras));
 }
@@ -88,10 +90,13 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+    SystemChrome.setSystemUIOverlayStyle(
+      SystemUiOverlayStyle(
         statusBarColor: Colors.green,
         statusBarBrightness: Brightness.light,
-        statusBarIconBrightness: Brightness.light));
+        statusBarIconBrightness: Brightness.light,
+      ),
+    );
     Get.find<RegistrationController>().cameras = cameras;
     Get.find<CustomerOnboardingController>().cameras = cameras;
     return GetBuilder<ThemeController>(
@@ -104,67 +109,72 @@ class MyApp extends StatelessWidget {
               debugShowCheckedModeBanner: false,
               navigatorKey: Get.key,
               locale: localizeController.locale,
-              theme: ThemeData(
-                useMaterial3: true,
-                colorScheme: ColorScheme.fromSwatch(
+              theme:
+                  ThemeData(
+                    useMaterial3: true,
+                    colorScheme: ColorScheme.fromSwatch(
+                      primarySwatch: Colors.green,
+                      errorColor: Colors.red,
+                      accentColor: Colors.grey,
+                      backgroundColor: Colors.green,
+                      brightness: Brightness.light,
+                    ),
+
                     primarySwatch: Colors.green,
-                    errorColor: Colors.red,
-                    accentColor: Colors.grey,
-                    backgroundColor: Colors.green,
-                    brightness: Brightness.light),
+                    primaryColor: Colors.green,
+                    unselectedWidgetColor: Colors.green,
+                    scaffoldBackgroundColor: Colors.white,
+                    textSelectionTheme: TextSelectionThemeData(
+                      selectionColor: Colors.green.shade200,
+                      selectionHandleColor: Colors.green,
+                    ),
 
-                primarySwatch: Colors.green,
-                primaryColor: Colors.green,
-                unselectedWidgetColor: Colors.green,
-                scaffoldBackgroundColor: Colors.white,
-                textSelectionTheme: TextSelectionThemeData(
-                    selectionColor: Colors.green.shade200,
-                    selectionHandleColor: Colors.green),
+                    // Input decoration theme for TextFields, etc.
+                    inputDecorationTheme: InputDecorationTheme(
+                      focusedBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: Colors.green),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: Colors.green),
+                      ),
+                      border: OutlineInputBorder(
+                        borderSide: BorderSide(color: Colors.green),
+                      ),
+                    ),
 
-                // Input decoration theme for TextFields, etc.
-                inputDecorationTheme: InputDecorationTheme(
-                  focusedBorder: OutlineInputBorder(
-                    borderSide: BorderSide(color: Colors.green),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderSide: BorderSide(color: Colors.green),
-                  ),
-                  border: OutlineInputBorder(
-                    borderSide: BorderSide(color: Colors.green),
-                  ),
-                ),
+                    // Checkbox theme
+                    checkboxTheme: CheckboxThemeData(
+                      fillColor: WidgetStateProperty.resolveWith<Color?>((
+                        Set<WidgetState> states,
+                      ) {
+                        if (states.contains(WidgetState.selected)) {
+                          return Colors.green; // Green when checked
+                        }
+                        return Colors.white; // White when unchecked
+                      }),
+                      checkColor: WidgetStateProperty.all(
+                        Colors.white,
+                      ), // Color of the check mark inside when checked
+                    ),
 
-                // Checkbox theme
-                checkboxTheme: CheckboxThemeData(
-                  fillColor: WidgetStateProperty.resolveWith<Color?>(
-                      (Set<WidgetState> states) {
-                    if (states.contains(WidgetState.selected)) {
-                      return Colors.green; // Green when checked
-                    }
-                    return Colors.white; // White when unchecked
-                  }),
-                  checkColor: WidgetStateProperty.all(Colors
-                      .white), // Color of the check mark inside when checked
-                ),
+                    // Switch theme
+                    switchTheme: SwitchThemeData(
+                      trackColor: WidgetStateProperty.all(Colors.green),
+                      thumbColor: WidgetStateProperty.all(Colors.green),
+                    ),
 
-                // Switch theme
-                switchTheme: SwitchThemeData(
-                  trackColor: WidgetStateProperty.all(Colors.green),
-                  thumbColor: WidgetStateProperty.all(Colors.green),
-                ),
+                    // Radio theme
+                    radioTheme: RadioThemeData(
+                      fillColor: WidgetStateProperty.all(Colors.green),
+                    ),
 
-                // Radio theme
-                radioTheme: RadioThemeData(
-                  fillColor: WidgetStateProperty.all(Colors.green),
-                ),
-
-                // Customize ElevatedButton
-                elevatedButtonTheme: ElevatedButtonThemeData(
-                  style: ElevatedButton.styleFrom(
-                    foregroundColor: Colors.white, // Green text
-                    backgroundColor: Colors.green, // Green background
-                  ),
-                ),
+                    // Customize ElevatedButton
+                    elevatedButtonTheme: ElevatedButtonThemeData(
+                      style: ElevatedButton.styleFrom(
+                        foregroundColor: Colors.white, // Green text
+                        backgroundColor: Colors.green, // Green background
+                      ),
+                    ),
 
                     // Set global text theme with updated names
                     textTheme: TextTheme(
@@ -211,33 +221,32 @@ class MyApp extends StatelessWidget {
                       ),
                     ),
 
-                // Progress Indicator
-                progressIndicatorTheme: ProgressIndicatorThemeData(
-                  color: Colors.green,
-                ),
-              ).copyWith(
-                brightness: Brightness.light,
-                buttonTheme: ButtonThemeData(
-                  buttonColor:
-                      Colors.green, // Background color (orange in my case).
-                  textTheme: ButtonTextTheme.accent,
-                  colorScheme: Theme.of(context)
-                      .colorScheme
-                      .copyWith(secondary: Colors.white), // Text color
-                ),
-                colorScheme: ColorScheme.fromSwatch(
-                    primarySwatch: Colors.green,
-                    errorColor: Colors.red,
-                    accentColor: Colors.grey,
-                    backgroundColor: Colors.green,
-                    brightness: Brightness.light),
-                primaryColor: Colors.green,
-                primaryColorLight: Colors.green,
-                primaryColorDark: Colors.green,
-              ),
-              translations: Messages(
-                languages: languages,
-              ),
+                    // Progress Indicator
+                    progressIndicatorTheme: ProgressIndicatorThemeData(
+                      color: Colors.green,
+                    ),
+                  ).copyWith(
+                    brightness: Brightness.light,
+                    buttonTheme: ButtonThemeData(
+                      buttonColor:
+                          Colors.green, // Background color (orange in my case).
+                      textTheme: ButtonTextTheme.accent,
+                      colorScheme: Theme.of(context).colorScheme.copyWith(
+                        secondary: Colors.white,
+                      ), // Text color
+                    ),
+                    colorScheme: ColorScheme.fromSwatch(
+                      primarySwatch: Colors.green,
+                      errorColor: Colors.red,
+                      accentColor: Colors.grey,
+                      backgroundColor: Colors.green,
+                      brightness: Brightness.light,
+                    ),
+                    primaryColor: Colors.green,
+                    primaryColorLight: Colors.green,
+                    primaryColorDark: Colors.green,
+                  ),
+              translations: Messages(languages: languages),
               fallbackLocale: Locale(
                 AppConstants.languages[0].languageCode!,
                 AppConstants.languages[0].countryCode,

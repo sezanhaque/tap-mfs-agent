@@ -6,6 +6,7 @@ import 'dart:typed_data';
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/models/kyc_registration_request_model.dart';
 import 'package:agentapp/models/nid_info_model.dart';
+import 'package:agentapp/services/device_identifier_service.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -13,8 +14,6 @@ import 'package:get/get.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
-
-import '../../helper/app_utlis.dart';
 
 class CustomerOnboardingRepo {
   final ApiClient apiClient;
@@ -166,7 +165,7 @@ class CustomerOnboardingRepo {
     Map<String, String> headers = {
       "Accept": "application/json",
       "Authorization": "Bearer $token",
-      "deviceId": sharedPreferences.get(AppConstants.DEVICE_ID)!.toString(),
+      "deviceId": await DeviceIdentifierService.getId(),
       'msisdn': sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!,
       'requestTime': DateTime.now().millisecondsSinceEpoch.toString(),
       'Content-Type': 'multipart/form-data',
