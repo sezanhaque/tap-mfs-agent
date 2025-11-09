@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:agentapp/controller/customer_onboarding_controller.dart';
 import 'package:agentapp/controller/localization_controller.dart';
@@ -15,9 +16,11 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 
 import 'helper/get_di.dart' as di;
+import 'models/firebase_notification_model.dart' show FirebaseNotificationModel;
 import 'services/firebase_notification_service.dart';
 
 Future<void> main() async {
@@ -49,10 +52,17 @@ Future<void> main() async {
   runApp(MyApp(languages: languages, cameras: cameras));
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   final Map<String, Map<String, String>>? languages;
   final List<CameraDescription> cameras;
 
+  const MyApp({super.key, required this.languages, required this.cameras});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
   // final BroadcastReceiver receiver = BroadcastReceiver(
   //   names: <String>["android.intent.action.SIM_STATE_CHANGED"],
   // );
@@ -60,7 +70,52 @@ class MyApp extends StatelessWidget {
   /// Keep track of the last known SIM state.
   String? _lastSimState;
 
-  MyApp({required this.languages, required this.cameras}) {
+  @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Future.delayed(const Duration(milliseconds: 3500), () async {
+        final NotificationAppLaunchDetails? notificationAppLaunchDetails =
+            await FirebaseNotificationService.instance.localNotifications
+                .getNotificationAppLaunchDetails();
+
+        debugPrint(
+          '🔔 App launched from notification: ${notificationAppLaunchDetails?.didNotificationLaunchApp}',
+        );
+
+        debugPrint(
+          '🔔 Notification payload: ${notificationAppLaunchDetails?.notificationResponse}',
+        );
+
+        if (notificationAppLaunchDetails?.didNotificationLaunchApp == true) {
+          debugPrint(
+            '🔔 Handling initial message from notification launch... ${notificationAppLaunchDetails?.notificationResponse?.payload}',
+          );
+          FirebaseNotificationService.instance.showNotificationDialog(
+            notificationModel: FirebaseNotificationModel.fromMap(
+              notificationAppLaunchDetails?.notificationResponse != null
+                  ? jsonDecode(
+                      notificationAppLaunchDetails!
+                          .notificationResponse!
+                          .payload!,
+                    )
+                  : const {},
+              null,
+            ),
+          );
+          await FirebaseNotificationService.instance.handleInitialMessage();
+        }
+
+        await FirebaseNotificationService.instance.handleInitialMessage().then((
+          _,
+        ) {
+          // FirebaseNotificationService.instance.handlePendingNotification();
+          FirebaseNotificationService.instance.handleInitialMessage();
+        });
+      });
+    });
+
     // receiver.messages.listen(onSimStateChange);
     // receiver.start();
   }
@@ -88,12 +143,15 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+    SystemChrome.setSystemUIOverlayStyle(
+      SystemUiOverlayStyle(
         statusBarColor: Colors.green,
         statusBarBrightness: Brightness.light,
-        statusBarIconBrightness: Brightness.light));
-    Get.find<RegistrationController>().cameras = cameras;
-    Get.find<CustomerOnboardingController>().cameras = cameras;
+        statusBarIconBrightness: Brightness.light,
+      ),
+    );
+    Get.find<RegistrationController>().cameras = widget.cameras;
+    Get.find<CustomerOnboardingController>().cameras = widget.cameras;
     return GetBuilder<ThemeController>(
       builder: (themeController) {
         return GetBuilder<LocalizationController>(
@@ -104,67 +162,72 @@ class MyApp extends StatelessWidget {
               debugShowCheckedModeBanner: false,
               navigatorKey: Get.key,
               locale: localizeController.locale,
-              theme: ThemeData(
-                useMaterial3: true,
-                colorScheme: ColorScheme.fromSwatch(
+              theme:
+                  ThemeData(
+                    useMaterial3: true,
+                    colorScheme: ColorScheme.fromSwatch(
+                      primarySwatch: Colors.green,
+                      errorColor: Colors.red,
+                      accentColor: Colors.grey,
+                      backgroundColor: Colors.green,
+                      brightness: Brightness.light,
+                    ),
+
                     primarySwatch: Colors.green,
-                    errorColor: Colors.red,
-                    accentColor: Colors.grey,
-                    backgroundColor: Colors.green,
-                    brightness: Brightness.light),
+                    primaryColor: Colors.green,
+                    unselectedWidgetColor: Colors.green,
+                    scaffoldBackgroundColor: Colors.white,
+                    textSelectionTheme: TextSelectionThemeData(
+                      selectionColor: Colors.green.shade200,
+                      selectionHandleColor: Colors.green,
+                    ),
 
-                primarySwatch: Colors.green,
-                primaryColor: Colors.green,
-                unselectedWidgetColor: Colors.green,
-                scaffoldBackgroundColor: Colors.white,
-                textSelectionTheme: TextSelectionThemeData(
-                    selectionColor: Colors.green.shade200,
-                    selectionHandleColor: Colors.green),
+                    // Input decoration theme for TextFields, etc.
+                    inputDecorationTheme: InputDecorationTheme(
+                      focusedBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: Colors.green),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: Colors.green),
+                      ),
+                      border: OutlineInputBorder(
+                        borderSide: BorderSide(color: Colors.green),
+                      ),
+                    ),
 
-                // Input decoration theme for TextFields, etc.
-                inputDecorationTheme: InputDecorationTheme(
-                  focusedBorder: OutlineInputBorder(
-                    borderSide: BorderSide(color: Colors.green),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderSide: BorderSide(color: Colors.green),
-                  ),
-                  border: OutlineInputBorder(
-                    borderSide: BorderSide(color: Colors.green),
-                  ),
-                ),
+                    // Checkbox theme
+                    checkboxTheme: CheckboxThemeData(
+                      fillColor: WidgetStateProperty.resolveWith<Color?>((
+                        Set<WidgetState> states,
+                      ) {
+                        if (states.contains(WidgetState.selected)) {
+                          return Colors.green; // Green when checked
+                        }
+                        return Colors.white; // White when unchecked
+                      }),
+                      checkColor: WidgetStateProperty.all(
+                        Colors.white,
+                      ), // Color of the check mark inside when checked
+                    ),
 
-                // Checkbox theme
-                checkboxTheme: CheckboxThemeData(
-                  fillColor: WidgetStateProperty.resolveWith<Color?>(
-                      (Set<WidgetState> states) {
-                    if (states.contains(WidgetState.selected)) {
-                      return Colors.green; // Green when checked
-                    }
-                    return Colors.white; // White when unchecked
-                  }),
-                  checkColor: WidgetStateProperty.all(Colors
-                      .white), // Color of the check mark inside when checked
-                ),
+                    // Switch theme
+                    switchTheme: SwitchThemeData(
+                      trackColor: WidgetStateProperty.all(Colors.green),
+                      thumbColor: WidgetStateProperty.all(Colors.green),
+                    ),
 
-                // Switch theme
-                switchTheme: SwitchThemeData(
-                  trackColor: WidgetStateProperty.all(Colors.green),
-                  thumbColor: WidgetStateProperty.all(Colors.green),
-                ),
+                    // Radio theme
+                    radioTheme: RadioThemeData(
+                      fillColor: WidgetStateProperty.all(Colors.green),
+                    ),
 
-                // Radio theme
-                radioTheme: RadioThemeData(
-                  fillColor: WidgetStateProperty.all(Colors.green),
-                ),
-
-                // Customize ElevatedButton
-                elevatedButtonTheme: ElevatedButtonThemeData(
-                  style: ElevatedButton.styleFrom(
-                    foregroundColor: Colors.white, // Green text
-                    backgroundColor: Colors.green, // Green background
-                  ),
-                ),
+                    // Customize ElevatedButton
+                    elevatedButtonTheme: ElevatedButtonThemeData(
+                      style: ElevatedButton.styleFrom(
+                        foregroundColor: Colors.white, // Green text
+                        backgroundColor: Colors.green, // Green background
+                      ),
+                    ),
 
                     // Set global text theme with updated names
                     textTheme: TextTheme(
@@ -211,33 +274,32 @@ class MyApp extends StatelessWidget {
                       ),
                     ),
 
-                // Progress Indicator
-                progressIndicatorTheme: ProgressIndicatorThemeData(
-                  color: Colors.green,
-                ),
-              ).copyWith(
-                brightness: Brightness.light,
-                buttonTheme: ButtonThemeData(
-                  buttonColor:
-                      Colors.green, // Background color (orange in my case).
-                  textTheme: ButtonTextTheme.accent,
-                  colorScheme: Theme.of(context)
-                      .colorScheme
-                      .copyWith(secondary: Colors.white), // Text color
-                ),
-                colorScheme: ColorScheme.fromSwatch(
-                    primarySwatch: Colors.green,
-                    errorColor: Colors.red,
-                    accentColor: Colors.grey,
-                    backgroundColor: Colors.green,
-                    brightness: Brightness.light),
-                primaryColor: Colors.green,
-                primaryColorLight: Colors.green,
-                primaryColorDark: Colors.green,
-              ),
-              translations: Messages(
-                languages: languages,
-              ),
+                    // Progress Indicator
+                    progressIndicatorTheme: ProgressIndicatorThemeData(
+                      color: Colors.green,
+                    ),
+                  ).copyWith(
+                    brightness: Brightness.light,
+                    buttonTheme: ButtonThemeData(
+                      buttonColor:
+                          Colors.green, // Background color (orange in my case).
+                      textTheme: ButtonTextTheme.accent,
+                      colorScheme: Theme.of(context).colorScheme.copyWith(
+                        secondary: Colors.white,
+                      ), // Text color
+                    ),
+                    colorScheme: ColorScheme.fromSwatch(
+                      primarySwatch: Colors.green,
+                      errorColor: Colors.red,
+                      accentColor: Colors.grey,
+                      backgroundColor: Colors.green,
+                      brightness: Brightness.light,
+                    ),
+                    primaryColor: Colors.green,
+                    primaryColorLight: Colors.green,
+                    primaryColorDark: Colors.green,
+                  ),
+              translations: Messages(languages: widget.languages),
               fallbackLocale: Locale(
                 AppConstants.languages[0].languageCode!,
                 AppConstants.languages[0].countryCode,

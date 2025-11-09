@@ -84,6 +84,10 @@
 
         <!-- For Sim State permission -->
 
+        <receiver
+            android:exported="false"
+            android:name="com.dexterous.flutterlocalnotifications.FlutterLocalNotificationsReceiver"/>
+
         <!-- target sdk 30+ fixes end -->
         <provider
             android:name="androidx.core.content.FileProvider"

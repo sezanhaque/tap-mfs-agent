@@ -14,9 +14,9 @@ class NotificationConstants {
   static const String HIGH_IMPORTANCE_CHANNEL_DESCRIPTION =
       'This channel is used for important notifications.';
 
-  static const String TOPIC_ADVERTISMENT = 'advertisement';
+  static const String TOPIC_ADVERTISEMENT = 'advertisement';
   static const String TOPIC_UPDATE = 'update';
 
-  static const String TEST_TOPIC_ADVERTISMENT = 'test_advertisment';
+  static const String TEST_TOPIC_ADVERTISEMENT = 'test_advertisement';
   static const String TEST_TOPIC_UPDATE = 'test_update';
 }

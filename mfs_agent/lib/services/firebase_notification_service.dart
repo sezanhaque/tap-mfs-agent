@@ -29,6 +29,9 @@ import '../util/notification_constants.dart';
 // Public alias for registering from main.dart (top-level & discoverable by VM)
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  debugPrint(
+    '📩 Initializing Firebase for background message firebaseMessagingBackgroundHandler...',
+  );
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   debugPrint('📩 Background message: ${message.messageId}');
@@ -48,6 +51,8 @@ class FirebaseNotificationService {
 
   final FlutterLocalNotificationsPlugin _local =
       FlutterLocalNotificationsPlugin();
+
+  FlutterLocalNotificationsPlugin get localNotifications => _local;
 
   // IMPORTANT: Do NOT access FirebaseMessaging.instance before Firebase.initializeApp().
   late final FirebaseMessaging _messaging;
@@ -76,12 +81,18 @@ class FirebaseNotificationService {
 
     await _initLocal();
     await _initFirebase();
-    await _subscribeToTopices();
+    await _subscribeToTopics();
   }
 
   // Add this method to handle initial message
-  Future<void> _handleInitialMessage() async {
+  Future<void> handleInitialMessage() async {
+    // IMPORTANT: Do NOT access FirebaseMessaging.instance before Firebase.initializeApp().
+    // if (!_isFirebaseInitialized.value) {
+    //   _messaging = FirebaseMessaging.instance;
+    // }
     RemoteMessage? initialMessage = await _messaging.getInitialMessage();
+
+    debugPrint('🔔 Checking for initial message...: $initialMessage');
     if (initialMessage != null) {
       debugPrint('🔔 Initial message found: ${initialMessage.messageId}');
 
@@ -90,15 +101,25 @@ class FirebaseNotificationService {
         initialMessage.notification,
       );
 
+      debugPrint(
+        '🔔 Storing initial message for later handling: ${notificationModel.title}',
+      );
+
       // Store the notification for later handling
       _pendingNotification.value = notificationModel;
       _lastMessage.value = initialMessage;
+      // Directly show the dialog if the app is already running
+      if (Get.context != null) {
+        showNotificationDialog(notificationModel: notificationModel);
+      }
     }
   }
 
   // Add this method to handle pending notifications
   void handlePendingNotification() {
-    debugPrint('🔔 Handling pending notification');
+    debugPrint(
+      '🔔 Handling pending notification: ${_pendingNotification.value}',
+    );
 
     if (_pendingNotification.value != null) {
       debugPrint(
@@ -108,7 +129,7 @@ class FirebaseNotificationService {
       // Small delay to ensure UI is fully built
       Future.delayed(const Duration(milliseconds: 1000), () {
         if (_pendingNotification.value != null) {
-          _showNotificationDialog(
+          showNotificationDialog(
             notificationModel: _pendingNotification.value!,
           );
           _pendingNotification.value = null;
@@ -132,12 +153,25 @@ class FirebaseNotificationService {
 
     await _local.initialize(
       initSettings,
-      onDidReceiveNotificationResponse: (NotificationResponse response) {
+      onDidReceiveNotificationResponse: (NotificationResponse response) async {
         // it is responsible for when app is in foreground and user taps the notification
         debugPrint(
           '🔔 onDidReceiveNotificationResponse response: ${response.payload}',
         );
-        _showNotificationDialog(
+
+        final NotificationAppLaunchDetails? notificationAppLaunchDetails =
+            await FirebaseNotificationService.instance.localNotifications
+                .getNotificationAppLaunchDetails(); 
+
+        debugPrint(
+          '🔔 App launched from notification onDidReceiveNotificationResponse: ${notificationAppLaunchDetails?.didNotificationLaunchApp}',
+        );
+
+        debugPrint(
+          '🔔 Notification payload onDidReceiveNotificationResponse: ${notificationAppLaunchDetails?.notificationResponse}',
+        );
+
+        showNotificationDialog(
           notificationModel: FirebaseNotificationModel.fromMap(
             response.payload != null ? jsonDecode(response.payload!) : const {},
             null,
@@ -211,22 +245,13 @@ class FirebaseNotificationService {
       // Small delay to ensure the app is ready
       await Future.delayed(const Duration(milliseconds: 500));
 
-      await _showNotificationDialog(
+      await showNotificationDialog(
         notificationModel: FirebaseNotificationModel.fromMap(
           message.data,
           message.notification,
         ),
       );
     });
-
-    // Handle terminated state messages: store for later handling after app UI is ready
-    RemoteMessage? initialMessage = await _messaging.getInitialMessage();
-    if (initialMessage != null) {
-      _lastMessage.value = initialMessage;
-    }
-
-    // Handle terminated state messages
-    await _handleInitialMessage();
 
     await _getFCMToken();
 
@@ -239,18 +264,20 @@ class FirebaseNotificationService {
     _isFirebaseInitialized.value = true;
   }
 
-  Future<void> _subscribeToTopices() async {
+  Future<void> _subscribeToTopics() async {
     // Subscribe to default topics
-    await subscribeToTopic(NotificationConstants.TOPIC_ADVERTISMENT);
+    await subscribeToTopic(NotificationConstants.TOPIC_ADVERTISEMENT);
     await subscribeToTopic(NotificationConstants.TOPIC_UPDATE);
 
     if (kDebugMode) {
       // Subscribe to test topics in debug mode
-      await subscribeToTopic(NotificationConstants.TEST_TOPIC_ADVERTISMENT);
+      await subscribeToTopic(NotificationConstants.TEST_TOPIC_ADVERTISEMENT);
       await subscribeToTopic(NotificationConstants.TEST_TOPIC_UPDATE);
     } else {
       // Unsubscribe from test topics in release mode
-      await unsubscribeFromTopic(NotificationConstants.TEST_TOPIC_ADVERTISMENT);
+      await unsubscribeFromTopic(
+        NotificationConstants.TEST_TOPIC_ADVERTISEMENT,
+      );
       await unsubscribeFromTopic(NotificationConstants.TEST_TOPIC_UPDATE);
     }
   }
@@ -458,7 +485,7 @@ class FirebaseNotificationService {
     return t.replaceFirst(RegExp(r'^/topics/'), '').toLowerCase();
   }
 
-  Future<void> _showNotificationDialog({
+  Future<void> showNotificationDialog({
     required FirebaseNotificationModel notificationModel,
   }) async {
     try {
@@ -471,7 +498,7 @@ class FirebaseNotificationService {
       // Ensure the dialog is not already showing
       if (Get.isDialogOpen == true) {
         debugPrint('❌ Dialog is already showing, cannot show another one');
-        
+
         Get.back();
         await Future.delayed(const Duration(milliseconds: 300));
       }
