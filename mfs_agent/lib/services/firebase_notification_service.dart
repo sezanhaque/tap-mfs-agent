@@ -156,19 +156,7 @@ class FirebaseNotificationService {
       onDidReceiveNotificationResponse: (NotificationResponse response) async {
         // it is responsible for when app is in foreground and user taps the notification
         debugPrint(
-          '🔔 onDidReceiveNotificationResponse response: ${response.payload}',
-        );
-
-        final NotificationAppLaunchDetails? notificationAppLaunchDetails =
-            await FirebaseNotificationService.instance.localNotifications
-                .getNotificationAppLaunchDetails(); 
-
-        debugPrint(
-          '🔔 App launched from notification onDidReceiveNotificationResponse: ${notificationAppLaunchDetails?.didNotificationLaunchApp}',
-        );
-
-        debugPrint(
-          '🔔 Notification payload onDidReceiveNotificationResponse: ${notificationAppLaunchDetails?.notificationResponse}',
+          '🔔 onDidReceiveNotificationResponse response: \n Payload: ${response.payload} \n Data: ${response.data}',
         );
 
         showNotificationDialog(

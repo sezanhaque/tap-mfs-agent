@@ -104,15 +104,12 @@ class _MyAppState extends State<MyApp> {
               null,
             ),
           );
-          await FirebaseNotificationService.instance.handleInitialMessage();
         }
 
-        await FirebaseNotificationService.instance.handleInitialMessage().then((
-          _,
-        ) {
-          // FirebaseNotificationService.instance.handlePendingNotification();
-          FirebaseNotificationService.instance.handleInitialMessage();
-        });
+        debugPrint(
+          '🔔 Now handling initial message (if any) from main.dart...',
+        );
+        await FirebaseNotificationService.instance.handleInitialMessage();
       });
     });
 
