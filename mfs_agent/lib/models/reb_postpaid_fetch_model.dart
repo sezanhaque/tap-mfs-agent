@@ -8,6 +8,8 @@ class REBPOSTPAIDFETCHMODAL {
   Map? tableData;
   Map<String, dynamic>? payload;
   String? date;
+  String? billMonth;
+  String? billYear;
   String? accountNumber;
   String? notificationNumber;
   String? billerCode;
@@ -25,6 +27,8 @@ class REBPOSTPAIDFETCHMODAL {
       transactionId = json['response']['transactionId'];
       payload = json['payload'];
       billAmount = json['billAmount'];
+      billMonth = json['payload']['key1'];
+      billYear = json['payload']['key5'];
       date = json['payload']['key6'];
       accountNumber = json['payload']['accountNumber'];
       notificationNumber = json['payload']['notificationNumber'];

@@ -923,15 +923,15 @@ class TrnsInfoConfirmScreen extends StatelessWidget {
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
                 Text(
-                  "bill_month".tr + ": ${billingMonth ?? ""}",
+                  "bill_month".tr + ": ${controller.rebpostpaidfetchmodal!.billMonth ?? ""}",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
                 Text(
-                  "bill_year".tr + ": ${billingYear ?? ""}",
+                  "bill_year".tr + ": ${controller.rebpostpaidfetchmodal!.billYear ?? ""}",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
                 Text(
-                  "due_date".tr + ": ${controller.rebpostpaidfetchmodal!.date}",
+                  "due_date".tr + ": ${controller.rebpostpaidfetchmodal!.date ?? ""}",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
               ],
