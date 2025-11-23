@@ -93,6 +93,8 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 ///    }
 /// }
 /// ```
+/// 
+/// @author : Sayedul Haque Sarker, sezansarker@gmail.com
 class FirebaseNotificationService {
   FirebaseNotificationService._();
 
