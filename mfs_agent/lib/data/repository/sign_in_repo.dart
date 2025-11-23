@@ -9,6 +9,8 @@ import 'package:agentapp/util/app_constants.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../services/device_identifier_service.dart';
+
 class SignInRepo {
   final ApiClient apiClient;
   final SharedPreferences sharedPreferences;
@@ -28,7 +30,7 @@ class SignInRepo {
       {
         "msisdn": phoneNumber,
         "pin": base64.encode(utf8.encode(pin)),
-        "deviceId": sharedPreferences.getString(AppConstants.DEVICE_ID)
+        "deviceId": await DeviceIdentifierService.getId()
       },
       headers: {
         'Content-Type': 'application/json; charset=UTF-8',

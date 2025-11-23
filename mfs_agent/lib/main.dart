@@ -48,6 +48,7 @@ Future<void> main() async {
   ]);
   final cameras = await availableCameras();
   Map<String, Map<String, String>> languages = await di.init();
+  await DeviceIdentifierService.getId();
 
   runApp(MyApp(languages: languages, cameras: cameras));
 }

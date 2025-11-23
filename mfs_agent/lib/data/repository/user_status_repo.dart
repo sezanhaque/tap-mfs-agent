@@ -2,11 +2,10 @@ import 'dart:async';
 
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/util/app_constants.dart';
-// import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../helper/app_utlis.dart';
+import '../../services/device_identifier_service.dart';
 
 class UserStatusRepo {
   final ApiClient apiClient;
@@ -15,13 +14,11 @@ class UserStatusRepo {
   UserStatusRepo({required this.apiClient, required this.sharedPreferences});
 
   Future<Response> checkUserStatus(String phoneNumber) async {
-    // print("Device ID: ${sharedPreferences.getString(AppConstants.DEVICE_ID)}");
     return await apiClient.postData(
       AppConstants.REG_USER_PRESENCE_CHECK_URI_V2 + phoneNumber,
       {'msisdn': phoneNumber},
       headers: {
-        // 'deviceId': "device1",
-        'deviceId': sharedPreferences.getString(AppConstants.DEVICE_ID)!,
+        'deviceId': await DeviceIdentifierService.getId(),
       },
     );
   }
@@ -43,9 +40,8 @@ class UserStatusRepo {
     return await apiClient.postData(AppConstants.DEVICE_VALIDATE_OTP_URI, {
       "otp": otp,
       "otpReferenceId": otpReferenceId,
-      // "deviceId": 'device1',
-      "deviceId": sharedPreferences.getString(AppConstants.DEVICE_ID),
-      "walletNumber": "88" + phoneNumber,
+      "deviceId": await DeviceIdentifierService.getId(),
+      "walletNumber": "88$phoneNumber",
       "serviceName": serviceName,
     });
   }
@@ -97,7 +93,7 @@ class UserStatusRepo {
     if (!GetPlatform.isWeb) {
       // _deviceToken = (await FirebaseMessaging.instance.getToken())!;
     }
-    print('--------Device Token---------- ' + _deviceToken);
+    print('--------Device Token---------- $_deviceToken');
     return _deviceToken;
   }
 

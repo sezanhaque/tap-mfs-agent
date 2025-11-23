@@ -1,8 +1,11 @@
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../services/device_identifier_service.dart';
 // import 'package:uuid/uuid.dart';
 
 class SplashRepo {
@@ -34,20 +37,29 @@ class SplashRepo {
     sharedPreferences.setBool(AppConstants.FIRST_REG_DONE, false);
   }
 
-  Future<bool> initSharedData() {
+  Future<bool> initSharedData() async {
     if (!sharedPreferences.containsKey(AppConstants.DEVICE_ID)) {
-      return setDeviceID();
+      return await DeviceIdentifierService.getId().then((deviceId) {
+        if (deviceId.isNotEmpty) {
+          return true;
+        }
+        return false;
+      });
     }
     if (!sharedPreferences.containsKey(AppConstants.THEME)) {
       return sharedPreferences.setBool(AppConstants.THEME, false);
     }
     if (!sharedPreferences.containsKey(AppConstants.COUNTRY_CODE)) {
       return sharedPreferences.setString(
-          AppConstants.COUNTRY_CODE, AppConstants.languages[0].countryCode!);
+        AppConstants.COUNTRY_CODE,
+        AppConstants.languages[0].countryCode!,
+      );
     }
     if (!sharedPreferences.containsKey(AppConstants.LANGUAGE_CODE)) {
       return sharedPreferences.setString(
-          AppConstants.LANGUAGE_CODE, AppConstants.languages[0].languageCode!);
+        AppConstants.LANGUAGE_CODE,
+        AppConstants.languages[0].languageCode!,
+      );
     }
     if (!sharedPreferences.containsKey(AppConstants.NOTIFICATION)) {
       return sharedPreferences.setBool(AppConstants.NOTIFICATION, true);
@@ -69,13 +81,10 @@ class SplashRepo {
   Future<bool> removeSharedData() {
     Future<bool> result = sharedPreferences.clear();
 
-    setDeviceID();
+    DeviceIdentifierService.getId().then((deviceId) {
+      debugPrint('Device ID after clearing shared data: $deviceId');
+    });
 
     return result;
-  }
-
-  Future<bool> setDeviceID() async {
-    final deviceID = (await deviceInfoPlugin.androidInfo).id;
-    return sharedPreferences.setString(AppConstants.DEVICE_ID, deviceID);
   }
 }
