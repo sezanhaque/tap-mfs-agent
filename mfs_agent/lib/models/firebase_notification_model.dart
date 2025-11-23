@@ -23,10 +23,10 @@ class FirebaseNotificationModel {
   ) {
     return FirebaseNotificationModel(
       title:
-           notification?.title ?? (data['title'] as String?) ?? 'Notification',
-      body: notification?.body ?? (data['Content'] as String?) ??  '',
+           (data['title'] as String?) ?? notification?.title ?? 'Notification',
+      body: (data['Content'] as String?) ?? notification?.body ?? '',
       imageUrl:
-          notification?.android?.imageUrl ?? (data['imageUrl'] as String?),
+          (data['imageUrl'] as String?) ?? notification?.android?.imageUrl,
       MESSAGE_TYPE: data['MESSAGE_TYPE'] as String?,
       datetime:
           data['datetime'] != null && data['datetime'].toString().isNotEmpty

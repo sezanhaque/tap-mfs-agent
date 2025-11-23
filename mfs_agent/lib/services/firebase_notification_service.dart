@@ -18,21 +18,12 @@ import '../helper/ui_utils.dart';
 import '../models/firebase_notification_model.dart';
 import '../util/notification_constants.dart';
 
-///
-/// | State      | How to show dialog                                                                              |
-/// | ---------- | ----------------------------------------------------------------------------------------------- |
-/// | Foreground | `onMessage` → show dialog immediately                                                           |
-/// | Background | `onMessageOpenedApp` → show after small delay                                                   |
-/// | Terminated | `getInitialMessage` → store payload → show only after app is fully resumed AND context is ready |
-///
-
 // Public alias for registering from main.dart (top-level & discoverable by VM)
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   debugPrint(
     '📩 Initializing Firebase for background message firebaseMessagingBackgroundHandler...',
   );
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   debugPrint('📩 Background message: ${message.messageId}');
 
@@ -43,6 +34,65 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await FirebaseNotificationService.instance._showNotification(message);
 }
 
+/// Firebase Notification Service
+///
+/// | State      | How to create and show notification                                                                                             |
+/// | ---------- | ------------------------------------------------------------------------------------------------------------------------------- |
+///
+/// | Foreground | `onMessage` → Handle foreground messages, create & show notification                                                           |
+///
+/// | Background | `firebaseMessagingBackgroundHandler` → Handle background messages (data-only payloads) by creating & showing notification      |
+///
+/// | Background | `onMessageOpenedApp` → Handle app opened from background (user taps a notification)                                           |
+///                                       if notification payload contains "notification" object                                                 |
+///
+/// | Terminated | `getNotificationAppLaunchDetails` → From main.dart in MyApp used to open notification dialog when app is in terminated state |
+///
+/// Notification body example for api:
+///
+/// Go to https://developers.google.com/oauthplayground to get OAuth 2.0 access token with "https://www.googleapis.com/auth/firebase.messaging" scope.
+///
+/// Then use the access token in the Authorization header of Postman.
+///
+/// Use URL: https://fcm.googleapis.com/v1/projects/tap-trust-and-pay-agent-app/messages:send
+///
+/// Without "notification" object, request body:
+///
+/// ```json
+/// {
+///    "message": {
+///        "token": "xxx",
+///        "data": {
+///         "MESSAGE_TYPE": "PROMOTIONAL",
+///         "title": "Notification Title",
+///          "Content": "Notification Content",
+///         "imageUrl": "https:xxx.png",
+///         "datetime": "xxx"
+///        }
+///    }
+/// }
+/// ```
+/// With "notification" object, request body:
+///
+/// ```json
+/// {
+///    "message": {
+///        "token": "xxx",
+///        "notification": {
+///        "title": "Test Notification",
+///        "body": "Notification Object Body",
+///        "image": "https:xxx.png"
+///        },
+///        "data": {
+///         "MESSAGE_TYPE": "PROMOTIONAL",
+///         "title": "Notification Title",
+///          "Content": "Notification Content",
+///         "imageUrl": "https:xxx.png",
+///         "datetime": "xxx"
+///        }
+///    }
+/// }
+/// ```
 class FirebaseNotificationService {
   FirebaseNotificationService._();
 
@@ -67,12 +117,6 @@ class FirebaseNotificationService {
   final RxString _fcmToken = ''.obs;
   String get fcmToken => _fcmToken.value;
 
-  final Rx<RemoteMessage?> _lastMessage = Rx<RemoteMessage?>(null);
-  RemoteMessage? get lastMessage => _lastMessage.value;
-
-  final Rx<FirebaseNotificationModel?> _pendingNotification =
-      Rx<FirebaseNotificationModel?>(null);
-
   Future<void> initNotifications() async {
     if (_isFirebaseInitialized.value &&
         _isFlutterLocalNotificationsInitialized.value) {
@@ -82,60 +126,6 @@ class FirebaseNotificationService {
     await _initLocal();
     await _initFirebase();
     await _subscribeToTopics();
-  }
-
-  // Add this method to handle initial message
-  Future<void> handleInitialMessage() async {
-    // IMPORTANT: Do NOT access FirebaseMessaging.instance before Firebase.initializeApp().
-    // if (!_isFirebaseInitialized.value) {
-    //   _messaging = FirebaseMessaging.instance;
-    // }
-    RemoteMessage? initialMessage = await _messaging.getInitialMessage();
-
-    debugPrint('🔔 Checking for initial message...: $initialMessage');
-    if (initialMessage != null) {
-      debugPrint('🔔 Initial message found: ${initialMessage.messageId}');
-
-      final notificationModel = FirebaseNotificationModel.fromMap(
-        initialMessage.data,
-        initialMessage.notification,
-      );
-
-      debugPrint(
-        '🔔 Storing initial message for later handling: ${notificationModel.title}',
-      );
-
-      // Store the notification for later handling
-      _pendingNotification.value = notificationModel;
-      _lastMessage.value = initialMessage;
-      // Directly show the dialog if the app is already running
-      if (Get.context != null) {
-        showNotificationDialog(notificationModel: notificationModel);
-      }
-    }
-  }
-
-  // Add this method to handle pending notifications
-  void handlePendingNotification() {
-    debugPrint(
-      '🔔 Handling pending notification: ${_pendingNotification.value}',
-    );
-
-    if (_pendingNotification.value != null) {
-      debugPrint(
-        '🔔 Handling pending notification ${_pendingNotification.value!}',
-      );
-
-      // Small delay to ensure UI is fully built
-      Future.delayed(const Duration(milliseconds: 1000), () {
-        if (_pendingNotification.value != null) {
-          showNotificationDialog(
-            notificationModel: _pendingNotification.value!,
-          );
-          _pendingNotification.value = null;
-        }
-      });
-    }
   }
 
   /// Initialize flutter local notifications
@@ -158,7 +148,7 @@ class FirebaseNotificationService {
         // If in notification request body there is "data" payload, it will be in response.payload as JSON string
         // If in notification request body there is "notification" payload, it will not executed
         debugPrint(
-          '🔔 onDidReceiveNotificationResponse response: \n Payload: ${response.payload}',
+          '🔔 onDidReceiveNotificationResponse response: \nPayload: ${response.payload}',
         );
 
         showNotificationDialog(
@@ -222,15 +212,13 @@ class FirebaseNotificationService {
           ?.requestNotificationsPermission();
     }
 
-    // Handle foreground messages
-    FirebaseMessaging.onMessage.listen(_handleForegroundMessage);
+    // Handle foreground messages then create and generate a notification
+    FirebaseMessaging.onMessage.listen(_showNotification);
 
-    // Handle app opened from background (user taps a notification)
-    // FirebaseMessaging.onMessageOpenedApp.listen(_handleMessageOpenedApp);
+    /// Handle app opened from background (user taps a notification)
+    /// if notification payload contains "notification" object
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) async {
-      debugPrint(
-        '🔔 Notification opened from background: ${message.messageId}',
-      );
+      debugPrint('🔔 Notification opened from background: ${message.data}');
 
       // Small delay to ensure the app is ready
       await Future.delayed(const Duration(milliseconds: 500));
@@ -254,6 +242,7 @@ class FirebaseNotificationService {
     _isFirebaseInitialized.value = true;
   }
 
+  /// Subscribe to default topics and test topics based on build mode
   Future<void> _subscribeToTopics() async {
     // Subscribe to default topics
     await subscribeToTopic(NotificationConstants.TOPIC_ADVERTISEMENT);
@@ -272,6 +261,7 @@ class FirebaseNotificationService {
     }
   }
 
+  /// Get the current FCM token
   Future<void> _getFCMToken() async {
     try {
       String? token = await _messaging.getToken();
@@ -284,17 +274,9 @@ class FirebaseNotificationService {
     }
   }
 
-  Future<void> _handleForegroundMessage(RemoteMessage message) async {
-    debugPrint('📨 Foreground message received: ${message.messageId}');
-    await _showNotification(message);
-  }
-
+  /// Create and show a local notification from a RemoteMessage
   Future<void> _showNotification(RemoteMessage message) async {
-    debugPrint('🔔 Showing notification: ${message.messageId}');
-
     final RemoteNotification? notification = message.notification;
-    debugPrint('🔔 Notification content: $notification');
-
     final Map<String, dynamic> data = message.data;
 
     final notificationModel = FirebaseNotificationModel.fromMap(
@@ -302,34 +284,28 @@ class FirebaseNotificationService {
       notification,
     );
 
-    debugPrint('🔔 Notification title: ${notificationModel.title}');
-    debugPrint('🔔 Notification body: ${notificationModel.body}');
-    debugPrint('🔔 Notification imageUrl: ${notificationModel.imageUrl}');
     debugPrint(
-      '🔔 Notification Message Type: ${notificationModel.MESSAGE_TYPE}',
+      '🔔 Notification title: ${notificationModel.title} \n🔔 Notification body: ${notificationModel.body} \n🔔 Notification imageUrl: ${notificationModel.imageUrl} \n🔔 Notification Message Type: ${notificationModel.MESSAGE_TYPE} \n🔔 Notification datetime: ${notificationModel.datetime}',
     );
-    debugPrint('🔔 Notification datetime: ${notificationModel.datetime}');
 
     final androidDetails = () async {
       if (notificationModel.imageUrl != null &&
           notificationModel.imageUrl!.isNotEmpty) {
-        return await FirebaseNotificationService.instance
-            ._showBigPictureNotification(
-              notificationModel.title,
-              notificationModel.body,
-              notificationModel.imageUrl!,
-              data,
-            );
+        return await _showBigPictureNotification(
+          notificationModel.title,
+          notificationModel.body,
+          notificationModel.imageUrl!,
+          data,
+        );
       } else if (notificationModel.body.length > 100) {
-        return await FirebaseNotificationService.instance
-            ._showBigTextNotification(
-              notificationModel.title,
-              notificationModel.body,
-              data,
-            );
+        return await _showBigTextNotification(
+          notificationModel.title,
+          notificationModel.body,
+          data,
+        );
       }
 
-      return FirebaseNotificationService.instance._showBasicNotification();
+      return _showBasicNotification();
     }();
 
     final details = NotificationDetails(
@@ -346,6 +322,7 @@ class FirebaseNotificationService {
     );
   }
 
+  /// Basic notification style without any special formatting
   AndroidNotificationDetails _showBasicNotification() {
     return AndroidNotificationDetails(
       NotificationConstants.BASIC_CHANNEL_ID,
@@ -359,6 +336,7 @@ class FirebaseNotificationService {
     );
   }
 
+  /// Notification style with expanded text content
   Future<AndroidNotificationDetails> _showBigTextNotification(
     String title,
     String bigText,
@@ -386,6 +364,7 @@ class FirebaseNotificationService {
     );
   }
 
+  /// Notification style with big picture image
   Future<AndroidNotificationDetails> _showBigPictureNotification(
     String title,
     String summaryText,
@@ -429,6 +408,7 @@ class FirebaseNotificationService {
     );
   }
 
+  /// Download image from URL and save to local file
   Future<String?> _downloadAndSaveImage(String url, String fileName) async {
     try {
       final Directory directory = await getApplicationDocumentsDirectory();
@@ -445,6 +425,7 @@ class FirebaseNotificationService {
     }
   }
 
+  /// Subscribe to a Firebase Cloud Messaging topic
   Future<void> subscribeToTopic(String topic) async {
     if (!_isFirebaseInitialized.value) {
       await _initFirebase();
@@ -454,6 +435,7 @@ class FirebaseNotificationService {
     debugPrint('Subscribed to topic: $normalized');
   }
 
+  /// Unsubscribe from a Firebase Cloud Messaging topic
   Future<void> unsubscribeFromTopic(String topic) async {
     if (!_isFirebaseInitialized.value) {
       await _initFirebase();
@@ -463,18 +445,23 @@ class FirebaseNotificationService {
     debugPrint('Unsubscribed from topic: $normalized');
   }
 
+  /// Delete the current Firebase Cloud Messaging token
   Future<void> deleteToken() async {
     await _messaging.deleteToken();
     _fcmToken.value = '';
     debugPrint('FCM token deleted');
   }
 
+  /// Normalize a topic name for Firebase Cloud Messaging
   String _normalizeTopic(String topic) {
     // FCM topics should not contain "/topics/" prefix; enforce lowercase.
     final t = topic.trim();
     return t.replaceFirst(RegExp(r'^/topics/'), '').toLowerCase();
   }
 
+  /// Show a dialog with the notification details when user taps a notification and app is in:
+  /// - foreground or opened
+  /// - from background/terminated state
   Future<void> showNotificationDialog({
     required FirebaseNotificationModel notificationModel,
   }) async {

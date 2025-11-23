@@ -71,8 +71,9 @@ class _MyAppState extends State<MyApp> {
   void initState() {
     super.initState();
 
+    /// Handle notification if app was launched from terminated state
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      Future.delayed(const Duration(milliseconds: 3500), () async {
+      Future.delayed(const Duration(milliseconds: 5000), () async {
         final NotificationAppLaunchDetails? notificationAppLaunchDetails =
             await FirebaseNotificationService.instance.localNotifications
                 .getNotificationAppLaunchDetails();
