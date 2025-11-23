@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:agentapp/controller/user_status_controller.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/route_helper.dart';
@@ -13,6 +15,7 @@ class ApiChecker {
     if (response.statusCode == 401) {
       UserStatusController controller = Get.find<UserStatusController>();
       controller.logout();
+      log("API Checker: Unauthorized! Logging out user.", name: "ApiChecker");
       showSnackBar(
         title: 'session_expired'.tr,
         message: 'session_expired_due_to_inactivity'.tr,

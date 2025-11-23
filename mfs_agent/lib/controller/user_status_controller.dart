@@ -223,7 +223,11 @@ class UserStatusController extends GetxController implements GetxService {
       await Get.find<SignInController>().clearSharedData();
     }
     _isLoading = false;
-    Get.offAllNamed(RouteHelper.getSignInRoute(userStatusRepo.getUserMobile()));
+    if (Get.currentRoute !=
+        RouteHelper.getSignInRoute(userStatusRepo.getUserMobile())) {
+      Get.offAllNamed(
+          RouteHelper.getSignInRoute(userStatusRepo.getUserMobile()));
+    }
   }
 
   String getUserName() {
