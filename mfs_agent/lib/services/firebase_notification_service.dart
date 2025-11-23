@@ -154,9 +154,11 @@ class FirebaseNotificationService {
     await _local.initialize(
       initSettings,
       onDidReceiveNotificationResponse: (NotificationResponse response) async {
-        // it is responsible for when app is in foreground and user taps the notification
+        // it is responsible for when app is in foreground / background and user taps the notification
+        // If in notification request body there is "data" payload, it will be in response.payload as JSON string
+        // If in notification request body there is "notification" payload, it will not executed
         debugPrint(
-          '🔔 onDidReceiveNotificationResponse response: \n Payload: ${response.payload} \n Data: ${response.data}',
+          '🔔 onDidReceiveNotificationResponse response: \n Payload: ${response.payload}',
         );
 
         showNotificationDialog(

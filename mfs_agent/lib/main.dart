@@ -63,9 +63,6 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  // final BroadcastReceiver receiver = BroadcastReceiver(
-  //   names: <String>["android.intent.action.SIM_STATE_CHANGED"],
-  // );
 
   /// Keep track of the last known SIM state.
   String? _lastSimState;
@@ -79,14 +76,6 @@ class _MyAppState extends State<MyApp> {
         final NotificationAppLaunchDetails? notificationAppLaunchDetails =
             await FirebaseNotificationService.instance.localNotifications
                 .getNotificationAppLaunchDetails();
-
-        debugPrint(
-          '🔔 App launched from notification: ${notificationAppLaunchDetails?.didNotificationLaunchApp}',
-        );
-
-        debugPrint(
-          '🔔 Notification payload: ${notificationAppLaunchDetails?.notificationResponse}',
-        );
 
         if (notificationAppLaunchDetails?.didNotificationLaunchApp == true) {
           debugPrint(
@@ -105,16 +94,8 @@ class _MyAppState extends State<MyApp> {
             ),
           );
         }
-
-        debugPrint(
-          '🔔 Now handling initial message (if any) from main.dart...',
-        );
-        await FirebaseNotificationService.instance.handleInitialMessage();
       });
     });
-
-    // receiver.messages.listen(onSimStateChange);
-    // receiver.start();
   }
 
   /// Callback function to handle the SIM state change event.
