@@ -21,6 +21,7 @@ import 'package:get/get.dart';
 
 import 'helper/get_di.dart' as di;
 import 'models/firebase_notification_model.dart' show FirebaseNotificationModel;
+import 'services/device_identifier_service.dart';
 import 'services/firebase_notification_service.dart';
 
 Future<void> main() async {
