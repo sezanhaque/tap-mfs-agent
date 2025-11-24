@@ -18,15 +18,15 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class RegShopCameraScreen extends StatefulWidget {
-  RegShopCameraScreen({Key? key}) : super(key: key);
-
-  List<CameraDescription>? cameras;
+  const RegShopCameraScreen({super.key});
 
   @override
-  _RegShopCameraScreenState createState() => _RegShopCameraScreenState();
+  RegShopCameraScreenState createState() => RegShopCameraScreenState();
 }
 
-class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
+class RegShopCameraScreenState extends State<RegShopCameraScreen> {
+  List<CameraDescription>? cameras;
+
   CameraController? _controller;
   Future<void>? _initializeControllerFuture;
   late final PermissionStatus _cameraPermissionStatus;
@@ -47,7 +47,7 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
 
     if (_cameraPermissionStatus.isGranted) {
       _controller = CameraController(
-        widget.cameras![cameraIndex],
+        cameras![cameraIndex],
         ResolutionPreset.veryHigh,
         enableAudio: false,
       );
@@ -57,55 +57,61 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
         Get.find<RegistrationController>().isCameraInProcess.value = false;
       });
     } else if (_cameraPermissionStatus.isDenied) {
-      getCameraDisclosure(onAccept: () async {
-        await Permission.camera.request().then((PermissionStatus status) {
-          if (status.isGranted) {
-            Get.back();
-            _controller = CameraController(
-              widget.cameras![cameraIndex],
-              ResolutionPreset.veryHigh,
-              enableAudio: false,
-            );
+      getCameraDisclosure(
+        onAccept: () async {
+          await Permission.camera.request().then((PermissionStatus status) {
+            if (status.isGranted) {
+              Get.back();
+              _controller = CameraController(
+                cameras![cameraIndex],
+                ResolutionPreset.veryHigh,
+                enableAudio: false,
+              );
 
-            _initializeControllerFuture = _controller!.initialize();
-            setState(() {
-              Get.find<RegistrationController>().isCameraInProcess.value =
-                  false;
-            });
-          } else if (status.isDenied) {
-            Get.back(closeOverlays: true);
-            showSnackBar(
+              _initializeControllerFuture = _controller!.initialize();
+              setState(() {
+                Get.find<RegistrationController>().isCameraInProcess.value =
+                    false;
+              });
+            } else if (status.isDenied) {
+              Get.back(closeOverlays: true);
+              showSnackBar(
                 message: "camera_permission_denied".tr,
                 type: SnackbarType.Failed.index,
-                position: SnackPosition.TOP);
-          } else if (status.isPermanentlyDenied) {
-            Get.back(closeOverlays: true);
-            showSnackBar(
+                position: SnackPosition.TOP,
+              );
+            } else if (status.isPermanentlyDenied) {
+              Get.back(closeOverlays: true);
+              showSnackBar(
                 message: "camera_permission_permanently_denied".tr,
                 type: SnackbarType.Failed.index,
-                position: SnackPosition.TOP);
-          }
-        });
-      }, onDecline: () {
-        Get.back(closeOverlays: true);
-      });
+                position: SnackPosition.TOP,
+              );
+            }
+          });
+        },
+        onDecline: () {
+          Get.back(closeOverlays: true);
+        },
+      );
     } else if (_cameraPermissionStatus.isPermanentlyDenied) {
       Get.back();
 
       showSnackBar(
-          message: "camera_permission_permanently_denied".tr,
-          type: SnackbarType.Failed.index,
-          position: SnackPosition.TOP);
+        message: "camera_permission_permanently_denied".tr,
+        type: SnackbarType.Failed.index,
+        position: SnackPosition.TOP,
+      );
     }
   }
-  
+
   @override
   void initState() {
-    widget.cameras = Get.find<RegistrationController>().cameras;
+    cameras = Get.find<RegistrationController>().cameras;
     initializeCamera(selectedCamera);
     super.initState();
   }
-  
+
   @override
   void dispose() {
     if (_controller != null) {
@@ -128,7 +134,7 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
             body: Stack(
               alignment: FractionalOffset.center,
               children: [
-                new Positioned.fill(
+                Positioned.fill(
                   child: FutureBuilder<void>(
                     future: _initializeControllerFuture,
                     builder: (context, snapshot) {
@@ -143,10 +149,10 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
                     },
                   ),
                 ),
-                new IgnorePointer(
-                  child: new ClipPath(
-                    clipper: new InvertedCircleClipper(),
-                    child: new Container(
+                IgnorePointer(
+                  child: ClipPath(
+                    clipper: InvertedCircleClipper(),
+                    child: Container(
                       color: Colors.black, // new Color.fromRGBO(0, 0, 0, 0.5),
                     ),
                   ),
@@ -181,9 +187,7 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
                         color: Colors.transparent,
                         child: Column(
                           children: [
-                            SizedBox(
-                              height: SizeConfig.screenWidth! * 0.2,
-                            ),
+                            SizedBox(height: SizeConfig.screenWidth! * 0.2),
                             TitleText(
                               text: 'tap_to_focus'.tr,
                               color: Colors.white,
@@ -224,23 +228,11 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
                                   : GestureDetector(
                                       onTap: () async {
                                         captureImage(regController);
-                                        // final cameraPermission =
-                                        //     Permission.camera;
-
-                                        // if (await cameraPermission
-                                        //         .status.isDenied ||
-                                        //     await cameraPermission
-                                        //         .status.isPermanentlyDenied) {
-                                        //   getCameraDisclosure(
-                                        //       onAccept:
-                                        //           captureImage(regController));
-                                        // } else {
-                                        //   captureImage(regController);
-                                        // }
                                       },
                                       child: Container(
-                                        height:
-                                            getProportionateScreenHeight(70),
+                                        height: getProportionateScreenHeight(
+                                          70,
+                                        ),
                                         width: getProportionateScreenHeight(70),
                                         padding: EdgeInsets.all(1.5),
                                         decoration: BoxDecoration(
@@ -255,9 +247,7 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
                                       ),
                                     ),
                             ),
-                            SizedBox(
-                              height: 10,
-                            ),
+                            SizedBox(height: 10),
                             Flexible(
                               flex: 1,
                               child: TitleText(
@@ -279,27 +269,36 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
     );
   }
 
-  captureImage(RegistrationController regController) {
+  Future<void> captureImage(RegistrationController regController) async {
     regController.isCameraInProcess.value = true;
-    _controller!.takePicture().then((file) async {
+    await _controller!.takePicture().then((file) async {
       final bytes = await File(file.path).readAsBytes();
       final img.Image capturedImage = img.decodeImage(bytes)!;
 
       int originX = ImageUtil.getOriginX(_initialOriginX, capturedImage.height);
       int originY = ImageUtil.getOriginY(_initialOriginY, capturedImage.width);
       int newWidth = ImageUtil.getNewWidth(_initialWidth, capturedImage.height);
-      int newHeight =
-          ImageUtil.getNewHeight(_initialHeight, capturedImage.width);
+      int newHeight = ImageUtil.getNewHeight(
+        _initialHeight,
+        capturedImage.width,
+      );
 
-      if (originX + newWidth > capturedImage.height)
+      if (originX + newWidth > capturedImage.height) {
         newWidth = capturedImage.height - originX;
+      }
 
-      if (originY + newHeight > capturedImage.width)
+      if (originY + newHeight > capturedImage.width) {
         newHeight = capturedImage.width - originY;
+      }
 
       // Crop the image using the image package
-      img.Image croppedImage = img.copyCrop(capturedImage,
-          y: originY, x: originX, width: newWidth, height: newHeight);
+      img.Image croppedImage = img.copyCrop(
+        capturedImage,
+        y: originY,
+        x: originX,
+        width: newWidth,
+        height: newHeight,
+      );
 
       // Convert the cropped image back to bytes
       final croppedBytes = img.encodeJpg(croppedImage);
@@ -307,7 +306,8 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
       // Save the cropped image to a temporary file
       final tempDir = await getTemporaryDirectory();
       final croppedFile = File(
-          '${tempDir.path}/cropped_image_${DateTime.now().millisecondsSinceEpoch}.jpg');
+        '${tempDir.path}/cropped_image_${DateTime.now().millisecondsSinceEpoch}.jpg',
+      );
       await croppedFile.writeAsBytes(croppedBytes);
 
       regController.shopImageFile = croppedFile;
@@ -315,8 +315,9 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
 
       regController.isShopSelectedFromCamera.value = true;
       regController.isShopSelectedFromGallery.value = false;
-      Get.toNamed(RouteHelper.getRegImagePreviewRoute(
-          AppConstants.REG_IMAGE_TYPE_SHOP));
+      Get.toNamed(
+        RouteHelper.getRegImagePreviewRoute(AppConstants.REG_IMAGE_TYPE_SHOP),
+      );
     });
   }
 }
@@ -324,13 +325,14 @@ class _RegShopCameraScreenState extends State<RegShopCameraScreen> {
 class InvertedCircleClipper extends CustomClipper<Path> {
   @override
   Path getClip(Size size) {
-    return new Path()
+    return Path()
       // ..addOval(new Rect.fromCircle(
       //     center: new Offset(size.width / 2, size.height / 2),
       //     radius: size.width * 0.45))
-      ..addRect(new Rect.fromLTWH(
-          50, 150, size.width - 100, (size.width - 100) * .75))
-      ..addRect(new Rect.fromLTWH(0.0, 0.0, size.width, size.height))
+      ..addRect(
+        Rect.fromLTWH(50, 150, size.width - 100, (size.width - 100) * .75),
+      )
+      ..addRect(Rect.fromLTWH(0.0, 0.0, size.width, size.height))
       ..fillType = PathFillType.evenOdd;
   }
 

@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:agentapp/data/api/api_client.dart';
-import 'package:agentapp/data/model/response/deviceInfo.dart';
+import 'package:agentapp/data/model/response/device_info.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/util/app_constants.dart';
 // import 'package:firebase_messaging/firebase_messaging.dart';

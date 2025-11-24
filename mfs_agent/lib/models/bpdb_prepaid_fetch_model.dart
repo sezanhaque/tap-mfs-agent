@@ -24,17 +24,17 @@ class BPDBPRFetchModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
 
-    data['response']['responseType'] = this.responseType;
-    data['response']['responseMessage'] = this.responseMessage;
-    data['response']['transactionId'] = this.transactionId;
-    data['response']['responseCode'] = this.responseCode;
+    data['response']['responseType'] = responseType;
+    data['response']['responseMessage'] = responseMessage;
+    data['response']['transactionId'] = transactionId;
+    data['response']['responseCode'] = responseCode;
 
-    data['billAmount'] = this.billAmount;
-    data['customerName'] = this.customerName;
-    data['tableData'] = this.tableData;
-    data['payload'] = this.payload;
+    data['billAmount'] = billAmount;
+    data['customerName'] = customerName;
+    data['tableData'] = tableData;
+    data['payload'] = payload;
 
     return data;
   }

@@ -49,7 +49,7 @@ class HomeController extends GetxController implements GetxService {
       color: GridColor4,
       imagePath: ImageConstants.bill_pay,
       onTap: () {
-        Get.toNamed(RouteHelper.getBillpayMainScreeenRoute());
+        Get.toNamed(RouteHelper.getBillpayMainScreenRoute());
       },
     ),
     CardGridItem(
@@ -57,7 +57,7 @@ class HomeController extends GetxController implements GetxService {
       color: GridColor4,
       imagePath: ImageConstants.bill_pay,
       onTap: () {
-        Get.toNamed(RouteHelper.getfeesMainScreeenRoute());
+        Get.toNamed(RouteHelper.getFeesMainScreenRoute());
       },
     ),
     CardGridItem(
@@ -66,7 +66,8 @@ class HomeController extends GetxController implements GetxService {
       imagePath: ImageConstants.merchant_payment,
       onTap: () {
         Get.toNamed(
-            RouteHelper.getTrnsInfoInputScreen(TrnsType.MerchantPayment.index));
+          RouteHelper.getTrnsInfoInputScreen(TrnsType.MerchantPayment.index),
+        );
       },
     ),
     // CardGridItem(

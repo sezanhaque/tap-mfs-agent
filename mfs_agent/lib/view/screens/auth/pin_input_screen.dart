@@ -14,15 +14,15 @@ import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class PinInputScreen extends StatefulWidget {
-  PinInputScreen();
+  const PinInputScreen({super.key});
 
   @override
-  _PinInputScreenState createState() => _PinInputScreenState();
+  PinInputScreenState createState() => PinInputScreenState();
 }
 
-class _PinInputScreenState extends State<PinInputScreen> {
-  TextEditingController ctrl0 = new TextEditingController();
-  TextEditingController ctrl1 = new TextEditingController();
+class PinInputScreenState extends State<PinInputScreen> {
+  TextEditingController ctrl0 = TextEditingController();
+  TextEditingController ctrl1 = TextEditingController();
 
   @override
   void dispose() {
@@ -98,148 +98,147 @@ class _PinInputScreenState extends State<PinInputScreen> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      child: Padding(
-                        padding: EdgeInsets.only(
-                          left: AppLeftPadding,
-                          right: AppRightPadding,
-                          top: 50,
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SpaceVerticalExtraLarge(),
-                            Center(
-                              child: Text(
-                                "enter_your_pin_correctly".tr,
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w300,
-                                ),
+                    Padding(
+                      padding: EdgeInsets.only(
+                        left: AppLeftPadding,
+                        right: AppRightPadding,
+                        top: 50,
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SpaceVerticalExtraLarge(),
+                          Center(
+                            child: Text(
+                              "enter_your_pin_correctly".tr,
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w300,
                               ),
                             ),
-                            SpaceVerticalMedium(),
-                            Obx(
-                              () => signInController.shouldShowError.value
-                                  ? Text(
-                                      signInController.errorMessage.value,
-                                      style: TextStyle(
-                                        color: ErrorColor,
-                                        fontWeight: FontWeight.w300,
-                                        fontSize: 16,
-                                      ),
-                                    )
-                                  : SizedBox(height: 10),
-                            ),
-                            SizedBox(height: 30),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                TitleText(
-                                  text: 'pin_number'.tr,
-                                  fontSize: 18,
+                          ),
+                          SpaceVerticalMedium(),
+                          Obx(
+                            () => signInController.shouldShowError.value
+                                ? Text(
+                                    signInController.errorMessage.value,
+                                    style: TextStyle(
+                                      color: ErrorColor,
+                                      fontWeight: FontWeight.w300,
+                                      fontSize: 16,
+                                    ),
+                                  )
+                                : SizedBox(height: 10),
+                          ),
+                          SizedBox(height: 30),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              TitleText(
+                                text: 'pin_number'.tr,
+                                fontSize: 18,
+                                fontHeight: 1,
+                              ),
+                              Obx(
+                                () => TitleText(
+                                  text: signInController.obscurePin.value
+                                      ? 'show_pin_number'.tr
+                                      : 'hide_pin_number'.tr,
+                                  fontSize: 16,
                                   fontHeight: 1,
+                                  color: PrimaryColor,
+                                  onPress: () {
+                                    signInController.obscurePin.value =
+                                        !signInController.obscurePin.value;
+                                  },
                                 ),
-                                Obx(
-                                  () => TitleText(
-                                    text: signInController.obscurePin.value
-                                        ? 'show_pin_number'.tr
-                                        : 'hide_pin_number'.tr,
-                                    fontSize: 16,
-                                    fontHeight: 1,
-                                    color: PrimaryColor,
-                                    onPress: () {
-                                      signInController.obscurePin.value =
-                                          !signInController.obscurePin.value;
-                                    },
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 10),
-                            Obx(
-                              () => PinCodeTextField(
-                                obscureText: signInController.obscurePin.value,
-                                appContext: context,
-                                length: 4,
-                                // obscureText: signinController.obscurePin.value,
-                                animationType: AnimationType.fade,
-                                pinTheme: PinTheme(
-                                  shape: PinCodeFieldShape.box,
-                                  borderRadius: BorderRadius.circular(5),
-                                  fieldHeight: SizeConfig.screenHeight! * 0.07,
-                                  fieldWidth:
-                                      (SizeConfig.screenWidth! - (40 + 120)) /
-                                      4,
-                                  activeColor: Colors.grey.withOpacity(.5),
-                                  selectedColor: PrimaryColor,
-                                  inactiveColor: Colors.grey.withOpacity(.5),
-                                  inactiveFillColor: Colors.white,
-                                  activeFillColor: Colors.white,
-                                  selectedFillColor: Colors.white,
-                                ),
-                                animationDuration: Duration(milliseconds: 300),
-                                backgroundColor: Colors.white,
-                                enableActiveFill: true,
-
-                                keyboardType: TextInputType.number,
-                                boxShadows: [ShadowMedium],
-                                //errorAnimationController: errorController,
-                                controller: ctrl1,
-                                onCompleted: (v) {
-                                  print("Completed");
-                                },
-                                onChanged: (value) {
-                                  print(value);
-                                  setState(() {
-                                    signInController.pin.value = value;
-                                  });
-                                },
-                                beforeTextPaste: (text) {
-                                  print("Allowing to paste $text");
-                                  //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
-                                  //but you can show anything you want here, like your pop up saying wrong paste format or etc
-                                  return false;
-                                },
                               ),
-                            ),
-                            SizedBox(height: 25),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  padding: EdgeInsets.symmetric(
-                                    vertical: 5,
-                                    horizontal: 0,
-                                  ),
-                                  child: Icon(
-                                    Icons.phone,
-                                    color: PrimaryColor,
-                                    size: 16,
-                                  ),
+                            ],
+                          ),
+                          SizedBox(height: 10),
+                          Obx(
+                            () => PinCodeTextField(
+                              obscureText: signInController.obscurePin.value,
+                              appContext: context,
+                              length: 4,
+                              // obscureText: signinController.obscurePin.value,
+                              animationType: AnimationType.fade,
+                              pinTheme: PinTheme(
+                                shape: PinCodeFieldShape.box,
+                                borderRadius: BorderRadius.circular(5),
+                                fieldHeight: SizeConfig.screenHeight! * 0.07,
+                                fieldWidth:
+                                    (SizeConfig.screenWidth! - (40 + 120)) / 4,
+                                activeColor: Colors.grey.withValues(alpha: .5),
+                                selectedColor: PrimaryColor,
+                                inactiveColor: Colors.grey.withValues(
+                                  alpha: .5,
                                 ),
-                                SizedBox(width: 5),
-                                Flexible(
-                                  child: TitleText(
-                                    textAlign: TextAlign.center,
-                                    text: 'forgot_pin_call_customer_care'.tr,
-                                    color: SubTextColor,
-                                    fontSize: 16,
-                                    onPress: () {
-                                      //Navigator.pushNamed(context, '/forget-pin');
-                                      Get.toNamed(
-                                        RouteHelper.getForgotPinRoute(),
-                                      );
-                                    },
-                                  ),
-                                ),
-                              ],
+                                inactiveFillColor: Colors.white,
+                                activeFillColor: Colors.white,
+                                selectedFillColor: Colors.white,
+                              ),
+                              animationDuration: Duration(milliseconds: 300),
+                              backgroundColor: Colors.white,
+                              enableActiveFill: true,
+
+                              keyboardType: TextInputType.number,
+                              boxShadows: [ShadowMedium],
+                              //errorAnimationController: errorController,
+                              controller: ctrl1,
+                              onCompleted: (v) {
+                                print("Completed");
+                              },
+                              onChanged: (value) {
+                                print(value);
+                                setState(() {
+                                  signInController.pin.value = value;
+                                });
+                              },
+                              beforeTextPaste: (text) {
+                                print("Allowing to paste $text");
+                                //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
+                                //but you can show anything you want here, like your pop up saying wrong paste format or etc
+                                return false;
+                              },
                             ),
-                          ],
-                        ),
+                          ),
+                          SizedBox(height: 25),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                padding: EdgeInsets.symmetric(
+                                  vertical: 5,
+                                  horizontal: 0,
+                                ),
+                                child: Icon(
+                                  Icons.phone,
+                                  color: PrimaryColor,
+                                  size: 16,
+                                ),
+                              ),
+                              SizedBox(width: 5),
+                              Flexible(
+                                child: TitleText(
+                                  textAlign: TextAlign.center,
+                                  text: 'forgot_pin_call_customer_care'.tr,
+                                  color: SubTextColor,
+                                  fontSize: 16,
+                                  onPress: () {
+                                    //Navigator.pushNamed(context, '/forget-pin');
+                                    Get.toNamed(
+                                      RouteHelper.getForgotPinRoute(),
+                                    );
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
                     ),
                   ],

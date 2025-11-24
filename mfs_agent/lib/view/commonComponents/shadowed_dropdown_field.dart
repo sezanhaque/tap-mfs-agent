@@ -4,20 +4,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 
 class ShadowedDropDownField extends StatefulWidget {
-  List<DropdownMenuItem<String>>? list;
-  String? hintText;
-  Function? onChange;
-  TextEditingController? ctrl;
-  FocusNode? focusNode;
-  TextInputType keyboardType;
-  bool? isError;
-  double width;
-  String? value;
-  Function? validator;
-  String? formControlName;
-  Widget? icon;
+  final List<DropdownMenuItem<String>>? list;
+  final String? hintText;
+  final Function? onChange;
+  final TextEditingController? ctrl;
+  final FocusNode? focusNode;
+  final TextInputType keyboardType;
+  final bool? isError;
+  final double width;
+  final String? value;
+  final Function? validator;
+  final String? formControlName;
+  final Widget? icon;
 
-  ShadowedDropDownField({
+  const ShadowedDropDownField({
     this.value,
     this.list,
     this.hintText,
@@ -30,24 +30,23 @@ class ShadowedDropDownField extends StatefulWidget {
     this.formControlName,
     this.validator,
     this.icon,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
-  _ShadowedDropDownFieldState createState() => _ShadowedDropDownFieldState();
+  ShadowedDropDownFieldState createState() => ShadowedDropDownFieldState();
 }
 
-class _ShadowedDropDownFieldState extends State<ShadowedDropDownField> {
+class ShadowedDropDownFieldState extends State<ShadowedDropDownField> {
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       width: widget.width,
       child: Stack(
         children: [
           inputShadowBox(),
           FormBuilderDropdown(
             name: widget.formControlName ?? "",
-            // itemHeight: 200,
             initialValue: widget.value,
             //keyboardAppearance: Brightness.dark,
             focusNode: widget.focusNode,
@@ -60,8 +59,9 @@ class _ShadowedDropDownFieldState extends State<ShadowedDropDownField> {
               hintStyle: TextFieldPlaceholderStyle,
               border: TextFieldInputBorder(),
               contentPadding: EdgeInsets.symmetric(
-                  vertical: DropdownVerticalPadding,
-                  horizontal: TextfieldHorizontalPadding),
+                vertical: DropdownVerticalPadding,
+                horizontal: TextfieldHorizontalPadding,
+              ),
               focusedBorder: TextFieldInputBorder(),
               enabledBorder: TextFieldInputBorder(),
               focusedErrorBorder: TextFieldInputBorder(color: ErrorColor),

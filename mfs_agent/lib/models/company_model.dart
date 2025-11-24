@@ -8,11 +8,16 @@ class CompanyModel {
   String? iconSource;
   String? code;
   int? flow;
-  CompanyModel(
-      {this.id, this.description, this.iconSource, this.code, this.flow});
+  CompanyModel({
+    this.id,
+    this.description,
+    this.iconSource,
+    this.code,
+    this.flow,
+  });
 
   /// Generate a random value for the flow
-  int? random(min, max) {
+  int? random(int min, int max) {
     return min + Random().nextInt(max - min);
   }
 
@@ -28,15 +33,15 @@ class CompanyModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['description'] = this.description;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['description'] = description;
     // data['iconSource'] = this.iconSource;
-    data['iconSource'] = this.iconSource!.contains("https://")
-        ? this.iconSource
-        : AppConstants.FEES_BILLER_ICON_SOURCE + this.iconSource!;
-    data['code'] = this.code;
-    data['flow'] = this.flow;
+    data['iconSource'] = iconSource!.contains("https://")
+        ? iconSource
+        : AppConstants.FEES_BILLER_ICON_SOURCE + iconSource!;
+    data['code'] = code;
+    data['flow'] = flow;
     return data;
   }
 }

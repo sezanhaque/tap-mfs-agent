@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class RegSelfieInstructionScreen extends StatelessWidget {
-  RegSelfieInstructionScreen({Key? key}) : super(key: key);
+  const RegSelfieInstructionScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +22,8 @@ class RegSelfieInstructionScreen extends StatelessWidget {
           children: [
             Padding(
               padding: EdgeInsets.only(
-                  bottom: SizeConfig.screenHeight! * FooterTextPadding),
+                bottom: SizeConfig.screenHeight! * FooterTextPadding,
+              ),
               child: FooterButton(
                 title: 'take_selfie'.tr,
                 onPress: () {
@@ -33,74 +34,63 @@ class RegSelfieInstructionScreen extends StatelessWidget {
           ],
         ),
         body: SingleChildScrollView(
-          child: Container(
-            child: Padding(
-              padding: EdgeInsets.only(
-                left: AppLeftPadding,
-                right: AppRightPadding,
-                top: 20,
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      CustomIconButton(
-                        icon: Icons.arrow_back,
-                        onPressed: () {
-                          Get.back();
-                        },
-                      ),
-                      TitleText(
-                        text: 'Step 1/5',
-                      )
-                    ],
-                  ),
-                  SizedBox(
-                    height: 20,
-                  ),
-                  TitleText(
-                    text: 'take_your_selfie'.tr,
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  SizedBox(
-                    height: 40,
-                  ),
-                  Container(
-                    height: getProportionateScreenHeight(240),
-                    //width: getProportionateScreenHeight(200),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.all(Radius.circular(10)),
-                      image: DecorationImage(
-                          image: AssetImage('assets/image/selfie.png'),
-                          fit: BoxFit.scaleDown),
+          child: Padding(
+            padding: EdgeInsets.only(
+              left: AppLeftPadding,
+              right: AppRightPadding,
+              top: 20,
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    CustomIconButton(
+                      icon: Icons.arrow_back,
+                      onPressed: () {
+                        Get.back();
+                      },
+                    ),
+                    TitleText(text: 'Step 1/5'),
+                  ],
+                ),
+                SizedBox(height: 20),
+                TitleText(
+                  text: 'take_your_selfie'.tr,
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                ),
+                SizedBox(height: 40),
+                Container(
+                  height: getProportionateScreenHeight(240),
+                  //width: getProportionateScreenHeight(200),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.all(Radius.circular(10)),
+                    image: DecorationImage(
+                      image: AssetImage('assets/image/selfie.png'),
+                      fit: BoxFit.scaleDown,
                     ),
                   ),
-                  SizedBox(
-                    height: 40,
-                  ),
-                  TitleText(
-                    text: 'put_face_inside_frame'.tr,
-                    fontSize: 22,
-                    textAlign: TextAlign.center,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  SizedBox(
-                    height: 20,
-                  ),
-                  TitleText(
-                    text: 'good_lighting'.tr,
-                    fontSize: 18,
-                    textAlign: TextAlign.center,
-                    color: SubTextColor,
-                  ),
-                ],
-              ),
+                ),
+                SizedBox(height: 40),
+                TitleText(
+                  text: 'put_face_inside_frame'.tr,
+                  fontSize: 22,
+                  textAlign: TextAlign.center,
+                  fontWeight: FontWeight.bold,
+                ),
+                SizedBox(height: 20),
+                TitleText(
+                  text: 'good_lighting'.tr,
+                  fontSize: 18,
+                  textAlign: TextAlign.center,
+                  color: SubTextColor,
+                ),
+              ],
             ),
           ),
         ),

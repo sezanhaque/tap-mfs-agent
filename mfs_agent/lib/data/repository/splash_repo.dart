@@ -17,8 +17,7 @@ class SplashRepo {
   SplashRepo({required this.sharedPreferences, required this.apiClient});
 
   Future<Response> getConfigData() async {
-    Response _response = await apiClient.getData(AppConstants.CONFIG_URI);
-    return _response;
+    return await apiClient.getData(AppConstants.CONFIG_URI);
   }
 
   String? getUserMobileNumber() {

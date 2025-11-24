@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 import '../../../../controller/army_recrt_fees_controller.dart';
-import '../../../../helper/app_utlis.dart';
 import '../../../../helper/colors_utils.dart';
 import '../../../../helper/size_config.dart';
 import '../../../../helper/ui_utils.dart';
@@ -24,9 +23,7 @@ class ArmyRecrtFeesSubmitScreen extends StatefulWidget {
 class _ArmyRecrtFeesSubmitScreenState extends State<ArmyRecrtFeesSubmitScreen> {
   final ArmyRecrtWidgetService _widgetService = ArmyRecrtWidgetService();
 
-  final TextEditingController _pinController = new TextEditingController(
-    text: '',
-  );
+  final TextEditingController _pinController = TextEditingController(text: '');
 
   @override
   void initState() {
@@ -42,7 +39,7 @@ class _ArmyRecrtFeesSubmitScreenState extends State<ArmyRecrtFeesSubmitScreen> {
 
     return SafeArea(
       child: GetBuilder<ArmyRecrtFeesController>(
-        builder: (_controller) => Scaffold(
+        builder: (controller) => Scaffold(
           appBar: CustomAppBar(title: "recruitment".tr),
           body: SingleChildScrollView(
             physics: BouncingScrollPhysics(),
@@ -65,19 +62,19 @@ class _ArmyRecrtFeesSubmitScreenState extends State<ArmyRecrtFeesSubmitScreen> {
                   ),
                   SpaceVerticalMedium(),
                   CardWrap(
-                    boxConstraints: new BoxConstraints(minHeight: 63.0),
+                    boxConstraints: BoxConstraints(minHeight: 63.0),
                     cardWidth: double.maxFinite,
                     color: COLOR_INPUT_TEXT_BACKGROUND,
                     child: Padding(
                       padding: const EdgeInsets.all(15.0),
                       child: _widgetService.getTransactionSummary(
-                        controller: _controller,
+                        controller: controller,
                       ),
                     ),
                   ),
                   SpaceVerticalMedium(),
                   ..._widgetService.getTransactionInfoCells(
-                    controller: _controller,
+                    controller: controller,
                   ),
                   SpaceVerticalMedium(),
                   Center(child: Text("enter_your_pin_correctly".tr)),
@@ -93,9 +90,9 @@ class _ArmyRecrtFeesSubmitScreenState extends State<ArmyRecrtFeesSubmitScreen> {
                       borderRadius: BorderRadius.circular(5),
                       fieldHeight: SizeConfig.screenHeight! * 0.07,
                       fieldWidth: (SizeConfig.screenWidth! - (40 + 120)) / 4,
-                      activeColor: Colors.grey.withOpacity(.5),
+                      activeColor: Colors.grey.withValues(alpha: .5),
                       selectedColor: PrimaryColor,
-                      inactiveColor: Colors.grey.withOpacity(.5),
+                      inactiveColor: Colors.grey.withValues(alpha: .5),
                       inactiveFillColor: Colors.white,
                       activeFillColor: Colors.white,
                       selectedFillColor: Colors.white,
@@ -107,12 +104,12 @@ class _ArmyRecrtFeesSubmitScreenState extends State<ArmyRecrtFeesSubmitScreen> {
                     boxShadows: [ShadowMedium],
                     onCompleted: (v) {
                       print("Pin Input Completed");
-                      _controller.isPinValid.value = true;
-                      _controller.update();
+                      controller.isPinValid.value = true;
+                      controller.update();
                     },
                     onChanged: (value) {
                       print("Pin Input Changed: $value");
-                      _controller.isPinValid.value = false;
+                      controller.isPinValid.value = false;
                     },
                     beforeTextPaste: (text) => false,
                   ),
@@ -135,11 +132,11 @@ class _ArmyRecrtFeesSubmitScreenState extends State<ArmyRecrtFeesSubmitScreen> {
                       borderRadius: BorderRadius.all(Radius.circular(100)),
                     ),
                     child: ConfirmationSlider(
-                      disabled: !_controller.isPinValid.value,
+                      disabled: !controller.isPinValid.value,
                       text: 'slide_to_pay'.tr,
                       backgroundColorEnd: Colors.green,
                       onConfirmation: () =>
-                          _controller.payBill(pin: _pinController.text),
+                          controller.payBill(pin: _pinController.text),
                     ),
                   ),
             ),

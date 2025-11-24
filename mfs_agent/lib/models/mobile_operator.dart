@@ -14,11 +14,11 @@ class MobileOperator {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['key'] = this.key;
-    data['value'] = this.imagePath;
-    data['isSelected'] = this.isSelected;
-    data['name'] = this.name;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['key'] = key;
+    data['value'] = imagePath;
+    data['isSelected'] = isSelected;
+    data['name'] = name;
     return data;
   }
 }

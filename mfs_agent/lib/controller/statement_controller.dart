@@ -47,8 +47,7 @@ class StatementController extends GetxController implements GetxService {
 
   bool _isLoading = false;
   bool get isLoading => _isLoading;
-  set isLoading(bool val) =>
-      this._isLoading = val != _isLoading ? val : _isLoading;
+  set isLoading(bool val) => _isLoading = val != _isLoading ? val : _isLoading;
 
   Future<void> getStatement() async {
     isLoading = true;
@@ -58,7 +57,7 @@ class StatementController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       statements = List<StatementModel>.from(
         response.body['statement'].map(
-          ((item) => new StatementModel.fromJson(item)),
+          ((item) => StatementModel.fromJson(item)),
         ),
       );
 
@@ -76,9 +75,9 @@ class StatementController extends GetxController implements GetxService {
           ),
         );
 
-        receiptConfigList.forEach((element) {
+        for (var element in receiptConfigList) {
           serviceCodesForDropdown.add(element.code!);
-        });
+        }
         addServiceCodes();
       }
     }
@@ -121,23 +120,23 @@ class StatementController extends GetxController implements GetxService {
   void addServiceCodes() {
     // Get Receipt Config Data Model
     serviceCodesForDropdown.addAll(implementedPDFStatement);
-    ReceiptService.servicesList.forEach((element) {
+    for (var element in ReceiptService.servicesList) {
       element.forEach((key, value) {
         print("Key: $key, Value: $value");
         serviceCodesForDropdown.add(value);
       });
-    });
+    }
 
     serviceCodesForDropdown.sort((a, b) => a.compareTo(b));
   }
 
   /// Add a temporary statement for testing purpose
   void addTempStatement() {
-    StatementModel _tempStatement = new StatementModel.fromJson({
+    StatementModel tempStatement = StatementModel.fromJson({
       "transactionType": "DESPR",
       "amount": 1000.00,
       "transactionDate": "2024-03-15T12:00:00.000Z",
-      "txCode": "DESPRPX5KE7XURK",
+      "txCode": "xxxxx",
       "senderNumber": 01711111111,
       "receiverNumber": 01711111111,
       "senderName": "Sender Name",
@@ -145,7 +144,7 @@ class StatementController extends GetxController implements GetxService {
       "actionType": "DEBIT",
     });
 
-    statements.insert(0, _tempStatement);
+    statements.insert(0, tempStatement);
   }
 
   /// This method is used to check if transaction type is
@@ -165,40 +164,40 @@ class StatementController extends GetxController implements GetxService {
   }
 
   /// Generate REBPR PDF
-  generateREBPrepaidPdf(REBPrepaidReceiptModel model) async {
-    pw.Widget pdfcontent = REBPrepaidReceiptPDF(model);
+  Future<void> generateREBPrepaidPdf(REBPrepaidReceiptModel model) async {
+    pw.Widget pdfContent = REBPrepaidReceiptPDF(model);
     Map statementDetails = {"code": "REBPR"};
-    generateReceiptPdf(pdfcontent, statementDetails);
+    generateReceiptPdf(pdfContent, statementDetails);
   }
 
   /// Generate REB Postpaid PDF
-  generateREBPostpaidPdf(REBPostpaidReceiptModel model) async {
-    pw.Widget pdfcontent = REBPostpaidReceiptPDF(model);
+  Future<void> generateREBPostpaidPdf(REBPostpaidReceiptModel model) async {
+    pw.Widget pdfContent = REBPostpaidReceiptPDF(model);
     Map statementDetails = {"code": "Palli Bidyut Postpaid"};
-    generateReceiptPdf(pdfcontent, statementDetails);
+    generateReceiptPdf(pdfContent, statementDetails);
   }
 
   /// Generate Statement PDF
-  generateStatementPdf(
+  Future<void> generateStatementPdf(
     StatementReceiptDataModel model,
     Map statementDetails,
   ) async {
-    pw.Widget pdfcontent = StatementReceiptPDF(model);
-    generateReceiptPdf(pdfcontent, statementDetails);
+    pw.Widget pdfContent = StatementReceiptPDF(model);
+    generateReceiptPdf(pdfContent, statementDetails);
   }
 
   /// Generate DPDC Postpaid PDF
   Future<void> generateDPDCPostpaidPdf(DPDCPostPaidReceiptModel model) async {
-    pw.Widget pdfcontent = DPDCPostpaidReceiptPDF(model);
+    pw.Widget pdfContent = DPDCPostpaidReceiptPDF(model);
     Map statementDetails = {"code": "DPDCPO"};
-    generateReceiptPdf(pdfcontent, statementDetails);
+    generateReceiptPdf(pdfContent, statementDetails);
   }
 
   /// Generate BPDBPR PDF
-  generateBPDBPRPdf(BPDBPRReceiptModel model) async {
-    pw.Widget pdfcontent = BPDBPRReceiptPDF(model);
+  Future<void> generateBPDBPRPdf(BPDBPRReceiptModel model) async {
+    pw.Widget pdfContent = BPDBPRReceiptPDF(model);
     Map statementDetails = {"logo": model.logo};
-    generateReceiptPdf(pdfcontent, statementDetails);
+    generateReceiptPdf(pdfContent, statementDetails);
   }
 
   /// Get BPDBPR Receipt
@@ -220,7 +219,7 @@ class StatementController extends GetxController implements GetxService {
       Get.back(closeOverlays: true);
       String errorMessage =
           response.body?['message'] ?? "something_went_wrong".tr;
-      getErrorDialog(this, '$errorMessage');
+      getErrorDialog(this, errorMessage);
     }
     _isLoading = false;
     update();
@@ -306,10 +305,10 @@ class StatementController extends GetxController implements GetxService {
   }
 
   /// Generate DPDC Prepaid PDF
-  generateDPDCPrepaidPdf(DPDCPrePaidReceiptModel model) async {
-    pw.Widget pdfcontent = DPDCPrepaidReceiptPDF(model);
+  Future<void> generateDPDCPrepaidPdf(DPDCPrePaidReceiptModel model) async {
+    pw.Widget pdfContent = DPDCPrepaidReceiptPDF(model);
     Map statementDetails = {"code": "DPDCPR"};
-    generateReceiptPdf(pdfcontent, statementDetails);
+    generateReceiptPdf(pdfContent, statementDetails);
   }
 
   /// Get REB Postpaid Receipt
@@ -416,7 +415,7 @@ class StatementController extends GetxController implements GetxService {
                   child: Center(child: CircularProgressIndicator()),
                 ),
                 SpaceVerticalMedium(),
-                Text("${'$message'.tr}"),
+                Text(message.tr),
                 SpaceVerticalMedium(),
               ],
             )),
@@ -441,56 +440,46 @@ class StatementController extends GetxController implements GetxService {
           isDismissible: false,
           padding: EdgeInsets.only(top: 10),
           child: Container(
-            child: Container(
-              constraints: BoxConstraints(
-                minHeight: 100,
-                minWidth: double.infinity,
-              ),
-              child: Container(
-                // color: Colors.red,
-                child: Column(
-                  children: [
-                    Container(
-                      // color: Colors.pink,
-                      child: SvgPicture.asset(
-                        ImageConstants.TRNS_ALERT,
-                        height: 125,
-                        fit: BoxFit.fitHeight,
-                      ),
-                    ),
-                    SpaceVerticalMedium(),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Text(errorText, textAlign: TextAlign.center),
-                    ),
-                    SpaceVerticalMedium(),
-                    GestureDetector(
-                      onTap: () {
-                        Get.back();
-                        resetThisPage();
-                        // controller.update();
-                      },
-                      child: CardWrap(
-                        cardWidth: double.maxFinite,
-                        cardHeight: 51,
-                        color: ErrorColor,
-                        child: Container(
-                          child: Center(
-                            child: Text(
-                              "please_try_again".tr,
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: Dimensions.FONT_SIZE_LARGE,
-                                color: BtnTextColor,
-                              ),
-                            ),
-                          ),
+            constraints: BoxConstraints(
+              minHeight: 100,
+              minWidth: double.infinity,
+            ),
+            child: Column(
+              children: [
+                SvgPicture.asset(
+                  ImageConstants.TRNS_ALERT,
+                  height: 125,
+                  fit: BoxFit.fitHeight,
+                ),
+                SpaceVerticalMedium(),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Text(errorText, textAlign: TextAlign.center),
+                ),
+                SpaceVerticalMedium(),
+                GestureDetector(
+                  onTap: () {
+                    Get.back();
+                    resetThisPage();
+                    // controller.update();
+                  },
+                  child: CardWrap(
+                    cardWidth: double.maxFinite,
+                    cardHeight: 51,
+                    color: ErrorColor,
+                    child: Center(
+                      child: Text(
+                        "please_try_again".tr,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: Dimensions.FONT_SIZE_LARGE,
+                          color: BtnTextColor,
                         ),
                       ),
                     ),
-                  ],
+                  ),
                 ),
-              ),
+              ],
             ),
           ),
         ),

@@ -10,11 +10,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class TechnicalErrorScreen extends StatelessWidget {
-  String? message;
-  String? buttonTitle;
-  String? fromPage;
+  final String? message;
+  final String? buttonTitle;
+  final String? fromPage;
 
-  TechnicalErrorScreen({
+  const TechnicalErrorScreen({
+    super.key,
     required this.message,
     required this.buttonTitle,
     required this.fromPage,
@@ -30,13 +31,14 @@ class TechnicalErrorScreen extends StatelessWidget {
           children: [
             Padding(
               padding: EdgeInsets.only(
-                  bottom: SizeConfig.screenHeight! * FooterTextPadding),
+                bottom: SizeConfig.screenHeight! * FooterTextPadding,
+              ),
               child: FooterButton(
                 title: buttonTitle,
                 onPress: () {
-                  if (fromPage == AppConstants.FROM_REG_FIRST_STEP)
+                  if (fromPage == AppConstants.FROM_REG_FIRST_STEP) {
                     Get.offNamed(RouteHelper.getPinInputForRegRoute());
-                  else if (fromPage == AppConstants.FROM_REG_SECOND_STEP) {
+                  } else if (fromPage == AppConstants.FROM_REG_SECOND_STEP) {
                     Get.offNamedUntil(
                       RouteHelper.getRegNidCameraRoute(
                         AppConstants.REG_IMAGE_TYPE_NID_FRONT,
@@ -52,11 +54,10 @@ class TechnicalErrorScreen extends StatelessWidget {
                       ),
                     );
                   } else if (fromPage == AppConstants.CUST_REG_PHOTO_STEP) {
-                    Get.offNamed(
-                      RouteHelper.getCustomerRegPhotoCameraRoute(),
-                    );
-                  } else
+                    Get.offNamed(RouteHelper.getCustomerRegPhotoCameraRoute());
+                  } else {
                     Get.back();
+                  }
                 },
               ),
             ),
@@ -81,9 +82,7 @@ class TechnicalErrorScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    SizedBox(
-                      height: 60,
-                    ),
+                    SizedBox(height: 60),
                     IconButton(
                       //splashRadius: 50,
                       iconSize: 300,
@@ -97,21 +96,13 @@ class TechnicalErrorScreen extends StatelessWidget {
                       disabledColor: ErrorColor,
                       onPressed: () {},
                     ),
-                    // CustomIconButton(
-                    //   icon: Icons.error_outline_outlined,
-                    //   alignment: Alignment.bottomCenter,
-                    //   color: ErrorColor,
-                    //   size: 400,
-                    // ),
-                    SizedBox(
-                      height: 60,
-                    ),
+                    SizedBox(height: 60),
                     TitleText(
                       text: message,
                       fontSize: 18,
                       textAlign: TextAlign.center,
                       //fontWeight: FontWeight.bold,
-                    )
+                    ),
                   ],
                 ),
               ),

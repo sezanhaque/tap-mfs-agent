@@ -40,46 +40,67 @@ Future<Map<String, Map<String, String>>> init() async {
   // Core
   final sharedPreferences = await SharedPreferences.getInstance();
   Get.lazyPut(() => sharedPreferences);
-  Get.lazyPut(() => ApiClient(
-      appBaseUrl: AppConstants.BASE_URL, sharedPreferences: Get.find()));
+  Get.lazyPut(
+    () => ApiClient(
+      appBaseUrl: AppConstants.BASE_URL,
+      sharedPreferences: Get.find(),
+    ),
+  );
 
   // Repository
   Get.lazyPut(
-      () => SplashRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
-  Get.lazyPut(() =>
-      UserStatusRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
+    () => SplashRepo(sharedPreferences: Get.find(), apiClient: Get.find()),
+  );
   Get.lazyPut(
-      () => SignInRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
-  Get.lazyPut(() =>
-      RegistrationRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
+    () => UserStatusRepo(sharedPreferences: Get.find(), apiClient: Get.find()),
+  );
   Get.lazyPut(
-      () => HomeRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
+    () => SignInRepo(sharedPreferences: Get.find(), apiClient: Get.find()),
+  );
+  Get.lazyPut(
+    () =>
+        RegistrationRepo(sharedPreferences: Get.find(), apiClient: Get.find()),
+  );
+  Get.lazyPut(
+    () => HomeRepo(sharedPreferences: Get.find(), apiClient: Get.find()),
+  );
 
   Get.lazyPut(() => LanguageRepo());
   Get.lazyPut(
-      () => AuthRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
-  Get.lazyPut(() =>
-      NotificationRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
+    () => AuthRepo(apiClient: Get.find(), sharedPreferences: Get.find()),
+  );
   Get.lazyPut(
-      () => OrderRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
+    () =>
+        NotificationRepo(apiClient: Get.find(), sharedPreferences: Get.find()),
+  );
   Get.lazyPut(
-      () => TrnsRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
-  Get.lazyPut(() =>
-      StatementRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
+    () => OrderRepo(apiClient: Get.find(), sharedPreferences: Get.find()),
+  );
+  Get.lazyPut(
+    () => TrnsRepo(sharedPreferences: Get.find(), apiClient: Get.find()),
+  );
+  Get.lazyPut(
+    () => StatementRepo(sharedPreferences: Get.find(), apiClient: Get.find()),
+  );
 
   Get.lazyPut(
-      () => MenuRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
-  Get.lazyPut(() => CustomerOnboardingRepo(
-      sharedPreferences: Get.find(), apiClient: Get.find()));
+    () => MenuRepo(sharedPreferences: Get.find(), apiClient: Get.find()),
+  );
+  Get.lazyPut(
+    () => CustomerOnboardingRepo(
+      sharedPreferences: Get.find(),
+      apiClient: Get.find(),
+    ),
+  );
 
   // Controller
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
   Get.lazyPut(() => SplashController(splashRepo: Get.find()));
   Get.lazyPut(() => UserStatusController(userStatusRepo: Get.find()));
-  Get.lazyPut(() => SignInController(
-        signInRepo: Get.find(),
-        sharedPreferences: Get.find(),
-      ));
+  Get.lazyPut(
+    () =>
+        SignInController(signInRepo: Get.find(), sharedPreferences: Get.find()),
+  );
   Get.lazyPut(() => RegistrationController(regRepo: Get.find()));
   Get.lazyPut(() => HomeController(homeRepo: Get.find()));
 
@@ -87,20 +108,25 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => AuthController(authRepo: Get.find()));
   Get.lazyPut(() => NotificationController(notificationRepo: Get.find()));
   Get.lazyPut(() => OrderController(orderRepo: Get.find()));
-  Get.lazyPut(() =>
-      TrnsController(sharedPreferences: Get.find(), trnsRepo: Get.find()));
+  Get.lazyPut(
+    () => TrnsController(sharedPreferences: Get.find(), trnsRepo: Get.find()),
+  );
   Get.lazyPut(() => StatementController(statementRepo: Get.find()));
 
-  Get.lazyPut(() => PinChangeController(
-        sharedPreferences: Get.find(),
-        menuRepo: Get.find(),
-      ));
+  Get.lazyPut(
+    () => PinChangeController(
+      sharedPreferences: Get.find(),
+      menuRepo: Get.find(),
+    ),
+  );
   Get.lazyPut(() => AboutController(sharedPreferences: Get.find()));
   Get.lazyPut(() => TapLimitController(sharedPreferences: Get.find()));
-  Get.lazyPut(() => CustomerOnboardingController(
-        repository: Get.find(),
-        sharedPreferences: Get.find(),
-      ));
+  Get.lazyPut(
+    () => CustomerOnboardingController(
+      repository: Get.find(),
+      sharedPreferences: Get.find(),
+    ),
+  );
 
   // Get.lazyPut(() =>
   //     TokenHistoryRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
@@ -108,18 +134,19 @@ Future<Map<String, Map<String, String>>> init() async {
   //     tokenHistoryRepo: Get.find(), sharedPreferences: Get.find()));
 
   // Retrieving localized data
-  Map<String, Map<String, String>> _languages = Map();
+  Map<String, Map<String, String>> languages = {};
 
   for (LanguageModel languageModel in AppConstants.languages) {
-    String jsonStringValues = await rootBundle
-        .loadString('assets/language/${languageModel.languageCode}.json');
-    Map<String, dynamic> _mappedJson = json.decode(jsonStringValues);
-    Map<String, String> _json = Map();
-    _mappedJson.forEach((key, value) {
-      _json[key] = value.toString();
+    String jsonStringValues = await rootBundle.loadString(
+      'assets/language/${languageModel.languageCode}.json',
+    );
+    Map<String, dynamic> mappedJson = jsonDecode(jsonStringValues);
+    Map<String, String> json = {};
+    mappedJson.forEach((key, value) {
+      json[key] = value.toString();
     });
-    _languages['${languageModel.languageCode}_${languageModel.countryCode}'] =
-        _json;
+    languages['${languageModel.languageCode}_${languageModel.countryCode}'] =
+        json;
   }
-  return _languages;
+  return languages;
 }

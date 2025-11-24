@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class Notifications extends StatelessWidget {
-  const Notifications({Key? key}) : super(key: key);
+  const Notifications({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -16,55 +16,43 @@ class Notifications extends StatelessWidget {
     return SafeArea(
       child: Scaffold(
         body: SingleChildScrollView(
-          child: Container(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: EdgeInsets.only(
-                    left: AppLeftPadding,
-                    right: AppRightPadding,
-                    top: 20,
-                  ),
-                  child: Row(
-                    children: [
-                      CustomIconButton(
-                        icon: Icons.arrow_back,
-                        color: PrimaryColor,
-                        onPressed: () {
-                          Get.back();
-                        },
-                      ),
-                      TitleText(
-                        text: 'notification'.tr,
-                        fontSize: 20,
-                        color: SubTextColor,
-                      ),
-                    ],
-                  ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: EdgeInsets.only(
+                  left: AppLeftPadding,
+                  right: AppRightPadding,
+                  top: 20,
                 ),
-                Container(
-                  height: .2,
-                  color: SubTextColor,
+                child: Row(
+                  children: [
+                    CustomIconButton(
+                      icon: Icons.arrow_back,
+                      color: PrimaryColor,
+                      onPressed: () {
+                        Get.back();
+                      },
+                    ),
+                    TitleText(
+                      text: 'notification'.tr,
+                      fontSize: 20,
+                      color: SubTextColor,
+                    ),
+                  ],
                 ),
-                SizedBox(
-                  height: 30,
-                ),
-                Column(
-                  children: List.generate(10, (index) {
-                    return Column(
-                      children: [
-                        NotificationUnit(),
-                        SizedBox(
-                          height: 20,
-                        )
-                      ],
-                    );
-                  }),
-                ),
-              ],
-            ),
+              ),
+              Container(height: .2, color: SubTextColor),
+              SizedBox(height: 30),
+              Column(
+                children: List.generate(10, (index) {
+                  return Column(
+                    children: [NotificationUnit(), SizedBox(height: 20)],
+                  );
+                }),
+              ),
+            ],
           ),
         ),
       ),
@@ -73,9 +61,7 @@ class Notifications extends StatelessWidget {
 }
 
 class NotificationUnit extends StatelessWidget {
-  const NotificationUnit({
-    Key? key,
-  }) : super(key: key);
+  const NotificationUnit({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -97,13 +83,12 @@ class NotificationUnit extends StatelessWidget {
                   color: BtnDisableColor,
                   shape: BoxShape.circle,
                   image: DecorationImage(
-                      image: AssetImage(ImageConstants.customer_reg),
-                      fit: BoxFit.scaleDown),
+                    image: AssetImage(ImageConstants.customer_reg),
+                    fit: BoxFit.scaleDown,
+                  ),
                 ),
               ),
-              SizedBox(
-                width: 30,
-              ),
+              SizedBox(width: 30),
               Expanded(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
@@ -115,19 +100,14 @@ class NotificationUnit extends StatelessWidget {
                       fontWeight: FontWeight.w500,
                       //fontHeight: 1,
                     ),
-                    SizedBox(
-                      height: 5,
-                    ),
+                    SizedBox(height: 5),
                     TitleText(
-                      text:
-                          'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod….',
+                      text: 'Lorem ipsum dolor sit….',
                       fontSize: 16,
                       fontHeight: 1,
                       color: Color(0xFF3C3C3C),
                     ),
-                    SizedBox(
-                      height: 5,
-                    ),
+                    SizedBox(height: 5),
                     Row(
                       children: [
                         TitleText(
@@ -136,34 +116,18 @@ class NotificationUnit extends StatelessWidget {
                           fontHeight: 1,
                           color: SubTextColor,
                         ),
-                        SizedBox(
-                          width: 5,
-                        ),
-                        Icon(
-                          Icons.circle,
-                          color: SubTextColor,
-                          size: 6,
-                        ),
-                        SizedBox(
-                          width: 5,
-                        ),
+                        SizedBox(width: 5),
+                        Icon(Icons.circle, color: SubTextColor, size: 6),
+                        SizedBox(width: 5),
                         TitleText(
                           text: '3:12 pm',
                           fontSize: 12,
                           fontHeight: 1,
                           color: SubTextColor,
                         ),
-                        SizedBox(
-                          width: 5,
-                        ),
-                        Icon(
-                          Icons.circle,
-                          color: SubTextColor,
-                          size: 6,
-                        ),
-                        SizedBox(
-                          width: 5,
-                        ),
+                        SizedBox(width: 5),
+                        Icon(Icons.circle, color: SubTextColor, size: 6),
+                        SizedBox(width: 5),
                         TitleText(
                           text: 'by System',
                           fontSize: 12,
@@ -172,19 +136,14 @@ class NotificationUnit extends StatelessWidget {
                         ),
                       ],
                     ),
-                    SizedBox(
-                      height: 15,
-                    ),
+                    SizedBox(height: 15),
                   ],
                 ),
               ),
             ],
           ),
         ),
-        Container(
-          height: .2,
-          color: SubTextColor,
-        ),
+        Container(height: .2, color: SubTextColor),
       ],
     );
   }

@@ -22,20 +22,22 @@ class InstitutePreviewPaymentModel {
     billAmount = json["billAmount"].toString();
     payload = json["payload"] == null
         ? []
-        : List<Payload>.from(json["payload"].map((x) {
-            Payload payload = Payload.fromJson(x);
-            if (payload.key == "hasCustomAmount" && payload.value == "true") {
-              isCustomAmount = true;
-            }
-            return payload;
-          }));
+        : List<Payload>.from(
+            json["payload"].map((x) {
+              Payload payload = Payload.fromJson(x);
+              if (payload.key == "hasCustomAmount" && payload.value == "true") {
+                isCustomAmount = true;
+              }
+              return payload;
+            }),
+          );
   }
 
   Map<String, dynamic> toJson() => {
-        "response": response?.toJson(),
-        "billAmount": billAmount,
-        "payload": payload?.map((x) => x.toJson()).toList(),
-      };
+    "response": response?.toJson(),
+    "billAmount": billAmount,
+    "payload": payload?.map((x) => x.toJson()).toList(),
+  };
 
   /// Function to get Response message.
   String getResponseMessage() {
@@ -66,9 +68,9 @@ class PreviewResponse {
   }
 
   Map<String, dynamic> toJson() => {
-        "responseCode": responseCode,
-        "responseType": responseType,
-        "responseMessage": responseMessage,
-        "transactionId": transactionId,
-      };
+    "responseCode": responseCode,
+    "responseType": responseType,
+    "responseMessage": responseMessage,
+    "transactionId": transactionId,
+  };
 }

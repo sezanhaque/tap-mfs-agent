@@ -3,7 +3,7 @@
 import 'dart:io';
 
 import 'package:agentapp/data/model/response/bpdb_prepaid_receipt_model.dart';
-import 'package:agentapp/data/model/response/deviceInfo.dart';
+import 'package:agentapp/data/model/response/device_info.dart';
 import 'package:agentapp/data/model/response/dpdc_postpaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/dpdc_prepaid_receipt_model.dart';
 import 'package:agentapp/data/model/response/reb_postpaid_receipt_model.dart';

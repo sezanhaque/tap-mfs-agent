@@ -54,7 +54,7 @@ class ConfirmationSlider extends StatefulWidget {
   final bool disabled;
 
   const ConfirmationSlider({
-    Key? key,
+    super.key,
     this.height = 70,
     this.width = 300,
     this.backgroundColor = Colors.white,
@@ -98,7 +98,7 @@ class ConfirmationSliderState extends State<ConfirmationSlider> {
     }
   }
 
-  void updatePosition(details) {
+  void updatePosition(dynamic details) {
     if (details is DragEndDetails) {
       setState(() {
         _duration = 600;
@@ -116,7 +116,7 @@ class ConfirmationSliderState extends State<ConfirmationSlider> {
     }
   }
 
-  void sliderReleased(details) {
+  void sliderReleased(dynamic details) {
     if (_position > widget.width - widget.height) {
       widget.onConfirmation();
     }
@@ -140,8 +140,9 @@ class ConfirmationSliderState extends State<ConfirmationSlider> {
   Color calculateBackground() {
     if (widget.backgroundColorEnd != null) {
       return Color.alphaBlend(
-          PrimaryColor.withOpacity(1 - getProgressPercentage()),
-          widget.backgroundColor);
+        PrimaryColor.withValues(alpha: 1 - getProgressPercentage()),
+        widget.backgroundColor,
+      );
     } else {
       return widget.backgroundColor;
     }
@@ -163,8 +164,10 @@ class ConfirmationSliderState extends State<ConfirmationSlider> {
 
     TextStyle? style;
     if (widget.textStyle == null) {
-      style =
-          TextStyle(color: PrimaryColor, fontSize: Dimensions.FONT_SIZE_LARGE);
+      style = TextStyle(
+        color: PrimaryColor,
+        fontSize: Dimensions.FONT_SIZE_LARGE,
+      );
     } else {
       style = widget.textStyle;
     }
@@ -176,7 +179,8 @@ class ConfirmationSliderState extends State<ConfirmationSlider> {
       width: widget.width,
       padding: EdgeInsets.all(5),
       decoration: BoxDecoration(
-        borderRadius: widget.backgroundShape ??
+        borderRadius:
+            widget.backgroundShape ??
             BorderRadius.all(Radius.circular(widget.height)),
         color: widget.backgroundColor,
         boxShadow: <BoxShadow>[shadow!],
@@ -202,13 +206,9 @@ class ConfirmationSliderState extends State<ConfirmationSlider> {
               duration: Duration(milliseconds: _duration),
               curve: Curves.ease,
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    PrimaryColor,
-                    Colors.white,
-                  ],
-                ),
-                borderRadius: widget.backgroundShape ??
+                gradient: LinearGradient(colors: [PrimaryColor, Colors.white]),
+                borderRadius:
+                    widget.backgroundShape ??
                     BorderRadius.only(
                       topLeft: Radius.circular(widget.height),
                       bottomLeft: Radius.circular(widget.height),
@@ -230,7 +230,8 @@ class ConfirmationSliderState extends State<ConfirmationSlider> {
                     height: widget.height - 10,
                     width: widget.height - 10,
                     decoration: BoxDecoration(
-                      borderRadius: widget.foregroundShape ??
+                      borderRadius:
+                          widget.foregroundShape ??
                           BorderRadius.all(Radius.circular(widget.height / 2)),
                       color: SubTextColor,
                       // widget.foregroundColor,
@@ -238,7 +239,10 @@ class ConfirmationSliderState extends State<ConfirmationSlider> {
                     child: Icon(
                       Icons.chevron_right,
                       color: Color.lerp(
-                          Colors.white, PrimaryColor, getProgressPercentage()),
+                        Colors.white,
+                        PrimaryColor,
+                        getProgressPercentage(),
+                      ),
                       size: 35,
                     ),
                   )
@@ -258,16 +262,21 @@ class ConfirmationSliderState extends State<ConfirmationSlider> {
                       height: widget.height - 10,
                       width: widget.height - 10,
                       decoration: BoxDecoration(
-                        borderRadius: widget.foregroundShape ??
+                        borderRadius:
+                            widget.foregroundShape ??
                             BorderRadius.all(
-                                Radius.circular(widget.height / 2)),
+                              Radius.circular(widget.height / 2),
+                            ),
                         color: calculateBackground(),
                         // widget.foregroundColor,
                       ),
                       child: Icon(
                         Icons.chevron_right,
-                        color: Color.lerp(Colors.white, PrimaryColor,
-                            getProgressPercentage()),
+                        color: Color.lerp(
+                          Colors.white,
+                          PrimaryColor,
+                          getProgressPercentage(),
+                        ),
                         size: 35,
                       ),
                     ),

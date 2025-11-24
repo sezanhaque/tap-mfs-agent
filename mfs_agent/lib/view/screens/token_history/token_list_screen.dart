@@ -13,21 +13,17 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 class TokenListScreen extends StatefulWidget {
-  const TokenListScreen({Key? key}) : super(key: key);
+  const TokenListScreen({super.key});
 
   @override
-  _TokenListScreenState createState() => _TokenListScreenState();
+  TokenListScreenState createState() => TokenListScreenState();
 }
 
-class _TokenListScreenState extends State<TokenListScreen> {
+class TokenListScreenState extends State<TokenListScreen> {
   final TokenHistoryController _controller = Get.find<TokenHistoryController>();
 
   void onTileTap(String token) {
-    Clipboard.setData(
-      ClipboardData(
-        text: token,
-      ),
-    );
+    Clipboard.setData(ClipboardData(text: token));
     if (!Get.isSnackbarOpen) {
       showSnackBar(
         message: 'token_copied'.tr,
@@ -58,9 +54,7 @@ class _TokenListScreenState extends State<TokenListScreen> {
                 scrollDirection: Axis.horizontal,
                 child: Text(
                   "last_four_tokens".tr,
-                  style: TextStyle(
-                    fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                  ),
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
                 ),
               ),
               SpaceVerticalSmall(),
@@ -82,12 +76,11 @@ class _TokenListScreenState extends State<TokenListScreen> {
                         _controller.tokenRechargeList[index];
 
                     return InteractiveTileButton(
-                      onTap: () => onTileTap(
-                        tokenRechargeModel.token ?? "",
-                      ),
+                      onTap: () => onTileTap(tokenRechargeModel.token ?? ""),
                       child: RechargeTileWidget(
-                          controller: _controller,
-                          tokenRechargeModel: tokenRechargeModel),
+                        controller: _controller,
+                        tokenRechargeModel: tokenRechargeModel,
+                      ),
                     );
                   },
                 ),

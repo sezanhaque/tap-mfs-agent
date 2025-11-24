@@ -66,7 +66,7 @@ Widget serviceHeaderInfo(
   return Row(
     children: [
       Text(
-        titleName.tr + ': ',
+        '${titleName.tr}D: ',
         style: TextStyle(
             fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
       ),

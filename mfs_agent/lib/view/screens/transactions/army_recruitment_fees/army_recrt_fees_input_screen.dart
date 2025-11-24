@@ -18,15 +18,14 @@ import '../../../commonComponents/transaction_common_widgets.dart';
 import '../trns_helper.dart';
 
 class ArmyRecrtFeesInputScreen extends StatefulWidget {
-  ArmyRecrtFeesInputScreen({Key? key}) : super(key: key);
+  const ArmyRecrtFeesInputScreen({super.key});
 
   @override
-  _ArmyRecrtFeesInputScreenState createState() =>
-      _ArmyRecrtFeesInputScreenState();
+  ArmyRecrtFeesInputScreenState createState() =>
+      ArmyRecrtFeesInputScreenState();
 }
 
-class _ArmyRecrtFeesInputScreenState extends State<ArmyRecrtFeesInputScreen> {
-
+class ArmyRecrtFeesInputScreenState extends State<ArmyRecrtFeesInputScreen> {
   @override
   void initState() {
     super.initState();
@@ -40,10 +39,8 @@ class _ArmyRecrtFeesInputScreenState extends State<ArmyRecrtFeesInputScreen> {
 
     return SafeArea(
       child: GetBuilder<ArmyRecrtFeesController>(
-        builder: (_controller) => Scaffold(
-          appBar: CustomAppBar(
-            title: 'recruitment'.tr,
-          ),
+        builder: (controller) => Scaffold(
+          appBar: CustomAppBar(title: 'recruitment'.tr),
           body: Padding(
             padding: EdgeInsets.only(
               left: AppLeftPadding,
@@ -57,27 +54,28 @@ class _ArmyRecrtFeesInputScreenState extends State<ArmyRecrtFeesInputScreen> {
                 children: [
                   serviceTitleBarUnderline(
                     title:
-                        _controller.selectedArmyRecrtFees.circularName ?? 'N/A',
-                    logo: _controller.selectedArmyRecrtFees.logo ?? '',
+                        controller.selectedArmyRecrtFees.circularName ?? 'N/A',
+                    logo: controller.selectedArmyRecrtFees.logo ?? '',
                   ),
                   SpaceVerticalMedium(),
                   SingleChildScrollView(
                     physics: BouncingScrollPhysics(),
                     child: FormBuilder(
-                      key: _controller.formKey,
+                      key: controller.formKey,
                       autovalidateMode: AutovalidateMode.onUserInteraction,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // Application Code Input
                           ShadowedTextField(
-                            formKey: _controller.formKey,
-                            isError: _controller.checkFieldHasError(
-                                formControlName: "applicationCode"),
+                            formKey: controller.formKey,
+                            isError: controller.checkFieldHasError(
+                              formControlName: "applicationCode",
+                            ),
                             hintText: "application_code".tr,
                             formControlName: "applicationCode",
-                            ctrl: _controller.applicationCodeController,
-                            focusNode: _controller.applicationCodeFocusNode,
+                            ctrl: controller.applicationCodeController,
+                            focusNode: controller.applicationCodeFocusNode,
                             keyboardType: TextInputType.text,
                             inputFormatters: [
                               FilteringTextInputFormatter.allow(
@@ -86,70 +84,76 @@ class _ArmyRecrtFeesInputScreenState extends State<ArmyRecrtFeesInputScreen> {
                             ],
                             validator: FormBuilderValidators.compose([
                               FormBuilderValidators.required(
-                                  errorText: "required".tr),
+                                errorText: "required".tr,
+                              ),
                               FormBuilderValidators.match(
                                 RegExp(r'[a-zA-Z0-9]'),
                                 errorText: "invalid_application_code".tr,
                               ),
                             ]),
                             onChange: (value) =>
-                                _controller.onApplicationCodeChange(value),
+                                controller.onApplicationCodeChange(value),
                           ),
                           SpaceVerticalMedium(),
 
                           // Bill User Type Selection
                           LayoutBuilder(
-                            builder: (BuildContext lcontext,
-                                    BoxConstraints lconstraints) =>
-                                Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: BillUserType.values
-                                        .map((e) => ShadowedRadioButton(
-                                              width: ((lconstraints.maxWidth) /
-                                                      2) -
-                                                  12.5,
-                                              leadingImagePath: e.index == 0
-                                                  ? ImageConstants.USER
-                                                  : ImageConstants.USERS,
-                                              text:
-                                                  "${e.toString().split('.')[1]}"
-                                                      .tr,
-                                              value: e.index,
-                                              groupValue: _controller
-                                                  .selectedBillUserType,
-                                              onChange: (value) => _controller
-                                                  .updateSelectedBillUserType(
-                                                      value),
-                                            ))
-                                        .toList()),
+                            builder:
+                                (
+                                  BuildContext lcontext,
+                                  BoxConstraints lconstraints,
+                                ) => Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: BillUserType.values
+                                      .map(
+                                        (e) => ShadowedRadioButton(
+                                          width:
+                                              ((lconstraints.maxWidth) / 2) -
+                                              12.5,
+                                          leadingImagePath: e.index == 0
+                                              ? ImageConstants.USER
+                                              : ImageConstants.USERS,
+                                          text: e.toString().split('.')[1].tr,
+                                          value: e.index,
+                                          groupValue:
+                                              controller.selectedBillUserType,
+                                          onChange: (value) => controller
+                                              .updateSelectedBillUserType(
+                                                value,
+                                              ),
+                                        ),
+                                      )
+                                      .toList(),
+                                ),
                           ),
                           SpaceVerticalMedium(),
-                          _controller.selectedBillUserType ==
+                          controller.selectedBillUserType ==
                                   BillUserType.Other.index
                               ? ShadowedTextField(
                                   hintText: "notification_number".tr,
                                   formControlName: "notificationNumber",
-                                  ctrl:
-                                      _controller.notificationNumberController,
+                                  ctrl: controller.notificationNumberController,
                                   focusNode:
-                                      _controller.notificationNumberFocusNode,
+                                      controller.notificationNumberFocusNode,
                                   maxLength: 11,
                                   keyboardType: TextInputType.number,
                                   inputFormatters: [
                                     FilteringTextInputFormatter.allow(
-                                        RegExp(r'[0-9]')),
+                                      RegExp(r'[0-9]'),
+                                    ),
                                   ],
                                   validator: (value) {
-                                    if (value == null || value.trim() == "")
+                                    if (value == null || value.trim() == "") {
                                       return "required".tr;
-                                    else if (!AppConstants.BD_PHONE_REGEX
-                                        .hasMatch(value ?? ""))
+                                    } else if (!AppConstants.BD_PHONE_REGEX
+                                        .hasMatch(value ?? "")) {
                                       return "invalid_phone_message".tr;
-                                    else
+                                    } else {
                                       return null;
+                                    }
                                   },
-                                  onChange: (value) => _controller
+                                  onChange: (value) => controller
                                       .onNotificationNumberChange(value),
                                 )
                               : SizedBox.shrink(),
@@ -167,17 +171,15 @@ class _ArmyRecrtFeesInputScreenState extends State<ArmyRecrtFeesInputScreen> {
                 padding: EdgeInsets.only(
                   bottom: SizeConfig.screenHeight! * FooterTextPadding,
                 ),
-                child: Obx(
-                  () {
-                    return _controller.isButtonLoading.value
-                        ? Center(child: CircularProgressIndicator())
-                        : FooterButton(
-                            title: "next_step".tr,
-                            onPress: _controller.onInputScreenNextTap,
-                          );
-                  },
-                ),
-              )
+                child: Obx(() {
+                  return controller.isButtonLoading.value
+                      ? Center(child: CircularProgressIndicator())
+                      : FooterButton(
+                          title: "next_step".tr,
+                          onPress: controller.onInputScreenNextTap,
+                        );
+                }),
+              ),
             ],
           ),
         ),

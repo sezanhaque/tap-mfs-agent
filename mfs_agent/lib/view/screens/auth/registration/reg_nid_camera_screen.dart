@@ -18,16 +18,16 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class RegNidCameraScreen extends StatefulWidget {
-  RegNidCameraScreen({Key? key, this.imageType}) : super(key: key);
-
   final String? imageType;
-  List<CameraDescription>? cameras;
+
+  const RegNidCameraScreen({super.key, this.imageType});
 
   @override
-  _RegNidCameraScreenState createState() => _RegNidCameraScreenState();
+  RegNidCameraScreenState createState() => RegNidCameraScreenState();
 }
 
-class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
+class RegNidCameraScreenState extends State<RegNidCameraScreen> {
+  List<CameraDescription>? cameras;
   CameraController? _controller;
   Future<void>? _initializeControllerFuture;
   late final PermissionStatus _cameraPermissionStatus;
@@ -43,7 +43,7 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
 
     if (_cameraPermissionStatus.isGranted) {
       _controller = CameraController(
-        widget.cameras![cameraIndex],
+        cameras![cameraIndex],
         ResolutionPreset.veryHigh,
         enableAudio: false,
       );
@@ -53,51 +53,57 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
         Get.find<RegistrationController>().isCameraInProcess.value = false;
       });
     } else if (_cameraPermissionStatus.isDenied) {
-      getCameraDisclosure(onAccept: () async {
-        await Permission.camera.request().then((PermissionStatus status) {
-          if (status.isGranted) {
-            Get.back();
-            _controller = CameraController(
-              widget.cameras![cameraIndex],
-              ResolutionPreset.veryHigh,
-              enableAudio: false,
-            );
+      getCameraDisclosure(
+        onAccept: () async {
+          await Permission.camera.request().then((PermissionStatus status) {
+            if (status.isGranted) {
+              Get.back();
+              _controller = CameraController(
+                cameras![cameraIndex],
+                ResolutionPreset.veryHigh,
+                enableAudio: false,
+              );
 
-            _initializeControllerFuture = _controller!.initialize();
-            setState(() {
-              Get.find<RegistrationController>().isCameraInProcess.value =
-                  false;
-            });
-          } else if (status.isDenied) {
-            Get.back(closeOverlays: true);
-            showSnackBar(
+              _initializeControllerFuture = _controller!.initialize();
+              setState(() {
+                Get.find<RegistrationController>().isCameraInProcess.value =
+                    false;
+              });
+            } else if (status.isDenied) {
+              Get.back(closeOverlays: true);
+              showSnackBar(
                 message: "camera_permission_denied".tr,
                 type: SnackbarType.Failed.index,
-                position: SnackPosition.TOP);
-          } else if (status.isPermanentlyDenied) {
-            Get.back(closeOverlays: true);
-            showSnackBar(
+                position: SnackPosition.TOP,
+              );
+            } else if (status.isPermanentlyDenied) {
+              Get.back(closeOverlays: true);
+              showSnackBar(
                 message: "camera_permission_permanently_denied".tr,
                 type: SnackbarType.Failed.index,
-                position: SnackPosition.TOP);
-          }
-        });
-      }, onDecline: () {
-        Get.back(closeOverlays: true);
-      });
+                position: SnackPosition.TOP,
+              );
+            }
+          });
+        },
+        onDecline: () {
+          Get.back(closeOverlays: true);
+        },
+      );
     } else if (_cameraPermissionStatus.isPermanentlyDenied) {
       Get.back();
 
       showSnackBar(
-          message: "camera_permission_permanently_denied".tr,
-          type: SnackbarType.Failed.index,
-          position: SnackPosition.TOP);
+        message: "camera_permission_permanently_denied".tr,
+        type: SnackbarType.Failed.index,
+        position: SnackPosition.TOP,
+      );
     }
   }
 
   @override
   void initState() {
-    widget.cameras = Get.find<RegistrationController>().cameras;
+    cameras = Get.find<RegistrationController>().cameras;
     initializeCamera(selectedCamera);
     super.initState();
   }
@@ -125,7 +131,7 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
               child: Stack(
                 alignment: FractionalOffset.center,
                 children: [
-                  new Positioned.fill(
+                  Positioned.fill(
                     child: FutureBuilder<void>(
                       future: _initializeControllerFuture,
                       builder: (context, snapshot) {
@@ -137,15 +143,16 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
                         } else {
                           // Otherwise, display a loading indicator.
                           return const Center(
-                              child: CircularProgressIndicator());
+                            child: CircularProgressIndicator(),
+                          );
                         }
                       },
                     ),
                   ),
-                  new IgnorePointer(
-                    child: new ClipPath(
-                      clipper: new InvertedCircleClipper(),
-                      child: new Container(
+                  IgnorePointer(
+                    child: ClipPath(
+                      clipper: InvertedCircleClipper(),
+                      child: Container(
                         color:
                             Colors.black, // new Color.fromRGBO(0, 0, 0, 0.5),
                       ),
@@ -181,9 +188,7 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
                           color: Colors.transparent,
                           child: Column(
                             children: [
-                              SizedBox(
-                                height: SizeConfig.screenWidth! * 0.2,
-                              ),
+                              SizedBox(height: SizeConfig.screenWidth! * 0.2),
                               Container(
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(6),
@@ -195,7 +200,8 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
                                 ),
                                 child: RichText(
                                   text: TextSpan(
-                                    text: widget.imageType ==
+                                    text:
+                                        widget.imageType ==
                                             AppConstants
                                                 .REG_IMAGE_TYPE_NID_FRONT
                                         ? 'Step 1: Take a photo of the\n'
@@ -203,29 +209,28 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
                                     style: RichTextNormaStyle,
                                     children: [
                                       TextSpan(
-                                          text: widget.imageType ==
-                                                  AppConstants
-                                                      .REG_IMAGE_TYPE_NID_FRONT
-                                              ? 'front portion '
-                                              : 'back portion ',
-                                          style: RichTextBoldStyle),
+                                        text:
+                                            widget.imageType ==
+                                                AppConstants
+                                                    .REG_IMAGE_TYPE_NID_FRONT
+                                            ? 'front portion '
+                                            : 'back portion ',
+                                        style: RichTextBoldStyle,
+                                      ),
                                       TextSpan(
-                                          text: 'of your NID card ',
-                                          style: RichTextNormaStyle),
+                                        text: 'of your NID card ',
+                                        style: RichTextNormaStyle,
+                                      ),
                                     ],
                                   ),
                                 ),
                               ),
-                              SizedBox(
-                                height: 30,
-                              ),
+                              SizedBox(height: 30),
                               TitleText(
                                 text: 'tap_to_focus'.tr,
                                 color: Colors.white,
                               ),
-                              SizedBox(
-                                height: SizeConfig.screenWidth! * 0.7,
-                              ),
+                              SizedBox(height: SizeConfig.screenWidth! * 0.7),
                               TitleText(
                                 text: 'camera_nid_instruction'.tr,
                                 color: Colors.white,
@@ -253,14 +258,15 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
                                 () => regController.isCameraInProcess.value
                                     ? CircularProgressIndicator()
                                     : GestureDetector(
-                                        onTap: () async {
-                                          captureImage(regController);
-                                        },
+                                        onTap: () async =>
+                                            await captureImage(regController),
                                         child: Container(
-                                          height:
-                                              getProportionateScreenHeight(70),
-                                          width:
-                                              getProportionateScreenHeight(70),
+                                          height: getProportionateScreenHeight(
+                                            70,
+                                          ),
+                                          width: getProportionateScreenHeight(
+                                            70,
+                                          ),
                                           padding: EdgeInsets.all(1.5),
                                           decoration: BoxDecoration(
                                             color: Colors.red,
@@ -274,9 +280,7 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
                                         ),
                                       ),
                               ),
-                              SizedBox(
-                                height: 10,
-                              ),
+                              SizedBox(height: 10),
                               TitleText(
                                 text: 'tap_to_take_photo'.tr,
                                 color: Colors.white,
@@ -296,9 +300,9 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
     );
   }
 
-  captureImage(RegistrationController regController) {
+  Future<void> captureImage(RegistrationController regController) async {
     regController.isCameraInProcess.value = true;
-    _controller!.takePicture().then((file) async {
+    await _controller!.takePicture().then((file) async {
       //we need height and width of the image, that is why we convert it to a
       // image object from file
       final bytes = await File(file.path).readAsBytes();
@@ -310,18 +314,27 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
       int originX = ImageUtil.getOriginX(_initialOriginX, capturedImage.height);
       int originY = ImageUtil.getOriginY(_initialOriginY, capturedImage.width);
       int newWidth = ImageUtil.getNewWidth(_initialWidth, capturedImage.height);
-      int newHeight =
-          ImageUtil.getNewHeight(_initialHeight, capturedImage.width);
+      int newHeight = ImageUtil.getNewHeight(
+        _initialHeight,
+        capturedImage.width,
+      );
 
-      if (originX + newWidth > capturedImage.height)
+      if (originX + newWidth > capturedImage.height) {
         newWidth = capturedImage.height - originX;
+      }
 
-      if (originY + newHeight > capturedImage.width)
+      if (originY + newHeight > capturedImage.width) {
         newHeight = capturedImage.width - originY;
+      }
 
       // Crop the image using the image package
-      img.Image croppedImage = img.copyCrop(capturedImage,
-          y: originY, x: originX, width: newWidth, height: newHeight);
+      img.Image croppedImage = img.copyCrop(
+        capturedImage,
+        y: originY,
+        x: originX,
+        width: newWidth,
+        height: newHeight,
+      );
 
       // Convert the cropped image back to bytes
       final croppedBytes = img.encodeJpg(croppedImage);
@@ -329,13 +342,15 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
       // Save the cropped image to a temporary file
       final tempDir = await getTemporaryDirectory();
       final croppedFile = File(
-          '${tempDir.path}/cropped_image_${DateTime.now().millisecondsSinceEpoch}.jpg');
+        '${tempDir.path}/cropped_image_${DateTime.now().millisecondsSinceEpoch}.jpg',
+      );
       await croppedFile.writeAsBytes(croppedBytes);
 
-      if (widget.imageType == AppConstants.REG_IMAGE_TYPE_NID_FRONT)
+      if (widget.imageType == AppConstants.REG_IMAGE_TYPE_NID_FRONT) {
         regController.nidFrontImageFile = croppedFile;
-      else if (widget.imageType == AppConstants.REG_IMAGE_TYPE_NID_BACK)
+      } else if (widget.imageType == AppConstants.REG_IMAGE_TYPE_NID_BACK) {
         regController.nidBackImageFile = croppedFile;
+      }
 
       regController.isCameraInProcess.value = false;
       Get.offNamed(RouteHelper.getRegImagePreviewRoute(widget.imageType));
@@ -350,13 +365,14 @@ class _RegNidCameraScreenState extends State<RegNidCameraScreen> {
 class InvertedCircleClipper extends CustomClipper<Path> {
   @override
   Path getClip(Size size) {
-    return new Path()
+    return Path()
       // ..addOval(new Rect.fromCircle(
       //     center: new Offset(size.width / 2, size.height / 2),
       //     radius: size.width * 0.45))
-      ..addRect(new Rect.fromLTWH(
-          50, 250, size.width - 100, (size.width - 100) * 0.7))
-      ..addRect(new Rect.fromLTWH(0.0, 0.0, size.width, size.height))
+      ..addRect(
+        Rect.fromLTWH(50, 250, size.width - 100, (size.width - 100) * 0.7),
+      )
+      ..addRect(Rect.fromLTWH(0.0, 0.0, size.width, size.height))
       ..fillType = PathFillType.evenOdd;
   }
 

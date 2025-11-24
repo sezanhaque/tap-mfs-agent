@@ -12,8 +12,10 @@ class ReceiptDetailsController extends GetxController {
   final ReceiptDetailsRepo receiptDetailsRepo;
   final SharedPreferences sharedPreferences;
 
-  ReceiptDetailsController(
-      {required this.receiptDetailsRepo, required this.sharedPreferences});
+  ReceiptDetailsController({
+    required this.receiptDetailsRepo,
+    required this.sharedPreferences,
+  });
 
   // Get the instance of the controller from anywhere in the app.
   static ReceiptDetailsController get instance => Get.find();
@@ -21,36 +23,34 @@ class ReceiptDetailsController extends GetxController {
   var isLoading = false.obs;
   ReceiptDetailsResponseDataModel? receiptDetailsResponseDataModel;
 
-  @override
-  void onInit() {
-    super.onInit();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
   /// Get Receipt Data.
-  Future<void> getReceiptData(
-      {required String transactionId, required String transactionType}) async {
+  Future<void> getReceiptData({
+    required String transactionId,
+    required String transactionType,
+  }) async {
     try {
       isLoading(true);
       Response response = await receiptDetailsRepo.getReceiptData(
-          transactionId: transactionId, transactionType: transactionType);
+        transactionId: transactionId,
+        transactionType: transactionType,
+      );
 
       if (response.statusCode == 200) {
         receiptDetailsResponseDataModel =
-            new ReceiptDetailsResponseDataModel.fromJson(response.body);
+            ReceiptDetailsResponseDataModel.fromJson(response.body);
 
         if (receiptDetailsResponseDataModel?.responseType == "ERROR" ||
             receiptDetailsResponseDataModel?.responseCode == "501") {
           showErrorDialogMessage(
-              message: "data_not_found".tr, isDismissible: false);
+            message: "data_not_found".tr,
+            isDismissible: false,
+          );
         }
       } else {
         showErrorDialogMessage(
-            message: getResponseMessage(response), isDismissible: false);
+          message: getResponseMessage(response),
+          isDismissible: false,
+        );
       }
     } catch (e) {
       showErrorDialogMessage(isDismissible: false);
@@ -60,32 +60,40 @@ class ReceiptDetailsController extends GetxController {
   }
 
   /// Show error dialog message
-  void showErrorDialogMessage(
-      {String? message,
-      bool isError = true,
-      bool isDismissible = true,
-      Function? footerWidgetOnTap,
-      Function? onClose}) {
+  void showErrorDialogMessage({
+    String? message,
+    bool isError = true,
+    bool isDismissible = true,
+    Function? footerWidgetOnTap,
+    Function? onClose,
+  }) {
     showMessageDialog(
-        isError: isError,
-        isDismissible: isDismissible,
-        onClose: onClose ??
-            () {
-              Get.back();
-              Get.back();
-            },
-        bodyContent: Text(message ?? 'something_went_wrong'.tr,
-            textAlign: TextAlign.center),
-        footerContent: Text(
-          'back'.tr,
-          style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+      isError: isError,
+      isDismissible: isDismissible,
+      onClose:
+          onClose ??
+          () {
+            Get.back();
+            Get.back();
+          },
+      bodyContent: Text(
+        message ?? 'something_went_wrong'.tr,
+        textAlign: TextAlign.center,
+      ),
+      footerContent: Text(
+        'back'.tr,
+        style: TextStyle(
+          fontSize: Dimensions.FONT_SIZE_LARGE,
+          color: BtnTextColor,
         ),
-        footerBgColor: ErrorColor,
-        footerWidgetOnTap: footerWidgetOnTap ??
-            () {
-              Get.back();
-              Get.back();
-            });
+      ),
+      footerBgColor: ErrorColor,
+      footerWidgetOnTap:
+          footerWidgetOnTap ??
+          () {
+            Get.back();
+            Get.back();
+          },
+    );
   }
 }

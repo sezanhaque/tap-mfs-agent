@@ -21,7 +21,7 @@ import 'package:get/get.dart';
 ///
 /// The user can tap on the amount tag to input the amount manually.
 class UbInputAmountsScreen extends StatefulWidget {
-  const UbInputAmountsScreen({Key? key}) : super(key: key);
+  const UbInputAmountsScreen({super.key});
 
   @override
   State<UbInputAmountsScreen> createState() => _UbInputAmountsScreenState();
@@ -39,7 +39,7 @@ class _UbInputAmountsScreenState extends State<UbInputAmountsScreen>
     _inputAmounts = _controller.utilityBill.inputAmounts;
   }
 
-  final FocusNode _inputAmountFocusNode = new FocusNode();
+  final FocusNode _inputAmountFocusNode = FocusNode();
 
   @override
   Widget build(BuildContext context) {
@@ -47,9 +47,9 @@ class _UbInputAmountsScreenState extends State<UbInputAmountsScreen>
 
     return SafeArea(
       child: GetBuilder<UtilityBillController>(
-        builder: (_controller) {
+        builder: (controller) {
           return Scaffold(
-            appBar: CustomAppBar(title: _controller.utilityBill.appBarTitle),
+            appBar: CustomAppBar(title: controller.utilityBill.appBarTitle),
             body: Padding(
               padding: EdgeInsets.only(
                 left: AppLeftPadding,
@@ -58,9 +58,9 @@ class _UbInputAmountsScreenState extends State<UbInputAmountsScreen>
               ),
               child: Obx(
                 () {
-                  if (_controller.isLoading.value)
+                  if (controller.isLoading.value) {
                     return Center(child: CircularProgressIndicator());
-                  else
+                  } else {
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -72,9 +72,9 @@ class _UbInputAmountsScreenState extends State<UbInputAmountsScreen>
                             child: Column(
                               children: [
                                 getHeaderInfo(
-                                    title: _controller
+                                    title: controller
                                         .selectedUtilityCompany.billerName,
-                                    imageUrl: _controller
+                                    imageUrl: controller
                                         .selectedUtilityCompany.logo),
                                 SpaceVerticalMedium(),
                                 GestureDetector(
@@ -122,7 +122,7 @@ class _UbInputAmountsScreenState extends State<UbInputAmountsScreen>
                                                               .allow(RegExp(
                                                                   r'[0-9]')),
                                                         ],
-                                                        controller: _controller
+                                                        controller: controller
                                                             .inputAmountController,
                                                         style: TextStyle(
                                                             fontSize: Dimensions
@@ -131,7 +131,7 @@ class _UbInputAmountsScreenState extends State<UbInputAmountsScreen>
                                                             TextInputType
                                                                 .number,
                                                         decoration:
-                                                            new InputDecoration(
+                                                            InputDecoration(
                                                           counterText: "",
                                                           prefixIconConstraints:
                                                               BoxConstraints(
@@ -157,8 +157,7 @@ class _UbInputAmountsScreenState extends State<UbInputAmountsScreen>
                                                   ),
                                                 ],
                                               ),
-                                              Text("current_balance".tr +
-                                                  ": ৳${_controller.walletBalance.value}")
+                                              Text("${"current_balance".tr}: ৳${controller.walletBalance.value}")
                                             ],
                                           ),
                                         ),
@@ -182,16 +181,16 @@ class _UbInputAmountsScreenState extends State<UbInputAmountsScreen>
                                                             SpaceHorizontalMedium(),
                                                             GestureDetector(
                                                               onTap: () {
-                                                                _controller
+                                                                controller
                                                                     .inputAmountController
                                                                     .text = _inputAmounts[
                                                                         index]
                                                                     .toString();
-                                                                _controller
+                                                                controller
                                                                     .update();
                                                                 _utilityBillService
                                                                     .shiftCursorToLeft(
-                                                                        _controller
+                                                                        controller
                                                                             .inputAmountController);
                                                               },
                                                               child: AmountTag(
@@ -214,6 +213,7 @@ class _UbInputAmountsScreenState extends State<UbInputAmountsScreen>
                         ))
                       ],
                     );
+                  }
                 },
               ),
             ),
@@ -223,16 +223,17 @@ class _UbInputAmountsScreenState extends State<UbInputAmountsScreen>
                   padding: EdgeInsets.only(
                       bottom: SizeConfig.screenHeight! * FooterTextPadding),
                   child: Obx(() {
-                    if (_controller.isButtonLoading.value)
+                    if (controller.isButtonLoading.value) {
                       return Center(child: CircularProgressIndicator());
-                    else
+                    } else {
                       return FooterButton(
-                        title: _controller
+                        title: controller
                             .utilityBill.inputAmountsFooterButtonText,
-                        onPress: _controller.isButtonLoading.value
+                        onPress: controller.isButtonLoading.value
                             ? null
-                            : () => _controller.sufficientBalanceCheck(),
+                            : () => controller.sufficientBalanceCheck(),
                       );
+                    }
                   }),
                 )
               ],

@@ -12,74 +12,61 @@ class QrCodeScreen extends StatelessWidget {
   final String? businessName;
   final String? phoneNumber;
 
-  const QrCodeScreen(this.businessName, this.phoneNumber, {Key? key})
-      : super(key: key);
+  const QrCodeScreen(this.businessName, this.phoneNumber, {super.key});
 
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     return SafeArea(
       child: Scaffold(
-        body: Container(
-          child: Padding(
-            padding: EdgeInsets.only(
-              left: AppLeftPadding,
-              right: AppRightPadding,
-              top: 20,
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CustomIconButton(
-                  icon: Icons.arrow_back,
-                  color: PrimaryColor,
-                  onPressed: () {
-                    Get.back();
-                  },
-                ),
-                SizedBox(
-                  height: 30,
-                ),
-                Center(
-                  child: Container(
-                    height: getProportionateScreenHeight(40),
-                    width: getProportionateScreenHeight(40),
-                    decoration: BoxDecoration(
-                      image: DecorationImage(
-                        image: AssetImage(ImageConstants.shop),
-                        fit: BoxFit.contain,
-                      ),
+        body: Padding(
+          padding: EdgeInsets.only(
+            left: AppLeftPadding,
+            right: AppRightPadding,
+            top: 20,
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CustomIconButton(
+                icon: Icons.arrow_back,
+                color: PrimaryColor,
+                onPressed: () {
+                  Get.back();
+                },
+              ),
+              SizedBox(height: 30),
+              Center(
+                child: Container(
+                  height: getProportionateScreenHeight(40),
+                  width: getProportionateScreenHeight(40),
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      image: AssetImage(ImageConstants.shop),
+                      fit: BoxFit.contain,
                     ),
                   ),
                 ),
-                SizedBox(
-                  height: 30,
+              ),
+              SizedBox(height: 30),
+              Center(child: TitleText(text: businessName, fontSize: 22)),
+              Center(
+                child: TitleText(
+                  text: phoneNumber,
+                  fontSize: 16,
+                  color: SubTextColor,
                 ),
-                Center(
-                  child: TitleText(
-                    text: businessName,
-                    fontSize: 22,
-                  ),
-                ),
-                Center(
-                  child: TitleText(
-                    text: phoneNumber,
-                    fontSize: 16,
-                    color: SubTextColor,
-                  ),
-                ),
-                SizedBox(
-                  height: 60,
-                ),
-                Center(
-                    child: QrImageView(
+              ),
+              SizedBox(height: 60),
+              Center(
+                child: QrImageView(
                   data: phoneNumber!,
                   version: QrVersions.auto,
                   size: getProportionateScreenHeight(250),
-                )),
-              ],
-            ),
+                ),
+              ),
+            ],
           ),
         ),
       ),

@@ -27,6 +27,8 @@ import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class TrnsPayInfoInputScreen extends StatelessWidget {
+  const TrnsPayInfoInputScreen({super.key});
+
   List<Widget> nidHeaderInfo() => [
     Text(
       "nid_fees".tr,
@@ -36,13 +38,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       ImageConstants.nidSvg,
       height: 23,
       fit: BoxFit.fitHeight,
-      color: PrimaryColor,
+      colorFilter: ColorFilter.mode(PrimaryColor, BlendMode.srcIn),
     ),
   ];
 
   List<Widget> companyHeaderInfo(TrnsController controller) => [
     Text(
-      "to".tr + ': ',
+      '${"to".tr}: ',
       style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
     ),
     SpaceHorizontalMedium(),
@@ -53,13 +55,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       ),
     ),
     SpaceHorizontalMedium(),
-    Container(
-      child: Image.network(
-        controller.selectedCompany!.iconSource!,
-        height: 40,
-        width: 40,
-        fit: BoxFit.contain,
-      ),
+    Image.network(
+      controller.selectedCompany!.iconSource!,
+      height: 40,
+      width: 40,
+      fit: BoxFit.contain,
     ),
   ];
 
@@ -98,26 +98,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         ),
       ),
     ),
-
-    // Text(
-    //   "to".tr + ': ',
-    //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-    // ),
-    // SpaceHorizontalMedium(),
-    // Expanded(
-    //   child: Text(
-    //     controller.selectedCompany.description,
-    //     style: TextStyle(color: SubTextColor),
-    //   ),
-    // ),
-    // SpaceHorizontalMedium(),
-    // Container(
-    //   child: Image.network(controller.selectedCompany.iconSource,
-    //       height: 40, width: 40, fit: BoxFit.contain),
-    // ),
   ];
 
-  Widget getHeaderInfo(controller) {
+  Widget getHeaderInfo(TrnsController controller) {
     List<Widget> contents = [];
     if ((int.parse(Get.parameters['trnsType']!) == TrnsType.NIDFees.index)) {
       contents = nidHeaderInfo();
@@ -185,10 +168,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         isError: controller.checkFieldHasError('nidNumber'),
         formControlName: 'nidNumber',
         validator: (value) {
-          if (value == null || value.trim() == "")
+          if (value == null || value.trim() == "") {
             return "required".tr;
-          else
+          } else {
             return null;
+          }
         },
         onChange: (val) {
           if (controller.formKey.currentState!.fields['nidNumber']!.hasError) {
@@ -204,9 +188,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       ),
       SpaceVerticalMedium(),
       ShadowedDropDownField(
-        value: controller.selectedCorrectionType == null
-            ? null
-            : controller.selectedCorrectionType!.id.toString(),
+        value: controller.selectedCorrectionType?.id.toString(),
         validator: FormBuilderValidators.required(errorText: "required".tr),
         onChange: (val) {
           controller.updateCorrectionType(int.parse(val));
@@ -250,7 +232,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   leadingImagePath: e.index == 0
                       ? ImageConstants.USER
                       : ImageConstants.USERS,
-                  text: "${e.toString().split('.')[1]}".tr,
+                  text: e.toString().split('.')[1].tr,
                   value: e.index,
                   groupValue: controller.selectedBillUserType,
                   onChange: (value) {
@@ -286,12 +268,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                 }
               },
               validator: (value) {
-                if (value == null || value.trim() == "")
+                if (value == null || value.trim() == "") {
                   return "required".tr;
-                else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                } else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value)) {
                   return "invalid_phone_message".tr;
-                else
+                } else {
                   return null;
+                }
               },
               ctrl: controller.recipientPhoneNumberController,
               hintText: "notification_number".tr,
@@ -300,7 +283,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
     ],
   );
 
-  formFieldOnChange(String value, String formControlName) {
+  void formFieldOnChange(String value, String formControlName) {
     TrnsController controller = Get.find<TrnsController>();
     if (controller.formKey.currentState!.fields[formControlName]!.hasError) {
       controller.formKey.currentState!.fields[formControlName]!.reset();
@@ -321,11 +304,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         isError: controller.checkFieldHasError('notificationNumber'),
         formControlName: 'notificationNumber',
         maxLength: 11,
-        inputFormatters: [
-          FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
-          // FilteringTextInputFormatter.allow(
-          //     RegExp(r'(^(\+8801|8801|01|008801))[1|3-9]{1}(\d){8}')),
-        ],
+        inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9]'))],
         onChange: (val) {
           controller.recipientPhoneNumberController.value = TextEditingValue(
             text: val,
@@ -349,14 +328,15 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             return "required".tr;
           } else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value)) {
             return "invalid_phone_message".tr;
-          } else
+          } else {
             return null;
+          }
         },
         ctrl: controller.recipientPhoneNumberController,
         hintText: "customer_mobile_number".tr,
       ),
 
-      /// TODO: Resume QR code scanner for cash in transactions when QR Code feature is available for customer.
+      /// ! Resume QR code scanner for cash in transactions when QR Code feature is available for customer.
       // SpaceVerticalExtraLarge(),
       // Center(
       //   child: Text(
@@ -482,10 +462,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         isError: controller.checkFieldHasError('recipientId'),
         formControlName: 'recipientId',
         validator: (value) {
-          if (value == null || value.trim() == "")
+          if (value == null || value.trim() == "") {
             return "required".tr;
-          else
+          } else {
             return null;
+          }
         },
         ctrl: controller.customerNumberController,
         hintText: "student_id".tr,
@@ -501,7 +482,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   leadingImagePath: e.index == 0
                       ? ImageConstants.USER
                       : ImageConstants.USERS,
-                  text: "${e.toString().split('.')[1]}".tr,
+                  text: e.toString().split('.')[1].tr,
                   value: e.index,
                   groupValue: controller.selectedBillUserType,
                   onChange: (value) {
@@ -543,12 +524,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                 }
               },
               validator: (value) {
-                if (value == null || value.trim() == "")
+                if (value == null || value.trim() == "") {
                   return "required".tr;
-                else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                } else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value)) {
                   return "invalid_phone_message".tr;
-                else
+                } else {
                   return null;
+                }
               },
               ctrl: controller.recipientPhoneNumberController,
               hintText: "notification_number".tr,
@@ -584,10 +566,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           }
         },
         validator: (value) {
-          if (value == null || value.trim() == "")
+          if (value == null || value.trim() == "") {
             return "required".tr;
-          else
+          } else {
             return null;
+          }
         },
         ctrl: controller.policyNumberController,
         hintText: "policy_number".tr,
@@ -605,7 +588,6 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     controller.selectedPolicyType = (val);
                   },
                   formControlName: 'policyType',
-                  // value: regController.regOtherInfo.shopType,
                   list: List<DropdownMenuItem<String>>.from(
                     AppConstants.MAPolicyTypes.map(
                       (item) => DropdownMenuItem<String>(
@@ -634,7 +616,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   leadingImagePath: e.index == 0
                       ? ImageConstants.USER
                       : ImageConstants.USERS,
-                  text: "${e.toString().split('.')[1]}".tr,
+                  text: e.toString().split('.')[1].tr,
                   value: e.index,
                   groupValue: controller.selectedBillUserType,
                   onChange: (value) {
@@ -676,12 +658,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                 }
               },
               validator: (value) {
-                if (value == null || value.trim() == "")
+                if (value == null || value.trim() == "") {
                   return "required".tr;
-                else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                } else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value)) {
                   return "invalid_phone_message".tr;
-                else
+                } else {
                   return null;
+                }
               },
               ctrl: controller.recipientPhoneNumberController,
               hintText: "notification_number".tr,
@@ -701,12 +684,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         keyboardType: TextInputType.number,
         formControlName: 'customerNumber',
         validator: (value) {
-          if (value == null || value.trim() == "")
+          if (value == null || value.trim() == "") {
             return "required".tr;
-          else if (value.length > 40)
+          } else if (value.length > 40) {
             return "not_greater_than".trArgs(['40']);
-          else
+          } else {
             return null;
+          }
         },
         ctrl: controller.customerNumberController,
         hintText: "customer_number".tr,
@@ -748,7 +732,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   leadingImagePath: e.index == 0
                       ? ImageConstants.USER
                       : ImageConstants.USERS,
-                  text: "${e.toString().split('.')[1]}".tr,
+                  text: e.toString().split('.')[1].tr,
                   value: e.index,
                   groupValue: controller.selectedBillUserType,
                   onChange: (value) {
@@ -790,12 +774,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                 }
               },
               validator: (value) {
-                if (value == null || value.trim() == "")
+                if (value == null || value.trim() == "") {
                   return "required".tr;
-                else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                } else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value)) {
                   return "invalid_phone_message".tr;
-                else
+                } else {
                   return null;
+                }
               },
               ctrl: controller.recipientPhoneNumberController,
               hintText: "notification_number".tr,
@@ -836,49 +821,16 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           }
         },
         validator: (value) {
-          if (value == null || value.trim() == "")
+          if (value == null || value.trim() == "") {
             return "required".tr;
-          else if (value.length > 15)
+          } else if (value.length > 15) {
             return "not_greater_than".trArgs(["15"]);
-          else
+          } else {
             return null;
+          }
         },
       ),
       SpaceVerticalMedium(),
-
-      // Account Number
-      // ShadowedTextField(
-      //   formControlName: 'mobileNumberInput',
-      //   maxLength: 11,
-      //   ctrl: controller.ekPayMobileNumberController,
-      //   hintText: 'account_number'.tr,
-      //   keyboardType: TextInputType.number,
-      //   isError: controller.checkFieldHasError('mobileNumberInput'),
-      //   inputFormatters: [
-      //     FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
-      //   ],
-      //   onChange: (value) {
-      //     controller.ekPayMobileNumberController.value = TextEditingValue(
-      //         text: value,
-      //         selection: TextSelection(
-      //             baseOffset: value.length, extentOffset: value.length));
-      //     if (controller
-      //         .formKey.currentState.fields['mobileNumberInput'].hasError) {
-      //       controller.formKey.currentState.fields['mobileNumberInput']
-      //           .reset();
-      //       controller.update();
-      //     }
-      //   },
-      //   validator: (value) {
-      //     if (value == null || value.trim() == "")
-      //       return "required".tr;
-      //     else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
-      //       return "invalid_phone_message".tr;
-      //     else
-      //       return null;
-      //   },
-      // ),
-      // SpaceVerticalMedium(),
       LayoutBuilder(
         builder: (BuildContext lcontext, BoxConstraints lconstraints) => Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -889,7 +841,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   leadingImagePath: e.index == 0
                       ? ImageConstants.USER
                       : ImageConstants.USERS,
-                  text: "${e.toString().split('.')[1]}".tr,
+                  text: e.toString().split('.')[1].tr,
                   value: e.index,
                   groupValue: controller.selectedBillUserType,
                   onChange: (value) {
@@ -934,12 +886,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                 }
               },
               validator: (value) {
-                if (value == null || value.trim() == "")
+                if (value == null || value.trim() == "") {
                   return "required".tr;
-                else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                } else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value)) {
                   return "invalid_phone_message".tr;
-                else
+                } else {
                   return null;
+                }
               },
             )
           : SizedBox.shrink(),
@@ -956,10 +909,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         keyboardType: TextInputType.text,
         formControlName: 'meterNumber',
         validator: (value) {
-          if (value == null || value.trim() == "")
+          if (value == null || value.trim() == "") {
             return "required".tr;
-          else
+          } else {
             return null;
+          }
         },
         ctrl: controller.customerNumberController,
         hintText: "account_number".tr,
@@ -975,7 +929,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   leadingImagePath: e.index == 0
                       ? ImageConstants.USER
                       : ImageConstants.USERS,
-                  text: "${e.toString().split('.')[1]}".tr,
+                  text: e.toString().split('.')[1].tr,
                   value: e.index,
                   groupValue: controller.selectedBillUserType,
                   onChange: (value) {
@@ -1017,12 +971,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                 }
               },
               validator: (value) {
-                if (value == null || value.trim() == "")
+                if (value == null || value.trim() == "") {
                   return "required".tr;
-                else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                } else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value)) {
                   return "invalid_phone_message".tr;
-                else
+                } else {
                   return null;
+                }
               },
               ctrl: controller.recipientPhoneNumberController,
               hintText: "notification_number".tr,
@@ -1041,10 +996,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         keyboardType: TextInputType.text,
         formControlName: 'meterNumber',
         validator: (value) {
-          if (value == null || value.trim() == "")
+          if (value == null || value.trim() == "") {
             return "required".tr;
-          else
+          } else {
             return null;
+          }
         },
         ctrl: controller.customerNumberController,
         hintText: "bill_number".tr,
@@ -1060,7 +1016,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   leadingImagePath: e.index == 0
                       ? ImageConstants.USER
                       : ImageConstants.USERS,
-                  text: "${e.toString().split('.')[1]}".tr,
+                  text: e.toString().split('.')[1].tr,
                   value: e.index,
                   groupValue: controller.selectedBillUserType,
                   onChange: (value) {
@@ -1102,12 +1058,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                 }
               },
               validator: (value) {
-                if (value == null || value.trim() == "")
+                if (value == null || value.trim() == "") {
                   return "required".tr;
-                else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                } else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value)) {
                   return "invalid_phone_message".tr;
-                else
+                } else {
                   return null;
+                }
               },
               ctrl: controller.recipientPhoneNumberController,
               hintText: "notification_number".tr,
@@ -1126,10 +1083,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         keyboardType: TextInputType.text,
         formControlName: 'meterNumber',
         validator: (value) {
-          if (value == null || value.trim() == "")
+          if (value == null || value.trim() == "") {
             return "required".tr;
-          else
+          } else {
             return null;
+          }
         },
         ctrl: controller.customerNumberController,
         hintText: "meter_number".tr,
@@ -1145,7 +1103,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   leadingImagePath: e.index == 0
                       ? ImageConstants.USER
                       : ImageConstants.USERS,
-                  text: "${e.toString().split('.')[1]}".tr,
+                  text: e.toString().split('.')[1].tr,
                   value: e.index,
                   groupValue: controller.selectedBillUserType,
                   onChange: (value) {
@@ -1187,12 +1145,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                 }
               },
               validator: (value) {
-                if (value == null || value.trim() == "")
+                if (value == null || value.trim() == "") {
                   return "required".tr;
-                else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                } else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value)) {
                   return "invalid_phone_message".tr;
-                else
+                } else {
                   return null;
+                }
               },
               ctrl: controller.recipientPhoneNumberController,
               hintText: "notification_number".tr,
@@ -1212,12 +1171,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         keyboardType: TextInputType.number,
         formControlName: 'customerNumber',
         validator: (value) {
-          if (value == null || value.trim() == "")
+          if (value == null || value.trim() == "") {
             return "required".tr;
-          else if (value.length > 40)
+          } else if (value.length > 40) {
             return "not_greater_than".trArgs(['40']);
-          else
+          } else {
             return null;
+          }
         },
         ctrl: controller.customerNumberController,
         hintText: "sms_account_number".tr,
@@ -1233,7 +1193,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   leadingImagePath: e.index == 0
                       ? ImageConstants.USER
                       : ImageConstants.USERS,
-                  text: "${e.toString().split('.')[1]}".tr,
+                  text: e.toString().split('.')[1].tr,
                   value: e.index,
                   groupValue: controller.selectedBillUserType,
                   onChange: (value) {
@@ -1275,12 +1235,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                 }
               },
               validator: (value) {
-                if (value == null || value.trim() == "")
+                if (value == null || value.trim() == "") {
                   return "required".tr;
-                else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                } else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value)) {
                   return "invalid_phone_message".tr;
-                else
+                } else {
                   return null;
+                }
               },
               ctrl: controller.recipientPhoneNumberController,
               hintText: "notification_number".tr,
@@ -1299,10 +1260,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         keyboardType: TextInputType.text,
         formControlName: 'meterNumber',
         validator: (value) {
-          if (value == null || value.trim() == "")
+          if (value == null || value.trim() == "") {
             return "required".tr;
-          else
+          } else {
             return null;
+          }
         },
         ctrl: controller.customerNumberController,
         hintText: "customer_number".tr,
@@ -1318,7 +1280,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   leadingImagePath: e.index == 0
                       ? ImageConstants.USER
                       : ImageConstants.USERS,
-                  text: "${e.toString().split('.')[1]}".tr,
+                  text: e.toString().split('.')[1].tr,
                   value: e.index,
                   groupValue: controller.selectedBillUserType,
                   onChange: (value) {
@@ -1360,12 +1322,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                 }
               },
               validator: (value) {
-                if (value == null || value.trim() == "")
+                if (value == null || value.trim() == "") {
                   return "required".tr;
-                else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                } else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value)) {
                   return "invalid_phone_message".tr;
-                else
+                } else {
                   return null;
+                }
               },
               ctrl: controller.recipientPhoneNumberController,
               hintText: "notification_number".tr,
@@ -1392,19 +1355,18 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           keyboardType: TextInputType.text,
           formControlName: 'meterNumber',
           validator: (value) {
-            if (value == null || value.trim() == "")
+            if (value == null || value.trim() == "") {
               return "required".tr;
-            else
+            } else {
               return null;
+            }
           },
           ctrl: controller.customerNumberController,
           hintText: "consumer_number".tr,
         ),
         SpaceVerticalMedium(),
         ShadowedDropDownField(
-          value: controller.selectedBillMonth == null
-              ? null
-              : controller.selectedBillMonth.toString(),
+          value: controller.selectedBillMonth?.toString(),
           validator: FormBuilderValidators.required(errorText: "required".tr),
           onChange: (val) {
             // controller.updateCorrectionType(int.parse(val));
@@ -1438,9 +1400,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         ),
         SpaceVerticalMedium(),
         ShadowedDropDownField(
-          value: controller.selectedBillYear == null
-              ? null
-              : controller.selectedBillYear.toString(),
+          value: controller.selectedBillYear?.toString(),
           validator: FormBuilderValidators.required(errorText: "required".tr),
           onChange: (val) {
             controller.selectedBillYear = int.parse(val);
@@ -1483,7 +1443,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     leadingImagePath: e.index == 0
                         ? ImageConstants.USER
                         : ImageConstants.USERS,
-                    text: "${e.toString().split('.')[1]}".tr,
+                    text: e.toString().split('.')[1].tr,
                     value: e.index,
                     groupValue: controller.selectedBillUserType,
                     onChange: (value) {
@@ -1528,12 +1488,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   }
                 },
                 validator: (value) {
-                  if (value == null || value.trim() == "")
+                  if (value == null || value.trim() == "") {
                     return "required".tr;
-                  else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                  } else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value)) {
                     return "invalid_phone_message".tr;
-                  else
+                  } else {
                     return null;
+                  }
                 },
                 ctrl: controller.recipientPhoneNumberController,
                 hintText: "notification_number".tr,
@@ -1584,8 +1545,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                 return "required".tr;
               } else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value)) {
                 return "invalid_phone_message".tr;
-              } else
+              } else {
                 return null;
+              }
             },
           ),
           SpaceVerticalExtraLarge(),
@@ -1657,10 +1619,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             }
           },
           validator: (value) {
-            if (value == null || value.trim() == "")
+            if (value == null || value.trim() == "") {
               return "required".tr;
-            else
+            } else {
               return null;
+            }
           },
         ),
       ]
@@ -1691,10 +1654,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             }
           },
           validator: (value) {
-            if (value == null || value.trim() == "")
+            if (value == null || value.trim() == "") {
               return "required".tr;
-            else
+            } else {
               return null;
+            }
           },
         ),
       ]
@@ -1724,10 +1688,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             }
           },
           validator: (value) {
-            if (value == null || value.trim() == "")
+            if (value == null || value.trim() == "") {
               return "required".tr;
-            else
+            } else {
               return null;
+            }
           },
         ),
       ],
@@ -1775,12 +1740,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             }
           },
           validator: (value) {
-            if (value == null || value.trim() == "")
+            if (value == null || value.trim() == "") {
               return "required".tr;
-            else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+            } else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value)) {
               return "invalid_phone_message".tr;
-            else
+            } else {
               return null;
+            }
           },
         ),
         SpaceVerticalMedium(),
@@ -1840,7 +1806,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   leadingImagePath: e.index == 0
                       ? ImageConstants.USER
                       : ImageConstants.USERS,
-                  text: "${e.toString().split('.')[1]}".tr,
+                  text: e.toString().split('.')[1].tr,
                   value: e.index,
                   groupValue: controller.selectedBillUserType,
                   onChange: (value) {
@@ -1885,12 +1851,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                 }
               },
               validator: (value) {
-                if (value == null || value.trim() == "")
+                if (value == null || value.trim() == "") {
                   return "required".tr;
-                else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                } else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value)) {
                   return "invalid_phone_message".tr;
-                else
+                } else {
                   return null;
+                }
               },
             )
           : SizedBox.shrink(),
@@ -1931,12 +1898,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           }
         },
         validator: (value) {
-          if (value == null || value.trim() == "")
+          if (value == null || value.trim() == "") {
             return "required".tr;
-          else if (value.length > 40)
+          } else if (value.length > 40) {
             return "not_greater_than".trArgs(['40']);
-          else
+          } else {
             return null;
+          }
         },
       ),
       SpaceVerticalMedium(),
@@ -1951,7 +1919,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                   leadingImagePath: e.index == 0
                       ? ImageConstants.USER
                       : ImageConstants.USERS,
-                  text: "${e.toString().split('.')[1]}".tr,
+                  text: e.toString().split('.')[1].tr,
                   value: e.index,
                   groupValue: controller.selectedBillUserType,
                   onChange: (value) {
@@ -1996,19 +1964,20 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                 }
               },
               validator: (value) {
-                if (value == null || value.trim() == "")
+                if (value == null || value.trim() == "") {
                   return "required".tr;
-                else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value))
+                } else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value)) {
                   return "invalid_phone_message".tr;
-                else
+                } else {
                   return null;
+                }
               },
             )
           : SizedBox.shrink(),
     ],
   );
 
-  Widget getFormFields(controller, context) {
+  Widget getFormFields(TrnsController controller, BuildContext context) {
     print("Context: $context");
     if ((int.parse(Get.parameters['trnsType']!) == TrnsType.NIDFees.index)) {
       return nidFormFields(controller, context);
@@ -2061,8 +2030,9 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.BPDBPR.index)) {
       return BPDBPRFormFields(controller, context);
-    } else
+    } else {
       return SizedBox.shrink();
+    }
   }
 
   void onNextTap() {
@@ -2128,7 +2098,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
               ),
             ),
             body: controller.isLoading
-                ? Container(child: Center(child: CircularProgressIndicator()))
+                ? Center(child: CircularProgressIndicator())
                 : SingleChildScrollView(
                     child: Padding(
                       padding: EdgeInsets.only(
@@ -2156,9 +2126,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
                     bottom: SizeConfig.screenHeight! * FooterTextPadding,
                   ),
                   child: controller.isNextLoading
-                      ? Container(
-                          child: Center(child: CircularProgressIndicator()),
-                        )
+                      ? Center(child: CircularProgressIndicator())
                       : FooterButton(
                           title: 'next'.tr,
                           onPress: controller.isLoading

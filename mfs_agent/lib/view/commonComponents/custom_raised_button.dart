@@ -3,14 +3,10 @@ import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:flutter/material.dart';
 
 class CustomRaisedButton extends StatelessWidget {
-  String text;
-  Function? onTap;
+  final String text;
+  final VoidCallback? onTap;
 
-  CustomRaisedButton({
-    this.text = '',
-    this.onTap,
-    Key? key,
-  }) : super(key: key);
+  const CustomRaisedButton({this.text = '', this.onTap, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -22,10 +18,12 @@ class CustomRaisedButton extends StatelessWidget {
           style: ButtonStyle(
             visualDensity: VisualDensity.compact,
             padding: WidgetStateProperty.all<EdgeInsets>(
-                EdgeInsets.symmetric(horizontal: 25)),
+              EdgeInsets.symmetric(horizontal: 25),
+            ),
             elevation: WidgetStateProperty.all<double>(1),
             foregroundColor: WidgetStateProperty.all<Color>(
-                Theme.of(context).primaryColor),
+              Theme.of(context).primaryColor,
+            ),
             backgroundColor: WidgetStateProperty.all<Color>(Colors.white),
             shape: WidgetStateProperty.all<RoundedRectangleBorder>(
               RoundedRectangleBorder(
@@ -34,7 +32,7 @@ class CustomRaisedButton extends StatelessWidget {
               ),
             ),
           ),
-          onPressed: onTap as void Function()?,
+          onPressed: onTap,
           child: TitleText(
             text: text,
             color: PrimaryColor,

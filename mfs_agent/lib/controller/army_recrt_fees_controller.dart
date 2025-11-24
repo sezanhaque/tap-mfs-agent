@@ -54,15 +54,17 @@ class ArmyRecrtFeesController extends GetxController {
 
   FeesAndChargesModel? feesAndCharges;
 
-  final TextEditingController searchController =
-      new TextEditingController(text: '');
+  final TextEditingController searchController = TextEditingController(
+    text: '',
+  );
 
-  final TextEditingController applicationCodeController =
-      new TextEditingController(text: '');
+  final TextEditingController applicationCodeController = TextEditingController(
+    text: '',
+  );
   final FocusNode applicationCodeFocusNode = FocusNode();
 
   final TextEditingController notificationNumberController =
-      new TextEditingController(text: '');
+      TextEditingController(text: '');
   final FocusNode notificationNumberFocusNode = FocusNode();
 
   ArmyRecrtGetBillDataResponseModel? billDetails;
@@ -103,8 +105,9 @@ class ArmyRecrtFeesController extends GetxController {
       armyRecrtFeesList.value = circularListModel?.data ?? [];
     } else {
       // Filter the list based on the search text
-      armyRecrtFeesList.value =
-          armyRecrtFeesList.where((ArmyRecrtCircularListDataModel item) {
+      armyRecrtFeesList.value = armyRecrtFeesList.where((
+        ArmyRecrtCircularListDataModel item,
+      ) {
         return item.circularName?.toLowerCase().contains(searchText) == true;
       }).toList();
     }
@@ -150,9 +153,12 @@ class ArmyRecrtFeesController extends GetxController {
 
   void onApplicationCodeChange(String value) {
     applicationCodeController.value = TextEditingValue(
-        text: value,
-        selection: TextSelection(
-            baseOffset: value.length, extentOffset: value.length));
+      text: value,
+      selection: TextSelection(
+        baseOffset: value.length,
+        extentOffset: value.length,
+      ),
+    );
 
     if (formKey.currentState!.fields["applicationCode"]!.hasError) {
       formKey.currentState!.fields["applicationCode"]!.validate();
@@ -168,9 +174,12 @@ class ArmyRecrtFeesController extends GetxController {
 
   void onNotificationNumberChange(String value) {
     notificationNumberController.value = TextEditingValue(
-        text: value,
-        selection: TextSelection(
-            baseOffset: value.length, extentOffset: value.length));
+      text: value,
+      selection: TextSelection(
+        baseOffset: value.length,
+        extentOffset: value.length,
+      ),
+    );
 
     if (formKey.currentState!.fields["notificationNumber"]!.hasError) {
       formKey.currentState!.fields["notificationNumber"]!.validate();
@@ -242,10 +251,12 @@ class ArmyRecrtFeesController extends GetxController {
       isButtonLoading.value = true;
 
       Response response = await armyRecrtFeesRepo.fetchFeesAndCharges(
-          transactionType: "MODC", amount: billDetails!.amountToPay!);
+        transactionType: "MODC",
+        amount: billDetails!.amountToPay!,
+      );
 
       if (response.statusCode == 200 && response.body != null) {
-        feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
+        feesAndCharges = FeesAndChargesModel.fromJson(response.body);
 
         if (feesAndCharges!.HasSufficientBalance!) {
           log("Fees and Charges fetched successfully.");
@@ -253,8 +264,9 @@ class ArmyRecrtFeesController extends GetxController {
           Get.toNamed(RouteHelper.getArmyRecruitmentFeesSubmitScreenRoute());
         } else {
           showSnackBar(
-              message: "insufficient_funds".tr,
-              type: SnackbarType.Failed.index);
+            message: "insufficient_funds".tr,
+            type: SnackbarType.Failed.index,
+          );
         }
       } else if (response.statusCode != 406 && response.statusCode != 409) {
         log("Error fetching fees and charges");
@@ -269,7 +281,7 @@ class ArmyRecrtFeesController extends GetxController {
 
   Future<void> payBill({required String pin}) async {
     try {
-      showtProcessingDialog();
+      showProcessingDialog();
 
       ArmyRecrtPayBillRequestModel requestModel = ArmyRecrtPayBillRequestModel(
         data: ArmyRecrtPayBillDataRequestModel(
@@ -307,15 +319,16 @@ class ArmyRecrtFeesController extends GetxController {
             payBillDetails = payBillResponse!.data;
 
             showSuccessDialog(
-                bodyContent: _widgetService.successDialogBodyContent(
-                  controller: this,
-                  payload: payBillResponse!,
-                  descText:
-                      "${billDetails!.circularName! + " " + 'payment_collected_successfully'.tr}",
-                ),
-                footerContent: _widgetService.successDialogFooterContent(),
-                onClose: () => backToDashboard(),
-                footerWidgetOnTap: () => backToDashboard());
+              bodyContent: _widgetService.successDialogBodyContent(
+                controller: this,
+                payload: payBillResponse!,
+                descText:
+                    "${billDetails!.circularName!} ${'payment_collected_successfully'.tr}",
+              ),
+              footerContent: _widgetService.successDialogFooterContent(),
+              onClose: () => backToDashboard(),
+              footerWidgetOnTap: () => backToDashboard(),
+            );
             break;
 
           case StatusCode.error:

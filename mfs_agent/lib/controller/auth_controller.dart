@@ -64,7 +64,7 @@ class AuthController extends GetxController implements GetxService {
       showCustomSnackBar(message, isError: false);
       isSuccess = true;
     } else {
-      _isSuccess = false;
+      isSuccess = false;
     }
     update();
     return isSuccess;
@@ -88,7 +88,7 @@ class AuthController extends GetxController implements GetxService {
       showCustomSnackBar(message, isError: false);
       isSuccess = true;
     } else {
-      _isSuccess = false;
+      isSuccess = false;
     }
     update();
     return isSuccess;

@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:math';
 
 import 'package:agentapp/controller/customer_onboarding_controller.dart';
 import 'package:agentapp/helper/app_utlis.dart';
@@ -19,18 +18,18 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class CustomerRegNidCameraScreen extends StatefulWidget {
-  CustomerRegNidCameraScreen({Key? key, this.imageType}) : super(key: key);
+  const CustomerRegNidCameraScreen({super.key, this.imageType});
 
   final String? imageType;
-  List<CameraDescription>? cameras;
 
   @override
-  _CustomerRegNidCameraScreenState createState() =>
-      _CustomerRegNidCameraScreenState();
+  CustomerRegNidCameraScreenState createState() =>
+      CustomerRegNidCameraScreenState();
 }
 
-class _CustomerRegNidCameraScreenState
+class CustomerRegNidCameraScreenState
     extends State<CustomerRegNidCameraScreen> {
+  List<CameraDescription>? cameras;
   CameraController? _controller;
   Future<void>? _initializeControllerFuture;
   late final PermissionStatus _cameraPermissionStatus;
@@ -47,7 +46,7 @@ class _CustomerRegNidCameraScreenState
 
     if (_cameraPermissionStatus.isGranted) {
       _controller = CameraController(
-        widget.cameras![cameraIndex],
+        cameras![cameraIndex],
         ResolutionPreset.veryHigh,
         enableAudio: false,
       );
@@ -64,7 +63,7 @@ class _CustomerRegNidCameraScreenState
             if (status.isGranted) {
               Get.back();
               _controller = CameraController(
-                widget.cameras![cameraIndex],
+                cameras![cameraIndex],
                 ResolutionPreset.veryHigh,
                 enableAudio: false,
               );
@@ -110,7 +109,7 @@ class _CustomerRegNidCameraScreenState
 
   @override
   void initState() {
-    widget.cameras = Get.find<CustomerOnboardingController>().cameras;
+    cameras = Get.find<CustomerOnboardingController>().cameras;
     initializeCamera(selectedCamera);
     super.initState();
   }
@@ -143,7 +142,7 @@ class _CustomerRegNidCameraScreenState
               child: Stack(
                 alignment: FractionalOffset.center,
                 children: [
-                  new Positioned.fill(
+                  Positioned.fill(
                     child: FutureBuilder<void>(
                       future: _initializeControllerFuture,
                       builder: (context, snapshot) {
@@ -160,10 +159,10 @@ class _CustomerRegNidCameraScreenState
                       },
                     ),
                   ),
-                  new IgnorePointer(
-                    child: new ClipPath(
-                      clipper: new InvertedCircleClipper(),
-                      child: new Container(
+                  IgnorePointer(
+                    child: ClipPath(
+                      clipper: InvertedCircleClipper(),
+                      child: Container(
                         color:
                             Colors.black, // new Color.fromRGBO(0, 0, 0, 0.5),
                       ),
@@ -269,9 +268,9 @@ class _CustomerRegNidCameraScreenState
                                 () => onboardController.isCameraInProcess.value
                                     ? CircularProgressIndicator()
                                     : GestureDetector(
-                                        onTap: () async {
-                                          captureImage(onboardController);
-                                        },
+                                        onTap: () async => await captureImage(
+                                          onboardController,
+                                        ),
                                         child: Container(
                                           height: getProportionateScreenHeight(
                                             70,
@@ -315,9 +314,11 @@ class _CustomerRegNidCameraScreenState
     );
   }
 
-  captureImage(CustomerOnboardingController onboardController) {
+  Future<void> captureImage(
+    CustomerOnboardingController onboardController,
+  ) async {
     onboardController.isCameraInProcess.value = true;
-    _controller!.takePicture().then((file) async {
+    await _controller!.takePicture().then((file) async {
       /// we need height and width of the image, that is why we convert it to a
       // image object from file
 
@@ -370,11 +371,13 @@ class _CustomerRegNidCameraScreenState
           capturedImage.width,
         );
 
-        if (originX + newWidth > capturedImage.height)
+        if (originX + newWidth > capturedImage.height) {
           newWidth = capturedImage.height - originX;
+        }
 
-        if (originY + newHeight > capturedImage.width)
+        if (originY + newHeight > capturedImage.width) {
           newHeight = capturedImage.width - originY;
+        }
 
         // Crop the image using the image package
         img.Image croppedImage = img.copyCrop(
@@ -416,11 +419,13 @@ class _CustomerRegNidCameraScreenState
           inverted: false,
         );
 
-        if (originX + newWidth > capturedImage.width)
+        if (originX + newWidth > capturedImage.width) {
           newWidth = capturedImage.width - originX;
+        }
 
-        if (originY + newHeight > capturedImage.height)
+        if (originY + newHeight > capturedImage.height) {
           newHeight = capturedImage.height - originY;
+        }
 
         // Crop the image using the image package
         img.Image croppedImage = img.copyCrop(
@@ -472,14 +477,14 @@ class _CustomerRegNidCameraScreenState
 class InvertedCircleClipper extends CustomClipper<Path> {
   @override
   Path getClip(Size size) {
-    return new Path()
+    return Path()
       // ..addOval(new Rect.fromCircle(
       //     center: new Offset(size.width / 2, size.height / 2),
       //     radius: size.width * 0.45))
       ..addRect(
-        new Rect.fromLTWH(50, 250, size.width - 100, (size.width - 100) * 0.7),
+        Rect.fromLTWH(50, 250, size.width - 100, (size.width - 100) * 0.7),
       )
-      ..addRect(new Rect.fromLTWH(0.0, 0.0, size.width, size.height))
+      ..addRect(Rect.fromLTWH(0.0, 0.0, size.width, size.height))
       ..fillType = PathFillType.evenOdd;
   }
 

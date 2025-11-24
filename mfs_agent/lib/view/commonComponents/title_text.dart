@@ -11,7 +11,7 @@ class TitleText extends StatelessWidget {
   final Function? onPress;
 
   const TitleText({
-    Key? key,
+    super.key,
     this.color = Colors.black,
     this.text,
     this.fontSize = 16.0,
@@ -19,22 +19,24 @@ class TitleText extends StatelessWidget {
     this.textAlign = TextAlign.left,
     this.fontFamily = 'roboto',
     this.fontHeight = 1.5,
-    this.onPress = null,
-  }) : super(key: key);
+    this.onPress,
+  });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onPress as void Function()?,
-      child: Text(text!,
-          textAlign: this.textAlign,
-          style: TextStyle(
-            fontSize: fontSize,
-            color: color,
-            fontFamily: fontFamily,
-            fontWeight: fontWeight,
-            height: fontHeight,
-          )),
+      child: Text(
+        text!,
+        textAlign: textAlign,
+        style: TextStyle(
+          fontSize: fontSize,
+          color: color,
+          fontFamily: fontFamily,
+          fontWeight: fontWeight,
+          height: fontHeight,
+        ),
+      ),
     );
   }
 }

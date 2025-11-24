@@ -3,11 +3,11 @@ import 'package:agentapp/helper/ui_utils.dart';
 import 'package:flutter/material.dart';
 
 class ShadowedCounterField extends StatefulWidget {
-  String? titleText;
-  Function? onChange;
+  final String? titleText;
+  final Function? onChange;
   int? value;
-  int? maxValue;
-  int? minValue;
+  final int? maxValue;
+  final int? minValue;
 
   ShadowedCounterField({
     this.titleText,
@@ -15,26 +15,26 @@ class ShadowedCounterField extends StatefulWidget {
     this.value,
     this.maxValue,
     this.minValue,
-    Key? key,
-  }) : super(key: key) {
-    if (this.value != null) {
-      if (this.minValue != null && this.value! < this.minValue!) {
-        this.value = this.minValue;
+    super.key,
+  }) {
+    if (value != null) {
+      if (minValue != null && value! < minValue!) {
+        value = minValue;
       }
     } else {
-      if (this.minValue != null) {
-        this.value = this.minValue;
+      if (minValue != null) {
+        value = minValue;
       } else {
-        this.value = 0;
+        value = 0;
       }
     }
   }
   @override
-  _ShadowedCounterFieldState createState() => _ShadowedCounterFieldState();
+  ShadowedCounterFieldState createState() => ShadowedCounterFieldState();
 }
 
-class _ShadowedCounterFieldState extends State<ShadowedCounterField> {
-  onCountUpdate(bool isAdd) {
+class ShadowedCounterFieldState extends State<ShadowedCounterField> {
+  void onCountUpdate(bool isAdd) {
     if (isAdd) {
       if (widget.maxValue != null && widget.value! + 1 <= widget.maxValue!) {
         widget.value = widget.value! + 1;
@@ -57,35 +57,43 @@ class _ShadowedCounterFieldState extends State<ShadowedCounterField> {
     return Stack(
       children: [
         inputShadowBox(
-            color: Colors.white,
-            child: Container(
-              padding: EdgeInsets.symmetric(
-                  vertical: 0, horizontal: TextfieldHorizontalPadding),
-              decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(TextFieldBorderRadious),
-                  border: Border.all(color: TextFieldBorderColor)),
-              alignment: Alignment(1, 0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Expanded(
-                      child: Text(
+          color: Colors.white,
+          child: Container(
+            padding: EdgeInsets.symmetric(
+              vertical: 0,
+              horizontal: TextfieldHorizontalPadding,
+            ),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(TextFieldBorderRadius),
+              border: Border.all(color: TextFieldBorderColor),
+            ),
+            alignment: Alignment(1, 0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Expanded(
+                  child: Text(
                     widget.titleText!,
                     style: TextStyle(color: SubTextColor),
-                  )),
-                  GestureDetector(
-                      onTap: () => onCountUpdate(false),
-                      child: Icon(Icons.remove_circle, color: PrimaryColor)),
-                  Container(
-                      alignment: Alignment(0, 0),
-                      width: 30,
-                      child: Text((widget.value.toString()))),
-                  GestureDetector(
-                      onTap: () => onCountUpdate(true),
-                      child: Icon(Icons.add_circle, color: PrimaryColor)),
-                ],
-              ),
-            )),
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () => onCountUpdate(false),
+                  child: Icon(Icons.remove_circle, color: PrimaryColor),
+                ),
+                Container(
+                  alignment: Alignment(0, 0),
+                  width: 30,
+                  child: Text((widget.value.toString())),
+                ),
+                GestureDetector(
+                  onTap: () => onCountUpdate(true),
+                  child: Icon(Icons.add_circle, color: PrimaryColor),
+                ),
+              ],
+            ),
+          ),
+        ),
       ],
     );
   }

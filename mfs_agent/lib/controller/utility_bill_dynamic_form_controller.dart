@@ -34,10 +34,10 @@ class UtilityBillDynamicFormController extends GetxController {
     super.onInit();
 
     /// Initialize TextEditingController and FocusNode for each field.
-    fieldList.forEach((field) {
+    for (var field in fieldList) {
       controllers[field.name] = TextEditingController();
       focusNodes[field.name] = FocusNode();
-    });
+    }
   }
 
   @override

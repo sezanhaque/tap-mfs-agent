@@ -22,13 +22,13 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 class StatementPage extends StatefulWidget {
-  StatementPage({Key? key}) : super(key: key);
+  const StatementPage({super.key});
 
   @override
-  _StatementPageState createState() => _StatementPageState();
+  StatementPageState createState() => StatementPageState();
 }
 
-class _StatementPageState extends State<StatementPage> {
+class StatementPageState extends State<StatementPage> {
   @override
   void initState() {
     super.initState();
@@ -43,33 +43,43 @@ class _StatementPageState extends State<StatementPage> {
   }
 
   /// Widget to get PDF Download button for statement screen
-  Widget getDownloadButton(
-      {required StatementModel item, StatementController? controller}) {
+  Widget getDownloadButton({
+    required StatementModel item,
+    StatementController? controller,
+  }) {
     /// Check if the transactionType is in implementedPDFStatement
     /// is so then there will be the PDF Download button
     if (implementedPDFStatement.contains(item.transactionType)) {
       return CustomDownloadButton(
-          text: 'download_receipt'.tr.toUpperCase(),
-          onPressed: () => controller?.onPDFDownloadButtonPressed(item: item));
-    } else if (controller!
-        .checkReceiptConfigData(transactionType: item.transactionType)) {
+        text: 'download_receipt'.tr.toUpperCase(),
+        onPressed: () => controller?.onPDFDownloadButtonPressed(item: item),
+      );
+    } else if (controller!.checkReceiptConfigData(
+      transactionType: item.transactionType,
+    )) {
       return CustomDownloadButton(
-          text: 'download_receipt'.tr.toUpperCase(),
-          onPressed: () => controller.StatementReceipt(
-              code: item.transactionType, txCode: item.txCode));
+        text: 'download_receipt'.tr.toUpperCase(),
+        onPressed: () => controller.StatementReceipt(
+          code: item.transactionType,
+          txCode: item.txCode,
+        ),
+      );
     }
-
     /// For Dynamic Receipt
     /// Check if transactionType is in Receipt Service
     else if (ReceiptService.isServiceValueImplemented(item.transactionType!)) {
       return CustomDownloadButton(
-          text: 'download_receipt'.tr.toUpperCase(),
-          onPressed: () {
-            Get.toNamed(RouteHelper.getReceiptDetailsRoute(), arguments: [
+        text: 'download_receipt'.tr.toUpperCase(),
+        onPressed: () {
+          Get.toNamed(
+            RouteHelper.getReceiptDetailsRoute(),
+            arguments: [
               {"transactionId": item.txCode},
-              {"transactionType": item.transactionType}
-            ]);
-          });
+              {"transactionType": item.transactionType},
+            ],
+          );
+        },
+      );
     } else {
       return SizedBox.shrink();
     }
@@ -82,37 +92,49 @@ class _StatementPageState extends State<StatementPage> {
         : DateFormat('dd/MM/yyyy').format(dateData);
     String timeText = DateFormat.jm().format(dateData);
     String? userName = '';
-    if (item.actionType == 'DEBIT')
-      userName = item.receiverName! +
+    if (item.actionType == 'DEBIT') {
+      userName =
+          item.receiverName! +
           (item.receiverNumber != null ? ' (${item.receiverNumber})' : '');
-    else
+    } else {
       userName = item.senderName != null
           ? item.senderName!
-          : '' + (item.senderNumber != null ? ' (${item.senderNumber})' : '');
+          : item.senderNumber != null
+          ? ' (${item.senderNumber})'
+          : '';
+    }
 
     return InkWell(
       onTap: () {
         Clipboard.setData(ClipboardData(text: item.txCode ?? ""));
-        if (!Get.isSnackbarOpen)
+        if (!Get.isSnackbarOpen) {
           showSnackBar(
-              message: 'transaction_number_copied'.tr,
-              type: SnackbarType.Information.index);
+            message: 'transaction_number_copied'.tr,
+            type: SnackbarType.Information.index,
+          );
+        }
       },
-      splashColor: PrimaryColor.withOpacity(0.1),
-      highlightColor: PrimaryColor.withOpacity(0.1),
+      splashColor: PrimaryColor.withValues(alpha: 0.1),
+      highlightColor: PrimaryColor.withValues(alpha: 0.1),
       child: Container(
         padding: EdgeInsets.only(
-            left: AppLeftPadding, right: AppRightPadding, top: 10, bottom: 10),
+          left: AppLeftPadding,
+          right: AppRightPadding,
+          top: 10,
+          bottom: 10,
+        ),
         decoration: BoxDecoration(
-            border: Border(bottom: BorderSide(color: RadiusColor))),
+          border: Border(bottom: BorderSide(color: RadiusColor)),
+        ),
         child: Row(
           children: [
             Container(
               height: 40,
               width: 40,
               decoration: BoxDecoration(
-                  color: item.actionType == 'CREDIT' ? Green100 : GridColor4,
-                  borderRadius: BorderRadius.circular(100)),
+                color: item.actionType == 'CREDIT' ? Green100 : GridColor4,
+                borderRadius: BorderRadius.circular(100),
+              ),
               child: Center(
                 child: SvgPicture.asset(
                   item.actionType == 'CREDIT'
@@ -137,14 +159,16 @@ class _StatementPageState extends State<StatementPage> {
                   Text(
                     userName,
                     style: TextStyle(
-                        fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL + 1,
-                        color: SubTextColor),
+                      fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL + 1,
+                      color: SubTextColor,
+                    ),
                   ),
                   Text(
-                    'Txn No: ' + item.txCode!,
+                    'Txn No: ${item.txCode!}',
                     style: TextStyle(
-                        fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL + 1,
-                        color: SubTextColor),
+                      fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL + 1,
+                      color: SubTextColor,
+                    ),
                   ),
                 ],
               ),
@@ -156,22 +180,25 @@ class _StatementPageState extends State<StatementPage> {
                   '৳${item.amount!.toStringAsFixed(2)}',
                   style: TextStyle(
                     fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                    color:
-                        item.actionType == 'CREDIT' ? PrimaryColor : ErrorColor,
+                    color: item.actionType == 'CREDIT'
+                        ? PrimaryColor
+                        : ErrorColor,
                   ),
                 ),
                 Text(
-                  '${dateText}',
+                  dateText,
                   style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                      color: SubTextColor),
+                    fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                    color: SubTextColor,
+                  ),
                   textAlign: TextAlign.end,
                 ),
                 Text(
-                  '${timeText}',
+                  timeText,
                   style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                      color: SubTextColor),
+                    fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                    color: SubTextColor,
+                  ),
                   textAlign: TextAlign.end,
                 ),
                 SpaceCustom(5.0, 0.0),
@@ -196,14 +223,10 @@ class _StatementPageState extends State<StatementPage> {
               actionButtons: [],
             ),
             body: controller.isLoading
-                ? Container(
-                    child: Center(
-                      child: CircularProgressIndicator(),
-                    ),
-                  )
+                ? Center(child: CircularProgressIndicator())
                 : Column(
                     children: [
-                      if (kDebugMode) ManualReceiptWdiget(),
+                      if (kDebugMode) ManualReceiptWidget(),
                       Expanded(
                         child: ListView.builder(
                           itemCount: controller.statements.length,
@@ -226,18 +249,23 @@ class _StatementPageState extends State<StatementPage> {
   }
 }
 
-class ManualReceiptWdiget extends StatelessWidget {
-  ManualReceiptWdiget({Key? key}) : super(key: key);
-  
+class ManualReceiptWidget extends StatelessWidget {
+  ManualReceiptWidget({super.key});
+
   final StatementController controller = Get.find<StatementController>();
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.only(
-          left: AppLeftPadding, right: AppRightPadding, top: 10, bottom: 10),
-      decoration:
-          BoxDecoration(border: Border(bottom: BorderSide(color: RadiusColor))),
+        left: AppLeftPadding,
+        right: AppRightPadding,
+        top: 10,
+        bottom: 10,
+      ),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: RadiusColor)),
+      ),
       child: FormBuilder(
         key: controller.statementFormKey,
         autovalidateMode: AutovalidateMode.disabled,
@@ -247,18 +275,26 @@ class ManualReceiptWdiget extends StatelessWidget {
             Expanded(
               child: ShadowedDropDownField(
                 value: controller.serviceCode,
-                validator:
-                    FormBuilderValidators.required(errorText: "required".tr),
+                validator: FormBuilderValidators.required(
+                  errorText: "required".tr,
+                ),
                 onChange: (val) {
                   controller.serviceCode = val;
 
-                  if (controller.statementFormKey
-                      .currentState!.fields['serviceTypeSelector']!.hasError) {
-                    controller.statementFormKey
-                        .currentState!.fields['serviceTypeSelector']!
+                  if (controller
+                      .statementFormKey
+                      .currentState!
+                      .fields['serviceTypeSelector']!
+                      .hasError) {
+                    controller
+                        .statementFormKey
+                        .currentState!
+                        .fields['serviceTypeSelector']!
                         .reset();
-                    controller.statementFormKey
-                        .currentState!.fields['serviceTypeSelector']!
+                    controller
+                        .statementFormKey
+                        .currentState!
+                        .fields['serviceTypeSelector']!
                         .didChange(val);
                     controller.update();
                   }
@@ -268,10 +304,7 @@ class ManualReceiptWdiget extends StatelessWidget {
                   controller.serviceCodesForDropdown.map(
                     (item) => DropdownMenuItem<String>(
                       value: item,
-                      child: Text(
-                        item,
-                        style: TextStyle(color: Colors.black),
-                      ),
+                      child: Text(item, style: TextStyle(color: Colors.black)),
                     ),
                   ),
                 ),
@@ -282,7 +315,7 @@ class ManualReceiptWdiget extends StatelessWidget {
             SpaceHorizontalSmall(),
             Expanded(
               flex: 2,
-              child: Container(
+              child: SizedBox(
                 height: 55,
                 child: ShadowedTextField(
                   focusNode: controller.statementTrxIdFocusNode,
@@ -292,8 +325,9 @@ class ManualReceiptWdiget extends StatelessWidget {
                   hintText: 'transaction_id'.tr,
                   formControlName: 'transactionId',
                   onChange: (text) => controller.statementTrxId = text,
-                  validator:
-                      FormBuilderValidators.required(errorText: "required".tr),
+                  validator: FormBuilderValidators.required(
+                    errorText: "required".tr,
+                  ),
                 ),
               ),
             ),
@@ -304,21 +338,21 @@ class ManualReceiptWdiget extends StatelessWidget {
                 controller.statementTrxIdFocusNode.unfocus();
                 if (controller.statementFormKey.currentState!.validate()) {
                   controller.downloadManualStatement(
-                      controller.serviceCode, controller.statementTrxIdController.text);
+                    controller.serviceCode,
+                    controller.statementTrxIdController.text,
+                  );
                 }
               },
               icon: Icon(Icons.download),
               visualDensity: VisualDensity.compact,
               style: OutlinedButton.styleFrom(
-                iconColor: PrimaryColor.withOpacity(0.8),
+                iconColor: PrimaryColor.withValues(alpha: 0.8),
                 minimumSize: Size(50, 55),
                 backgroundColor: Colors.white,
-                side: BorderSide(
-                  color: PrimaryColor,
-                  width: 1,
-                ),
+                side: BorderSide(color: PrimaryColor, width: 1),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(5)),
+                  borderRadius: BorderRadius.circular(5),
+                ),
               ),
             ),
           ],

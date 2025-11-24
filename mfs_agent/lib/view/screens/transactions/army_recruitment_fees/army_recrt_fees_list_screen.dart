@@ -11,14 +11,13 @@ import '../../../commonComponents/custom_app_bar.dart';
 import '../../../commonComponents/search_bar_widget.dart';
 
 class ArmyRecrtFeesListScreen extends StatefulWidget {
-  const ArmyRecrtFeesListScreen({Key? key}) : super(key: key);
+  const ArmyRecrtFeesListScreen({super.key});
 
   @override
-  _ArmyRecrtFeesListScreenState createState() =>
-      _ArmyRecrtFeesListScreenState();
+  ArmyRecrtFeesListScreenState createState() => ArmyRecrtFeesListScreenState();
 }
 
-class _ArmyRecrtFeesListScreenState extends State<ArmyRecrtFeesListScreen> {
+class ArmyRecrtFeesListScreenState extends State<ArmyRecrtFeesListScreen> {
   final ArmyRecrtFeesController _controller = ArmyRecrtFeesController.to;
 
   @override
@@ -31,83 +30,80 @@ class _ArmyRecrtFeesListScreenState extends State<ArmyRecrtFeesListScreen> {
     SizeConfig().init(context);
 
     return SafeArea(
-        child: Scaffold(
-      appBar: CustomAppBar(
-        title: 'recruitment'.tr,
-      ),
-      body: Padding(
-        padding: EdgeInsets.only(
+      child: Scaffold(
+        appBar: CustomAppBar(title: 'recruitment'.tr),
+        body: Padding(
+          padding: EdgeInsets.only(
             left: AppLeftPadding,
             right: AppRightPadding,
-            top: UtilityBillTopPadding),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SearchBarWidget(
-              headerText: "recruitment".tr,
-              textEditingController: _controller.searchController,
-              hintText: "search_institution_name".tr,
-              onChange: (text) {
-                _controller.filterList();
-              },
-            ),
-            Expanded(
-              child: Obx(
-                () {
-                  if (_controller.isLoading.value)
+            top: UtilityBillTopPadding,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SearchBarWidget(
+                headerText: "recruitment".tr,
+                textEditingController: _controller.searchController,
+                hintText: "search_institution_name".tr,
+                onChange: (text) {
+                  _controller.filterList();
+                },
+              ),
+              Expanded(
+                child: Obx(() {
+                  if (_controller.isLoading.value) {
                     return Center(child: CircularProgressIndicator());
-                  else if (_controller.armyRecrtFeesList.isEmpty)
+                  } else if (_controller.armyRecrtFeesList.isEmpty) {
                     return Center(
-                        child: Text("data_not_found".tr.toUpperCase()));
+                      child: Text("data_not_found".tr.toUpperCase()),
+                    );
+                  }
 
                   return CustomScrollView(
                     slivers: [
                       SliverList(
-                        delegate: SliverChildBuilderDelegate(
-                          (context, index) {
-                            return Container(
-                              child: ListTile(
-                                contentPadding: EdgeInsets.all(0.0),
-                                title: Text(_controller.armyRecrtFeesList[index]
-                                        .circularName ??
-                                    ''),
-                                trailing: Icon(
-                                  Icons.arrow_forward,
-                                  color: Colors.green,
-                                ),
-                                leading: CachedNetworkImage(
-                                  width: Dimensions.LOGO_WIDTH,
-                                  height: Dimensions.LOGO_HEIGHT,
-                                  imageUrl: _controller
-                                          .armyRecrtFeesList[index].logo ??
-                                      '',
-                                  fit: BoxFit.contain,
-                                  placeholder: (context, url) =>
-                                      CircularProgressIndicator(),
-                                  errorWidget: (context, url, error) =>
-                                      Image.asset(
-                                    ImageConstants.TAP_LOGO,
-                                    fit: BoxFit.contain,
-                                  ),
-                                ),
-                                onTap: () => _controller.onCircularTap(index),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(5),
-                                ),
+                        delegate: SliverChildBuilderDelegate((context, index) {
+                          return ListTile(
+                            contentPadding: EdgeInsets.all(0.0),
+                            title: Text(
+                              _controller
+                                      .armyRecrtFeesList[index]
+                                      .circularName ??
+                                  '',
+                            ),
+                            trailing: Icon(
+                              Icons.arrow_forward,
+                              color: Colors.green,
+                            ),
+                            leading: CachedNetworkImage(
+                              width: Dimensions.LOGO_WIDTH,
+                              height: Dimensions.LOGO_HEIGHT,
+                              imageUrl:
+                                  _controller.armyRecrtFeesList[index].logo ??
+                                  '',
+                              fit: BoxFit.contain,
+                              placeholder: (context, url) =>
+                                  CircularProgressIndicator(),
+                              errorWidget: (context, url, error) => Image.asset(
+                                ImageConstants.TAP_LOGO,
+                                fit: BoxFit.contain,
                               ),
-                            );
-                          },
-                          childCount: _controller.armyRecrtFeesList.length,
-                        ),
+                            ),
+                            onTap: () => _controller.onCircularTap(index),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(5),
+                            ),
+                          );
+                        }, childCount: _controller.armyRecrtFeesList.length),
                       ),
                     ],
                   );
-                },
+                }),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
-    ));
+    );
   }
 }

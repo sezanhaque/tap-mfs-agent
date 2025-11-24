@@ -15,14 +15,14 @@ class GridCardUnit extends StatelessWidget {
   final double? cardWidth;
 
   const GridCardUnit({
-    Key? key,
+    super.key,
     this.color,
     this.cardHeight,
     this.cardWidth,
     this.cardFooterText,
     this.cardBodyImgPath,
     this.cardBodyText,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -60,13 +60,13 @@ class CardWrap extends StatelessWidget {
   final Widget? child;
 
   const CardWrap({
-    Key? key,
+    super.key,
     this.cardHeight,
     this.cardWidth,
     this.color,
     this.child,
     this.boxConstraints,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -74,14 +74,8 @@ class CardWrap extends StatelessWidget {
       height: cardHeight,
       width: cardWidth,
       constraints: boxConstraints,
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadiusMedium,
-      ),
-      child: Align(
-        alignment: Alignment.centerLeft,
-        child: child,
-      ),
+      decoration: BoxDecoration(color: color, borderRadius: BorderRadiusMedium),
+      child: Align(alignment: Alignment.centerLeft, child: child),
     );
   }
 }
@@ -96,13 +90,13 @@ class CardBody extends StatelessWidget {
   final Color? color;
 
   const CardBody({
-    Key? key,
+    super.key,
     this.text,
     this.imgPath,
     this.cardHeight,
     this.cardWidth,
     this.color,
-  }) : super(key: key);
+  });
 
   ImgType _getImageType(String? path) {
     if (path == null) return ImgType.none;
@@ -166,8 +160,9 @@ class CardBody extends StatelessWidget {
                 text!,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                    fontSize: Dimensions.FONT_SIZE_SMALL,
-                    fontWeight: FontWeight.w500),
+                  fontSize: Dimensions.FONT_SIZE_SMALL,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ],
           ],

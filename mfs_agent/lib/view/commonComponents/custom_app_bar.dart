@@ -15,7 +15,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final int timesToBack;
   final List<Widget>? actionButtons;
 
-  CustomAppBar({
+  const CustomAppBar({
+    super.key,
     required this.title,
     this.showLeadingIcon = true,
     this.leadingIconPath,
@@ -47,23 +48,17 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: showLeadingIcon
           ? InkWell(
               onTap: () {
-                /*=> onLeadingIconPressed != null
-                  ? onLeadingIconPressed
-                  : Get.back(),*/
-                if (timesToBack == 0)
+                if (timesToBack == 0) {
                   Get.back();
-                else
+                } else {
                   Get.close(timesToBack);
+                }
               },
               child: Padding(
                 padding: const EdgeInsets.only(left: 15.0),
                 child: leadingIconPath != null
                     ? AssetImage(leadingIconPath!) as Widget?
-                    : Icon(
-                        Icons.arrow_back,
-                        color: Colors.green,
-                        size: 28,
-                      ),
+                    : Icon(Icons.arrow_back, color: Colors.green, size: 28),
               ),
             )
           : null,
@@ -71,23 +66,25 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           ? [
               ...actionButtons!,
               Padding(
-                  padding: EdgeInsets.only(right: AppRightPadding),
-                  child: SizedBox.shrink())
+                padding: EdgeInsets.only(right: AppRightPadding),
+                child: SizedBox.shrink(),
+              ),
             ]
           : <Widget>[
               GestureDetector(
                 // padding: EdgeInsets.zero,
                 child: SvgPicture.asset(
                   ImageConstants.home_solid,
-                  color: SubTextColor,
+                  colorFilter: ColorFilter.mode(SubTextColor, BlendMode.srcIn),
                 ),
                 onTap: () {
                   Get.offAllNamed(RouteHelper.getDashboardRoute());
                 },
               ),
               Padding(
-                  padding: EdgeInsets.only(right: AppRightPadding),
-                  child: SizedBox.shrink()),
+                padding: EdgeInsets.only(right: AppRightPadding),
+                child: SizedBox.shrink(),
+              ),
             ],
     );
   }

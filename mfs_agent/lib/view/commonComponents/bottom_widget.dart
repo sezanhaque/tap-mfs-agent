@@ -11,29 +11,31 @@ class BottomWidget extends StatelessWidget {
   final MainAxisSize mainAxisSize;
   final List<Widget> children;
 
-  const BottomWidget(
-      {Key? key,
-      this.leftPadding = AppLeftPadding,
-      this.rightPadding = AppRightPadding,
-      this.topPadding = 0,
-      this.bottomPadding = AppBottomPadding,
-      this.mainAxisAlignment = MainAxisAlignment.start,
-      this.mainAxisSize = MainAxisSize.min,
-      this.children = const <Widget>[]})
-      : super(key: key);
+  const BottomWidget({
+    super.key,
+    this.leftPadding = AppLeftPadding,
+    this.rightPadding = AppRightPadding,
+    this.topPadding = 0,
+    this.bottomPadding = AppBottomPadding,
+    this.mainAxisAlignment = MainAxisAlignment.start,
+    this.mainAxisSize = MainAxisSize.min,
+    this.children = const <Widget>[],
+  });
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     return Padding(
-        padding: EdgeInsets.only(
-            top: topPadding,
-            left: leftPadding,
-            right: rightPadding,
-            bottom: getProportionateScreenHeight(25)),
-        child: Column(
-          mainAxisAlignment: mainAxisAlignment,
-          mainAxisSize: mainAxisSize,
-          children: [...children],
-        ));
+      padding: EdgeInsets.only(
+        top: topPadding,
+        left: leftPadding,
+        right: rightPadding,
+        bottom: getProportionateScreenHeight(25),
+      ),
+      child: Column(
+        mainAxisAlignment: mainAxisAlignment,
+        mainAxisSize: mainAxisSize,
+        children: [...children],
+      ),
+    );
   }
 }

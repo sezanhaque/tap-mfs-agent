@@ -40,18 +40,18 @@ class RegOtherInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['shop_name'] = this.shopName;
-    data['shop_type'] = this.shopType;
-    data['shop_address'] = this.shopAddress;
-    data['division'] = this.division;
-    data['district'] = this.district;
-    data['upazilla'] = this.upazilla;
-    data['union_name'] = this.unionName;
-    data['contact_number'] = this.contactNumber;
-    data['trade_licence_number'] = this.tradeLicenceNumber;
-    data['tin_number'] = this.tinNumber;
-    data['email'] = this.email;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['shop_name'] = shopName;
+    data['shop_type'] = shopType;
+    data['shop_address'] = shopAddress;
+    data['division'] = division;
+    data['district'] = district;
+    data['upazilla'] = upazilla;
+    data['union_name'] = unionName;
+    data['contact_number'] = contactNumber;
+    data['trade_licence_number'] = tradeLicenceNumber;
+    data['tin_number'] = tinNumber;
+    data['email'] = email;
     return data;
   }
 }

@@ -4,8 +4,8 @@ import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/models/institute/Institute_Preview_Payment_Model.dart';
-import 'package:agentapp/models/companyModel.dart';
+import 'package:agentapp/models/institute/institute_preview_payment_model.dart';
+import 'package:agentapp/models/company_model.dart';
 import 'package:agentapp/models/dynamic_response_payload.dart';
 import 'package:agentapp/models/institute/institute_config_data_model.dart';
 import 'package:agentapp/models/institute/institute_model.dart';
@@ -69,9 +69,9 @@ class InstituteController extends GetxController {
 
   /// Initialize field values based on fieldList
   void initializeFieldValues(List<FieldList> fieldList) {
-    fieldList.forEach((field) {
+    for (var field in fieldList) {
       dynamicInputFieldValues[field.name] = '';
-    });
+    }
   }
 
   /// Function to update field values
@@ -167,15 +167,16 @@ class InstituteController extends GetxController {
         /// Here we are checking if there is only one service for the institution.
         /// If yes, then we will navigate to dynamic input screen.
         /// If no, then we will navigate to config data screen.
-        if (configDataList.length == 1)
+        if (configDataList.length == 1) {
           Get.toNamed(
             RouteHelper.getTrnsInstituteDynamicInputScreen(),
             arguments: [
               {"fieldList": configDataList.first.fieldList},
             ],
           );
-        else
+        } else {
           Get.toNamed(RouteHelper.getTrnsInstituteConfigDataScreen());
+        }
       } else {
         showErrorDialogMessage(message: getResponseMessage(response));
       }
@@ -187,7 +188,7 @@ class InstituteController extends GetxController {
   }
 
   /// Update selected biller user type
-  void updateSelectedBillUserType(value) {
+  void updateSelectedBillUserType(int value) {
     selectedBillUserType = value;
     update();
   }
@@ -210,8 +211,9 @@ class InstituteController extends GetxController {
       );
 
       if (response.statusCode == 200) {
-        institutePreviewPaymentModel =
-            new InstitutePreviewPaymentModel.fromJson(response.body);
+        institutePreviewPaymentModel = InstitutePreviewPaymentModel.fromJson(
+          response.body,
+        );
 
         if (institutePreviewPaymentModel.response?.responseType!
                 .toLowerCase() ==
@@ -231,7 +233,7 @@ class InstituteController extends GetxController {
           trnsController.institutePreviewPaymentModel =
               institutePreviewPaymentModel;
 
-          trnsController.selectedCompany = new CompanyModel(
+          trnsController.selectedCompany = CompanyModel(
             code: selectedInstitute.code,
             description: selectedInstitute.name,
             iconSource: selectedInstitute.logo,
@@ -253,7 +255,7 @@ class InstituteController extends GetxController {
 
             if (instituteFee.statusCode == 200) {
               trnsController.institutePreviewPaymentModel!.payload?.add(
-                new Payload(
+                Payload(
                   key: "chargeAmount",
                   label: "Charge",
                   value: "৳ ${instituteFee.body["chargeAmount"]}",

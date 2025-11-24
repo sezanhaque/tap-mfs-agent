@@ -221,7 +221,7 @@ class ImageService {
         type: SnackbarType.Failed.index,
       );
     }
-    }
+  }
 
   /// Capture Widget using Screenshot Package and then generate an image from that widget.
   ///
@@ -375,7 +375,6 @@ class ImageService {
     String text = '',
     String title = '',
   }) async {
-
     await SharePlus.instance
         .share(
           ShareParams(
@@ -451,7 +450,9 @@ class ImageService {
       if (filePath != null) {
         print("from uri to absolute file path: $filePath");
         final XFile xFile = XFile(filePath);
-        await Share.shareXFiles([xFile]);
+        await SharePlus.instance.share(
+          ShareParams(files: [xFile], previewThumbnail: xFile),
+        );
       } else {
         print('File path could not be resolved');
       }

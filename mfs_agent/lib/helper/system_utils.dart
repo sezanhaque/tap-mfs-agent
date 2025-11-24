@@ -1,7 +1,9 @@
 
+// ignore_for_file: constant_identifier_names, camel_case_types
+
 List<String> ImplementedBills = [
   'NID',
-  // 'INSURANCE',
+  'INSURANCE',
   'INSTITUTIONS',
   'ELECTRICITY',
   'DPDC',
@@ -14,17 +16,17 @@ List<String> ImplementedBills = [
   "বিদ্যুৎ",
   "NESCO",
   "NESPR",
-  // "WATER",
-  // "পানি",
+  "WATER",
+  "পানি",
   "WASADE",
   "WASAKE",
-  // "GAS",
-  // "গ্যাস",
+  "GAS",
+  "গ্যাস",
   "BAKHRE",
   "WZPDCE",
   "JALGE",
   "PASGE",
-  // "LNTXE",
+  "LNTXE",
   "BPDBPR",
   "KGDCL",
   "ARMY_RECRUITMENT"

@@ -1,9 +1,11 @@
+// ignore_for_file: camel_case_types
+
 enum CustomerStatus {
   ExistingWithKyc,
   ExistingWithoutKyc,
   NewUser,
   InvalidUserType,
-  Default
+  Default,
 }
 
 /// Enum value for Dynamic generated Field Types.
@@ -14,6 +16,6 @@ extension ParseToString on FIELD_TYPES {
   ///
   /// Ex: FIELD_TYPES.text.toShortString() will return 'text'.
   String toShortString() {
-    return this.toString().split('.').last;
+    return toString().split('.').last;
   }
 }

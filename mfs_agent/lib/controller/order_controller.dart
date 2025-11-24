@@ -25,8 +25,9 @@ class OrderController extends GetxController implements GetxService {
     Response response = await orderRepo.getAllOrders();
     if (response.statusCode == 200) {
       _allOrderList = [];
-      response.body
-          .forEach((order) => _allOrderList!.add(OrderModel.fromJson(order)));
+      response.body.forEach(
+        (order) => _allOrderList!.add(OrderModel.fromJson(order)),
+      );
     }
     update();
   }
@@ -36,7 +37,8 @@ class OrderController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       _currentOrderList = [];
       response.body.forEach(
-          (order) => _currentOrderList!.add(OrderModel.fromJson(order)));
+        (order) => _currentOrderList!.add(OrderModel.fromJson(order)),
+      );
     }
     update();
   }
@@ -45,8 +47,9 @@ class OrderController extends GetxController implements GetxService {
     Response response = await orderRepo.getLatestOrders();
     if (response.statusCode == 200) {
       _latestOrderList = [];
-      response.body
-          .forEach((order) => _latestOrderList!.add(OrderModel.fromJson(order)));
+      response.body.forEach(
+        (order) => _latestOrderList!.add(OrderModel.fromJson(order)),
+      );
     }
     update();
   }
@@ -54,9 +57,11 @@ class OrderController extends GetxController implements GetxService {
   Future<void> updateOrderStatus(int index, String status) async {
     _isLoading = true;
     update();
-    UpdateStatusBody _updateStatusBody =
-        UpdateStatusBody(orderId: _currentOrderList![index].id, status: status);
-    Response response = await orderRepo.updateOrderStatus(_updateStatusBody);
+    UpdateStatusBody updateStatusBody = UpdateStatusBody(
+      orderId: _currentOrderList![index].id,
+      status: status,
+    );
+    Response response = await orderRepo.updateOrderStatus(updateStatusBody);
     Get.back();
     if (response.statusCode == 200) {
       _currentOrderList![index].orderStatus = status;
@@ -71,8 +76,10 @@ class OrderController extends GetxController implements GetxService {
     Response response = await orderRepo.getOrderDetails(orderID);
     if (response.statusCode == 200) {
       _orderDetailsModel = [];
-      response.body.forEach((orderDetails) =>
-          _orderDetailsModel!.add(OrderDetailsModel.fromJson(orderDetails)));
+      response.body.forEach(
+        (orderDetails) =>
+            _orderDetailsModel!.add(OrderDetailsModel.fromJson(orderDetails)),
+      );
     }
     update();
   }

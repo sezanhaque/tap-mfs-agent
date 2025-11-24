@@ -13,9 +13,10 @@ class NotificationController extends GetxController implements GetxService {
     Response response = await notificationRepo.getNotificationList();
     if (response.statusCode == 200) {
       _notificationList = [];
-      List<dynamic> _notifications = response.body.reversed.toList();
-      _notifications.forEach((notification) =>
-          _notificationList!.add(NotificationModel.fromJson(notification)));
+      List<dynamic> notifications = response.body.reversed.toList();
+      for (var notification in notifications) {
+        _notificationList!.add(NotificationModel.fromJson(notification));
+      }
     }
     update();
   }

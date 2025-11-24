@@ -11,10 +11,10 @@ class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key, required this.pageIndex});
 
   @override
-  _DashboardScreenState createState() => _DashboardScreenState();
+  DashboardScreenState createState() => DashboardScreenState();
 }
 
-class _DashboardScreenState extends State<DashboardScreen> {
+class DashboardScreenState extends State<DashboardScreen> {
   PageController? _pageController;
   int _pageIndex = 0;
   late List<Widget> _screens;
@@ -27,10 +27,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
     _pageController = PageController(initialPage: widget.pageIndex);
 
-    _screens = [
-      HomeScreen(),
-      StatementPage(),
-    ];
+    _screens = [HomeScreen(), StatementPage()];
   }
 
   @override
@@ -53,16 +50,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 onTap: _setPage,
                 items: <BottomNavigationBarItem>[
                   BottomNavigationBarItem(
-                      icon: SvgPicture.asset("assets/icons/ic_home_u.svg"),
-                      label: "home".tr,
-                      backgroundColor: Colors.green.shade500,
-                      activeIcon: SvgPicture.asset("assets/icons/ic_home.svg")),
+                    icon: SvgPicture.asset("assets/icons/ic_home_u.svg"),
+                    label: "home".tr,
+                    backgroundColor: Colors.green.shade500,
+                    activeIcon: SvgPicture.asset("assets/icons/ic_home.svg"),
+                  ),
                   BottomNavigationBarItem(
-                      icon: SvgPicture.asset("assets/icons/ic_statement.svg"),
-                      label: "statement".tr,
-                      backgroundColor: Colors.green.shade500,
-                      activeIcon: SvgPicture.asset(
-                          "assets/icons/ic_statement_selected.svg")),
+                    icon: SvgPicture.asset("assets/icons/ic_statement.svg"),
+                    label: "statement".tr,
+                    backgroundColor: Colors.green.shade500,
+                    activeIcon: SvgPicture.asset(
+                      "assets/icons/ic_statement_selected.svg",
+                    ),
+                  ),
                 ],
               ),
         //   ),
@@ -84,7 +84,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     if (kDebugMode && pageIndex == 1) {
       Get.find<StatementController>().resetThisPage();
     }
-    
+
     setState(() {
       _pageController!.jumpToPage(pageIndex);
       _pageIndex = pageIndex;

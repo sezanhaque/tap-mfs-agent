@@ -19,27 +19,29 @@ class CustomTextField extends StatefulWidget {
   final String? prefixIcon;
   final bool divider;
 
-  CustomTextField(
-      {this.hintText = 'Write something...',
-      this.controller,
-      this.focusNode,
-      this.nextFocus,
-      this.isEnabled = true,
-      this.inputType = TextInputType.text,
-      this.inputAction = TextInputAction.next,
-      this.maxLines = 1,
-      this.onSubmit,
-      this.onChanged,
-      this.prefixIcon,
-      this.capitalization = TextCapitalization.none,
-      this.isPassword = false,
-      this.divider = false});
+  const CustomTextField({
+    super.key,
+    this.hintText = 'Write something...',
+    this.controller,
+    this.focusNode,
+    this.nextFocus,
+    this.isEnabled = true,
+    this.inputType = TextInputType.text,
+    this.inputAction = TextInputAction.next,
+    this.maxLines = 1,
+    this.onSubmit,
+    this.onChanged,
+    this.prefixIcon,
+    this.capitalization = TextCapitalization.none,
+    this.isPassword = false,
+    this.divider = false,
+  });
 
   @override
-  _CustomTextFieldState createState() => _CustomTextFieldState();
+  CustomTextFieldState createState() => CustomTextFieldState();
 }
 
-class _CustomTextFieldState extends State<CustomTextField> {
+class CustomTextFieldState extends State<CustomTextField> {
   bool _obscureText = true;
 
   @override
@@ -60,7 +62,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           obscureText: widget.isPassword ? _obscureText : false,
           inputFormatters: widget.inputType == TextInputType.phone
               ? <TextInputFormatter>[
-                  FilteringTextInputFormatter.allow(RegExp('[0-9+]'))
+                  FilteringTextInputFormatter.allow(RegExp('[0-9+]')),
                 ]
               : null,
           decoration: InputDecoration(
@@ -72,22 +74,28 @@ class _CustomTextFieldState extends State<CustomTextField> {
             hintText: widget.hintText,
             fillColor: Theme.of(context).cardColor,
             hintStyle: robotoRegular.copyWith(
-                fontSize: Dimensions.FONT_SIZE_LARGE,
-                color: Theme.of(context).hintColor),
+              fontSize: Dimensions.FONT_SIZE_LARGE,
+              color: Theme.of(context).hintColor,
+            ),
             filled: true,
             prefixIcon: widget.prefixIcon != null
                 ? Padding(
                     padding: EdgeInsets.symmetric(
-                        horizontal: Dimensions.PADDING_SIZE_SMALL),
-                    child:
-                        Image.asset(widget.prefixIcon!, height: 20, width: 20),
+                      horizontal: Dimensions.PADDING_SIZE_SMALL,
+                    ),
+                    child: Image.asset(
+                      widget.prefixIcon!,
+                      height: 20,
+                      width: 20,
+                    ),
                   )
                 : null,
             suffixIcon: widget.isPassword
                 ? IconButton(
                     icon: Icon(
-                        _obscureText ? Icons.visibility_off : Icons.visibility,
-                        color: Theme.of(context).hintColor.withOpacity(0.3)),
+                      _obscureText ? Icons.visibility_off : Icons.visibility,
+                      color: Theme.of(context).hintColor.withValues(alpha: .3),
+                    ),
                     onPressed: _toggle,
                   )
                 : null,
@@ -95,15 +103,17 @@ class _CustomTextFieldState extends State<CustomTextField> {
           onSubmitted: (text) => widget.nextFocus != null
               ? FocusScope.of(context).requestFocus(widget.nextFocus)
               : widget.onSubmit != null
-                  ? widget.onSubmit!(text)
-                  : null,
+              ? widget.onSubmit!(text)
+              : null,
           onChanged: widget.onChanged as void Function(String)?,
         ),
         widget.divider
             ? Padding(
                 padding: EdgeInsets.symmetric(
-                    horizontal: Dimensions.PADDING_SIZE_LARGE),
-                child: Divider())
+                  horizontal: Dimensions.PADDING_SIZE_LARGE,
+                ),
+                child: Divider(),
+              )
             : SizedBox(),
       ],
     );

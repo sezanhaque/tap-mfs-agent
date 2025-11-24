@@ -19,15 +19,14 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class RegSelfieCameraScreen extends StatefulWidget {
-  RegSelfieCameraScreen({Key? key}) : super(key: key);
-
-  List<CameraDescription>? cameras;
+  const RegSelfieCameraScreen({super.key});
 
   @override
-  _RegSelfieCameraScreenState createState() => _RegSelfieCameraScreenState();
+  RegSelfieCameraScreenState createState() => RegSelfieCameraScreenState();
 }
 
-class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
+class RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
+  List<CameraDescription>? cameras;
   CameraController? _controller;
   Future<void>? _initializeControllerFuture;
   late final PermissionStatus _cameraPermissionStatus;
@@ -43,7 +42,7 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
 
     if (_cameraPermissionStatus.isGranted) {
       _controller = CameraController(
-        widget.cameras![cameraIndex],
+        cameras![cameraIndex],
         ResolutionPreset.veryHigh,
         enableAudio: false,
       );
@@ -53,51 +52,57 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
         Get.find<RegistrationController>().isCameraInProcess.value = false;
       });
     } else if (_cameraPermissionStatus.isDenied) {
-      getCameraDisclosure(onAccept: () async {
-        await Permission.camera.request().then((PermissionStatus status) {
-          if (status.isGranted) {
-            Get.back();
-            _controller = CameraController(
-              widget.cameras![cameraIndex],
-              ResolutionPreset.veryHigh,
-              enableAudio: false,
-            );
+      getCameraDisclosure(
+        onAccept: () async {
+          await Permission.camera.request().then((PermissionStatus status) {
+            if (status.isGranted) {
+              Get.back();
+              _controller = CameraController(
+                cameras![cameraIndex],
+                ResolutionPreset.veryHigh,
+                enableAudio: false,
+              );
 
-            _initializeControllerFuture = _controller!.initialize();
-            setState(() {
-              Get.find<RegistrationController>().isCameraInProcess.value =
-                  false;
-            });
-          } else if (status.isDenied) {
-            Get.back(closeOverlays: true);
-            showSnackBar(
+              _initializeControllerFuture = _controller!.initialize();
+              setState(() {
+                Get.find<RegistrationController>().isCameraInProcess.value =
+                    false;
+              });
+            } else if (status.isDenied) {
+              Get.back(closeOverlays: true);
+              showSnackBar(
                 message: "camera_permission_denied".tr,
                 type: SnackbarType.Failed.index,
-                position: SnackPosition.TOP);
-          } else if (status.isPermanentlyDenied) {
-            Get.back(closeOverlays: true);
-            showSnackBar(
+                position: SnackPosition.TOP,
+              );
+            } else if (status.isPermanentlyDenied) {
+              Get.back(closeOverlays: true);
+              showSnackBar(
                 message: "camera_permission_permanently_denied".tr,
                 type: SnackbarType.Failed.index,
-                position: SnackPosition.TOP);
-          }
-        });
-      }, onDecline: () {
-        Get.back(closeOverlays: true);
-      });
+                position: SnackPosition.TOP,
+              );
+            }
+          });
+        },
+        onDecline: () {
+          Get.back(closeOverlays: true);
+        },
+      );
     } else if (_cameraPermissionStatus.isPermanentlyDenied) {
       Get.back();
 
       showSnackBar(
-          message: "camera_permission_permanently_denied".tr,
-          type: SnackbarType.Failed.index,
-          position: SnackPosition.TOP);
+        message: "camera_permission_permanently_denied".tr,
+        type: SnackbarType.Failed.index,
+        position: SnackPosition.TOP,
+      );
     }
   }
 
   @override
   void initState() {
-    widget.cameras = Get.find<RegistrationController>().cameras;
+    cameras = Get.find<RegistrationController>().cameras;
     initializeCamera(selectedCamera);
     super.initState();
   }
@@ -124,7 +129,7 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
             body: Stack(
               alignment: FractionalOffset.center,
               children: [
-                new Positioned.fill(
+                Positioned.fill(
                   child: FutureBuilder<void>(
                     future: _initializeControllerFuture,
                     builder: (context, snapshot) {
@@ -139,10 +144,10 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
                     },
                   ),
                 ),
-                new IgnorePointer(
-                  child: new ClipPath(
-                    clipper: new InvertedCircleClipper(),
-                    child: new Container(
+                IgnorePointer(
+                  child: ClipPath(
+                    clipper: InvertedCircleClipper(),
+                    child: Container(
                       color: Colors.black, // new Color.fromRGBO(0, 0, 0, 0.5),
                     ),
                   ),
@@ -177,16 +182,12 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
                         color: Colors.transparent,
                         child: Column(
                           children: [
-                            SizedBox(
-                              height: SizeConfig.screenWidth! * 0.2,
-                            ),
+                            SizedBox(height: SizeConfig.screenWidth! * 0.2),
                             TitleText(
                               text: 'tap_to_focus'.tr,
                               color: Colors.white,
                             ),
-                            SizedBox(
-                              height: SizeConfig.screenWidth! * 0.9,
-                            ),
+                            SizedBox(height: SizeConfig.screenWidth! * 0.9),
                             TitleText(
                               text: 'position_face'.tr,
                               color: Colors.white,
@@ -214,12 +215,12 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
                               () => regController.isCameraInProcess.value
                                   ? CircularProgressIndicator()
                                   : GestureDetector(
-                                      onTap: () async {
-                                        captureImage(regController);
-                                      },
+                                      onTap: () async =>
+                                          await captureImage(regController),
                                       child: Container(
-                                        height:
-                                            getProportionateScreenHeight(70),
+                                        height: getProportionateScreenHeight(
+                                          70,
+                                        ),
                                         width: getProportionateScreenHeight(70),
                                         padding: EdgeInsets.all(1.5),
                                         decoration: BoxDecoration(
@@ -234,9 +235,7 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
                                       ),
                                     ),
                             ),
-                            SizedBox(
-                              height: 10,
-                            ),
+                            SizedBox(height: 10),
                             Flexible(
                               flex: 1,
                               child: TitleText(
@@ -258,90 +257,86 @@ class _RegSelfieCameraScreenState extends State<RegSelfieCameraScreen> {
     );
   }
 
-  captureImage(RegistrationController regController) {
+  Future<void> captureImage(RegistrationController regController) async {
     regController.isCameraInProcess.value = true;
-    _controller!.takePicture().then(
-      (file) async {
-        final capturedBytes = await File(file.path).readAsBytes();
+    await _controller!.takePicture().then((file) async {
+      final capturedBytes = await File(file.path).readAsBytes();
 
-        final img.Image capturedImage = img.decodeImage(capturedBytes)!;
+      final img.Image capturedImage = img.decodeImage(capturedBytes)!;
 
-        int originX =
-            ImageUtil.getOriginX(_initialOriginX, capturedImage.height);
-        int originY =
-            ImageUtil.getOriginY(_initialOriginY, capturedImage.width);
-        int newWidth =
-            ImageUtil.getNewWidth(_initialWidth, capturedImage.height);
-        int newHeight =
-            ImageUtil.getNewHeight(_initialHeight, capturedImage.width);
+      int originX = ImageUtil.getOriginX(_initialOriginX, capturedImage.height);
+      int originY = ImageUtil.getOriginY(_initialOriginY, capturedImage.width);
+      int newWidth = ImageUtil.getNewWidth(_initialWidth, capturedImage.height);
+      int newHeight = ImageUtil.getNewHeight(
+        _initialHeight,
+        capturedImage.width,
+      );
 
-        if (originX + newWidth > capturedImage.height)
-          newWidth = capturedImage.height - originX;
+      if (originX + newWidth > capturedImage.height) {
+        newWidth = capturedImage.height - originX;
+      }
 
-        if (originY + newHeight > capturedImage.width)
-          newHeight = capturedImage.width - originY;
+      if (originY + newHeight > capturedImage.width) {
+        newHeight = capturedImage.width - originY;
+      }
 
-        // Crop the image using the image package
-        img.Image croppedTempImage = img.copyCrop(capturedImage,
-            y: originY, x: originX, width: newWidth, height: newHeight);
+      // Crop the image using the image package
+      img.Image croppedTempImage = img.copyCrop(
+        capturedImage,
+        y: originY,
+        x: originX,
+        width: newWidth,
+        height: newHeight,
+      );
 
-        // Convert the cropped image back to bytes
-        final croppedBytesImage = img.encodeJpg(croppedTempImage);
+      // Convert the cropped image back to bytes
+      final croppedBytesImage = img.encodeJpg(croppedTempImage);
 
-        // Save the cropped image to a temporary file
-        final tempDir = await getTemporaryDirectory();
-        final croppedFile = File(
-            '${tempDir.path}/cropped_image_${DateTime.now().millisecondsSinceEpoch}.jpg');
-        await croppedFile.writeAsBytes(croppedBytesImage);
+      // Save the cropped image to a temporary file
+      final tempDir = await getTemporaryDirectory();
+      final croppedFile = File(
+        '${tempDir.path}/cropped_image_${DateTime.now().millisecondsSinceEpoch}.jpg',
+      );
+      await croppedFile.writeAsBytes(croppedBytesImage);
 
-        final croppedBytes = await File(croppedFile.path).readAsBytes();
-        final img.Image croppedImage = img.decodeImage(croppedBytes)!;
+      final croppedBytes = await File(croppedFile.path).readAsBytes();
+      final img.Image croppedImage = img.decodeImage(croppedBytes)!;
 
-        final img.Image flippedImage =
-            img.flip(croppedImage, direction: FlipDirection.horizontal);
+      final img.Image flippedImage = img.flip(
+        croppedImage,
+        direction: FlipDirection.horizontal,
+      );
 
-        Directory appDocDirectory = await getApplicationDocumentsDirectory();
+      Directory appDocDirectory = await getApplicationDocumentsDirectory();
 
-        new Directory(
-          appDocDirectory.path + '/' + 'dir',
-        )
-            .create(recursive: true)
-            // The created directory is returned as a Future.
-            .then(
-          (Directory directory) async {
-            final File newFlippedFile = await File(directory.path +
-                    DateTime.now().millisecondsSinceEpoch.toString() +
-                    "tapSelfie.png")
-                .writeAsBytes(
-              encodePng(
-                flippedImage,
-              ),
-            );
+      Directory('${appDocDirectory.path}/dir').create(recursive: true)
+      // The created directory is returned as a Future.
+      .then((Directory directory) async {
+        final File newFlippedFile = await File(
+          "${directory.path}/${DateTime.now().millisecondsSinceEpoch}_tapSelfie.png",
+        ).writeAsBytes(encodePng(flippedImage));
 
-            regController.selfieImageFile = newFlippedFile;
-            regController.isCameraInProcess.value = false;
-            Get.toNamed(
-              RouteHelper.getRegImagePreviewRoute(
-                AppConstants.REG_IMAGE_TYPE_SELFIE,
-              ),
-            );
-          },
+        regController.selfieImageFile = newFlippedFile;
+        regController.isCameraInProcess.value = false;
+        Get.toNamed(
+          RouteHelper.getRegImagePreviewRoute(
+            AppConstants.REG_IMAGE_TYPE_SELFIE,
+          ),
         );
-      },
-    );
+      });
+    });
   }
 }
 
 class InvertedCircleClipper extends CustomClipper<Path> {
   @override
   Path getClip(Size size) {
-    return new Path()
+    return Path()
       // ..addOval(new Rect.fromCircle(
       //     center: new Offset(size.width / 2, size.height / 2),
       //     radius: size.width * 0.45))
-      ..addRect(
-          new Rect.fromLTWH(50, 150, size.width - 100, (size.width - 100)))
-      ..addRect(new Rect.fromLTWH(0.0, 0.0, size.width, size.height))
+      ..addRect(Rect.fromLTWH(50, 150, size.width - 100, (size.width - 100)))
+      ..addRect(Rect.fromLTWH(0.0, 0.0, size.width, size.height))
       ..fillType = PathFillType.evenOdd;
   }
 

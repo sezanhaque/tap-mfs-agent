@@ -10,13 +10,18 @@ class FeesAndChargesModel {
   double? NewBalance;
   double? OldBalance;
   double? TotalPayable;
-  FeesAndChargesModel(
-      {this.Amount, this.ChannelId, this.FromUserNumber, this.ToUserNumber});
-  double? _parseValue(value) {
-    if (value == null)
+  FeesAndChargesModel({
+    this.Amount,
+    this.ChannelId,
+    this.FromUserNumber,
+    this.ToUserNumber,
+  });
+  double? _parseValue(String? value) {
+    if (value == null || value.isEmpty) {
       return 0;
-    else
-      return value.toDouble();
+    } else {
+      return double.tryParse(value);
+    }
   }
 
   FeesAndChargesModel.fromJson(Map<String, dynamic> json) {
@@ -34,18 +39,18 @@ class FeesAndChargesModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['Amount'] = this.Amount;
-    data['ChannelId'] = this.ChannelId;
-    data['FromUserNumber'] = this.FromUserNumber;
-    data['ToUserNumber'] = this.ToUserNumber;
-    data['TransactionType'] = this.TransactionType;
-    data['ChargeAmount'] = this.ChargeAmount;
-    data['CommissionAmount'] = this.CommissionAmount;
-    data['HasSufficientBalance'] = this.HasSufficientBalance;
-    data['NewBalance'] = this.NewBalance;
-    data['OldBalance'] = this.OldBalance;
-    data['TotalPayable'] = this.TotalPayable;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['Amount'] = Amount;
+    data['ChannelId'] = ChannelId;
+    data['FromUserNumber'] = FromUserNumber;
+    data['ToUserNumber'] = ToUserNumber;
+    data['TransactionType'] = TransactionType;
+    data['ChargeAmount'] = ChargeAmount;
+    data['CommissionAmount'] = CommissionAmount;
+    data['HasSufficientBalance'] = HasSufficientBalance;
+    data['NewBalance'] = NewBalance;
+    data['OldBalance'] = OldBalance;
+    data['TotalPayable'] = TotalPayable;
     return data;
   }
 }

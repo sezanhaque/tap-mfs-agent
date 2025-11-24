@@ -10,13 +10,15 @@ import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 
 class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key});
+
   @override
-  _SplashScreenState createState() => _SplashScreenState();
+  SplashScreenState createState() => SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen>
+class SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
-  GlobalKey<ScaffoldState> _globalKey = GlobalKey();
+  final GlobalKey<ScaffoldState> _globalKey = GlobalKey();
 
   late AnimationController _controller;
 
@@ -54,45 +56,43 @@ class _SplashScreenState extends State<SplashScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       key: _globalKey,
-      body: Container(
-        child: Column(
-          children: [
-            Container(
-              height: MediaQuery.of(context).size.height * 0.95,
-              child: Center(
-                child: Padding(
-                  padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
-                  child: Lottie.asset(
-                    ImageConstants.logo_tap_lottie,
-                    fit: BoxFit.scaleDown,
-                    width: 200,
-                    height: 250,
-                    alignment: Alignment(0, 0),
-                    animate: true,
-                    repeat: false,
-                    controller: _controller,
-                    onLoaded: (composition) {
-                      // Set the duration to the Lottie's duration and play the animation
-                      _controller.duration = composition.duration;
-                      _controller.forward();
+      body: Column(
+        children: [
+          SizedBox(
+            height: MediaQuery.of(context).size.height * 0.95,
+            child: Center(
+              child: Padding(
+                padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+                child: Lottie.asset(
+                  ImageConstants.logo_tap_lottie,
+                  fit: BoxFit.scaleDown,
+                  width: 200,
+                  height: 250,
+                  alignment: Alignment(0, 0),
+                  animate: true,
+                  repeat: false,
+                  controller: _controller,
+                  onLoaded: (composition) {
+                    // Set the duration to the Lottie's duration and play the animation
+                    _controller.duration = composition.duration;
+                    _controller.forward();
 
-                      // Navigate only after the animation is done playing
-                      _controller.addStatusListener((AnimationStatus status) {
-                        if (status == AnimationStatus.completed) {
-                          _route();
-                        }
-                      });
-                    },
-                  ),
+                    // Navigate only after the animation is done playing
+                    _controller.addStatusListener((AnimationStatus status) {
+                      if (status == AnimationStatus.completed) {
+                        _route();
+                      }
+                    });
+                  },
                 ),
               ),
             ),
-            Text(
-              "version".tr,
-              style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
-            )
-          ],
-        ),
+          ),
+          Text(
+            "version".tr,
+            style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
+          ),
+        ],
       ),
     );
   }

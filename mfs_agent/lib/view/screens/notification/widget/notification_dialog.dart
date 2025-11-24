@@ -8,14 +8,16 @@ import 'package:get/get.dart';
 
 class NotificationDialog extends StatelessWidget {
   final NotificationModel notificationModel;
-  NotificationDialog({required this.notificationModel});
+
+  const NotificationDialog({super.key, required this.notificationModel});
 
   @override
   Widget build(BuildContext context) {
     return Dialog(
       shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(10.0))),
-      child: Container(
+        borderRadius: BorderRadius.all(Radius.circular(10.0)),
+      ),
+      child: SizedBox(
         width: 400,
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -31,10 +33,12 @@ class NotificationDialog extends StatelessWidget {
               height: 150,
               width: MediaQuery.of(context).size.width,
               margin: EdgeInsets.symmetric(
-                  horizontal: Dimensions.PADDING_SIZE_LARGE),
+                horizontal: Dimensions.PADDING_SIZE_LARGE,
+              ),
               decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: Theme.of(context).primaryColor.withOpacity(0.20)),
+                borderRadius: BorderRadius.circular(10),
+                color: Theme.of(context).primaryColor.withValues(alpha: 0.20),
+              ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(10),
                 child: FadeInImage.assetNetwork(
@@ -56,13 +60,15 @@ class NotificationDialog extends StatelessWidget {
             SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
             Padding(
               padding: EdgeInsets.symmetric(
-                  horizontal: Dimensions.PADDING_SIZE_LARGE),
+                horizontal: Dimensions.PADDING_SIZE_LARGE,
+              ),
               child: Text(
                 notificationModel.title!,
                 textAlign: TextAlign.center,
                 style: robotoMedium.copyWith(
-                    color: Theme.of(context).primaryColor,
-                    fontSize: Dimensions.FONT_SIZE_LARGE),
+                  color: Theme.of(context).primaryColor,
+                  fontSize: Dimensions.FONT_SIZE_LARGE,
+                ),
               ),
             ),
             Padding(
@@ -71,7 +77,8 @@ class NotificationDialog extends StatelessWidget {
                 notificationModel.description!,
                 textAlign: TextAlign.center,
                 style: robotoRegular.copyWith(
-                    color: Theme.of(context).disabledColor),
+                  color: Theme.of(context).disabledColor,
+                ),
               ),
             ),
           ],

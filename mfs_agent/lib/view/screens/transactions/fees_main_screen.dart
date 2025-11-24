@@ -4,7 +4,6 @@ import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/system_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
@@ -14,17 +13,23 @@ import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class FeesScreen extends StatelessWidget {
-  // List<Color> gridColors = [GridColor3, Green100, GridColor1, GridColor2];
+import '../../../models/company_model.dart';
+
+class FeesScreen extends StatefulWidget {
+  const FeesScreen({super.key});
+
+  @override
+  FeesScreenState createState() => FeesScreenState();
+}
+
+class FeesScreenState extends State<FeesScreen> {
   List<Color> gridColors = [GridColor3, Green100, GridColor1, GridColor2];
   int _gridColorIndex = 0;
   int getGridColorIndex() {
     _gridColorIndex++;
     if (_gridColorIndex > 2) {
-      var newv = ((_gridColorIndex / 3).floor() + _gridColorIndex % 3) % 3;
-      return newv;
+      return ((_gridColorIndex / 3).floor() + _gridColorIndex % 3) % 3;
     }
-    // _gridColorIndex = _gridColorIndex % 4;
     return _gridColorIndex % 3;
   }
 
@@ -36,7 +41,8 @@ class FeesScreen extends StatelessWidget {
         onTap: () {
           if (ImplementedBills.contains('NID')) {
             Get.toNamed(
-                RouteHelper.getTrnsInfoInputScreen(TrnsType.NIDFees.index));
+              RouteHelper.getTrnsInfoInputScreen(TrnsType.NIDFees.index),
+            );
           } else {}
         },
         child: GridCardUnit(
@@ -53,9 +59,11 @@ class FeesScreen extends StatelessWidget {
         onTap: () {
           if (ImplementedBills.contains('PASSPORT')) {
             Get.toNamed(
-                RouteHelper.getTrnsInfoInputScreen(TrnsType.NIDFees.index));
-          } else
+              RouteHelper.getTrnsInfoInputScreen(TrnsType.NIDFees.index),
+            );
+          } else {
             showComingSoonDialog();
+          }
         },
         child: GridCardUnit(
           cardWidth: (SizeConfig.screenWidth! - 60) / 3,
@@ -83,17 +91,20 @@ class FeesScreen extends StatelessWidget {
           //       arguments: UTILITY_BILL_TYPE.INSURANCE);
           // }
 
-          Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
-              arguments: UTILITY_BILL_TYPE.INSURANCE);
+          // Get.toNamed(
+          //   RouteHelper.getTrnsUtilityBillListScreen(),
+          //   arguments: UTILITY_BILL_TYPE.INSURANCE,
+          // );
 
-          // if (ImplementedBills.contains('INSURANCE')) {
-          //   // Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(
-          //   //     TrnsType.Insurance.index));
-          //   Get.toNamed(
-          //       RouteHelper.getTrnsCompaniesScreen(TrnsType.Insurance.index));
-          // }
-          //  else
-          //   showComingSoonDialog();
+          if (ImplementedBills.contains('INSURANCE')) {
+            // Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(
+            //     TrnsType.Insurance.index));
+            Get.toNamed(
+              RouteHelper.getTrnsCompaniesScreen(TrnsType.Insurance.index),
+            );
+          } else {
+            showComingSoonDialog();
+          }
         },
         child: GridCardUnit(
           cardWidth: (SizeConfig.screenWidth! - 60) / 3,
@@ -109,8 +120,9 @@ class FeesScreen extends StatelessWidget {
         onTap: () {
           if (ImplementedBills.contains('INSTITUTIONS')) {
             Get.toNamed(RouteHelper.getTrnsInstituteListScreen());
-          } else
+          } else {
             showComingSoonDialog();
+          }
         },
         child: GridCardUnit(
           cardWidth: (SizeConfig.screenWidth! - 60) / 3,
@@ -127,9 +139,11 @@ class FeesScreen extends StatelessWidget {
           if (ImplementedBills.contains('DONATION')) {
             Get.find<TrnsController>().resetValues();
             Get.toNamed(
-                RouteHelper.getTrnsCompaniesScreen(TrnsType.Institution.index));
-          } else
+              RouteHelper.getTrnsCompaniesScreen(TrnsType.Institution.index),
+            );
+          } else {
             showComingSoonDialog();
+          }
         },
         child: GridCardUnit(
           cardWidth: (SizeConfig.screenWidth! - 60) / 3,
@@ -140,27 +154,77 @@ class FeesScreen extends StatelessWidget {
         ),
       ),
 
-      /// Govt Fees
+      //LNTXE
       GestureDetector(
         onTap: () {
-          var utilityBillTypeResult =
-              UtilityBillService.getUtilityBillTypeIfImplemented(
-                  UTILITY_BILL_TYPE.GOVT.toShortString());
-
-          if (utilityBillTypeResult is UTILITY_BILL_TYPE) {
-            Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
-                arguments: utilityBillTypeResult);
-          } else
-            showComingSoonDialog();
+          if (ImplementedBills.contains('LNTXE')) {
+            Get.find<TrnsController>().resetValues();
+            Get.find<TrnsController>().selectedCompany = CompanyModel(
+              code: "LNTXE",
+              description: "LNTXE".tr,
+              iconSource: ImageConstants.LNTXE,
+            );
+            Get.toNamed(
+              RouteHelper.getTrnsInfoInputScreen(TrnsType.LNTXE.index),
+            );
+          } else {
+            showMessageDialog(
+              isError: false,
+              bodyContent: Column(
+                children: [
+                  Text('not_available'.tr, style: RichTextNormaStyle),
+                  Text('coming_soon'.tr, style: RichTextBoldStyle),
+                ],
+              ),
+              footerContent: Text(
+                'back'.tr,
+                style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE,
+                  color: BtnTextColor,
+                ),
+              ),
+              footerBgColor: PrimaryColor,
+              bodyIcon: "assets/icons/ic_coming_soon.svg",
+              footerWidgetOnTap: () {
+                Get.back();
+              },
+            );
+          }
         },
         child: GridCardUnit(
           cardWidth: (SizeConfig.screenWidth! - 60) / 3,
           cardHeight: (SizeConfig.screenWidth! - 60) / 3.6,
           color: gridColors[getGridColorIndex()],
-          cardBodyImgPath: ImageConstants.GOVT_FEES,
-          cardFooterText: 'govt'.tr,
+          cardBodyImgPath: ImageConstants.LNTXE,
+          cardFooterText: 'LNTXE'.tr,
         ),
       ),
+
+      /// Govt Fees - Dynamic Utility
+      // GestureDetector(
+      //   onTap: () {
+      //     var utilityBillTypeResult =
+      //         UtilityBillService.getUtilityBillTypeIfImplemented(
+      //           UTILITY_BILL_TYPE.GOVT.toShortString(),
+      //         );
+
+      //     if (utilityBillTypeResult is UTILITY_BILL_TYPE) {
+      //       Get.toNamed(
+      //         RouteHelper.getTrnsUtilityBillListScreen(),
+      //         arguments: utilityBillTypeResult,
+      //       );
+      //     } else {
+      //       showComingSoonDialog();
+      //     }
+      //   },
+      //   child: GridCardUnit(
+      //     cardWidth: (SizeConfig.screenWidth! - 60) / 3,
+      //     cardHeight: (SizeConfig.screenWidth! - 60) / 3.6,
+      //     color: gridColors[getGridColorIndex()],
+      //     cardBodyImgPath: ImageConstants.GOVT_FEES,
+      //     cardFooterText: 'govt'.tr,
+      //   ),
+      // ),
       GestureDetector(
         onTap: () {
           if (ImplementedBills.contains('ARMY_RECRUITMENT')) {
@@ -168,24 +232,26 @@ class FeesScreen extends StatelessWidget {
           } else {
             // showCustomSnackBar('Coming Soon');
             showMessageDialog(
-                isError: false,
-                bodyContent: Column(
-                  children: [
-                    Text('not_available'.tr, style: RichTextNormaStyle),
-                    Text('coming_soon'.tr, style: RichTextBoldStyle)
-                  ],
+              isError: false,
+              bodyContent: Column(
+                children: [
+                  Text('not_available'.tr, style: RichTextNormaStyle),
+                  Text('coming_soon'.tr, style: RichTextBoldStyle),
+                ],
+              ),
+              footerContent: Text(
+                'back'.tr,
+                style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_LARGE,
+                  color: BtnTextColor,
                 ),
-                footerContent: Text(
-                  'back'.tr,
-                  style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_LARGE,
-                      color: BtnTextColor),
-                ),
-                footerBgColor: PrimaryColor,
-                bodyIcon: "assets/icons/ic_coming_soon.svg",
-                footerWidgetOnTap: () {
-                  Get.back();
-                });
+              ),
+              footerBgColor: PrimaryColor,
+              bodyIcon: "assets/icons/ic_coming_soon.svg",
+              footerWidgetOnTap: () {
+                Get.back();
+              },
+            );
           }
         },
         child: GridCardUnit(
@@ -195,29 +261,32 @@ class FeesScreen extends StatelessWidget {
           cardBodyImgPath: ImageConstants.ARMY_RECRUITMENT,
           cardFooterText: 'recruitment'.tr,
         ),
-      )
+      ),
     ];
     return staticGridItems;
   }
 
   void showComingSoonDialog() => showMessageDialog(
-      isError: false,
-      bodyContent: Column(
-        children: [
-          Text('not_available'.tr, style: RichTextNormaStyle),
-          Text('coming_soon'.tr, style: RichTextBoldStyle)
-        ],
+    isError: false,
+    bodyContent: Column(
+      children: [
+        Text('not_available'.tr, style: RichTextNormaStyle),
+        Text('coming_soon'.tr, style: RichTextBoldStyle),
+      ],
+    ),
+    footerContent: Text(
+      'back'.tr,
+      style: TextStyle(
+        fontSize: Dimensions.FONT_SIZE_LARGE,
+        color: BtnTextColor,
       ),
-      footerContent: Text(
-        'back'.tr,
-        style: TextStyle(
-            fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-      ),
-      footerBgColor: PrimaryColor,
-      bodyIcon: "assets/icons/ic_coming_soon.svg",
-      footerWidgetOnTap: () {
-        Get.back();
-      });
+    ),
+    footerBgColor: PrimaryColor,
+    bodyIcon: "assets/icons/ic_coming_soon.svg",
+    footerWidgetOnTap: () {
+      Get.back();
+    },
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -226,18 +295,17 @@ class FeesScreen extends StatelessWidget {
       child: GetBuilder<TrnsController>(
         builder: (controller) {
           return Scaffold(
-            appBar: CustomAppBar(
-              title: "fees_payment".tr,
-            ),
+            appBar: CustomAppBar(title: "fees_payment".tr),
             //bottomNavigationBar: BottomNavBar(),
             body: controller.isLoading
-                ? Container(child: Center(child: CircularProgressIndicator()))
+                ? Center(child: CircularProgressIndicator())
                 : SingleChildScrollView(
                     child: Padding(
                       padding: EdgeInsets.only(
-                          left: AppLeftPadding,
-                          right: AppRightPadding,
-                          top: 30),
+                        left: AppLeftPadding,
+                        right: AppRightPadding,
+                        top: 30,
+                      ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -247,30 +315,35 @@ class FeesScreen extends StatelessWidget {
                           // SpaceVerticalMedium(),
                           ...controller
                               .getChunksList(makeStaticGridItems())
-                              .map((items) => Column(
-                                    children: [
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: List<Widget>.from(
-                                            items.map((item) => item == null
-                                                ? Container(
-                                                    width: (SizeConfig
-                                                                .screenWidth! -
-                                                            60) /
-                                                        3,
-                                                    height: (SizeConfig
-                                                                .screenWidth! -
-                                                            60) /
-                                                        3.6,
-                                                  )
-                                                : item)),
+                              .map(
+                                (items) => Column(
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: List<Widget>.from(
+                                        items.map(
+                                          (item) =>
+                                              item ??
+                                              SizedBox(
+                                                width:
+                                                    (SizeConfig.screenWidth! -
+                                                        60) /
+                                                    3,
+                                                height:
+                                                    (SizeConfig.screenWidth! -
+                                                        60) /
+                                                    3.6,
+                                              ),
+                                        ),
                                       ),
-                                      SpaceVerticalMedium(),
-                                    ],
-                                  )),
+                                    ),
+                                    SpaceVerticalMedium(),
+                                  ],
+                                ),
+                              ),
                         ],
                       ),
                     ),
@@ -292,49 +365,43 @@ class BillInfoCard extends StatelessWidget {
   final Widget? description;
   final double? width;
 
-  const BillInfoCard(
-      {Key? key,
-      this.color,
-      this.headerIconPath,
-      this.date,
-      this.title,
-      this.subTitle,
-      this.amount,
-      this.description,
-      this.width})
-      : super(key: key);
+  const BillInfoCard({
+    super.key,
+    this.color,
+    this.headerIconPath,
+    this.date,
+    this.title,
+    this.subTitle,
+    this.amount,
+    this.description,
+    this.width,
+  });
 
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
     return Container(
       width: width,
       padding: EdgeInsets.all(10),
       // width: cardWidth ?? (SizeConfig.screenWidth - 90) / 2,
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadiusMedium,
-      ),
+      decoration: BoxDecoration(color: color, borderRadius: BorderRadiusMedium),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              IconCircular(
-                height: 25,
-                width: 25,
-                iconPath: headerIconPath!,
-              ),
+              IconCircular(height: 25, width: 25, iconPath: headerIconPath!),
               Container(
-                  padding: EdgeInsets.symmetric(vertical: 3, horizontal: 5),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadiusMedium,
-                  ),
-                  child: Text(date!,
-                      style: TextStyle(
-                          fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL)))
+                padding: EdgeInsets.symmetric(vertical: 3, horizontal: 5),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadiusMedium,
+                ),
+                child: Text(
+                  date!,
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
+                ),
+              ),
             ],
           ),
           SpaceVerticalSmall(),
@@ -342,22 +409,28 @@ class BillInfoCard extends StatelessWidget {
             title!,
             style: TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
           ),
-          Text(subTitle ?? "",
-              style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT)),
+          Text(
+            subTitle ?? "",
+            style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+          ),
           Container(
-              padding: EdgeInsets.symmetric(vertical: 15), child: description),
+            padding: EdgeInsets.symmetric(vertical: 15),
+            child: description,
+          ),
           Container(
-              width: double.maxFinite,
-              padding: EdgeInsets.symmetric(vertical: 3, horizontal: 5),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadiusMedium,
+            width: double.maxFinite,
+            padding: EdgeInsets.symmetric(vertical: 3, horizontal: 5),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadiusMedium,
+            ),
+            child: Center(
+              child: Text(
+                amount.toString(),
+                style: TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
               ),
-              child: Center(
-                child: Text(amount.toString(),
-                    style:
-                        TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE)),
-              ))
+            ),
+          ),
         ],
       ),
     );

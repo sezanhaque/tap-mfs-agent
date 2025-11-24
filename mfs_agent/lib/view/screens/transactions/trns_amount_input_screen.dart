@@ -3,7 +3,7 @@ import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/models/configDataModel.dart';
+import 'package:agentapp/models/config_data_model.dart';
 import 'package:agentapp/models/dpdc_fetch_model.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
 import 'package:agentapp/util/dimensions.dart';
@@ -25,14 +25,14 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
-import '../../../helper/app_utlis.dart';
-
 class TrnsAmountInputScreen extends StatefulWidget {
+  const TrnsAmountInputScreen({super.key});
+
   @override
-  _TrnsAmountInputScreenState createState() => _TrnsAmountInputScreenState();
+  TrnsAmountInputScreenState createState() => TrnsAmountInputScreenState();
 }
 
-class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
+class TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
   GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
   var amountFocusNode = FocusNode();
   TextEditingController dsrPhoneNumberController = TextEditingController(
@@ -57,7 +57,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
         ImageConstants.nidSvg,
         height: 23,
         fit: BoxFit.fitHeight,
-        color: PrimaryColor,
+        colorFilter: ColorFilter.mode(PrimaryColor, BlendMode.srcIn),
       ),
     ],
   );
@@ -94,9 +94,9 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                   (e) => Column(
                     children: [
                       ShadowedRadioButton(
-                        text:
-                            // '${e.index == 0 ? 'DSO' : 'Distributor'} (${recipientNumber})',
-                            '${e.index == 0 ? 'DSO (${dsrPhoneNumberController.text})' : 'Distributor (${destributorPhoneNumberController.text})'}',
+                        text: e.index == 0
+                            ? 'DSO (${dsrPhoneNumberController.text})'
+                            : 'Distributor (${destributorPhoneNumberController.text})',
                         value: e.index == 0 ? true : false,
                         groupValue: isDsrSelected,
                         onChange: (value) {
@@ -129,7 +129,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
             SpaceHorizontalSmall(),
             Text(
               recipientNumber != ''
-                  ? '${isDsrSelected ? 'DSO' : 'Distributor'} (${recipientNumber})'
+                  ? '${isDsrSelected ? 'DSO' : 'Distributor'} ($recipientNumber)'
                   : 'Not Found',
               style: TextStyle(
                 fontSize: Dimensions.FONT_SIZE_DEFAULT,
@@ -143,7 +143,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     crossAxisAlignment: CrossAxisAlignment.center,
     children: [
       Text(
-        "to".tr + ': ',
+        '${"to".tr}: ',
         style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
       ),
       SpaceHorizontalMedium(),
@@ -154,18 +154,14 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
         ),
       ),
       SpaceHorizontalMedium(),
-      Container(
-        child: CachedNetworkImage(
-          imageUrl: controller.selectedCompany!.iconSource!,
-          height: 40,
-          width: 40,
-          fit: BoxFit.contain,
-          placeholder: (context, url) => CircularProgressIndicator(),
-          errorWidget: (context, url, error) =>
-              Image.asset(ImageConstants.TAP_LOGO, fit: BoxFit.contain),
-        ),
-        // Image.network(controller.selectedCompany!.iconSource!,
-        //     height: 40, width: 40, fit: BoxFit.contain),
+      CachedNetworkImage(
+        imageUrl: controller.selectedCompany!.iconSource!,
+        height: 40,
+        width: 40,
+        fit: BoxFit.contain,
+        placeholder: (context, url) => CircularProgressIndicator(),
+        errorWidget: (context, url, error) =>
+            Image.asset(ImageConstants.TAP_LOGO, fit: BoxFit.contain),
       ),
     ],
   );
@@ -214,12 +210,15 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     ],
   );
 
-  Widget getHeaderInfo({payload, TrnsController? controller}) {
+  Widget getHeaderInfo({
+    Map<String, dynamic>? payload,
+    TrnsController? controller,
+  }) {
     if ((int.parse(Get.parameters['trnsType']!) == TrnsType.NIDFees.index)) {
       return nidHeaderInfo();
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.CashIn.index)) {
-      return cashInHeaderInfo(payload['recipientNumber']);
+      return cashInHeaderInfo(payload!['recipientNumber']);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.Insurance.index)) {
       return insuranceHeaderInfo(controller!);
@@ -228,7 +227,6 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
       return insuranceHeaderInfo(controller!);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.B2BREFUND.index)) {
-      // controller.recipientPhoneNumberController.text = '017111111111';
       return b2bRefundHeaderInfo(
         isDsrSelected
             ? dsrPhoneNumberController.text
@@ -249,8 +247,9 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.Institution.index)) {
       return insuranceHeaderInfo(controller!);
-    } else
+    } else {
       return SizedBox.shrink();
+    }
   }
 
   void checkInputRange(String code) {
@@ -395,13 +394,14 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
       String? message = "";
 
       if (responses[0].body['message'] != null ||
-          responses[0].body['message'] != "")
+          responses[0].body['message'] != "") {
         message = responses[0].body['message'];
-      else if (responses[1].body['message'] != null ||
-          responses[0].body['message'] != "")
+      } else if (responses[1].body['message'] != null ||
+          responses[0].body['message'] != "") {
         message = responses[1].body['message'];
-      else
+      } else {
         message = 'Something went wrong. Try later.';
+      }
 
       showSnackBar(message: message, type: SnackbarType.Failed.index);
     } else {
@@ -500,12 +500,13 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
       checkAmountThreshold(controller);
     } else if (int.parse(Get.parameters['trnsType']!) ==
         TrnsType.B2BREFUND.index) {
-      if (isDsrSelected)
+      if (isDsrSelected) {
         controller.recipientPhoneNumberController.text =
             dsrPhoneNumberController.text;
-      else
+      } else {
         controller.recipientPhoneNumberController.text =
             destributorPhoneNumberController.text;
+      }
       checkInputRange('PAY');
     } else if (int.parse(Get.parameters['trnsType']!) ==
         TrnsType.CashIn.index) {
@@ -674,9 +675,10 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
         dsrPhoneNumberController.text = response.body['dsrNumber'];
       }
       if (response.body['distributorNumber'] != null &&
-          response.body['distributorNumber'] != '')
+          response.body['distributorNumber'] != '') {
         destributorPhoneNumberController.text =
             response.body['distributorNumber'];
+      }
       if (responses[1].statusCode == 200) {
         controller.walletBalance = double.parse(
           double.parse(responses[1].body["currentBalance"]).toStringAsFixed(2),
@@ -743,9 +745,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                     bottom: SizeConfig.screenHeight! * FooterTextPadding,
                   ),
                   child: controller.isNextLoading
-                      ? Container(
-                          child: Center(child: CircularProgressIndicator()),
-                        )
+                      ? Center(child: CircularProgressIndicator())
                       : FooterButton(
                           title: 'next'.tr,
                           onPress: controller.amountTextController.text == ""
@@ -762,7 +762,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
               ),
             ),
             body: controller.isLoading
-                ? Container(child: Center(child: CircularProgressIndicator()))
+                ? Center(child: CircularProgressIndicator())
                 : Column(
                     children: [
                       Expanded(
@@ -885,8 +885,7 @@ class _TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
                                                   ],
                                                 ),
                                                 Text(
-                                                  "current_balance".tr +
-                                                      ": ৳${controller.walletBalance}",
+                                                  "${"current_balance".tr}: ৳${controller.walletBalance}",
                                                 ),
                                               ],
                                             ),

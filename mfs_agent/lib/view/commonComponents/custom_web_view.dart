@@ -10,7 +10,7 @@ class CustomWebView extends StatelessWidget {
   final String? url;
 
   // WebViewController needs to be initialized in the build method or constructor
-  CustomWebView({Key? key, required this.url}) : super(key: key);
+  const CustomWebView({super.key, required this.url});
 
   @override
   Widget build(BuildContext context) {
@@ -35,14 +35,11 @@ class CustomWebView extends StatelessWidget {
       ..loadRequest(Uri.parse(url!));
 
     return Expanded(
-      child: Container(
+      child: SizedBox(
         height: SizeConfig.screenHeight! * 0.8,
         width: SizeConfig.screenWidth,
-        child: WebViewWidget(
-          controller: webViewController,
-        ),
+        child: WebViewWidget(controller: webViewController),
       ),
     );
   }
 }
-

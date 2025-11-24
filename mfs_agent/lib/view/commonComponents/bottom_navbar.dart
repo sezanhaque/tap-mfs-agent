@@ -6,9 +6,9 @@ import 'package:flutter/material.dart';
 class BottomNavBar extends StatelessWidget {
   final int currentTab;
   const BottomNavBar({
-    Key? key,
+    super.key,
     this.currentTab = 0,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +44,6 @@ class BottomNavBar extends StatelessWidget {
                     height: 25,
                   ),
                   onPressed: () {
-                    //Navigator.pushNamed(context, '/favourites');
                   }),
               IconButton(
                   padding: EdgeInsets.zero,

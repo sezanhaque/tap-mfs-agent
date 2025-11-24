@@ -8,10 +8,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class TrnsWaadaaInsureScreenWebView extends StatelessWidget {
+  const TrnsWaadaaInsureScreenWebView({super.key});
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    // TODO: implement build
+
     return SafeArea(
       child: GetBuilder<TrnsController>(
         initState: (_) {
@@ -22,30 +24,26 @@ class TrnsWaadaaInsureScreenWebView extends StatelessWidget {
         builder: (controller) {
           return Scaffold(
             appBar: CustomAppBar(
-                title: getTrnsAppBarTitle(
-                    transactionType: int.parse(Get.parameters['trnsType']!),
-                    overWriteTitle: controller.companyAppBarTitle())),
+              title: getTrnsAppBarTitle(
+                transactionType: int.parse(Get.parameters['trnsType']!),
+                overWriteTitle: controller.companyAppBarTitle(),
+              ),
+            ),
             body: controller.isLoading
-                ? Container(
-                    child: Center(
-                      child: CircularProgressIndicator(),
+                ? Center(child: CircularProgressIndicator())
+                : Padding(
+                    padding: EdgeInsets.only(
+                      left: AppLeftPadding,
+                      right: AppRightPadding,
+                      top: 10,
                     ),
-                  )
-                : Container(
-                    child: Padding(
-                      padding: EdgeInsets.only(
-                        left: AppLeftPadding,
-                        right: AppRightPadding,
-                        top: 10,
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          CustomWebView(url: Get.parameters['url']),
-                          SpaceVerticalSmall(),
-                        ],
-                      ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CustomWebView(url: Get.parameters['url']),
+                        SpaceVerticalSmall(),
+                      ],
                     ),
                   ),
           );

@@ -12,22 +12,28 @@ class ReceiptDetailsRepo {
   final SharedPreferences sharedPreferences;
   static const String TAG = "ReceiptDetailsRepo";
 
-  ReceiptDetailsRepo(
-      {required this.apiClient, required this.sharedPreferences});
+  ReceiptDetailsRepo({
+    required this.apiClient,
+    required this.sharedPreferences,
+  });
 
   /// Get Receipt data
-  Future<Response> getReceiptData(
-      {required String transactionId, required String transactionType}) async {
+  Future<Response> getReceiptData({
+    required String transactionId,
+    required String transactionType,
+  }) async {
     String token = sharedPreferences.getString(AppConstants.TOKEN)!;
-    String msisdn =
-        sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER)!;
+    String msisdn = sharedPreferences.getString(
+      AppConstants.USER_MOBILE_NUMBER,
+    )!;
 
-    log("##### Getting receipt data ##### \ntransactionId: $transactionId \ntransactionType: $transactionType",
-        name: TAG);
+    log(
+      "##### Getting receipt data ##### \ntransactionId: $transactionId \ntransactionType: $transactionType",
+      name: TAG,
+    );
 
     return await apiClient.getData(
-      AppConstants.Get_RECEIPT_DOWNLOAD_DATA +
-          "transactionId=$transactionId&transactionType=$transactionType",
+      "${AppConstants.Get_RECEIPT_DOWNLOAD_DATA}transactionId=$transactionId&transactionType=$transactionType",
       headers: {"msisdn": msisdn, 'Authorization': 'Bearer $token'},
     );
   }

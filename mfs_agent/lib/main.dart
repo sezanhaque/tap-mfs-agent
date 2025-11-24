@@ -65,7 +65,6 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-
   /// Keep track of the last known SIM state.
   String? _lastSimState;
 
@@ -237,7 +236,7 @@ class _MyAppState extends State<MyApp> {
                               Set<WidgetState> states,
                             ) {
                               if (states.contains(WidgetState.pressed)) {
-                                return Colors.green.withOpacity(0.5);
+                                return Colors.green.withValues(alpha: 0.5);
                               }
                               return Colors
                                   .green; // Use the component's default.
@@ -247,7 +246,7 @@ class _MyAppState extends State<MyApp> {
                               Set<WidgetState> states,
                             ) {
                               if (states.contains(WidgetState.pressed)) {
-                                return Colors.white.withOpacity(0.5);
+                                return Colors.white.withValues(alpha: 0.5);
                               }
                               return Colors
                                   .white; // Use the component's default.

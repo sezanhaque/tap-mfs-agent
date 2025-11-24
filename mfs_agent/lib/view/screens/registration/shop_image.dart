@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ShopImage extends StatelessWidget {
-  ShopImage({Key? key}) : super(key: key);
+  const ShopImage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +23,8 @@ class ShopImage extends StatelessWidget {
           children: [
             Padding(
               padding: EdgeInsets.only(
-                  bottom: SizeConfig.screenHeight! * FooterTextPadding),
+                bottom: SizeConfig.screenHeight! * FooterTextPadding,
+              ),
               child: Column(
                 children: [
                   FooterButton(
@@ -39,72 +40,59 @@ class ShopImage extends StatelessWidget {
           ],
         ),
         body: SingleChildScrollView(
-          child: Container(
-            child: Padding(
-              padding: EdgeInsets.only(
-                left: AppLeftPadding,
-                right: AppRightPadding,
-                top: 20,
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      CustomIconButton(
-                        icon: Icons.arrow_back,
-                        onPressed: () {
-                          Get.back();
-                        },
-                      ),
-                      TitleText(
-                        textAlign: TextAlign.right,
-                        text: 'Step 5/5',
-                      )
-                    ],
-                  ),
-                  SizedBox(
-                    height: 20,
-                  ),
-                  Text(
-                    'photo_of_shop'.tr,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w300,
-                      //color: SubTextColor,
+          child: Padding(
+            padding: EdgeInsets.only(
+              left: AppLeftPadding,
+              right: AppRightPadding,
+              top: 20,
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    CustomIconButton(
+                      icon: Icons.arrow_back,
+                      onPressed: () {
+                        Get.back();
+                      },
                     ),
+                    TitleText(textAlign: TextAlign.right, text: 'Step 5/5'),
+                  ],
+                ),
+                SizedBox(height: 20),
+                Text(
+                  'photo_of_shop'.tr,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w300,
+                    //color: SubTextColor,
                   ),
-                  SizedBox(
-                    height: 20,
-                  ),
-                  ImageUpload(
-                    btnText: 'select_from_gallery'.tr,
-                    bgColor: BtnDisableColor,
-                    icon: Icons.image,
-                  ),
-                  SizedBox(
-                    height: 40,
-                  ),
-                  ImageUpload(
-                    btnText: 'capture_photo'.tr,
-                    bgColor: ImageBgColor,
-                    icon: Icons.camera_alt,
-                  ),
-                  SizedBox(
-                    height: 40,
-                  ),
-                  TitleText(
-                    text: '',
-                    fontSize: 16,
-                    color: SubTextColor,
-                    textAlign: TextAlign.center,
-                  )
-                ],
-              ),
+                ),
+                SizedBox(height: 20),
+                ImageUpload(
+                  btnText: 'select_from_gallery'.tr,
+                  bgColor: BtnDisableColor,
+                  icon: Icons.image,
+                ),
+                SizedBox(height: 40),
+                ImageUpload(
+                  btnText: 'capture_photo'.tr,
+                  bgColor: ImageBgColor,
+                  icon: Icons.camera_alt,
+                ),
+                SizedBox(height: 40),
+                TitleText(
+                  text: '',
+                  fontSize: 16,
+                  color: SubTextColor,
+                  textAlign: TextAlign.center,
+                ),
+              ],
             ),
           ),
         ),

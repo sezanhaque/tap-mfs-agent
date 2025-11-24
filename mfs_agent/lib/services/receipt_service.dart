@@ -1,3 +1,5 @@
+// ignore_for_file: camel_case_types
+
 import 'package:agentapp/services/utility_bill_service.dart';
 
 /// Receipt Service enum to maintain which receipt services have been implemented.
@@ -50,7 +52,7 @@ enum RECEIPT_DOWNLOAD_OPTION { DOWNLOAD, SHARE }
 extension ParseToString on ServiceType {
   /// Extension method for Field Types to get the name of the enum value.
   String toShortString() {
-    return this.toString().split('.').last;
+    return toString().split('.').last;
   }
 }
 

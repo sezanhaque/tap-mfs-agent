@@ -20,55 +20,66 @@ class PinChangeController extends GetxController implements GetxService {
 
   bool get isLoading => _isLoading;
 
-  Future<void> pinUpdate(currentPin, newPin) async {
+  Future<void> pinUpdate(String currentPin, String newPin) async {
     _isLoading = true;
     update();
 
-    showtProcessingDialog(message: 'confirming_new_pin');
+    showProcessingDialog(message: 'confirming_new_pin');
     Response response = await menuRepo.pinUpdate(currentPin, newPin);
     if (response.statusCode == 200) {
       Get.back();
       showMessageDialog(
-          isError: false,
-          bodyContent: Text(
-            'pin_change_success_message'.tr,
-            textAlign: TextAlign.center,
+        isError: false,
+        bodyContent: Text(
+          'pin_change_success_message'.tr,
+          textAlign: TextAlign.center,
+        ),
+        footerContent: Text(
+          'sign_in'.tr,
+          style: TextStyle(
+            fontSize: Dimensions.FONT_SIZE_LARGE,
+            color: BtnTextColor,
           ),
-          footerContent: Text(
-            'sign_in'.tr,
-            style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-          ),
-          footerBgColor: PrimaryColor,
-          footerWidgetOnTap: () => logout());
+        ),
+        footerBgColor: PrimaryColor,
+        footerWidgetOnTap: () => logout(),
+      );
     } else if (response.statusCode == 400) {
       Get.back();
       showMessageDialog(
-          isError: true,
-          bodyContent:
-              Text('pin_change_error_message'.tr, textAlign: TextAlign.center),
-          footerContent: Text(
-            'try_again'.tr,
-            style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+        isError: true,
+        bodyContent: Text(
+          'pin_change_error_message'.tr,
+          textAlign: TextAlign.center,
+        ),
+        footerContent: Text(
+          'try_again'.tr,
+          style: TextStyle(
+            fontSize: Dimensions.FONT_SIZE_LARGE,
+            color: BtnTextColor,
           ),
-          footerBgColor: ErrorColor,
-          footerWidgetOnTap: () => Get.back());
+        ),
+        footerBgColor: ErrorColor,
+        footerWidgetOnTap: () => Get.back(),
+      );
     } else {
       Get.back();
       showMessageDialog(
-          isError: true,
-          bodyContent: Text(
-            response.statusText ?? "Failed!",
-            textAlign: TextAlign.center,
+        isError: true,
+        bodyContent: Text(
+          response.statusText ?? "Failed!",
+          textAlign: TextAlign.center,
+        ),
+        footerContent: Text(
+          'try_again'.tr,
+          style: TextStyle(
+            fontSize: Dimensions.FONT_SIZE_LARGE,
+            color: BtnTextColor,
           ),
-          footerContent: Text(
-            'try_again'.tr,
-            style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-          ),
-          footerBgColor: ErrorColor,
-          footerWidgetOnTap: () => Get.back());
+        ),
+        footerBgColor: ErrorColor,
+        footerWidgetOnTap: () => Get.back(),
+      );
     }
     _isLoading = false;
     update();

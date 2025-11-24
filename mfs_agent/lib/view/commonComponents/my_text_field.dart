@@ -19,27 +19,29 @@ class MyTextField extends StatefulWidget {
   final TextCapitalization capitalization;
   final Color? fillColor;
 
-  MyTextField(
-      {this.hintText = '',
-      this.controller,
-      this.focusNode,
-      this.nextFocus,
-      this.isEnabled = true,
-      this.inputType = TextInputType.text,
-      this.inputAction = TextInputAction.next,
-      this.maxLines = 1,
-      this.onSubmit,
-      this.onChanged,
-      this.capitalization = TextCapitalization.none,
-      this.onTap,
-      this.fillColor,
-      this.isPassword = false});
+  const MyTextField({
+    super.key,
+    this.hintText = '',
+    this.controller,
+    this.focusNode,
+    this.nextFocus,
+    this.isEnabled = true,
+    this.inputType = TextInputType.text,
+    this.inputAction = TextInputAction.next,
+    this.maxLines = 1,
+    this.onSubmit,
+    this.onChanged,
+    this.capitalization = TextCapitalization.none,
+    this.onTap,
+    this.fillColor,
+    this.isPassword = false,
+  });
 
   @override
-  _MyTextFieldState createState() => _MyTextFieldState();
+  MyTextFieldState createState() => MyTextFieldState();
 }
 
-class _MyTextFieldState extends State<MyTextField> {
+class MyTextFieldState extends State<MyTextField> {
   bool _obscureText = true;
 
   @override
@@ -48,10 +50,11 @@ class _MyTextFieldState extends State<MyTextField> {
       decoration: BoxDecoration(
         boxShadow: [
           BoxShadow(
-              color: Colors.grey[Get.isDarkMode ? 800 : 200]!,
-              spreadRadius: 2,
-              blurRadius: 5,
-              offset: Offset(0, 5))
+            color: Colors.grey[Get.isDarkMode ? 800 : 200]!,
+            spreadRadius: 2,
+            blurRadius: 5,
+            offset: Offset(0, 5),
+          ),
         ],
       ),
       child: TextField(
@@ -69,25 +72,25 @@ class _MyTextFieldState extends State<MyTextField> {
         obscureText: widget.isPassword ? _obscureText : false,
         inputFormatters: widget.inputType == TextInputType.phone
             ? <TextInputFormatter>[
-                FilteringTextInputFormatter.allow(RegExp('[0-9+]'))
+                FilteringTextInputFormatter.allow(RegExp('[0-9+]')),
               ]
             : null,
         decoration: InputDecoration(
           hintText: widget.hintText,
           isDense: true,
           filled: true,
-          fillColor: widget.fillColor != null
-              ? widget.fillColor
-              : Theme.of(context).cardColor,
+          fillColor: widget.fillColor ?? Theme.of(context).cardColor,
           border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: BorderSide.none),
+            borderRadius: BorderRadius.circular(10),
+            borderSide: BorderSide.none,
+          ),
           hintStyle: robotoRegular.copyWith(color: Theme.of(context).hintColor),
           suffixIcon: widget.isPassword
               ? IconButton(
                   icon: Icon(
-                      _obscureText ? Icons.visibility_off : Icons.visibility,
-                      color: Theme.of(context).hintColor.withOpacity(0.3)),
+                    _obscureText ? Icons.visibility_off : Icons.visibility,
+                    color: Theme.of(context).hintColor.withValues(alpha: 0.3),
+                  ),
                   onPressed: _toggle,
                 )
               : null,
@@ -96,8 +99,8 @@ class _MyTextFieldState extends State<MyTextField> {
         onSubmitted: (text) => widget.nextFocus != null
             ? FocusScope.of(context).requestFocus(widget.nextFocus)
             : widget.onSubmit != null
-                ? widget.onSubmit!(text)
-                : null,
+            ? widget.onSubmit!(text)
+            : null,
         onChanged: widget.onChanged as void Function(String)?,
       ),
     );

@@ -22,7 +22,7 @@ class SplashController extends GetxController implements GetxService {
       _configModel = ConfigModel.fromJson(response.body);
       isSuccess = true;
     } else {
-      _isSuccess = false;
+      isSuccess = false;
     }
     update();
     return isSuccess;

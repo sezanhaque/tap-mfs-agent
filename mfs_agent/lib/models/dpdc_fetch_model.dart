@@ -14,18 +14,12 @@ class DPDCFetchModal {
   String? meterType;
   DPDCFetchModal();
 
-  double? _parseValue(value) {
-    if (value == null)
+  double _stringToDouble(String? value) {
+    if (value == null || value.isEmpty) {
       return 0;
-    else
-      return value.toDouble();
-  }
-
-  double _stringToDouble(value) {
-    if (value == null)
-      return 0;
-    else
+    } else {
       return double.parse(value);
+    }
   }
 
   DPDCFetchModal.fromJson(Map<String, dynamic> json) {
@@ -45,20 +39,20 @@ class DPDCFetchModal {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['billAmount'] = this.billAmount;
-    data['transactionId'] = this.transactionId;
-    data['lastPayDate'] = this.lastPayDate;
-    data['vat'] = this.vat;
-    data['locationCode'] = this.locationCode;
-    data['accountNumber'] = this.accountNumber;
-    data['billNo'] = this.billNo;
-    data['dpdcAmount'] = this.dpdcAmount;
-    data['customerName'] = this.customerName;
-    data['customerNo'] = this.customerNo;
-    data['tariffProgram'] = this.tariffProgram;
-    data['meterNo'] = this.meterNo;
-    data['meterType'] = this.meterType;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['billAmount'] = billAmount;
+    data['transactionId'] = transactionId;
+    data['lastPayDate'] = lastPayDate;
+    data['vat'] = vat;
+    data['locationCode'] = locationCode;
+    data['accountNumber'] = accountNumber;
+    data['billNo'] = billNo;
+    data['dpdcAmount'] = dpdcAmount;
+    data['customerName'] = customerName;
+    data['customerNo'] = customerNo;
+    data['tariffProgram'] = tariffProgram;
+    data['meterNo'] = meterNo;
+    data['meterType'] = meterType;
     return data;
   }
 }

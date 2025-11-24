@@ -12,54 +12,68 @@ import 'package:get/get.dart';
 class ForgetPassScreen extends StatelessWidget {
   final TextEditingController _numberController = TextEditingController();
 
+  ForgetPassScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'forgot_password'.tr),
       body: SafeArea(
-          child: Center(
-              child: Scrollbar(
-                  child: SingleChildScrollView(
-        physics: BouncingScrollPhysics(),
-        padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
         child: Center(
-            child: SizedBox(
-                width: 1170,
-                child: Column(children: [
-                  Text('please_enter_mobile'.tr,
-                      style: robotoRegular, textAlign: TextAlign.center),
-                  SizedBox(height: 50),
-                  CustomTextField(
-                    controller: _numberController,
-                    inputType: TextInputType.phone,
-                    inputAction: TextInputAction.done,
-                    hintText: 'phone'.tr,
-                    prefixIcon: ImageConstants.call,
-                    onSubmit: (text) =>
-                        GetPlatform.isWeb ? _forgetPass() : null,
+          child: Scrollbar(
+            child: SingleChildScrollView(
+              physics: BouncingScrollPhysics(),
+              padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+              child: Center(
+                child: SizedBox(
+                  width: 1170,
+                  child: Column(
+                    children: [
+                      Text(
+                        'please_enter_mobile'.tr,
+                        style: robotoRegular,
+                        textAlign: TextAlign.center,
+                      ),
+                      SizedBox(height: 50),
+                      CustomTextField(
+                        controller: _numberController,
+                        inputType: TextInputType.phone,
+                        inputAction: TextInputAction.done,
+                        hintText: 'phone'.tr,
+                        prefixIcon: ImageConstants.call,
+                        onSubmit: (text) =>
+                            GetPlatform.isWeb ? _forgetPass() : null,
+                      ),
+                      SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                      GetBuilder<AuthController>(
+                        builder: (authController) {
+                          return !authController.isLoading
+                              ? CustomButton(
+                                  buttonText: 'next'.tr,
+                                  onPressed: () => _forgetPass(),
+                                )
+                              : Center(child: CircularProgressIndicator());
+                        },
+                      ),
+                    ],
                   ),
-                  SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-                  GetBuilder<AuthController>(builder: (authController) {
-                    return !authController.isLoading
-                        ? CustomButton(
-                            buttonText: 'next'.tr,
-                            onPressed: () => _forgetPass(),
-                          )
-                        : Center(child: CircularProgressIndicator());
-                  }),
-                ]))),
-      )))),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 
   void _forgetPass() {
-    String _phone = _numberController.text.trim();
-    if (_phone.isEmpty) {
+    String phone = _numberController.text.trim();
+    if (phone.isEmpty) {
       showCustomSnackBar('enter_phone_number'.tr);
-    } else if (_phone.length < 6) {
+    } else if (phone.length < 6) {
       showCustomSnackBar('enter_a_valid_phone_number'.tr);
     } else {
-      Get.find<AuthController>().forgetPassword(_phone).then((status) async {
+      Get.find<AuthController>().forgetPassword(phone).then((status) async {
         if (status.isSuccess) {
           //Get.toNamed(RouteHelper.getVerificationRoute(_phone));
         } else {

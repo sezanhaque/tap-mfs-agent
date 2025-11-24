@@ -12,14 +12,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CustomerRegTermsConditionsScreen extends StatefulWidget {
-  CustomerRegTermsConditionsScreen({Key? key}) : super(key: key);
+  const CustomerRegTermsConditionsScreen({super.key});
 
   @override
-  _CustomerRegTermsConditionsScreenState createState() =>
-      _CustomerRegTermsConditionsScreenState();
+  CustomerRegTermsConditionsScreenState createState() =>
+      CustomerRegTermsConditionsScreenState();
 }
 
-class _CustomerRegTermsConditionsScreenState
+class CustomerRegTermsConditionsScreenState
     extends State<CustomerRegTermsConditionsScreen> {
   Color borderColor = Color(0xFFC2C2C2);
 
@@ -27,100 +27,92 @@ class _CustomerRegTermsConditionsScreenState
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     return SafeArea(
-        child: GetBuilder<CustomerOnboardingController>(initState: (_) {
-      Get.find<CustomerOnboardingController>().agreedToTerms = false;
-    }, builder: (onboardingController) {
-      return Scaffold(
-        resizeToAvoidBottomInset: false,
-        bottomNavigationBar: BottomWidget(
-          children: [
-            Padding(
-              padding: EdgeInsets.only(
-                  bottom: SizeConfig.screenHeight! * FooterTextPadding),
-              child: FooterButton(
-                title: 'next'.tr,
-                onPress: () {
-                  if (onboardingController.agreedToTerms!) {
-                    Get.toNamed(
-                      RouteHelper.getCustomerRegOtherInfoRoute(),
-                    );
-                  }
-                },
-              ),
-            ),
-          ],
-        ),
-        body: Container(
-          child: Padding(
-            padding: EdgeInsets.only(
-              left: AppLeftPadding,
-              right: AppRightPadding,
-              top: 20,
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
+      child: GetBuilder<CustomerOnboardingController>(
+        initState: (_) {
+          Get.find<CustomerOnboardingController>().agreedToTerms = false;
+        },
+        builder: (onboardingController) {
+          return Scaffold(
+            resizeToAvoidBottomInset: false,
+            bottomNavigationBar: BottomWidget(
               children: [
-                CustomIconButton(
-                  icon: Icons.arrow_back,
-                  onPressed: () {
-                    Get.back();
-                  },
-                ),
-                SizedBox(
-                  height: 20,
-                ),
-                Text(
-                  'terms_and_conditions'.tr,
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w300,
+                Padding(
+                  padding: EdgeInsets.only(
+                    bottom: SizeConfig.screenHeight! * FooterTextPadding,
                   ),
-                  textAlign: TextAlign.center,
+                  child: FooterButton(
+                    title: 'next'.tr,
+                    onPress: () {
+                      if (onboardingController.agreedToTerms!) {
+                        Get.toNamed(RouteHelper.getCustomerRegOtherInfoRoute());
+                      }
+                    },
+                  ),
                 ),
-                SizedBox(
-                  height: 20,
-                ),
-                CustomWebView(url: onboardingController.getTermsUrl()),
-                SizedBox(
-                  height: 10,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      transform: Matrix4.translationValues(-2, 0.0, 0.0),
-                      height: 30.0,
-                      width: 24.0,
-                      child: Checkbox(
-                        checkColor: Colors.white,
-                        activeColor: PrimaryColor,
-                        value: onboardingController.agreedToTerms,
-                        onChanged: (bool? value) {
-                          onboardingController.agreeToTerms(value);
-                        },
-                      ),
-                    ),
-                    SizedBox(width: 10),
-                    Expanded(
-                      child: TitleText(
-                        text: 'i_agree_terms'.tr,
-                        fontSize: 18,
-                        fontWeight: FontWeight.w400,
-                        onPress: () {
-                          onboardingController.toggleAgreeToTerms();
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 20),
               ],
             ),
-          ),
-        ),
-      );
-    }));
+            body: Padding(
+              padding: EdgeInsets.only(
+                left: AppLeftPadding,
+                right: AppRightPadding,
+                top: 20,
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomIconButton(
+                    icon: Icons.arrow_back,
+                    onPressed: () {
+                      Get.back();
+                    },
+                  ),
+                  SizedBox(height: 20),
+                  Text(
+                    'terms_and_conditions'.tr,
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w300),
+                    textAlign: TextAlign.center,
+                  ),
+                  SizedBox(height: 20),
+                  CustomWebView(url: onboardingController.getTermsUrl()),
+                  SizedBox(height: 10),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        transform: Matrix4.translationValues(-2, 0.0, 0.0),
+                        height: 30.0,
+                        width: 24.0,
+                        child: Checkbox(
+                          checkColor: Colors.white,
+                          activeColor: PrimaryColor,
+                          value: onboardingController.agreedToTerms,
+                          onChanged: (bool? value) {
+                            onboardingController.agreeToTerms(value);
+                          },
+                        ),
+                      ),
+                      SizedBox(width: 10),
+                      Expanded(
+                        child: TitleText(
+                          text: 'i_agree_terms'.tr,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w400,
+                          onPress: () {
+                            onboardingController.toggleAgreeToTerms();
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 20),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
   }
 }

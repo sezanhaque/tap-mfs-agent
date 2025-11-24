@@ -5,16 +5,15 @@ import 'package:exif/exif.dart';
 import 'package:image/image.dart' as img;
 import 'package:path_provider/path_provider.dart';
 
-import '../helper/app_utlis.dart';
-
 class ImageUtil {
   static int getOriginX(int initialX, int width, {bool inverted = true}) {
     int value;
 
-    if (inverted)
+    if (inverted) {
       value = (initialX * width) ~/ 1920;
-    else
+    } else {
       value = (initialX * width) ~/ 1080;
+    }
 
     print("Calculated OriginX => $value");
     return value;
@@ -23,10 +22,11 @@ class ImageUtil {
   static int getOriginY(int initialY, int height, {bool inverted = true}) {
     int value;
 
-    if (inverted)
+    if (inverted) {
       value = (initialY * height) ~/ 1080;
-    else
+    } else {
       value = (initialY * height) ~/ 1920;
+    }
 
     print("Calculated OriginY => $value");
     return value;
@@ -35,10 +35,11 @@ class ImageUtil {
   static int getNewWidth(int initialWidth, int width, {bool inverted = true}) {
     int value;
 
-    if (inverted)
+    if (inverted) {
       value = (initialWidth * width) ~/ 1920;
-    else
+    } else {
       value = (initialWidth * width) ~/ 1080;
+    }
 
     print("Calculated New Width => $value");
     return value;
@@ -51,10 +52,11 @@ class ImageUtil {
   }) {
     int value;
 
-    if (inverted)
+    if (inverted) {
       value = (initialHeight * height) ~/ 1080;
-    else
+    } else {
       value = (initialHeight * height) ~/ 1920;
+    }
 
     print("Calculated New height => $value");
     return value;

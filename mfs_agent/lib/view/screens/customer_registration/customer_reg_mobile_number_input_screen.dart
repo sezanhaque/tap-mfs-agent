@@ -11,15 +11,22 @@ import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
 import 'package:agentapp/view/commonComponents/shadowed_text_field.dart';
-import 'package:agentapp/view/screens/customer_registration/operator_selector_bottomsheet.dart';
+import 'package:agentapp/view/screens/customer_registration/operator_selector_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 
-class CustomerRegMobileNumberInputScreen extends StatelessWidget {
-  CustomerRegMobileNumberInputScreen({Key? key}) : super(key: key);
+class CustomerRegMobileNumberInputScreen extends StatefulWidget {
+  const CustomerRegMobileNumberInputScreen({super.key});
 
+  @override
+  CustomerRegMobileNumberInputScreenState createState() =>
+      CustomerRegMobileNumberInputScreenState();
+}
+
+class CustomerRegMobileNumberInputScreenState
+    extends State<CustomerRegMobileNumberInputScreen> {
   bool isError = false;
 
   @override
@@ -34,8 +41,7 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
               title: 'customer_registration'.tr,
               actionButtons: [],
             ),
-            body: Container(
-                child: Padding(
+            body: Padding(
               padding: EdgeInsets.only(
                 left: AppLeftPadding,
                 right: AppRightPadding,
@@ -51,11 +57,11 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                       Text(
                         'enter_customer_wallet_number'.tr,
                         style: TextStyle(
-                            fontSize: 20, fontWeight: FontWeight.w300),
+                          fontSize: 20,
+                          fontWeight: FontWeight.w300,
+                        ),
                       ),
-                      SizedBox(
-                        height: 20,
-                      ),
+                      SizedBox(height: 20),
                       FormBuilder(
                         autovalidateMode: AutovalidateMode.onUserInteraction,
                         child: ShadowedTextField(
@@ -82,96 +88,97 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                           onChange: (text) {
                             onboardController.customerMobileNumber.value = text;
 
-                            if (text.length == 11)
-                              FocusScope.of(context)
-                                  .requestFocus(new FocusNode());
+                            if (text.length == 11) {
+                              FocusScope.of(context).requestFocus(FocusNode());
+                            }
                           },
                         ),
                       ),
-                      SizedBox(
-                        height: 15,
-                      ),
+                      SizedBox(height: 15),
                     ],
                   ),
                   Padding(
                     padding: EdgeInsets.only(
-                        bottom: SizeConfig.screenHeight! * FooterTextPadding),
+                      bottom: SizeConfig.screenHeight! * FooterTextPadding,
+                    ),
                     child: !onboardController.isLoading
                         ? FooterButton(
                             title: 'next'.tr,
                             onPress: onboardController.isMobileNumberValid()
                                 ? () {
-                                    onboardController.checkUserStatus().then(
-                                      (status) async {
-                                        if (status.isSuccess) {
-                                          switch (
-                                              onboardController.customerFlag) {
-                                            case CustomerStatus.ExistingWithKyc:
-                                              Get.dialog(
-                                                ConfirmDialog(
-                                                  text:
-                                                      'number_already_used_message'
-                                                          .tr,
-                                                ),
-                                              );
-                                              break;
-                                            case CustomerStatus.InvalidUserType:
-                                              Get.dialog(
-                                                ConfirmDialog(
-                                                  text:
-                                                      'customer_registration_invalid_number'
-                                                          .tr,
-                                                ),
-                                              );
-                                              break;
-                                            case CustomerStatus
-                                                .ExistingWithoutKyc:
-                                              showMessageDialog(
-                                                  isError: false,
-                                                  isDismissible: true,
-                                                  bodyContent: Text(
-                                                    'customer_registered_without_ekyc'
+                                    onboardController.checkUserStatus().then((
+                                      status,
+                                    ) async {
+                                      if (status.isSuccess) {
+                                        switch (onboardController
+                                            .customerFlag) {
+                                          case CustomerStatus.ExistingWithKyc:
+                                            Get.dialog(
+                                              ConfirmDialog(
+                                                text:
+                                                    'number_already_used_message'
                                                         .tr,
-                                                    textAlign: TextAlign.center,
-                                                  ),
-                                                  footerContent: Text(
-                                                    'proceed'.tr,
-                                                    style: TextStyle(
-                                                        fontSize: Dimensions
-                                                            .FONT_SIZE_LARGE,
-                                                        color: BtnTextColor),
-                                                  ),
-                                                  footerBgColor: PrimaryColor,
-                                                  bodyIcon:
-                                                      "assets/icons/ic_alert.svg",
-                                                  footerWidgetOnTap: () => {
-                                                        showOperatorSelectorBottomSheet(
-                                                          null,
-                                                          onboardController,
-                                                        )
-                                                      });
-                                              break;
-                                            case CustomerStatus.NewUser:
-                                              showOperatorSelectorBottomSheet(
-                                                null,
-                                                onboardController,
-                                              );
-                                              break;
-                                            case CustomerStatus.Default:
-                                              showCustomSnackBar(
-                                                'something_went_wrong'.tr,
-                                                isError: true,
-                                              );
-                                              break;
-                                          }
-                                        } else {
-                                          showCustomSnackBar(
-                                            status.message,
-                                            isError: true,
-                                          );
+                                              ),
+                                            );
+                                            break;
+                                          case CustomerStatus.InvalidUserType:
+                                            Get.dialog(
+                                              ConfirmDialog(
+                                                text:
+                                                    'customer_registration_invalid_number'
+                                                        .tr,
+                                              ),
+                                            );
+                                            break;
+                                          case CustomerStatus
+                                              .ExistingWithoutKyc:
+                                            showMessageDialog(
+                                              isError: false,
+                                              isDismissible: true,
+                                              bodyContent: Text(
+                                                'customer_registered_without_ekyc'
+                                                    .tr,
+                                                textAlign: TextAlign.center,
+                                              ),
+                                              footerContent: Text(
+                                                'proceed'.tr,
+                                                style: TextStyle(
+                                                  fontSize: Dimensions
+                                                      .FONT_SIZE_LARGE,
+                                                  color: BtnTextColor,
+                                                ),
+                                              ),
+                                              footerBgColor: PrimaryColor,
+                                              bodyIcon:
+                                                  "assets/icons/ic_alert.svg",
+                                              footerWidgetOnTap: () => {
+                                                showOperatorSelectorBottomSheet(
+                                                  null,
+                                                  onboardController,
+                                                ),
+                                              },
+                                            );
+                                            break;
+                                          case CustomerStatus.NewUser:
+                                            showOperatorSelectorBottomSheet(
+                                              null,
+                                              onboardController,
+                                            );
+                                            break;
+                                          case CustomerStatus.Default:
+                                            showCustomSnackBar(
+                                              'something_went_wrong'.tr,
+                                              isError: true,
+                                            );
+                                            break;
                                         }
-                                      },
-                                    );
+                                      } else {
+                                        showCustomSnackBar(
+                                          status.message,
+                                          isError: true,
+                                        );
+                                      }
+                                    });
                                   }
                                 : null,
                           )
@@ -179,7 +186,7 @@ class CustomerRegMobileNumberInputScreen extends StatelessWidget {
                   ),
                 ],
               ),
-            )),
+            ),
           );
         },
       ),

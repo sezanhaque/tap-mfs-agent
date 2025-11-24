@@ -18,25 +18,26 @@ class ProfileModel {
   String? createdAt;
   String? updatedAt;
 
-  ProfileModel(
-      {this.id,
-        this.fName,
-        this.lName,
-        this.phone,
-        this.email,
-        this.identityNumber,
-        this.identityType,
-        this.identityImage,
-        this.image,
-        this.fcmToken,
-        this.zoneId,
-        this.active,
-        this.avgRating,
-        this.memberSinceDays,
-        this.orderCount,
-        this.ratingCount,
-        this.createdAt,
-        this.updatedAt});
+  ProfileModel({
+    this.id,
+    this.fName,
+    this.lName,
+    this.phone,
+    this.email,
+    this.identityNumber,
+    this.identityType,
+    this.identityImage,
+    this.image,
+    this.fcmToken,
+    this.zoneId,
+    this.active,
+    this.avgRating,
+    this.memberSinceDays,
+    this.orderCount,
+    this.ratingCount,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   ProfileModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -60,25 +61,25 @@ class ProfileModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['f_name'] = this.fName;
-    data['l_name'] = this.lName;
-    data['phone'] = this.phone;
-    data['email'] = this.email;
-    data['identity_number'] = this.identityNumber;
-    data['identity_type'] = this.identityType;
-    data['identity_image'] = this.identityImage;
-    data['image'] = this.image;
-    data['fcm_token'] = this.fcmToken;
-    data['zone_id'] = this.zoneId;
-    data['active'] = this.active;
-    data['avg_rating'] = this.avgRating;
-    data['rating_count'] = this.ratingCount;
-    data['member_since_days'] = this.memberSinceDays;
-    data['order_count'] = this.orderCount;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['f_name'] = fName;
+    data['l_name'] = lName;
+    data['phone'] = phone;
+    data['email'] = email;
+    data['identity_number'] = identityNumber;
+    data['identity_type'] = identityType;
+    data['identity_image'] = identityImage;
+    data['image'] = image;
+    data['fcm_token'] = fcmToken;
+    data['zone_id'] = zoneId;
+    data['active'] = active;
+    data['avg_rating'] = avgRating;
+    data['rating_count'] = ratingCount;
+    data['member_since_days'] = memberSinceDays;
+    data['order_count'] = orderCount;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
     return data;
   }
 }

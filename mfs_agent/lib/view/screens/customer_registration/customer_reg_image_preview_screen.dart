@@ -13,14 +13,21 @@ import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class CustomerRegImagePreviewScreen extends StatelessWidget {
+class CustomerRegImagePreviewScreen extends StatefulWidget {
   final String? imageType;
+
+  const CustomerRegImagePreviewScreen({super.key, required this.imageType});
+
+  @override
+  CustomerRegImagePreviewScreenState createState() =>
+      CustomerRegImagePreviewScreenState();
+}
+
+class CustomerRegImagePreviewScreenState
+    extends State<CustomerRegImagePreviewScreen> {
   String? pageTitle;
   late String imagePath;
-
-  CustomerRegImagePreviewScreen({
-    required this.imageType,
-  });
+  String? get imageType => widget.imageType;
 
   @override
   Widget build(BuildContext context) {
@@ -47,8 +54,8 @@ class CustomerRegImagePreviewScreen extends StatelessWidget {
                     children: [
                       Padding(
                         padding: EdgeInsets.only(
-                            bottom:
-                                SizeConfig.screenHeight! * FooterTextPadding),
+                          bottom: SizeConfig.screenHeight! * FooterTextPadding,
+                        ),
                         child: FooterButton(
                           title: 'use_this_photo'.tr,
                           onPress: () async {
@@ -58,8 +65,8 @@ class CustomerRegImagePreviewScreen extends StatelessWidget {
                       ),
                       Padding(
                         padding: EdgeInsets.only(
-                            bottom:
-                                SizeConfig.screenHeight! * FooterTextPadding),
+                          bottom: SizeConfig.screenHeight! * FooterTextPadding,
+                        ),
                         child: FooterButton(
                           textColor: PrimaryColor,
                           color: Colors.black,
@@ -72,9 +79,7 @@ class CustomerRegImagePreviewScreen extends StatelessWidget {
                       ),
                     ],
                   )
-                : SizedBox(
-                    height: 30,
-                  ),
+                : SizedBox(height: 30),
             body: PopScope(
               onPopInvokedWithResult: (didPop, result) => () async {
                 if (didPop) {
@@ -84,107 +89,97 @@ class CustomerRegImagePreviewScreen extends StatelessWidget {
               },
               child: !onboardController.isLoading
                   ? SingleChildScrollView(
-                      child: Container(
-                        child: Padding(
-                          padding: EdgeInsets.only(
-                            left: AppLeftPadding,
-                            right: AppRightPadding,
-                            top: 20,
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  CustomIconButton(
-                                    icon: Icons.arrow_back,
-                                    color: Colors.white,
-                                    onPressed: () {
-                                      onBackEvent();
-                                    },
-                                  ),
-                                ],
-                              ),
-                              SizedBox(
-                                height: 20,
-                              ),
-                              TitleText(
-                                text: pageTitle,
-                                fontSize: 22,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.white,
-                              ),
-                              SizedBox(
-                                height: 20,
-                              ),
-                              Container(
-                                height: AppConstants.REG_IMAGE_TYPE_CUSTOMER ==
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                          left: AppLeftPadding,
+                          right: AppRightPadding,
+                          top: 20,
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                CustomIconButton(
+                                  icon: Icons.arrow_back,
+                                  color: Colors.white,
+                                  onPressed: () {
+                                    onBackEvent();
+                                  },
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 20),
+                            TitleText(
+                              text: pageTitle,
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                            SizedBox(height: 20),
+                            Container(
+                              height:
+                                  AppConstants.REG_IMAGE_TYPE_CUSTOMER ==
+                                      imageType
+                                  ? SizeConfig.screenWidth! - 160
+                                  : AppConstants.REG_IMAGE_TYPE_SHOP ==
                                         imageType
-                                    ? SizeConfig.screenWidth! - 160
-                                    : AppConstants.REG_IMAGE_TYPE_SHOP ==
-                                            imageType
-                                        ? (SizeConfig.screenWidth! - 100) * .75
-                                        : (SizeConfig.screenWidth! - 100) * .70,
-                                width: AppConstants.REG_IMAGE_TYPE_CUSTOMER ==
-                                        imageType
-                                    ? SizeConfig.screenWidth! - 160
-                                    : SizeConfig.screenWidth! - 100,
-                                decoration: BoxDecoration(
-                                  border: Border.all(color: Colors.white),
-                                  //color: Colors.red,
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(10)),
-                                  image: DecorationImage(
-                                    image: FileImage(File(imagePath)),
-                                    fit: BoxFit.fitHeight,
-                                  ),
+                                  ? (SizeConfig.screenWidth! - 100) * .75
+                                  : (SizeConfig.screenWidth! - 100) * .70,
+                              width:
+                                  AppConstants.REG_IMAGE_TYPE_CUSTOMER ==
+                                      imageType
+                                  ? SizeConfig.screenWidth! - 160
+                                  : SizeConfig.screenWidth! - 100,
+                              decoration: BoxDecoration(
+                                border: Border.all(color: Colors.white),
+                                //color: Colors.red,
+                                borderRadius: BorderRadius.all(
+                                  Radius.circular(10),
+                                ),
+                                image: DecorationImage(
+                                  image: FileImage(File(imagePath)),
+                                  fit: BoxFit.fitHeight,
                                 ),
                               ),
-                              SizedBox(
-                                height: 20,
-                              ),
-                              TitleText(
-                                text: 'is_this_perfect'.tr,
-                                fontSize: 22,
-                                textAlign: TextAlign.center,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.white,
-                              ),
-                              SizedBox(height: 20),
-                              TitleText(
-                                text: 'is_this_perfect_msg'.tr,
-                                fontSize: 14,
-                                textAlign: TextAlign.center,
-                                fontWeight: FontWeight.normal,
-                                color: Colors.white,
-                              ),
-                            ],
-                          ),
+                            ),
+                            SizedBox(height: 20),
+                            TitleText(
+                              text: 'is_this_perfect'.tr,
+                              fontSize: 22,
+                              textAlign: TextAlign.center,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                            SizedBox(height: 20),
+                            TitleText(
+                              text: 'is_this_perfect_msg'.tr,
+                              fontSize: 14,
+                              textAlign: TextAlign.center,
+                              fontWeight: FontWeight.normal,
+                              color: Colors.white,
+                            ),
+                          ],
                         ),
                       ),
                     )
                   : Center(
                       child: Column(
                         children: [
+                          SizedBox(height: 100),
                           SizedBox(
-                            height: 100,
-                          ),
-                          SizedBox(
+                            width: 200,
+                            height: 200,
                             child: CircularProgressIndicator(
                               strokeWidth: 8,
                               color: PrimaryColor,
                               value: null,
                             ),
-                            width: 200,
-                            height: 200,
                           ),
-                          SizedBox(
-                            height: 40,
-                          ),
+                          SizedBox(height: 40),
                           Text(
                             "agent_nid_being_verified".tr,
                             style: TextStyle(
@@ -229,8 +224,8 @@ class CustomerRegImagePreviewScreen extends StatelessWidget {
         ),
       );
     } else if (AppConstants.REG_IMAGE_TYPE_NID_BACK == imageType) {
-      bool _isSuccess = await controller.uploadNidPhotos();
-      if (_isSuccess) {
+      bool isSuccess = await controller.uploadNidPhotos();
+      if (isSuccess) {
         Get.offNamed(RouteHelper.getCustomerRegNidInfoRoute());
       } else {
         Get.offNamed(
@@ -243,8 +238,8 @@ class CustomerRegImagePreviewScreen extends StatelessWidget {
         controller.apiResponseMessage = "";
       }
     } else if (AppConstants.REG_IMAGE_TYPE_CUSTOMER == imageType) {
-      bool _isSuccess = await controller.submitCustomerKycReg();
-      if (_isSuccess) {
+      bool isSuccess = await controller.submitCustomerKycReg();
+      if (isSuccess) {
         Get.offNamed(RouteHelper.getCustomerRegSecondStepCompleteRoute());
       } else {
         Get.offNamed(

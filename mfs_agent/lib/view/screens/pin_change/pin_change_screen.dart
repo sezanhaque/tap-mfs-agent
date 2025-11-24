@@ -11,30 +11,28 @@ import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 
-import '../../../helper/app_utlis.dart';
-
 enum PinType { CurrentPin, NewPin, ConfirmNewPin }
 
 class PinChangeScreen extends StatefulWidget {
+  const PinChangeScreen({super.key});
+
   @override
-  _PinChangeScreenState createState() => _PinChangeScreenState();
+  PinChangeScreenState createState() => PinChangeScreenState();
 }
 
-class _PinChangeScreenState extends State<PinChangeScreen> {
+class PinChangeScreenState extends State<PinChangeScreen> {
   GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
-  TextEditingController currentPinController = new TextEditingController(
+  TextEditingController currentPinController = TextEditingController(text: "");
+  TextEditingController confirmNewPinController = TextEditingController(
     text: "",
   );
-  TextEditingController confirmNewPinController = new TextEditingController(
-    text: "",
-  );
-  TextEditingController newPinController = new TextEditingController(text: "");
+  TextEditingController newPinController = TextEditingController(text: "");
 
   bool hideCurrentPinInput = true;
   bool hideNewPinInput = true;
   bool hideConfirmNewPinInput = true;
 
-  pinVisibilityToggle(int passwordType) {
+  void pinVisibilityToggle(int passwordType) {
     if (passwordType == PinType.CurrentPin.index) {
       hideCurrentPinInput = !hideCurrentPinInput;
     } else if (passwordType == PinType.NewPin.index) {
@@ -45,7 +43,7 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
     setState(() {});
   }
 
-  bool? checkFieldHasError(formControlName) {
+  bool? checkFieldHasError(String formControlName) {
     if (formKey.currentState != null &&
         formKey.currentState!.fields.containsKey(formControlName)) {
       return formKey.currentState?.fields[formControlName]?.hasError;
@@ -54,7 +52,7 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
     return false;
   }
 
-  String? pinValidator(val) {
+  String? pinValidator(String val) {
     if (val.trim() == '') {
       return "required".tr;
     } else if (val.length != 4) {
@@ -64,7 +62,7 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
     }
   }
 
-  String? newPinValidator(val) {
+  String? newPinValidator(String val) {
     String? result = pinValidator(val);
     if (result == null) {
       if (currentPinController.text.trim() != '' &&
@@ -73,7 +71,7 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
       }
       String pattern = r'(\d)\1{3}';
       // r'\+?(88)?0?1[3456789][0-9]{8}\b';
-      RegExp regExp = new RegExp(pattern);
+      RegExp regExp = RegExp(pattern);
       if (regExp.hasMatch(val)) {
         return "enter_non_same_digits_pin".tr;
       }
@@ -94,7 +92,6 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
         builder: (pinController) {
           return Scaffold(
             appBar: CustomAppBar(title: "text_change_pin".tr),
-            // appBar: CommonAppBar(text: "text_change_pin".tr),
             bottomNavigationBar: BottomWidget(
               children: [
                 Padding(
@@ -113,12 +110,6 @@ class _PinChangeScreenState extends State<PinChangeScreen> {
                                 newPinController.text,
                               );
                             }
-                            // showMessageDialog(
-                            //     isError: true,
-                            //     bodyContent: Text(
-                            //       "Failed!",
-                            //       textAlign: TextAlign.center,
-                            //     ));
                           },
                         )
                       : Center(child: CircularProgressIndicator()),

@@ -69,7 +69,6 @@ import '../view/screens/transactions/trns_institute/trns_institute_config_data_s
 import '../view/screens/transactions/trns_institute/trns_institute_confirm_screen.dart';
 import '../view/screens/transactions/trns_institute/trns_institute_dynamic_input_screen.dart';
 import '../view/screens/transactions/trns_institute/trns_institute_list_screen.dart';
-import '../view/screens/transactions/trns_otp_confirmation_screen.dart';
 import '../view/screens/transactions/trns_submit_screen.dart';
 import '../view/screens/transactions/trns_waadaa_insure_screen.dart';
 import '../view/screens/transactions/trns_waadaa_insure_web_view_screen.dart';
@@ -140,13 +139,11 @@ class RouteHelper {
       '/customer-reg-second-step-complete';
 
   //transactions
-  static const String _billpayMainScreeen = '/bill-pay-main-screen';
-  static const String _feesMainScreeen = '/fees-main-screen';
+  static const String _billpayMainScreen = '/bill-pay-main-screen';
+  static const String _feesMainScreen = '/fees-main-screen';
   static const String _trnsInfoInputScreen = '/trns-info-input-screen';
   static const String _trnsInfoConfirmationScreen =
       '/trns-info-confirmation-screen';
-  static const String _trnsOtpConfirmationScreen =
-      '/trns-otp-confirmation-screen';
   static const String _trnsAmountInputScreen = '/trns_amount_input_screen';
   static const String _trnsSubmitScreen = '/trns_submit_screen';
   static const String _trnsCompaniesScreen = '/trns_companies_screen';
@@ -188,7 +185,7 @@ class RouteHelper {
 
   /// _____ Utility Bill Payment: End _____
 
-  // _____ Token History: Stard _____
+  // _____ Token History: Start _____
   static const String _tokenServiceList = '/token-service-list';
   static String getTokenServiceListRoute() => _tokenServiceList;
 
@@ -238,8 +235,7 @@ class RouteHelper {
 
   static String getDashboardRoute() => _dashboard;
 
-  static String getUserMobileNumberInputRoute() =>
-      _userStatusMobileNumberInput;
+  static String getUserMobileNumberInputRoute() => _userStatusMobileNumberInput;
 
   static String getOtpInputRoute() {
     return _otpInput;
@@ -259,8 +255,12 @@ class RouteHelper {
   static String getAboutWebView() => _aboutWebView;
   static String getPinInputForRegRoute() => '_pinInputForRegistration';
 
-  static String getRegSuccessScreenRoute(String message, String buttonTitle,
-          String fromPage, String userPin) =>
+  static String getRegSuccessScreenRoute(
+    String message,
+    String buttonTitle,
+    String fromPage,
+    String userPin,
+  ) =>
       '$_regSuccessScreen?message=$message&buttonTitle=$buttonTitle&fromPage=$fromPage&userPin=$userPin';
 
   static String getRegSecondStepStartScreen() => '_registrationStart';
@@ -282,7 +282,10 @@ class RouteHelper {
   static String getRegistrationNidPinRoute() => _registrationNidInstruction;
 
   static String getTechnicalErrorRoute(
-          String? message, String buttonTitle, String fromPage) =>
+    String? message,
+    String buttonTitle,
+    String fromPage,
+  ) =>
       '$_technicalError?message=$message&buttonTitle=$buttonTitle&fromPage=$fromPage';
 
   static String getNidInfoRoute() => _nidInfo;
@@ -311,18 +314,15 @@ class RouteHelper {
 
   static String getNotificationRoute() => _notification;
 
-  static String getBillpayMainScreeenRoute() => _billpayMainScreeen;
+  static String getBillpayMainScreenRoute() => _billpayMainScreen;
 
-  static String getfeesMainScreeenRoute() => _feesMainScreeen;
+  static String getFeesMainScreenRoute() => _feesMainScreen;
 
   static String getTrnsInfoInputScreen(int trnsType) =>
       '$_trnsInfoInputScreen?trnsType=$trnsType';
 
   static String getTrnsInfoConfirmationScreen(int trnsType) =>
       '$_trnsInfoConfirmationScreen?trnsType=$trnsType';
-
-  static String getTrnsOtpConfirmScreen(int trnsType) =>
-      '$_trnsOtpConfirmationScreen?trnsType=$trnsType';
 
   static String getTrnsAmountInputScreen(int trnsType) =>
       '$_trnsAmountInputScreen?trnsType=$trnsType';
@@ -396,8 +396,7 @@ class RouteHelper {
   static String getTrnsUtilityBillDynamicInputScreen() =>
       _utilityBillDynamicInputScreen;
 
-  static String getTrnsUtilityBillConfirmScreen() =>
-      _utilityBillConfirmScreen;
+  static String getTrnsUtilityBillConfirmScreen() => _utilityBillConfirmScreen;
 
   static String getTrnsUtilityBillInputAmountsScreen() =>
       _utilityBillInputAmountsScreen;
@@ -409,46 +408,24 @@ class RouteHelper {
   static List<GetPage> routes = [
     GetPage(
       name: _initial,
-      page: () => SignInScreen(
-        userPhoneNumber: Get.parameters['mobile'],
-      ),
+      page: () => SignInScreen(userPhoneNumber: Get.parameters['mobile']),
     ) /*DashboardScreen(pageIndex: 0))*/,
-    GetPage(
-      name: _splash,
-      page: () => SplashScreen(),
-    ),
+    GetPage(name: _splash, page: () => SplashScreen()),
     GetPage(
       name: _userStatusMobileNumberInput,
       page: () => UserStatusMobileNumberInputScreen(),
     ),
 
-    GetPage(
-      name: _otpInput,
-      page: () => OtpInputScreen(),
-    ),
+    GetPage(name: _otpInput, page: () => OtpInputScreen()),
 
-    GetPage(
-      name: _pinInput,
-      page: () => PinInputScreen(),
-    ),
+    GetPage(name: _pinInput, page: () => PinInputScreen()),
     GetPage(
       name: _signIn,
-      page: () => SignInScreen(
-        userPhoneNumber: Get.parameters['mobile'],
-      ),
+      page: () => SignInScreen(userPhoneNumber: Get.parameters['mobile']),
     ),
-    GetPage(
-      name: _dashboard,
-      page: () => DashboardScreen(pageIndex: 0),
-    ),
-    GetPage(
-      name: _termsConditions,
-      page: () => TermsConditionsScreen(),
-    ),
-    GetPage(
-      name: _pinInputForRegistration,
-      page: () => RegPinInputScreen(),
-    ),
+    GetPage(name: _dashboard, page: () => DashboardScreen(pageIndex: 0)),
+    GetPage(name: _termsConditions, page: () => TermsConditionsScreen()),
+    GetPage(name: _pinInputForRegistration, page: () => RegPinInputScreen()),
     GetPage(
       name: _regSuccessScreen,
       page: () => RegCircularSuccessScreen(
@@ -458,15 +435,10 @@ class RouteHelper {
         userPin: Get.parameters['userPin'],
       ),
     ),
-    GetPage(
-      name: _registrationStart,
-      page: () => RegSecondStepStartScreen(),
-    ),
+    GetPage(name: _registrationStart, page: () => RegSecondStepStartScreen()),
     GetPage(
       name: _registrationNidCamera,
-      page: () => RegNidCameraScreen(
-        imageType: Get.parameters['imageType'],
-      ),
+      page: () => RegNidCameraScreen(imageType: Get.parameters['imageType']),
     ),
     GetPage(
       name: _registrationImagePreview,
@@ -474,13 +446,11 @@ class RouteHelper {
         imageType: Get.parameters['imageType'],
       ),
     ),
+    GetPage(name: _regSelfieCapture, page: () => RegSelfieCameraScreen()),
     GetPage(
-      name: _regSelfieCapture,
-      page: () => RegSelfieCameraScreen(),
+      name: _registrationNidInstruction,
+      page: () => RegNidInstructionsScreen(),
     ),
-    GetPage(
-        name: _registrationNidInstruction,
-        page: () => RegNidInstructionsScreen()),
     GetPage(
       name: _technicalError,
       page: () => TechnicalErrorScreen(
@@ -489,36 +459,27 @@ class RouteHelper {
         fromPage: Get.parameters['fromPage'],
       ),
     ),
-    GetPage(
-      name: _nidInfo,
-      page: () => RegNidInfoScreen(),
-    ),
+    GetPage(name: _nidInfo, page: () => RegNidInfoScreen()),
     GetPage(
       name: _regSelfieInstruction,
       page: () => RegSelfieInstructionScreen(),
     ),
-    GetPage(
-      name: _nidInfoComplete,
-      page: () => NidInfoComplete(),
-    ),
+    GetPage(name: _nidInfoComplete, page: () => NidInfoComplete()),
     GetPage(
       name: _registrationComplete,
       page: () => RegistrationCompleteScreen(),
     ),
+    GetPage(name: _otherInformation, page: () => RegOtherInfoScreen()),
     GetPage(
-      name: _otherInformation,
-      page: () => RegOtherInfoScreen(),
-    ),
-    GetPage(
-        name: _regDocumentPhotoSelection,
-        page: () => RegDocumentPhotoSelectionScreen(
-              imageType: Get.parameters['imageType'],
-            )),
-    GetPage(
-      name: _regDocumentCamera,
-      page: () => RegDocumentCameraScreen(
+      name: _regDocumentPhotoSelection,
+      page: () => RegDocumentPhotoSelectionScreen(
         imageType: Get.parameters['imageType'],
       ),
+    ),
+    GetPage(
+      name: _regDocumentCamera,
+      page: () =>
+          RegDocumentCameraScreen(imageType: Get.parameters['imageType']),
     ),
     GetPage(
       name: _regDocumentCameraPreview,
@@ -526,18 +487,9 @@ class RouteHelper {
         imageType: Get.parameters['imageType'],
       ),
     ),
-    GetPage(
-      name: _regShopCameraScreen,
-      page: () => RegShopCameraScreen(),
-    ),
-    GetPage(
-      name: _onBoardingScreen,
-      page: () => UserOnBoardingScreen(),
-    ),
-    GetPage(
-      name: _showImage,
-      page: () => ShopImage(),
-    ),
+    GetPage(name: _regShopCameraScreen, page: () => RegShopCameraScreen()),
+    GetPage(name: _onBoardingScreen, page: () => UserOnBoardingScreen()),
+    GetPage(name: _showImage, page: () => ShopImage()),
     GetPage(
       name: _qrCode,
       page: () => QrCodeScreen(
@@ -545,56 +497,30 @@ class RouteHelper {
         Get.parameters['phoneNumber'],
       ),
     ),
-    GetPage(
-      name: _notification,
-      page: () => Notifications(),
-    ),
-    GetPage(
-      name: _forgotPin,
-      page: () => ForgetPin(),
-    ),
-    GetPage(
-      name: _pinChange,
-      page: () => PinChangeScreen(),
-    ),
-    GetPage(
-      name: _about,
-      page: () => AboutScreen(),
-    ),
-    GetPage(
-      name: _aboutWebView,
-      page: () => AboutWebView(),
-    ),
-    GetPage(
-      name: _tapLimit,
-      page: () => TapLimitScreen(),
-    ),
+    GetPage(name: _notification, page: () => Notifications()),
+    GetPage(name: _forgotPin, page: () => ForgetPin()),
+    GetPage(name: _pinChange, page: () => PinChangeScreen()),
+    GetPage(name: _about, page: () => AboutScreen()),
+    GetPage(name: _aboutWebView, page: () => AboutWebView()),
+    GetPage(name: _tapLimit, page: () => TapLimitScreen()),
 
     // fees
-    GetPage(
-      name: _feesMainScreeen,
-      page: () => FeesScreen(),
-    ),
+    GetPage(name: _feesMainScreen, page: () => FeesScreen()),
 
     // billpay
+    GetPage(name: _billpayMainScreen, page: () => BillScreen()),
+    GetPage(name: _trnsInfoInputScreen, page: () => TrnsPayInfoInputScreen()),
     GetPage(
-      name: _billpayMainScreeen,
-      page: () => BillScreen(),
+      name: _trnsInfoConfirmationScreen,
+      page: () => TrnsInfoConfirmScreen(),
     ),
-    GetPage(
-      name: _trnsInfoInputScreen,
-      page: () => TrnsPayInfoInputScreen(),
-    ),
-    GetPage(
-        name: _trnsInfoConfirmationScreen, page: () => TrnsInfoConfirmScreen()),
-    GetPage(
-        name: _trnsOtpConfirmationScreen,
-        page: () => TrnsOtpConfirmationScreen()),
     GetPage(name: _trnsAmountInputScreen, page: () => TrnsAmountInputScreen()),
     GetPage(name: _trnsSubmitScreen, page: () => TrnsSubmitScreen()),
     GetPage(name: _trnsCompaniesScreen, page: () => TrnsCompaniesScreen()),
     GetPage(
-        name: _trnsCompanyTermsScreen, page: () => TrnsCompanyTermsScreen()),
+      name: _trnsCompanyTermsScreen,
+      page: () => TrnsCompanyTermsScreen(),
+    ),
     GetPage(name: _subUtilitiesScreen, page: () => SubUtilitiesScreen()),
     GetPage(name: _b2bTypesScreen, page: () => TrnsB2bTypesScreen()),
 
@@ -628,10 +554,7 @@ class RouteHelper {
       page: () =>
           CustomerRegImagePreviewScreen(imageType: Get.parameters['imageType']),
     ),
-    GetPage(
-      name: _customerRegNidInfo,
-      page: () => CustomerRegNidInfoScreen(),
-    ),
+    GetPage(name: _customerRegNidInfo, page: () => CustomerRegNidInfoScreen()),
     GetPage(
       name: _customerRegPhotoInstruction,
       page: () => CustomerRegPhotoInstructionScreen(),
@@ -645,63 +568,61 @@ class RouteHelper {
       page: () => CustomerRegSecondStepCompleteScreen(),
     ),
 
-    GetPage(
-      name: _rebPrepaid,
-      page: () => REBPrepaidScreen(),
-    ),
+    GetPage(name: _rebPrepaid, page: () => REBPrepaidScreen()),
 
-    GetPage(
-      name: _rebPrepaidReceipt,
-      page: () => REBPrepaidReceipt(),
-    ),
+    GetPage(name: _rebPrepaidReceipt, page: () => REBPrepaidReceipt()),
 
     GetPage(name: _waadaaInsureScreen, page: () => TrnsWaadaaInsureScreen()),
     GetPage(
-        name: _waadaaInsureWebViewScreen,
-        page: () => TrnsWaadaaInsureScreenWebView()),
+      name: _waadaaInsureWebViewScreen,
+      page: () => TrnsWaadaaInsureScreenWebView(),
+    ),
 
     /// _____ Institute Bill Payment: Start _____
+    GetPage(
+      name: _trnsInstituteListScreen,
+      page: () => TrnsInstituteListScreen(),
+    ),
 
     GetPage(
-        name: _trnsInstituteListScreen, page: () => TrnsInstituteListScreen()),
+      name: _trnsInstituteConfigDataScreen,
+      page: () => TrnsInstituteConfigDataScreen(),
+    ),
 
     GetPage(
-        name: _trnsInstituteConfigDataScreen,
-        page: () => TrnsInstituteConfigDataScreen()),
+      name: _trnsInstituteDynamicInputScreen,
+      page: () => TrnsInstituteDynamicInputScreen(fieldList: []),
+    ),
 
     GetPage(
-        name: _trnsInstituteDynamicInputScreen,
-        page: () => TrnsInstituteDynamicInputScreen(
-              fieldList: [],
-            )),
-
-    GetPage(
-        name: _trnsInstituteConfirmScreen,
-        page: () => TrnsInstituteConfirmScreen()),
+      name: _trnsInstituteConfirmScreen,
+      page: () => TrnsInstituteConfirmScreen(),
+    ),
 
     /// _____ Institute Bill Payment: End _____
 
     /// _____ Utility Bill Payment: Start _____
+    GetPage(
+      name: _utilityBillListScreen,
+      page: () => UbListScreen(),
+      binding: UtilityBillBinding(),
+    ),
 
     GetPage(
-        name: _utilityBillListScreen,
-        page: () => UbListScreen(),
-        binding: UtilityBillBinding()),
-
-    GetPage(
-        name: _utilityBillDynamicInputScreen,
-        page: () => UbDynamicInputScreen()),
+      name: _utilityBillDynamicInputScreen,
+      page: () => UbDynamicInputScreen(),
+    ),
 
     GetPage(name: _utilityBillConfirmScreen, page: () => UbConfirmScreen()),
 
     GetPage(
-        name: _utilityBillInputAmountsScreen,
-        page: () => UbInputAmountsScreen()),
+      name: _utilityBillInputAmountsScreen,
+      page: () => UbInputAmountsScreen(),
+    ),
 
     GetPage(name: _utilityBillSubmitScreen, page: () => UbSubmitScreen()),
 
     /// _____ Utility Bill Payment: End _____
-
     GetPage(name: _receiptDetails, page: () => ReceiptDetailsScreen()),
 
     GetPage(
@@ -710,18 +631,11 @@ class RouteHelper {
       binding: TokenHistoryBinding(),
     ),
 
-    GetPage(
-      name: _tokenInputScreen,
-      page: () => TokenInputScreen(),
-    ),
+    GetPage(name: _tokenInputScreen, page: () => TokenInputScreen()),
 
-    GetPage(
-      name: _tokenListScreen,
-      page: () => TokenListScreen(),
-    ),
+    GetPage(name: _tokenListScreen, page: () => TokenListScreen()),
 
     // Army Recruitment Fees: Start
-
     GetPage(
       name: _armyRecruitmentFeesListScreen,
       page: () => ArmyRecrtFeesListScreen(),
@@ -759,9 +673,11 @@ class RouteHelper {
     GetPage(name: resetPassword, page: () => NewPassScreen(
       resetToken: Get.parameters['token'], number: Get.parameters['phone'], fromPasswordChange: Get.parameters['page'] == 'password-change',
     )),
-    */ /*GetPage(name: orderDetails, page: () {
+    */
+    /*GetPage(name: orderDetails, page: () {
       return Get.arguments != null ? Get.arguments : OrderDetailsScreen(orderId: int.parse(Get.parameters['id']), orderModel: null);
-    }),*/ /*
+    }),*/
+    /*
     GetPage(name: profile, page: () => ProfileScreen()),
     GetPage(name: updateProfile, page: () => UpdateProfileScreen()),
     GetPage(name: notification, page: () => NotificationScreen()),*/

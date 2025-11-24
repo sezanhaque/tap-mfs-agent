@@ -11,7 +11,7 @@ const double HomeLeftPadding = 23.0;
 const double HomeRightPadding = 23.0;
 const Color TextFieldFillColor = Colors.white;
 const Color TextFieldBorderColor = Color(0xFFC2C2C2);
-const double BtnBorderRadious = 10.0;
+const double BtnBorderRadius = 10.0;
 const double TextFieldHeight = 0.08;
 const double BtnFontSize = 20.0;
 const double BtnHeight = 0.08;
@@ -32,7 +32,7 @@ const TextStyle TextFieldPlaceholderStyle = TextStyle(
 const double TextfieldHorizontalPadding = 10;
 const double TextfieldVerticalPadding = 17;
 const double DropdownVerticalPadding = 13;
-const double TextFieldBorderRadious = 10.0;
+const double TextFieldBorderRadius = 10.0;
 
 const double SvgIconHeight = 18;
 const double SvgIconWidth = 18;
@@ -40,7 +40,7 @@ const double SvgIconWidth = 18;
 OutlineInputBorder TextFieldInputBorder({Color color = TextFieldBorderColor}) {
   return OutlineInputBorder(
     borderSide: BorderSide(color: color),
-    borderRadius: BorderRadius.circular(TextFieldBorderRadious),
+    borderRadius: BorderRadius.circular(TextFieldBorderRadius),
   );
 }
 
@@ -91,28 +91,28 @@ Widget IconCircular({
   ),
 );
 const BoxShadow ShadowMedium = BoxShadow(
-  color: const Color(0x29000000),
+  color: Color(0x29000000),
   offset: Offset(0, 3),
   blurRadius: 5,
 );
 
-Widget inputShadowBox({color, child}) => Container(
-  child: child,
+Widget inputShadowBox({Widget? child, Color? color}) => Container(
   height: 50,
   decoration: BoxDecoration(
     color: color,
     borderRadius: BorderRadius.vertical(
-      top: Radius.circular(TextFieldBorderRadious),
-      bottom: Radius.circular(TextFieldBorderRadious),
+      top: Radius.circular(TextFieldBorderRadius),
+      bottom: Radius.circular(TextFieldBorderRadius),
     ),
     boxShadow: [
       BoxShadow(
-        color: TextFieldBorderColor.withOpacity(.5),
+        color: TextFieldBorderColor.withValues(alpha: .5),
         blurRadius: 3,
         offset: const Offset(0, 0),
       ),
     ],
   ),
+  child: child,
 );
 
 /// * Use this enum on Snackbar / Toasts / Notification /Message Box
@@ -120,7 +120,7 @@ enum SnackbarType { Success, Information, Warning, Failed }
 
 /// Widget to render blank grid card
 Widget blackGridCard() {
-  return Container(
+  return SizedBox(
     width: (SizeConfig.screenWidth! - 60) / 3,
     height: (SizeConfig.screenWidth! - 60) / 3.6,
   );

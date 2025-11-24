@@ -14,7 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class RegistrationCompleteScreen extends StatelessWidget {
-  RegistrationCompleteScreen({Key? key}) : super(key: key);
+  const RegistrationCompleteScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -29,13 +29,15 @@ class RegistrationCompleteScreen extends StatelessWidget {
               children: [
                 Padding(
                   padding: EdgeInsets.only(
-                      bottom: SizeConfig.screenHeight! * FooterTextPadding),
+                    bottom: SizeConfig.screenHeight! * FooterTextPadding,
+                  ),
                   child: FooterButton(
                     title: 'sign_in'.tr,
                     onPress: () {
                       Get.offAllNamed(
                         RouteHelper.getSignInRoute(
-                            regController.getUserMobileNumber()),
+                          regController.getUserMobileNumber(),
+                        ),
                       );
                     },
                   ),
@@ -43,115 +45,100 @@ class RegistrationCompleteScreen extends StatelessWidget {
               ],
             ),
             body: SingleChildScrollView(
-              child: Container(
-                child: Padding(
-                  padding: EdgeInsets.only(
-                    left: AppLeftPadding,
-                    right: AppRightPadding,
-                    top: 20,
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      CustomRaisedButton(
-                        text: 'language_toggle'.tr,
-                        onTap: () {
-                          Get.find<LocalizationController>().toggleLanguage();
-                        },
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: AppLeftPadding,
+                  right: AppRightPadding,
+                  top: 20,
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomRaisedButton(
+                      text: 'language_toggle'.tr,
+                      onTap: () {
+                        Get.find<LocalizationController>().toggleLanguage();
+                      },
+                    ),
+                    SizedBox(height: 40),
+                    Container(
+                      //color: BtnDisableColor,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.all(Radius.circular(20)),
+                        color: BtnDisableColor,
                       ),
-                      SizedBox(
-                        height: 40,
-                      ),
-                      Container(
-                        //color: BtnDisableColor,
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.all(Radius.circular(20)),
-                          color: BtnDisableColor,
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          vertical: 30,
+                          horizontal: 20,
                         ),
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(
-                              vertical: 30, horizontal: 20),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Container(
-                                height: getProportionateScreenHeight(70),
-                                width: getProportionateScreenHeight(60),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(10)),
-                                  image: DecorationImage(
-                                      image:
-                                          AssetImage(ImageConstants.logo_tap),
-                                      fit: BoxFit.scaleDown),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Container(
+                              height: getProportionateScreenHeight(70),
+                              width: getProportionateScreenHeight(60),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.all(
+                                  Radius.circular(10),
+                                ),
+                                image: DecorationImage(
+                                  image: AssetImage(ImageConstants.logo_tap),
+                                  fit: BoxFit.scaleDown,
                                 ),
                               ),
-                              SizedBox(
-                                height: 10,
+                            ),
+                            SizedBox(height: 10),
+                            TitleText(
+                              text: 'all_info_given'.tr,
+                              textAlign: TextAlign.center,
+                              fontSize: 18,
+                              color: kPrimaryColor,
+                            ),
+                            SizedBox(height: 10),
+                            TitleText(
+                              text: 'scrutiny_msg'.tr,
+                              textAlign: TextAlign.center,
+                              fontSize: 14,
+                            ),
+                            SizedBox(height: 10),
+                            TitleText(
+                              text: 'representative_visit'.tr,
+                              textAlign: TextAlign.center,
+                              fontSize: 14,
+                            ),
+                            SizedBox(height: 50),
+                            Padding(
+                              padding: EdgeInsets.only(left: 40),
+                              child: Column(
+                                children: [
+                                  IconText(
+                                    image: 'assets/image/nid.png',
+                                    message: 'nid_photocopy'.tr,
+                                  ),
+                                  SizedBox(height: 20),
+                                  IconText(
+                                    image: 'assets/image/photo.png',
+                                    message: 'passport_photo'.tr,
+                                  ),
+                                  SizedBox(height: 20),
+                                  IconText(
+                                    image: 'assets/image/trade.png',
+                                    message: 'trade_license_photocopy'.tr,
+                                  ),
+                                ],
                               ),
-                              TitleText(
-                                text: 'all_info_given'.tr,
-                                textAlign: TextAlign.center,
-                                fontSize: 18,
-                                color: kPrimaryColor,
-                              ),
-                              SizedBox(
-                                height: 10,
-                              ),
-                              TitleText(
-                                text: 'scrutiny_msg'.tr,
-                                textAlign: TextAlign.center,
-                                fontSize: 14,
-                              ),
-                              SizedBox(
-                                height: 10,
-                              ),
-                              TitleText(
-                                text: 'representative_visit'.tr,
-                                textAlign: TextAlign.center,
-                                fontSize: 14,
-                              ),
-                              SizedBox(
-                                height: 50,
-                              ),
-                              Padding(
-                                padding: EdgeInsets.only(left: 40),
-                                child: Column(
-                                  children: [
-                                    IconText(
-                                      image: 'assets/image/nid.png',
-                                      message: 'nid_photocopy'.tr,
-                                    ),
-                                    SizedBox(
-                                      height: 20,
-                                    ),
-                                    IconText(
-                                      image: 'assets/image/photo.png',
-                                      message: 'passport_photo'.tr,
-                                    ),
-                                    SizedBox(
-                                      height: 20,
-                                    ),
-                                    IconText(
-                                      image: 'assets/image/trade.png',
-                                      message: 'trade_license_photocopy'.tr,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
                       ),
-                      SizedBox(
-                        height: 20,
-                      )
-                    ],
-                  ),
+                    ),
+                    SizedBox(height: 20),
+                  ],
                 ),
               ),
             ),

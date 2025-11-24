@@ -1,7 +1,5 @@
 import 'package:intl/intl.dart';
 
-import '../helper/app_utlis.dart';
-
 class DateTimeUtil {
   static const String DATE_FORMAT_1 = 'yyyy-MM-dd';
   static const String DATE_FORMAT_2 = 'yyyy/MM/dd';

@@ -12,45 +12,49 @@ class FooterButton extends StatelessWidget {
   final Color textColor;
   final Color disableColor;
   final Color? splashColor;
-  final double borderRadious;
+  final double borderRadius;
   final Function? onPress;
 
-  const FooterButton(
-      {Key? key,
-      required this.title,
-      this.fontSize = BtnFontSize,
-      this.fontWeight = FontWeight.w400,
-      this.color = PrimaryColor,
-      this.borderColor = null,
-      this.textColor = BtnTextColor,
-      this.disableColor = BtnDisableColor,
-      this.splashColor = PrimaryColor,
-      this.borderRadious = BtnBorderRadious,
-      this.onPress = null})
-      : super(key: key);
+  const FooterButton({
+    super.key,
+    required this.title,
+    this.fontSize = BtnFontSize,
+    this.fontWeight = FontWeight.w400,
+    this.color = PrimaryColor,
+    this.borderColor,
+    this.textColor = BtnTextColor,
+    this.disableColor = BtnDisableColor,
+    this.splashColor = PrimaryColor,
+    this.borderRadius = BtnBorderRadius,
+    this.onPress,
+  });
 
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     return MaterialButton(
-        splashColor: splashColor,
-        height: SizeConfig.screenHeight! * BtnHeight,
-        minWidth: double.infinity,
-        disabledColor: BtnDisableColor,
-        disabledTextColor: textColor,
-        color: color,
-        textColor: textColor,
-        shape: RoundedRectangleBorder(
-          side: borderColor != null
-              ? BorderSide(
-                  color: borderColor!, width: 1, style: BorderStyle.solid)
-              : BorderSide.none,
-          borderRadius: BorderRadius.circular(borderRadious),
-        ),
-        child: Text(
-          title!,
-          style: TextStyle(fontSize: fontSize, fontWeight: fontWeight),
-        ),
-        onPressed: onPress as void Function()?);
+      splashColor: splashColor,
+      height: SizeConfig.screenHeight! * BtnHeight,
+      minWidth: double.infinity,
+      disabledColor: BtnDisableColor,
+      disabledTextColor: textColor,
+      color: color,
+      textColor: textColor,
+      shape: RoundedRectangleBorder(
+        side: borderColor != null
+            ? BorderSide(
+                color: borderColor!,
+                width: 1,
+                style: BorderStyle.solid,
+              )
+            : BorderSide.none,
+        borderRadius: BorderRadius.circular(borderRadius),
+      ),
+      onPressed: onPress as void Function()?,
+      child: Text(
+        title!,
+        style: TextStyle(fontSize: fontSize, fontWeight: fontWeight),
+      ),
+    );
   }
 }

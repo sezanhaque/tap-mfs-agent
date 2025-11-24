@@ -9,19 +9,17 @@ class BillingDataModel {
   factory BillingDataModel.fromJson(Map<String, dynamic> json) {
     var list = json['billDetails'] as List;
 
-    List<BillDetailsModel> billDetailList =
-        list.map((i) => BillDetailsModel.fromJson(i)).toList();
+    List<BillDetailsModel> billDetailList = list
+        .map((i) => BillDetailsModel.fromJson(i))
+        .toList();
 
-    return BillingDataModel(
-      title: json['title'],
-      billDetails: billDetailList,
-    );
+    return BillingDataModel(title: json['title'], billDetails: billDetailList);
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['billDetails'] = this.billDetails?.map((v) => v.toJson()).toList();
-      data['title'] = this.title;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['billDetails'] = billDetails?.map((v) => v.toJson()).toList();
+    data['title'] = title;
     return data;
   }
 }

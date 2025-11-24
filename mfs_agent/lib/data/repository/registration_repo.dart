@@ -12,8 +12,6 @@ import 'package:http/http.dart' as http;
 import 'package:path/path.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../helper/app_utlis.dart';
-
 class RegistrationRepo {
   final ApiClient apiClient;
   final SharedPreferences sharedPreferences;

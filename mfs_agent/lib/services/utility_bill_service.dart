@@ -1,3 +1,5 @@
+// ignore_for_file: constant_identifier_names, camel_case_types
+
 import 'package:agentapp/controller/utility_bill_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
@@ -22,7 +24,7 @@ enum UTILITY_BILL_TYPE { INSURANCE, INTERNET, GAS, GOVT, WATER }
 extension ParseToString on UTILITY_BILL_TYPE {
   /// Extension method for Field Types to get the name of the enum value.
   String toShortString() {
-    return this.toString().split('.').last;
+    return toString().split('.').last;
   }
 }
 
@@ -99,25 +101,26 @@ class UtilityBillService {
   }
 
   Future<void> onUbInfoNextButtonPressed(
-      UtilityBillController _controller) async {
+      UtilityBillController controller) async {
     /// If the custom amount is true, then navigate to the amount input screen.
-    if (_controller.selectedUtilityCompany.customAmt) {
+    if (controller.selectedUtilityCompany.customAmt) {
       /// Reset the input amount controller.
-      _controller.inputAmountController.text = "";
-      _controller.isPinValid.value = false;
+      controller.inputAmountController.text = "";
+      controller.isPinValid.value = false;
 
-      await _controller.fetchWalletBalance().then((bool success) {
-        if (success)
+      await controller.fetchWalletBalance().then((bool success) {
+        if (success) {
           Get.toNamed(RouteHelper.getTrnsUtilityBillInputAmountsScreen());
+        }
       });
     } else {
       /// If the custom amount is not true, then navigate to the Submit screen.
-      _controller.sufficientBalanceCheck();
+      controller.sufficientBalanceCheck();
     }
   }
 
   /// Method to shift the cursor to the left of the text controller.
-  shiftCursorToLeft(TextEditingController textController) {
+  void shiftCursorToLeft(TextEditingController textController) {
     textController.selection = TextSelection.fromPosition(
         TextPosition(offset: textController.text.length));
   }
@@ -148,7 +151,7 @@ class UtilityBillService {
                     child: Center(child: CircularProgressIndicator()),
                   ),
                   SpaceVerticalMedium(),
-                  Text("${'$message'.tr}"),
+                  Text(message.tr),
                   SpaceVerticalMedium(),
                 ],
               )),
@@ -196,7 +199,7 @@ class UtilityBillService {
               children: [
                 InfoCell(
                     title: "transaction_number".tr,
-                    text: "${payload.trxRefNo}",
+                    text: payload.trxRefNo,
                     enableCopy: true),
                 SpaceHorizontalMedium(),
                 InfoCell(title: "date".tr, text: payload.txDatetime),
@@ -233,8 +236,7 @@ class UtilityBillService {
           padding: const EdgeInsets.all(15.0),
           child: Center(
             child: Text(
-              "new_balance".tr +
-                  " ৳ ${feesAndCharges.NewBalance!.toStringAsFixed(2)}",
+              "${"new_balance".tr} ৳ ${feesAndCharges.NewBalance!.toStringAsFixed(2)}",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
             ),
@@ -253,9 +255,9 @@ class UtilityBillService {
     if (payload != null) {
       /**
        * We have commented out the code below because we are not using this method right now.
-       * We will use this method if we have different biller code and differernt service code for each biller.
+       * We will use this method if we have different biller code and different service code for each biller.
        * 
-       * Here, we are mapping the dynamic utility bill service code to the dynamic receipt service code so that if this scenerio happens in the future,
+       * Here, we are mapping the dynamic utility bill service code to the dynamic receipt service code so that if this scenario happens in the future,
        * we can easily map the biller code to the service code.
        */
       // serviceCode = ReceiptService.getServiceTypeFromUtilityMap(

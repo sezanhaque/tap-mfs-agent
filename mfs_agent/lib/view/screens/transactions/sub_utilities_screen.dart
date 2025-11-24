@@ -4,7 +4,7 @@ import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/system_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/models/companyModel.dart';
+import 'package:agentapp/models/company_model.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/styles.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
@@ -16,6 +16,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class SubUtilitiesScreen extends StatelessWidget {
+  const SubUtilitiesScreen({super.key});
+
   void cardOnTap(CompanyModel company) {
     TrnsController controller = Get.find<TrnsController>();
 
@@ -23,29 +25,34 @@ class SubUtilitiesScreen extends StatelessWidget {
       controller.selectedCompany = company;
       if (controller.selectedCompany!.code == 'DPDC') {
         Get.toNamed(
-            RouteHelper.getTrnsInfoInputScreen(TrnsType.DPDCPostPaid.index));
+          RouteHelper.getTrnsInfoInputScreen(TrnsType.DPDCPostPaid.index),
+        );
       } else if (controller.selectedCompany!.code == 'DESPR') {
         Get.toNamed(
-            RouteHelper.getTrnsInfoInputScreen(TrnsType.DESCOPrePaid.index));
-        // Get.toNamed(
-        //     RouteHelper.getTrnsInfoInputScreen(TrnsType.DPDCPrePaid.index));
+          RouteHelper.getTrnsInfoInputScreen(TrnsType.DESCOPrePaid.index),
+        );
       } else if (controller.selectedCompany!.code == 'DPDCPR') {
         Get.toNamed(
-            RouteHelper.getTrnsInfoInputScreen(TrnsType.DPDCPrePaid.index));
+          RouteHelper.getTrnsInfoInputScreen(TrnsType.DPDCPrePaid.index),
+        );
       } else if (controller.selectedCompany!.code == 'DESCO') {
         Get.toNamed(
-            RouteHelper.getTrnsInfoInputScreen(TrnsType.DESCOPostPaid.index));
+          RouteHelper.getTrnsInfoInputScreen(TrnsType.DESCOPostPaid.index),
+        );
       } else if (controller.selectedCompany!.code == 'NESPR') {
         Get.toNamed(
-            RouteHelper.getTrnsInfoInputScreen(TrnsType.NESCOPrepaid.index));
+          RouteHelper.getTrnsInfoInputScreen(TrnsType.NESCOPrepaid.index),
+        );
       } else if (controller.selectedCompany!.code == 'NESCO') {
         Get.toNamed(
-            RouteHelper.getTrnsInfoInputScreen(TrnsType.NESCOPostpaid.index));
+          RouteHelper.getTrnsInfoInputScreen(TrnsType.NESCOPostpaid.index),
+        );
       } else if (controller.selectedCompany!.code == 'REBPR') {
         Get.toNamed(RouteHelper.getREBPrepaidRoute(TrnsType.REBPrepaid.index));
       } else if (controller.selectedCompany!.code == 'REBPO') {
         Get.toNamed(
-            RouteHelper.getTrnsInfoInputScreen(TrnsType.REBPostpaid.index));
+          RouteHelper.getTrnsInfoInputScreen(TrnsType.REBPostpaid.index),
+        );
       } else if (controller.selectedCompany!.code == 'WASADE') {
         Get.toNamed(RouteHelper.getTrnsInfoInputScreen(TrnsType.WASADE.index));
       } else if (controller.selectedCompany!.code == 'WASAKE') {
@@ -66,32 +73,34 @@ class SubUtilitiesScreen extends StatelessWidget {
         Get.toNamed(RouteHelper.getTrnsInfoInputScreen(TrnsType.BPDBPR.index));
       }
     } else {
-      // showCustomSnackBar('Coming Soon');
       showMessageDialog(
-          isError: false,
-          bodyContent: Column(
-            children: [
-              Text(
-                'not_available'.tr,
-              ),
-              Text('coming_soon'.tr, style: robotoMedium)
-            ],
+        isError: false,
+        bodyContent: Column(
+          children: [
+            Text('not_available'.tr),
+            Text('coming_soon'.tr, style: robotoMedium),
+          ],
+        ),
+        footerContent: Text(
+          'back'.tr,
+          style: TextStyle(
+            fontSize: Dimensions.FONT_SIZE_LARGE,
+            color: BtnTextColor,
           ),
-          footerContent: Text(
-            'back'.tr,
-            style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
-          ),
-          footerBgColor: PrimaryColor,
-          bodyIcon: "assets/icons/ic_coming_soon.svg",
-          footerWidgetOnTap: () {
-            Get.back();
-          });
+        ),
+        footerBgColor: PrimaryColor,
+        bodyIcon: "assets/icons/ic_coming_soon.svg",
+        footerWidgetOnTap: () {
+          Get.back();
+        },
+      );
     }
   }
 
   List<Widget> makeGridItems(List<CompanyModel> companies) {
-    return List<Widget>.from(companies.map((company) => GestureDetector(
+    return List<Widget>.from(
+      companies.map(
+        (company) => GestureDetector(
           onTap: () {
             cardOnTap(company);
           },
@@ -99,11 +108,12 @@ class SubUtilitiesScreen extends StatelessWidget {
             cardWidth: (SizeConfig.screenWidth! - 60) / 3,
             cardHeight: (SizeConfig.screenWidth! - 60) / 3.6,
             color: COLOR_INPUT_TEXT_BACKGROUND,
-            cardBodyImgPath:
-                company.iconSource,
+            cardBodyImgPath: company.iconSource,
             cardFooterText: company.description,
           ),
-        )));
+        ),
+      ),
+    );
   }
 
   @override
@@ -115,48 +125,56 @@ class SubUtilitiesScreen extends StatelessWidget {
           TrnsController controller = Get.find<TrnsController>();
 
           controller.selectedUtility = controller.utilities.firstWhere(
-              (element) =>
-                  element.categoryId ==
-                  int.parse(Get.parameters['categoryID']!));
+            (element) =>
+                element.categoryId == int.parse(Get.parameters['categoryID']!),
+          );
         },
         builder: (controller) {
           return Scaffold(
-            appBar:
-                CustomAppBar(title: controller.selectedUtility?.categoryTitle),
-            body: Container(
-              child: SingleChildScrollView(
-                child: Padding(
-                  padding: EdgeInsets.only(
-                      left: AppLeftPadding, right: AppRightPadding, top: 30),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      HeaderUnderlined(
-                          title: "all_organizations".tr,
-                          textColor: COLOR_INPUT_TEXT),
-                      SpaceVerticalMedium(),
-                      ...controller
-                          .getChunksList(makeGridItems(
-                              controller.selectedUtility!.itemList!))
-                          .map((items) => Column(
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: List<Widget>.from(items.map(
-                                        (item) => item is SizedBox
-                                            ? blackGridCard()
-                                            : item)),
+            appBar: CustomAppBar(
+              title: controller.selectedUtility?.categoryTitle,
+            ),
+            body: SingleChildScrollView(
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: AppLeftPadding,
+                  right: AppRightPadding,
+                  top: 30,
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    HeaderUnderlined(
+                      title: "all_organizations".tr,
+                      textColor: COLOR_INPUT_TEXT,
+                    ),
+                    SpaceVerticalMedium(),
+                    ...controller
+                        .getChunksList(
+                          makeGridItems(controller.selectedUtility!.itemList!),
+                        )
+                        .map(
+                          (items) => Column(
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: List<Widget>.from(
+                                  items.map(
+                                    (item) => item is SizedBox
+                                        ? blackGridCard()
+                                        : item,
                                   ),
-                                  SpaceVerticalMedium(),
-                                ],
-                              )),
-                      SpaceVerticalMedium(),
-                    ],
-                  ),
+                                ),
+                              ),
+                              SpaceVerticalMedium(),
+                            ],
+                          ),
+                        ),
+                    SpaceVerticalMedium(),
+                  ],
                 ),
               ),
             ),
@@ -177,49 +195,42 @@ class BillInfoCard extends StatelessWidget {
   final Widget? description;
   final double? width;
 
-  const BillInfoCard(
-      {Key? key,
-      this.color,
-      this.headerIconPath,
-      this.date,
-      this.title,
-      this.subTitle,
-      this.amount,
-      this.description,
-      this.width})
-      : super(key: key);
+  const BillInfoCard({
+    super.key,
+    this.color,
+    this.headerIconPath,
+    this.date,
+    this.title,
+    this.subTitle,
+    this.amount,
+    this.description,
+    this.width,
+  });
 
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
     return Container(
       width: width,
       padding: EdgeInsets.all(10),
-      // width: cardWidth ?? (SizeConfig.screenWidth - 90) / 2,
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadiusMedium,
-      ),
+      decoration: BoxDecoration(color: color, borderRadius: BorderRadiusMedium),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              IconCircular(
-                height: 25,
-                width: 25,
-                iconPath: headerIconPath!,
-              ),
+              IconCircular(height: 25, width: 25, iconPath: headerIconPath!),
               Container(
-                  padding: EdgeInsets.symmetric(vertical: 3, horizontal: 5),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadiusMedium,
-                  ),
-                  child: Text(date!,
-                      style: TextStyle(
-                          fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL)))
+                padding: EdgeInsets.symmetric(vertical: 3, horizontal: 5),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadiusMedium,
+                ),
+                child: Text(
+                  date!,
+                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL),
+                ),
+              ),
             ],
           ),
           SpaceVerticalSmall(),
@@ -227,22 +238,28 @@ class BillInfoCard extends StatelessWidget {
             title!,
             style: TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
           ),
-          Text(subTitle ?? "",
-              style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT)),
+          Text(
+            subTitle ?? "",
+            style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+          ),
           Container(
-              padding: EdgeInsets.symmetric(vertical: 15), child: description),
+            padding: EdgeInsets.symmetric(vertical: 15),
+            child: description,
+          ),
           Container(
-              width: double.maxFinite,
-              padding: EdgeInsets.symmetric(vertical: 3, horizontal: 5),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadiusMedium,
+            width: double.maxFinite,
+            padding: EdgeInsets.symmetric(vertical: 3, horizontal: 5),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadiusMedium,
+            ),
+            child: Center(
+              child: Text(
+                amount.toString(),
+                style: TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
               ),
-              child: Center(
-                child: Text(amount.toString(),
-                    style:
-                        TextStyle(fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE)),
-              ))
+            ),
+          ),
         ],
       ),
     );

@@ -13,13 +13,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class TermsConditionsScreen extends StatefulWidget {
-  TermsConditionsScreen({Key? key}) : super(key: key);
+  const TermsConditionsScreen({super.key});
 
   @override
-  _TermsConditionsScreenState createState() => _TermsConditionsScreenState();
+  TermsConditionsScreenState createState() => TermsConditionsScreenState();
 }
 
-class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
+class TermsConditionsScreenState extends State<TermsConditionsScreen> {
   Color borderColor = Color(0xFFC2C2C2);
 
   /*void _showConfirmApply(BuildContext context) {
@@ -47,104 +47,98 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     return SafeArea(
-        child: GetBuilder<UserStatusController>(initState: (_) {
-      Get.find<UserStatusController>().agreedToTerms = false;
-    }, builder: (userStatusController) {
-      return Scaffold(
-        resizeToAvoidBottomInset: false,
-        bottomNavigationBar: BottomWidget(
-          children: [
-            Padding(
-              padding: EdgeInsets.only(
-                  bottom: SizeConfig.screenHeight! * FooterTextPadding),
-              child: FooterButton(
-                title: 'next'.tr,
-                onPress: () {
-                  if (userStatusController.agreedToTerms!) {
-                    userStatusController.saveUserMobileNumber();
-                    userStatusController.saveUserMno();
-                    Get.offAllNamed(
-                      RouteHelper.getSignInRoute(
-                        userStatusController.mobileNumber.value,
-                      ),
-                    );
-                  }
-                },
-              ),
-            ),
-          ],
-        ),
-        body: Container(
-          child: Padding(
-            padding: EdgeInsets.only(
-              left: AppLeftPadding,
-              right: AppRightPadding,
-              top: 20,
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
+      child: GetBuilder<UserStatusController>(
+        initState: (_) {
+          Get.find<UserStatusController>().agreedToTerms = false;
+        },
+        builder: (userStatusController) {
+          return Scaffold(
+            resizeToAvoidBottomInset: false,
+            bottomNavigationBar: BottomWidget(
               children: [
-                CustomIconButton(
-                  icon: Icons.arrow_back,
-                  onPressed: () {
-                    Get.back();
-                  },
-                ),
-                SizedBox(
-                  height: 20,
-                ),
-                Text(
-                  'terms_and_conditions'.tr,
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w300,
+                Padding(
+                  padding: EdgeInsets.only(
+                    bottom: SizeConfig.screenHeight! * FooterTextPadding,
                   ),
-                  textAlign: TextAlign.center,
+                  child: FooterButton(
+                    title: 'next'.tr,
+                    onPress: () {
+                      if (userStatusController.agreedToTerms!) {
+                        userStatusController.saveUserMobileNumber();
+                        userStatusController.saveUserMno();
+                        Get.offAllNamed(
+                          RouteHelper.getSignInRoute(
+                            userStatusController.mobileNumber.value,
+                          ),
+                        );
+                      }
+                    },
+                  ),
                 ),
-                SizedBox(
-                  height: 20,
-                ),
-                CustomWebView(url: AppConstants.TERMS_AND_CONDITIONS_URL),
-                SizedBox(
-                  height: 10,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      transform: Matrix4.translationValues(-2, 0.0, 0.0),
-                      height: 30.0,
-                      width: 24.0,
-                      child: Checkbox(
-                        checkColor: Colors.white,
-                        activeColor: PrimaryColor,
-                        value: userStatusController.agreedToTerms,
-                        onChanged: (bool? value) {
-                          userStatusController.agreeToTerms(value);
-                        },
-                      ),
-                    ),
-                    SizedBox(width: 10),
-                    Expanded(
-                      child: TitleText(
-                        text: 'i_agree_terms'.tr,
-                        fontSize: 18,
-                        fontWeight: FontWeight.w400,
-                        onPress: () {
-                          userStatusController.toggleAgreeToTerms();
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 20),
               ],
             ),
-          ),
-        ),
-      );
-    }));
+            body: Padding(
+              padding: EdgeInsets.only(
+                left: AppLeftPadding,
+                right: AppRightPadding,
+                top: 20,
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomIconButton(
+                    icon: Icons.arrow_back,
+                    onPressed: () {
+                      Get.back();
+                    },
+                  ),
+                  SizedBox(height: 20),
+                  Text(
+                    'terms_and_conditions'.tr,
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w300),
+                    textAlign: TextAlign.center,
+                  ),
+                  SizedBox(height: 20),
+                  CustomWebView(url: AppConstants.TERMS_AND_CONDITIONS_URL),
+                  SizedBox(height: 10),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        transform: Matrix4.translationValues(-2, 0.0, 0.0),
+                        height: 30.0,
+                        width: 24.0,
+                        child: Checkbox(
+                          checkColor: Colors.white,
+                          activeColor: PrimaryColor,
+                          value: userStatusController.agreedToTerms,
+                          onChanged: (bool? value) {
+                            userStatusController.agreeToTerms(value);
+                          },
+                        ),
+                      ),
+                      SizedBox(width: 10),
+                      Expanded(
+                        child: TitleText(
+                          text: 'i_agree_terms'.tr,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w400,
+                          onPress: () {
+                            userStatusController.toggleAgreeToTerms();
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 20),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
   }
 }

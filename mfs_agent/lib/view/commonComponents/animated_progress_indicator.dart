@@ -22,14 +22,14 @@ import 'package:flutter/material.dart';
 class AnimatedProgressIndicator extends StatefulWidget {
   final VoidCallback? onCompleted;
 
-  AnimatedProgressIndicator({this.onCompleted});
+  const AnimatedProgressIndicator({super.key, this.onCompleted});
 
   @override
-  _AnimatedProgressIndicatorState createState() =>
-      _AnimatedProgressIndicatorState();
+  AnimatedProgressIndicatorState createState() =>
+      AnimatedProgressIndicatorState();
 }
 
-class _AnimatedProgressIndicatorState extends State<AnimatedProgressIndicator>
+class AnimatedProgressIndicatorState extends State<AnimatedProgressIndicator>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
 
@@ -63,10 +63,7 @@ class _AnimatedProgressIndicatorState extends State<AnimatedProgressIndicator>
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
-      animation: CurvedAnimation(
-        parent: _controller,
-        curve: Curves.easeInOut,
-      ),
+      animation: CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
       builder: (context, child) {
         return Transform.rotate(
           angle: _controller.value * 2 * 3.141592653589793,

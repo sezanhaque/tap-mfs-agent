@@ -7,33 +7,35 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class AboutWebView extends StatelessWidget {
+  const AboutWebView({super.key});
+
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     return SafeArea(
-        child: GetBuilder<AboutController>(
-      initState: (_) {},
-      builder: (controller) {
-        return Scaffold(
+      child: GetBuilder<AboutController>(
+        initState: (_) {},
+        builder: (controller) {
+          return Scaffold(
             appBar: CustomAppBar(title: controller.title),
-            body: Container(
-              child: Padding(
-                padding: EdgeInsets.only(
-                  left: AppLeftPadding,
-                  right: AppRightPadding,
-                  top: 10,
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomWebView(url: controller.webViewUrl),
-                    SpaceVerticalSmall(),
-                  ],
-                ),
+            body: Padding(
+              padding: EdgeInsets.only(
+                left: AppLeftPadding,
+                right: AppRightPadding,
+                top: 10,
               ),
-            ));
-      },
-    ));
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomWebView(url: controller.webViewUrl),
+                  SpaceVerticalSmall(),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
   }
 }

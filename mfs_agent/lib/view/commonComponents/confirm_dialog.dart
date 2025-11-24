@@ -22,8 +22,8 @@ class ConfirmDialog extends StatelessWidget {
     this.negativePressed,
     this.positivePressed,
     this.text = '',
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -59,9 +59,7 @@ class ConfirmDialog extends StatelessWidget {
               Navigator.pop(context);
             },
           ),
-          SizedBox(
-            height: 30,
-          ),
+          SizedBox(height: 30),
           Container(
             padding: EdgeInsets.all(10.0),
             child: TitleText(
@@ -71,9 +69,7 @@ class ConfirmDialog extends StatelessWidget {
               fontHeight: 1,
             ),
           ),
-          SizedBox(
-            height: 30,
-          ),
+          SizedBox(height: 30),
           InkWell(
             onTap: () {
               Get.back();
@@ -94,7 +90,7 @@ class ConfirmDialog extends StatelessWidget {
                 ],
               ),
             ),
-          )
+          ),
         ],
       ),
     );

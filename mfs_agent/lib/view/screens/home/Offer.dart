@@ -7,13 +7,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class Offer extends StatefulWidget {
-  const Offer({Key? key}) : super(key: key);
+  const Offer({super.key});
 
   @override
-  _OfferState createState() => _OfferState();
+  OfferState createState() => OfferState();
 }
 
-class _OfferState extends State<Offer> {
+class OfferState extends State<Offer> {
   bool showBalance = false;
 
   @override
@@ -29,10 +29,11 @@ class _OfferState extends State<Offer> {
             children: [
               Padding(
                 padding: EdgeInsets.only(
-                    left: AppLeftPadding,
-                    right: AppRightPadding,
-                    top: 30,
-                    bottom: 20),
+                  left: AppLeftPadding,
+                  right: AppRightPadding,
+                  top: 30,
+                  bottom: 20,
+                ),
                 child: Row(
                   children: [
                     TitleText(
@@ -43,10 +44,7 @@ class _OfferState extends State<Offer> {
                   ],
                 ),
               ),
-              Container(
-                height: .2,
-                color: SubTextColor,
-              ),
+              Container(height: .2, color: SubTextColor),
               Padding(
                 padding: EdgeInsets.only(
                   left: AppLeftPadding,
@@ -55,12 +53,7 @@ class _OfferState extends State<Offer> {
                 child: Column(
                   children: List.generate(10, (index) {
                     return Column(
-                      children: [
-                        OfferUnit(),
-                        SizedBox(
-                          height: 20,
-                        )
-                      ],
+                      children: [OfferUnit(), SizedBox(height: 20)],
                     );
                   }),
                 ),
@@ -74,9 +67,7 @@ class _OfferState extends State<Offer> {
 }
 
 class OfferUnit extends StatelessWidget {
-  const OfferUnit({
-    Key? key,
-  }) : super(key: key);
+  const OfferUnit({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -86,9 +77,7 @@ class OfferUnit extends StatelessWidget {
         padding: EdgeInsets.only(left: 20, right: 20),
         child: Column(
           children: [
-            SizedBox(
-              height: 20,
-            ),
+            SizedBox(height: 20),
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -101,13 +90,12 @@ class OfferUnit extends StatelessWidget {
                     //shape: BoxShape.circle,
                     borderRadius: BorderRadius.circular(6),
                     image: DecorationImage(
-                        image: AssetImage(ImageConstants.offer),
-                        fit: BoxFit.scaleDown),
+                      image: AssetImage(ImageConstants.offer),
+                      fit: BoxFit.scaleDown,
+                    ),
                   ),
                 ),
-                SizedBox(
-                  width: 20,
-                ),
+                SizedBox(width: 20),
                 Expanded(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
@@ -119,30 +107,21 @@ class OfferUnit extends StatelessWidget {
                         fontWeight: FontWeight.w500,
                         //fontHeight: 1,
                       ),
-                      SizedBox(
-                        height: 5,
-                      ),
+                      SizedBox(height: 5),
                       TitleText(
                         text: 'April 03 - April 30',
                         fontSize: 16,
                         fontHeight: 1,
                         color: Color(0xFF3C3C3C),
                       ),
-                      SizedBox(
-                        height: 20,
-                      ),
+                      SizedBox(height: 20),
                     ],
                   ),
                 ),
               ],
             ),
-            TitleText(
-              text:
-                  'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod….',
-            ),
-            SizedBox(
-              height: 20,
-            ),
+            TitleText(text: 'Lorem ipsum dolor sit….'),
+            SizedBox(height: 20),
           ],
         ),
       ),

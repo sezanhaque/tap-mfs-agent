@@ -12,14 +12,17 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 class TrnsWaadaaInsureScreen extends StatelessWidget {
-  Widget TypeCell(imagePath, text) {
+  const TrnsWaadaaInsureScreen({super.key});
+
+  Widget TypeCell(String imagePath, String text) {
     return Container(
       height: 50,
       padding: EdgeInsets.symmetric(horizontal: 13),
       decoration: BoxDecoration(
-          color: Green100,
-          border: Border.all(width: 1, color: Green500),
-          borderRadius: BorderRadiusMedium),
+        color: Green100,
+        border: Border.all(width: 1, color: Green500),
+        borderRadius: BorderRadiusMedium,
+      ),
       child: Row(
         children: [
           SvgPicture.asset(
@@ -38,7 +41,6 @@ class TrnsWaadaaInsureScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    // TODO: implement build
     return SafeArea(
       child: GetBuilder<TrnsController>(
         initState: (_) {
@@ -50,52 +52,63 @@ class TrnsWaadaaInsureScreen extends StatelessWidget {
           return Scaffold(
             appBar: CustomAppBar(
               title: getTrnsAppBarTitle(
-                    transactionType: int.parse(Get.parameters['trnsType']!),
-                    overWriteTitle: controller.companyAppBarTitle())),
+                transactionType: int.parse(Get.parameters['trnsType']!),
+                overWriteTitle: controller.companyAppBarTitle(),
+              ),
+            ),
             body: controller.isLoading
-                ? Container(
-                    child: Center(
-                      child: CircularProgressIndicator(),
-                    ),
-                  )
+                ? Center(child: CircularProgressIndicator())
                 : SingleChildScrollView(
                     child: Padding(
                       padding: EdgeInsets.only(
-                          left: AppLeftPadding,
-                          right: AppRightPadding,
-                          top: 30),
+                        left: AppLeftPadding,
+                        right: AppRightPadding,
+                        top: 30,
+                      ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           InkWell(
                             child: TypeCell(
-                                ImageConstants.WALLET, 'health_life'.tr),
+                              ImageConstants.WALLET,
+                              'health_life'.tr,
+                            ),
                             onTap: () => Get.toNamed(
-                                RouteHelper.getWaadaaInsureWebViewScreen(
-                                    int.parse(Get.parameters['trnsType']!), AppConstants.WADA_INSURANCE["HEALTH_AND_LIFE_URL"])),
+                              RouteHelper.getWaadaaInsureWebViewScreen(
+                                int.parse(Get.parameters['trnsType']!),
+                                AppConstants
+                                    .WADA_INSURANCE["HEALTH_AND_LIFE_URL"],
+                              ),
+                            ),
                             // onTap: () => showCustomSnackBar('Coming Soon'),
                           ),
                           SpaceVerticalMedium(),
                           InkWell(
                             child: TypeCell(
-                                ImageConstants.WALLET, 'policy_claim'.tr),
+                              ImageConstants.WALLET,
+                              'policy_claim'.tr,
+                            ),
                             onTap: () => Get.toNamed(
-                                RouteHelper.getWaadaaInsureWebViewScreen(
-                                    int.parse(Get.parameters['trnsType']!),
-                                    AppConstants.WADA_INSURANCE[
-                                        "POLICY_CLAIM_URL"])),
+                              RouteHelper.getWaadaaInsureWebViewScreen(
+                                int.parse(Get.parameters['trnsType']!),
+                                AppConstants.WADA_INSURANCE["POLICY_CLAIM_URL"],
+                              ),
+                            ),
                             // onTap: () => showCustomSnackBar('Coming Soon'),
                           ),
                           SpaceVerticalMedium(),
                           InkWell(
                             child: TypeCell(
-                                ImageConstants.WALLET, 'track_your_claim'.tr),
+                              ImageConstants.WALLET,
+                              'track_your_claim'.tr,
+                            ),
                             onTap: () => Get.toNamed(
-                                RouteHelper.getWaadaaInsureWebViewScreen(
-                                    int.parse(Get.parameters['trnsType']!),
-                                    AppConstants.WADA_INSURANCE[
-                                        "TRACK_CLAIM"])),
+                              RouteHelper.getWaadaaInsureWebViewScreen(
+                                int.parse(Get.parameters['trnsType']!),
+                                AppConstants.WADA_INSURANCE["TRACK_CLAIM"],
+                              ),
+                            ),
                           ),
                         ],
                       ),

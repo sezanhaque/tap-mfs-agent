@@ -15,22 +15,23 @@ class OrderDetailsModel {
   String? updatedAt;
   int? itemCampaignId;
 
-  OrderDetailsModel(
-      {this.id,
-        this.foodId,
-        this.orderId,
-        this.price,
-        this.foodDetails,
-        this.variation,
-        this.addOnIds,
-        this.addOnQtys,
-        this.discountOnFood,
-        this.discountType,
-        this.quantity,
-        this.taxAmount,
-        this.createdAt,
-        this.updatedAt,
-        this.itemCampaignId});
+  OrderDetailsModel({
+    this.id,
+    this.foodId,
+    this.orderId,
+    this.price,
+    this.foodDetails,
+    this.variation,
+    this.addOnIds,
+    this.addOnQtys,
+    this.discountOnFood,
+    this.discountType,
+    this.quantity,
+    this.taxAmount,
+    this.createdAt,
+    this.updatedAt,
+    this.itemCampaignId,
+  });
 
   OrderDetailsModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -38,12 +39,12 @@ class OrderDetailsModel {
     orderId = json['order_id'];
     price = json['price'].toDouble();
     foodDetails = json['food_details'] != null
-        ? new FoodDetails.fromJson(json['food_details'])
+        ? FoodDetails.fromJson(json['food_details'])
         : null;
     if (json['variation'] != null) {
       variation = [];
       json['variation'].forEach((v) {
-        variation!.add(new Variations.fromJson(v));
+        variation!.add(Variations.fromJson(v));
       });
     }
     addOnIds = json['add_on_ids'].cast<int>();
@@ -58,26 +59,26 @@ class OrderDetailsModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['food_id'] = this.foodId;
-    data['order_id'] = this.orderId;
-    data['price'] = this.price;
-    if (this.foodDetails != null) {
-      data['food_details'] = this.foodDetails!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['food_id'] = foodId;
+    data['order_id'] = orderId;
+    data['price'] = price;
+    if (foodDetails != null) {
+      data['food_details'] = foodDetails!.toJson();
     }
-    if (this.variation != null) {
-      data['variation'] = this.variation!.map((v) => v.toJson()).toList();
+    if (variation != null) {
+      data['variation'] = variation!.map((v) => v.toJson()).toList();
     }
-    data['add_on_ids'] = this.addOnIds;
-    data['add_on_qtys'] = this.addOnQtys;
-    data['discount_on_food'] = this.discountOnFood;
-    data['discount_type'] = this.discountType;
-    data['quantity'] = this.quantity;
-    data['tax_amount'] = this.taxAmount;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
-    data['item_campaign_id'] = this.itemCampaignId;
+    data['add_on_ids'] = addOnIds;
+    data['add_on_qtys'] = addOnQtys;
+    data['discount_on_food'] = discountOnFood;
+    data['discount_type'] = discountType;
+    data['quantity'] = quantity;
+    data['tax_amount'] = taxAmount;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
+    data['item_campaign_id'] = itemCampaignId;
     return data;
   }
 }
@@ -106,29 +107,30 @@ class FoodDetails {
   double? avgRating;
   int? ratingCount;
 
-  FoodDetails(
-      {this.id,
-        this.name,
-        this.description,
-        this.image,
-        this.categoryIds,
-        this.variations,
-        this.addOns,
-        this.choiceOptions,
-        this.price,
-        this.tax,
-        this.taxType,
-        this.discount,
-        this.discountType,
-        this.availableTimeStarts,
-        this.availableTimeEnds,
-        this.restaurantId,
-        this.createdAt,
-        this.updatedAt,
-        this.restaurantName,
-        this.restaurantDiscount,
-        this.avgRating,
-        this.ratingCount});
+  FoodDetails({
+    this.id,
+    this.name,
+    this.description,
+    this.image,
+    this.categoryIds,
+    this.variations,
+    this.addOns,
+    this.choiceOptions,
+    this.price,
+    this.tax,
+    this.taxType,
+    this.discount,
+    this.discountType,
+    this.availableTimeStarts,
+    this.availableTimeEnds,
+    this.restaurantId,
+    this.createdAt,
+    this.updatedAt,
+    this.restaurantName,
+    this.restaurantDiscount,
+    this.avgRating,
+    this.ratingCount,
+  });
 
   FoodDetails.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -138,25 +140,25 @@ class FoodDetails {
     if (json['category_ids'] != null) {
       categoryIds = [];
       json['category_ids'].forEach((v) {
-        categoryIds!.add(new CategoryIds.fromJson(v));
+        categoryIds!.add(CategoryIds.fromJson(v));
       });
     }
     if (json['variations'] != null) {
       variations = [];
       json['variations'].forEach((v) {
-        variations!.add(new Variations.fromJson(v));
+        variations!.add(Variations.fromJson(v));
       });
     }
     if (json['add_ons'] != null) {
       addOns = [];
       json['add_ons'].forEach((v) {
-        addOns!.add(new AddOns.fromJson(v));
+        addOns!.add(AddOns.fromJson(v));
       });
     }
     if (json['choice_options'] != null) {
       choiceOptions = [];
       json['choice_options'].forEach((v) {
-        choiceOptions!.add(new ChoiceOptions.fromJson(v));
+        choiceOptions!.add(ChoiceOptions.fromJson(v));
       });
     }
     price = json['price'].toDouble();
@@ -176,38 +178,37 @@ class FoodDetails {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
-    data['description'] = this.description;
-    data['image'] = this.image;
-    if (this.categoryIds != null) {
-      data['category_ids'] = this.categoryIds!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
+    data['description'] = description;
+    data['image'] = image;
+    if (categoryIds != null) {
+      data['category_ids'] = categoryIds!.map((v) => v.toJson()).toList();
     }
-    if (this.variations != null) {
-      data['variations'] = this.variations!.map((v) => v.toJson()).toList();
+    if (variations != null) {
+      data['variations'] = variations!.map((v) => v.toJson()).toList();
     }
-    if (this.addOns != null) {
-      data['add_ons'] = this.addOns!.map((v) => v.toJson()).toList();
+    if (addOns != null) {
+      data['add_ons'] = addOns!.map((v) => v.toJson()).toList();
     }
-    if (this.choiceOptions != null) {
-      data['choice_options'] =
-          this.choiceOptions!.map((v) => v.toJson()).toList();
+    if (choiceOptions != null) {
+      data['choice_options'] = choiceOptions!.map((v) => v.toJson()).toList();
     }
-    data['price'] = this.price;
-    data['tax'] = this.tax;
-    data['tax_type'] = this.taxType;
-    data['discount'] = this.discount;
-    data['discount_type'] = this.discountType;
-    data['available_time_starts'] = this.availableTimeStarts;
-    data['available_time_ends'] = this.availableTimeEnds;
-    data['restaurant_id'] = this.restaurantId;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
-    data['restaurant_name'] = this.restaurantName;
-    data['restaurant_discount'] = this.restaurantDiscount;
-    data['avg_rating'] = this.avgRating;
-    data['rating_count'] = this.ratingCount;
+    data['price'] = price;
+    data['tax'] = tax;
+    data['tax_type'] = taxType;
+    data['discount'] = discount;
+    data['discount_type'] = discountType;
+    data['available_time_starts'] = availableTimeStarts;
+    data['available_time_ends'] = availableTimeEnds;
+    data['restaurant_id'] = restaurantId;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
+    data['restaurant_name'] = restaurantName;
+    data['restaurant_discount'] = restaurantDiscount;
+    data['avg_rating'] = avgRating;
+    data['rating_count'] = ratingCount;
     return data;
   }
 }
@@ -222,8 +223,8 @@ class CategoryIds {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
     return data;
   }
 }
@@ -240,9 +241,9 @@ class Variations {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['type'] = this.type;
-    data['price'] = this.price;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['type'] = type;
+    data['price'] = price;
     return data;
   }
 }
@@ -261,10 +262,10 @@ class AddOns {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
-    data['price'] = this.price;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
+    data['price'] = price;
     return data;
   }
 }
@@ -283,10 +284,10 @@ class ChoiceOptions {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['name'] = this.name;
-    data['title'] = this.title;
-    data['options'] = this.options;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['name'] = name;
+    data['title'] = title;
+    data['options'] = options;
     return data;
   }
 }

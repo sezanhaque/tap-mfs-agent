@@ -12,13 +12,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class TokenServiceListScreen extends StatefulWidget {
-  TokenServiceListScreen({Key? key}) : super(key: key);
+  const TokenServiceListScreen({super.key});
 
   @override
-  State<TokenServiceListScreen> createState() => _TokenServiceListScreenState();
+  State<TokenServiceListScreen> createState() => TokenServiceListScreenState();
 }
 
-class _TokenServiceListScreenState extends State<TokenServiceListScreen> {
+class TokenServiceListScreenState extends State<TokenServiceListScreen> {
   final TokenHistoryController _controller = Get.find<TokenHistoryController>();
 
   @override
@@ -33,7 +33,7 @@ class _TokenServiceListScreenState extends State<TokenServiceListScreen> {
 
     return SafeArea(
       child: GetBuilder<TokenHistoryController>(
-        builder: (_controller) => Scaffold(
+        builder: (controller) => Scaffold(
           appBar: CustomAppBar(title: "token_history".tr),
           body: Padding(
             padding: EdgeInsets.only(
@@ -49,23 +49,25 @@ class _TokenServiceListScreenState extends State<TokenServiceListScreen> {
                 SpaceVerticalVerySmall(),
                 Expanded(
                   child: Obx(() {
-                    if (_controller.isLoading.value)
+                    if (controller.isLoading.value) {
                       return Center(child: CircularProgressIndicator());
+                    }
 
-                    if (_controller.tokenItemList.isEmpty)
+                    if (controller.tokenItemList.isEmpty) {
                       return Center(
                         child: Text("data_not_found".tr),
                       );
+                    }
 
                     return ListView.builder(
                         shrinkWrap: true,
                         keyboardDismissBehavior:
                             ScrollViewKeyboardDismissBehavior.onDrag,
                         physics: BouncingScrollPhysics(),
-                        itemCount: _controller.tokenItemList.length,
+                        itemCount: controller.tokenItemList.length,
                         itemBuilder: (context, index) {
                           TokenItemModel tokenItem =
-                              _controller.tokenItemList[index];
+                              controller.tokenItemList[index];
 
                           return Container(
                             margin: const EdgeInsets.only(bottom: 5),
@@ -91,7 +93,7 @@ class _TokenServiceListScreenState extends State<TokenServiceListScreen> {
                                 ),
                               ),
                               onTap: () =>
-                                  _controller.onServiceScreenNextTap(tokenItem),
+                                  controller.onServiceScreenNextTap(tokenItem),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(5),
                               ),

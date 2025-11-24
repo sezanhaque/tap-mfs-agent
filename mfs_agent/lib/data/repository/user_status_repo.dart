@@ -17,9 +17,7 @@ class UserStatusRepo {
     return await apiClient.postData(
       AppConstants.REG_USER_PRESENCE_CHECK_URI_V2 + phoneNumber,
       {'msisdn': phoneNumber},
-      headers: {
-        'deviceId': await DeviceIdentifierService.getId(),
-      },
+      headers: {'deviceId': await DeviceIdentifierService.getId()},
     );
   }
 
@@ -60,7 +58,7 @@ class UserStatusRepo {
   // }
 
   Future<Response> updateToken() async {
-    String? _deviceToken;
+    String? deviceToken;
     if (GetPlatform.isIOS) {
       // NotificationSettings settings =
       //     await FirebaseMessaging.instance.requestPermission(
@@ -76,7 +74,7 @@ class UserStatusRepo {
       //   _deviceToken = await _saveDeviceToken();
       // }
     } else {
-      _deviceToken = await _saveDeviceToken();
+      deviceToken = await _saveDeviceToken();
     }
     if (!GetPlatform.isWeb) {
       // FirebaseMessaging.instance.subscribeToTopic(AppConstants.TOPIC);
@@ -84,17 +82,17 @@ class UserStatusRepo {
     return await apiClient.postData(AppConstants.TOKEN_URI, {
       "_method": "put",
       "token": getUserToken(),
-      "fcm_token": _deviceToken,
+      "fcm_token": deviceToken,
     });
   }
 
   Future<String?> _saveDeviceToken() async {
-    String? _deviceToken = '';
+    String? deviceToken = '';
     if (!GetPlatform.isWeb) {
       // _deviceToken = (await FirebaseMessaging.instance.getToken())!;
     }
-    print('--------Device Token---------- $_deviceToken');
-    return _deviceToken;
+    print('--------Device Token---------- $deviceToken');
+    return deviceToken;
   }
 
   Future<Response> verifyToken(String phone, String token) async {

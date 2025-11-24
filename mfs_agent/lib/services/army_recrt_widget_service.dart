@@ -23,9 +23,10 @@ class ArmyRecrtWidgetService {
 
   factory ArmyRecrtWidgetService() => _instance;
 
-  Widget getTransactionSummary(
-      {required ArmyRecrtFeesController controller,
-      ArmyRecrtPayBillResponseModel? payload}) {
+  Widget getTransactionSummary({
+    required ArmyRecrtFeesController controller,
+    ArmyRecrtPayBillResponseModel? payload,
+  }) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -38,16 +39,14 @@ class ArmyRecrtWidgetService {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "to".tr +
-                      ": " +
-                      controller.selectedArmyRecrtFees.circularName!,
+                  "${"to".tr}: ${controller.selectedArmyRecrtFees.circularName!}",
                   style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                      color: PrimaryColor),
+                    fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                    color: PrimaryColor,
+                  ),
                 ),
                 Text(
-                  "application_code".tr +
-                      ": ${controller.billDetails?.applicationCode!}",
+                  "${"application_code".tr}: ${controller.billDetails?.applicationCode!}",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
                 ),
                 // SpaceVerticalMedium(),
@@ -61,15 +60,18 @@ class ArmyRecrtWidgetService {
             ? CustomDownloadButton(
                 text: 'download_receipt'.tr.toUpperCase(),
                 onPressed: () {
-                  Get.toNamed(RouteHelper.getReceiptDetailsRoute(),
-                      arguments: [
-                        {"transactionId": payload.trxRefNo},
-                        {
-                          "transactionType":
-                              ReceiptService.getServiceCode(ServiceType.MODC)
-                        }
-                      ],
-                      preventDuplicates: false);
+                  Get.toNamed(
+                    RouteHelper.getReceiptDetailsRoute(),
+                    arguments: [
+                      {"transactionId": payload.trxRefNo},
+                      {
+                        "transactionType": ReceiptService.getServiceCode(
+                          ServiceType.MODC,
+                        ),
+                      },
+                    ],
+                    preventDuplicates: false,
+                  );
                 },
               )
             : SizedBox.shrink(),
@@ -77,50 +79,57 @@ class ArmyRecrtWidgetService {
     );
   }
 
-  List<Widget> getTransactionInfoCells(
-      {required ArmyRecrtFeesController controller,
-      ArmyRecrtPayBillResponseModel? payload}) {
+  List<Widget> getTransactionInfoCells({
+    required ArmyRecrtFeesController controller,
+    ArmyRecrtPayBillResponseModel? payload,
+  }) {
     return [
       payload != null
           ? Row(
               children: [
                 InfoCell(
-                    title: "transaction_number".tr,
-                    text: "${payload.trxRefNo}",
-                    enableCopy: true),
+                  title: "transaction_number".tr,
+                  text: "${payload.trxRefNo}",
+                  enableCopy: true,
+                ),
                 SpaceHorizontalMedium(),
                 InfoCell(
-                    title: "date".tr,
-                    text: DateTimeUtil.getCurrentDateTime(
-                        date: DateTime.now(),
-                        format: DateTimeUtil.DATE_TIME_FORMAT_1)),
+                  title: "date".tr,
+                  text: DateTimeUtil.getCurrentDateTime(
+                    date: DateTime.now(),
+                    format: DateTimeUtil.DATE_TIME_FORMAT_1,
+                  ),
+                ),
               ],
             )
           : SizedBox.shrink(),
       Row(
         children: [
           InfoCell(
-              title: "amount".tr,
-              text:
-                  "৳ ${controller.feesAndCharges!.Amount!.toStringAsFixed(2)}"),
+            title: "amount".tr,
+            text: "৳ ${controller.feesAndCharges!.Amount!.toStringAsFixed(2)}",
+          ),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: "commission".tr,
-              text:
-                  "৳ ${controller.feesAndCharges!.CommissionAmount!.toStringAsFixed(2)}"),
+            title: "commission".tr,
+            text:
+                "৳ ${controller.feesAndCharges!.CommissionAmount!.toStringAsFixed(2)}",
+          ),
         ],
       ),
       Row(
         children: [
           InfoCell(
-              title: "charge".tr,
-              text:
-                  "৳ ${controller.feesAndCharges!.ChargeAmount!.toStringAsFixed(2)}"),
+            title: "charge".tr,
+            text:
+                "৳ ${controller.feesAndCharges!.ChargeAmount!.toStringAsFixed(2)}",
+          ),
           SpaceHorizontalMedium(),
           InfoCell(
-              title: "net_amount".tr,
-              text:
-                  "৳ ${controller.feesAndCharges!.TotalPayable!.toStringAsFixed(2)}"),
+            title: "net_amount".tr,
+            text:
+                "৳ ${controller.feesAndCharges!.TotalPayable!.toStringAsFixed(2)}",
+          ),
         ],
       ),
       SpaceVerticalMedium(),
@@ -131,8 +140,7 @@ class ArmyRecrtWidgetService {
           padding: const EdgeInsets.all(15.0),
           child: Center(
             child: Text(
-              "new_balance".tr +
-                  " ৳ ${controller.feesAndCharges!.NewBalance!.toStringAsFixed(2)}",
+              "${"new_balance".tr} ৳ ${controller.feesAndCharges!.NewBalance!.toStringAsFixed(2)}",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
             ),
@@ -142,17 +150,19 @@ class ArmyRecrtWidgetService {
     ];
   }
 
-  Widget successDialogBodyContent(
-      {required ArmyRecrtFeesController controller,
-      required ArmyRecrtPayBillResponseModel payload,
-      required String descText}) {
+  Widget successDialogBodyContent({
+    required ArmyRecrtFeesController controller,
+    required ArmyRecrtPayBillResponseModel payload,
+    required String descText,
+  }) {
     return Column(
       children: [
         Text(
           "congratulations".tr,
           style: TextStyle(
-              color: PrimaryColor,
-              fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE + 2),
+            color: PrimaryColor,
+            fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE + 2,
+          ),
         ),
         SpaceVerticalMedium(),
         RichText(
@@ -161,8 +171,9 @@ class ArmyRecrtWidgetService {
             style: TextStyle(color: Colors.black),
             children: <TextSpan>[
               TextSpan(
-                  text: "৳ ${controller.billDetails!.amountToPay}",
-                  style: TextStyle(color: PrimaryColor)),
+                text: "৳ ${controller.billDetails!.amountToPay}",
+                style: TextStyle(color: PrimaryColor),
+              ),
               TextSpan(text: " $descText"),
             ],
           ),
@@ -173,8 +184,10 @@ class ArmyRecrtWidgetService {
           color: COLOR_INPUT_TEXT_BACKGROUND,
           child: Padding(
             padding: const EdgeInsets.all(15.0),
-            child:
-                getTransactionSummary(controller: controller, payload: payload),
+            child: getTransactionSummary(
+              controller: controller,
+              payload: payload,
+            ),
           ),
         ),
         SpaceVerticalMedium(),
@@ -195,9 +208,11 @@ class ArmyRecrtWidgetService {
         Text(
           'home'.tr,
           style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_LARGE, color: PrimaryColor),
+            fontSize: Dimensions.FONT_SIZE_LARGE,
+            color: PrimaryColor,
+          ),
         ),
-        SpaceVerticalSmall()
+        SpaceVerticalSmall(),
       ],
     );
   }

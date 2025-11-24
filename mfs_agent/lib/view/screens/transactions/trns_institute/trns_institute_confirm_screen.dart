@@ -13,32 +13,44 @@ import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class TrnsInstituteConfirmScreen extends StatelessWidget {
-  FeesAndChargesModel feesAndCharges = new FeesAndChargesModel();
+class TrnsInstituteConfirmScreen extends StatefulWidget {
+  const TrnsInstituteConfirmScreen({super.key});
+
+  @override
+  TrnsInstituteConfirmScreenState createState() =>
+      TrnsInstituteConfirmScreenState();
+}
+
+class TrnsInstituteConfirmScreenState
+    extends State<TrnsInstituteConfirmScreen> {
+  FeesAndChargesModel feesAndCharges = FeesAndChargesModel();
   InstituteController controller = Get.find<InstituteController>();
 
   Widget getHeaderInfo(InstituteController controller) {
     return Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Text(
-            "to".tr + ': ',
-            style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Text(
+          '${"to".tr}: ',
+          style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+        ),
+        SpaceHorizontalMedium(),
+        Expanded(
+          child: Text(
+            controller.selectedInstitute.name!,
+            style: TextStyle(color: SubTextColor),
           ),
-          SpaceHorizontalMedium(),
-          Expanded(
-            child: Text(
-              controller.selectedInstitute.name!,
-              style: TextStyle(color: SubTextColor),
-            ),
-          ),
-          SpaceHorizontalMedium(),
-          Container(
-            child: Image.network(controller.selectedInstitute.logo!,
-                height: 40, width: 40, fit: BoxFit.contain),
-          ),
-        ]);
+        ),
+        SpaceHorizontalMedium(),
+        Image.network(
+          controller.selectedInstitute.logo!,
+          height: 40,
+          width: 40,
+          fit: BoxFit.contain,
+        ),
+      ],
+    );
   }
 
   String companyAppBarTitle() {
@@ -57,7 +69,8 @@ class TrnsInstituteConfirmScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: generateDynamicWidgets(
-                  controller.institutePreviewPaymentModel.payload!),
+                controller.institutePreviewPaymentModel.payload!,
+              ),
               // Generate from here
             ),
           ),
@@ -70,13 +83,19 @@ class TrnsInstituteConfirmScreen extends StatelessWidget {
               text: TextSpan(
                 children: <TextSpan>[
                   TextSpan(
-                      text: "${'bill_status'.tr}: ",
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: Colors.black)),
+                    text: "${'bill_status'.tr}: ",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
                   TextSpan(
-                      text: 'Unpaid',
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: ErrorColor)),
+                    text: 'Unpaid',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: ErrorColor,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -84,14 +103,20 @@ class TrnsInstituteConfirmScreen extends StatelessWidget {
               text: TextSpan(
                 children: <TextSpan>[
                   TextSpan(
-                      text: "${'due_amount'.tr}: ",
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: Colors.black)),
+                    text: "${'due_amount'.tr}: ",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
                   TextSpan(
-                      text:
-                          "৳ ${controller.institutePreviewPaymentModel.billAmount}",
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: ErrorColor)),
+                    text:
+                        "৳ ${controller.institutePreviewPaymentModel.billAmount}",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: ErrorColor,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -102,9 +127,9 @@ class TrnsInstituteConfirmScreen extends StatelessWidget {
   }
 
   List<Widget> generateDynamicWidgets(List<Payload> payload) {
-    return payload
-        .where((item) => item.key != "hasCustomAmount")
-        .map<Widget>((item) {
+    return payload.where((item) => item.key != "hasCustomAmount").map<Widget>((
+      item,
+    ) {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 8.0),
         child: Row(
@@ -119,7 +144,7 @@ class TrnsInstituteConfirmScreen extends StatelessWidget {
             Expanded(
               flex: 1,
               child: Text(
-                ": " + item.value!,
+                ": ${item.value!}",
                 style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
               ),
             ),
@@ -140,66 +165,66 @@ class TrnsInstituteConfirmScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     return SafeArea(
-        child: GetBuilder<InstituteController>(
-            initState: (_) async {},
-            builder: (controller) {
-              return Scaffold(
-                bottomNavigationBar: BottomWidget(
-                  children: [
-                    Padding(
-                      padding: EdgeInsets.only(
-                          bottom: SizeConfig.screenHeight! * FooterTextPadding),
-                      child: controller.isLoading.value
-                          ? Container(
-                              child: Center(
-                                child: CircularProgressIndicator(),
-                              ),
-                            )
-                          : FooterButton(
-                              title: 'pay_bill'.tr,
-                              onPress: controller.isLoading.value
-                                  ? null
-                                  : () => onNext()),
-                    ),
-                  ],
+      child: GetBuilder<InstituteController>(
+        initState: (_) async {},
+        builder: (controller) {
+          return Scaffold(
+            bottomNavigationBar: BottomWidget(
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(
+                    bottom: SizeConfig.screenHeight! * FooterTextPadding,
+                  ),
+                  child: controller.isLoading.value
+                      ? Center(child: CircularProgressIndicator())
+                      : FooterButton(
+                          title: 'pay_bill'.tr,
+                          onPress: controller.isLoading.value
+                              ? null
+                              : () => onNext(),
+                        ),
                 ),
-                appBar: CustomAppBar(
-                    title: getTrnsAppBarTitle(
-                        transactionType: TrnsType.Institution.index,
-                        overWriteTitle: companyAppBarTitle())),
-                body: controller.isLoading.value
-                    ? Container(
-                        child: Center(
-                          child: CircularProgressIndicator(),
-                        ),
-                      )
-                    : SingleChildScrollView(
-                        child: Padding(
-                          padding: EdgeInsets.only(
-                              left: AppLeftPadding,
-                              right: AppRightPadding,
-                              top: 30),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              getHeaderInfo(controller),
-                              SpaceVerticalMedium(),
-                              Text(
-                                "billing_information".tr,
-                                style: TextStyle(
-                                    fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                    fontWeight: FontWeight.w400),
-                              ),
-                              SpaceVerticalMedium(),
-                              horizontalLine(),
-                              SpaceVerticalMedium(),
-                              dynamicInstitutionSummaryInfo(controller)
-                            ],
-                          ),
-                        ),
+              ],
+            ),
+            appBar: CustomAppBar(
+              title: getTrnsAppBarTitle(
+                transactionType: TrnsType.Institution.index,
+                overWriteTitle: companyAppBarTitle(),
+              ),
+            ),
+            body: controller.isLoading.value
+                ? Center(child: CircularProgressIndicator())
+                : SingleChildScrollView(
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        left: AppLeftPadding,
+                        right: AppRightPadding,
+                        top: 30,
                       ),
-              );
-            }));
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          getHeaderInfo(controller),
+                          SpaceVerticalMedium(),
+                          Text(
+                            "billing_information".tr,
+                            style: TextStyle(
+                              fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                          SpaceVerticalMedium(),
+                          horizontalLine(),
+                          SpaceVerticalMedium(),
+                          dynamicInstitutionSummaryInfo(controller),
+                        ],
+                      ),
+                    ),
+                  ),
+          );
+        },
+      ),
+    );
   }
 }

@@ -25,32 +25,33 @@ class OrderModel {
   DeliveryAddress? deliveryAddress;
   Customer? customer;
 
-  OrderModel(
-      {this.id,
-        this.userId,
-        this.orderAmount,
-        this.couponDiscountAmount,
-        this.paymentStatus,
-        this.orderStatus,
-        this.totalTaxAmount,
-        this.paymentMethod,
-        this.transactionReference,
-        this.deliveryAddressId,
-        this.deliveryManId,
-        this.orderType,
-        this.restaurantId,
-        this.createdAt,
-        this.updatedAt,
-        this.deliveryCharge,
-        this.scheduleAt,
-        this.restaurantName,
-        this.restaurantAddress,
-        this.restaurantLat,
-        this.restaurantLng,
-        this.restaurantLogo,
-        this.restaurantPhone,
-        this.deliveryAddress,
-        this.customer});
+  OrderModel({
+    this.id,
+    this.userId,
+    this.orderAmount,
+    this.couponDiscountAmount,
+    this.paymentStatus,
+    this.orderStatus,
+    this.totalTaxAmount,
+    this.paymentMethod,
+    this.transactionReference,
+    this.deliveryAddressId,
+    this.deliveryManId,
+    this.orderType,
+    this.restaurantId,
+    this.createdAt,
+    this.updatedAt,
+    this.deliveryCharge,
+    this.scheduleAt,
+    this.restaurantName,
+    this.restaurantAddress,
+    this.restaurantLat,
+    this.restaurantLng,
+    this.restaurantLogo,
+    this.restaurantPhone,
+    this.deliveryAddress,
+    this.customer,
+  });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -77,43 +78,43 @@ class OrderModel {
     restaurantLogo = json['restaurant_logo'];
     restaurantPhone = json['restaurant_phone'];
     deliveryAddress = json['delivery_address'] != null
-        ? new DeliveryAddress.fromJson(json['delivery_address'])
+        ? DeliveryAddress.fromJson(json['delivery_address'])
         : null;
     customer = json['customer'] != null
-        ? new Customer.fromJson(json['customer'])
+        ? Customer.fromJson(json['customer'])
         : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['user_id'] = this.userId;
-    data['order_amount'] = this.orderAmount;
-    data['coupon_discount_amount'] = this.couponDiscountAmount;
-    data['payment_status'] = this.paymentStatus;
-    data['order_status'] = this.orderStatus;
-    data['total_tax_amount'] = this.totalTaxAmount;
-    data['payment_method'] = this.paymentMethod;
-    data['transaction_reference'] = this.transactionReference;
-    data['delivery_address_id'] = this.deliveryAddressId;
-    data['delivery_man_id'] = this.deliveryManId;
-    data['order_type'] = this.orderType;
-    data['restaurant_id'] = this.restaurantId;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
-    data['delivery_charge'] = this.deliveryCharge;
-    data['schedule_at'] = this.scheduleAt;
-    data['restaurant_name'] = this.restaurantName;
-    data['restaurant_address'] = this.restaurantAddress;
-    data['restaurant_lat'] = this.restaurantLat;
-    data['restaurant_lng'] = this.restaurantLng;
-    data['restaurant_logo'] = this.restaurantLogo;
-    data['restaurant_phone'] = this.restaurantPhone;
-    if (this.deliveryAddress != null) {
-      data['delivery_address'] = this.deliveryAddress!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['user_id'] = userId;
+    data['order_amount'] = orderAmount;
+    data['coupon_discount_amount'] = couponDiscountAmount;
+    data['payment_status'] = paymentStatus;
+    data['order_status'] = orderStatus;
+    data['total_tax_amount'] = totalTaxAmount;
+    data['payment_method'] = paymentMethod;
+    data['transaction_reference'] = transactionReference;
+    data['delivery_address_id'] = deliveryAddressId;
+    data['delivery_man_id'] = deliveryManId;
+    data['order_type'] = orderType;
+    data['restaurant_id'] = restaurantId;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
+    data['delivery_charge'] = deliveryCharge;
+    data['schedule_at'] = scheduleAt;
+    data['restaurant_name'] = restaurantName;
+    data['restaurant_address'] = restaurantAddress;
+    data['restaurant_lat'] = restaurantLat;
+    data['restaurant_lng'] = restaurantLng;
+    data['restaurant_logo'] = restaurantLogo;
+    data['restaurant_phone'] = restaurantPhone;
+    if (deliveryAddress != null) {
+      data['delivery_address'] = deliveryAddress!.toJson();
     }
-    if (this.customer != null) {
-      data['customer'] = this.customer!.toJson();
+    if (customer != null) {
+      data['customer'] = customer!.toJson();
     }
     return data;
   }
@@ -132,18 +133,19 @@ class DeliveryAddress {
   String? updatedAt;
   int? zoneId;
 
-  DeliveryAddress(
-      {this.id,
-        this.addressType,
-        this.contactPersonNumber,
-        this.address,
-        this.latitude,
-        this.longitude,
-        this.userId,
-        this.contactPersonName,
-        this.createdAt,
-        this.updatedAt,
-        this.zoneId});
+  DeliveryAddress({
+    this.id,
+    this.addressType,
+    this.contactPersonNumber,
+    this.address,
+    this.latitude,
+    this.longitude,
+    this.userId,
+    this.contactPersonName,
+    this.createdAt,
+    this.updatedAt,
+    this.zoneId,
+  });
 
   DeliveryAddress.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -160,18 +162,18 @@ class DeliveryAddress {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['address_type'] = this.addressType;
-    data['contact_person_number'] = this.contactPersonNumber;
-    data['address'] = this.address;
-    data['latitude'] = this.latitude;
-    data['longitude'] = this.longitude;
-    data['user_id'] = this.userId;
-    data['contact_person_name'] = this.contactPersonName;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
-    data['zone_id'] = this.zoneId;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['address_type'] = addressType;
+    data['contact_person_number'] = contactPersonNumber;
+    data['address'] = address;
+    data['latitude'] = latitude;
+    data['longitude'] = longitude;
+    data['user_id'] = userId;
+    data['contact_person_name'] = contactPersonName;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
+    data['zone_id'] = zoneId;
     return data;
   }
 }
@@ -187,16 +189,17 @@ class Customer {
   String? updatedAt;
   String? cmFirebaseToken;
 
-  Customer(
-      {this.id,
-        this.fName,
-        this.lName,
-        this.phone,
-        this.email,
-        this.image,
-        this.createdAt,
-        this.updatedAt,
-        this.cmFirebaseToken});
+  Customer({
+    this.id,
+    this.fName,
+    this.lName,
+    this.phone,
+    this.email,
+    this.image,
+    this.createdAt,
+    this.updatedAt,
+    this.cmFirebaseToken,
+  });
 
   Customer.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -211,16 +214,16 @@ class Customer {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['f_name'] = this.fName;
-    data['l_name'] = this.lName;
-    data['phone'] = this.phone;
-    data['email'] = this.email;
-    data['image'] = this.image;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
-    data['cm_firebase_token'] = this.cmFirebaseToken;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['f_name'] = fName;
+    data['l_name'] = lName;
+    data['phone'] = phone;
+    data['email'] = email;
+    data['image'] = image;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
+    data['cm_firebase_token'] = cmFirebaseToken;
     return data;
   }
 }

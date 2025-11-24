@@ -297,15 +297,16 @@ class CustomerOnboardingController extends GetxController
   }
 
   String getGenderValue() {
-    var newValue;
+    String newValue;
     if (gender.isEmpty) {
       newValue = "";
-    } else if (gender == "Male")
+    } else if (gender == "Male") {
       newValue = "M";
-    else if (gender == "Female")
+    } else if (gender == "Female") {
       newValue = "F";
-    else
+    } else {
       newValue = "O";
+    }
 
     return newValue;
   }
@@ -364,10 +365,11 @@ class CustomerOnboardingController extends GetxController
       } else {
         return CustomerStatus.InvalidUserType;
       }
-    } else if (status == "NOTFOUND")
+    } else if (status == "NOTFOUND") {
       return CustomerStatus.NewUser;
-    else
+    } else {
       return CustomerStatus.Default;
+    }
   }
 
   void resetData() {

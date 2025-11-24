@@ -14,25 +14,24 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
-import '../../../../helper/app_utlis.dart';
-
 class SignInScreen extends StatefulWidget {
-  String? userPhoneNumber;
+  final String? userPhoneNumber;
 
-  SignInScreen({required this.userPhoneNumber});
+  const SignInScreen({super.key, required this.userPhoneNumber});
 
   @override
-  _SignInScreenState createState() => _SignInScreenState();
+  SignInScreenState createState() => SignInScreenState();
 }
 
-class _SignInScreenState extends State<SignInScreen> {
-  TextEditingController ctrl0 = new TextEditingController();
-  TextEditingController ctrl1 = new TextEditingController();
+class SignInScreenState extends State<SignInScreen> {
+  TextEditingController ctrl0 = TextEditingController();
+  TextEditingController ctrl1 = TextEditingController();
 
   @override
   void dispose() {
     super.dispose();
-    //ctrl1.dispose();
+    // ctrl0.dispose();
+    // ctrl1.dispose();
   }
 
   @override
@@ -95,207 +94,201 @@ class _SignInScreenState extends State<SignInScreen> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    child: Padding(
-                      padding: EdgeInsets.only(
-                        left: AppLeftPadding,
-                        right: AppRightPadding,
-                        top: 50,
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          CustomRaisedButton(
-                            text: 'language_toggle'.tr,
-                            onTap: () {
-                              Get.find<LocalizationController>()
-                                  .toggleLanguage();
-                            },
-                          ),
-                          SizedBox(height: 30),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Column(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  TitleText(
-                                    text: 'sign_in_header_1st_line'.tr,
-                                    fontSize: 35,
-                                    fontHeight: 1,
-                                  ),
-                                  TitleText(
-                                    text: 'sign_in_header_2nd_line'.tr,
-                                    fontSize: 35,
-                                    fontHeight: 1,
-                                  ),
-                                ],
-                              ),
-                              Container(
-                                height: getProportionateScreenHeight(70),
-                                width: getProportionateScreenHeight(70),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.all(
-                                    Radius.circular(10),
-                                  ),
-                                  image: DecorationImage(
-                                    image: AssetImage(ImageConstants.logo_tap),
-                                    fit: BoxFit.scaleDown,
-                                  ),
+                  Padding(
+                    padding: EdgeInsets.only(
+                      left: AppLeftPadding,
+                      right: AppRightPadding,
+                      top: 50,
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CustomRaisedButton(
+                          text: 'language_toggle'.tr,
+                          onTap: () {
+                            Get.find<LocalizationController>().toggleLanguage();
+                          },
+                        ),
+                        SizedBox(height: 30),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                TitleText(
+                                  text: 'sign_in_header_1st_line'.tr,
+                                  fontSize: 35,
+                                  fontHeight: 1,
+                                ),
+                                TitleText(
+                                  text: 'sign_in_header_2nd_line'.tr,
+                                  fontSize: 35,
+                                  fontHeight: 1,
+                                ),
+                              ],
+                            ),
+                            Container(
+                              height: getProportionateScreenHeight(70),
+                              width: getProportionateScreenHeight(70),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.all(
+                                  Radius.circular(10),
+                                ),
+                                image: DecorationImage(
+                                  image: AssetImage(ImageConstants.logo_tap),
+                                  fit: BoxFit.scaleDown,
                                 ),
                               ),
-                            ],
-                          ),
-                          SizedBox(height: 36),
-                          Text(
-                            'sign_in_to_tap_agent_account'.tr,
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w300,
                             ),
-                          ),
-                          SizedBox(height: 20),
-                          TitleText(
-                            text: 'mobile_number'.tr,
+                          ],
+                        ),
+                        SizedBox(height: 36),
+                        Text(
+                          'sign_in_to_tap_agent_account'.tr,
+                          style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w300,
-                            color: SubTextColor,
                           ),
-                          SizedBox(height: 10),
-                          ShadowedTextField(
-                            canEdit: false,
-                            ctrl: ctrl0,
-                            hintText: '',
-                            onChange: (value) {
-                              signinController.mobileNumber = value;
+                        ),
+                        SizedBox(height: 20),
+                        TitleText(
+                          text: 'mobile_number'.tr,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w300,
+                          color: SubTextColor,
+                        ),
+                        SizedBox(height: 10),
+                        ShadowedTextField(
+                          canEdit: false,
+                          ctrl: ctrl0,
+                          hintText: '',
+                          onChange: (value) {
+                            signinController.mobileNumber = value;
+                          },
+                        ),
+                        //),
+                        SizedBox(height: 15),
+                        Obx(
+                          () => signinController.shouldShowError.value
+                              ? Text(
+                                  signinController.errorMessage.value,
+                                  style: TextStyle(
+                                    color: ErrorColor,
+                                    fontWeight: FontWeight.w300,
+                                    fontSize: 16,
+                                  ),
+                                )
+                              : SizedBox(height: 10),
+                        ),
+                        SizedBox(height: 30),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            TitleText(
+                              text: 'pin_number'.tr,
+                              fontSize: 18,
+                              fontHeight: 1,
+                            ),
+                            Obx(
+                              () => TitleText(
+                                text: signinController.obscurePin.value
+                                    ? 'show_pin_number'.tr
+                                    : 'hide_pin_number'.tr,
+                                fontSize: 16,
+                                fontHeight: 1,
+                                color: PrimaryColor,
+                                onPress: () {
+                                  signinController.obscurePin.value =
+                                      !signinController.obscurePin.value;
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 10),
+                        Obx(
+                          () => PinCodeTextField(
+                            obscureText: signinController.obscurePin.value,
+                            appContext: context,
+                            length: 4,
+                            // obscureText: signinController.obscurePin.value,
+                            animationType: AnimationType.fade,
+                            pinTheme: PinTheme(
+                              shape: PinCodeFieldShape.box,
+                              borderRadius: BorderRadius.circular(5),
+                              fieldHeight: SizeConfig.screenHeight! * 0.07,
+                              fieldWidth:
+                                  (SizeConfig.screenWidth! - (40 + 120)) / 4,
+                              activeColor: Colors.grey.withValues(alpha: .5),
+                              selectedColor: PrimaryColor,
+                              inactiveColor: Colors.grey.withValues(alpha: .5),
+                              inactiveFillColor: Colors.white,
+                              activeFillColor: Colors.white,
+                              selectedFillColor: Colors.white,
+                            ),
+                            animationDuration: Duration(milliseconds: 300),
+                            backgroundColor: Colors.white,
+                            enableActiveFill: true,
+
+                            keyboardType: TextInputType.number,
+                            boxShadows: [ShadowMedium],
+                            //errorAnimationController: errorController,
+                            controller: ctrl1,
+                            onCompleted: (v) {
+                              print("Completed");
+                            },
+                            onChanged: (value) {
+                              print(value);
+                              setState(() {
+                                signinController.pin.value = value;
+                              });
+                            },
+                            beforeTextPaste: (text) {
+                              print("Allowing to paste $text");
+                              //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
+                              //but you can show anything you want here, like your pop up saying wrong paste format or etc
+                              return false;
                             },
                           ),
-                          //),
-                          SizedBox(height: 15),
-                          Obx(
-                            () => signinController.shouldShowError.value
-                                ? Text(
-                                    signinController.errorMessage.value,
-                                    style: TextStyle(
-                                      color: ErrorColor,
-                                      fontWeight: FontWeight.w300,
-                                      fontSize: 16,
-                                    ),
-                                  )
-                                : SizedBox(height: 10),
-                          ),
-                          SizedBox(height: 30),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              TitleText(
-                                text: 'pin_number'.tr,
-                                fontSize: 18,
-                                fontHeight: 1,
+                        ),
+                        SizedBox(height: 25),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                vertical: 5,
+                                horizontal: 0,
                               ),
-                              Obx(
-                                () => TitleText(
-                                  text: signinController.obscurePin.value
-                                      ? 'show_pin_number'.tr
-                                      : 'hide_pin_number'.tr,
-                                  fontSize: 16,
-                                  fontHeight: 1,
-                                  color: PrimaryColor,
-                                  onPress: () {
-                                    signinController.obscurePin.value =
-                                        !signinController.obscurePin.value;
-                                  },
-                                ),
+                              child: Icon(
+                                Icons.phone,
+                                color: PrimaryColor,
+                                size: 16,
                               ),
-                            ],
-                          ),
-                          SizedBox(height: 10),
-                          Obx(
-                            () => PinCodeTextField(
-                              obscureText: signinController.obscurePin.value,
-                              appContext: context,
-                              length: 4,
-                              // obscureText: signinController.obscurePin.value,
-                              animationType: AnimationType.fade,
-                              pinTheme: PinTheme(
-                                shape: PinCodeFieldShape.box,
-                                borderRadius: BorderRadius.circular(5),
-                                fieldHeight: SizeConfig.screenHeight! * 0.07,
-                                fieldWidth:
-                                    (SizeConfig.screenWidth! - (40 + 120)) / 4,
-                                activeColor: Colors.grey.withOpacity(.5),
-                                selectedColor: PrimaryColor,
-                                inactiveColor: Colors.grey.withOpacity(.5),
-                                inactiveFillColor: Colors.white,
-                                activeFillColor: Colors.white,
-                                selectedFillColor: Colors.white,
-                              ),
-                              animationDuration: Duration(milliseconds: 300),
-                              backgroundColor: Colors.white,
-                              enableActiveFill: true,
-
-                              keyboardType: TextInputType.number,
-                              boxShadows: [ShadowMedium],
-                              //errorAnimationController: errorController,
-                              controller: ctrl1,
-                              onCompleted: (v) {
-                                print("Completed");
-                              },
-                              onChanged: (value) {
-                                print(value);
-                                setState(() {
-                                  signinController.pin.value = value;
-                                });
-                              },
-                              beforeTextPaste: (text) {
-                                print("Allowing to paste $text");
-                                //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
-                                //but you can show anything you want here, like your pop up saying wrong paste format or etc
-                                return false;
-                              },
                             ),
-                          ),
-                          SizedBox(height: 25),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Container(
-                                padding: EdgeInsets.symmetric(
-                                  vertical: 5,
-                                  horizontal: 0,
-                                ),
-                                child: Icon(
-                                  Icons.phone,
-                                  color: PrimaryColor,
-                                  size: 16,
-                                ),
+                            SizedBox(width: 5),
+                            Flexible(
+                              child: TitleText(
+                                textAlign: TextAlign.center,
+                                text: 'forgot_pin_call_customer_care'.tr,
+                                color: SubTextColor,
+                                fontSize: 16,
+                                onPress: () {
+                                  //Navigator.pushNamed(context, '/forget-pin');
+                                  Get.toNamed(RouteHelper.getForgotPinRoute());
+                                },
                               ),
-                              SizedBox(width: 5),
-                              Flexible(
-                                child: TitleText(
-                                  textAlign: TextAlign.center,
-                                  text: 'forgot_pin_call_customer_care'.tr,
-                                  color: SubTextColor,
-                                  fontSize: 16,
-                                  onPress: () {
-                                    //Navigator.pushNamed(context, '/forget-pin');
-                                    Get.toNamed(
-                                      RouteHelper.getForgotPinRoute(),
-                                    );
-                                  },
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ),
                 ],

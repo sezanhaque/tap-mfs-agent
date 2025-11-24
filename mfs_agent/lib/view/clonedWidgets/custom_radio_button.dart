@@ -7,47 +7,43 @@ class AppRadio<T> extends StatelessWidget {
   final double width;
   final double height;
 
-  AppRadio(
-      {this.value,
-      this.groupValue,
-      this.onChanged,
-      this.width = 16,
-      this.height = 16});
+  const AppRadio({
+    super.key,
+    this.value,
+    this.groupValue,
+    this.onChanged,
+    this.width = 16,
+    this.height = 16,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      // padding: const EdgeInsets.all(8.0),
-      child: GestureDetector(
-        onTap: () {
-          onChanged!(this.value);
-        },
-        child: Container(
-          height: this.height,
-          width: this.width,
-          decoration: BoxDecoration(
-            color: Colors.green,
-            shape: BoxShape.circle,
-          ),
-          child: Center(
-            child: Container(
-              height: value == groupValue ? 6 : 12,
-              width: value == groupValue ? 6 : 12,
-              decoration: ShapeDecoration(
-                shape: CircleBorder(),
-                color: Colors.white,
-                // gradient: LinearGradient(
-                //   colors: value == groupValue
-                //       ? [
-                //           Color(0xFFE13684),
-                //           Color(0xFFFF6EEC),
-                //         ]
-                //       : [
-                //           Colors.pink,
-                //           Colors.red,
-                //         ],
-                // ),
-              ),
+    return GestureDetector(
+      onTap: () {
+        onChanged!(value);
+      },
+      child: Container(
+        height: height,
+        width: width,
+        decoration: BoxDecoration(color: Colors.green, shape: BoxShape.circle),
+        child: Center(
+          child: Container(
+            height: value == groupValue ? 6 : 12,
+            width: value == groupValue ? 6 : 12,
+            decoration: ShapeDecoration(
+              shape: CircleBorder(),
+              color: Colors.white,
+              // gradient: LinearGradient(
+              //   colors: value == groupValue
+              //       ? [
+              //           Color(0xFFE13684),
+              //           Color(0xFFFF6EEC),
+              //         ]
+              //       : [
+              //           Colors.pink,
+              //           Colors.red,
+              //         ],
+              // ),
             ),
           ),
         ),

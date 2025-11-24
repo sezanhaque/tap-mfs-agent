@@ -5,11 +5,10 @@ import 'package:flutter/material.dart';
 class AmountTag extends StatelessWidget {
   final int amount;
 
-  const AmountTag({Key? key, required this.amount}) : super(key: key);
+  const AmountTag({super.key, required this.amount});
 
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
     return Container(
       height: 30,
       width: 70,

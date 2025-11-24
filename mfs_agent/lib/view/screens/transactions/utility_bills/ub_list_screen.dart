@@ -25,7 +25,7 @@ import 'package:get/get.dart';
 ///
 /// This is the entry point for the UtilityBillScreen.
 class UbListScreen extends StatefulWidget {
-  const UbListScreen({Key? key}) : super(key: key);
+  const UbListScreen({super.key});
 
   @override
   State<UbListScreen> createState() => _UbListScreenState();
@@ -50,9 +50,12 @@ class _UbListScreenState extends State<UbListScreen> with UbWidgetMixin {
     utilityBill = UtilityBillFactory.create(type);
 
     // Inject controller
-    _controller = Get.put(UtilityBillController(
+    _controller = Get.put(
+      UtilityBillController(
         utilityBill: utilityBill,
-        utilityBillRepo: Get.find<UtilityBillRepo>()));
+        utilityBillRepo: Get.find<UtilityBillRepo>(),
+      ),
+    );
 
     // Fetch the utility list with payload
     _controller.fetchUtilityListWithPayload();
@@ -64,79 +67,79 @@ class _UbListScreenState extends State<UbListScreen> with UbWidgetMixin {
 
     return SafeArea(
       child: GetBuilder<UtilityBillController>(
-        builder: (_controller) => Scaffold(
-          appBar: CustomAppBar(title: _controller.utilityBill.appBarTitle),
+        builder: (controller) => Scaffold(
+          appBar: CustomAppBar(title: controller.utilityBill.appBarTitle),
           body: Padding(
             padding: EdgeInsets.only(
-                left: AppLeftPadding,
-                right: AppRightPadding,
-                top: UtilityBillTopPadding),
+              left: AppLeftPadding,
+              right: AppRightPadding,
+              top: UtilityBillTopPadding,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                searchBar(_controller),
+                searchBar(controller),
                 Expanded(
-                  child: Obx(
-                    () {
-                      if (_controller.isLoading.value)
-                        return Center(child: CircularProgressIndicator());
-                      else if (_controller.utilityPayloadData.isEmpty)
-                        return Center(
-                            child: Text("data_not_found".tr.toUpperCase()));
+                  child: Obx(() {
+                    if (controller.isLoading.value) {
+                      return Center(child: CircularProgressIndicator());
+                    } else if (controller.utilityPayloadData.isEmpty) {
+                      return Center(
+                        child: Text("data_not_found".tr.toUpperCase()),
+                      );
+                    }
 
-                      return CustomScrollView(
-                        keyboardDismissBehavior:
-                            ScrollViewKeyboardDismissBehavior.onDrag,
-                        physics: BouncingScrollPhysics(),
-                        slivers: [
-                          SliverList(
-                            delegate: SliverChildBuilderDelegate(
-                              (context, index) {
-                                UbPayloadData _utilityCompany =
-                                    _controller.utilityPayloadData[index];
+                    return CustomScrollView(
+                      keyboardDismissBehavior:
+                          ScrollViewKeyboardDismissBehavior.onDrag,
+                      physics: BouncingScrollPhysics(),
+                      slivers: [
+                        SliverList(
+                          delegate: SliverChildBuilderDelegate((
+                            context,
+                            index,
+                          ) {
+                            UbPayloadData utilityCompany =
+                                controller.utilityPayloadData[index];
 
-                                return Container(
-                                  child: ListTile(
-                                    contentPadding: EdgeInsets.all(0.0),
-                                    shape: const RoundedRectangleBorder(
-                                        borderRadius: BorderRadiusMedium),
-                                    title: Text(_utilityCompany.billerName),
-                                    subtitle: Text(_utilityCompany.billerCode),
-                                    trailing: Icon(
-                                      Icons.arrow_forward,
-                                      color: Colors.green,
-                                    ),
-                                    leading: CachedNetworkImage(
-                                      width: Dimensions.LOGO_WIDTH,
-                                      height: Dimensions.LOGO_HEIGHT,
-                                      imageUrl: _utilityCompany.logo,
+                            return ListTile(
+                              contentPadding: EdgeInsets.all(0.0),
+                              shape: const RoundedRectangleBorder(
+                                borderRadius: BorderRadiusMedium,
+                              ),
+                              title: Text(utilityCompany.billerName),
+                              subtitle: Text(utilityCompany.billerCode),
+                              trailing: Icon(
+                                Icons.arrow_forward,
+                                color: Colors.green,
+                              ),
+                              leading: CachedNetworkImage(
+                                width: Dimensions.LOGO_WIDTH,
+                                height: Dimensions.LOGO_HEIGHT,
+                                imageUrl: utilityCompany.logo,
+                                fit: BoxFit.contain,
+                                placeholder: (context, url) =>
+                                    CircularProgressIndicator(),
+                                errorWidget: (context, url, error) =>
+                                    Image.asset(
+                                      ImageConstants.TAP_LOGO,
                                       fit: BoxFit.contain,
-                                      placeholder: (context, url) =>
-                                          CircularProgressIndicator(),
-                                      errorWidget: (context, url, error) =>
-                                          Image.asset(
-                                        ImageConstants.TAP_LOGO,
-                                        fit: BoxFit.contain,
-                                      ),
                                     ),
-                                    onTap: () {
-                                      FocusManager.instance.primaryFocus
-                                          ?.unfocus();
-                                      _controller.selectedUtilityCompany =
-                                          _utilityCompany;
-                                      Get.toNamed(RouteHelper
-                                          .getTrnsUtilityBillDynamicInputScreen());
-                                    },
-                                  ),
+                              ),
+                              onTap: () {
+                                FocusManager.instance.primaryFocus?.unfocus();
+                                controller.selectedUtilityCompany =
+                                    utilityCompany;
+                                Get.toNamed(
+                                  RouteHelper.getTrnsUtilityBillDynamicInputScreen(),
                                 );
                               },
-                              childCount: _controller.utilityPayloadData.length,
-                            ),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
+                            );
+                          }, childCount: controller.utilityPayloadData.length),
+                        ),
+                      ],
+                    );
+                  }),
                 ),
               ],
             ),

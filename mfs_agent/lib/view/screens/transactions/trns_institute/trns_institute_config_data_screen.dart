@@ -12,6 +12,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class TrnsInstituteConfigDataScreen extends StatelessWidget {
+  const TrnsInstituteConfigDataScreen({super.key});
+
   /// Widget for rendering Title section.
   /// It will render logo, Name of the Institute.
   Widget titleBarUnderline(InstituteController controller) {
@@ -39,17 +41,16 @@ class TrnsInstituteConfigDataScreen extends StatelessWidget {
           ],
         ),
         SpaceVerticalSmall(),
-        Container(
-          height: .2,
-          color: SubTextColor,
-        ),
+        Container(height: .2, color: SubTextColor),
       ],
     );
   }
 
   /// Widget to render Institution field list from api response.
   Widget fieldList(
-      InstituteConfigDataModel dataModel, InstituteController controller) {
+    InstituteConfigDataModel dataModel,
+    InstituteController controller,
+  ) {
     return Column(
       children: [
         Container(
@@ -63,10 +64,12 @@ class TrnsInstituteConfigDataScreen extends StatelessWidget {
             trailing: Icon(Icons.arrow_forward, color: Colors.green),
             onTap: () {
               controller.selectedServiceCode = dataModel.code;
-              Get.toNamed(RouteHelper.getTrnsInstituteDynamicInputScreen(),
-                  arguments: [
-                    {"fieldList": dataModel.fieldList}
-                  ]);
+              Get.toNamed(
+                RouteHelper.getTrnsInstituteDynamicInputScreen(),
+                arguments: [
+                  {"fieldList": dataModel.fieldList},
+                ],
+              );
             },
           ),
         ),
@@ -83,43 +86,43 @@ class TrnsInstituteConfigDataScreen extends StatelessWidget {
         initState: (_) async {},
         builder: (controller) {
           return Scaffold(
-              appBar: CustomAppBar(
-                title: "institution_bill".tr,
+            appBar: CustomAppBar(title: "institution_bill".tr),
+            body: Padding(
+              padding: EdgeInsets.only(
+                left: AppLeftPadding,
+                right: AppRightPadding,
+                top: 30,
               ),
-              body: Padding(
-                padding: EdgeInsets.only(
-                    left: AppLeftPadding, right: AppRightPadding, top: 30),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    titleBarUnderline(controller),
-                    SpaceVerticalMedium(),
-                    Expanded(
-                      child: Obx(() {
-                        if (controller.isLoading.value) {
-                          return Center(child: CircularProgressIndicator());
-                        } else if (controller
-                            .instituteConfigDataModel.isEmpty) {
-                          return Center(child: Text("data_not_found".tr));
-                        } else {
-                          return ListView.builder(
-                            shrinkWrap: true,
-                            physics: BouncingScrollPhysics(),
-                            itemCount:
-                                controller.instituteConfigDataModel.length,
-                            itemBuilder: (context, index) {
-                              InstituteConfigDataModel dataModel =
-                                  controller.instituteConfigDataModel[index];
-                              return fieldList(dataModel, controller);
-                            },
-                          );
-                        }
-                      }),
-                    ),
-                  ],
-                ),
-              ));
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  titleBarUnderline(controller),
+                  SpaceVerticalMedium(),
+                  Expanded(
+                    child: Obx(() {
+                      if (controller.isLoading.value) {
+                        return Center(child: CircularProgressIndicator());
+                      } else if (controller.instituteConfigDataModel.isEmpty) {
+                        return Center(child: Text("data_not_found".tr));
+                      } else {
+                        return ListView.builder(
+                          shrinkWrap: true,
+                          physics: BouncingScrollPhysics(),
+                          itemCount: controller.instituteConfigDataModel.length,
+                          itemBuilder: (context, index) {
+                            InstituteConfigDataModel dataModel =
+                                controller.instituteConfigDataModel[index];
+                            return fieldList(dataModel, controller);
+                          },
+                        );
+                      }
+                    }),
+                  ),
+                ],
+              ),
+            ),
+          );
         },
       ),
     );

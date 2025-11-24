@@ -12,21 +12,21 @@ class ShadowedRadioButton extends StatefulWidget {
   final dynamic groupValue;
   final double? width;
 
-  const ShadowedRadioButton(
-      {Key? key,
-      this.leadingImagePath = '',
-      this.onChange,
-      this.text,
-      required this.value,
-      required this.groupValue,
-      this.width})
-      : super(key: key);
+  const ShadowedRadioButton({
+    super.key,
+    this.leadingImagePath = '',
+    this.onChange,
+    this.text,
+    required this.value,
+    required this.groupValue,
+    this.width,
+  });
 
   @override
-  _ShadowedRadioButtonState createState() => _ShadowedRadioButtonState();
+  ShadowedRadioButtonState createState() => ShadowedRadioButtonState();
 }
 
-class _ShadowedRadioButtonState extends State<ShadowedRadioButton> {
+class ShadowedRadioButtonState extends State<ShadowedRadioButton> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -38,12 +38,12 @@ class _ShadowedRadioButtonState extends State<ShadowedRadioButton> {
         decoration: BoxDecoration(
           color: widget.value == widget.groupValue ? Green100 : Colors.white,
           borderRadius: BorderRadius.vertical(
-            top: Radius.circular(TextFieldBorderRadious),
-            bottom: Radius.circular(TextFieldBorderRadious),
+            top: Radius.circular(TextFieldBorderRadius),
+            bottom: Radius.circular(TextFieldBorderRadius),
           ),
           boxShadow: [
             BoxShadow(
-              color: TextFieldBorderColor.withOpacity(.5),
+              color: TextFieldBorderColor.withValues(alpha: .5),
               blurRadius: 1,
               offset: const Offset(2, 2),
             ),
@@ -59,24 +59,23 @@ class _ShadowedRadioButtonState extends State<ShadowedRadioButton> {
                 ? SpaceHorizontalMedium()
                 : SizedBox.shrink(),
             Expanded(
-                child: Container(
-              child:
-                  widget.text != null ? Text(widget.text!) : SizedBox.shrink(),
-            )),
+              child: Container(
+                child: widget.text != null
+                    ? Text(widget.text!)
+                    : SizedBox.shrink(),
+              ),
+            ),
             SpaceHorizontalMedium(),
             Container(
               alignment: Alignment.centerRight,
-              child: Container(
-                // width: 15,
-                child: AppRadio(
-                  value: widget.value,
-                  groupValue: widget.groupValue,
-                  onChanged: (dynamic value) {
-                    widget.onChange!(value);
-                  },
-                ),
+              child: AppRadio(
+                value: widget.value,
+                groupValue: widget.groupValue,
+                onChanged: (dynamic value) {
+                  widget.onChange!(value);
+                },
               ),
-            )
+            ),
           ],
         ),
       ),

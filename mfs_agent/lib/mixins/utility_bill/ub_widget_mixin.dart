@@ -23,45 +23,41 @@ import 'package:get/get.dart';
 ///
 /// @email: sezansarker@gmail.com
 mixin UbWidgetMixin {
-  Widget searchBar(UtilityBillController _controller) {
-    return Container(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            alignment: Alignment(-1, 0),
-            child: Text(
-              _controller.utilityBill.searchBarHeaderName,
-              textAlign: TextAlign.start,
-              style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-                  color: COLOR_INPUT_TEXT),
+  Widget searchBar(UtilityBillController controller) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          alignment: Alignment(-1, 0),
+          child: Text(
+            controller.utilityBill.searchBarHeaderName,
+            textAlign: TextAlign.start,
+            style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+              color: COLOR_INPUT_TEXT,
             ),
           ),
-          SpaceVerticalVerySmall(),
-          FormBuilder(
-            autovalidateMode: AutovalidateMode.onUserInteraction,
-            child: ShadowedTextField(
-              ctrl: _controller.searchTextController,
-              keyboardType: TextInputType.text,
-              inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExp(r'^[a-zA-Z ]+$')),
-              ],
-              autofocus: false,
-              hintText: _controller.utilityBill.searchBarHintText,
-              onChange: (text) {
-                _controller.filterUtilityBillList();
-              },
-            ),
+        ),
+        SpaceVerticalVerySmall(),
+        FormBuilder(
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          child: ShadowedTextField(
+            ctrl: controller.searchTextController,
+            keyboardType: TextInputType.text,
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'^[a-zA-Z ]+$')),
+            ],
+            autofocus: false,
+            hintText: controller.utilityBill.searchBarHintText,
+            onChange: (text) {
+              controller.filterUtilityBillList();
+            },
           ),
-          SpaceVerticalSmall(),
-          Container(
-            height: .2,
-            color: SubTextColor,
-          ),
-          SpaceVerticalVerySmall(),
-        ],
-      ),
+        ),
+        SpaceVerticalSmall(),
+        Container(height: .2, color: SubTextColor),
+        SpaceVerticalVerySmall(),
+      ],
     );
   }
 }
@@ -111,19 +107,24 @@ mixin UbDynamicInputWidgetMixin {
 /// - billing info list widget
 mixin UbDetailsWidgetMixin {
   /// Widget for Utility Bill Details Header Info.
-  Widget getHeaderInfo(
-      {required String title,
-      required String imageUrl,
-      String titleName = "to"}) {
+  Widget getHeaderInfo({
+    required String title,
+    required String imageUrl,
+    String titleName = "to",
+  }) {
     return Row(
       children: [
         Text(
-          titleName.tr + ': ',
+          '${titleName.tr}: ',
           style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_DEFAULT, color: SubTextColor),
+            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+            color: SubTextColor,
+          ),
         ),
         SpaceHorizontalMedium(),
-        Expanded(child: Text(title, style: TextStyle(color: SubTextColor))),
+        Expanded(
+          child: Text(title, style: TextStyle(color: SubTextColor)),
+        ),
         CachedNetworkImage(
           imageUrl: imageUrl,
           width: 40,
@@ -132,7 +133,7 @@ mixin UbDetailsWidgetMixin {
           placeholder: (context, url) => CircularProgressIndicator(),
           errorWidget: (context, url, error) =>
               Image.asset(ImageConstants.TAP_LOGO, fit: BoxFit.contain),
-        )
+        ),
       ],
     );
   }
@@ -141,56 +142,74 @@ mixin UbDetailsWidgetMixin {
   ///
   /// It will generate a list of billing info based on the payload of the Utility Bill Summary.
   Widget getUtilityBillInfo(UbInfoModel utilityBillSummary) {
-    return Column(children: [
-      CardWrap(
-        cardWidth: double.maxFinite,
-        color: COLOR_INPUT_TEXT_BACKGROUND,
-        child: Padding(
-          padding: const EdgeInsets.all(15.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: utilityBillSummary.data!.payload
-                .map<Widget>((UbInfoPayload item) => billingInfoList(
-                    label: item.label!, value: item.value ?? "N/A"))
-                .toList(),
+    return Column(
+      children: [
+        CardWrap(
+          cardWidth: double.maxFinite,
+          color: COLOR_INPUT_TEXT_BACKGROUND,
+          child: Padding(
+            padding: const EdgeInsets.all(15.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: utilityBillSummary.data!.payload
+                  .map<Widget>(
+                    (UbInfoPayload item) => billingInfoList(
+                      label: item.label!,
+                      value: item.value ?? "N/A",
+                    ),
+                  )
+                  .toList(),
+            ),
           ),
         ),
-      ),
-      SpaceVerticalMedium(),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          RichText(
-            text: TextSpan(
-              children: <TextSpan>[
-                TextSpan(
+        SpaceVerticalMedium(),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            RichText(
+              text: TextSpan(
+                children: <TextSpan>[
+                  TextSpan(
                     text: "${'bill_status'.tr}: ",
                     style: TextStyle(
-                        fontWeight: FontWeight.bold, color: Colors.black)),
-                TextSpan(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
+                  TextSpan(
                     text: 'unpaid'.tr,
                     style: TextStyle(
-                        fontWeight: FontWeight.bold, color: ErrorColor)),
-              ],
+                      fontWeight: FontWeight.bold,
+                      color: ErrorColor,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          RichText(
-            text: TextSpan(
-              children: <TextSpan>[
-                TextSpan(
+            RichText(
+              text: TextSpan(
+                children: <TextSpan>[
+                  TextSpan(
                     text: "${'due_amount'.tr}: ",
                     style: TextStyle(
-                        fontWeight: FontWeight.bold, color: Colors.black)),
-                TextSpan(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
+                  TextSpan(
                     text: "৳ ${utilityBillSummary.data!.billAmount}",
                     style: TextStyle(
-                        fontWeight: FontWeight.bold, color: ErrorColor)),
-              ],
+                      fontWeight: FontWeight.bold,
+                      color: ErrorColor,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
-      ),
-    ]);
+          ],
+        ),
+      ],
+    );
   }
 
   /// Widget to render Billing Info List of a transaction using label, value pair.
@@ -223,10 +242,11 @@ mixin UbDetailsWidgetMixin {
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
                 Expanded(
-                    child: Text(
-                  value,
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                ))
+                  child: Text(
+                    value,
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
+                ),
               ],
             ),
           ),

@@ -21,14 +21,15 @@ void showCustomSnackBar(String? message, {bool isError = true}) {
   );
 }
 
-void showSnackBar(
-    {String? title,
-    required String? message,
-    required int type,
-    IconData icon = Icons.chevron_right,
-    SnackPosition position = SnackPosition.BOTTOM,
-    Function? onPressed}) {
-  var backgroundColor;
+void showSnackBar({
+  String? title,
+  required String? message,
+  required int type,
+  IconData icon = Icons.chevron_right,
+  SnackPosition position = SnackPosition.BOTTOM,
+  Function? onPressed,
+}) {
+  Color backgroundColor = Colors.black;
 
   if (message == null || message.isBlank!) message = " ";
 
@@ -42,27 +43,31 @@ void showSnackBar(
     backgroundColor = ErrorColor;
   }
 
-  Get.showSnackbar(GetSnackBar(
-    title: title,
-    message: message,
-    backgroundColor: backgroundColor,
-    duration: Duration(seconds: 3),
-    snackStyle: SnackStyle.FLOATING,
-    borderRadius: 0,
-    isDismissible: true,
-    dismissDirection: DismissDirection.horizontal,
-    snackPosition: position,
-    mainButton: (onPressed != null)
-        ? ElevatedButton(
-            onPressed: onPressed as void Function()?,
-            child: Icon(
-              icon,
-              color: backgroundColor,
-              size: Dimensions.PADDING_SIZE_EXTRA_LARGE,
-            ),
-            style: ElevatedButton.styleFrom(
-              shape: CircleBorder(), backgroundColor: Colors.white,
-            ))
-        : null,
-  ));
+  Get.showSnackbar(
+    GetSnackBar(
+      title: title,
+      message: message,
+      backgroundColor: backgroundColor,
+      duration: Duration(seconds: 3),
+      snackStyle: SnackStyle.FLOATING,
+      borderRadius: 0,
+      isDismissible: true,
+      dismissDirection: DismissDirection.horizontal,
+      snackPosition: position,
+      mainButton: (onPressed != null)
+          ? ElevatedButton(
+              onPressed: onPressed as void Function()?,
+              style: ElevatedButton.styleFrom(
+                shape: CircleBorder(),
+                backgroundColor: Colors.white,
+              ),
+              child: Icon(
+                icon,
+                color: backgroundColor,
+                size: Dimensions.PADDING_SIZE_EXTRA_LARGE,
+              ),
+            )
+          : null,
+    ),
+  );
 }

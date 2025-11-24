@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class RegSecondStepFinalScreen extends StatelessWidget {
-  RegSecondStepFinalScreen({Key? key}) : super(key: key);
+  const RegSecondStepFinalScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -25,93 +25,89 @@ class RegSecondStepFinalScreen extends StatelessWidget {
                     children: [
                       Padding(
                         padding: EdgeInsets.only(
-                            bottom:
-                                SizeConfig.screenHeight! * FooterTextPadding),
+                          bottom: SizeConfig.screenHeight! * FooterTextPadding,
+                        ),
                         child: FooterButton(
                           title: 'complete_registration'.tr,
                           onPress: () {
                             //todo start the third step
-                            Get.offAllNamed(RouteHelper.getSignInRoute(
-                              regController.getUserMobileNumber(),
-                            ));
+                            Get.offAllNamed(
+                              RouteHelper.getSignInRoute(
+                                regController.getUserMobileNumber(),
+                              ),
+                            );
                           },
                         ),
                       ),
                       Padding(
                         padding: EdgeInsets.only(
-                            bottom:
-                                SizeConfig.screenHeight! * FooterTextPadding),
+                          bottom: SizeConfig.screenHeight! * FooterTextPadding,
+                        ),
                         child: FooterButton(
                           title: 'sign_in'.tr,
                           onPress: () {
-                            Get.offAllNamed(RouteHelper.getSignInRoute(
-                              regController.getUserMobileNumber(),
-                            ));
+                            Get.offAllNamed(
+                              RouteHelper.getSignInRoute(
+                                regController.getUserMobileNumber(),
+                              ),
+                            );
                           },
                         ),
                       ),
                     ],
                   )
-                : SizedBox(
-                    height: 30,
-                  ),
+                : SizedBox(height: 30),
             body: SingleChildScrollView(
-              child: Container(
-                child: Padding(
-                  padding: EdgeInsets.only(
-                    left: AppLeftPadding,
-                    right: AppRightPadding,
-                    top: 20,
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          CustomIconButton(
-                            icon: Icons.arrow_back,
-                            onPressed: () {
-                              Get.back();
-                            },
-                          ),
-                        ],
-                      ),
-                      SizedBox(
-                        height: 20,
-                      ),
-                      Container(
-                        height: getProportionateScreenHeight(250),
-                        //width: getProportionateScreenHeight(350),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.all(Radius.circular(10)),
-                          image: DecorationImage(
-                            image: AssetImage(""),
-                            fit: BoxFit.fitHeight,
-                          ),
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: AppLeftPadding,
+                  right: AppRightPadding,
+                  top: 20,
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        CustomIconButton(
+                          icon: Icons.arrow_back,
+                          onPressed: () {
+                            Get.back();
+                          },
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 20),
+                    Container(
+                      height: getProportionateScreenHeight(250),
+                      //width: getProportionateScreenHeight(350),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.all(Radius.circular(10)),
+                        image: DecorationImage(
+                          image: AssetImage(""),
+                          fit: BoxFit.fitHeight,
                         ),
                       ),
-                      SizedBox(
-                        height: 20,
-                      ),
-                      TitleText(
-                        text: 'is_this_perfect'.tr,
-                        fontSize: 22,
-                        textAlign: TextAlign.center,
-                        fontWeight: FontWeight.bold,
-                      ),
-                      SizedBox(height: 20),
-                      TitleText(
-                        text: 'is_this_perfect_msg'.tr,
-                        fontSize: 14,
-                        textAlign: TextAlign.center,
-                        fontWeight: FontWeight.normal,
-                      ),
-                    ],
-                  ),
+                    ),
+                    SizedBox(height: 20),
+                    TitleText(
+                      text: 'is_this_perfect'.tr,
+                      fontSize: 22,
+                      textAlign: TextAlign.center,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    SizedBox(height: 20),
+                    TitleText(
+                      text: 'is_this_perfect_msg'.tr,
+                      fontSize: 14,
+                      textAlign: TextAlign.center,
+                      fontWeight: FontWeight.normal,
+                    ),
+                  ],
                 ),
               ),
             ),

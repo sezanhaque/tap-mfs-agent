@@ -10,21 +10,19 @@ import 'package:get/get.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
-import '../../../../helper/app_utlis.dart';
-
 class RegPinInputScreen extends StatefulWidget {
-  RegPinInputScreen({Key? key}) : super(key: key);
+  const RegPinInputScreen({super.key});
 
   @override
-  _RegPinInputScreenState createState() => _RegPinInputScreenState();
+  RegPinInputScreenState createState() => RegPinInputScreenState();
 }
 
-class _RegPinInputScreenState extends State<RegPinInputScreen> {
+class RegPinInputScreenState extends State<RegPinInputScreen> {
   bool isValid = false;
 
   bool isSuccess = false;
 
-  TextEditingController ctrl1 = new TextEditingController();
+  TextEditingController ctrl1 = TextEditingController();
 
   @override
   void initState() {
@@ -33,9 +31,8 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
 
   @override
   void dispose() {
-    //ctrl1.dispose();
+    ctrl1.dispose();
     super.dispose();
-    //ctrl1.dispose();
   }
 
   @override
@@ -46,142 +43,113 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
         builder: (controller) {
           return Scaffold(
             resizeToAvoidBottomInset: true,
-            // bottomNavigationBar: BottomWidget(
-            //   children: [
-            //     Padding(
-            //       padding: EdgeInsets.only(
-            //           bottom: SizeConfig.screenHeight * FooterTextPadding),
-            //       child: !controller.isLoading
-            //           ? FooterButton(
-            //               title: 'next'.tr,
-            //               onPress: controller.isPinValid()
-            //                   ? () {
-            //                       Get.offAllNamed(RouteHelper
-            //                           .getRegSecondStepStartScreen());
-            //                     }
-            //                   : null,
-            //             )
-            //           : Center(
-            //               child: SizedBox(
-            //               width: 10,
-            //               height: 10,
-            //             )),
-            //     ),
-            //   ],
-            // ),
             body: !controller.isLoading
-                ? Container(
-                    child: Padding(
-                      padding: EdgeInsets.only(
-                        left: AppLeftPadding,
-                        right: AppRightPadding,
-                        top: 20,
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              CustomIconButton(
-                                icon: Icons.arrow_back,
-                                onPressed: () {
-                                  // SystemChannels.platform
-                                  //     .invokeMethod('SystemNavigator.pop');
-                                  Get.back();
-                                },
-                              ),
-                              SizedBox(height: 40),
-                              Center(
-                                child: Text(
-                                  'enter_your_desired_pin'.tr,
-                                  style: TextStyle(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w300,
-                                  ),
-                                  textAlign: TextAlign.center,
+                ? Padding(
+                    padding: EdgeInsets.only(
+                      left: AppLeftPadding,
+                      right: AppRightPadding,
+                      top: 20,
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            CustomIconButton(
+                              icon: Icons.arrow_back,
+                              onPressed: () => Get.back(),
+                            ),
+                            SizedBox(height: 40),
+                            Center(
+                              child: Text(
+                                'enter_your_desired_pin'.tr,
+                                style: TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w300,
                                 ),
+                                textAlign: TextAlign.center,
                               ),
-                              SizedBox(height: 60),
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: PinCodeTextField(
-                                      obscureText: false,
-                                      appContext: context,
-                                      length: 4,
-                                      // obscureText: signinController.obscurePin.value,
-                                      animationType: AnimationType.fade,
-                                      pinTheme: PinTheme(
-                                        shape: PinCodeFieldShape.box,
-                                        borderRadius: BorderRadius.circular(5),
-                                        fieldHeight:
-                                            SizeConfig.screenHeight! * 0.07,
-                                        fieldWidth:
-                                            (SizeConfig.screenWidth! -
-                                                (40 + 120)) /
-                                            4,
-                                        activeColor: Colors.grey.withOpacity(
-                                          .5,
-                                        ),
-                                        selectedColor: PrimaryColor,
-                                        inactiveColor: Colors.grey.withOpacity(
-                                          .5,
-                                        ),
-                                        inactiveFillColor: Colors.white,
-                                        activeFillColor: Colors.white,
-                                        selectedFillColor: Colors.white,
+                            ),
+                            SizedBox(height: 60),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: PinCodeTextField(
+                                    obscureText: false,
+                                    appContext: context,
+                                    length: 4,
+                                    // obscureText: signinController.obscurePin.value,
+                                    animationType: AnimationType.fade,
+                                    pinTheme: PinTheme(
+                                      shape: PinCodeFieldShape.box,
+                                      borderRadius: BorderRadius.circular(5),
+                                      fieldHeight:
+                                          SizeConfig.screenHeight! * 0.07,
+                                      fieldWidth:
+                                          (SizeConfig.screenWidth! -
+                                              (40 + 120)) /
+                                          4,
+                                      activeColor: Colors.grey.withValues(
+                                        alpha: .5,
                                       ),
-                                      animationDuration: Duration(
-                                        milliseconds: 300,
+                                      selectedColor: PrimaryColor,
+                                      inactiveColor: Colors.grey.withValues(
+                                        alpha: .5,
                                       ),
-                                      backgroundColor: Colors.white,
-                                      enableActiveFill: true,
-
-                                      keyboardType: TextInputType.number,
-                                      boxShadows: [ShadowMedium],
-                                      //errorAnimationController: errorController,
-                                      controller: TextEditingController(),
-                                      onCompleted: (v) {
-                                        print("Completed");
-                                      },
-                                      onChanged: (value) {
-                                        print(value);
-                                        setState(() {
-                                          controller.pin.value = value;
-                                        });
-                                      },
-                                      beforeTextPaste: (text) {
-                                        print("Allowing to paste $text");
-                                        //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
-                                        //but you can show anything you want here, like your pop up saying wrong paste format or etc
-                                        return false;
-                                      },
+                                      inactiveFillColor: Colors.white,
+                                      activeFillColor: Colors.white,
+                                      selectedFillColor: Colors.white,
                                     ),
+                                    animationDuration: Duration(
+                                      milliseconds: 300,
+                                    ),
+                                    backgroundColor: Colors.white,
+                                    enableActiveFill: true,
+
+                                    keyboardType: TextInputType.number,
+                                    boxShadows: [ShadowMedium],
+                                    //errorAnimationController: errorController,
+                                    controller: TextEditingController(),
+                                    onCompleted: (v) {
+                                      print("Completed");
+                                    },
+                                    onChanged: (value) {
+                                      print(value);
+                                      setState(() {
+                                        controller.pin.value = value;
+                                      });
+                                    },
+                                    beforeTextPaste: (text) {
+                                      print("Allowing to paste $text");
+                                      //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
+                                      //but you can show anything you want here, like your pop up saying wrong paste format or etc
+                                      return false;
+                                    },
                                   ),
-                                ],
-                              ),
-                            ],
-                          ),
-                          Padding(
-                            padding: EdgeInsets.only(
-                              bottom:
-                                  SizeConfig.screenHeight! * FooterTextPadding,
+                                ),
+                              ],
                             ),
-                            child: FooterButton(
-                              title: 'next'.tr,
-                              onPress: controller.isPinValid()
-                                  ? () {
-                                      Get.offAllNamed(
-                                        RouteHelper.getRegSecondStepStartScreen(),
-                                      );
-                                    }
-                                  : null,
-                            ),
+                          ],
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            bottom:
+                                SizeConfig.screenHeight! * FooterTextPadding,
                           ),
-                        ],
-                      ),
+                          child: FooterButton(
+                            title: 'next'.tr,
+                            onPress: controller.isPinValid()
+                                ? () {
+                                    Get.offAllNamed(
+                                      RouteHelper.getRegSecondStepStartScreen(),
+                                    );
+                                  }
+                                : null,
+                          ),
+                        ),
+                      ],
                     ),
                   )
                 : Center(
@@ -194,15 +162,14 @@ class _RegPinInputScreenState extends State<RegPinInputScreen> {
                       animation: true,
                       //animate when it shows progress indicator first
                       //percent: 60 / 100,
-                      //vercentage value: 0.6 for 60% (60/100 = 0.6)
+                      //percentage value: 0.6 for 60% (60/100 = 0.6)
                       center: Text(
                         "agent_account_being_created".tr,
                         style: TextStyle(fontSize: 18.0),
                         textAlign: TextAlign.center,
                       ),
                       //center text, you can set Icon as well
-                      backgroundColor: Colors.grey.withOpacity(.3),
-                      //backround of progress bar
+                      backgroundColor: Colors.grey.withValues(alpha: .3),
                       circularStrokeCap: CircularStrokeCap.round,
                       //corner shape of progress bar at start/end
                       progressColor: PrimaryColor, //progress bar color

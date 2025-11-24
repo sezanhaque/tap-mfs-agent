@@ -4,9 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class TopAlert extends StatelessWidget {
-  const TopAlert({
-    Key? key,
-  }) : super(key: key);
+  const TopAlert({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -19,11 +17,7 @@ class TopAlert extends StatelessWidget {
         children: [
           Padding(
             padding: EdgeInsets.only(left: 15, right: 5),
-            child: Icon(
-              Icons.access_time,
-              size: 22,
-              color: Colors.white,
-            ),
+            child: Icon(Icons.access_time, size: 22, color: Colors.white),
           ),
           Column(
             mainAxisAlignment: MainAxisAlignment.center,

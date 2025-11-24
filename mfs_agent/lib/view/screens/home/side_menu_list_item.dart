@@ -8,38 +8,31 @@ class SideMenuItem extends StatelessWidget {
   final String? text;
   final Function? onTap;
 
-  SideMenuItem({
-    this.icon,
-    this.text,
-    this.onTap = null,
-  });
+  SideMenuItem({super.key, this.icon, this.text, this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
+      onTap: onTap as void Function()?,
       child: Container(
         decoration: BoxDecoration(),
-        margin: EdgeInsets.symmetric().copyWith(
-          bottom: 20,
-        ),
+        margin: EdgeInsets.symmetric().copyWith(bottom: 20),
         child: Row(
           children: <Widget>[
             SvgPicture.asset(icon!),
             SizedBox(width: 10),
             Text(
-              this.text!.tr,
+              text!.tr,
               style: listTitleStyle.copyWith(
-                  fontWeight: FontWeight.w400, fontFamily: "Poppins"),
+                fontWeight: FontWeight.w400,
+                fontFamily: "Poppins",
+              ),
             ),
           ],
         ),
       ),
-      onTap: onTap as void Function()?,
     );
   }
 
-  final listTitleStyle = TextStyle(
-    fontSize: 18,
-    fontWeight: FontWeight.w600,
-  );
+  final listTitleStyle = TextStyle(fontSize: 18, fontWeight: FontWeight.w600);
 }

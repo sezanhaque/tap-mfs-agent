@@ -17,7 +17,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 class CustomerRegOtherInfoScreen extends StatelessWidget {
-  const CustomerRegOtherInfoScreen({Key? key}) : super(key: key);
+  const CustomerRegOtherInfoScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -32,104 +32,94 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
               timesToBack: 2,
               actionButtons: [],
             ),
-            body: Container(
-              child: Padding(
-                padding: EdgeInsets.only(
-                  left: AppLeftPadding,
-                  right: AppRightPadding,
-                  top: 20,
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Column(
-                      children: [
-                        Text(
-                          'other_info'.tr,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w300,
-                            //color: SubTextColor,
+            body: Padding(
+              padding: EdgeInsets.only(
+                left: AppLeftPadding,
+                right: AppRightPadding,
+                top: 20,
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Column(
+                    children: [
+                      Text(
+                        'other_info'.tr,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w300,
+                          //color: SubTextColor,
+                        ),
+                      ),
+                      SizedBox(height: 15),
+                      ShadowedTextField(
+                        hintText: 'first_name'.tr,
+                        inputFormatters: <TextInputFormatter>[
+                          FilteringTextInputFormatter.allow(
+                            RegExp(nameRegexPattern),
                           ),
-                        ),
-                        SizedBox(
-                          height: 15,
-                        ),
-                        ShadowedTextField(
-                          hintText: 'first_name'.tr,
-                          inputFormatters: <TextInputFormatter>[
-                            FilteringTextInputFormatter.allow(
-                                RegExp(nameRegexPattern)),
-                          ],
-                          keyboardType: TextInputType.name,
-                          onChange: (value) {
-                            onboardController.name = value;
-                          },
-                        ),
-                        SizedBox(
-                          height: 15,
-                        ),
-                        ShadowedTextField(
-                          hintText: 'last_name'.tr,
-                          inputFormatters: <TextInputFormatter>[
-                            FilteringTextInputFormatter.allow(
-                                RegExp(nameRegexPattern)),
-                          ],
-                          keyboardType: TextInputType.name,
-                          onChange: (value) {
-                            onboardController.lastName = value;
-                          },
-                        ),
-                        SizedBox(
-                          height: 15,
-                        ),
-                        ShadowedDropDownField(
-                          icon: SvgIcon(
-                            iconpath: ImageConstants.ARROW_DOWN_GREEN,
-                            color: PrimaryColor,
-                            height: 16,
+                        ],
+                        keyboardType: TextInputType.name,
+                        onChange: (value) {
+                          onboardController.name = value;
+                        },
+                      ),
+                      SizedBox(height: 15),
+                      ShadowedTextField(
+                        hintText: 'last_name'.tr,
+                        inputFormatters: <TextInputFormatter>[
+                          FilteringTextInputFormatter.allow(
+                            RegExp(nameRegexPattern),
                           ),
-                          //value: onboardController.gender,
-                          list: onboardController.getGenderList(),
-                          hintText: 'gender'.tr,
-                          keyboardType: TextInputType.name,
-                          onChange: (value) {
-                            onboardController.gender = value;
-                          },
+                        ],
+                        keyboardType: TextInputType.name,
+                        onChange: (value) {
+                          onboardController.lastName = value;
+                        },
+                      ),
+                      SizedBox(height: 15),
+                      ShadowedDropDownField(
+                        icon: SvgIcon(
+                          iconpath: ImageConstants.ARROW_DOWN_GREEN,
+                          color: PrimaryColor,
+                          height: 16,
                         ),
-                        SizedBox(
-                          height: 15,
+                        //value: onboardController.gender,
+                        list: onboardController.getGenderList(),
+                        hintText: 'gender'.tr,
+                        keyboardType: TextInputType.name,
+                        onChange: (value) {
+                          onboardController.gender = value;
+                        },
+                      ),
+                      SizedBox(height: 15),
+                      ShadowedDropDownField(
+                        icon: SvgIcon(
+                          iconpath: ImageConstants.ARROW_DOWN_GREEN,
+                          color: PrimaryColor,
+                          height: 16,
                         ),
-                        ShadowedDropDownField(
-                          icon: SvgIcon(
-                            iconpath: ImageConstants.ARROW_DOWN_GREEN,
-                            color: PrimaryColor,
-                            height: 16,
-                          ),
-                          //value: onboardController.gender,
-                          list: onboardController.getOccupationList(),
-                          hintText: 'occupation'.tr,
-                          keyboardType: TextInputType.name,
-                          onChange: (value) {
-                            onboardController.occupation = value;
-                          },
-                        ),
-                        // ShadowedTextField(
-                        //   hintText: 'occupation'.tr,
-                        //   keyboardType: TextInputType.name,
-                        //   onChange: (value) {
-                        //     onboardController.occupation = value;
-                        //   },
-                        // ),
-                        SizedBox(
-                          height: 15,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+                        //value: onboardController.gender,
+                        list: onboardController.getOccupationList(),
+                        hintText: 'occupation'.tr,
+                        keyboardType: TextInputType.name,
+                        onChange: (value) {
+                          onboardController.occupation = value;
+                        },
+                      ),
+                      // ShadowedTextField(
+                      //   hintText: 'occupation'.tr,
+                      //   keyboardType: TextInputType.name,
+                      //   onChange: (value) {
+                      //     onboardController.occupation = value;
+                      //   },
+                      // ),
+                      SizedBox(height: 15),
+                    ],
+                  ),
+                ],
               ),
             ),
             bottomNavigationBar: BottomWidget(
@@ -155,28 +145,26 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
     if (controller.isOtherInputsValid()) {
       /*
         * call the registration API,
-        * if susccess, go to next step,
+        * if success, go to next step,
         * if failed, get the pin again.try
        * */
-      controller.registerCustomer().then(
-        (status) async {
-          if (status.isSuccess) {
-            Get.offNamed(
-              RouteHelper.getCustomerRegNidCameraRoute(
-                AppConstants.REG_IMAGE_TYPE_NID_FRONT,
-              ),
-            );
-          } else {
-            Get.toNamed(
-              RouteHelper.getTechnicalErrorRoute(
-                status.message,
-                'try_again'.tr,
-                AppConstants.CUST_REG_BASIC_STEP,
-              ),
-            );
-          }
-        },
-      );
+      controller.registerCustomer().then((status) async {
+        if (status.isSuccess) {
+          Get.offNamed(
+            RouteHelper.getCustomerRegNidCameraRoute(
+              AppConstants.REG_IMAGE_TYPE_NID_FRONT,
+            ),
+          );
+        } else {
+          Get.toNamed(
+            RouteHelper.getTechnicalErrorRoute(
+              status.message,
+              'try_again'.tr,
+              AppConstants.CUST_REG_BASIC_STEP,
+            ),
+          );
+        }
+      });
     }
   }
 }

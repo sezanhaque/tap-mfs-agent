@@ -12,13 +12,13 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 
 class TokenInputScreen extends StatefulWidget {
-  TokenInputScreen({Key? key}) : super(key: key);
+  const TokenInputScreen({super.key});
 
   @override
-  _TokenInputScreenState createState() => _TokenInputScreenState();
+  TokenInputScreenState createState() => TokenInputScreenState();
 }
 
-class _TokenInputScreenState extends State<TokenInputScreen> {
+class TokenInputScreenState extends State<TokenInputScreen> {
   final TokenHistoryController _controller = Get.find<TokenHistoryController>();
 
   final GlobalKey<FormBuilderState> _formKey = GlobalKey<FormBuilderState>();
@@ -31,10 +31,12 @@ class _TokenInputScreenState extends State<TokenInputScreen> {
     super.dispose();
   }
 
-  /// Valdate Meter Number
+  /// Validate Meter Number
   void _onMeterNumberChange(String value) {
     _meterNumberTextController.value = TextEditingValue(
-        text: value, selection: TextSelection.collapsed(offset: value.length));
+      text: value,
+      selection: TextSelection.collapsed(offset: value.length),
+    );
 
     // Clear error when typing
     if (_formKey.currentState?.fields['meterNumber']?.hasError ?? false) {
@@ -65,8 +67,9 @@ class _TokenInputScreenState extends State<TokenInputScreen> {
       return () async {
         if (_formKey.currentState?.saveAndValidate() ?? false) {
           await _controller.onInputScreenNextTap(
-              meterNumber: _meterNumberTextController.text.trim(),
-              serviceCode: _controller.selectedTokenItem.code!);
+            meterNumber: _meterNumberTextController.text.trim(),
+            serviceCode: _controller.selectedTokenItem.code!,
+          );
         }
       };
     }
@@ -105,7 +108,7 @@ class _TokenInputScreenState extends State<TokenInputScreen> {
                     ctrl: _meterNumberTextController,
                     hintText: "meter_number".tr,
                     inputFormatters: [
-                      FilteringTextInputFormatter.allow(RegExp(r'[0-9]'))
+                      FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
                     ],
                     onChange: (String? value) =>
                         _onMeterNumberChange(value ?? ""),

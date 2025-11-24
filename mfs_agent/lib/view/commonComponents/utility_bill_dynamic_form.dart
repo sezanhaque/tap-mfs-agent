@@ -16,7 +16,7 @@ import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 
 class UtilityBillDynamicForm extends StatelessWidget {
-  UtilityBillDynamicForm();
+  const UtilityBillDynamicForm({super.key});
 
   /// Function to get Text input type
   TextInputType _getInputType(String type) {
@@ -42,10 +42,10 @@ class UtilityBillDynamicForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final _controller = UtilityBillController.instance;
+    final controller = UtilityBillController.instance;
 
     final UtilityBillDynamicFormController formController = Get.put(
-      UtilityBillDynamicFormController(fieldList: _controller.fieldList),
+      UtilityBillDynamicFormController(fieldList: controller.fieldList),
     );
     List<Widget> formFields = [];
 
@@ -92,7 +92,7 @@ class UtilityBillDynamicForm extends StatelessWidget {
                         ),
                       );
 
-                  _controller.updateFieldValue(field.name, value);
+                  controller.updateFieldValue(field.name, value);
                   if (formController
                       .formKey
                       .currentState!
@@ -109,7 +109,7 @@ class UtilityBillDynamicForm extends StatelessWidget {
           ),
         );
       } else if (field.type == enumToString(value: FIELD_TYPES.select)) {
-        final currentValue = _controller.getFieldValue(field.name);
+        final currentValue = controller.getFieldValue(field.name);
         final dropdownItems = field.options.map((option) {
           return DropdownMenuItem<String>(
             value: option.value.toString(),
@@ -139,7 +139,7 @@ class UtilityBillDynamicForm extends StatelessWidget {
                     ? FormBuilderValidators.required(errorText: "required".tr)
                     : null,
                 onChange: (value) {
-                  _controller.updateFieldValue(field.name, value);
+                  controller.updateFieldValue(field.name, value);
                   if (formController
                       .formKey
                       .currentState!
@@ -175,11 +175,10 @@ class UtilityBillDynamicForm extends StatelessWidget {
                                     leadingImagePath: e.index == 0
                                         ? ImageConstants.USER
                                         : ImageConstants.USERS,
-                                    text: "${e.toString().split('.')[1]}".tr,
+                                    text: e.toString().split('.')[1].tr,
                                     value: e.index,
-                                    groupValue:
-                                        _controller.selectedBillUserType,
-                                    onChange: (value) => _controller
+                                    groupValue: controller.selectedBillUserType,
+                                    onChange: (value) => controller
                                         .updateSelectedBillUserType(value),
                                   ),
                                 )
@@ -187,7 +186,7 @@ class UtilityBillDynamicForm extends StatelessWidget {
                           ),
                 ),
                 SpaceVerticalMedium(),
-                _controller.selectedBillUserType == BillUserType.Other.index
+                controller.selectedBillUserType == BillUserType.Other.index
                     ? ShadowedTextField(
                         hintText: field.label,
                         formControlName: field.name,
@@ -200,14 +199,15 @@ class UtilityBillDynamicForm extends StatelessWidget {
                         ],
                         validator: (value) {
                           if (field.required &&
-                              (value == null || value.trim() == ""))
+                              (value == null || value.trim() == "")) {
                             return "required".tr;
-                          else if (!AppConstants.BD_PHONE_REGEX.hasMatch(
+                          } else if (!AppConstants.BD_PHONE_REGEX.hasMatch(
                             value ?? "",
-                          ))
+                          )) {
                             return "invalid_phone_message".tr;
-                          else
+                          } else {
                             return null;
+                          }
                         },
                         onChange: (value) {
                           formController.controllers[field.name]!.value =
@@ -219,7 +219,7 @@ class UtilityBillDynamicForm extends StatelessWidget {
                                 ),
                               );
 
-                          _controller.updateFieldValue(field.name, value);
+                          controller.updateFieldValue(field.name, value);
                           if (formController
                               .formKey
                               .currentState!

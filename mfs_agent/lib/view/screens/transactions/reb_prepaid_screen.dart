@@ -17,14 +17,17 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 class REBPrepaidScreen extends StatelessWidget {
-  Widget TypeCell(imagePath, text) {
+  const REBPrepaidScreen({super.key});
+
+  Widget TypeCell(String imagePath, String text) {
     return Container(
       height: 50,
       padding: EdgeInsets.symmetric(horizontal: 13),
       decoration: BoxDecoration(
-          color: Green100,
-          border: Border.all(width: 1, color: Green500),
-          borderRadius: BorderRadiusMedium),
+        color: Green100,
+        border: Border.all(width: 1, color: Green500),
+        borderRadius: BorderRadiusMedium,
+      ),
       child: Row(
         children: [
           SvgPicture.asset(
@@ -53,65 +56,60 @@ class REBPrepaidScreen extends StatelessWidget {
             boxShadow: [ShadowMedium],
           ),
           child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                /// Details
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "${'meter_number'.tr}: ${element.meterNumber}",
-                      style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                    ),
-                    SpaceVerticalSmall(),
-                    Text(
-                      "${'transaction_id'.tr}:",
-                      style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                    ),
-                    Text(
-                      "${element.grossAmount}",
-                      style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                    ),
-                    Text(
-                      "${'date'.tr}: ${element.transactionDate}",
-                      style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                    ),
-                  ],
-                ),
-
-                /// Button
-                Container(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      ElevatedButton(
-                        child: Text(
-                          'try_again'.tr.toUpperCase(),
-                          style:
-                              TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                        ),
-                        onPressed: () {
-                          controller!
-                              .REBPrepaidRetry(this, element.grossAmount);
-                        },
-                        style: ButtonStyle(
-                          backgroundColor: WidgetStateColor.resolveWith(
-                              (states) => PrimaryColor),
-                          shape:
-                              WidgetStateProperty.all<RoundedRectangleBorder>(
-                            RoundedRectangleBorder(
-                              borderRadius: BorderRadiusSmall,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              /// Details
+              Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "${'meter_number'.tr}: ${element.meterNumber}",
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
                   ),
-                ),
-              ]),
+                  SpaceVerticalSmall(),
+                  Text(
+                    "${'transaction_id'.tr}:",
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
+                  Text(
+                    "${element.grossAmount}",
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
+                  Text(
+                    "${'date'.tr}: ${element.transactionDate}",
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
+                ],
+              ),
+
+              /// Button
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      controller!.REBPrepaidRetry(this, element.grossAmount);
+                    },
+                    style: ButtonStyle(
+                      backgroundColor: WidgetStateColor.resolveWith(
+                        (states) => PrimaryColor,
+                      ),
+                      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                        RoundedRectangleBorder(borderRadius: BorderRadiusSmall),
+                      ),
+                    ),
+                    child: Text(
+                      'try_again'.tr.toUpperCase(),
+                      style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
         SpaceVerticalMedium(),
       ],
@@ -120,190 +118,189 @@ class REBPrepaidScreen extends StatelessWidget {
 
   void getProcessingDialog({String message = "processing"}) {
     Get.dialog(
-        PopScope(
-          onPopInvokedWithResult: (didPop, result) => () async {
-            if (didPop) {
-              return;
-            }
-          },
-          child: AppDialog(
-            isDismissible: false,
-            child: Center(
-              child: (Column(
-                children: [
-                  Container(
-                    height: 83,
-                    width: 83,
-                    decoration: BoxDecoration(
-                        color: Colors.white,
-                        // shape: BoxShape.circle,
-                        borderRadius: BorderRadius.all(Radius.circular(100)),
-                        border: Border.all(width: 4, color: PrimaryColor)),
-                    child: Center(child: CircularProgressIndicator()),
+      PopScope(
+        onPopInvokedWithResult: (didPop, result) => () async {
+          if (didPop) {
+            return;
+          }
+        },
+        child: AppDialog(
+          isDismissible: false,
+          child: Center(
+            child: (Column(
+              children: [
+                Container(
+                  height: 83,
+                  width: 83,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    // shape: BoxShape.circle,
+                    borderRadius: BorderRadius.all(Radius.circular(100)),
+                    border: Border.all(width: 4, color: PrimaryColor),
                   ),
-                  SpaceVerticalMedium(),
-                  Text("${'$message'.tr}"),
-                  SpaceVerticalMedium(),
-                ],
-              )),
-            ),
+                  child: Center(child: CircularProgressIndicator()),
+                ),
+                SpaceVerticalMedium(),
+                Text(message.tr),
+                SpaceVerticalMedium(),
+              ],
+            )),
           ),
         ),
-        barrierDismissible: false);
+      ),
+      barrierDismissible: false,
+    );
   }
 
   void getSuccessDialog(TrnsController controller, payload) {
     showMessageDialog(
-        onClose: () => controller.backToHome(),
-        isDismissible: false,
-        isError: false,
-        isTrnsactionSuccess: true,
-        bodyContent: Column(
-          children: [
-            Text(
-              "congratulations".tr,
-              style: TextStyle(
-                  color: PrimaryColor,
-                  fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE + 2),
+      onClose: () => controller.backToHome(),
+      isDismissible: false,
+      isError: false,
+      isTrnsactionSuccess: true,
+      bodyContent: Column(
+        children: [
+          Text(
+            "congratulations".tr,
+            style: TextStyle(
+              color: PrimaryColor,
+              fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE + 2,
             ),
-            SpaceVerticalMedium(),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                RichText(
-                  textAlign: TextAlign.center,
-                  text: TextSpan(
-                    style: TextStyle(color: Colors.black),
-                    children: <TextSpan>[
-                      TextSpan(text: "${'bill_paid_successfully'.tr}"),
-                    ],
-                  ),
-                ),
-                SpaceHorizontalSmall(),
-                GestureDetector(
-                  onTap: () {
-                    Clipboard.setData(ClipboardData(text: payload));
-                    showSnackBar(
-                        message: 'transaction_number_copied'.tr,
-                        type: SnackbarType.Information.index);
-                  },
-                  child: SvgPicture.asset(ImageConstants.COPY),
-                ),
-              ],
-            ),
-            SpaceVerticalMedium(),
-            GestureDetector(
-              onTap: () {
-                Clipboard.setData(ClipboardData(text: payload));
-                showSnackBar(
-                    message: 'transaction_number_copied'.tr,
-                    type: SnackbarType.Information.index);
-              },
-              child: CardWrap(
-                cardWidth: double.maxFinite,
-                color: COLOR_INPUT_TEXT_BACKGROUND,
-                child: Padding(
-                  padding: const EdgeInsets.all(15.0),
-                  child: Text(payload),
+          ),
+          SpaceVerticalMedium(),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              RichText(
+                textAlign: TextAlign.center,
+                text: TextSpan(
+                  style: TextStyle(color: Colors.black),
+                  children: <TextSpan>[
+                    TextSpan(text: 'bill_paid_successfully'.tr),
+                  ],
                 ),
               ),
+              SpaceHorizontalSmall(),
+              GestureDetector(
+                onTap: () {
+                  Clipboard.setData(ClipboardData(text: payload));
+                  showSnackBar(
+                    message: 'transaction_number_copied'.tr,
+                    type: SnackbarType.Information.index,
+                  );
+                },
+                child: SvgPicture.asset(ImageConstants.COPY),
+              ),
+            ],
+          ),
+          SpaceVerticalMedium(),
+          GestureDetector(
+            onTap: () {
+              Clipboard.setData(ClipboardData(text: payload));
+              showSnackBar(
+                message: 'transaction_number_copied'.tr,
+                type: SnackbarType.Information.index,
+              );
+            },
+            child: CardWrap(
+              cardWidth: double.maxFinite,
+              color: COLOR_INPUT_TEXT_BACKGROUND,
+              child: Padding(
+                padding: const EdgeInsets.all(15.0),
+                child: Text(payload),
+              ),
             ),
-          ],
-        ),
-        footerContent: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SvgPicture.asset(
-              ImageConstants.home_solid,
-              width: 30,
+          ),
+        ],
+      ),
+      footerContent: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          SvgPicture.asset(
+            ImageConstants.home_solid,
+            width: 30,
+            colorFilter: ColorFilter.mode(PrimaryColor, BlendMode.srcIn),
+          ),
+          Text(
+            'home'.tr,
+            style: TextStyle(
+              fontSize: Dimensions.FONT_SIZE_LARGE,
               color: PrimaryColor,
             ),
-            Text(
-              'home'.tr,
-              style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_LARGE, color: PrimaryColor),
-            ),
-            SpaceVerticalSmall()
-          ],
-        ),
-        // footerBgColor: PrimaryColor,
-        footerWidgetOnTap: () => controller.backToHome());
+          ),
+          SpaceVerticalSmall(),
+        ],
+      ),
+      // footerBgColor: PrimaryColor,
+      footerWidgetOnTap: () => controller.backToHome(),
+    );
   }
 
   void getErrorDialog(TrnsController controller, String errorText) {
     Get.dialog(
-        PopScope(
-          onPopInvokedWithResult: (didPop, result) => () async {
-            if (didPop) {
-              Get.back();
-              controller.update();
-              return;
-            }
-          },
-          child: AppDialog(
-            isDismissible: false,
-            padding: EdgeInsets.only(top: 10),
-            child: Container(
-              child: Container(
-                constraints: BoxConstraints(
-                  minHeight: 100,
-                  minWidth: double.infinity,
+      PopScope(
+        onPopInvokedWithResult: (didPop, result) => () async {
+          if (didPop) {
+            Get.back();
+            controller.update();
+            return;
+          }
+        },
+        child: AppDialog(
+          isDismissible: false,
+          padding: EdgeInsets.only(top: 10),
+          child: Container(
+            constraints: BoxConstraints(
+              minHeight: 100,
+              minWidth: double.infinity,
+            ),
+            child: Column(
+              children: [
+                SvgPicture.asset(
+                  ImageConstants.TRNS_ALERT,
+                  height: 125,
+                  fit: BoxFit.fitHeight,
                 ),
-                child: Container(
-                    // color: Colors.red,
-                    child: Column(
-                  children: [
-                    Container(
-                        // color: Colors.pink,
-                        child: SvgPicture.asset(
-                      ImageConstants.TRNS_ALERT,
-                      height: 125,
-                      fit: BoxFit.fitHeight,
-                    )),
-                    SpaceVerticalMedium(),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                SpaceVerticalMedium(),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Text(errorText, textAlign: TextAlign.center),
+                ),
+                SpaceVerticalMedium(),
+                GestureDetector(
+                  onTap: () {
+                    Get.back();
+                    // resetThisPage(controller);
+                    // controller.update();
+                  },
+                  child: CardWrap(
+                    cardWidth: double.maxFinite,
+                    cardHeight: 51,
+                    color: ErrorColor,
+                    child: Center(
                       child: Text(
-                        errorText,
+                        "please_try_again".tr,
                         textAlign: TextAlign.center,
-                      ),
-                    ),
-                    SpaceVerticalMedium(),
-                    GestureDetector(
-                      onTap: () {
-                        Get.back();
-                        // resetThisPage(controller);
-                        // controller.update();
-                      },
-                      child: CardWrap(
-                        cardWidth: double.maxFinite,
-                        cardHeight: 51,
-                        color: ErrorColor,
-                        child: Container(
-                          child: Center(
-                              child: Text(
-                            "please_try_again".tr,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                                fontSize: Dimensions.FONT_SIZE_LARGE,
-                                color: BtnTextColor),
-                          )),
+                        style: TextStyle(
+                          fontSize: Dimensions.FONT_SIZE_LARGE,
+                          color: BtnTextColor,
                         ),
                       ),
-                    )
-                  ],
-                )),
-              ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
-        barrierDismissible: false);
+      ),
+      barrierDismissible: false,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
     return SafeArea(
       child: GetBuilder<TrnsController>(
         initState: (_) async {
@@ -316,18 +313,17 @@ class REBPrepaidScreen extends StatelessWidget {
         },
         builder: (controller) {
           return Scaffold(
-            appBar: CustomAppBar(
-              title: 'REBPrepaid'.tr,
-            ),
+            appBar: CustomAppBar(title: 'REBPrepaid'.tr),
             body: Container(
               child: controller.isLoading
-                  ? Container(child: Center(child: CircularProgressIndicator()))
+                  ? Center(child: CircularProgressIndicator())
                   : SingleChildScrollView(
                       child: Padding(
                         padding: EdgeInsets.only(
-                            left: AppLeftPadding,
-                            right: AppRightPadding,
-                            top: 20),
+                          left: AppLeftPadding,
+                          right: AppRightPadding,
+                          top: 20,
+                        ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -335,31 +331,35 @@ class REBPrepaidScreen extends StatelessWidget {
                             Text(
                               'select_your_option'.tr,
                               style: TextStyle(
-                                  fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
+                                fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                              ),
                             ),
                             SpaceVerticalMedium(),
                             InkWell(
                               child: TypeCell(
-                                  ImageConstants.NEW_BILL, 'new_bill'.tr),
+                                ImageConstants.NEW_BILL,
+                                'new_bill'.tr,
+                              ),
                               onTap: () {
-                                // Get.toNamed(RouteHelper.getTrnsAmountInputScreen(
-                                //     int.parse(Get.parameters['trnsType'])));
-                                Get.toNamed(RouteHelper.getTrnsInfoInputScreen(
-                                    TrnsType.REBPrepaid.index));
-                                // controller.REBPrepaidRetry(
-                                //     this, "REBPRMTPE5TRJVOYA");
+                                Get.toNamed(
+                                  RouteHelper.getTrnsInfoInputScreen(
+                                    TrnsType.REBPrepaid.index,
+                                  ),
+                                );
                               },
                             ),
                             SpaceVerticalMedium(),
                             HeaderUnderlined(
-                                title: "pending_bills".tr,
-                                textColor: COLOR_INPUT_TEXT),
+                              title: "pending_bills".tr,
+                              textColor: COLOR_INPUT_TEXT,
+                            ),
                             SpaceVerticalMedium(),
-                            controller.rebPrepaidServiceList.length == 0
+                            controller.rebPrepaidServiceList.isEmpty
                                 ? Text(
                                     'no_recent_pending_bills'.tr,
                                     style: TextStyle(
-                                        fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                    ),
                                   )
                                 : ListView.builder(
                                     shrinkWrap: true,
@@ -368,11 +368,13 @@ class REBPrepaidScreen extends StatelessWidget {
                                         controller.rebPrepaidServiceList.length,
                                     itemBuilder:
                                         (BuildContext context, int index) {
-                                      return PendingBills(
-                                          controller: controller,
-                                          element: controller
-                                              .rebPrepaidServiceList[index]);
-                                    }),
+                                          return PendingBills(
+                                            controller: controller,
+                                            element: controller
+                                                .rebPrepaidServiceList[index],
+                                          );
+                                        },
+                                  ),
                           ],
                         ),
                       ),

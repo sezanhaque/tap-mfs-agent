@@ -39,10 +39,9 @@ class UtilityBillController extends GetxController {
   final IUtilityBill utilityBill;
 
   UtilityBillController({
-    required IUtilityBill utilityBill,
+    required this.utilityBill,
     required UtilityBillRepo utilityBillRepo,
-  }) : utilityBill = utilityBill,
-       _utilityBillRepo = utilityBillRepo;
+  }) : _utilityBillRepo = utilityBillRepo;
 
   /// _____ Utility Bill List Screen: Start _____
 
@@ -53,9 +52,7 @@ class UtilityBillController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isButtonLoading = false.obs;
 
-  TextEditingController searchTextController = new TextEditingController(
-    text: "",
-  );
+  TextEditingController searchTextController = TextEditingController(text: "");
   late UbPayloadData selectedUtilityCompany;
 
   // _____ Utility Bill List Screen: End _____
@@ -68,9 +65,9 @@ class UtilityBillController extends GetxController {
 
   /// Initialize dynamic input field values based on UtilityBillDynamicFieldModel
   void initializeFieldValues(List<UbDynamicFieldModel> dynamicFields) {
-    dynamicFields.forEach((UbDynamicFieldModel dynamicField) {
+    for (var dynamicField in dynamicFields) {
       dynamicInputFieldValues[dynamicField.name] = "";
-    });
+    }
   }
 
   /// Function to update dynamic input field values
@@ -95,9 +92,7 @@ class UtilityBillController extends GetxController {
 
   // _____ Utility Bill Input Amount Screen: Start _____
 
-  TextEditingController inputAmountController = new TextEditingController(
-    text: "",
-  );
+  TextEditingController inputAmountController = TextEditingController(text: "");
   RxDouble walletBalance = 0.0.obs;
 
   // _____ Utility Bill Input Amount Screen: End _____
@@ -107,11 +102,6 @@ class UtilityBillController extends GetxController {
   FeesAndChargesModel? feesAndCharges;
   RxBool isPinValid = false.obs;
   UbSubmitResponseModel? submitResponseModel;
-
-  @override
-  void onInit() {
-    super.onInit();
-  }
 
   @override
   void onClose() {
@@ -187,7 +177,7 @@ class UtilityBillController extends GetxController {
     }
   }
 
-  updateSelectedBillUserType(value) {
+  void updateSelectedBillUserType(int value) {
     selectedBillUserType = value;
     update();
   }
@@ -212,13 +202,15 @@ class UtilityBillController extends GetxController {
       /// Checking if selected biller type is self
       /// then update the notification number as current user phone number
       String notificationNumber = "";
-      if (selectedBillUserType == BillUserType.Other.index)
+      if (selectedBillUserType == BillUserType.Other.index) {
         notificationNumber = dynamicInputFieldValues['notificationNumber'];
+      }
 
       /// Remove notification number from dynamic input field values
       /// as notification number will be added outside of data object
-      if (dynamicInputFieldValues.containsKey('notificationNumber'))
+      if (dynamicInputFieldValues.containsKey('notificationNumber')) {
         dynamicInputFieldValues.remove('notificationNumber');
+      }
 
       Response response = await _utilityBillRepo.fetchUtilityBillDetails(
         notificationNumber: notificationNumber,
@@ -260,7 +252,7 @@ class UtilityBillController extends GetxController {
       Response response = await fetchFeesAndCharges();
 
       if (response.statusCode == 200 && response.body != null) {
-        feesAndCharges = new FeesAndChargesModel.fromJson(response.body);
+        feesAndCharges = FeesAndChargesModel.fromJson(response.body);
 
         if (feesAndCharges!.HasSufficientBalance!) {
           log("Fees and Charges fetched successfully.");
@@ -289,10 +281,11 @@ class UtilityBillController extends GetxController {
   Future<Response> fetchFeesAndCharges() {
     late final double amount;
 
-    if (selectedUtilityCompany.customAmt)
+    if (selectedUtilityCompany.customAmt) {
       amount = double.parse(inputAmountController.text.trim());
-    else
+    } else {
       amount = double.parse(utilityBillSummary!.data!.billAmount!.toString());
+    }
 
     return _utilityBillRepo.fetchFeesAndCharges(
       transactionType: selectedUtilityCompany.billerCode,
@@ -308,10 +301,11 @@ class UtilityBillController extends GetxController {
       _utilityBillService.getProcessingDialog();
 
       late String trxAmount;
-      if (selectedUtilityCompany.customAmt)
+      if (selectedUtilityCompany.customAmt) {
         trxAmount = inputAmountController.text;
-      else
+      } else {
         trxAmount = utilityBillSummary!.data!.billAmount.toString();
+      }
 
       Map<String, dynamic> data = {
         "trxRefNo": utilityBillSummary!.trxRefNo,
@@ -390,7 +384,6 @@ class UtilityBillController extends GetxController {
           type: SnackbarType.Failed.index,
         );
       }
-    } catch (e) {
     } finally {
       isButtonLoading.value = false;
     }

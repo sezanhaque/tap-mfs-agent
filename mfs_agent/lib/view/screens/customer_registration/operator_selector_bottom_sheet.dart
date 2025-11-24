@@ -184,7 +184,7 @@ void showOperatorSelectorBottomSheet(
                 },
               ),
             ],
-          )
+          ),
         ],
       ),
     ),
@@ -210,37 +210,20 @@ void setMnoAndCallOtpApi(
 ) {
   if (userStatusController != null) {
     userStatusController.mno = mno;
-    // Navigator.pop(Get.overlayContext);
-    // Get.toNamed(RouteHelper.getPinInputRoute());
     Get.offAndToNamed(RouteHelper.getPinInputRoute());
-
-    // userStatusController.generateOtp().then(
-    //   (status) async {
-    //     if (status.isSuccess) {
-    //       Get.back();
-    //       Get.toNamed(RouteHelper.getOtpInputRoute());
-    //     } else {
-    //       showCustomSnackBar(status.message);
-    //     }
-    //   },
-    // );
   }
 
   if (custOnboardingController != null) {
     custOnboardingController.mno = mno;
-    // Get.toNamed(RouteHelper.getPinInputRoute());
-    // Get.offAndToNamed(RouteHelper.getPinInputRoute());
     custOnboardingController
         .generateOtp(AppConstants.getDeviceTypeString())
-        .then(
-      (status) async {
-        if (status.isSuccess) {
-          Get.back();
-          Get.toNamed(RouteHelper.getCustomerRegOtpInputRoute());
-        } else {
-          showCustomSnackBar(status.message);
-        }
-      },
-    );
+        .then((status) async {
+          if (status.isSuccess) {
+            Get.back();
+            Get.toNamed(RouteHelper.getCustomerRegOtpInputRoute());
+          } else {
+            showCustomSnackBar(status.message);
+          }
+        });
   }
 }

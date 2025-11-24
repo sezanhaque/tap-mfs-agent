@@ -14,11 +14,11 @@ class UpdateStatusBody {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['token'] = this.token;
-    data['order_id'] = this.orderId;
-    data['status'] = this.status;
-    data['_method'] = this.method;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['token'] = token;
+    data['order_id'] = orderId;
+    data['status'] = status;
+    data['_method'] = method;
     return data;
   }
 }

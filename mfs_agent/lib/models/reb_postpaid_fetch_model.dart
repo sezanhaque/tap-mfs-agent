@@ -1,4 +1,4 @@
-class REBPOSTPAIDFETCHMODAL {
+class RebPostpaidFetchModel {
   String? responseType;
   String? responseMessage;
   String? transactionId;
@@ -14,9 +14,9 @@ class REBPOSTPAIDFETCHMODAL {
   String? notificationNumber;
   String? billerCode;
 
-  REBPOSTPAIDFETCHMODAL();
+  RebPostpaidFetchModel();
 
-  REBPOSTPAIDFETCHMODAL.fromJson(Map<String, dynamic> json) {
+  RebPostpaidFetchModel.fromJson(Map<String, dynamic> json) {
     responseType = json['response']['responseType'];
     responseMessage = json['response']['responseMessage'];
     transactionId = json['response']['transactionId'];
@@ -37,21 +37,21 @@ class REBPOSTPAIDFETCHMODAL {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
 
-    data['response']['responseType'] = this.responseType;
-    data['response']['responseMessage'] = this.responseMessage;
-    data['response']['transactionId'] = this.transactionId;
-    data['response']['responseCode'] = this.responseCode;
+    data['response']['responseType'] = responseType;
+    data['response']['responseMessage'] = responseMessage;
+    data['response']['transactionId'] = transactionId;
+    data['response']['responseCode'] = responseCode;
 
-    data['billAmount'] = this.billAmount;
+    data['billAmount'] = billAmount;
     // data['tableData'] = this.tableData;
-    data['payload'] = this.payload;
-    data['payload']['date'] = this.date;
-    data['payload']['transactionId'] = this.transactionId;
-    data['payload']['accountNumber'] = this.accountNumber;
-    data['payload']['notificationNumber'] = this.notificationNumber;
-    data['payload']['billerCode'] = this.billerCode;
+    data['payload'] = payload;
+    data['payload']['date'] = date;
+    data['payload']['transactionId'] = transactionId;
+    data['payload']['accountNumber'] = accountNumber;
+    data['payload']['notificationNumber'] = notificationNumber;
+    data['payload']['billerCode'] = billerCode;
 
     return data;
   }

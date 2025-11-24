@@ -1,7 +1,5 @@
 import 'package:flutter/services.dart';
 
-import '../helper/app_utlis.dart';
-
 /// Service to handle SMS consent for OTP autofill.
 ///
 /// It uses MethodChannel to communicate with platform specific code.
@@ -44,9 +42,9 @@ import '../helper/app_utlis.dart';
 /// });
 /// ```
 ///
-/// @author [Sayedul Haque Sarker] <sezansarker@gmail.com>
+/// @author [Sayedul Haque Sarker] sezansarker@gmail.com
 class SmsConsentService {
-  static const MethodChannel _channel = const MethodChannel(
+  static const MethodChannel _channel = MethodChannel(
     'sms_consent_service',
   );
 
@@ -69,8 +67,9 @@ class SmsConsentService {
     _channel.setMethodCallHandler((MethodCall call) async {
       if (call.method == 'selectedPhoneNumber') {
         _selectedPhoneNumber = call.arguments;
-        if (_phoneNumberListener != null)
+        if (_phoneNumberListener != null) {
           _phoneNumberListener!(_selectedPhoneNumber!);
+        }
       } else if (call.method == 'receivedSms') {
         _receivedSms = call.arguments;
         if (_smsListener != null) _smsListener!(_receivedSms!);

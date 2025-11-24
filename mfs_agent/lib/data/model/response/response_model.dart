@@ -1,6 +1,6 @@
 class ResponseModel {
-  bool _isSuccess;
-  String? _message;
+  final bool _isSuccess;
+  final String? _message;
   int statusCode;
   ResponseModel(this._isSuccess, this._message, {this.statusCode = 200});
 

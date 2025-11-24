@@ -76,7 +76,7 @@ class LocalizationController extends GetxController {
   }
 
   bool isNewIndexValid(int newIndex) {
-    return AppConstants.languages.length > 0 &&
+    return AppConstants.languages.isNotEmpty &&
         (newIndex > -1 && newIndex < AppConstants.languages.length);
   }
 }

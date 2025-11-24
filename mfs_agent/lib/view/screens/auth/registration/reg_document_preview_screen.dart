@@ -8,19 +8,16 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class RegDocumentCameraPreviewScreen extends StatefulWidget {
-  RegDocumentCameraPreviewScreen({
-    Key? key,
-    this.imageType,
-  }) : super(key: key);
+  const RegDocumentCameraPreviewScreen({super.key, this.imageType});
 
   final String? imageType;
 
   @override
-  _RegDocumentCameraPreviewScreenState createState() =>
-      _RegDocumentCameraPreviewScreenState();
+  RegDocumentCameraPreviewScreenState createState() =>
+      RegDocumentCameraPreviewScreenState();
 }
 
-class _RegDocumentCameraPreviewScreenState
+class RegDocumentCameraPreviewScreenState
     extends State<RegDocumentCameraPreviewScreen> {
   @override
   void initState() {
@@ -42,15 +39,17 @@ class _RegDocumentCameraPreviewScreenState
             body: Stack(
               alignment: FractionalOffset.center,
               children: [
-                new Positioned.fill(
-                    child: widget.imageType ==
-                            AppConstants.REG_IMAGE_TYPE_TRADE_LICENSE
-                        ? Image.file(regController.tradeLicenseImageFile)
-                        : Image.file(regController.tinImageFile)),
-                new IgnorePointer(
-                  child: new ClipPath(
-                    clipper: new InvertedCircleClipper(),
-                    child: new Container(
+                Positioned.fill(
+                  child:
+                      widget.imageType ==
+                          AppConstants.REG_IMAGE_TYPE_TRADE_LICENSE
+                      ? Image.file(regController.tradeLicenseImageFile)
+                      : Image.file(regController.tinImageFile),
+                ),
+                IgnorePointer(
+                  child: ClipPath(
+                    clipper: InvertedCircleClipper(),
+                    child: Container(
                       color: Colors.black, // new Color.fromRGBO(0, 0, 0, 0.5),
                     ),
                   ),
@@ -85,11 +84,10 @@ class _RegDocumentCameraPreviewScreenState
                         color: Colors.transparent,
                         child: Column(
                           children: [
+                            SizedBox(height: SizeConfig.screenWidth! * 0.2),
                             SizedBox(
-                              height: SizeConfig.screenWidth! * 0.2,
-                            ),
-                            SizedBox(
-                              height: (SizeConfig.screenWidth! - 160) +
+                              height:
+                                  (SizeConfig.screenWidth! - 160) +
                                   (SizeConfig.screenWidth! - 160) * 0.8,
                             ),
                           ],
@@ -124,12 +122,14 @@ class _RegDocumentCameraPreviewScreenState
                                 Get.back();
                               },
                             ),
-                            SizedBox(
-                              width: 20,
-                            ),
+                            SizedBox(width: 20),
                             TextButton(
                               style: TextButton.styleFrom(
-                                foregroundColor: Colors.white, backgroundColor: PrimaryColor, disabledForegroundColor: Colors.grey.withOpacity(0.38),
+                                foregroundColor: Colors.white,
+                                backgroundColor: PrimaryColor,
+                                disabledForegroundColor: Colors.grey.withValues(
+                                  alpha: 0.38,
+                                ),
                               ),
                               child: Text(
                                 'save'.tr,
@@ -161,13 +161,19 @@ class _RegDocumentCameraPreviewScreenState
 class InvertedCircleClipper extends CustomClipper<Path> {
   @override
   Path getClip(Size size) {
-    return new Path()
+    return Path()
       // ..addOval(new Rect.fromCircle(
       //     center: new Offset(size.width / 2, size.height / 2),
       //     radius: size.width * 0.45))
-      ..addRect(new Rect.fromLTWH(80, 150, size.width - 160,
-          (size.width - 160) + (size.width - 160) * .7))
-      ..addRect(new Rect.fromLTWH(0.0, 0.0, size.width, size.height))
+      ..addRect(
+        Rect.fromLTWH(
+          80,
+          150,
+          size.width - 160,
+          (size.width - 160) + (size.width - 160) * .7,
+        ),
+      )
+      ..addRect(Rect.fromLTWH(0.0, 0.0, size.width, size.height))
       ..fillType = PathFillType.evenOdd;
   }
 

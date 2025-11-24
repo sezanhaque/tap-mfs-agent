@@ -18,7 +18,7 @@ import 'package:get/get.dart';
 ///
 /// Finally, we display the dynamic form using the [UtilityBillDynamicForm] widget.
 class UbDynamicInputScreen extends StatefulWidget {
-  const UbDynamicInputScreen({Key? key}) : super(key: key);
+  const UbDynamicInputScreen({super.key});
 
   @override
   State<UbDynamicInputScreen> createState() => _UbDynamicInputScreenState();
@@ -31,9 +31,10 @@ class _UbDynamicInputScreenState extends State<UbDynamicInputScreen>
   @override
   void initState() {
     super.initState();
-    
-    _controller.selectedUtilityCompany.payload
-        .sort((a, b) => a.sequence.compareTo(b.sequence));
+
+    _controller.selectedUtilityCompany.payload.sort(
+      (a, b) => a.sequence.compareTo(b.sequence),
+    );
 
     _controller.fieldList = _controller.selectedUtilityCompany.payload;
     _controller.initializeFieldValues(_controller.fieldList);
@@ -41,60 +42,66 @@ class _UbDynamicInputScreenState extends State<UbDynamicInputScreen>
     _controller.dynamicInputFieldValues.clear();
   }
 
+  @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
 
-    return SafeArea(child: GetBuilder<UtilityBillController>(
-      builder: (_controller) {
-        return Scaffold(
-          appBar: CustomAppBar(title: _controller.utilityBill.appBarTitle),
-          body: Padding(
-            padding: EdgeInsets.only(
+    return SafeArea(
+      child: GetBuilder<UtilityBillController>(
+        builder: (controller) {
+          return Scaffold(
+            appBar: CustomAppBar(title: controller.utilityBill.appBarTitle),
+            body: Padding(
+              padding: EdgeInsets.only(
                 left: AppLeftPadding,
                 right: AppRightPadding,
-                top: AppTopPadding),
-            child: GestureDetector(
-              onTap: () => FocusScope.of(context).unfocus(),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  titleBarUnderline(
-                      title: _controller.selectedUtilityCompany.billerName,
-                      logo: _controller.selectedUtilityCompany.logo),
-                  SpaceVerticalMedium(),
-                  Expanded(
-                    child: Obx(() {
-                      if (_controller.isLoading.value)
-                        return Center(child: CircularProgressIndicator());
-                      else if (_controller.fieldList.isEmpty)
-                        return Center(child: Text("data_not_found".tr));
+                top: AppTopPadding,
+              ),
+              child: GestureDetector(
+                onTap: () => FocusScope.of(context).unfocus(),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    titleBarUnderline(
+                      title: controller.selectedUtilityCompany.billerName,
+                      logo: controller.selectedUtilityCompany.logo,
+                    ),
+                    SpaceVerticalMedium(),
+                    Expanded(
+                      child: Obx(() {
+                        if (controller.isLoading.value) {
+                          return Center(child: CircularProgressIndicator());
+                        } else if (controller.fieldList.isEmpty) {
+                          return Center(child: Text("data_not_found".tr));
+                        }
 
-                      return UtilityBillDynamicForm();
-                    }),
-                  ),
-                ],
+                        return UtilityBillDynamicForm();
+                      }),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-          bottomNavigationBar: BottomWidget(
-            children: [
-              Padding(
-                padding: EdgeInsets.only(
-                  bottom: SizeConfig.screenHeight! * FooterTextPadding,
+            bottomNavigationBar: BottomWidget(
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(
+                    bottom: SizeConfig.screenHeight! * FooterTextPadding,
+                  ),
+                  child: Obx(() {
+                    return controller.isButtonLoading.value
+                        ? Center(child: CircularProgressIndicator())
+                        : FooterButton(
+                            title: "next_step".tr,
+                            onPress: controller.onDynamicInputNextButtonPressed,
+                          );
+                  }),
                 ),
-                child: Obx(() {
-                  return _controller.isButtonLoading.value
-                      ? Center(child: CircularProgressIndicator())
-                      : FooterButton(
-                          title: "next_step".tr,
-                          onPress: _controller.onDynamicInputNextButtonPressed,
-                        );
-                }),
-              )
-            ],
-          ),
-        );
-      },
-    ));
+              ],
+            ),
+          );
+        },
+      ),
+    );
   }
 }

@@ -102,7 +102,7 @@ class ApiClient extends GetConnect implements GetxService {
       response = handleResponse(response);
       if (kDebugMode) {
         print("====> Query $query");
-        print("====> Header ${headers}");
+        print("====> Header $headers");
         print(
           '====> GetX Response: [${response.statusCode}] $uri\n${response.body}',
         );
@@ -210,36 +210,36 @@ class ApiClient extends GetConnect implements GetxService {
   }
 
   Response handleResponse(Response response) {
-    Response _response = response;
-    if (_response.hasError &&
-        _response.body != null &&
-        _response.body is! String) {
-      if (_response.body.toString().startsWith('{errors: [{code:')) {
-        ErrorResponse _errorResponse = ErrorResponse.fromJson(_response.body);
-        _response = Response(
-          statusCode: _response.statusCode,
-          body: _response.body,
-          statusText: _errorResponse.errors![0].message,
+    Response response0 = response;
+    if (response0.hasError &&
+        response0.body != null &&
+        response0.body is! String) {
+      if (response0.body.toString().startsWith('{errors: [{code:')) {
+        ErrorResponse errorResponse = ErrorResponse.fromJson(response0.body);
+        response0 = Response(
+          statusCode: response0.statusCode,
+          body: response0.body,
+          statusText: errorResponse.errors![0].message,
         );
-      } else if (_response.body.toString().startsWith('{message')) {
-        _response = Response(
-          statusCode: _response.statusCode,
-          body: _response.body,
-          statusText: _response.body['message'],
+      } else if (response0.body.toString().startsWith('{message')) {
+        response0 = Response(
+          statusCode: response0.statusCode,
+          body: response0.body,
+          statusText: response0.body['message'],
         );
       }
-    } else if (_response.hasError && _response.body == null) {
+    } else if (response0.hasError && response0.body == null) {
       // Get.find<InternetController>().isOnline = false;
       // Get.find<InternetController>().recheckInternet();
 
       Get.find<NetworkServiceController>().updateInternetConnection();
 
-      _response = Response(
+      response0 = Response(
         statusCode: 0,
         statusText:
             'Connection to API server failed due to internet connection',
       );
     }
-    return _response;
+    return response0;
   }
 }

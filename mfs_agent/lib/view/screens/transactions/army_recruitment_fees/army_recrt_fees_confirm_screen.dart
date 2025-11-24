@@ -14,37 +14,35 @@ import '../../../commonComponents/footer_button.dart';
 import '../../../commonComponents/transaction_common_widgets.dart';
 
 class ArmyRecrtFeesConfirmScreen extends StatefulWidget {
-  ArmyRecrtFeesConfirmScreen({Key? key}) : super(key: key);
+  const ArmyRecrtFeesConfirmScreen({super.key});
 
   @override
-  _ArmyRecrtFeesConfirmScreenState createState() =>
-      _ArmyRecrtFeesConfirmScreenState();
+  ArmyRecrtFeesConfirmScreenState createState() =>
+      ArmyRecrtFeesConfirmScreenState();
 }
 
-class _ArmyRecrtFeesConfirmScreenState
+class ArmyRecrtFeesConfirmScreenState
     extends State<ArmyRecrtFeesConfirmScreen> {
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    
+
     return SafeArea(
       child: GetBuilder<ArmyRecrtFeesController>(
-        builder: (_controller) => Scaffold(
-          appBar: CustomAppBar(
-            title: 'recruitment'.tr,
-          ),
+        builder: (controller) => Scaffold(
+          appBar: CustomAppBar(title: 'recruitment'.tr),
           body: Padding(
             padding: EdgeInsets.only(
-                left: AppLeftPadding,
-                right: AppRightPadding,
-                top: AppTopPadding),
+              left: AppLeftPadding,
+              right: AppRightPadding,
+              top: AppTopPadding,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 serviceHeaderInfo(
-                  title:
-                      _controller.selectedArmyRecrtFees.circularName ?? 'N/A',
-                  imageUrl: _controller.selectedArmyRecrtFees.logo ?? '',
+                  title: controller.selectedArmyRecrtFees.circularName ?? 'N/A',
+                  imageUrl: controller.selectedArmyRecrtFees.logo ?? '',
                 ),
                 SpaceVerticalMedium(),
                 SingleChildScrollView(
@@ -55,65 +53,78 @@ class _ArmyRecrtFeesConfirmScreenState
                       Text(
                         "billing_information".tr,
                         style: TextStyle(
-                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                            fontWeight: FontWeight.w400),
+                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                          fontWeight: FontWeight.w400,
+                        ),
                       ),
                       SpaceVerticalMedium(),
                       horizontalLine(),
                       SpaceVerticalMedium(),
                       Obx(() {
-                        if (_controller.isLoading.value)
-                          return Container(
+                        if (controller.isLoading.value) {
+                          return SizedBox(
                             height: MediaQuery.sizeOf(context).height * 0.5,
                             child: Center(child: CircularProgressIndicator()),
                           );
-                        else
-                          return Column(children: [
-                            summaryInfo(_controller.billDetails!),
-                            SpaceVerticalMedium(),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                RichText(
-                                  text: TextSpan(
-                                    children: <TextSpan>[
-                                      TextSpan(
+                        } else {
+                          return Column(
+                            children: [
+                              summaryInfo(controller.billDetails!),
+                              SpaceVerticalMedium(),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  RichText(
+                                    text: TextSpan(
+                                      children: <TextSpan>[
+                                        TextSpan(
                                           text: "${'bill_status'.tr}: ",
                                           style: TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              color: Colors.black)),
-                                      TextSpan(
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.black,
+                                          ),
+                                        ),
+                                        TextSpan(
                                           text: 'unpaid'.tr,
                                           style: TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              color: ErrorColor)),
-                                    ],
+                                            fontWeight: FontWeight.bold,
+                                            color: ErrorColor,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                                RichText(
-                                  text: TextSpan(
-                                    children: <TextSpan>[
-                                      TextSpan(
+                                  RichText(
+                                    text: TextSpan(
+                                      children: <TextSpan>[
+                                        TextSpan(
                                           text: "${'due_amount'.tr}: ",
                                           style: TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              color: Colors.black)),
-                                      TextSpan(
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.black,
+                                          ),
+                                        ),
+                                        TextSpan(
                                           text:
-                                              "৳ ${_controller.billDetails?.amountToPay ?? '0.00'}",
+                                              "৳ ${controller.billDetails?.amountToPay ?? '0.00'}",
                                           style: TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              color: ErrorColor)),
-                                    ],
+                                            fontWeight: FontWeight.bold,
+                                            color: ErrorColor,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                              ],
-                            ),
-                          ]);
+                                ],
+                              ),
+                            ],
+                          );
+                        }
                       }),
                     ],
                   ),
-                )
+                ),
               ],
             ),
           ),
@@ -121,14 +132,15 @@ class _ArmyRecrtFeesConfirmScreenState
             children: [
               Padding(
                 padding: EdgeInsets.only(
-                    bottom: SizeConfig.screenHeight! * FooterTextPadding),
+                  bottom: SizeConfig.screenHeight! * FooterTextPadding,
+                ),
                 child: Obx(() {
-                  return _controller.isButtonLoading.value
+                  return controller.isButtonLoading.value
                       ? Center(child: CircularProgressIndicator())
                       : FooterButton(
                           title: "confirm_pay".tr,
                           onPress: () async =>
-                              _controller.sufficientBalanceCheck(),
+                              controller.sufficientBalanceCheck(),
                         );
                 }),
               ),
@@ -151,24 +163,25 @@ class _ArmyRecrtFeesConfirmScreenState
             infoBlock(label: "applicant_name".tr, value: billDetails.fullName),
             infoBlock(label: "fathers_name".tr, value: billDetails.fatherName),
             infoBlock(
-                label: "application_code".tr,
-                value: billDetails.applicationCode),
+              label: "application_code".tr,
+              value: billDetails.applicationCode,
+            ),
             infoBlock(
-                label: "circular_name".tr, value: billDetails.circularName),
+              label: "circular_name".tr,
+              value: billDetails.circularName,
+            ),
             infoBlock(label: "post_name".tr, value: billDetails.postName),
             infoBlock(
-                label: "fee_amount".tr,
-                value: "৳ ${billDetails.amountToPay.toString()}"),
+              label: "fee_amount".tr,
+              value: "৳ ${billDetails.amountToPay.toString()}",
+            ),
           ],
         ),
       ),
     );
   }
 
-  Widget infoBlock({
-    required String label,
-    String? value,
-  }) {
+  Widget infoBlock({required String label, String? value}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Row(
@@ -193,10 +206,11 @@ class _ArmyRecrtFeesConfirmScreenState
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
                 Expanded(
-                    child: Text(
-                  value ?? 'N/A',
-                  style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                ))
+                  child: Text(
+                    value ?? 'N/A',
+                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+                  ),
+                ),
               ],
             ),
           ),

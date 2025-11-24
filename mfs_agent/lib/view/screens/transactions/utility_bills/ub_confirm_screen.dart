@@ -15,7 +15,7 @@ import 'package:get/get.dart';
 ///
 /// If the user confirms, then it goes to the submit screen.
 class UbConfirmScreen extends StatelessWidget with UbDetailsWidgetMixin {
-  UbConfirmScreen({Key? key}) : super(key: key);
+  UbConfirmScreen({super.key});
 
   final UtilityBillController _controller = UtilityBillController.instance;
   final UtilityBillService _utilityBillService = UtilityBillService();
@@ -25,69 +25,77 @@ class UbConfirmScreen extends StatelessWidget with UbDetailsWidgetMixin {
     SizeConfig().init(context);
 
     return SafeArea(
-        child: Scaffold(
-            appBar: CustomAppBar(title: _controller.utilityBill.appBarTitle),
-            body: Padding(
-              padding: EdgeInsets.only(
-                  left: AppLeftPadding,
-                  right: AppRightPadding,
-                  top: AppTopPadding),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  getHeaderInfo(
-                      title: _controller.selectedUtilityCompany.billerName,
-                      imageUrl: _controller.selectedUtilityCompany.logo),
-                  SpaceVerticalMedium(),
-                  SingleChildScrollView(
-                    physics: BouncingScrollPhysics(),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          _controller.utilityBill.infoTitle,
-                          style: RichTextNormaStyle,
-                        ),
-                        SpaceVerticalMedium(),
-                        horizontalLine(),
-                        SpaceVerticalMedium(),
-                        Obx(() {
-                          if (_controller.isLoading.value)
-                            return Container(
-                              height: MediaQuery.of(context).size.height * 0.5,
-                              child: Center(child: CircularProgressIndicator()),
-                            );
-
-                          return getUtilityBillInfo(
-                              _controller.utilityBillSummary!);
-                        }),
-                      ],
-                    ),
-                  )
-                ],
+      child: Scaffold(
+        appBar: CustomAppBar(title: _controller.utilityBill.appBarTitle),
+        body: Padding(
+          padding: EdgeInsets.only(
+            left: AppLeftPadding,
+            right: AppRightPadding,
+            top: AppTopPadding,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              getHeaderInfo(
+                title: _controller.selectedUtilityCompany.billerName,
+                imageUrl: _controller.selectedUtilityCompany.logo,
               ),
-            ),
-            bottomNavigationBar: BottomWidget(
-              children: [
-                Padding(
-                  padding: EdgeInsets.only(
-                      bottom: SizeConfig.screenHeight! * FooterTextPadding),
-                  child: Obx(() {
-                    return _controller.isButtonLoading.value
-                        ? Center(child: CircularProgressIndicator())
-                        : FooterButton(
-                            title: _controller.utilityBill
-                                .confirmScreenFooterButtonText(
-                                    shouldGoToInputAmountsScreen: _controller
-                                        .selectedUtilityCompany.customAmt),
-                            onPress: _controller.isButtonLoading.value
-                                ? null
-                                : () => _utilityBillService
-                                    .onUbInfoNextButtonPressed(_controller),
-                          );
-                  }),
+              SpaceVerticalMedium(),
+              SingleChildScrollView(
+                physics: BouncingScrollPhysics(),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _controller.utilityBill.infoTitle,
+                      style: RichTextNormaStyle,
+                    ),
+                    SpaceVerticalMedium(),
+                    horizontalLine(),
+                    SpaceVerticalMedium(),
+                    Obx(() {
+                      if (_controller.isLoading.value) {
+                        return SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.5,
+                          child: Center(child: CircularProgressIndicator()),
+                        );
+                      }
+
+                      return getUtilityBillInfo(
+                        _controller.utilityBillSummary!,
+                      );
+                    }),
+                  ],
                 ),
-              ],
-            )));
+              ),
+            ],
+          ),
+        ),
+        bottomNavigationBar: BottomWidget(
+          children: [
+            Padding(
+              padding: EdgeInsets.only(
+                bottom: SizeConfig.screenHeight! * FooterTextPadding,
+              ),
+              child: Obx(() {
+                return _controller.isButtonLoading.value
+                    ? Center(child: CircularProgressIndicator())
+                    : FooterButton(
+                        title: _controller.utilityBill
+                            .confirmScreenFooterButtonText(
+                              shouldGoToInputAmountsScreen:
+                                  _controller.selectedUtilityCompany.customAmt,
+                            ),
+                        onPress: _controller.isButtonLoading.value
+                            ? null
+                            : () => _utilityBillService
+                                  .onUbInfoNextButtonPressed(_controller),
+                      );
+              }),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

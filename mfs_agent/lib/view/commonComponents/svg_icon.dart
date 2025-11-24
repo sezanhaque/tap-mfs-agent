@@ -10,13 +10,13 @@ class SvgIcon extends StatelessWidget {
   final Function? onPress;
 
   const SvgIcon({
-    Key? key,
+    super.key,
     required this.iconpath,
     this.height = SvgIconHeight,
     this.width = SvgIconWidth,
     this.color = Colors.white,
-    this.onPress = null,
-  }) : super(key: key);
+    this.onPress,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +24,7 @@ class SvgIcon extends StatelessWidget {
       onTap: onPress as void Function()?,
       child: SvgPicture.asset(
         iconpath,
-        color: color,
+        colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
         height: height,
         width: width,
         allowDrawingOutsideViewBox: true,

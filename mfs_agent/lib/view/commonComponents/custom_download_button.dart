@@ -10,32 +10,25 @@ class CustomDownloadButton extends StatelessWidget {
   final VoidCallback onPressed;
 
   const CustomDownloadButton({
-    Key? key,
+    super.key,
     required this.text,
     required this.onPressed,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
-        padding:
-            EdgeInsets.symmetric(horizontal: 6, vertical: 6), backgroundColor: PrimaryColor,
-        textStyle: TextStyle(
-          color: Theme.of(context).primaryColor,
-        ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadiusExtraSmall,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+        backgroundColor: PrimaryColor,
+        textStyle: TextStyle(color: Theme.of(context).primaryColor),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadiusExtraSmall),
         minimumSize: Size(0, 0), // Override default minimum size constraints
         tapTargetSize:
             MaterialTapTargetSize.shrinkWrap, // Shrink button to content size
       ),
-      child: Text(
-        text,
-        style: TextStyle(fontSize: 8),
-      ),
+      child: Text(text, style: TextStyle(fontSize: 8)),
     );
   }
 }

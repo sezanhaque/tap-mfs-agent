@@ -9,6 +9,7 @@ import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
 class RechargeTileWidget extends StatelessWidget {
   const RechargeTileWidget({
+    super.key,
     required TokenHistoryController controller,
     required this.tokenRechargeModel,
   }) : _controller = controller;
@@ -18,25 +19,15 @@ class RechargeTileWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final _subTitleText = "sequence".tr +
-        ": " +
-        tokenRechargeModel.sequence! +
-        " | " +
-        "amount".tr +
-        ": " +
-        tokenRechargeModel.vendingAmount! +
-        " " +
-        "bdt".tr;
-        
+    final subTitleText =
+        "${"sequence".tr}: ${tokenRechargeModel.sequence!} | ${"amount".tr}: ${tokenRechargeModel.vendingAmount!} ${"bdt".tr}";
+
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(5),
-        border: Border.all(
-          color: Colors.grey.withOpacity(0.2),
-          width: 1,
-        ),
+        border: Border.all(color: Colors.grey.withValues(alpha: .2), width: 1),
       ),
       child: ListTile(
         leading: CachedNetworkImage(
@@ -51,14 +42,15 @@ class RechargeTileWidget extends StatelessWidget {
         title: Text(
           tokenRechargeModel.token ?? "",
           style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_DEFAULT,
-              fontWeight: FontWeight.bold),
+            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              _subTitleText,
+              subTitleText,
               style: TextStyle(
                 fontSize: Dimensions.FONT_SIZE_SMALL,
                 color: Colors.grey[500],
@@ -66,8 +58,9 @@ class RechargeTileWidget extends StatelessWidget {
             ),
             Text(
               DateTimeUtil.formatDateToString(
-                  date: tokenRechargeModel.requestTime!,
-                  format: DateTimeUtil.DATE_TIME_FORMAT_3),
+                date: tokenRechargeModel.requestTime!,
+                format: DateTimeUtil.DATE_TIME_FORMAT_3,
+              ),
               style: TextStyle(
                 fontSize: Dimensions.FONT_SIZE_SMALL,
                 color: Colors.grey[500],
@@ -80,9 +73,7 @@ class RechargeTileWidget extends StatelessWidget {
           color: Colors.grey[500],
           size: Dimensions.FONT_SIZE_EXTRA_LARGE,
         ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(5),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
         style: ListTileStyle.list,
         contentPadding: EdgeInsets.all(10),
         visualDensity: VisualDensity.compact,

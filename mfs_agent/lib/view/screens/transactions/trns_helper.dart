@@ -24,34 +24,40 @@ enum TrnsType {
   WZPDCE,
   BPDBPR,
   DPDCPrePaid,
-  KGDCL
+  KGDCL,
 }
 
 enum BillUserType { Self, Other }
-String? getTrnsAppBarTitle(
-    {required int? transactionType, String? overWriteTitle = ''}) {
+
+String? getTrnsAppBarTitle({
+  required int? transactionType,
+  String? overWriteTitle = '',
+}) {
   // if (overWriteTitle != '') return overWriteTitle;
-  if (transactionType == TrnsType.NIDFees.index)
+  if (transactionType == TrnsType.NIDFees.index) {
     return "nid_fees".tr;
-  else if (transactionType == TrnsType.CashIn.index)
+  } else if (transactionType == TrnsType.CashIn.index) {
     return "cash_in".tr;
-  else if (transactionType == TrnsType.Institution.index)
+  } else if (transactionType == TrnsType.Institution.index) {
     return "institution_bill".tr;
-  else if (transactionType == TrnsType.Insurance.index)
+  } else if (transactionType == TrnsType.Insurance.index) {
     return "insurance_payment".tr;
-  else if (transactionType == TrnsType.B2BREFUND.index)
+  } else if (transactionType == TrnsType.B2BREFUND.index) {
     return "refund".tr;
-  else if (transactionType == TrnsType.REBPrepaid.index)
+  } else if (transactionType == TrnsType.REBPrepaid.index) {
     return "REBPrepaid".tr;
-  else if (transactionType == TrnsType.MerchantPayment.index)
+  } else if (transactionType == TrnsType.MerchantPayment.index) {
     return "b2b_collection".tr;
+  }
   return overWriteTitle;
 }
 
 String getTrnsFeeType(int transactionType) {
-  if (transactionType == TrnsType.NIDFees.index)
+  if (transactionType == TrnsType.NIDFees.index) {
     return "NID";
-  else if (transactionType == TrnsType.CashIn.index) return "DP";
+  } else if (transactionType == TrnsType.CashIn.index) {
+    return "DP";
+  }
   return "";
 }
 
@@ -59,6 +65,6 @@ enum ResponseType { success, info, error }
 
 extension ParseToString on ResponseType {
   String get() {
-    return this.toString().split('.').last;
+    return toString().split('.').last;
   }
 }

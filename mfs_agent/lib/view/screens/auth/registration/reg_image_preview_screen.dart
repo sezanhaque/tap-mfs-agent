@@ -13,14 +13,21 @@ import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class RegistrationImagePreviewScreen extends StatelessWidget {
+class RegistrationImagePreviewScreen extends StatefulWidget {
   final String? imageType;
-  String? pageTitle;
-  late String imagePath;
 
-  RegistrationImagePreviewScreen({
-    required this.imageType,
-  });
+  const RegistrationImagePreviewScreen({super.key, required this.imageType});
+
+  @override
+  RegistrationImagePreviewScreenState createState() =>
+      RegistrationImagePreviewScreenState();
+}
+
+class RegistrationImagePreviewScreenState
+    extends State<RegistrationImagePreviewScreen> {
+  late String pageTitle;
+  late String imagePath;
+  String? get imageType => widget.imageType;
 
   @override
   Widget build(BuildContext context) {
@@ -50,20 +57,23 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                     children: [
                       Padding(
                         padding: EdgeInsets.only(
-                            bottom:
-                                SizeConfig.screenHeight! * FooterTextPadding),
+                          bottom: SizeConfig.screenHeight! * FooterTextPadding,
+                        ),
                         child: FooterButton(
                           title: 'use_this_photo'.tr,
                           onPress: () async {
                             if (AppConstants.REG_IMAGE_TYPE_NID_FRONT ==
                                 imageType) {
-                              Get.toNamed(RouteHelper.getRegNidCameraRoute(
-                                  AppConstants.REG_IMAGE_TYPE_NID_BACK));
+                              Get.toNamed(
+                                RouteHelper.getRegNidCameraRoute(
+                                  AppConstants.REG_IMAGE_TYPE_NID_BACK,
+                                ),
+                              );
                             } else if (AppConstants.REG_IMAGE_TYPE_NID_BACK ==
                                 imageType) {
-                              bool _isSuccess =
-                                  await regController.uploadNidPhotos();
-                              if (_isSuccess) {
+                              bool isSuccess = await regController
+                                  .uploadNidPhotos();
+                              if (isSuccess) {
                                 Get.toNamed(
                                   RouteHelper.getRegSuccessScreenRoute(
                                     'reg_second_step_success_msg'.tr,
@@ -72,7 +82,7 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                                     "",
                                   ),
                                 );
-                              } else
+                              } else {
                                 Get.toNamed(
                                   RouteHelper.getTechnicalErrorRoute(
                                     'reg_second_step_failed_msg'.tr,
@@ -80,6 +90,7 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                                     AppConstants.FROM_REG_SECOND_STEP,
                                   ),
                                 );
+                              }
                             } else if (AppConstants.REG_IMAGE_TYPE_SELFIE ==
                                 imageType) {
                               Get.toNamed(
@@ -94,8 +105,8 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                       ),
                       Padding(
                         padding: EdgeInsets.only(
-                            bottom:
-                                SizeConfig.screenHeight! * FooterTextPadding),
+                          bottom: SizeConfig.screenHeight! * FooterTextPadding,
+                        ),
                         child: FooterButton(
                           textColor: PrimaryColor,
                           color: Colors.black,
@@ -103,15 +114,14 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                           title: 'take_a_new_one'.tr,
                           onPress: () {
                             Get.offNamed(
-                                RouteHelper.getRegNidCameraRoute(imageType));
+                              RouteHelper.getRegNidCameraRoute(imageType),
+                            );
                           },
                         ),
                       ),
                     ],
                   )
-                : SizedBox(
-                    height: 30,
-                  ),
+                : SizedBox(height: 30),
             body: PopScope(
               onPopInvokedWithResult: (didPop, result) => () async {
                 if (didPop) {
@@ -121,86 +131,80 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
               },
               child: !regController.isLoading
                   ? SingleChildScrollView(
-                      child: Container(
-                        child: Padding(
-                          padding: EdgeInsets.only(
-                            left: AppLeftPadding,
-                            right: AppRightPadding,
-                            top: 20,
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  CustomIconButton(
-                                    icon: Icons.arrow_back,
-                                    color: Colors.white,
-                                    onPressed: () {
-                                      onBackPressed();
-                                    },
-                                  ),
-                                ],
-                              ),
-                              SizedBox(
-                                height: 20,
-                              ),
-                              TitleText(
-                                text: pageTitle,
-                                fontSize: 22,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.white,
-                              ),
-                              SizedBox(
-                                height: 20,
-                              ),
-                              Container(
-                                height: AppConstants.REG_IMAGE_TYPE_SELFIE ==
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                          left: AppLeftPadding,
+                          right: AppRightPadding,
+                          top: 20,
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                CustomIconButton(
+                                  icon: Icons.arrow_back,
+                                  color: Colors.white,
+                                  onPressed: () {
+                                    onBackPressed();
+                                  },
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 20),
+                            TitleText(
+                              text: pageTitle,
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                            SizedBox(height: 20),
+                            Container(
+                              height:
+                                  AppConstants.REG_IMAGE_TYPE_SELFIE ==
+                                      imageType
+                                  ? SizeConfig.screenWidth! - 160
+                                  : AppConstants.REG_IMAGE_TYPE_SHOP ==
                                         imageType
-                                    ? SizeConfig.screenWidth! - 160
-                                    : AppConstants.REG_IMAGE_TYPE_SHOP ==
-                                            imageType
-                                        ? (SizeConfig.screenWidth! - 100) * .75
-                                        : (SizeConfig.screenWidth! - 100) * .70,
-                                width: AppConstants.REG_IMAGE_TYPE_SELFIE ==
-                                        imageType
-                                    ? SizeConfig.screenWidth! - 160
-                                    : SizeConfig.screenWidth! - 100,
-                                decoration: BoxDecoration(
-                                  border: Border.all(color: Colors.white),
-                                  //color: Colors.red,
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(10)),
-                                  image: DecorationImage(
-                                    image: FileImage(File(imagePath)),
-                                    fit: BoxFit.fitHeight,
-                                  ),
+                                  ? (SizeConfig.screenWidth! - 100) * .75
+                                  : (SizeConfig.screenWidth! - 100) * .70,
+                              width:
+                                  AppConstants.REG_IMAGE_TYPE_SELFIE ==
+                                      imageType
+                                  ? SizeConfig.screenWidth! - 160
+                                  : SizeConfig.screenWidth! - 100,
+                              decoration: BoxDecoration(
+                                border: Border.all(color: Colors.white),
+                                //color: Colors.red,
+                                borderRadius: BorderRadius.all(
+                                  Radius.circular(10),
+                                ),
+                                image: DecorationImage(
+                                  image: FileImage(File(imagePath)),
+                                  fit: BoxFit.fitHeight,
                                 ),
                               ),
-                              SizedBox(
-                                height: 20,
-                              ),
-                              TitleText(
-                                text: 'is_this_perfect'.tr,
-                                fontSize: 22,
-                                textAlign: TextAlign.center,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.white,
-                              ),
-                              SizedBox(height: 20),
-                              TitleText(
-                                text: 'is_this_perfect_msg'.tr,
-                                fontSize: 14,
-                                textAlign: TextAlign.center,
-                                fontWeight: FontWeight.normal,
-                                color: Colors.white,
-                              ),
-                            ],
-                          ),
+                            ),
+                            SizedBox(height: 20),
+                            TitleText(
+                              text: 'is_this_perfect'.tr,
+                              fontSize: 22,
+                              textAlign: TextAlign.center,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                            SizedBox(height: 20),
+                            TitleText(
+                              text: 'is_this_perfect_msg'.tr,
+                              fontSize: 14,
+                              textAlign: TextAlign.center,
+                              fontWeight: FontWeight.normal,
+                              color: Colors.white,
+                            ),
+                          ],
                         ),
                       ),
                     )
@@ -209,21 +213,17 @@ class RegistrationImagePreviewScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
+                          SizedBox(height: 100),
                           SizedBox(
-                            height: 100,
-                          ),
-                          SizedBox(
+                            width: 200,
+                            height: 200,
                             child: CircularProgressIndicator(
                               strokeWidth: 8,
                               color: PrimaryColor,
                               value: null,
                             ),
-                            width: 200,
-                            height: 200,
                           ),
-                          SizedBox(
-                            height: 100,
-                          ),
+                          SizedBox(height: 100),
                           Text(
                             "agent_nid_being_verified".tr,
                             style: TextStyle(

@@ -83,25 +83,33 @@ class OtpController extends GetxController {
   ///
   /// It also sets the otpListener to the onMessageReceived method.
   Future<void> initSmsListeners() async {
-    _smsConsentService = SmsConsentService(smsListener: (String code) {
-      otpTextController.text = code;
-      userStatusController.otp.value = code;
-    }, onSmsConsentDenied: () {
-      showMessageDialog(
+    _smsConsentService = SmsConsentService(
+      smsListener: (String code) {
+        otpTextController.text = code;
+        userStatusController.otp.value = code;
+      },
+      onSmsConsentDenied: () {
+        showMessageDialog(
           isError: true,
-          bodyContent:
-              Text('give_otp_read_permission'.tr, textAlign: TextAlign.center),
+          bodyContent: Text(
+            'give_otp_read_permission'.tr,
+            textAlign: TextAlign.center,
+          ),
           footerContent: Text(
             'okay'.tr,
             style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+              fontSize: Dimensions.FONT_SIZE_LARGE,
+              color: BtnTextColor,
+            ),
           ),
           footerBgColor: ErrorColor,
           footerWidgetOnTap: () {
             Get.back();
             Get.back();
-          });
-    });
+          },
+        );
+      },
+    );
 
     // Register the phone numbers to receive the otp messages.
     registerOtpReceiverNumbers();
@@ -188,82 +196,76 @@ class OtpController extends GetxController {
   /// So, parameter disableOtpAutoread will be "1" means this disableOtpAutoread will be true, and the otp input fields will be enabled.
   bool checkFieldsDisabled() {
     bool disableOtpAutoread = false;
-    if (Get.parameters.containsKey('disableOtpAutoread'))
+    if (Get.parameters.containsKey('disableOtpAutoread')) {
       disableOtpAutoread = Get.parameters['disableOtpAutoread'] == '1';
+    }
     return disableOtpAutoread;
   }
 
   /// This method is used to show the otp expired dialog.
   void showOtpExpiredDialog() {
     Get.dialog(
-        PopScope(
-          onPopInvokedWithResult: (didPop, result) => () async {
-            if (didPop) {
-              Get.back();
-              return;
-            }
-          },
-          child: AppDialog(
-            // onClose: () {
-            //   Get.back();
-            // },
-            isDismissible: false,
-            padding: EdgeInsets.only(top: 10),
-            child: Container(
-              child: Container(
-                constraints: BoxConstraints(
-                  minHeight: 100,
-                  minWidth: double.infinity,
+      PopScope(
+        onPopInvokedWithResult: (didPop, result) => () async {
+          if (didPop) {
+            Get.back();
+            return;
+          }
+        },
+        child: AppDialog(
+          // onClose: () {
+          //   Get.back();
+          // },
+          isDismissible: false,
+          padding: EdgeInsets.only(top: 10),
+          child: Container(
+            constraints: BoxConstraints(
+              minHeight: 100,
+              minWidth: double.infinity,
+            ),
+            child: Column(
+              children: [
+                SvgPicture.asset(
+                  ImageConstants.TRNS_ALERT,
+                  height: 125,
+                  fit: BoxFit.fitHeight,
                 ),
-                child: Container(
-                    // color: Colors.red,
-                    child: Column(
-                  children: [
-                    Container(
-                        // color: Colors.pink,
-                        child: SvgPicture.asset(
-                      ImageConstants.TRNS_ALERT,
-                      height: 125,
-                      fit: BoxFit.fitHeight,
-                    )),
-                    SpaceVerticalMedium(),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                SpaceVerticalMedium(),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Text("otp_expired".tr, textAlign: TextAlign.center),
+                ),
+                SpaceVerticalMedium(),
+                GestureDetector(
+                  onTap: () {
+                    Get.back();
+                    otpTextController.clear();
+                    Get.offAllNamed(
+                      RouteHelper.getUserMobileNumberInputRoute(),
+                    );
+                  },
+                  child: CardWrap(
+                    cardWidth: double.maxFinite,
+                    cardHeight: 51,
+                    color: ErrorColor,
+                    child: Center(
                       child: Text(
-                        "otp_expired".tr,
+                        "try_again".tr,
                         textAlign: TextAlign.center,
-                      ),
-                    ),
-                    SpaceVerticalMedium(),
-                    GestureDetector(
-                      onTap: () {
-                        Get.back();
-                        otpTextController.clear();
-                        Get.offAllNamed(
-                            RouteHelper.getUserMobileNumberInputRoute());
-                      },
-                      child: CardWrap(
-                        cardWidth: double.maxFinite,
-                        cardHeight: 51,
-                        color: ErrorColor,
-                        child: Container(
-                          child: Center(
-                              child: Text(
-                            "try_again".tr,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                                fontSize: Dimensions.FONT_SIZE_LARGE,
-                                color: BtnTextColor),
-                          )),
+                        style: TextStyle(
+                          fontSize: Dimensions.FONT_SIZE_LARGE,
+                          color: BtnTextColor,
                         ),
                       ),
-                    )
-                  ],
-                )),
-              ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
-        barrierDismissible: false);
+      ),
+      barrierDismissible: false,
+    );
   }
 }

@@ -6,7 +6,6 @@ import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/dynamic_response_payload.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
 import 'package:agentapp/services/receipt_service.dart';
-import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/date_time_util.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
@@ -22,14 +21,12 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
-import '../../../helper/app_utlis.dart';
-
 class TrnsSubmitScreen extends StatelessWidget {
-  TextEditingController pinCodeController = new TextEditingController(text: "");
-  FeesAndChargesModel feesAndCharges = new FeesAndChargesModel();
+  TextEditingController pinCodeController = TextEditingController(text: "");
+  FeesAndChargesModel feesAndCharges = FeesAndChargesModel();
 
   String? successMessage = '';
-  Widget getTransactionSummary(controller, [payload]) {
+  Widget getTransactionSummary(TrnsController controller, [payload]) {
     if ((int.parse(Get.parameters['trnsType']!) == TrnsType.NIDFees.index)) {
       return getNidTransactionSummary(controller);
     } else if ((int.parse(Get.parameters['trnsType']!) ==
@@ -91,7 +88,7 @@ class TrnsSubmitScreen extends StatelessWidget {
 
   List<Widget> getTransactionAmountInfoCells({
     TrnsController? controller,
-    payload = null,
+    payload,
   }) {
     if ((int.parse(Get.parameters['trnsType']!) == TrnsType.NIDFees.index)) {
       return getTransactionInfoCells(controller, payload);
@@ -148,8 +145,9 @@ class TrnsSubmitScreen extends StatelessWidget {
     } else if ((int.parse(Get.parameters['trnsType']!) ==
         TrnsType.BPDBPR.index)) {
       return getBPDBPRTransactionInfoCells(controller!, payload);
-    } else
+    } else {
       return [SizedBox.shrink()];
+    }
   }
 
   List<Widget> getTransactionInfoCells(TrnsController? controller, payload) {
@@ -208,8 +206,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           padding: const EdgeInsets.all(15.0),
           child: Center(
             child: Text(
-              "new_balance".tr +
-                  " ৳ ${feesAndCharges.NewBalance!.toStringAsFixed(2)}",
+              "${"new_balance".tr} ৳ ${feesAndCharges.NewBalance!.toStringAsFixed(2)}",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
             ),
@@ -263,7 +260,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           padding: const EdgeInsets.all(15.0),
           child: Center(
             child: Text(
-              "new_balance".tr + " ৳ 10,000",
+              "${"new_balance".tr} ৳ 10,000",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
             ),
@@ -337,8 +334,7 @@ class TrnsSubmitScreen extends StatelessWidget {
             child: Text(
               // "new_balance".tr +
               //     " ৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}",
-              "new_balance".tr +
-                  " ৳ ${(controller.walletBalance - controller.feesAndCommissionModel!.totalAmount).toStringAsFixed(2)}",
+              "${"new_balance".tr} ৳ ${(controller.walletBalance - controller.feesAndCommissionModel!.totalAmount).toStringAsFixed(2)}",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
             ),
@@ -408,8 +404,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           padding: const EdgeInsets.all(15.0),
           child: Center(
             child: Text(
-              "new_balance".tr +
-                  " ৳ ${(controller.walletBalance - controller.feesAndCommissionModel!.totalAmount).toStringAsFixed(2)}",
+              "${"new_balance".tr} ৳ ${(controller.walletBalance - controller.feesAndCommissionModel!.totalAmount).toStringAsFixed(2)}",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
             ),
@@ -479,8 +474,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           padding: const EdgeInsets.all(15.0),
           child: Center(
             child: Text(
-              "new_balance".tr +
-                  " ৳ ${(controller.walletBalance - controller.feesAndCommissionModel!.totalAmount).toStringAsFixed(2)}",
+              "${"new_balance".tr} ৳ ${(controller.walletBalance - controller.feesAndCommissionModel!.totalAmount).toStringAsFixed(2)}",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
             ),
@@ -550,8 +544,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           padding: const EdgeInsets.all(15.0),
           child: Center(
             child: Text(
-              "new_balance".tr +
-                  " ৳ ${(controller.walletBalance - controller.feesAndCommissionModel!.totalAmount).toStringAsFixed(2)}",
+              "${"new_balance".tr} ৳ ${(controller.walletBalance - controller.feesAndCommissionModel!.totalAmount).toStringAsFixed(2)}",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
             ),
@@ -586,7 +579,7 @@ class TrnsSubmitScreen extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        "To: " + controller.recipientPhoneNumberController.text,
+        "To: ${controller.recipientPhoneNumberController.text}",
         style: TextStyle(
           fontSize: Dimensions.FONT_SIZE_SMALL,
           color: PrimaryColor,
@@ -608,22 +601,21 @@ class TrnsSubmitScreen extends StatelessWidget {
         ),
       ),
       Text(
-        "Student ID: " + controller.recipientPhoneNumberController.text,
+        "Student ID: ${controller.recipientPhoneNumberController.text}",
         style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
       ),
       if (controller.selectedCompany!.flow == 2) ...[
         Text(
-          'bill_month'.tr +
-              ' : ${controller.billMonths[controller.institutionBillMonth]}',
+          '${'bill_month'.tr} : ${controller.billMonths[controller.institutionBillMonth]}',
           style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
         ),
       ] else ...[
         Text(
-          'short_name'.tr + ' : ${controller.recipientShortName.text}',
+          '${'short_name'.tr} : ${controller.recipientShortName.text}',
           style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
         ),
         Text(
-          'number_of_months'.tr + ' : ${controller.noOfMonths.toString()}',
+          '${'number_of_months'.tr} : ${controller.noOfMonths.toString()}',
           style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
         ),
       ],
@@ -638,7 +630,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            item.label! + ": ",
+            "${item.label!}: ",
             style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
           ),
           Text(
@@ -795,7 +787,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           padding: const EdgeInsets.all(15.0),
           child: Center(
             child: Text(
-              "new_balance".tr + " ৳ $newBalance",
+              "${"new_balance".tr} ৳ $newBalance",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
             ),
@@ -818,20 +810,17 @@ class TrnsSubmitScreen extends StatelessWidget {
         ),
       ),
       Text(
-        "Company Name: " + controller.selectedCompany!.description!,
+        "Company Name: ${controller.selectedCompany!.description!}",
         style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
       ),
       Text(
-        "Policy Number: " + controller.policyNumberController.text,
+        "Policy Number: ${controller.policyNumberController.text}",
         style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
       ),
     ],
   );
 
   Widget getDPDCPostPaidSummary(TrnsController controller, payload) {
-    String billingDate =
-        "${AppConstants.Months[int.parse(controller.billingMonthController.text.substring(4, 6)) - 1]} ${controller.billingMonthController.text.substring(0, 4)}";
-
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -851,12 +840,11 @@ class TrnsSubmitScreen extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  "customer_number".tr +
-                      ": ${controller.customerNumberController.text ?? ""}",
+                  "${"customer_number".tr}: ${controller.customerNumberController.text}",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
                 Text(
-                  "customer_name".tr + ": ${controller.customerName ?? ""}",
+                  "${"customer_name".tr}: ${controller.customerName ?? ""}",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
               ],
@@ -901,8 +889,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  "customer_no".tr +
-                      ": ${controller.customerNumberController.text ?? ""}",
+                  "${"customer_no".tr}: ${controller.customerNumberController.text}",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
               ],
@@ -945,7 +932,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         //   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
         // ),
         Text(
-          "bill_number".tr + ": ${controller.customerNumberController.text}",
+          "${"bill_number".tr}: ${controller.customerNumberController.text}",
           style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
         ),
       ],
@@ -967,7 +954,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
         ),
         Text(
-          "account_number".tr + ": ${controller.customerNumberController.text}",
+          "${"account_number".tr}: ${controller.customerNumberController.text}",
           style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
         ),
       ],
@@ -988,15 +975,14 @@ class TrnsSubmitScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "to".tr + ": " + "NESCO_Prepaid".tr,
+                  "${"to".tr}: ${"NESCO_Prepaid".tr}",
                   style: TextStyle(
                     fontSize: Dimensions.FONT_SIZE_SMALL,
                     color: PrimaryColor,
                   ),
                 ),
                 Text(
-                  "meter_no".tr +
-                      ": ${controller.customerNumberController.text ?? ""}",
+                  "${"meter_no".tr}: ${controller.customerNumberController.text}",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
               ],
@@ -1042,15 +1028,14 @@ class TrnsSubmitScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "to".tr + ": " + "NESCO_Postpaid".tr,
+                  "${"to".tr}: ${"NESCO_Postpaid".tr}",
                   style: TextStyle(
                     fontSize: Dimensions.FONT_SIZE_SMALL,
                     color: PrimaryColor,
                   ),
                 ),
                 Text(
-                  "meter_no".tr +
-                      ": ${controller.customerNumberController.text ?? ""}",
+                  "${"meter_no".tr}: ${controller.customerNumberController.text}",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
               ],
@@ -1118,15 +1103,14 @@ class TrnsSubmitScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "to".tr + ": " + "REBPrepaid".tr,
+                  "${"to".tr}: ${"REBPrepaid".tr}",
                   style: TextStyle(
                     fontSize: Dimensions.FONT_SIZE_DEFAULT,
                     color: PrimaryColor,
                   ),
                 ),
                 Text(
-                  "meter_no".tr +
-                      ": ${controller.customerNumberController.text}",
+                  "${"meter_no".tr}: ${controller.customerNumberController.text}",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
                 ),
               ],
@@ -1168,15 +1152,14 @@ class TrnsSubmitScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "to".tr + ": " + "REBPostpaid".tr,
+                  "${"to".tr}: ${"REBPostpaid".tr}",
                   style: TextStyle(
                     fontSize: Dimensions.FONT_SIZE_DEFAULT,
                     color: PrimaryColor,
                   ),
                 ),
                 Text(
-                  "sms_account_number".tr +
-                      ": ${controller.customerNumberController.text}",
+                  "${"sms_account_number".tr}: ${controller.customerNumberController.text}",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
                 ),
               ],
@@ -1216,13 +1199,7 @@ class TrnsSubmitScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "to".tr +
-                      ": " +
-                      /// Get the Trns Type parameter from route and match with the the TrnsType enum
-                      /// Ex: if the route contains 'WASADE' then the TrnsType will be 'Trnstype.WASADE'
-                      /// Then we split the string and get the last word which is 'WASADE'
-                      '${TrnsType.values[int.parse(Get.parameters["trnsType"]!)].toString().split('.').last}'
-                          .tr,
+                  "${"to".tr}: ${TrnsType.values[int.parse(Get.parameters["trnsType"]!)].toString().split('.').last.tr}",
                   style: TextStyle(
                     fontSize: Dimensions.FONT_SIZE_DEFAULT,
                     color: PrimaryColor,
@@ -1231,7 +1208,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                 if (int.parse(Get.parameters['trnsType']!) ==
                     TrnsType.BAKHRE.index) ...[
                   Text(
-                    '${"customer_online_code".tr + ": " + controller.customerNumberController.text}',
+                    "${"customer_online_code".tr}: ${controller.customerNumberController.text}",
                     style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
                   ),
                 ] else if ((int.parse(Get.parameters['trnsType']!) ==
@@ -1243,12 +1220,12 @@ class TrnsSubmitScreen extends StatelessWidget {
                     (int.parse(Get.parameters['trnsType']!) ==
                         TrnsType.PASGE.index)) ...[
                   Text(
-                    '${"account_number".tr + ": " + controller.customerNumberController.text}',
+                    "${"account_number".tr}: ${controller.customerNumberController.text}",
                     style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
                   ),
                 ] else ...[
                   Text(
-                    '${"bill_number".tr + ": " + controller.customerNumberController.text}',
+                    "${"bill_number".tr}: ${controller.customerNumberController.text}",
                     style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
                   ),
                 ],
@@ -1281,7 +1258,7 @@ class TrnsSubmitScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "To: " + controller.merchantNameController.text,
+            "To: ${controller.merchantNameController.text}",
             style: TextStyle(
               fontSize: Dimensions.FONT_SIZE_DEFAULT,
               color: PrimaryColor,
@@ -1310,8 +1287,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  "meter_no".tr +
-                      ": ${controller.customerNumberController.text ?? ""}",
+                  "${"meter_no".tr}: ${controller.customerNumberController.text}",
                   style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
                 ),
               ],
@@ -1364,7 +1340,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                   child: Center(child: CircularProgressIndicator()),
                 ),
                 SpaceVerticalMedium(),
-                Text("${'$message'.tr}"),
+                Text(message.tr),
                 SpaceVerticalMedium(),
               ],
             )),
@@ -1380,18 +1356,21 @@ class TrnsSubmitScreen extends StatelessWidget {
     successMessage = '';
     if (payload.containsKey('message')) successMessage = payload['message'];
 
-    if (Get.parameters['trnsType'] == TrnsType.CashIn.index.toString())
-      descText = '${'transferred_successfully'.tr}';
-    else if (Get.parameters['trnsType'] == TrnsType.Insurance.index.toString())
+    if (Get.parameters['trnsType'] == TrnsType.CashIn.index.toString()) {
+      descText = 'transferred_successfully'.tr;
+    } else if (Get.parameters['trnsType'] ==
+        TrnsType.Insurance.index.toString()) {
       descText = "${'insurance'.tr} ${'payment_collected_successfully'.tr}";
-    else if (Get.parameters['trnsType'] == TrnsType.NIDFees.index.toString())
+    } else if (Get.parameters['trnsType'] ==
+        TrnsType.NIDFees.index.toString()) {
       descText = "nid_bill_collected_successfully".tr;
-    else if (Get.parameters['trnsType'] == TrnsType.B2BREFUND.index.toString())
-      descText = '${'refunded_successfully'.tr}';
-    else if (Get.parameters['trnsType'] ==
-        TrnsType.Institution.index.toString())
+    } else if (Get.parameters['trnsType'] ==
+        TrnsType.B2BREFUND.index.toString()) {
+      descText = 'refunded_successfully'.tr;
+    } else if (Get.parameters['trnsType'] ==
+        TrnsType.Institution.index.toString()) {
       descText = 'tuition_paid_successfully'.tr;
-    else if ((Get.parameters['trnsType'] ==
+    } else if ((Get.parameters['trnsType'] ==
             TrnsType.DPDCPostPaid.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.DPDCPrePaid.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.DESCOPrePaid.index.toString() ||
@@ -1407,11 +1386,12 @@ class TrnsSubmitScreen extends StatelessWidget {
         Get.parameters['trnsType'] == TrnsType.KGDCL.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.PASGE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.LNTXE.index.toString() ||
-        Get.parameters['trnsType'] == TrnsType.BPDBPR.index.toString()))
-      descText = '${'bill_paid_successfully'.tr}';
-    else if (Get.parameters['trnsType'] ==
-        TrnsType.MerchantPayment.index.toString())
-      descText = '${'payment_collected_successfully'.tr}';
+        Get.parameters['trnsType'] == TrnsType.BPDBPR.index.toString())) {
+      descText = 'bill_paid_successfully'.tr;
+    } else if (Get.parameters['trnsType'] ==
+        TrnsType.MerchantPayment.index.toString()) {
+      descText = 'payment_collected_successfully'.tr;
+    }
 
     showMessageDialog(
       onClose: () => controller.backToHome(),
@@ -1463,7 +1443,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           SvgPicture.asset(
             ImageConstants.home_solid,
             width: 30,
-            color: PrimaryColor,
+            colorFilter: ColorFilter.mode(PrimaryColor, BlendMode.srcIn),
           ),
           Text(
             'home'.tr,
@@ -1485,18 +1465,21 @@ class TrnsSubmitScreen extends StatelessWidget {
     successMessage = '';
     if (payload.containsKey('message')) successMessage = payload['message'];
 
-    if (Get.parameters['trnsType'] == TrnsType.CashIn.index.toString())
-      descText = '${'transferred_successfully'.tr}';
-    else if (Get.parameters['trnsType'] == TrnsType.Insurance.index.toString())
+    if (Get.parameters['trnsType'] == TrnsType.CashIn.index.toString()) {
+      descText = 'transferred_successfully'.tr;
+    } else if (Get.parameters['trnsType'] ==
+        TrnsType.Insurance.index.toString()) {
       descText = "${'insurance'.tr} ${'payment_collected_successfully'.tr}";
-    else if (Get.parameters['trnsType'] == TrnsType.NIDFees.index.toString())
+    } else if (Get.parameters['trnsType'] ==
+        TrnsType.NIDFees.index.toString()) {
       descText = "nid_bill_collected_successfully".tr;
-    else if (Get.parameters['trnsType'] == TrnsType.B2BREFUND.index.toString())
-      descText = '${'refunded_successfully'.tr}';
-    else if (Get.parameters['trnsType'] ==
-        TrnsType.Institution.index.toString())
+    } else if (Get.parameters['trnsType'] ==
+        TrnsType.B2BREFUND.index.toString()) {
+      descText = 'refunded_successfully'.tr;
+    } else if (Get.parameters['trnsType'] ==
+        TrnsType.Institution.index.toString()) {
       descText = 'tuition_paid_successfully'.tr;
-    else if ((Get.parameters['trnsType'] ==
+    } else if ((Get.parameters['trnsType'] ==
             TrnsType.DPDCPostPaid.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.DPDCPrePaid.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.DESCOPrePaid.index.toString() ||
@@ -1512,11 +1495,12 @@ class TrnsSubmitScreen extends StatelessWidget {
         Get.parameters['trnsType'] == TrnsType.KGDCL.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.PASGE.index.toString() ||
         Get.parameters['trnsType'] == TrnsType.LNTXE.index.toString() ||
-        Get.parameters['trnsType'] == TrnsType.BPDBPR.index.toString()))
-      descText = '${'bill_paid_successfully'.tr}';
-    else if (Get.parameters['trnsType'] ==
-        TrnsType.MerchantPayment.index.toString())
-      descText = '${'payment_collected_successfully'.tr}';
+        Get.parameters['trnsType'] == TrnsType.BPDBPR.index.toString())) {
+      descText = 'bill_paid_successfully'.tr;
+    } else if (Get.parameters['trnsType'] ==
+        TrnsType.MerchantPayment.index.toString()) {
+      descText = 'payment_collected_successfully'.tr;
+    }
 
     showMessageDialog(
       onClose: () => controller.backToHome(),
@@ -1568,7 +1552,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           SvgPicture.asset(
             ImageConstants.home_solid,
             width: 30,
-            color: PrimaryColor,
+            colorFilter: ColorFilter.mode(PrimaryColor, BlendMode.srcIn),
           ),
           Text(
             'home'.tr,
@@ -1605,56 +1589,46 @@ class TrnsSubmitScreen extends StatelessWidget {
           isDismissible: false,
           padding: EdgeInsets.only(top: 10),
           child: Container(
-            child: Container(
-              constraints: BoxConstraints(
-                minHeight: 100,
-                minWidth: double.infinity,
-              ),
-              child: Container(
-                // color: Colors.red,
-                child: Column(
-                  children: [
-                    Container(
-                      // color: Colors.pink,
-                      child: SvgPicture.asset(
-                        ImageConstants.TRNS_ALERT,
-                        height: 125,
-                        fit: BoxFit.fitHeight,
-                      ),
-                    ),
-                    SpaceVerticalMedium(),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Text(errorText, textAlign: TextAlign.center),
-                    ),
-                    SpaceVerticalMedium(),
-                    GestureDetector(
-                      onTap: () {
-                        Get.back();
-                        resetThisPage(controller);
-                        // controller.update();
-                      },
-                      child: CardWrap(
-                        cardWidth: double.maxFinite,
-                        cardHeight: 51,
-                        color: ErrorColor,
-                        child: Container(
-                          child: Center(
-                            child: Text(
-                              "please_try_again".tr,
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: Dimensions.FONT_SIZE_LARGE,
-                                color: BtnTextColor,
-                              ),
-                            ),
-                          ),
+            constraints: BoxConstraints(
+              minHeight: 100,
+              minWidth: double.infinity,
+            ),
+            child: Column(
+              children: [
+                SvgPicture.asset(
+                  ImageConstants.TRNS_ALERT,
+                  height: 125,
+                  fit: BoxFit.fitHeight,
+                ),
+                SpaceVerticalMedium(),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Text(errorText, textAlign: TextAlign.center),
+                ),
+                SpaceVerticalMedium(),
+                GestureDetector(
+                  onTap: () {
+                    Get.back();
+                    resetThisPage(controller);
+                    // controller.update();
+                  },
+                  child: CardWrap(
+                    cardWidth: double.maxFinite,
+                    cardHeight: 51,
+                    color: ErrorColor,
+                    child: Center(
+                      child: Text(
+                        "please_try_again".tr,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: Dimensions.FONT_SIZE_LARGE,
+                          color: BtnTextColor,
                         ),
                       ),
                     ),
-                  ],
+                  ),
                 ),
-              ),
+              ],
             ),
           ),
         ),
@@ -1714,7 +1688,7 @@ class TrnsSubmitScreen extends StatelessWidget {
               ),
             ),
             body: controller.isLoading
-                ? Container(child: Center(child: CircularProgressIndicator()))
+                ? Center(child: CircularProgressIndicator())
                 : SingleChildScrollView(
                     child: Padding(
                       padding: EdgeInsets.only(
@@ -1736,7 +1710,7 @@ class TrnsSubmitScreen extends StatelessWidget {
                           ),
                           SpaceVerticalMedium(),
                           CardWrap(
-                            boxConstraints: new BoxConstraints(minHeight: 63.0),
+                            boxConstraints: BoxConstraints(minHeight: 63.0),
                             cardWidth: double.maxFinite,
                             color: COLOR_INPUT_TEXT_BACKGROUND,
                             child: Padding(
@@ -1764,9 +1738,9 @@ class TrnsSubmitScreen extends StatelessWidget {
                               fieldHeight: SizeConfig.screenHeight! * 0.07,
                               fieldWidth:
                                   (SizeConfig.screenWidth! - (40 + 120)) / 4,
-                              activeColor: Colors.grey.withOpacity(.5),
+                              activeColor: Colors.grey.withValues(alpha: .5),
                               selectedColor: PrimaryColor,
-                              inactiveColor: Colors.grey.withOpacity(.5),
+                              inactiveColor: Colors.grey.withValues(alpha: .5),
                               inactiveFillColor: Colors.white,
                               activeFillColor: Colors.white,
                               selectedFillColor: Colors.white,

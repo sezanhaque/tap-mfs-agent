@@ -4,11 +4,12 @@ class StatementReceiptDataModel {
   var paymentInformation;
   String? logo;
 
-  StatementReceiptDataModel(
-      {this.response,
-      this.billingInformation,
-      this.paymentInformation,
-      this.logo});
+  StatementReceiptDataModel({
+    this.response,
+    this.billingInformation,
+    this.paymentInformation,
+    this.logo,
+  });
 
   StatementReceiptDataModel.fromJson(Map<String, dynamic> json) {
     response = json['response'];
