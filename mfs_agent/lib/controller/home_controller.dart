@@ -70,6 +70,15 @@ class HomeController extends GetxController implements GetxService {
         );
       },
     ),
+
+    CardGridItem(
+      title: 'add_money'.tr,
+      color: GridColor3,
+      imagePath: ImageConstants.add_money,
+      onTap: () {
+        Get.toNamed(RouteHelper.getAddMoneyScreen());
+      },
+    ),
     // CardGridItem(
     //   title: 'bank_transfer'.tr,
     //   color: GridColor1,

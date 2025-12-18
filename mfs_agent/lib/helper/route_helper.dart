@@ -77,6 +77,7 @@ import '../view/screens/transactions/utility_bills/ub_dynamic_input_screen.dart'
 import '../view/screens/transactions/utility_bills/ub_input_amounts_screen.dart';
 import '../view/screens/transactions/utility_bills/ub_list_screen.dart';
 import '../view/screens/transactions/utility_bills/ub_submit_screen.dart';
+import '../view/screens/transactions/trns_add_money_screen.dart';
 
 class RouteHelper {
   static const String _initial = '/';
@@ -182,7 +183,8 @@ class RouteHelper {
 
   static const String _utilityBillSubmitScreen =
       '/trns_utility_bill_submit_screen';
-
+  
+  static const String _addMoneyScreen = '/trns_add_money_screen';
   /// _____ Utility Bill Payment: End _____
 
   // _____ Token History: Start _____
@@ -403,6 +405,8 @@ class RouteHelper {
 
   static String getTrnsUtilityBillSubmitScreen() => _utilityBillSubmitScreen;
 
+
+  static String getAddMoneyScreen() => _addMoneyScreen;
   /// _____ Utility Bill Payment: End _____
 
   static List<GetPage> routes = [
@@ -657,6 +661,12 @@ class RouteHelper {
       page: () => ArmyRecrtFeesSubmitScreen(),
     ),
     // Army Recruitment Fees: End
+
+    // Add Money
+    GetPage(
+      name: _addMoneyScreen,
+      page: () => TrnsAddMoneyScreen(),
+    ),
 
     /*GetPage(
       name: _qrCodeReader,
