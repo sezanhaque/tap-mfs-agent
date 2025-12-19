@@ -26,6 +26,8 @@ class TrnsSubmitScreen extends StatelessWidget {
   FeesAndChargesModel feesAndCharges = FeesAndChargesModel();
 
   String? successMessage = '';
+
+  TrnsSubmitScreen({super.key});
   Widget getTransactionSummary(TrnsController controller, [payload]) {
     if ((int.parse(Get.parameters['trnsType']!) == TrnsType.NIDFees.index)) {
       return getNidTransactionSummary(controller);

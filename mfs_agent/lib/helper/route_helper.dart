@@ -78,6 +78,11 @@ import '../view/screens/transactions/utility_bills/ub_input_amounts_screen.dart'
 import '../view/screens/transactions/utility_bills/ub_list_screen.dart';
 import '../view/screens/transactions/utility_bills/ub_submit_screen.dart';
 import '../view/screens/transactions/trns_add_money_screen.dart';
+import '../view/screens/transactions/trns_add_money_account_input_screen.dart';
+import '../view/screens/transactions/trns_add_money_amount_entry_screen.dart';
+import '../view/screens/transactions/trns_add_money_summary_screen.dart';
+import '../view/screens/transactions/trns_add_money_otp_screen.dart';
+import '../view/screens/transactions/trns_add_money_success_screen.dart';
 
 class RouteHelper {
   static const String _initial = '/';
@@ -185,6 +190,11 @@ class RouteHelper {
       '/trns_utility_bill_submit_screen';
   
   static const String _addMoneyScreen = '/trns_add_money_screen';
+  static const String _addMoneyAccountInputScreen = '/trns_add_money_account_input_screen';
+  static const String _addMoneyAmountEntryScreen = '/trns_add_money_amount_entry_screen';
+  static const String _addMoneySummaryScreen = '/trns_add_money_summary_screen';
+  static const String _addMoneyOtpScreen = '/trns_add_money_otp_screen';
+  static const String _addMoneySuccessScreen = '/trns_add_money_success_screen';
   /// _____ Utility Bill Payment: End _____
 
   // _____ Token History: Start _____
@@ -407,6 +417,11 @@ class RouteHelper {
 
 
   static String getAddMoneyScreen() => _addMoneyScreen;
+  static String getAddMoneyAccountInputScreen() => _addMoneyAccountInputScreen;
+  static String getAddMoneyAmountEntryScreen() => _addMoneyAmountEntryScreen;
+  static String getAddMoneySummaryScreen() => _addMoneySummaryScreen;
+  static String getAddMoneyOtpScreen() => _addMoneyOtpScreen;
+  static String getAddMoneySuccessScreen() => _addMoneySuccessScreen;
   /// _____ Utility Bill Payment: End _____
 
   static List<GetPage> routes = [
@@ -666,6 +681,31 @@ class RouteHelper {
     GetPage(
       name: _addMoneyScreen,
       page: () => TrnsAddMoneyScreen(),
+    ),
+
+    GetPage(
+      name: _addMoneyAccountInputScreen,
+      page: () => TrnsAddMoneyAccountInputScreen(),
+    ),
+
+    GetPage(
+      name: _addMoneyAmountEntryScreen,
+      page: () => TrnsAddMoneyAmountEntryScreen(),
+    ),
+
+    GetPage(
+      name: _addMoneySummaryScreen,
+      page: () => TrnsAddMoneySummaryScreen(),
+    ),
+
+    GetPage(
+      name: _addMoneyOtpScreen,
+      page: () => TrnsAddMoneyOtpScreen(),
+    ),
+
+    GetPage(
+      name: _addMoneySuccessScreen,
+      page: () => TrnsAddMoneySuccessScreen(),
     ),
 
     /*GetPage(
