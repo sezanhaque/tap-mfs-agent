@@ -1,174 +1,18 @@
-import 'dart:async';
+import 'package:agentapp/controller/trns_add_money_otp_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
-import 'package:agentapp/view/screens/transactions/trns_add_money_success_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
-class TrnsAddMoneyOtpScreen extends StatefulWidget {
+class TrnsAddMoneyOtpScreen extends StatelessWidget {
   const TrnsAddMoneyOtpScreen({super.key});
 
   @override
-  State<TrnsAddMoneyOtpScreen> createState() => _TrnsAddMoneyOtpScreenState();
-}
-
-class _TrnsAddMoneyOtpScreenState extends State<TrnsAddMoneyOtpScreen> {
-  final TextEditingController _otpController = TextEditingController();
-  Timer? _timer;
-  int _remainingTime = 120;
-  bool _isButtonEnabled = false;
-  bool _isLoading = false;
-  bool _isNavigating = false;
-  
-  String _accountNumber = '';
-  String _accountHolderName = '';
-  String _remarks = '';
-  double _amount = 0.0;
-  double _transactionFee = 0.0;
-  double _totalAmount = 0.0;
-
-  @override
-  void initState() {
-    super.initState();
-    
-    if (Get.arguments != null) {
-      _accountNumber = Get.arguments['accountNumber'] ?? '';
-      _accountHolderName = Get.arguments['accountHolderName'] ?? '';
-      _remarks = Get.arguments['remarks'] ?? '';
-      _amount = Get.arguments['amount'] ?? 0.0;
-      _transactionFee = Get.arguments['transactionFee'] ?? 0.0;
-      _totalAmount = Get.arguments['totalAmount'] ?? 0.0;
-    }
-    
-    _startTimer();
-  }
-
-  void _startTimer() {
-    _timer?.cancel();
-    _timer = Timer.periodic(Duration(seconds: 1), (timer) {
-      if (!mounted || _isNavigating) {
-        timer.cancel();
-        return;
-      }
-      
-      if (_remainingTime > 0) {
-        setState(() {
-          _remainingTime--;
-        });
-      } else {
-        timer.cancel();
-        _showOtpExpiredDialog();
-      }
-    });
-  }
-
-  void _showOtpExpiredDialog() {
-    if (!mounted) return;
-    
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        title: Text('OTP Expired'),
-        content: Text('Your OTP has expired. Please request a new one.'),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-              Get.back();
-            },
-            child: Text('OK', style: TextStyle(color: PrimaryColor)),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _onResendOtp() {
-    if (!mounted || _isNavigating) return;
-    
-    _timer?.cancel();
-    
-    setState(() {
-      _remainingTime = 120;
-      _otpController.clear();
-      _isButtonEnabled = false;
-    });
-    _startTimer();
-    
-    Get.snackbar(
-      'OTP Sent',
-      'A new OTP has been sent to your registered mobile number',
-      backgroundColor: Colors.green[100],
-      colorText: Colors.green[900],
-    );
-    
-    print('Resending OTP...');
-  }
-
-  void _onSubmitOtp() async {
-    if (_isNavigating || !mounted) return;
-    
-    final otpText = _otpController.text;
-    
-    if (otpText.length != 6) {
-      Get.snackbar(
-        'Error',
-        'Please enter 6-digit OTP',
-        backgroundColor: Colors.red[100],
-        colorText: Colors.red[900],
-      );
-      return;
-    }
-
-    FocusScope.of(context).unfocus();
-    
-    setState(() {
-      _isLoading = true;
-    });
-
-    await Future.delayed(Duration(seconds: 2));
-
-    if (!mounted) return;
-    
-    _isNavigating = true;
-    _timer?.cancel();
-    
-    print('Submitting OTP: $otpText');
-    print('Account Number: $_accountNumber');
-    print('Amount: $_amount');
-    print('Total Amount: $_totalAmount');
-    
-    Get.off(
-      () => TrnsAddMoneySuccessScreen(),
-      arguments: {
-        'accountNumber': _accountNumber,
-        'accountHolderName': _accountHolderName,
-        'amount': _amount,
-        'transactionFee': _transactionFee,
-        'totalAmount': _totalAmount,
-        'transactionId': 'TXN${DateTime.now().millisecondsSinceEpoch}',
-      },
-    );
-  }
-
-  String _getFormattedTime() {
-    int minutes = _remainingTime ~/ 60;
-    int seconds = _remainingTime % 60;
-    return '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    _otpController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final TrnsAddMoneyOtpController controller = Get.put(TrnsAddMoneyOtpController());
+    
     return Scaffold(
       backgroundColor: Colors.grey[50],
       appBar: CustomAppBar(
@@ -226,7 +70,7 @@ class _TrnsAddMoneyOtpScreenState extends State<TrnsAddMoneyOtpScreen> {
                     PinCodeTextField(
                       appContext: context,
                       length: 6,
-                      controller: _otpController,
+                      controller: controller.otpTextController,
                       keyboardType: TextInputType.number,
                       animationType: AnimationType.fade,
                       pinTheme: PinTheme(
@@ -245,25 +89,19 @@ class _TrnsAddMoneyOtpScreenState extends State<TrnsAddMoneyOtpScreen> {
                       backgroundColor: Colors.transparent,
                       enableActiveFill: true,
                       onCompleted: (value) {
-                        if (!mounted || _isNavigating) return;
-                        setState(() {
-                          _isButtonEnabled = true;
-                        });
+                        controller.onOtpChanged(value);
                       },
                       onChanged: (value) {
-                        if (!mounted || _isNavigating) return;
-                        setState(() {
-                          _isButtonEnabled = value.length == 6;
-                        });
+                        controller.onOtpChanged(value);
                       },
                     ),
                     
                     SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
                     
-                    Row(
+                    Obx(() => Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        if (_remainingTime > 0) ...[
+                        if (controller.remainingTime.value > 0) ...[
                           Icon(
                             Icons.access_time,
                             size: 18,
@@ -271,7 +109,7 @@ class _TrnsAddMoneyOtpScreenState extends State<TrnsAddMoneyOtpScreen> {
                           ),
                           SizedBox(width: 8),
                           Text(
-                            _getFormattedTime(),
+                            controller.getRemainingTime(),
                             style: TextStyle(
                               fontSize: Dimensions.FONT_SIZE_DEFAULT,
                               color: Colors.grey[700],
@@ -280,7 +118,7 @@ class _TrnsAddMoneyOtpScreenState extends State<TrnsAddMoneyOtpScreen> {
                           ),
                         ] else ...[
                           TextButton(
-                            onPressed: _onResendOtp,
+                            onPressed: controller.onResendOtp,
                             child: Text(
                               'Resend OTP',
                               style: TextStyle(
@@ -292,7 +130,7 @@ class _TrnsAddMoneyOtpScreenState extends State<TrnsAddMoneyOtpScreen> {
                           ),
                         ],
                       ],
-                    ),
+                    )),
                     
                     SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
                     
@@ -324,9 +162,9 @@ class _TrnsAddMoneyOtpScreenState extends State<TrnsAddMoneyOtpScreen> {
                           SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
                           _buildDetailRow('Bank', 'Trust Bank'),
                           SizedBox(height: 8),
-                          _buildDetailRow('Account Number', _accountNumber),
+                          _buildDetailRow('Account Number', controller.accountNumber),
                           SizedBox(height: 8),
-                          _buildDetailRow('Amount', '${_totalAmount.toStringAsFixed(2)} BDT'),
+                          _buildDetailRow('Amount', '${controller.totalAmount.toStringAsFixed(2)} BDT'),
                         ],
                       ),
                     ),
@@ -349,11 +187,13 @@ class _TrnsAddMoneyOtpScreenState extends State<TrnsAddMoneyOtpScreen> {
                 ),
               ],
             ),
-            child: SizedBox(
+            child: Obx(() => SizedBox(
               width: double.infinity,
               height: 50,
               child: ElevatedButton(
-                onPressed: (_isButtonEnabled && !_isLoading) ? _onSubmitOtp : null,
+                onPressed: (controller.isButtonEnabled.value && !controller.isLoading.value) 
+                    ? controller.onSubmitOtp
+                    : null,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: PrimaryColor,
                   disabledBackgroundColor: Colors.grey[300],
@@ -362,7 +202,7 @@ class _TrnsAddMoneyOtpScreenState extends State<TrnsAddMoneyOtpScreen> {
                   ),
                   elevation: 0,
                 ),
-                child: _isLoading
+                child: controller.isLoading.value
                     ? SizedBox(
                         width: 24,
                         height: 24,
@@ -380,7 +220,7 @@ class _TrnsAddMoneyOtpScreenState extends State<TrnsAddMoneyOtpScreen> {
                         ),
                       ),
               ),
-            ),
+            )),
           ),
         ],
       ),
