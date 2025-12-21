@@ -11,8 +11,7 @@ class TrnsAddMoneySuccessScreen extends StatefulWidget {
       _TrnsAddMoneySuccessScreenState();
 }
 
-class _TrnsAddMoneySuccessScreenState
-    extends State<TrnsAddMoneySuccessScreen> {
+class _TrnsAddMoneySuccessScreenState extends State<TrnsAddMoneySuccessScreen> {
   String _accountNumber = '';
   String _accountHolderName = '';
   double _amount = 0.0;
@@ -20,6 +19,8 @@ class _TrnsAddMoneySuccessScreenState
   double _totalAmount = 0.0;
   String _transactionId = '';
   String _transactionDate = '';
+  String _message = '';
+  String _bankName = '';
 
   @override
   void initState() {
@@ -31,15 +32,35 @@ class _TrnsAddMoneySuccessScreenState
       _amount = Get.arguments['amount'] ?? 0.0;
       _transactionFee = Get.arguments['transactionFee'] ?? 0.0;
       _totalAmount = Get.arguments['totalAmount'] ?? 0.0;
-      _transactionId = Get.arguments['transactionId'] ?? 'TXN${DateTime.now().millisecondsSinceEpoch}';
+      _transactionId =
+          Get.arguments['transactionId'] ??
+          'TXN${DateTime.now().millisecondsSinceEpoch}';
+      _message =
+          Get.arguments['message'] ?? 'Your money has been added successfully';
+      _bankName = Get.arguments['bankName'] ?? 'Trust Bank';
     }
 
     final now = DateTime.now();
-    _transactionDate = '${now.day.toString().padLeft(2, '0')} ${_getMonthName(now.month)} ${now.year}, ${_formatTime(now)}';
+    _transactionDate =
+        '${now.day.toString().padLeft(2, '0')} ${_getMonthName(now.month)} ${now.year}, ${_formatTime(now)}';
   }
 
   String _getMonthName(int month) {
-    const months = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const months = [
+      '',
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
     return months[month];
   }
 
@@ -55,8 +76,6 @@ class _TrnsAddMoneySuccessScreenState
       return route.settings.name == '/trns_add_money_screen' || route.isFirst;
     });
   }
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -105,7 +124,7 @@ class _TrnsAddMoneySuccessScreenState
 
                       // Success Message
                       Text(
-                        'Your money has been added successfully',
+                        _message,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: Dimensions.FONT_SIZE_DEFAULT,
@@ -120,7 +139,10 @@ class _TrnsAddMoneySuccessScreenState
                         padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
-                            colors: [PrimaryColor, PrimaryColor.withValues(alpha: 0.8)],
+                            colors: [
+                              PrimaryColor,
+                              PrimaryColor.withValues(alpha: 0.8),
+                            ],
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                           ),
@@ -160,7 +182,9 @@ class _TrnsAddMoneySuccessScreenState
 
                       // Transaction Details Card
                       Container(
-                        padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
+                        padding: EdgeInsets.all(
+                          Dimensions.PADDING_SIZE_DEFAULT,
+                        ),
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(15.0),
@@ -193,11 +217,20 @@ class _TrnsAddMoneySuccessScreenState
                             SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
                             _buildDetailRow('Account Number', _accountNumber),
                             SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
-                            _buildDetailRow('Account Holder', _accountHolderName),
+                            _buildDetailRow(
+                              'Account Holder',
+                              _accountHolderName,
+                            ),
                             SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
-                            _buildDetailRow('Amount', '${_amount.toStringAsFixed(2)} BDT'),
+                            _buildDetailRow(
+                              'Amount',
+                              '${_amount.toStringAsFixed(2)} BDT',
+                            ),
                             SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
-                            _buildDetailRow('Transaction Fee', '${_transactionFee.toStringAsFixed(2)} BDT'),
+                            _buildDetailRow(
+                              'Transaction Fee',
+                              '${_transactionFee.toStringAsFixed(2)} BDT',
+                            ),
                             SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
                             Divider(),
                             SizedBox(height: Dimensions.PADDING_SIZE_SMALL),

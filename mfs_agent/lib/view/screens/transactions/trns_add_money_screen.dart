@@ -1,3 +1,4 @@
+import 'package:agentapp/controller/add_money_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/util/dimensions.dart';
@@ -13,50 +14,41 @@ class TrnsAddMoneyScreen extends StatefulWidget {
 }
 
 class _TrnsAddMoneyScreenState extends State<TrnsAddMoneyScreen> {
-
-  final List<SavedAccount> savedAccounts = [
-    SavedAccount(
-      accountNumber: '1234567890',
-      accountHolderName: 'John Doe',
-      bankLogo: 'assets/image/bank_logo.png', // Replace with actual asset
-    ),
-    SavedAccount(
-      accountNumber: '9876543210',
-      accountHolderName: 'Jane Smith',
-      bankLogo: 'assets/image/bank_logo.png',
-    ),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Get.find<AddMoneyController>().resetState();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.grey[50],
-      appBar: CustomAppBar(
-        title: 'add_money'.tr,
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Bank Info Section
-              _buildBankInfoSection(),
-              
-              SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
-              
-              // New Account Section
-              _buildNewAccountSection(),
-              
-              SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-              
-              // Saved Accounts Section
-              if (savedAccounts.isNotEmpty) _buildSavedAccountsSection()
-              else _buildEmptyAccountsSection(),
-            ],
+    return GetBuilder<AddMoneyController>(
+      builder: (controller) {
+        return Scaffold(
+          backgroundColor: Colors.grey[50],
+          appBar: CustomAppBar(title: 'add_money'.tr),
+          body: SingleChildScrollView(
+            child: Padding(
+              padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildBankInfoSection(),
+                  SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                  _buildNewAccountSection(),
+                  SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                  if (controller.savedAccounts.isNotEmpty)
+                    _buildSavedAccountsSection(controller)
+                  else
+                    _buildEmptyAccountsSection(),
+                ],
+              ),
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
@@ -80,14 +72,19 @@ class _TrnsAddMoneyScreenState extends State<TrnsAddMoneyScreen> {
           Container(
             width: 52,
             height: 52,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-            ),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(8),
               child: Image.asset(
                 'assets/image/tbl_thumb.png',
                 fit: BoxFit.contain,
+                errorBuilder: (context, error, stackTrace) {
+                  return Icon(
+                    Icons.account_balance,
+                    size: 32,
+                    color: PrimaryColor,
+                  );
+                },
               ),
             ),
           ),
@@ -162,7 +159,7 @@ class _TrnsAddMoneyScreenState extends State<TrnsAddMoneyScreen> {
     );
   }
 
-  Widget _buildSavedAccountsSection() {
+  Widget _buildSavedAccountsSection(AddMoneyController controller) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -177,43 +174,43 @@ class _TrnsAddMoneyScreenState extends State<TrnsAddMoneyScreen> {
                 color: Colors.black87,
               ),
             ),
-            // Optional: Delete/Edit button
-            // TextButton(
-            //   onPressed: () {},
-            //   child: Text(
-            //     'Delete',
-            //     style: TextStyle(color: Colors.red),
-            //   ),
-            // ),
           ],
         ),
-        
         SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-        
         Divider(thickness: 1, color: Colors.grey[300]),
-        
         SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-        
-        // Accounts List
         ListView.separated(
           shrinkWrap: true,
           physics: NeverScrollableScrollPhysics(),
-          itemCount: savedAccounts.length,
-          separatorBuilder: (context, index) => SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+          itemCount: controller.savedAccounts.length,
+          separatorBuilder: (context, index) =>
+              SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
           itemBuilder: (context, index) {
-            final account = savedAccounts[index];
-            return _buildAccountItem(account);
+            final account = controller.savedAccounts[index];
+            return _buildAccountItem(
+              accountNumber: account.accountNumber ?? '',
+              accountHolderName: account.accountName ?? '',
+              onTap: () {
+                controller.setAccountDetails(
+                  accNumber: account.accountNumber ?? '',
+                  accHolderName: account.accountName ?? '',
+                );
+                Get.toNamed(RouteHelper.getAddMoneyAmountEntryScreen());
+              },
+            );
           },
         ),
       ],
     );
   }
 
-  Widget _buildAccountItem(SavedAccount account) {
+  Widget _buildAccountItem({
+    required String accountNumber,
+    required String accountHolderName,
+    required VoidCallback onTap,
+  }) {
     return InkWell(
-      onTap: () {
-        print('Selected account: ${account.accountNumber}');
-      },
+      onTap: onTap,
       child: Container(
         padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
         decoration: BoxDecoration(
@@ -223,7 +220,6 @@ class _TrnsAddMoneyScreenState extends State<TrnsAddMoneyScreen> {
         ),
         child: Row(
           children: [
-            // Bank Logo
             Container(
               width: 40,
               height: 40,
@@ -231,20 +227,15 @@ class _TrnsAddMoneyScreenState extends State<TrnsAddMoneyScreen> {
                 color: Colors.grey[200],
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Icon(
-                Icons.account_balance,
-                size: 24,
-                color: PrimaryColor,
-              ),
+              child: Icon(Icons.account_balance, size: 24, color: PrimaryColor),
             ),
             SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
-            // Account Details
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    account.accountNumber,
+                    accountNumber,
                     style: TextStyle(
                       fontSize: Dimensions.FONT_SIZE_DEFAULT,
                       fontWeight: FontWeight.w600,
@@ -253,7 +244,7 @@ class _TrnsAddMoneyScreenState extends State<TrnsAddMoneyScreen> {
                   ),
                   SizedBox(height: 4),
                   Text(
-                    account.accountHolderName,
+                    accountHolderName,
                     style: TextStyle(
                       fontSize: Dimensions.FONT_SIZE_SMALL,
                       color: Colors.grey[600],
@@ -262,12 +253,7 @@ class _TrnsAddMoneyScreenState extends State<TrnsAddMoneyScreen> {
                 ],
               ),
             ),
-            // Arrow Icon
-            Icon(
-              Icons.arrow_forward_ios,
-              size: 16,
-              color: Colors.grey[400],
-            ),
+            Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey[400]),
           ],
         ),
       ),
@@ -304,16 +290,4 @@ class _TrnsAddMoneyScreenState extends State<TrnsAddMoneyScreen> {
       ),
     );
   }
-}
-
-class SavedAccount {
-  final String accountNumber;
-  final String accountHolderName;
-  final String bankLogo;
-
-  SavedAccount({
-    required this.accountNumber,
-    required this.accountHolderName,
-    required this.bankLogo,
-  });
 }

@@ -95,6 +95,12 @@ class AppConstants {
   static const String NESCO_PREPAID_CONFIRMATION_BREAKDOWN =
       '/nesco_prepaid_bill';
 
+  // Add Money APIs
+  static const String accountListUri = '/bank/account_list';
+  static const String addMoneyChargeUri = '/bank/add_money_fee';
+  static const String tblAddMoneyInitUri = '/bank/add_money_init';
+  static const String tblAddMoneyCompleteUri = '/bank/add_money_complete';
+
   //old Project API URLS
   static const String CONFIG_URI = '/api/v1/config';
   static const String FORGET_PASSWORD_URI =

@@ -1,3 +1,4 @@
+import 'package:agentapp/controller/add_money_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/util/dimensions.dart';
@@ -15,42 +16,31 @@ class TrnsAddMoneyAccountInputScreen extends StatefulWidget {
 
 class _TrnsAddMoneyAccountInputScreenState
     extends State<TrnsAddMoneyAccountInputScreen> {
-  final TextEditingController _accountNumberController =
-      TextEditingController();
-  final TextEditingController _accountHolderNameController =
-      TextEditingController();
-  final TextEditingController _remarksController = TextEditingController();
-  
   bool _saveAccount = false;
-  bool _isButtonEnabled = false;
 
   @override
   void initState() {
     super.initState();
-    _accountNumberController.addListener(_validateForm);
-    _accountHolderNameController.addListener(_validateForm);
+    final controller = Get.find<AddMoneyController>();
+    controller.accountNumberController.addListener(_validateForm);
+    controller.accountHolderNameController.addListener(_validateForm);
   }
 
   void _validateForm() {
     if (!mounted) return;
-    setState(() {
-      _isButtonEnabled = _accountNumberController.text.length >= 2 &&
-          _accountHolderNameController.text.length >= 2;
-    });
+    Get.find<AddMoneyController>().update();
   }
 
   @override
   void dispose() {
-    _accountNumberController.removeListener(_validateForm);
-    _accountHolderNameController.removeListener(_validateForm);
-    _accountNumberController.dispose();
-    _accountHolderNameController.dispose();
-    _remarksController.dispose();
+    final controller = Get.find<AddMoneyController>();
+    controller.accountNumberController.removeListener(_validateForm);
+    controller.accountHolderNameController.removeListener(_validateForm);
     super.dispose();
   }
 
-  void _onNextPressed() {
-    if (_accountNumberController.text.isEmpty) {
+  void _onNextPressed(AddMoneyController controller) {
+    if (controller.accountNumberController.text.isEmpty) {
       Get.snackbar(
         'Error',
         'Please enter account number',
@@ -59,8 +49,8 @@ class _TrnsAddMoneyAccountInputScreenState
       );
       return;
     }
-    
-    if (_accountHolderNameController.text.isEmpty) {
+
+    if (controller.accountHolderNameController.text.isEmpty) {
       Get.snackbar(
         'Error',
         'Please enter account holder name',
@@ -70,155 +60,144 @@ class _TrnsAddMoneyAccountInputScreenState
       return;
     }
 
-    Get.toNamed(RouteHelper.getAddMoneyAmountEntryScreen(), arguments: {
-      'accountNumber': _accountNumberController.text,
-      'accountHolderName': _accountHolderNameController.text,
-      'remarks': _remarksController.text,
-      'saveAccount': _saveAccount,
-    });
+    controller.setAccountDetails(
+      accNumber: controller.accountNumberController.text,
+      accHolderName: controller.accountHolderNameController.text,
+      accRemarks: controller.remarksController.text,
+    );
+
+    Get.toNamed(RouteHelper.getAddMoneyAmountEntryScreen());
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.grey[50],
-      appBar: CustomAppBar(
-        title: 'add_money'.tr,
-      ),
-      body: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              child: Padding(
+    return GetBuilder<AddMoneyController>(
+      builder: (controller) {
+        final isButtonEnabled =
+            controller.accountNumberController.text.length >= 2 &&
+            controller.accountHolderNameController.text.length >= 2;
+
+        return Scaffold(
+          backgroundColor: Colors.grey[50],
+          appBar: CustomAppBar(title: 'add_money'.tr),
+          body: Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Padding(
+                    padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _buildBankInfoSection(),
+                        SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                        Text(
+                          'Enter your Trust Bank account details',
+                          style: TextStyle(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.black87,
+                          ),
+                        ),
+                        SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                        _buildInputField(
+                          label: 'Account Number',
+                          hint: 'Enter account number',
+                          controller: controller.accountNumberController,
+                          keyboardType: TextInputType.text,
+                          maxLength: 15,
+                        ),
+                        SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                        _buildInputField(
+                          label: 'Account Holder Name',
+                          hint: 'Enter account holder name',
+                          controller: controller.accountHolderNameController,
+                          keyboardType: TextInputType.name,
+                          maxLength: 30,
+                        ),
+                        SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                        _buildInputField(
+                          label: 'Remarks (Optional)',
+                          hint: 'Enter purpose/remarks',
+                          controller: controller.remarksController,
+                          keyboardType: TextInputType.text,
+                          maxLength: 30,
+                        ),
+                        SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                        Row(
+                          children: [
+                            Checkbox(
+                              value: _saveAccount,
+                              onChanged: (value) {
+                                setState(() {
+                                  _saveAccount = value ?? false;
+                                });
+                              },
+                              activeColor: PrimaryColor,
+                            ),
+                            Expanded(
+                              child: Text(
+                                'Save your account',
+                                style: TextStyle(
+                                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                  color: Colors.black87,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Container(
                 padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Bank Info Section
-                    _buildBankInfoSection(),
-                    
-                    SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
-                    
-                    // Subtitle
-                    Text(
-                      'Enter your Trust Bank account details',
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.grey.withValues(alpha: 0.2),
+                      spreadRadius: 1,
+                      blurRadius: 5,
+                      offset: Offset(0, -2),
+                    ),
+                  ],
+                ),
+                child: SizedBox(
+                  width: double.infinity,
+                  height: 50,
+                  child: ElevatedButton(
+                    onPressed: isButtonEnabled
+                        ? () => _onNextPressed(controller)
+                        : null,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: PrimaryColor,
+                      disabledBackgroundColor: Colors.grey[300],
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10.0),
+                      ),
+                      elevation: 0,
+                    ),
+                    child: Text(
+                      'Next',
                       style: TextStyle(
                         fontSize: Dimensions.FONT_SIZE_DEFAULT,
                         fontWeight: FontWeight.w600,
-                        color: Colors.black87,
+                        color: Colors.white,
                       ),
                     ),
-                    
-                    SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-                    
-                    // Account Number Input
-                    _buildInputField(
-                      label: 'Account Number',
-                      hint: 'Enter account number',
-                      controller: _accountNumberController,
-                      keyboardType: TextInputType.text,
-                      maxLength: 15,
-                    ),
-                    
-                    SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
-                    
-                    // Account Holder Name Input
-                    _buildInputField(
-                      label: 'Account Holder Name',
-                      hint: 'Enter account holder name',
-                      controller: _accountHolderNameController,
-                      keyboardType: TextInputType.name,
-                      maxLength: 30,
-                    ),
-                    
-                    SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
-                    
-                    // Remarks Input (Optional)
-                    _buildInputField(
-                      label: 'Remarks (Optional)',
-                      hint: 'Enter purpose/remarks',
-                      controller: _remarksController,
-                      keyboardType: TextInputType.text,
-                      maxLength: 30,
-                    ),
-                    
-                    SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-                    
-                    // Save Account Checkbox
-                    Row(
-                      children: [
-                        Checkbox(
-                          value: _saveAccount,
-                          onChanged: (value) {
-                            setState(() {
-                              _saveAccount = value ?? false;
-                            });
-                          },
-                          activeColor: PrimaryColor,
-                        ),
-                        Expanded(
-                          child: Text(
-                            'Save your account',
-                            style: TextStyle(
-                              fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                              color: Colors.black87,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    
-                    SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          
-          // Next Button at bottom
-          Container(
-            padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.grey.withValues(alpha: 0.2),
-                  spreadRadius: 1,
-                  blurRadius: 5,
-                  offset: Offset(0, -2),
-                ),
-              ],
-            ),
-            child: SizedBox(
-              width: double.infinity,
-              height: 50,
-              child: ElevatedButton(
-                onPressed: _isButtonEnabled ? _onNextPressed : null,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: PrimaryColor,
-                  disabledBackgroundColor: Colors.grey[300],
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10.0),
-                  ),
-                  elevation: 0,
-                ),
-                child: Text(
-                  'Next',
-                  style: TextStyle(
-                    fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white,
                   ),
                 ),
               ),
-            ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 
-  // Bank Info Section
   Widget _buildBankInfoSection() {
     return Container(
       padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
@@ -236,13 +215,10 @@ class _TrnsAddMoneyAccountInputScreenState
       ),
       child: Row(
         children: [
-          // Bank Logo
           Container(
             width: 52,
             height: 52,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-            ),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(8),
               child: Image.asset(
@@ -259,7 +235,6 @@ class _TrnsAddMoneyAccountInputScreenState
             ),
           ),
           SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
-          // Bank Name
           Expanded(
             child: Text(
               'Trust Bank',
@@ -275,7 +250,6 @@ class _TrnsAddMoneyAccountInputScreenState
     );
   }
 
-  // Input Field Widget
   Widget _buildInputField({
     required String label,
     required String hint,
@@ -307,7 +281,7 @@ class _TrnsAddMoneyAccountInputScreenState
             ),
             filled: true,
             fillColor: Colors.white,
-            counterText: '', // Hide character counter
+            counterText: '',
             contentPadding: EdgeInsets.symmetric(
               horizontal: Dimensions.PADDING_SIZE_DEFAULT,
               vertical: Dimensions.PADDING_SIZE_DEFAULT,
