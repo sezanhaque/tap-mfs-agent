@@ -2,6 +2,7 @@ import 'package:agentapp/controller/localization_controller.dart';
 import 'package:agentapp/controller/user_status_controller.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/util/image_constants.dart';
+import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/view/screens/home/side_menu_list_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -94,30 +95,37 @@ class SideMenuState extends State<SideMenu> {
                       },
                     ),
                     SizedBox(height: 20),
-                    ElevatedButton(
-                      onPressed: () {
-                        Get.find<LocalizationController>().toggleLanguage();
-                      },
-                      style: ButtonStyle(
-                        foregroundColor: WidgetStateColor.resolveWith(
-                          (state) => Colors.white,
-                        ),
-                        backgroundColor: WidgetStateColor.resolveWith(
-                          (states) => Colors.green,
-                        ),
-                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                          RoundedRectangleBorder(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(8.0),
+                    GetBuilder<LocalizationController>(
+                      builder: (localizationController) {
+                        // Show the language to switch to
+                        int nextIndex = localizationController.getNewIndex();
+                        String nextLanguage = AppConstants.languages[nextIndex].languageName ?? '';
+                        return ElevatedButton(
+                          onPressed: () {
+                            localizationController.toggleLanguage();
+                          },
+                          style: ButtonStyle(
+                            foregroundColor: WidgetStateColor.resolveWith(
+                              (state) => Colors.white,
                             ),
-                            side: BorderSide(color: Colors.white),
+                            backgroundColor: WidgetStateColor.resolveWith(
+                              (states) => Colors.green,
+                            ),
+                            shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                              RoundedRectangleBorder(
+                                borderRadius: BorderRadius.all(
+                                  Radius.circular(8.0),
+                                ),
+                                side: BorderSide(color: Colors.white),
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                      child: Text(
-                        'language_toggle'.tr,
-                        style: TextStyle(fontSize: 12),
-                      ),
+                          child: Text(
+                            nextLanguage,
+                            style: TextStyle(fontSize: 12),
+                          ),
+                        );
+                      },
                     ),
                   ],
                 ),

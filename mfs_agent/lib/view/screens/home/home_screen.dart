@@ -8,6 +8,7 @@ import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
 import 'package:agentapp/view/screens/home/side_menu.dart';
+import 'package:agentapp/controller/localization_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -19,38 +20,40 @@ class HomeScreen extends StatelessWidget {
     SizeConfig().init(context);
 
     return SafeArea(
-      child: GetBuilder<HomeController>(
-        builder: (homeController) {
-          return Scaffold(
-            appBar: AppBar(
-              shadowColor: Colors.grey,
-              backgroundColor: Colors.white,
-              elevation: 3,
-              toolbarHeight: 60,
-              leading: Padding(
-                padding: EdgeInsets.only(left: 20),
-                child: Container(
-                  height: getProportionateScreenHeight(70),
-                  width: getProportionateScreenHeight(60),
-                  decoration: BoxDecoration(
-                    // color: Colors.white,
-                    borderRadius: BorderRadius.all(Radius.circular(10)),
-                    image: DecorationImage(
-                      image: AssetImage(ImageConstants.logo_tap),
-                      fit: BoxFit.scaleDown,
+      child: GetBuilder<LocalizationController>(
+        builder: (_) {
+          return GetBuilder<HomeController>(
+            builder: (homeController) {
+              return Scaffold(
+                appBar: AppBar(
+                  shadowColor: Colors.grey,
+                  backgroundColor: Colors.white,
+                  elevation: 3,
+                  toolbarHeight: 60,
+                  leading: Padding(
+                    padding: EdgeInsets.only(left: 20),
+                    child: Container(
+                      height: getProportionateScreenHeight(70),
+                      width: getProportionateScreenHeight(60),
+                      decoration: BoxDecoration(
+                        // color: Colors.white,
+                        borderRadius: BorderRadius.all(Radius.circular(10)),
+                        image: DecorationImage(
+                          image: AssetImage(ImageConstants.logo_tap),
+                          fit: BoxFit.scaleDown,
+                        ),
+                      ),
                     ),
                   ),
-                ),
-              ),
-              actions: <Widget>[
-                IconButton(
-                  padding: EdgeInsets.zero,
-                  icon: Icon(
-                    Icons.format_align_right,
-                    color: Color(0xFFB4B3B3),
-                  ),
-                  onPressed: () {
-                    Navigator.push(
+                  actions: <Widget>[
+                    IconButton(
+                      padding: EdgeInsets.zero,
+                      icon: Icon(
+                        Icons.format_align_right,
+                        color: Color(0xFFB4B3B3),
+                      ),
+                      onPressed: () {
+                        Navigator.push(
                       context,
                       EnterFromRight(exitPage: this, enterPage: SideMenu()),
                     );
@@ -184,7 +187,7 @@ class HomeScreen extends StatelessWidget {
                             onTap: item.onTap,
                             child: GridCardUnit(
                               color: item.color,
-                              cardBodyText: item.title,
+                              cardBodyText: item.title.tr,
                               cardBodyImgPath: item.imagePath,
                               cardHeight:
                                   ((SizeConfig.screenWidth! - 97) / 2) / 1.2,
@@ -198,9 +201,10 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
             ),
-          );
-        },
-      ),
+            );
+          },
+        );
+      }),
     );
   }
 }
