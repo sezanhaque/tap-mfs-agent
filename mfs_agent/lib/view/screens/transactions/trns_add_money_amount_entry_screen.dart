@@ -1,4 +1,5 @@
 import 'package:agentapp/controller/add_money_controller.dart';
+import 'package:agentapp/controller/home_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/util/dimensions.dart';
@@ -18,9 +19,12 @@ class TrnsAddMoneyAmountEntryScreen extends StatefulWidget {
 
 class _TrnsAddMoneyAmountEntryScreenState extends State<TrnsAddMoneyAmountEntryScreen> {
   final List<int> quickAmounts = [500, 1000, 2000, 5000, 10000, 20000];
+  late final HomeController homeController;
   @override
   void initState() {
     super.initState();
+    homeController = Get.find<HomeController>();
+    homeController.viewBalance();
     final controller = Get.find<AddMoneyController>();
     if (Get.arguments != null) {
       controller.setAccountDetails(
@@ -43,7 +47,7 @@ class _TrnsAddMoneyAmountEntryScreenState extends State<TrnsAddMoneyAmountEntryS
     super.dispose();
   }
 
-  void _onContinuePressed() {
+  Future<void> _onContinuePressed() async {
     final controller = Get.find<AddMoneyController>();
     final amount = double.tryParse(controller.amountTextController.text);
     if (amount == null) {
@@ -73,8 +77,26 @@ class _TrnsAddMoneyAmountEntryScreenState extends State<TrnsAddMoneyAmountEntryS
       );
       return;
     }
-    // For UI flow preview, navigate to the next page directly (no API call)
-    Get.toNamed(RouteHelper.getAddMoneySummaryScreen());
+
+    controller.isNextLoading = true;
+    try {
+      final response = await controller.getAddMoneyCharge();
+      if (response.statusCode == 200) {
+        // Pass current balance to summary screen
+        final homeController = Get.find<HomeController>();
+        double currentBalance = double.tryParse(homeController.availableBalance.value) ?? 0.0;
+        Get.toNamed(RouteHelper.getAddMoneySummaryScreen(), arguments: {'currentBalance': currentBalance});
+      } else {
+        Get.snackbar(
+          'Error',
+          controller.errorMessage.isNotEmpty ? controller.errorMessage : 'Failed to get transaction fee',
+          backgroundColor: Colors.red[100],
+          colorText: Colors.red[900],
+        );
+      }
+    } finally {
+      controller.isNextLoading = false;
+    }
   }
 
   void _setQuickAmount(int amount) {
@@ -171,14 +193,17 @@ class _TrnsAddMoneyAmountEntryScreenState extends State<TrnsAddMoneyAmountEntryS
                           child: Column(
                             children: [
                               // Tap balance text
-                              Text(
-                                'tap Balance: ৳ 3500.00',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: Colors.black54,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
+                              Obx(() {
+                                final homeController = Get.find<HomeController>();
+                                return Text(
+                                  'tap Balance: ৳ ${homeController.availableBalance.value}',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: Colors.black54,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                );
+                              }),
                               SizedBox(height: 24),
                               // Amount input
                               Row(
