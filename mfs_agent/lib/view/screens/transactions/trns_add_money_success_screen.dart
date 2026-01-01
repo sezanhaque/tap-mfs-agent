@@ -1,82 +1,209 @@
 
+
 import 'package:agentapp/helper/colors_utils.dart';
-import 'package:agentapp/util/dimensions.dart';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:percent_indicator/circular_percent_indicator.dart';
 
 class TrnsAddMoneySuccessScreen extends StatelessWidget {
   const TrnsAddMoneySuccessScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final String message = Get.arguments != null && Get.arguments['message'] != null
-        ? Get.arguments['message']
-        : 'Your money has been added successfully';
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Colors.white,
-        body: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            const SizedBox(height: 60),
-            Center(
-              child: CircularPercentIndicator(
-                radius: 80.0,
-                lineWidth: 10.0,
-                animation: false,
-                percent: 1.0,
-                center: Icon(
-                  Icons.check_circle,
-                  size: 80,
-                  color: PrimaryColor,
-                ),
-                backgroundColor: Colors.grey.withOpacity(0.3),
-                circularStrokeCap: CircularStrokeCap.round,
-                progressColor: PrimaryColor,
-              ),
-            ),
-            const SizedBox(height: 40),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 32.0),
-              child: Text(
-                message,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 18,
-                ),
-              ),
-            ),
-            const Spacer(),
-            Padding(
-              padding: const EdgeInsets.only(left: 24, right: 24, bottom: 32),
-              child: SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: ElevatedButton(
-                  onPressed: () {
-                    Get.offAllNamed('/trns_add_money_screen');
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: PrimaryColor,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10.0),
-                    ),
-                    elevation: 0,
+    // Get data from arguments
+    final String accountHolderName = Get.arguments?['accountHolderName'] ?? '';
+    final String accountNumber = Get.arguments?['accountNumber'] ?? '';
+    final double amount = Get.arguments?['amount'] ?? 0.0;
+    final double fee = Get.arguments?['fee'] ?? 0.0;
+    final double newBalance = Get.arguments?['newBalance'] ?? 0.0;
+    final String transactionId = Get.arguments?['transactionId'] ?? '';
+    final String dateTime = Get.arguments?['dateTime'] ?? '';
+
+    return Scaffold(
+      backgroundColor: Color(0xFFE8F5E9),
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.all(24),
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                // Tap logo
+                Container(
+                  width: 100,
+                  height: 100,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: [
+                      BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.1),
+                        blurRadius: 10,
+                        spreadRadius: 2,
+                      ),
+                    ],
                   ),
-                  child: const Text(
-                    'Done',
+                  child: Center(
+                    child: Image.asset(
+                      'assets/image/tap_logo.png',
+                      width: 70,
+                      height: 70,
+                      fit: BoxFit.contain,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Icon(
+                          Icons.account_balance_wallet,
+                          size: 50,
+                          color: PrimaryColor,
+                        );
+                      },
+                    ),
+                  ),
+                ),
+                SizedBox(height: 24),
+                // Name and phone
+                if (accountHolderName.isNotEmpty)
+                  Text(
+                    accountHolderName,
                     style: TextStyle(
-                      fontSize: 16,
+                      fontSize: 20,
                       fontWeight: FontWeight.w600,
-                      color: Colors.white,
+                      color: Colors.black87,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                if (accountHolderName.isNotEmpty) SizedBox(height: 4),
+                if (accountNumber.isNotEmpty)
+                  Text(
+                    accountNumber,
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.black54,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                if (accountNumber.isNotEmpty) SizedBox(height: 32),
+                Divider(thickness: 1, color: Colors.grey[300]),
+                SizedBox(height: 24),
+                // Add Money From section
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Add Money From\nTrust Bank',
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: Colors.grey[700],
+                        height: 1.4,
+                      ),
+                    ),
+                    Text(
+                      '৳ ${amount.toStringAsFixed(2)}',
+                      style: TextStyle(
+                        fontSize: 32,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black87,
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 48),
+                // Success card
+                Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.all(24),
+                  decoration: BoxDecoration(
+                    color: PrimaryColor,
+                    borderRadius: BorderRadius.circular(12),
+                    boxShadow: [
+                      BoxShadow(
+                        color: PrimaryColor.withValues(alpha: 0.3),
+                        blurRadius: 15,
+                        spreadRadius: 2,
+                        offset: Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    children: [
+                      // Success icon
+                      Container(
+                        width: 70,
+                        height: 70,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          Icons.check,
+                          size: 45,
+                          color: PrimaryColor,
+                        ),
+                      ),
+                      SizedBox(height: 20),
+                      // Success text
+                      Text(
+                        'Transaction Successful',
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
+                      SizedBox(height: 16),
+                      // Transaction details
+                      Text(
+                        'Received Tk ${amount.toStringAsFixed(2)} from Trust Bank.\nFee Tk ${fee.toStringAsFixed(2)}. Balance Tk ${newBalance.toStringAsFixed(2)}.\nTxID: $transactionId at $dateTime',
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: Colors.white,
+                          height: 1.5,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: 32),
+                // Home button
+                SizedBox(
+                  width: double.infinity,
+                  height: 56,
+                  child: OutlinedButton(
+                    onPressed: () {
+                      Get.offAllNamed('/home');
+                    },
+                    style: OutlinedButton.styleFrom(
+                      side: BorderSide(color: PrimaryColor, width: 2),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      backgroundColor: Colors.white,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'HOME',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: PrimaryColor,
+                            letterSpacing: 1,
+                          ),
+                        ),
+                        SizedBox(width: 8),
+                        Icon(
+                          Icons.arrow_forward,
+                          color: PrimaryColor,
+                          size: 24,
+                        ),
+                      ],
                     ),
                   ),
                 ),
-              ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
