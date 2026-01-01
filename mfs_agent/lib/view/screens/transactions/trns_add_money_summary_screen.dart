@@ -11,21 +11,18 @@ import 'package:get/get.dart';
 class TrnsAddMoneySummaryScreen extends StatelessWidget {
   const TrnsAddMoneySummaryScreen({super.key});
 
-  void _onConfirmPressed(AddMoneyController controller) async {
-    // Bypass API for UI testing, always navigate to OTP screen
-    Get.toNamed(RouteHelper.getAddMoneyOtpScreen());
-    // await _sendOtp(controller);
+
+  void _onConfirmPressed(AddMoneyController controller, BuildContext context) async {
+    await _sendOtp(controller, context);
   }
 
-  Future<void> _sendOtp(AddMoneyController controller) async {
+  Future<void> _sendOtp(AddMoneyController controller, BuildContext context) async {
     try {
       final response = await controller.initAddMoney();
-
+      showApiResponseDialog(context, 'Add Money Init Response', response.body);
       if (response.statusCode == 200) {
         final initResponse = TBLAddMoneyInitResponse.fromJson(response.body);
-
         Get.toNamed(RouteHelper.getAddMoneyOtpScreen());
-
         Get.snackbar(
           'Success',
           initResponse.message.isEmpty
@@ -291,9 +288,9 @@ class TrnsAddMoneySummaryScreen extends StatelessWidget {
                       width: double.infinity,
                       height: 56,
                       child: ElevatedButton(
-                        onPressed: !controller.isLoading
-                            ? () => _onConfirmPressed(controller)
-                            : null,
+                              onPressed: !controller.isLoading
+                                ? () => _onConfirmPressed(controller, context)
+                                : null,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: PrimaryColor,
                           disabledBackgroundColor: Colors.grey[300],
@@ -556,6 +553,25 @@ class TrnsAddMoneySummaryScreen extends StatelessWidget {
                 ),
               ),
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // TEMP: Show API response in a dialog for debugging
+  void showApiResponseDialog(BuildContext context, String title, dynamic response) {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(title),
+        content: SingleChildScrollView(
+          child: Text(response?.toString() ?? 'No response'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text('Close'),
           ),
         ],
       ),

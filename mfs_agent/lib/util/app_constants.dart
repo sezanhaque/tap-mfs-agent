@@ -18,7 +18,7 @@ class AppConstants {
   static String BASE_URL = app_mode == APP_MODE.MOCK
       ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
       : app_mode == APP_MODE.STAGING
-      ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.10-TESTING"
+      ? "https://api.bdkepler.com/agent_middleware-0.0.13-RELEASE"
       : app_mode == APP_MODE.UAT
       ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
       : "https://api.bdkepler.com/agent_middleware-0.0.10-RELEASE";

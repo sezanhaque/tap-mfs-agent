@@ -1,5 +1,4 @@
-
-
+import 'package:agentapp/controller/add_money_controller.dart';
 import 'package:agentapp/controller/otp_controller.dart';
 import 'package:agentapp/controller/user_status_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
@@ -12,9 +11,28 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
+// TEMP: Show API response in a dialog for debugging
+void showApiResponseDialog(BuildContext context, String title, dynamic response) {
+  showDialog(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(title),
+      content: SingleChildScrollView(
+        child: Text(response?.toString() ?? 'No response'),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(ctx).pop(),
+          child: Text('Close'),
+        ),
+      ],
+    ),
+  );
+}
+
 class TrnsAddMoneyOtpScreen extends StatelessWidget {
   final OtpController otpController = Get.put(OtpController());
-  final UserStatusController userStatusController = Get.find<UserStatusController>();
+  final AddMoneyController addMoneyController = Get.find<AddMoneyController>();
 
   TrnsAddMoneyOtpScreen({super.key});
 
@@ -124,10 +142,30 @@ class TrnsAddMoneyOtpScreen extends StatelessWidget {
                           ? Center(child: CircularProgressIndicator())
                           : FooterButton(
                               title: 'Submit',
-                              onPress: userStatusController.otp.value.length == 6
+                              onPress: otpController.otpTextController.text.length == 6 && !addMoneyController.isLoading
                                   ? () async {
-                                      // Call OTP submit logic or navigate to success
-                                      Get.offAllNamed(RouteHelper.getAddMoneySuccessScreen());
+                                      addMoneyController.otpTextController.text = otpController.otpTextController.text;
+                                      final response = await addMoneyController.completeAddMoney();
+                                      showApiResponseDialog(context, 'Add Money Complete Response', response.body);
+                                      if (response.statusCode == 200) {
+                                        final args = {
+                                          'accountHolderName': addMoneyController.accountHolderName,
+                                          'accountNumber': addMoneyController.accountNumber,
+                                          'amount': addMoneyController.amount,
+                                          'fee': addMoneyController.transactionFee,
+                                          'newBalance': 0.0, // Optionally update with real balance if available
+                                          'transactionId': addMoneyController.transactionId,
+                                          'dateTime': DateTime.now().toString(),
+                                        };
+                                        Get.offAllNamed(RouteHelper.getAddMoneySuccessScreen(), arguments: args);
+                                      } else {
+                                        Get.snackbar(
+                                          'Error',
+                                          addMoneyController.errorMessage.isNotEmpty ? addMoneyController.errorMessage : 'Transaction failed',
+                                          backgroundColor: Colors.red[100],
+                                          colorText: Colors.red[900],
+                                        );
+                                      }
                                     }
                                   : null,
                             ),
