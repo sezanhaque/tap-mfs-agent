@@ -32,7 +32,6 @@ class AddMoneyRepo {
   Future<Response> tblAddMoneyInit({
     required String accountName,
     required String accountNumber,
-    required String pin,
     required String purpose,
     required String amount,
     required bool isSave,
@@ -42,7 +41,6 @@ class AddMoneyRepo {
       TBLAddMoneyInitRequest(
         accountName: accountName,
         accountNumber: accountNumber,
-        pin: pin,
         purpose: purpose,
         amount: amount,
         isSave: isSave,

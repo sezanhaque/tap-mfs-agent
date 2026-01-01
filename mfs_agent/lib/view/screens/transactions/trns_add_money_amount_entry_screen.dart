@@ -15,14 +15,13 @@ class TrnsAddMoneyAmountEntryScreen extends StatefulWidget {
       _TrnsAddMoneyAmountEntryScreenState();
 }
 
-class _TrnsAddMoneyAmountEntryScreenState
-    extends State<TrnsAddMoneyAmountEntryScreen> {
+
+class _TrnsAddMoneyAmountEntryScreenState extends State<TrnsAddMoneyAmountEntryScreen> {
+  final List<int> quickAmounts = [500, 1000, 2000, 5000, 10000, 20000];
   @override
   void initState() {
     super.initState();
-
     final controller = Get.find<AddMoneyController>();
-
     if (Get.arguments != null) {
       controller.setAccountDetails(
         accNumber: Get.arguments['accountNumber'] ?? '',
@@ -30,7 +29,6 @@ class _TrnsAddMoneyAmountEntryScreenState
         accRemarks: Get.arguments['remarks'] ?? '',
       );
     }
-
     controller.amountTextController.addListener(_validateAmount);
   }
 
@@ -41,17 +39,13 @@ class _TrnsAddMoneyAmountEntryScreenState
 
   @override
   void dispose() {
-    Get.find<AddMoneyController>().amountTextController.removeListener(
-      _validateAmount,
-    );
+    Get.find<AddMoneyController>().amountTextController.removeListener(_validateAmount);
     super.dispose();
   }
 
-  void _onContinuePressed() async {
+  void _onContinuePressed() {
     final controller = Get.find<AddMoneyController>();
-
     final amount = double.tryParse(controller.amountTextController.text);
-
     if (amount == null) {
       Get.snackbar(
         'Error',
@@ -61,7 +55,6 @@ class _TrnsAddMoneyAmountEntryScreenState
       );
       return;
     }
-
     if (amount < controller.minAmount) {
       Get.snackbar(
         'Error',
@@ -71,7 +64,6 @@ class _TrnsAddMoneyAmountEntryScreenState
       );
       return;
     }
-
     if (amount > controller.maxAmount) {
       Get.snackbar(
         'Error',
@@ -81,28 +73,13 @@ class _TrnsAddMoneyAmountEntryScreenState
       );
       return;
     }
+    // For UI flow preview, navigate to the next page directly (no API call)
+    Get.toNamed(RouteHelper.getAddMoneySummaryScreen());
+  }
 
-    try {
-      final response = await controller.getAddMoneyCharge();
-
-      if (response.statusCode == 200) {
-        Get.toNamed(RouteHelper.getAddMoneySummaryScreen());
-      } else {
-        Get.snackbar(
-          'Error',
-          controller.errorMessage,
-          backgroundColor: Colors.red[100],
-          colorText: Colors.red[900],
-        );
-      }
-    } catch (e) {
-      Get.snackbar(
-        'Error',
-        'Failed to connect to server. Please try again.',
-        backgroundColor: Colors.red[100],
-        colorText: Colors.red[900],
-      );
-    }
+  void _setQuickAmount(int amount) {
+    final controller = Get.find<AddMoneyController>();
+    controller.amountTextController.text = amount.toString();
   }
 
   @override
@@ -110,13 +87,13 @@ class _TrnsAddMoneyAmountEntryScreenState
     return GetBuilder<AddMoneyController>(
       builder: (controller) {
         final isButtonEnabled = controller.validateAmount();
-        final totalAmount =
-            (double.tryParse(controller.amountTextController.text) ?? 0.0) +
-            controller.transactionFee;
+        final amount = controller.amountTextController.text.isEmpty 
+            ? '0' 
+            : controller.amountTextController.text;
 
         return Scaffold(
           backgroundColor: Colors.grey[50],
-          appBar: CustomAppBar(title: 'add_money'.tr),
+          appBar: CustomAppBar(title: 'Add Money'),
           body: Column(
             children: [
               Expanded(
@@ -124,45 +101,163 @@ class _TrnsAddMoneyAmountEntryScreenState
                   child: Padding(
                     padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        _buildBankInfoSection(),
-                        SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
-                        _buildAccountDetailsCard(controller),
-                        SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-                        Text(
-                          'Enter Amount',
-                          style: TextStyle(
-                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.black87,
+                        // Bank info and account number card
+                        Container(
+                          padding: EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(20.0),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.grey.withAlpha(25),
+                                spreadRadius: 1,
+                                blurRadius: 10,
+                                offset: Offset(0, 2),
+                              ),
+                            ],
+                          ),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 60,
+                                height: 60,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(12),
+                                  child: Image.asset(
+                                    'assets/image/tbl_thumb.png',
+                                    fit: BoxFit.contain,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return Icon(
+                                        Icons.account_balance,
+                                        size: 40,
+                                        color: PrimaryColor,
+                                      );
+                                    },
+                                  ),
+                                ),
+                              ),
+                              SizedBox(width: 16),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'A/C No: ${controller.accountNumber}',
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.black87,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
-                        _buildAmountInputField(controller, isButtonEnabled),
-                        SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-                        Text(
-                          'Min: ${controller.minAmount.toStringAsFixed(0)} BDT | Max: ${controller.maxAmount.toStringAsFixed(0)} BDT',
-                          style: TextStyle(
-                            fontSize: Dimensions.FONT_SIZE_SMALL,
-                            color: Colors.grey[600],
+                        SizedBox(height: 24),
+                        // Amount input section
+                        Container(
+                          width: double.infinity,
+                          padding: EdgeInsets.all(32),
+                          decoration: BoxDecoration(
+                            color: Colors.grey[200],
+                            borderRadius: BorderRadius.circular(20.0),
+                          ),
+                          child: Column(
+                            children: [
+                              // Tap balance text
+                              Text(
+                                'tap Balance: ৳ 3500.00',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: Colors.black54,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              SizedBox(height: 24),
+                              // Amount input
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    '৳ ',
+                                    style: TextStyle(
+                                      fontSize: 48,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.black87,
+                                    ),
+                                  ),
+                                  Flexible(
+                                    child: IntrinsicWidth(
+                                      child: TextField(
+                                        controller: controller.amountTextController,
+                                        keyboardType: TextInputType.number,
+                                        inputFormatters: [
+                                          FilteringTextInputFormatter.digitsOnly
+                                        ],
+                                        textAlign: TextAlign.left,
+                                        style: TextStyle(
+                                          fontSize: 48,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.black87,
+                                        ),
+                                        decoration: InputDecoration(
+                                          hintText: '0',
+                                          hintStyle: TextStyle(
+                                            color: Colors.grey[400],
+                                            fontSize: 48,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                          border: InputBorder.none,
+                                          isDense: true,
+                                          contentPadding: EdgeInsets.zero,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: 32),
+                              // Quick amount buttons
+                              GridView.builder(
+                                shrinkWrap: true,
+                                physics: NeverScrollableScrollPhysics(),
+                                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 3,
+                                  crossAxisSpacing: 12,
+                                  mainAxisSpacing: 12,
+                                  childAspectRatio: 2.1, // less wide, more height
+                                ),
+                                itemCount: quickAmounts.length,
+                                itemBuilder: (context, index) {
+                                  return _buildQuickAmountButton(
+                                    quickAmounts[index],
+                                    controller,
+                                  );
+                                },
+                              ),
+                            ],
                           ),
                         ),
-                        SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-                        _buildTransactionSummary(controller, totalAmount),
-                        SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
                       ],
                     ),
                   ),
                 ),
               ),
+              // Bottom button
               Container(
                 padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.grey.withValues(alpha: 0.2),
+                      color: Colors.grey.withAlpha(50),
                       spreadRadius: 1,
                       blurRadius: 5,
                       offset: Offset(0, -2),
@@ -171,7 +266,7 @@ class _TrnsAddMoneyAmountEntryScreenState
                 ),
                 child: SizedBox(
                   width: double.infinity,
-                  height: 50,
+                  height: 56,
                   child: ElevatedButton(
                     onPressed: isButtonEnabled && !controller.isNextLoading
                         ? _onContinuePressed
@@ -180,7 +275,7 @@ class _TrnsAddMoneyAmountEntryScreenState
                       backgroundColor: PrimaryColor,
                       disabledBackgroundColor: Colors.grey[300],
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10.0),
+                        borderRadius: BorderRadius.circular(12.0),
                       ),
                       elevation: 0,
                     ),
@@ -195,13 +290,24 @@ class _TrnsAddMoneyAmountEntryScreenState
                               ),
                             ),
                           )
-                        : Text(
-                            'Continue',
-                            style: TextStyle(
-                              fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
-                            ),
+                        : Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                'PAY ৳ $amount',
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              SizedBox(width: 8),
+                              Icon(
+                                Icons.arrow_forward,
+                                color: Colors.white,
+                                size: 20,
+                              ),
+                            ],
                           ),
                   ),
                 ),
@@ -213,240 +319,29 @@ class _TrnsAddMoneyAmountEntryScreenState
     );
   }
 
-  Widget _buildBankInfoSection() {
-    return Container(
-      padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(10.0),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.1),
-            spreadRadius: 1,
-            blurRadius: 4,
-            offset: Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 52,
-            height: 52,
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.asset(
-                'assets/image/tbl_thumb.png',
-                fit: BoxFit.contain,
-                errorBuilder: (context, error, stackTrace) {
-                  return Icon(
-                    Icons.account_balance,
-                    size: 32,
-                    color: PrimaryColor,
-                  );
-                },
-              ),
-            ),
-          ),
-          SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
-          Expanded(
-            child: Text(
-              'Trust Bank',
-              style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_LARGE,
-                fontWeight: FontWeight.w600,
-                color: Colors.black87,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildAccountDetailsCard(AddMoneyController controller) {
-    return Container(
-      padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(10.0),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.1),
-            spreadRadius: 1,
-            blurRadius: 4,
-            offset: Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Account Details',
-            style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_DEFAULT,
-              fontWeight: FontWeight.w600,
-              color: Colors.black87,
-            ),
-          ),
-          SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
-          _buildDetailRow('Account Number', controller.accountNumber),
-          SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-          _buildDetailRow('Account Holder', controller.accountHolderName),
-          if (controller.remarks.isNotEmpty) ...[
-            SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-            _buildDetailRow('Remarks', controller.remarks),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _buildDetailRow(String label, String value) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          flex: 2,
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_SMALL,
-              color: Colors.grey[600],
-            ),
-          ),
+  Widget _buildQuickAmountButton(int amount, AddMoneyController controller) {
+    final isSelected = controller.amountTextController.text == amount.toString();
+    return OutlinedButton(
+      onPressed: () => _setQuickAmount(amount),
+      style: OutlinedButton.styleFrom(
+        backgroundColor: isSelected ? PrimaryColor.withAlpha(25) : Colors.white,
+        side: BorderSide(
+          color: isSelected ? PrimaryColor : Colors.grey[400]!,
+          width: isSelected ? 2 : 1,
         ),
-        Expanded(
-          flex: 3,
-          child: Text(
-            value,
-            style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_SMALL,
-              color: Colors.black87,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8.0),
         ),
-      ],
-    );
-  }
-
-  Widget _buildAmountInputField(
-    AddMoneyController controller,
-    bool isButtonEnabled,
-  ) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: Dimensions.PADDING_SIZE_DEFAULT,
-        vertical: 8,
+        padding: EdgeInsets.symmetric(vertical: 6), // less vertical padding
       ),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(10.0),
-        border: Border.all(
-          color: isButtonEnabled ? PrimaryColor : Colors.grey[300]!,
-          width: isButtonEnabled ? 2 : 1,
+      child: Text(
+        '৳ $amount',
+        style: TextStyle(
+          fontSize: 15,
+          fontWeight: FontWeight.w600,
+          color: isSelected ? PrimaryColor : Colors.black87,
         ),
       ),
-      child: Row(
-        children: [
-          Text(
-            'BDT',
-            style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_LARGE,
-              fontWeight: FontWeight.w600,
-              color: Colors.grey[700],
-            ),
-          ),
-          SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
-          Expanded(
-            child: TextField(
-              controller: controller.amountTextController,
-              keyboardType: TextInputType.number,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.w600,
-                color: Colors.black87,
-              ),
-              decoration: InputDecoration(
-                hintText: '0',
-                hintStyle: TextStyle(
-                  color: Colors.grey[400],
-                  fontSize: 24,
-                  fontWeight: FontWeight.w600,
-                ),
-                border: InputBorder.none,
-                isDense: true,
-                contentPadding: EdgeInsets.zero,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTransactionSummary(
-    AddMoneyController controller,
-    double totalAmount,
-  ) {
-    final amountText = controller.amountTextController.text;
-    final displayAmount = amountText.isEmpty
-        ? '0.00'
-        : double.parse(amountText).toStringAsFixed(2);
-
-    return Container(
-      padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
-      decoration: BoxDecoration(
-        color: Colors.blue[50],
-        borderRadius: BorderRadius.circular(10.0),
-        border: Border.all(color: Colors.blue[200]!),
-      ),
-      child: Column(
-        children: [
-          _buildSummaryRow('Amount', displayAmount),
-          SizedBox(height: 8),
-          _buildSummaryRow(
-            'Transaction Fee',
-            controller.transactionFee.toStringAsFixed(2),
-          ),
-          SizedBox(height: 8),
-          Divider(thickness: 1),
-          SizedBox(height: 8),
-          _buildSummaryRow(
-            'Total Amount',
-            totalAmount.toStringAsFixed(2),
-            isBold: true,
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildSummaryRow(String label, String value, {bool isBold = false}) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: Dimensions.FONT_SIZE_DEFAULT,
-            color: Colors.black87,
-            fontWeight: isBold ? FontWeight.w600 : FontWeight.normal,
-          ),
-        ),
-        Text(
-          '$value BDT',
-          style: TextStyle(
-            fontSize: Dimensions.FONT_SIZE_DEFAULT,
-            color: Colors.black87,
-            fontWeight: isBold ? FontWeight.w600 : FontWeight.normal,
-          ),
-        ),
-      ],
     );
   }
 }

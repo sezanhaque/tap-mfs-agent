@@ -37,7 +37,6 @@ class AddMoneyController extends GetxController implements GetxService {
 
   // Form Controllers
   TextEditingController amountTextController = TextEditingController();
-  TextEditingController pinTextController = TextEditingController();
   TextEditingController otpTextController = TextEditingController();
   TextEditingController accountNumberController = TextEditingController();
   TextEditingController accountHolderNameController = TextEditingController();
@@ -72,7 +71,6 @@ class AddMoneyController extends GetxController implements GetxService {
 
   void resetState() {
     amountTextController.clear();
-    pinTextController.clear();
     otpTextController.clear();
     accountNumberController.clear();
     accountHolderNameController.clear();
@@ -121,10 +119,7 @@ class AddMoneyController extends GetxController implements GetxService {
     return amt != null && amt >= minAmount && amt <= maxAmount;
   }
 
-  bool validatePin() {
-    return pinTextController.text.isNotEmpty &&
-        pinTextController.text.length == 4;
-  }
+
 
   bool validateOtp() {
     return otpTextController.text.isNotEmpty &&
@@ -202,7 +197,6 @@ class AddMoneyController extends GetxController implements GetxService {
       final response = await addMoneyRepo.tblAddMoneyInit(
         accountName: accountHolderName,
         accountNumber: accountNumber,
-        pin: pinTextController.text,
         purpose: remarks.isEmpty ? 'Add Money' : remarks,
         amount: amount.toString(),
         isSave: isSave,

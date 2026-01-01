@@ -82,6 +82,7 @@ import '../view/screens/transactions/trns_add_money_account_input_screen.dart';
 import '../view/screens/transactions/trns_add_money_amount_entry_screen.dart';
 import '../view/screens/transactions/trns_add_money_summary_screen.dart';
 import '../view/screens/transactions/trns_add_money_otp_screen.dart';
+import '../binding/add_money_otp_binding.dart';
 import '../view/screens/transactions/trns_add_money_success_screen.dart';
 
 class RouteHelper {
@@ -701,6 +702,7 @@ class RouteHelper {
     GetPage(
       name: _addMoneyOtpScreen,
       page: () => TrnsAddMoneyOtpScreen(),
+      binding: AddMoneyOtpBinding(),
     ),
 
     GetPage(
