@@ -5,6 +5,8 @@ import 'package:agentapp/helper/colors_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:agentapp/helper/route_helper.dart';
+
 class TrnsAddMoneySuccessScreen extends StatelessWidget {
   const TrnsAddMoneySuccessScreen({super.key});
 
@@ -170,7 +172,7 @@ class TrnsAddMoneySuccessScreen extends StatelessWidget {
                   height: 56,
                   child: OutlinedButton(
                     onPressed: () {
-                      Get.offAllNamed('/home');
+                      Get.offAllNamed(RouteHelper.getDashboardRoute());
                     },
                     style: OutlinedButton.styleFrom(
                       side: BorderSide(color: PrimaryColor, width: 2),
