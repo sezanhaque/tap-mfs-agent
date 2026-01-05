@@ -57,9 +57,9 @@ dependencies:
   
   # Share utilities
   open_filex: ^4.7.0
-  share_plus: ^11.1.0
-  device_info_plus: ^11.5.0
-  connectivity_plus: ^6.1.5
+  share_plus: ^12.0.1
+  device_info_plus: ^12.3.0
+  connectivity_plus: ^7.0.0
   
   permission_handler: ^12.0.1
 
@@ -70,7 +70,7 @@ dependencies:
   percent_indicator: ^4.2.5
   http_parser: ^4.1.2
   path: ^1.9.1
-  android_id: ^0.4.0
+  android_id: ^0.5.1
   crypto: ^3.0.6
   uuid: ^4.5.2
   # firebase_installations: ^16.3.6

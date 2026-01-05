@@ -19,9 +19,9 @@ class HomeController extends GetxController implements GetxService {
   var availableBalance = "".obs;
   var showBalance = false.obs;
 
-  List<CardGridItem> cardGridItems = [
+  List<CardGridItem> get cardGridItems => [
     CardGridItem(
-      title: 'customer_registration'.tr,
+      title: 'customer_registration',
       color: GridColor1,
       imagePath: ImageConstants.customer_reg,
       onTap: () {
@@ -29,7 +29,7 @@ class HomeController extends GetxController implements GetxService {
       },
     ),
     CardGridItem(
-      title: 'cash_in'.tr,
+      title: 'cash_in',
       color: GridColor2,
       imagePath: ImageConstants.cashin,
       onTap: () {
@@ -37,7 +37,7 @@ class HomeController extends GetxController implements GetxService {
       },
     ),
     CardGridItem(
-      title: 'b2b'.tr,
+      title: 'b2b',
       color: GridColor3,
       imagePath: ImageConstants.b2b,
       onTap: () {
@@ -45,7 +45,7 @@ class HomeController extends GetxController implements GetxService {
       },
     ),
     CardGridItem(
-      title: 'bill_pay'.tr,
+      title: 'bill_pay',
       color: GridColor4,
       imagePath: ImageConstants.bill_pay,
       onTap: () {
@@ -53,7 +53,7 @@ class HomeController extends GetxController implements GetxService {
       },
     ),
     CardGridItem(
-      title: 'fees'.tr,
+      title: 'fees',
       color: GridColor4,
       imagePath: ImageConstants.bill_pay,
       onTap: () {
@@ -61,7 +61,7 @@ class HomeController extends GetxController implements GetxService {
       },
     ),
     CardGridItem(
-      title: 'b2b_collection'.tr,
+      title: 'b2b_collection',
       color: GridColor2,
       imagePath: ImageConstants.merchant_payment,
       onTap: () {
@@ -80,7 +80,7 @@ class HomeController extends GetxController implements GetxService {
       },
     ),
     // CardGridItem(
-    //   title: 'bank_transfer'.tr,
+    //   title: 'bank_transfer',
     //   color: GridColor1,
     //   imagePath: ImageConstants.cashin,
     //   onTap: () {},

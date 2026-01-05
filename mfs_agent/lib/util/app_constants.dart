@@ -281,12 +281,12 @@ class AppConstants {
       countryCode: 'US',
       languageCode: 'en',
     ),
-    LanguageModel(
-      imageUrl: ImageConstants.arabic,
-      languageName: 'Bengali',
-      countryCode: 'BN',
-      languageCode: 'bn',
-    ),
+        LanguageModel(
+            imageUrl: ImageConstants.arabic,
+            languageName: 'বাংলা',
+            countryCode: 'BN',
+            languageCode: 'bn',
+        ),
   ];
   static List<String> MAPolicyTypes = [
     "Premium",
