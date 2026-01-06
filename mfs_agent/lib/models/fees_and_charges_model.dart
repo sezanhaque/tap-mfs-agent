@@ -16,11 +16,16 @@ class FeesAndChargesModel {
     this.FromUserNumber,
     this.ToUserNumber,
   });
-  double? _parseValue(String? value) {
-    if (value == null || value.isEmpty) {
+  double? _parseValue(dynamic value) {
+    if (value == null) {
       return 0;
-    } else {
+    } else if (value is String) {
+      if (value.isEmpty) return 0;
       return double.tryParse(value);
+    } else if (value is num) {
+      return value.toDouble();
+    } else {
+      return 0;
     }
   }
 
