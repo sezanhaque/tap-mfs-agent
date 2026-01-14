@@ -32,7 +32,6 @@ import 'package:agentapp/data/repository/statement_repo.dart';
 import 'package:agentapp/data/repository/trns_repo.dart';
 import 'package:agentapp/data/repository/user_status_repo.dart';
 import 'package:agentapp/data/repository/add_money_repo.dart';
-import 'package:agentapp/data/api/add_money_provider.dart';
 import 'package:agentapp/controller/add_money_controller.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:flutter/services.dart';
@@ -96,9 +95,6 @@ Future<Map<String, Map<String, String>>> init() async {
     ),
   );
 
-  Get.lazyPut(() => AddMoneyProvider(apiClient: Get.find()));
-  Get.lazyPut(() => AddMoneyRepo(addMoneyProvider: Get.find()));
-
   // Controller
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
   Get.lazyPut(() => SplashController(splashRepo: Get.find()));
@@ -118,6 +114,8 @@ Future<Map<String, Map<String, String>>> init() async {
     () => TrnsController(sharedPreferences: Get.find(), trnsRepo: Get.find()),
   );
   Get.lazyPut(() => StatementController(statementRepo: Get.find()));
+
+  Get.lazyPut(() => AddMoneyRepo(apiClient: Get.find()));
   Get.lazyPut(
     () => AddMoneyController(
       addMoneyRepo: Get.find(),

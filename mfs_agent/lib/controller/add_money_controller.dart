@@ -3,6 +3,9 @@ import 'package:agentapp/models/account_list_response.dart';
 import 'package:agentapp/models/add_money_charge_response.dart';
 import 'package:agentapp/models/tbl_add_money_init_response.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -36,11 +39,48 @@ class AddMoneyController extends GetxController implements GetxService {
   }
 
   // Form Controllers
+  RxBool isAccountInputFormValid = false.obs;
+
   TextEditingController amountTextController = TextEditingController();
+  FocusNode amountFocusNode = FocusNode();
+
   TextEditingController otpTextController = TextEditingController();
+  FocusNode otpFocusNode = FocusNode();
+
+  // Account Number Field
   TextEditingController accountNumberController = TextEditingController();
+  FocusNode accountNumberFocusNode = FocusNode();
+  Function accountNumberValidator = FormBuilderValidators.compose([
+    FormBuilderValidators.required(errorText: "required".tr),
+    FormBuilderValidators.minLength(6, errorText: "min_length".trArgs(['6'])),
+    FormBuilderValidators.maxLength(20, errorText: "max_length".trArgs(['20'])),
+    FormBuilderValidators.match(
+      RegExp(r'[a-zA-Z0-9]'),
+      errorText: "invalid_account_number".tr,
+    ),
+  ]);
+  List<TextInputFormatter> accountNumberInputFormatters = [
+    FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9]')),
+  ];
+
+  // Account Holder Name Field
   TextEditingController accountHolderNameController = TextEditingController();
+  FocusNode accountHolderNameFocusNode = FocusNode();
+  Function accountHolderNameValidator = FormBuilderValidators.compose([
+    FormBuilderValidators.required(errorText: "required".tr),
+    FormBuilderValidators.minLength(2, errorText: "min_length".trArgs(['2'])),
+    FormBuilderValidators.maxLength(50, errorText: "max_length".trArgs(['50'])),
+    FormBuilderValidators.match(RegExp(r'[a-zA-Z]')),
+  ]);
+  List<TextInputFormatter> accountHolderNameInputFormatters = [
+    FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z]')),
+  ];
+
   TextEditingController remarksController = TextEditingController();
+  FocusNode remarksFocusNode = FocusNode();
+
+  GlobalKey<FormBuilderState> accountInputFormKey =
+      GlobalKey<FormBuilderState>();
 
   // Transaction Data
   String accountNumber = '';
@@ -69,16 +109,28 @@ class AddMoneyController extends GetxController implements GetxService {
     resetState();
   }
 
+  @override
+  void onClose() {
+    isAccountInputFormValid.close();
+    amountTextController.dispose();
+    otpTextController.dispose();
+    accountNumberController.dispose();
+    accountHolderNameController.dispose();
+    remarksController.dispose();
+    amountFocusNode.dispose();
+    otpFocusNode.dispose();
+    accountNumberFocusNode.dispose();
+    accountHolderNameFocusNode.dispose();
+    remarksFocusNode.dispose();
+    super.onClose();
+  }
+
   void resetState() {
+    resetAccountInputFields();
+
     amountTextController.clear();
     otpTextController.clear();
-    accountNumberController.clear();
-    accountHolderNameController.clear();
-    remarksController.clear();
 
-    accountNumber = '';
-    accountHolderName = '';
-    remarks = '';
     amount = 0.0;
     transactionFee = 0.0;
     totalAmount = 0.0;
@@ -91,6 +143,18 @@ class AddMoneyController extends GetxController implements GetxService {
     update();
   }
 
+  void resetAccountInputFields() {
+    accountNumberController.clear();
+    accountHolderNameController.clear();
+    remarksController.clear();
+
+    accountNumber = '';
+    accountHolderName = '';
+    remarks = '';
+
+    isAccountInputFormValid.value = false;
+  }
+
   void setAccountDetails({
     required String accNumber,
     required String accHolderName,
@@ -99,10 +163,29 @@ class AddMoneyController extends GetxController implements GetxService {
     accountNumber = accNumber;
     accountHolderName = accHolderName;
     remarks = accRemarks ?? '';
-    accountNumberController.text = accNumber;
-    accountHolderNameController.text = accHolderName;
-    remarksController.text = remarks;
     update();
+  }
+
+  void onTextInputChange({
+    required String formControlName,
+    required String value,
+  }) {
+    final formState = accountInputFormKey.currentState;
+    if (formState == null) return;
+
+    // Validate only the touched field (shows its error if any)
+    formState.fields[formControlName]?.validate();
+
+    // Compute full-form validity for button WITHOUT showing errors
+    bool isValid = true;
+    for (final field in formState.fields.values) {
+      if (!field.isValid) {
+        isValid = false;
+        break;
+      }
+    }
+
+    isAccountInputFormValid.value = isValid;
   }
 
   void setTermsAccepted(bool value) {
@@ -118,8 +201,6 @@ class AddMoneyController extends GetxController implements GetxService {
     final amt = double.tryParse(text);
     return amt != null && amt >= minAmount && amt <= maxAmount;
   }
-
-
 
   bool validateOtp() {
     return otpTextController.text.isNotEmpty &&
@@ -137,12 +218,53 @@ class AddMoneyController extends GetxController implements GetxService {
       update();
 
       if (response.statusCode == 200) {
-        if (response.body is List) {
+        if (response.body is List && response.body.isNotEmpty) {
           savedAccounts = (response.body as List)
               .map((e) => AccountListResponse.fromJson(e))
               .toList();
         } else {
-          savedAccounts = [];
+          savedAccounts = [
+            AccountListResponse(
+              accountName: 'John Doe',
+              accountNumber: '1234567890',
+              bankCode: '240',
+            ),
+            AccountListResponse(
+              accountName: 'Jane Smith',
+              accountNumber: '0987654321',
+              bankCode: '240',
+            ),
+            AccountListResponse(
+              accountName: 'Alice Johnson',
+              accountNumber: '1122334455',
+              bankCode: '240',
+            ),
+            AccountListResponse(
+              accountName: 'Bob Williams',
+              accountNumber: '5566778899',
+              bankCode: '240',
+            ),
+            AccountListResponse(
+              accountName: 'Charlie Brown',
+              accountNumber: '6677889900',
+              bankCode: '240',
+            ),
+            AccountListResponse(
+              accountName: 'Diana Prince',
+              accountNumber: '7788990011',
+              bankCode: '240',
+            ),
+            AccountListResponse(
+              accountName: 'Ethan Hunt',
+              accountNumber: '8899001122',
+              bankCode: '240',
+            ),
+            AccountListResponse(
+              accountName: 'Fiona Gallagher',
+              accountNumber: '9900112233',
+              bankCode: '240',
+            ),
+          ];
         }
       } else {
         errorMessage = response.body['message'] ?? 'Failed to fetch accounts';

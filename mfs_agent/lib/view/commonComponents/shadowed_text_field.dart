@@ -26,6 +26,7 @@ class ShadowedTextField extends StatefulWidget {
   final bool obscureText;
   final List<TextInputFormatter>? inputFormatters;
   final double cursorHeight;
+  final Function? onEditingComplete;
 
   ShadowedTextField({
     this.formKey,
@@ -47,6 +48,7 @@ class ShadowedTextField extends StatefulWidget {
     this.obscureText = false,
     this.suffixIconOnTap,
     this.cursorHeight = Dimensions.FONT_SIZE_DEFAULT,
+    this.onEditingComplete,
     super.key,
   });
 
@@ -161,6 +163,7 @@ class ShadowedTextFieldState extends State<ShadowedTextField> {
           ),
           onChanged:
               widget.onChange as void Function(String?)? ?? formFieldOnChange,
+          onEditingComplete: widget.onEditingComplete as void Function()?,
         ),
       ],
     );

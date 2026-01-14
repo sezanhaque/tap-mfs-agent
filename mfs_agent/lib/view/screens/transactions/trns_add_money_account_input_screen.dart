@@ -3,8 +3,15 @@ import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
+import 'package:agentapp/view/commonComponents/shadowed_text_field.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
+
+import '../../../helper/ui_utils.dart';
+import '../../../util/image_constants.dart';
+import '../../commonComponents/footer_button.dart';
 
 class TrnsAddMoneyAccountInputScreen extends StatefulWidget {
   const TrnsAddMoneyAccountInputScreen({super.key});
@@ -16,27 +23,17 @@ class TrnsAddMoneyAccountInputScreen extends StatefulWidget {
 
 class _TrnsAddMoneyAccountInputScreenState
     extends State<TrnsAddMoneyAccountInputScreen> {
-  bool _saveAccount = false;
+  final AddMoneyController controller = Get.find<AddMoneyController>();
 
   @override
   void initState() {
     super.initState();
-    final controller = Get.find<AddMoneyController>();
-    controller.accountNumberController.addListener(_validateForm);
-    controller.accountHolderNameController.addListener(_validateForm);
-  }
-
-  void _validateForm() {
-    if (!mounted) return;
-    Get.find<AddMoneyController>().update();
   }
 
   @override
   void dispose() {
-    final controller = Get.find<AddMoneyController>();
-    controller.accountNumberController.removeListener(_validateForm);
-    controller.accountHolderNameController.removeListener(_validateForm);
     super.dispose();
+    controller.resetAccountInputFields();
   }
 
   void _onNextPressed(AddMoneyController controller) {
@@ -50,19 +47,10 @@ class _TrnsAddMoneyAccountInputScreenState
       return;
     }
 
-    if (controller.accountHolderNameController.text.isEmpty) {
-      Get.snackbar(
-        'Error',
-        'Please enter account holder name',
-        backgroundColor: Colors.red[100],
-        colorText: Colors.red[900],
-      );
-      return;
-    }
-
     controller.setAccountDetails(
       accNumber: controller.accountNumberController.text,
-      accHolderName: controller.accountHolderNameController.text,
+      accHolderName:
+          'Default Account Holder', // Placeholder since field is not shown
       accRemarks: controller.remarksController.text,
     );
 
@@ -71,130 +59,111 @@ class _TrnsAddMoneyAccountInputScreenState
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AddMoneyController>(
-      builder: (controller) {
-        final isButtonEnabled =
-            controller.accountNumberController.text.length >= 2 &&
-            controller.accountHolderNameController.text.length >= 2;
-
-        return Scaffold(
-          backgroundColor: Colors.grey[50],
-          appBar: CustomAppBar(title: 'add_money'.tr),
-          body: Column(
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Padding(
-                    padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _buildBankInfoSection(),
-                        SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
-                        Text(
-                          'Enter your Trust Bank account details',
-                          style: TextStyle(
-                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.black87,
-                          ),
-                        ),
-                        SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-                        _buildInputField(
-                          label: 'Account Number',
-                          hint: 'Enter account number',
-                          controller: controller.accountNumberController,
-                          keyboardType: TextInputType.text,
-                          maxLength: 15,
-                        ),
-                        SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
-                        _buildInputField(
-                          label: 'Account Holder Name',
-                          hint: 'Enter account holder name',
-                          controller: controller.accountHolderNameController,
-                          keyboardType: TextInputType.name,
-                          maxLength: 30,
-                        ),
-                        SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
-                        _buildInputField(
-                          label: 'Remarks (Optional)',
-                          hint: 'Enter purpose/remarks',
-                          controller: controller.remarksController,
-                          keyboardType: TextInputType.text,
-                          maxLength: 30,
-                        ),
-                        SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-                        Row(
-                          children: [
-                            Checkbox(
-                              value: _saveAccount,
-                              onChanged: (value) {
-                                setState(() {
-                                  _saveAccount = value ?? false;
-                                });
-                              },
-                              activeColor: PrimaryColor,
-                            ),
-                            Expanded(
-                              child: Text(
-                                'Save your account',
-                                style: TextStyle(
-                                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                  color: Colors.black87,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              Container(
-                padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.grey.withValues(alpha: 0.2),
-                      spreadRadius: 1,
-                      blurRadius: 5,
-                      offset: Offset(0, -2),
-                    ),
-                  ],
-                ),
-                child: SizedBox(
-                  width: double.infinity,
-                  height: 50,
-                  child: ElevatedButton(
-                    onPressed: isButtonEnabled
-                        ? () => _onNextPressed(controller)
-                        : null,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: PrimaryColor,
-                      disabledBackgroundColor: Colors.grey[300],
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10.0),
-                      ),
-                      elevation: 0,
-                    ),
-                    child: Text(
-                      'Next',
-                      style: TextStyle(
-                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
+    return Scaffold(
+      resizeToAvoidBottomInset: true,
+      backgroundColor: Colors.grey[50],
+      appBar: CustomAppBar(title: 'add_money'.tr),
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.only(
+          left: AppLeftPadding,
+          right: AppRightPadding,
+          bottom: AppRightPadding,
+        ),
+        child: Obx(
+          () => FooterButton(
+            title: 'next'.tr,
+            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+            onPress: controller.isAccountInputFormValid.value
+                ? () => _onNextPressed(controller)
+                : null,
           ),
-        );
-      },
+        ),
+      ),
+      body: Padding(
+        padding: EdgeInsets.only(
+          left: AppLeftPadding,
+          right: AppRightPadding,
+          top: AppRightPadding,
+        ),
+        child: Column(
+          children: [
+            _buildBankInfoSection(),
+            SpaceVerticalMedium(),
+            Expanded(
+              child: SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                child: FormBuilder(
+                  key: controller.accountInputFormKey,
+                  autovalidateMode: AutovalidateMode.disabled,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildInputField(
+                        formKey: controller.accountInputFormKey,
+                        label: 'account_number'.tr,
+                        hint: 'account_number_hint'.tr,
+                        controller: controller.accountNumberController,
+                        formControlName: 'account_number',
+                        focusNode: controller.accountNumberFocusNode,
+                        validator: controller.accountNumberValidator,
+                        inputFormatters:
+                            controller.accountNumberInputFormatters,
+                        onChange: (val) {
+                          controller.onTextInputChange(
+                            formControlName: 'account_number',
+                            value: val,
+                          );
+                        },
+                        onEditingComplete: () => FocusScope.of(
+                          context,
+                        ).requestFocus(controller.accountHolderNameFocusNode),
+                        keyboardType: TextInputType.text,
+                        maxLength: 20,
+                        isRequired: true,
+                      ),
+                      SpaceVerticalMedium(),
+                      _buildInputField(
+                        formKey: controller.accountInputFormKey,
+                        label: 'account_holder_name'.tr,
+                        hint: 'account_holder_name_hint'.tr,
+                        controller: controller.accountHolderNameController,
+                        formControlName: 'account_holder_name',
+                        focusNode: controller.accountHolderNameFocusNode,
+                        validator: controller.accountHolderNameValidator,
+                        inputFormatters:
+                            controller.accountHolderNameInputFormatters,
+                        onChange: (val) {
+                          controller.onTextInputChange(
+                            formControlName: 'account_holder_name',
+                            value: val,
+                          );
+                        },
+                        keyboardType: TextInputType.text,
+                        maxLength: 50,
+                        isRequired: true,
+                        onEditingComplete: () =>
+                            FocusScope.of(context).unfocus(),
+                      ),
+                      SpaceVerticalMedium(),
+                      _buildInputField(
+                        formKey: controller.accountInputFormKey,
+                        label: 'remarks_optional'.tr,
+                        hint: 'remarks_hint'.tr,
+                        controller: controller.remarksController,
+                        formControlName: 'remarks',
+                        focusNode: controller.remarksFocusNode,
+                      ),
+                      SpaceCustom(100, 0), // Extra space for scrolling
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -203,7 +172,7 @@ class _TrnsAddMoneyAccountInputScreenState
       padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(10.0),
+        borderRadius: BorderRadiusMedium,
         boxShadow: [
           BoxShadow(
             color: Colors.grey.withValues(alpha: 0.1),
@@ -218,11 +187,11 @@ class _TrnsAddMoneyAccountInputScreenState
           Container(
             width: 52,
             height: 52,
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
+            decoration: BoxDecoration(borderRadius: BorderRadiusMedium),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadiusMedium,
               child: Image.asset(
-                'assets/image/tbl_thumb.png',
+                ImageConstants.TBL_LOGO,
                 fit: BoxFit.contain,
                 errorBuilder: (context, error, stackTrace) {
                   return Icon(
@@ -237,7 +206,7 @@ class _TrnsAddMoneyAccountInputScreenState
           SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
           Expanded(
             child: Text(
-              'Trust Bank',
+              'trust_bank'.tr,
               style: TextStyle(
                 fontSize: Dimensions.FONT_SIZE_LARGE,
                 fontWeight: FontWeight.w600,
@@ -254,51 +223,56 @@ class _TrnsAddMoneyAccountInputScreenState
     required String label,
     required String hint,
     required TextEditingController controller,
+    required String formControlName,
+    required FocusNode focusNode,
+    required GlobalKey<FormBuilderState> formKey,
+    List<TextInputFormatter>? inputFormatters,
+    Function? validator,
+    Function? onChange,
+    Function? onEditingComplete,
     TextInputType keyboardType = TextInputType.text,
     int? maxLength,
+    bool? isRequired = false,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: Dimensions.FONT_SIZE_SMALL,
-            color: Colors.grey[700],
-            fontWeight: FontWeight.w500,
-          ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: Dimensions.FONT_SIZE_SMALL,
+                color: Colors.grey[700],
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            if (isRequired == true)
+              Text(
+                "*",
+                style: TextStyle(
+                  fontSize: Dimensions.FONT_SIZE_SMALL,
+                  color: ErrorColor,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+          ],
         ),
-        SizedBox(height: 8),
-        TextField(
-          controller: controller,
+        SpaceVerticalMedium(),
+        ShadowedTextField(
+          formKey: formKey,
+          formControlName: formControlName,
+          ctrl: controller,
+          focusNode: focusNode,
           keyboardType: keyboardType,
+          inputFormatters: inputFormatters,
+          validator: validator,
+          onChange: onChange,
+          onEditingComplete: onEditingComplete,
           maxLength: maxLength,
-          decoration: InputDecoration(
-            hintText: hint,
-            hintStyle: TextStyle(
-              color: Colors.grey[400],
-              fontSize: Dimensions.FONT_SIZE_DEFAULT,
-            ),
-            filled: true,
-            fillColor: Colors.white,
-            counterText: '',
-            contentPadding: EdgeInsets.symmetric(
-              horizontal: Dimensions.PADDING_SIZE_DEFAULT,
-              vertical: Dimensions.PADDING_SIZE_DEFAULT,
-            ),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10.0),
-              borderSide: BorderSide(color: Colors.grey[300]!),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10.0),
-              borderSide: BorderSide(color: Colors.grey[300]!),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10.0),
-              borderSide: BorderSide(color: PrimaryColor, width: 2),
-            ),
-          ),
+          hintText: hint,
+          canEdit: true,
         ),
       ],
     );

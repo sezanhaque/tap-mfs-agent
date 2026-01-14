@@ -443,6 +443,22 @@
   "fee_amount": "ফি এর পরিমাণ",
   "confirm_pay": "পেমেন্ট নিশ্চিত করুন",
   "share_text": "TAP এজেন্ট অ্যাপ থেকে এটি দেখুন",
+  "add_money": "অ্যাড মানি",
+  "trust_bank": "ট্রাস্ট ব্যাংক",
+  "enter_your_trust_bank_account_details": "আপনার ট্রাস্ট ব্যাংক অ্যাকাউন্টের বিবরণ লিখুন",
+  "new_account": "নতুন অ্যাকাউন্ট",
+  "saved_accounts": "সংরক্ষিত অ্যাকাউন্টসমূহ",
+  "no_saved_accounts_found": "কোন সংরক্ষিত অ্যাকাউন্ট পাওয়া যায়নি",
+  "enter_bank_account_details": "ব্যাংক অ্যাকাউন্টের বিবরণ লিখুন",
+  "invalid_account_number": "অ্যাকাউন্ট নম্বর সঠিক নয়",
+  "account_number_hint": "যেমনঃ ১২৩৪-৫৬৭৮৯",
+  "account_holder_name": "অ্যাকাউন্ট হোল্ডারের নাম",
+  "account_holder_name_hint": "যেমনঃ জন ডো",
+  "remarks_optional": "মন্তব্য (ঐচ্ছিক)",
+  "remarks_hint": "যেমনঃ ব্যক্তিগত ব্যবহার",
+  "save_account": "অ্যাকাউন্ট সংরক্ষণ করুন",
+  "min_length": "ন্যূনতম দৈর্ঘ্য %s অক্ষর",
+  "max_length": "সর্বোচ্চ দৈর্ঘ্য %s অক্ষর",
 
   "version": "ভার্সন ২.০.২, বিল্ড ২"
 }

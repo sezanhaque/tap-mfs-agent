@@ -1,12 +1,11 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
 import 'package:agentapp/controller/add_money_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
-import 'package:agentapp/util/dimensions.dart';
-import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/models/tbl_add_money_init_response.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:get/get.dart';
+import 'package:agentapp/util/dimensions.dart';
 
 class TrnsAddMoneySummaryScreen extends StatelessWidget {
   const TrnsAddMoneySummaryScreen({super.key});

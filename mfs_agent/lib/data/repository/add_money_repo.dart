@@ -1,31 +1,34 @@
 import 'package:get/get.dart';
-import 'package:agentapp/data/api/add_money_provider.dart';
-import 'package:agentapp/models/account_list_request.dart';
-import 'package:agentapp/models/account_list_response.dart';
-import 'package:agentapp/models/add_money_charge_request.dart';
-import 'package:agentapp/models/add_money_charge_response.dart';
-import 'package:agentapp/models/tbl_add_money_init_request.dart';
-import 'package:agentapp/models/tbl_add_money_init_response.dart';
-import 'package:agentapp/models/tbl_add_money_complete_request.dart';
-import 'package:agentapp/models/tbl_add_money_complete_response.dart';
+
+import '../../models/account_list_request.dart';
+import '../../models/add_money_charge_request.dart';
+import '../../models/tbl_add_money_complete_request.dart';
+import '../../models/tbl_add_money_init_request.dart';
+import '../../util/app_constants.dart';
+import '../api/api_client.dart';
 
 class AddMoneyRepo {
-  final AddMoneyProvider addMoneyProvider;
+  final ApiClient apiClient;
 
-  AddMoneyRepo({required this.addMoneyProvider});
+  AddMoneyRepo({required this.apiClient});
 
-  Future<Response> getAccountList(String bankCode, int linkedAccountListType) async {
-    return await addMoneyProvider.getAccountList(
+  Future<Response> getAccountList(
+    String bankCode,
+    int linkedAccountListType,
+  ) async {
+    return await apiClient.postData(
+      AppConstants.accountListUri,
       AccountListRequest(
         bankCode: bankCode,
         linkedAccountListType: linkedAccountListType,
-      ),
+      ).toJson(),
     );
   }
 
   Future<Response> getAddMoneyCharge(String amount, String bankCode) async {
-    return await addMoneyProvider.getAddMoneyCharge(
-      AddMoneyChargeRequest(amount: amount, bankCode: bankCode),
+    return await apiClient.postData(
+      AppConstants.addMoneyChargeUri,
+      AddMoneyChargeRequest(amount: amount, bankCode: bankCode).toJson(),
     );
   }
 
@@ -37,7 +40,8 @@ class AddMoneyRepo {
     required bool isSave,
     required String bankCode,
   }) async {
-    return await addMoneyProvider.tblAddMoneyInit(
+    return await apiClient.postData(
+      AppConstants.tblAddMoneyInitUri,
       TBLAddMoneyInitRequest(
         accountName: accountName,
         accountNumber: accountNumber,
@@ -45,7 +49,7 @@ class AddMoneyRepo {
         amount: amount,
         isSave: isSave,
         bankCode: bankCode,
-      ),
+      ).toJson(),
     );
   }
 
@@ -53,11 +57,12 @@ class AddMoneyRepo {
     required String? transactionId,
     required String otp,
   }) async {
-    return await addMoneyProvider.tblAddMoneyComplete(
+    return await apiClient.postData(
+      AppConstants.tblAddMoneyCompleteUri,
       TBLAddMoneyCompleteRequest(
         transactionId: transactionId,
         otp: otp,
-      ),
+      ).toJson(),
     );
   }
 }
