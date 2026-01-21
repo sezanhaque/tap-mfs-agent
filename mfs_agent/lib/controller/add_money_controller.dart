@@ -1,13 +1,18 @@
 import 'package:agentapp/data/repository/add_money_repo.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/models/account_list_response.dart';
 import 'package:agentapp/models/add_money_charge_response.dart';
 import 'package:agentapp/models/tbl_add_money_init_response.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../helper/route_helper.dart';
+import '../view/commonComponents/custom_snackbar.dart';
 
 class AddMoneyController extends GetxController implements GetxService {
   final AddMoneyRepo addMoneyRepo;
@@ -19,24 +24,8 @@ class AddMoneyController extends GetxController implements GetxService {
   });
 
   // Loading states
-  bool _isLoading = false;
-  bool _isNextLoading = false;
-  bool get isLoading => _isLoading;
-  bool get isNextLoading => _isNextLoading;
-
-  set isLoading(bool val) {
-    if (val != _isLoading) {
-      _isLoading = val;
-      update();
-    }
-  }
-
-  set isNextLoading(bool val) {
-    if (val != _isNextLoading) {
-      _isNextLoading = val;
-      update();
-    }
-  }
+  RxBool isLoading = false.obs;
+  RxBool isButtonLoading = false.obs;
 
   // Form Controllers
   RxBool isAccountInputFormValid = false.obs;
@@ -44,6 +33,7 @@ class AddMoneyController extends GetxController implements GetxService {
   TextEditingController amountTextController = TextEditingController();
   FocusNode amountFocusNode = FocusNode();
 
+  RxString otp = "".obs;
   TextEditingController otpTextController = TextEditingController();
   FocusNode otpFocusNode = FocusNode();
 
@@ -92,6 +82,7 @@ class AddMoneyController extends GetxController implements GetxService {
   String transactionId = '';
   String bankCode = '240';
   bool acceptTerms = false;
+  double chargeAmount = 0.0;
 
   // Account List
   List<AccountListResponse> savedAccounts = [];
@@ -102,6 +93,8 @@ class AddMoneyController extends GetxController implements GetxService {
   // Constants
   final double minAmount = 100.0;
   final double maxAmount = 500000.0;
+  final RxString currentBalance = "".obs;
+  final RxBool isValidAmount = false.obs;
 
   @override
   void onInit() {
@@ -139,6 +132,9 @@ class AddMoneyController extends GetxController implements GetxService {
     acceptTerms = false;
     errorMessage = '';
     savedAccounts = [];
+
+    isLoading.value = false;
+    otp.value = "";
 
     update();
   }
@@ -193,13 +189,72 @@ class AddMoneyController extends GetxController implements GetxService {
     update();
   }
 
-  bool validateAmount() {
-    final text = amountTextController.text;
-    if (text.isEmpty) {
-      return false;
+  Future<void> getCurrentBalance() async {
+    isLoading.value = true;
+
+    try {
+      Response response = await addMoneyRepo.getCurrentBalance();
+
+      if (response.statusCode == 200 &&
+          response.body["currentBalance"] != null) {
+        currentBalance.value = double.tryParse(
+          response.body["currentBalance"],
+        )!.toStringAsFixed(2);
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        debugPrint(e.toString());
+      }
+    } finally {
+      isLoading.value = false;
     }
-    final amt = double.tryParse(text);
-    return amt != null && amt >= minAmount && amt <= maxAmount;
+  }
+
+  void validateAmount() {
+    final text = amountTextController.text;
+    isValidAmount.value = text.isNotEmpty;
+  }
+
+  String getAmountValidationMessage() {
+    final amount = double.tryParse(amountTextController.text);
+
+    if (amount == null) {
+      return 'valid_amount'.tr;
+    } else if (amount < minAmount) {
+      return "min_amount_args".trArgs([minAmount.toString()]);
+    } else if (amount > maxAmount) {
+      return "max_amount_args".trArgs([maxAmount.toString()]);
+    }
+
+    return "";
+  }
+
+  Future<void> onAmountNextButtonPressed() async {
+    final String checkValidation = getAmountValidationMessage();
+    if (checkValidation.isNotEmpty) {
+      showCustomSnackBar(checkValidation, isError: true);
+      return;
+    }
+
+    isButtonLoading.value = true;
+
+    try {
+      final Response response = await getAddMoneyCharge();
+
+      if (response.statusCode == 200) {
+        isButtonLoading.value = false;
+        Get.toNamed(
+          RouteHelper.getAddMoneySummaryScreen(),
+          arguments: {
+            'currentBalance': double.tryParse(currentBalance.value) ?? 0.0,
+          },
+        );
+      } else {
+        showCustomSnackBar(errorMessage, isError: true);
+      }
+    } finally {
+      isButtonLoading.value = false;
+    }
   }
 
   bool validateOtp() {
@@ -207,14 +262,57 @@ class AddMoneyController extends GetxController implements GetxService {
         otpTextController.text.length == 6;
   }
 
+  List<AccountListResponse> demoAccounts = [
+    AccountListResponse(
+      accountName: 'John Doe',
+      accountNumber: '1234567890',
+      bankCode: '240',
+    ),
+    AccountListResponse(
+      accountName: 'Jane Smith',
+      accountNumber: '0987654321',
+      bankCode: '240',
+    ),
+    AccountListResponse(
+      accountName: 'Alice Johnson',
+      accountNumber: '1122334455',
+      bankCode: '240',
+    ),
+    AccountListResponse(
+      accountName: 'Bob Williams',
+      accountNumber: '5566778899',
+      bankCode: '240',
+    ),
+    AccountListResponse(
+      accountName: 'Charlie Brown',
+      accountNumber: '6677889900',
+      bankCode: '240',
+    ),
+    AccountListResponse(
+      accountName: 'Diana Prince',
+      accountNumber: '7788990011',
+      bankCode: '240',
+    ),
+    AccountListResponse(
+      accountName: 'Ethan Hunt',
+      accountNumber: '8899001122',
+      bankCode: '240',
+    ),
+    AccountListResponse(
+      accountName: 'Fiona Gallagher',
+      accountNumber: '9900112233',
+      bankCode: '240',
+    ),
+  ];
+
   /// Fetch saved accounts list
   Future<Response> fetchAccountList() async {
-    _isLoading = true;
+    isLoading.value = true;
     update();
 
     try {
       final response = await addMoneyRepo.getAccountList(bankCode, 2);
-      _isLoading = false;
+      isLoading.value = false;
       update();
 
       if (response.statusCode == 200) {
@@ -223,55 +321,14 @@ class AddMoneyController extends GetxController implements GetxService {
               .map((e) => AccountListResponse.fromJson(e))
               .toList();
         } else {
-          savedAccounts = [
-            AccountListResponse(
-              accountName: 'John Doe',
-              accountNumber: '1234567890',
-              bankCode: '240',
-            ),
-            AccountListResponse(
-              accountName: 'Jane Smith',
-              accountNumber: '0987654321',
-              bankCode: '240',
-            ),
-            AccountListResponse(
-              accountName: 'Alice Johnson',
-              accountNumber: '1122334455',
-              bankCode: '240',
-            ),
-            AccountListResponse(
-              accountName: 'Bob Williams',
-              accountNumber: '5566778899',
-              bankCode: '240',
-            ),
-            AccountListResponse(
-              accountName: 'Charlie Brown',
-              accountNumber: '6677889900',
-              bankCode: '240',
-            ),
-            AccountListResponse(
-              accountName: 'Diana Prince',
-              accountNumber: '7788990011',
-              bankCode: '240',
-            ),
-            AccountListResponse(
-              accountName: 'Ethan Hunt',
-              accountNumber: '8899001122',
-              bankCode: '240',
-            ),
-            AccountListResponse(
-              accountName: 'Fiona Gallagher',
-              accountNumber: '9900112233',
-              bankCode: '240',
-            ),
-          ];
+          savedAccounts = demoAccounts;
         }
       } else {
         errorMessage = response.body['message'] ?? 'Failed to fetch accounts';
       }
       return response;
     } catch (e) {
-      _isLoading = false;
+      isLoading.value = false;
       errorMessage = 'Failed to connect to server';
       update();
       rethrow;
@@ -280,18 +337,12 @@ class AddMoneyController extends GetxController implements GetxService {
 
   /// Get add money charge/fee
   Future<Response> getAddMoneyCharge() async {
-    _isNextLoading = true;
-    update();
-
     try {
       amount = double.tryParse(amountTextController.text) ?? 0.0;
       final response = await addMoneyRepo.getAddMoneyCharge(
         amount.toString(),
         bankCode,
       );
-
-      _isNextLoading = false;
-      update();
 
       if (response.statusCode == 200) {
         final chargeResponse = AddMoneyChargeResponse.fromJson(response.body);
@@ -303,16 +354,14 @@ class AddMoneyController extends GetxController implements GetxService {
       }
       return response;
     } catch (e) {
-      _isNextLoading = false;
       errorMessage = 'Failed to connect to server';
-      update();
       rethrow;
     }
   }
 
   /// Initialize add money transaction (send OTP)
   Future<Response> initAddMoney({bool isSave = false}) async {
-    _isLoading = true;
+    isLoading.value = true;
     update();
 
     try {
@@ -325,7 +374,7 @@ class AddMoneyController extends GetxController implements GetxService {
         bankCode: bankCode,
       );
 
-      _isLoading = false;
+      isLoading.value = false;
       update();
 
       if (response.statusCode == 200) {
@@ -336,16 +385,38 @@ class AddMoneyController extends GetxController implements GetxService {
       }
       return response;
     } catch (e) {
-      _isLoading = false;
+      isLoading.value = false;
       errorMessage = 'Failed to connect to server';
       update();
       rethrow;
     }
   }
 
+  Future<void> onOTPSubmit() async {
+    isButtonLoading.value = true;
+
+    try {
+      final response = await addMoneyRepo.tblAddMoneyComplete(
+        transactionId: transactionId,
+        otp: otpTextController.text,
+      );
+
+      if (response.statusCode == 200) {
+        Get.offAllNamed(RouteHelper.getAddMoneySuccessScreen());
+      } else {
+        showCustomSnackBar(getResponseMessage(response));
+      }
+    } catch (e) {
+      debugPrint("error on add money otp submit: ${e.toString()}");
+      showCustomSnackBar("something_went_wrong".tr);
+    } finally {
+      isButtonLoading.value = false;
+    }
+  }
+
   /// Complete add money transaction (verify OTP)
   Future<Response> completeAddMoney() async {
-    _isLoading = true;
+    isLoading.value = true;
     update();
 
     try {
@@ -354,7 +425,7 @@ class AddMoneyController extends GetxController implements GetxService {
         otp: otpTextController.text,
       );
 
-      _isLoading = false;
+      isLoading.value = false;
       update();
 
       if (response.statusCode != 200) {
@@ -362,7 +433,7 @@ class AddMoneyController extends GetxController implements GetxService {
       }
       return response;
     } catch (e) {
-      _isLoading = false;
+      isLoading.value = false;
       errorMessage = 'Failed to connect to server';
       update();
       rethrow;

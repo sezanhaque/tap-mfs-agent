@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../models/account_list_request.dart';
 import '../../models/add_money_charge_request.dart';
@@ -9,8 +10,9 @@ import '../api/api_client.dart';
 
 class AddMoneyRepo {
   final ApiClient apiClient;
+  final SharedPreferences sharedPreferences;
 
-  AddMoneyRepo({required this.apiClient});
+  AddMoneyRepo({required this.apiClient, required this.sharedPreferences});
 
   Future<Response> getAccountList(
     String bankCode,
@@ -50,6 +52,19 @@ class AddMoneyRepo {
         isSave: isSave,
         bankCode: bankCode,
       ).toJson(),
+    );
+  }
+  
+  Future<Response> getCurrentBalance() async {
+    String? token = sharedPreferences.getString(AppConstants.TOKEN);
+    String phoneNumber = sharedPreferences.getString(
+      AppConstants.USER_MOBILE_NUMBER,
+    )!;
+    
+    return await apiClient.postData(
+      AppConstants.BALANCE_CHECK,
+      {},
+      headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'},
     );
   }
 

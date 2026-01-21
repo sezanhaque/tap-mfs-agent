@@ -44,75 +44,59 @@ class REBPrepaidScreen extends StatelessWidget {
   }
 
   Widget PendingBills({TrnsController? controller, required element}) {
-    return Column(
-      children: [
-        Container(
+    return Material(
+      color: Colors.white,
+      borderRadius: BorderRadiusMedium,
+      child: InkWell(
+        onTap: () {
+          debugPrint("Tapped on pending bill");
+        },
+        borderRadius: BorderRadiusMedium,
+        splashColor: PrimaryColor.withValues(alpha: 0.15),
+        highlightColor: PrimaryColor.withValues(alpha: 0.08),
+        child: Ink(
           width: (SizeConfig.screenWidth! - 40),
-          padding: EdgeInsets.only(left: 18, right: 18, top: 12, bottom: 12),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            border: Border.all(width: 1, color: Color(0xFFC2C2C2)),
-            borderRadius: BorderRadiusMedium,
-            boxShadow: [ShadowMedium],
+          padding: const EdgeInsets.only(
+            left: 18,
+            right: 18,
+            top: 12,
+            bottom: 12,
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.center,
+          decoration: BoxDecoration(
+            color: Colors.white, // final background
+            border: Border.all(width: 1, color: const Color(0xFFC2C2C2)),
+            borderRadius: BorderRadiusMedium,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              /// Details
-              Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "${'meter_number'.tr}: ${element.meterNumber}",
-                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
-                  ),
-                  SpaceVerticalSmall(),
-                  Text(
-                    "${'transaction_id'.tr}:",
-                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                  ),
-                  Text(
-                    "${element.grossAmount}",
-                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                  ),
-                  Text(
-                    "${'date'.tr}: ${element.transactionDate}",
-                    style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
-                  ),
-                ],
-              ),
-
-              /// Button
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  ElevatedButton(
-                    onPressed: () {
-                      controller!.REBPrepaidRetry(this, element.grossAmount);
-                    },
-                    style: ButtonStyle(
-                      backgroundColor: WidgetStateColor.resolveWith(
-                        (states) => PrimaryColor,
-                      ),
-                      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                        RoundedRectangleBorder(borderRadius: BorderRadiusSmall),
-                      ),
-                    ),
-                    child: Text(
-                      'try_again'.tr.toUpperCase(),
-                      style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
+              Text("${'meter_number'.tr}: ${element.meterNumber}"),
+              Text("${'transaction_id'.tr}: ${element.transactionId}"),
+              Text("${'amount'.tr}: ${'bdt_short'.tr} ${element.amount}"),
+              Text("${'date'.tr}: ${element.transactionDate}"),
+              SpaceVerticalVerySmall(),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                decoration: BoxDecoration(
+                  color: PrimaryColor.withValues(alpha: 0.1),
+                  borderRadius: BorderRadiusMedium,
+                ),
+                child: Center(
+                  child: Text(
+                    'try_again'.tr,
+                    style: TextStyle(
+                      color: PrimaryColor.withValues(alpha: 0.8),
+                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
-                ],
+                ),
               ),
             ],
           ),
         ),
-        SpaceVerticalMedium(),
-      ],
+      ),
     );
   }
 

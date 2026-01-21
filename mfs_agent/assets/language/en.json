@@ -365,6 +365,7 @@
   "track_your_claim": "Track Your Claim",
   "customer_online_code": "Customer Online Code",
   "account_number": "Account Number",
+  "account_number_short": "A/C No:",
   "account_name": "Account Name",
   "retry": "Retry",
   "data_not_found": "Data not found",
@@ -414,6 +415,7 @@
   "please_enter_meter_number": "Please enter meter number",
   "sequence": "Sequence",
   "bdt": "BDT",
+  "bdt_short": "৳",
   "services": "Services",
 
   "gas": "Gas",
@@ -452,6 +454,10 @@
   "save_account": "Save Account",
   "min_length": "Minimum length is %s characters",
   "max_length": "Maximum length is %s characters",
+  "common_error_on_fetch": "Getting error on fetching %s",
+  "valid_amount": "Please enter a valid amount",
+  "min_amount_args": "Minimum amount is %s BDT",
+  "max_amount_args": "Maximum amount is %s BDT",
 
   "version": "Version 2.0.2, Build 2"
 }

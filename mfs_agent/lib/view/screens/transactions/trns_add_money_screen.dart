@@ -148,7 +148,7 @@ class _TrnsAddMoneyScreenState extends State<TrnsAddMoneyScreen> {
     return FutureBuilder(
       future: controller.fetchAccountList(),
       builder: (context, snapshot) {
-        if (controller.isLoading) {
+        if (controller.isLoading.value) {
           return Flexible(child: Center(child: CircularProgressIndicator()));
         } else if (controller.savedAccounts.isEmpty) {
           return _buildEmptyAccountsSection();

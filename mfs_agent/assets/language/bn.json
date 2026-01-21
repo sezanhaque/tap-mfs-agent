@@ -365,6 +365,7 @@
   "track_your_claim": "আপনার ক্লেইম ট্রাক করুন",
   "customer_online_code": "গ্রাহক অনলাইন কোড",
   "account_number": "অ্যাকাউন্ট নাম্বার",
+  "account_number_short": "এ/সি নম্বর:",
   "account_name": "অ্যাকাউন্ট নাম",
   "retry": "আবার চেষ্টা করুন",
   "data_not_found": "তথ্য পাওয়া যায়নি।",
@@ -418,6 +419,7 @@
   "copied_to_clipboard": "ক্লিপবোর্ডে কপি করা হয়েছে।",
   "sequence": "সিকুয়েন্স",
   "bdt": "বিডিটি",
+  "bdt_short": "৳",
   "services": "সেবাসমূহ",
   
   "insurance": "বীমা",
@@ -459,6 +461,10 @@
   "save_account": "অ্যাকাউন্ট সংরক্ষণ করুন",
   "min_length": "ন্যূনতম দৈর্ঘ্য %s অক্ষর",
   "max_length": "সর্বোচ্চ দৈর্ঘ্য %s অক্ষর",
+  "common_error_on_fetch": "%s আনতে ত্রুটি হচ্ছে!",
+  "valid_amount": "দয়া করে একটি বৈধ পরিমাণ লিখুন",
+  "min_amount_args": "সর্বনিম্ন পরিমাণ হল %s বিডিটি",
+  "max_amount_args": "সর্বোচ্চ পরিমাণ হল %s বিডিটি",
 
   "version": "ভার্সন ২.০.২, বিল্ড ২"
 }

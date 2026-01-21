@@ -5,31 +5,34 @@ class FeesAndCommissionModel {
   double? commission;
   double? amount;
   late double totalAmount;
+
   FeesAndCommissionModel();
-  double? _parseValue(String? value) {
-    if (value == null || value.isEmpty) {
-      return 0;
-    } else {
-      return double.tryParse(value);
+
+  double _parseValue(dynamic value) {
+    if (value == null) return 0.0;
+    if (value is num) return value.toDouble();
+    if (value is String && value.isNotEmpty) {
+      return double.tryParse(value) ?? 0.0;
     }
+    return 0.0;
   }
 
   FeesAndCommissionModel.fromJson(Map<String, dynamic> json) {
     transactionFee = _parseValue(json['transactionFee']);
     transactionType = json['transactionType'];
     typeCode = json['typeCode'];
-    commission = json['commission'];
+    commission = _parseValue(json['commission']);
     amount = _parseValue(json['amount']);
     totalAmount = transactionFee! + amount! - commission!;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['transactionFee'] = transactionFee;
-    data['transactionType'] = transactionType;
-    data['typeCode'] = typeCode;
-    data['commission'] = commission;
-    data['amount'] = amount;
-    return data;
+    return {
+      'transactionFee': transactionFee,
+      'transactionType': transactionType,
+      'typeCode': typeCode,
+      'commission': commission,
+      'amount': amount,
+    };
   }
 }

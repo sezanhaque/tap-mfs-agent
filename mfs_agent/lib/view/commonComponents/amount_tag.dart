@@ -9,21 +9,19 @@ class AmountTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 30,
-      width: 70,
-      padding: EdgeInsets.symmetric(vertical: 7, horizontal: 13),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadiusExtraSmall,
-        boxShadow: [ShadowMedium],
-      ),
-      child: Center(
-        child: Container(
-          height: 14,
-          alignment: Alignment(0, 0),
+    return Material(
+      color: Colors.white,
+      borderRadius: BorderRadiusExtraSmall,
+      shadowColor: ShadowMedium.color,
+      elevation: ShadowMedium.blurRadius,
+      child: Ink(
+        height: 30,
+        width: 75,
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+        decoration: BoxDecoration(borderRadius: BorderRadiusExtraSmall),
+        child: Center(
           child: Text(
-            "৳ ${amount.toInt()}",
+            "৳ $amount",
             style: TextStyle(fontSize: Dimensions.FONT_SIZE_SMALL),
             textAlign: TextAlign.center,
           ),

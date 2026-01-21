@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:agentapp/controller/about_controller.dart';
+import 'package:agentapp/controller/add_money_otp_controller.dart';
 import 'package:agentapp/controller/auth_controller.dart';
 import 'package:agentapp/controller/customer_onboarding_controller.dart';
 import 'package:agentapp/controller/home_controller.dart';
@@ -115,13 +116,17 @@ Future<Map<String, Map<String, String>>> init() async {
   );
   Get.lazyPut(() => StatementController(statementRepo: Get.find()));
 
-  Get.lazyPut(() => AddMoneyRepo(apiClient: Get.find()));
+  Get.lazyPut(
+    () => AddMoneyRepo(apiClient: Get.find(), sharedPreferences: Get.find()),
+  );
   Get.lazyPut(
     () => AddMoneyController(
       addMoneyRepo: Get.find(),
       sharedPreferences: Get.find(),
     ),
   );
+
+  Get.lazyPut(() => AddMoneyOtpController());
 
   Get.lazyPut(
     () => PinChangeController(
