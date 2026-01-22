@@ -34,7 +34,6 @@ class AddMoneyController extends GetxController implements GetxService {
   FocusNode amountFocusNode = FocusNode();
 
   RxString otp = "".obs;
-  TextEditingController otpTextController = TextEditingController();
   FocusNode otpFocusNode = FocusNode();
 
   // Account Number Field
@@ -106,7 +105,6 @@ class AddMoneyController extends GetxController implements GetxService {
   void onClose() {
     isAccountInputFormValid.close();
     amountTextController.dispose();
-    otpTextController.dispose();
     accountNumberController.dispose();
     accountHolderNameController.dispose();
     remarksController.dispose();
@@ -122,7 +120,6 @@ class AddMoneyController extends GetxController implements GetxService {
     resetAccountInputFields();
 
     amountTextController.clear();
-    otpTextController.clear();
 
     amount = 0.0;
     transactionFee = 0.0;
@@ -258,8 +255,7 @@ class AddMoneyController extends GetxController implements GetxService {
   }
 
   bool validateOtp() {
-    return otpTextController.text.isNotEmpty &&
-        otpTextController.text.length == 6;
+    return otp.value.isNotEmpty && otp.value.length == 6;
   }
 
   List<AccountListResponse> demoAccounts = [
@@ -398,7 +394,7 @@ class AddMoneyController extends GetxController implements GetxService {
     try {
       final response = await addMoneyRepo.tblAddMoneyComplete(
         transactionId: transactionId,
-        otp: otpTextController.text,
+        otp: otp.value,
       );
 
       if (response.statusCode == 200) {
@@ -422,7 +418,7 @@ class AddMoneyController extends GetxController implements GetxService {
     try {
       final response = await addMoneyRepo.tblAddMoneyComplete(
         transactionId: transactionId,
-        otp: otpTextController.text,
+        otp: otp.value,
       );
 
       isLoading.value = false;

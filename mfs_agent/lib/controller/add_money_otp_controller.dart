@@ -80,7 +80,6 @@ class AddMoneyOtpController extends GetxController implements GetxService {
   Future<void> initSmsListeners() async {
     _smsConsentService = SmsConsentService(
       smsListener: (String code) {
-        addMoneyController.otpTextController.text = code;
         addMoneyController.otp.value = code;
       },
       onSmsConsentDenied: () {
@@ -148,7 +147,6 @@ class AddMoneyOtpController extends GetxController implements GetxService {
   void onMessageReceived(String message) {
     String? formattedOtp = filterOtpCode(message);
     if (formattedOtp != null) {
-      addMoneyController.otpTextController.text = formattedOtp;
       addMoneyController.otp.value = formattedOtp;
     }
   }
@@ -214,7 +212,7 @@ class AddMoneyOtpController extends GetxController implements GetxService {
                 SpaceVerticalMedium(),
                 GestureDetector(
                   onTap: () {
-                    addMoneyController.otpTextController.clear();
+                    addMoneyController.otp.value = "";
                     Get.back(closeOverlays: true);
                   },
                   child: CardWrap(

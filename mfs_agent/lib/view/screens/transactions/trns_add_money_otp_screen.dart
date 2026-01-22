@@ -19,17 +19,19 @@ class TrnsAddMoneyOtpScreen extends StatefulWidget {
 class _TrnsAddMoneyOtpScreenState extends State<TrnsAddMoneyOtpScreen> {
   late final AddMoneyController addMoneyController;
   late final AddMoneyOtpController otpController;
+  late final TextEditingController otpTextController;
 
   @override
   void initState() {
     super.initState();
     addMoneyController = Get.find<AddMoneyController>();
     otpController = Get.find<AddMoneyOtpController>();
+    otpTextController = TextEditingController();
+    addMoneyController.otp.value = "";
   }
 
   @override
   void dispose() {
-    // addMoneyController.otpTextController.dispose();
     super.dispose();
   }
 
@@ -66,7 +68,7 @@ class _TrnsAddMoneyOtpScreenState extends State<TrnsAddMoneyOtpScreen> {
                 PinCodeTextField(
                   appContext: context,
                   length: 6,
-                  controller: addMoneyController.otpTextController,
+                  controller: otpTextController,
                   keyboardType: TextInputType.number,
                   animationType: AnimationType.fade,
                   pinTheme: PinTheme(
@@ -86,15 +88,9 @@ class _TrnsAddMoneyOtpScreenState extends State<TrnsAddMoneyOtpScreen> {
                   backgroundColor: Colors.white,
                   enableActiveFill: true,
                   enablePinAutofill: true,
-                  onChanged: (value) {
-                    addMoneyController.otp.value = value;
-                  },
-                  onCompleted: (v) {
-                    addMoneyController.otp.value = v;
-                  },
-                  beforeTextPaste: (text) {
-                    return false;
-                  },
+                  onChanged: (value) => addMoneyController.otp.value = value,
+                  onCompleted: (value) => addMoneyController.otp.value = value,
+                  beforeTextPaste: (text) => false,
                 ),
                 SizedBox(height: 35),
                 Obx(
