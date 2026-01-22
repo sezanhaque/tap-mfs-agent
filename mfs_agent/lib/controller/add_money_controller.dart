@@ -94,6 +94,7 @@ class AddMoneyController extends GetxController implements GetxService {
   final double maxAmount = 500000.0;
   final RxString currentBalance = "".obs;
   final RxBool isValidAmount = false.obs;
+  final bool simulateDemoAccount = false;
 
   @override
   void onInit() {
@@ -304,12 +305,10 @@ class AddMoneyController extends GetxController implements GetxService {
   /// Fetch saved accounts list
   Future<Response> fetchAccountList() async {
     isLoading.value = true;
-    update();
 
     try {
       final response = await addMoneyRepo.getAccountList(bankCode, 2);
       isLoading.value = false;
-      update();
 
       if (response.statusCode == 200) {
         if (response.body is List && response.body.isNotEmpty) {
@@ -317,7 +316,7 @@ class AddMoneyController extends GetxController implements GetxService {
               .map((e) => AccountListResponse.fromJson(e))
               .toList();
         } else {
-          savedAccounts = demoAccounts;
+          savedAccounts = simulateDemoAccount ? demoAccounts : [];
         }
       } else {
         errorMessage = response.body['message'] ?? 'Failed to fetch accounts';
@@ -326,7 +325,6 @@ class AddMoneyController extends GetxController implements GetxService {
     } catch (e) {
       isLoading.value = false;
       errorMessage = 'Failed to connect to server';
-      update();
       rethrow;
     }
   }
