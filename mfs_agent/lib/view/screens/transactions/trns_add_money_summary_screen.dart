@@ -52,7 +52,7 @@ class _TrnsAddMoneySummaryScreen extends State<TrnsAddMoneySummaryScreen> {
           return FooterButton(
             title: 'next'.tr,
             fontSize: Dimensions.FONT_SIZE_DEFAULT,
-            onPress: () => Get.toNamed(RouteHelper.getAddMoneyOtpScreen()),
+            onPress: () => controller.initAddMoney(),
           );
         }),
       ),
@@ -94,7 +94,6 @@ class _TrnsAddMoneySummaryScreen extends State<TrnsAddMoneySummaryScreen> {
             ),
             SpaceVerticalMedium(),
             TransactionInfoWidget(
-              // transactionId: "123456",
               newBalance: controller.currentBalance.value,
               rows: [
                 TransactionRow(

@@ -3,11 +3,12 @@ import 'package:agentapp/controller/add_money_otp_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
-import 'package:agentapp/view/commonComponents/custom_icon_button.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
+
+import '../../commonComponents/custom_app_bar.dart';
 
 class TrnsAddMoneyOtpScreen extends StatefulWidget {
   const TrnsAddMoneyOtpScreen({super.key});
@@ -32,6 +33,7 @@ class _TrnsAddMoneyOtpScreenState extends State<TrnsAddMoneyOtpScreen> {
 
   @override
   void dispose() {
+    otpController.onClose();
     super.dispose();
   }
 
@@ -40,11 +42,13 @@ class _TrnsAddMoneyOtpScreenState extends State<TrnsAddMoneyOtpScreen> {
     SizeConfig().init(context);
     return Scaffold(
       resizeToAvoidBottomInset: true,
+      backgroundColor: Colors.grey[50],
+      appBar: CustomAppBar(title: 'add_money'.tr),
       body: Padding(
         padding: EdgeInsets.only(
           left: AppLeftPadding,
           right: AppRightPadding,
-          top: 20,
+          top: AppRightPadding,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -53,13 +57,6 @@ class _TrnsAddMoneyOtpScreenState extends State<TrnsAddMoneyOtpScreen> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CustomIconButton(
-                  icon: Icons.arrow_back,
-                  onPressed: () {
-                    Get.back();
-                  },
-                ),
-                SizedBox(height: 20),
                 Text(
                   'input_otp_message'.tr,
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.w300),
@@ -85,7 +82,6 @@ class _TrnsAddMoneyOtpScreenState extends State<TrnsAddMoneyOtpScreen> {
                     selectedFillColor: Colors.white,
                   ),
                   animationDuration: Duration(milliseconds: 300),
-                  backgroundColor: Colors.white,
                   enableActiveFill: true,
                   enablePinAutofill: true,
                   onChanged: (value) => addMoneyController.otp.value = value,

@@ -356,9 +356,8 @@ class AddMoneyController extends GetxController implements GetxService {
   }
 
   /// Initialize add money transaction (send OTP)
-  Future<Response> initAddMoney({bool isSave = false}) async {
-    isLoading.value = true;
-    update();
+  Future<void> initAddMoney({bool isSave = false}) async {
+    isButtonLoading.value = true;
 
     try {
       final response = await addMoneyRepo.tblAddMoneyInit(
@@ -370,21 +369,19 @@ class AddMoneyController extends GetxController implements GetxService {
         bankCode: bankCode,
       );
 
-      isLoading.value = false;
-      update();
-
       if (response.statusCode == 200) {
         final initResponse = TBLAddMoneyInitResponse.fromJson(response.body);
         transactionId = initResponse.transactionId;
+
+        Get.toNamed(RouteHelper.getAddMoneyOtpScreen());
       } else {
+        showCustomSnackBar(getResponseMessage(response), isError: true);
         errorMessage = response.body['message'] ?? 'Failed to send OTP';
       }
-      return response;
     } catch (e) {
-      isLoading.value = false;
       errorMessage = 'Failed to connect to server';
-      update();
-      rethrow;
+    } finally {
+      isButtonLoading.value = false;
     }
   }
 
@@ -410,34 +407,8 @@ class AddMoneyController extends GetxController implements GetxService {
     }
   }
 
-  /// Complete add money transaction (verify OTP)
-  Future<Response> completeAddMoney() async {
-    isLoading.value = true;
-    update();
-
-    try {
-      final response = await addMoneyRepo.tblAddMoneyComplete(
-        transactionId: transactionId,
-        otp: otp.value,
-      );
-
-      isLoading.value = false;
-      update();
-
-      if (response.statusCode != 200) {
-        errorMessage = response.body['message'] ?? 'Transaction failed';
-      }
-      return response;
-    } catch (e) {
-      isLoading.value = false;
-      errorMessage = 'Failed to connect to server';
-      update();
-      rethrow;
-    }
-  }
-
   /// Resend OTP
-  Future<Response> resendOtp() async {
-    return await initAddMoney();
+  Future<void> resendOtp() async {
+    await initAddMoney();
   }
 }
