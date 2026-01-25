@@ -19,6 +19,8 @@ import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../view/commonComponents/custom_dialog.dart';
+
 /// Controller for utility bill page.
 ///
 /// @author: Sayedul Haque Sarker
@@ -62,6 +64,21 @@ class UtilityBillController extends GetxController {
   int selectedBillUserType = BillUserType.Self.index;
 
   Map<String, dynamic> dynamicInputFieldValues = {};
+
+  /// Flag to check if prepaid widget is present or not.
+  ///
+  /// For prepaid services like electricity, we need to get the meter with bill amount to fetch bill details.
+  ///
+  /// But the amount screen is in different stage of the flow.
+  ///
+  /// For this reason, we are using this field type to make decision that if the field type is "prepaidWidget"
+  /// then we will not go from [UbDynamicInputScreen] to [UbInputAmountsScreen] without fetching [fetchUtilityBillDetails].
+  ///
+  /// When the amount from [UbInputAmountsScreen] is provided, then we will call [fetchUtilityBillDetails] to get the bill details.
+  bool isPrepaidWidgetEnabled = false;
+
+  /// Key and Value for prepaid widget field.
+  String prepaidWidgetKey = "";
 
   /// Initialize dynamic input field values based on UtilityBillDynamicFieldModel
   void initializeFieldValues(List<UbDynamicFieldModel> dynamicFields) {
@@ -110,6 +127,7 @@ class UtilityBillController extends GetxController {
     isLoading.value = false;
     isButtonLoading.value = false;
     isPinValid.value = false;
+    isPrepaidWidgetEnabled = false;
 
     utilityBillInfo = null;
     utilityBillSummary = null;
@@ -144,15 +162,10 @@ class UtilityBillController extends GetxController {
         // utilityBillInfo!.data.sort((a, b) => a.seq.compareTo(b.seq));
 
         // Add utility payload data to list
-        utilityPayloadData.addAll(utilityBillInfo!.data);
-      } else if (response.statusCode != 406 && response.statusCode != 409) {
-        log("Error fetching utility bills");
-        _utilityBillService.showErrorDialogMessage(
-          message: getResponseMessage(response),
-        );
+        showErrorDialogMessage(message: getResponseMessage(response));
       }
     } catch (e) {
-      _utilityBillService.showErrorDialogMessage();
+      showErrorDialogMessage();
     } finally {
       isLoading.value = false;
     }
@@ -182,6 +195,13 @@ class UtilityBillController extends GetxController {
     update();
   }
 
+  void onServiceSelected(UbPayloadData utilityCompany) {
+    FocusManager.instance.primaryFocus?.unfocus();
+    selectedUtilityCompany = utilityCompany;
+    isPrepaidWidgetEnabled = false;
+    Get.toNamed(RouteHelper.getTrnsUtilityBillDynamicInputScreen());
+  }
+
   /// Method to navigate from the utility bill dynamic input screen to
   /// - the amount input screen if the custom amount is true.
   /// - the confirm screen if the custom amount is not true.
@@ -190,7 +210,19 @@ class UtilityBillController extends GetxController {
         .validate()) {
       FocusManager.instance.primaryFocus?.unfocus();
       utilityBillSummary = null;
-      await fetchUtilityBillDetails();
+
+      inputAmountController.text = "";
+
+      // If we have prepaid widget, then we will not go to the input amount screen for prepaid services.
+      // Instead, we will directly go to the confirm screen.
+      if (isPrepaidWidgetEnabled) {
+        dynamicInputFieldValues[prepaidWidgetKey] = "";
+
+        await fetchWalletBalance().then((_) =>
+            Get.toNamed(RouteHelper.getTrnsUtilityBillInputAmountsScreen()));
+      } else {
+        await fetchUtilityBillDetails();
+      }
     }
   }
 
@@ -229,14 +261,27 @@ class UtilityBillController extends GetxController {
         Get.toNamed(RouteHelper.getTrnsUtilityBillConfirmScreen());
       } else if (response.statusCode != 406 && response.statusCode != 409) {
         log("Error fetching utility bills details");
-        _utilityBillService.showErrorDialogMessage(
-          message: getResponseMessage(response),
-        );
+
+        showErrorDialogMessage(message: getResponseMessage(response));
       }
     } catch (e) {
-      _utilityBillService.showErrorDialogMessage();
+      showErrorDialogMessage();
     } finally {
       isButtonLoading.value = false;
+    }
+  }
+
+  /// Method to navigate from the utility bill input amount screen to
+  /// - the confirm screen if the isPrepaidWidgetEnabled is true.
+  /// - sufficient balance (then submit screen) if the isPrepaidWidgetEnabled is false.
+  void onInputAmountNextButtonPressed() async {
+    isButtonLoading.value = false;
+
+    if (isPrepaidWidgetEnabled) {
+      dynamicInputFieldValues[prepaidWidgetKey] = inputAmountController.text;
+      await fetchUtilityBillDetails();
+    } else {
+      await sufficientBalanceCheck();
     }
   }
 
@@ -266,12 +311,10 @@ class UtilityBillController extends GetxController {
         }
       } else if (response.statusCode != 406 && response.statusCode != 409) {
         log("Error fetching fees and charges");
-        _utilityBillService.showErrorDialogMessage(
-          message: getResponseMessage(response),
-        );
+        showErrorDialogMessage(message: getResponseMessage(response));
       }
     } catch (e) {
-      _utilityBillService.showErrorDialogMessage();
+      showErrorDialogMessage();
     } finally {
       isButtonLoading.value = false;
     }
@@ -293,12 +336,60 @@ class UtilityBillController extends GetxController {
     );
   }
 
+  Future<void> onUbInfoNextButtonPressed() async {
+    /// If the custom amount is true && prepaid widget is disabled, then navigate to the amount input screen.
+    if (selectedUtilityCompany.customAmt && !isPrepaidWidgetEnabled) {
+      /// Reset the input amount controller.
+      inputAmountController.text = "";
+      isPinValid.value = false;
+
+      await fetchWalletBalance().then((bool success) {
+        if (success) {
+          Get.toNamed(RouteHelper.getTrnsUtilityBillInputAmountsScreen());
+        }
+      });
+    } else {
+      /// If the custom amount is not true, then navigate to the Submit screen.
+      sufficientBalanceCheck();
+    }
+  }
+
+  /// Fetch wallet balance
+  Future<bool> fetchWalletBalance() async {
+    try {
+      isButtonLoading.value = true;
+
+      Response response = await _utilityBillRepo.checkBalance();
+
+      if (response.statusCode == 200 &&
+          response.body != null &&
+          response.body["currentBalance"] != null) {
+        walletBalance.value = double.parse(
+            double.parse(response.body["currentBalance"]).toStringAsFixed(2));
+
+        log("Wallet balance: ${walletBalance.value}");
+        return true;
+      } else if (response.statusCode != 406 && response.statusCode != 409) {
+        log("Error fetching wallet balance");
+
+        showSnackBar(
+            message: getResponseMessage(response),
+            type: SnackbarType.Failed.index);
+      }
+    } catch (e) {
+      showErrorDialogMessage();
+    } finally {
+      isButtonLoading.value = false;
+    }
+    return false;
+  }
+
   /// Method to submit the utility bill.
   Future<void> submitUtilityBill({
     required TextEditingController pinCodeController,
   }) async {
     try {
-      _utilityBillService.getProcessingDialog();
+      showProcessingDialog();
 
       late String trxAmount;
       if (selectedUtilityCompany.customAmt) {
@@ -347,47 +438,16 @@ class UtilityBillController extends GetxController {
         print(submitResponseModel!.trxRefNo);
       } else if (response.statusCode != 406 && response.statusCode != 409) {
         log("Error submitting utility bill");
-        _utilityBillService.showErrorDialogMessage(
-          message: getResponseMessage(response),
-        );
+        
+        showErrorDialogMessage(message: getResponseMessage(response));
       }
     } catch (e) {
-      _utilityBillService.showErrorDialogMessage();
+      showErrorDialogMessage();
     } finally {
       pinCodeController.clear();
       isPinValid.value = false;
       update();
     }
-  }
-
-  /// Fetch wallet balance
-  Future<bool> fetchWalletBalance() async {
-    try {
-      isButtonLoading.value = true;
-
-      Response response = await _utilityBillRepo.checkBalance();
-
-      if (response.statusCode == 200 &&
-          response.body != null &&
-          response.body["currentBalance"] != null) {
-        walletBalance.value = double.parse(
-          double.parse(response.body["currentBalance"]).toStringAsFixed(2),
-        );
-
-        log("Wallet balance: ${walletBalance.value}");
-        return true;
-      } else if (response.statusCode != 406 && response.statusCode != 409) {
-        log("Error fetching wallet balance");
-
-        showSnackBar(
-          message: getResponseMessage(response),
-          type: SnackbarType.Failed.index,
-        );
-      }
-    } finally {
-      isButtonLoading.value = false;
-    }
-    return false;
   }
 
   /// Method to navigate back to the dashboard screen.

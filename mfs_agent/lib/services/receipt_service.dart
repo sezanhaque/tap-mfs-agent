@@ -6,6 +6,12 @@ import 'package:agentapp/services/utility_bill_service.dart';
 enum ServiceType {
   School_Payment,
 
+  // DESCO Service: Start
+
+  DESCO_POSTPAID,
+
+  // DESCO Service: End
+
   // EkPay Service: Start
 
   DHAKA_WASA,
@@ -65,6 +71,8 @@ class ReceiptService {
   /// The service code is used to identify the service in the receipt.
   static final Map<ServiceType, String> _services = {
     ServiceType.School_Payment: "School Payment",
+
+    ServiceType.DESCO_POSTPAID: "DESCO",
 
     // EkPay Service: Start
 

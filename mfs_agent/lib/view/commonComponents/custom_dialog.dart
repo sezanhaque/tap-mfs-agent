@@ -211,6 +211,20 @@ void showSuccessDialog({
 }
 
 /// Shows an error dialog with a custom message and footer.
+///
+/// This dialog is used to indicate error situations.
+///
+/// @param [message] The error message to display in the dialog.
+///
+/// @param [isError] Indicates if the dialog represents an error state.
+///
+/// @param [footerWidgetOnTap] Callback function for the footer widget tap event.
+///
+/// @param [onClose] Callback function to execute when the dialog is closed.
+///
+/// @param [isDismissible] Indicates if the dialog can be dismissed by tapping outside of it.
+///
+/// @author [Sayedul Haque Sarker] [sezansarker@gmail.com]
 void showErrorDialogMessage({
   String? message,
   bool isError = true,
