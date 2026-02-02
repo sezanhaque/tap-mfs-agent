@@ -6,17 +6,56 @@ import 'package:agentapp/services/utility_bill_service.dart';
 enum ServiceType {
   School_Payment,
 
-  // DESCO Service: Start
+  // __________ Electricity Service: Start __________
 
+  // DESCO Service: Start
+  DESCO_PREPAID,
   DESCO_POSTPAID,
+  DESCO_POSTPAID_2,
 
   // DESCO Service: End
 
-  // EkPay Service: Start
+  // DPDC Service: Start
+  DPDC_POSTPAID,
+  DPDC_POSTPAID_2,
+  DPDC_POSTPAID_3,
+  DPDC_PREPAID,
+  DPDC_MISCELLANEOUS,
 
+  // DPDC Service: End
+
+  // NESCO Electricity Bill: Start
+  NESCO_PREPAID,
+  NESCO_PREPAID_2,
+  NESCO_POSTPAID,
+  NESCO_POSTPAID_2,
+
+  // NESCO Electricity Bill: End
+
+  // REB Electricity Bill: Start
+  REB_PREPAID,
+  REB_POSTPAID,
+  REB_POSTPAID_2,
+  REB_POSTPAID_3,
+  REB_POSTPAID_4,
+  REB_APPLICATION_FEES,
+  REB_JAMANAT,
+
+  // REB Electricity Bill: End
+
+  // __________ BPDB Bill: Start __________
+  BPDB_PREPAID,
+  BPDB_PREPAID_2,
+  // __________ BPDB Bill: End __________
+
+  // __________ Electricity Service: End __________
+
+  // __________ EkPay Service: Start __________
   DHAKA_WASA,
   KHULNA_WASA,
+  RAJSHAHI_WASA,
   WEST_ZONE_POSTPAID,
+  WEST_ZONE_POSTPAID_2,
   LNTXE,
 
   // Gas Service: Start
@@ -24,20 +63,14 @@ enum ServiceType {
   PASGE,
   BAKHRE,
   KGDCL,
-  // Gas Service: End
 
+  // Gas Service: End
   RWASA,
   EPORCHA,
   EMUT,
   NSDA,
 
-  // EkPay Service: End
-
-  // NESCO Electricity Bill: Start
-  NESCO_PREPAID,
-  NESCO_POSTPAID,
-  NESWS,
-  // NESCO Electricity Bill: End
+  // __________ EkPay Service: End __________
 
   // GOVT Fees: Start
   DNCC_TRADE_LICENSE,
@@ -47,9 +80,9 @@ enum ServiceType {
 
   // Army Recruitment Fees: Start
   MODC,
-  // Army Recruitment Fees: End
 
-  UNKNOWN
+  // Army Recruitment Fees: End
+  UNKNOWN,
 }
 
 /// Enum for Receipt Option
@@ -72,13 +105,56 @@ class ReceiptService {
   static final Map<ServiceType, String> _services = {
     ServiceType.School_Payment: "School Payment",
 
+    // __________ Electricity Service: Start __________
+
+    // DESCO Service: Start
+    ServiceType.DESCO_PREPAID: "DESPR",
     ServiceType.DESCO_POSTPAID: "DESCO",
+    ServiceType.DESCO_POSTPAID_2: "DESCOPO",
 
-    // EkPay Service: Start
+    // DESCO Service: End
 
+    // DPDC Service: Start
+    ServiceType.DPDC_POSTPAID: "DPDC",
+    ServiceType.DPDC_POSTPAID_2: "DPDCPO",
+    ServiceType.DPDC_POSTPAID_3: "DPDC Postpaid",
+    ServiceType.DPDC_PREPAID: "DPDCPR",
+    ServiceType.DPDC_MISCELLANEOUS: "DPDCM",
+
+    // DPDC Service: End
+
+    // NESCO Electricity Bill: Start
+    ServiceType.NESCO_PREPAID: "NESWS",
+    ServiceType.NESCO_PREPAID_2: "NESPR",
+    ServiceType.NESCO_POSTPAID: "NESCO",
+    ServiceType.NESCO_POSTPAID_2: "NESCOPO",
+
+    // NESCO Electricity Bill: End
+
+    // REB Electricity Bill: Start
+    ServiceType.REB_PREPAID: "REBPR",
+    ServiceType.REB_POSTPAID: "REBPO",
+    ServiceType.REB_POSTPAID_2: "Palli Bidyut Postpaid",
+    ServiceType.REB_POSTPAID_3: "REBPOPayment",
+    ServiceType.REB_POSTPAID_4: "REBPOPayment",
+    ServiceType.REB_APPLICATION_FEES: "REB01",
+    ServiceType.REB_JAMANAT: "REB02",
+
+    // REB Electricity Bill: End
+
+    // __________ BPDB Bill: Start __________
+    ServiceType.BPDB_PREPAID: "BPDB Prepaid",
+    ServiceType.BPDB_PREPAID_2: "BPDBPR",
+    // __________ BPDB Bill: End __________
+
+    // __________ Electricity Service: End __________
+
+    // __________ EkPay Service: Start __________
     ServiceType.DHAKA_WASA: "Dhaka WASA",
     ServiceType.KHULNA_WASA: "Khulna WASA",
+    ServiceType.RAJSHAHI_WASA: "RWASA",
     ServiceType.WEST_ZONE_POSTPAID: "West Zone Postpaid",
+    ServiceType.WEST_ZONE_POSTPAID_2: "WZPDC",
     ServiceType.LNTXE: "LNTXE",
 
     // Gas Service: Start
@@ -86,22 +162,14 @@ class ReceiptService {
     ServiceType.PASGE: "PASGE",
     ServiceType.BAKHRE: "BAKHRE",
     ServiceType.KGDCL: "KGDCL",
-    // Gas Service: End
 
+    // Gas Service: End
     ServiceType.RWASA: "RWASA",
     ServiceType.EPORCHA: "EPORCHA",
     ServiceType.EMUT: "EMUT",
     ServiceType.NSDA: "NSDA",
 
-    // EkPay Service: End
-
-    // NESCO Electricity Bill: Start
-
-    ServiceType.NESCO_PREPAID: "NESPR",
-    ServiceType.NESCO_POSTPAID: "NESCO",
-    ServiceType.NESWS: "NESWS",
-
-    // NESCO Electricity Bill: End
+    // __________ EkPay Service: End __________
 
     // GOVT Fees: Start
     ServiceType.DNCC_TRADE_LICENSE: "DNCCTradeLicense",
@@ -111,8 +179,8 @@ class ReceiptService {
 
     // Army Recruitment Fees: Start
     ServiceType.MODC: "MODC",
-    // Army Recruitment Fees: End
 
+    // Army Recruitment Fees: End
     ServiceType.UNKNOWN: "Unknown Service",
   };
 
@@ -162,7 +230,7 @@ class ReceiptService {
   /// Because we have parent Utility Service and child Receipt Service,
   /// we need to map the Utility Bill Type to the Receipt Service Type.
   static final Map<UTILITY_BILL_TYPE, List<ServiceType>>
-      _utilityToReceiptMapping = {
+  _utilityToReceiptMapping = {
     UTILITY_BILL_TYPE.GAS: [
       ServiceType.JALGE,
       ServiceType.PASGE,
@@ -178,15 +246,52 @@ class ReceiptService {
     UTILITY_BILL_TYPE.GOVT: [
       ServiceType.DNCC_TRADE_LICENSE,
       ServiceType.DNCC_HOLDING_TAX,
-      ServiceType.LAND_TAX
+      ServiceType.LAND_TAX,
     ],
+    UTILITY_BILL_TYPE.ELECTRICITY: [
+      ServiceType.DESCO_PREPAID,
+      ServiceType.DESCO_POSTPAID,
+      ServiceType.DESCO_POSTPAID_2,
+
+      ServiceType.DPDC_POSTPAID,
+      ServiceType.DPDC_POSTPAID_2,
+      ServiceType.DPDC_POSTPAID_3,
+      ServiceType.DPDC_PREPAID,
+      ServiceType.DPDC_MISCELLANEOUS,
+
+      ServiceType.NESCO_PREPAID,
+      ServiceType.NESCO_PREPAID_2,
+      ServiceType.NESCO_POSTPAID,
+      ServiceType.NESCO_POSTPAID_2,
+
+      ServiceType.REB_PREPAID,
+      ServiceType.REB_POSTPAID,
+      ServiceType.REB_POSTPAID_2,
+      ServiceType.REB_POSTPAID_3,
+      ServiceType.REB_POSTPAID_4,
+      ServiceType.REB_APPLICATION_FEES,
+      ServiceType.REB_JAMANAT,
+
+      ServiceType.BPDB_PREPAID,
+      ServiceType.BPDB_PREPAID_2,
+
+      ServiceType.WEST_ZONE_POSTPAID,
+      ServiceType.WEST_ZONE_POSTPAID_2
+    ], 
+    UTILITY_BILL_TYPE.WATER: [
+      ServiceType.DHAKA_WASA,
+      ServiceType.KHULNA_WASA,
+      ServiceType.RAJSHAHI_WASA
+    ]
   };
 
   /// Function to get the ServiceType from Utility Bill Type and Service Name
   ///
   /// Returns the ServiceType if found, otherwise returns null.
   static dynamic getServiceTypeFromUtilityMap(
-      UTILITY_BILL_TYPE utilityType, String serviceTypeName) {
+    UTILITY_BILL_TYPE utilityType,
+    String serviceTypeName,
+  ) {
     // Check if the utility bill type exists in the mapping
     if (_utilityToReceiptMapping.containsKey(utilityType)) {
       ServiceType? serviceType = getServiceTypeFromValue(serviceTypeName);

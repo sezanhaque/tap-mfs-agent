@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 class TBLAddMoneyInitRequest {
   final String accountName;
   final String accountNumber;

@@ -124,11 +124,9 @@ class _UbListScreenState extends State<UbListScreen> with UbWidgetMixin {
                                       ImageConstants.TAP_LOGO,
                                       fit: BoxFit.contain,
                                     ),
-                                    onTap: () => _controller
-                                        .onServiceSelected(_utilityCompany),
-                                  ),
-                                );
-                              },
+                              ),
+                              onTap: () =>
+                                  _controller.onServiceSelected(utilityCompany),
                             );
                           }, childCount: controller.utilityPayloadData.length),
                         ),

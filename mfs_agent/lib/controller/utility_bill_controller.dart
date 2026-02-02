@@ -162,6 +162,9 @@ class UtilityBillController extends GetxController {
         // utilityBillInfo!.data.sort((a, b) => a.seq.compareTo(b.seq));
 
         // Add utility payload data to list
+        utilityPayloadData.addAll(utilityBillInfo!.data);
+      } else if (response.statusCode != 406 && response.statusCode != 409) {
+        log("Error fetching utility bills");
         showErrorDialogMessage(message: getResponseMessage(response));
       }
     } catch (e) {
@@ -218,8 +221,10 @@ class UtilityBillController extends GetxController {
       if (isPrepaidWidgetEnabled) {
         dynamicInputFieldValues[prepaidWidgetKey] = "";
 
-        await fetchWalletBalance().then((_) =>
-            Get.toNamed(RouteHelper.getTrnsUtilityBillInputAmountsScreen()));
+        await fetchWalletBalance().then(
+          (_) =>
+              Get.toNamed(RouteHelper.getTrnsUtilityBillInputAmountsScreen()),
+        );
       } else {
         await fetchUtilityBillDetails();
       }
@@ -365,7 +370,8 @@ class UtilityBillController extends GetxController {
           response.body != null &&
           response.body["currentBalance"] != null) {
         walletBalance.value = double.parse(
-            double.parse(response.body["currentBalance"]).toStringAsFixed(2));
+          double.parse(response.body["currentBalance"]).toStringAsFixed(2),
+        );
 
         log("Wallet balance: ${walletBalance.value}");
         return true;
@@ -373,8 +379,9 @@ class UtilityBillController extends GetxController {
         log("Error fetching wallet balance");
 
         showSnackBar(
-            message: getResponseMessage(response),
-            type: SnackbarType.Failed.index);
+          message: getResponseMessage(response),
+          type: SnackbarType.Failed.index,
+        );
       }
     } catch (e) {
       showErrorDialogMessage();
@@ -438,7 +445,7 @@ class UtilityBillController extends GetxController {
         print(submitResponseModel!.trxRefNo);
       } else if (response.statusCode != 406 && response.statusCode != 409) {
         log("Error submitting utility bill");
-        
+
         showErrorDialogMessage(message: getResponseMessage(response));
       }
     } catch (e) {

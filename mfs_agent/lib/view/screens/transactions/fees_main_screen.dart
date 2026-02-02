@@ -13,7 +13,7 @@ import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../models/company_model.dart';
+import '../../../services/utility_bill_service.dart';
 
 class FeesScreen extends StatefulWidget {
   const FeesScreen({super.key});
@@ -77,26 +77,27 @@ class FeesScreenState extends State<FeesScreen> {
       /// Insurance
       GestureDetector(
         onTap: () {
-          // var utilityBillTypeResult =
-          //     UtilityBillService.getUtilityBillTypeIfImplemented(
-          //         UTILITY_BILL_TYPE.INSURANCE.toShortString());
+          var utilityBillTypeResult =
+              UtilityBillService.getUtilityBillTypeIfImplemented(
+                UTILITY_BILL_TYPE.INSURANCE.toShortString(),
+              );
 
-          // if (utilityBillTypeResult is UTILITY_BILL_TYPE) {
-          //   Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
-          //       arguments: utilityBillTypeResult);
-          // }
+          if (utilityBillTypeResult is UTILITY_BILL_TYPE) {
+            Get.toNamed(
+              RouteHelper.getTrnsUtilityBillListScreen(),
+              arguments: utilityBillTypeResult,
+            );
+          }
           // if (UtilityBillService.implementedUtilityBills
           //     .contains("INSURANCE")) {
           //   Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(),
           //       arguments: UTILITY_BILL_TYPE.INSURANCE);
           // }
-
           // Get.toNamed(
           //   RouteHelper.getTrnsUtilityBillListScreen(),
           //   arguments: UTILITY_BILL_TYPE.INSURANCE,
           // );
-
-          if (ImplementedBills.contains('INSURANCE')) {
+          else if (ImplementedBills.contains('INSURANCE')) {
             // Get.toNamed(RouteHelper.getTrnsUtilityBillListScreen(
             //     TrnsType.Insurance.index));
             Get.toNamed(
@@ -155,76 +156,78 @@ class FeesScreenState extends State<FeesScreen> {
       ),
 
       //LNTXE
-      GestureDetector(
-        onTap: () {
-          if (ImplementedBills.contains('LNTXE')) {
-            Get.find<TrnsController>().resetValues();
-            Get.find<TrnsController>().selectedCompany = CompanyModel(
-              code: "LNTXE",
-              description: "LNTXE".tr,
-              iconSource: ImageConstants.LNTXE,
-            );
-            Get.toNamed(
-              RouteHelper.getTrnsInfoInputScreen(TrnsType.LNTXE.index),
-            );
-          } else {
-            showMessageDialog(
-              isError: false,
-              bodyContent: Column(
-                children: [
-                  Text('not_available'.tr, style: RichTextNormaStyle),
-                  Text('coming_soon'.tr, style: RichTextBoldStyle),
-                ],
-              ),
-              footerContent: Text(
-                'back'.tr,
-                style: TextStyle(
-                  fontSize: Dimensions.FONT_SIZE_LARGE,
-                  color: BtnTextColor,
-                ),
-              ),
-              footerBgColor: PrimaryColor,
-              bodyIcon: "assets/icons/ic_coming_soon.svg",
-              footerWidgetOnTap: () {
-                Get.back();
-              },
-            );
-          }
-        },
-        child: GridCardUnit(
-          cardWidth: (SizeConfig.screenWidth! - 60) / 3,
-          cardHeight: (SizeConfig.screenWidth! - 60) / 3.6,
-          color: gridColors[getGridColorIndex()],
-          cardBodyImgPath: ImageConstants.LNTXE,
-          cardFooterText: 'LNTXE'.tr,
-        ),
-      ),
-
-      /// Govt Fees - Dynamic Utility
       // GestureDetector(
       //   onTap: () {
-      //     var utilityBillTypeResult =
-      //         UtilityBillService.getUtilityBillTypeIfImplemented(
-      //           UTILITY_BILL_TYPE.GOVT.toShortString(),
-      //         );
-
-      //     if (utilityBillTypeResult is UTILITY_BILL_TYPE) {
+      //     if (ImplementedBills.contains('LNTXE')) {
+      //       Get.find<TrnsController>().resetValues();
+      //       Get.find<TrnsController>().selectedCompany = CompanyModel(
+      //         code: "LNTXE",
+      //         description: "LNTXE".tr,
+      //         iconSource: ImageConstants.LNTXE,
+      //       );
       //       Get.toNamed(
-      //         RouteHelper.getTrnsUtilityBillListScreen(),
-      //         arguments: utilityBillTypeResult,
+      //         RouteHelper.getTrnsInfoInputScreen(TrnsType.LNTXE.index),
       //       );
       //     } else {
-      //       showComingSoonDialog();
+      //       showMessageDialog(
+      //         isError: false,
+      //         bodyContent: Column(
+      //           children: [
+      //             Text('not_available'.tr, style: RichTextNormaStyle),
+      //             Text('coming_soon'.tr, style: RichTextBoldStyle),
+      //           ],
+      //         ),
+      //         footerContent: Text(
+      //           'back'.tr,
+      //           style: TextStyle(
+      //             fontSize: Dimensions.FONT_SIZE_LARGE,
+      //             color: BtnTextColor,
+      //           ),
+      //         ),
+      //         footerBgColor: PrimaryColor,
+      //         bodyIcon: "assets/icons/ic_coming_soon.svg",
+      //         footerWidgetOnTap: () {
+      //           Get.back();
+      //         },
+      //       );
       //     }
       //   },
       //   child: GridCardUnit(
       //     cardWidth: (SizeConfig.screenWidth! - 60) / 3,
       //     cardHeight: (SizeConfig.screenWidth! - 60) / 3.6,
       //     color: gridColors[getGridColorIndex()],
-      //     cardBodyImgPath: ImageConstants.GOVT_FEES,
-      //     cardFooterText: 'govt'.tr,
+      //     cardBodyImgPath: ImageConstants.LNTXE,
+      //     cardFooterText: 'LNTXE'.tr,
       //   ),
       // ),
+
+      /// Govt Fees - Dynamic Utility
+      GestureDetector(
+        onTap: () {
+          var utilityBillTypeResult =
+              UtilityBillService.getUtilityBillTypeIfImplemented(
+                UTILITY_BILL_TYPE.GOVT.toShortString(),
+              );
+
+          if (utilityBillTypeResult is UTILITY_BILL_TYPE) {
+            Get.toNamed(
+              RouteHelper.getTrnsUtilityBillListScreen(),
+              arguments: utilityBillTypeResult,
+            );
+          } else {
+            showComingSoonDialog();
+          }
+        },
+        child: GridCardUnit(
+          cardWidth: (SizeConfig.screenWidth! - 60) / 3,
+          cardHeight: (SizeConfig.screenWidth! - 60) / 3.6,
+          color: gridColors[getGridColorIndex()],
+          cardBodyImgPath: ImageConstants.GOVT_FEES,
+          cardFooterText: 'govt'.tr,
+        ),
+      ),
+
+      /// Army Recruitment
       GestureDetector(
         onTap: () {
           if (ImplementedBills.contains('ARMY_RECRUITMENT')) {
