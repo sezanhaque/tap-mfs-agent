@@ -8,7 +8,7 @@ import 'package:get/get.dart';
 enum APP_MODE { MOCK, STAGING, PRODUCTION, UAT }
 
 class AppConstants {
-  static const APP_MODE app_mode = APP_MODE.STAGING;
+  static const APP_MODE app_mode = APP_MODE.PRODUCTION;
 
   static const String APP_NAME = 'Trust And Pay Agent';
 
@@ -248,6 +248,7 @@ class AppConstants {
   static const String READY_VERSION = "ready_version";
 
   static const String API_KEY = "d51f9d7e-8b8a-4a4e-8de3-ba980667a75b";
+  static const String LIVENESS_API_KEY = "ssclekycscretkey";
 
   static const int CHECK_USER_OTP_TIMEOUT = 180;
   static const String RECEIPT_IMAGE_ALBUM_NAME = "TAP";

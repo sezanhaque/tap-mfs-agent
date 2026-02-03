@@ -419,7 +419,6 @@
   "sequence": "সিকুয়েন্স",
   "bdt": "বিডিটি",
   "services": "সেবাসমূহ",
-  
   "insurance": "বীমা",
   "insurance_payment": "বীমা পেমেন্ট",
   "gas": "গ্যাস",
@@ -432,7 +431,6 @@
   "search_company": "প্রতিষ্ঠান অনুসন্ধান করুন",
   "service_name_hint": "পরিষেবার নাম / কোড টাইপ করুন",
   "type_company_name_code": "প্রতিষ্ঠানের নাম / কোড লিখুন",
-
   "recruitment": "নিয়োগ",
   "application_code": "আবেদনকারীর কোড",
   "invalid_application_code": "অবৈধ অ্যাপ্লিকেশন কোড",
@@ -443,6 +441,25 @@
   "fee_amount": "ফি এর পরিমাণ",
   "confirm_pay": "পেমেন্ট নিশ্চিত করুন",
   "share_text": "TAP এজেন্ট অ্যাপ থেকে এটি দেখুন",
-
+  "liveness_error_user_cancelled": "যাচাইকরণ বাতিল করা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "liveness_error_sdk_null_result": "যাচাইকরণের ফলাফল পাওয়া যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "liveness_error_sdk_error": "যাচাইকরণ ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "liveness_error_verification_failed": "যাচাইকরণ ব্যর্থ হয়েছে। অনুগ্রহ করে পর্যাপ্ত আলো নিশ্চিত করুন এবং ডিভাইসটি স্থির রাখুন।",
+  "liveness_error_missing_response_id": "যাচাইকরণের তথ্য পুনরুদ্ধার করা সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "liveness_error_no_activity": "অ্যাপ প্রস্তুত নয়। অনুগ্রহ করে পুনরায় চালু করুন এবং আবার চেষ্টা করুন।",
+  "liveness_error_already_in_progress": "যাচাইকরণ চলছে। অনুগ্রহ করে অপেক্ষা করুন।",
+  "liveness_error_invalid_api_key": "কনফিগারেশন ত্রুটি। অনুগ্রহ করে সাপোর্টে যোগাযোগ করুন।",
+  "liveness_error_invalid_argument": "অবৈধ ইনপুট। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "liveness_error_permission_denied": "মুখ যাচাইকরণের জন্য ক্যামেরা অনুমতি প্রয়োজন।",
+  "liveness_error_invalid_sdk_argument": "কনফিগারেশন ত্রুটি। অনুগ্রহ করে সাপোর্টে যোগাযোগ করুন।",
+  "liveness_error_start_activity": "যাচাইকরণ শুরু করা সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "liveness_error_invalid_response_id": "যাচাইকরণের তথ্য পুনরুদ্ধার করা সম্ভব হয়নি।",
+  "liveness_error_empty_raw_response": "যাচাইকরণের বিস্তারিত তথ্য পুনরুদ্ধার করা সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "liveness_error_invalid_response_id_format": "অবৈধ যাচাইকরণ ডেটা ফরম্যাট।",
+  "liveness_error_raw_response": "যাচাইকরণের বিস্তারিত তথ্য পুনরুদ্ধার করা সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "liveness_error_parse": "যাচাইকরণের প্রতিক্রিয়া প্রক্রিয়াকরণে ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "liveness_error_processing": "যাচাইকরণ প্রক্রিয়াকালে একটি ত্রুটি ঘটেছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "liveness_error_unknown": "একটি অপ্রত্যাশিত ত্রুটি ঘটেছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "liveness_verification_success": "যাচাইকরণ সফল হয়েছে!",
   "version": "ভার্সন ২.০.২, বিল্ড ২"
 }

@@ -35,6 +35,8 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
+    sourceSets["main"].jniLibs.srcDirs("libs")
+
     // A helper function to get latest Git commit timestamp
     fun getLatestCommitTimeStamp(): String {
         val process = Runtime.getRuntime().exec("git log -1 --format=%ct")
@@ -135,6 +137,19 @@ dependencies {
     
     // Root detection library
     implementation("com.scottyab:rootbeer-lib:0.1.1")
+
+    implementation("com.google.android.material:material:1.13.0")
+
+    // SSCL Liveness SDK
+    implementation(files("libs/sscl-liveness-sdk-v4.1-release.aar"))
+
+    implementation("com.squareup.okhttp3:okhttp:5.3.2")
+
+    val cameraxVersion = "1.5.1"
+    implementation("androidx.camera:camera-core:$cameraxVersion")
+    implementation("androidx.camera:camera-camera2:$cameraxVersion")
+    implementation("androidx.camera:camera-lifecycle:$cameraxVersion")
+    implementation("androidx.camera:camera-view:$cameraxVersion")
 }
 
 flutter {

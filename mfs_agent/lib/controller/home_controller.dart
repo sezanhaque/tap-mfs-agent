@@ -25,7 +25,8 @@ class HomeController extends GetxController implements GetxService {
       color: GridColor1,
       imagePath: ImageConstants.customer_reg,
       onTap: () {
-        Get.toNamed(RouteHelper.getCustomerRegMobileNumberRoute());
+        // Get.toNamed(RouteHelper.getCustomerRegMobileNumberRoute());
+        Get.toNamed(RouteHelper.getCustomerRegNidInfoRoute());
       },
     ),
     CardGridItem(

@@ -1,14 +1,12 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/models/kyc_registration_request_model.dart';
 import 'package:agentapp/models/nid_info_model.dart';
 import 'package:agentapp/services/device_identifier_service.dart';
 import 'package:agentapp/util/app_constants.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
@@ -149,16 +147,14 @@ class CustomerOnboardingRepo {
   /// Function to Submit Customer KYC Registration.
   Future<Map<String, dynamic>> submitCustomerKycReg(
     NidInfoModel nidInfo,
-    File selfieImage,
+    String applicantPhoto, //base64 string from liveness
+    String referenceId,
     String customerPhoneNumber,
     String nominee,
     String nomineeRelation,
     String? gender,
     String? occupation,
   ) async {
-    // Read bytes from the file object
-    Uint8List bytes = await selfieImage.readAsBytes();
-    String selfieToBase64 = base64.encode(bytes);
 
     String token = sharedPreferences.getString(AppConstants.TOKEN)!;
 
@@ -184,6 +180,7 @@ class CustomerOnboardingRepo {
     Map<String, String> fields = {};
     KycRegistrationRequestModel requestModel =
         KycRegistrationRequestModel.fromJson({
+          'reference_id': referenceId,
           'purpose': "None",
           'additional_information': "None",
           'nid_no': nidInfo.nidNo!,
@@ -202,7 +199,7 @@ class CustomerOnboardingRepo {
           'nominee': nominee,
           'nominee_relation': nomineeRelation,
           'mobile_number': customerPhoneNumber,
-          'applicant_photo': selfieToBase64,
+          'applicant_photo': applicantPhoto,
         });
 
     fields.addAll(requestModel.toJson());

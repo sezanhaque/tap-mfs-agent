@@ -17,6 +17,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 import com.trustandpay.agentapp.service.ImageService
+import com.trustandpay.agentapp.service.LivenessHandler
 import com.trustandpay.agentapp.service.SmsConsentService
 import com.trustandpay.agentapp.service.SimStateReceiver
 import com.trustandpay.agentapp.service.SimStateHandler
@@ -45,6 +46,9 @@ class MainActivity : FlutterFragmentActivity() {
 
         // Register security utils plugin
         flutterEngine.plugins.add(SecurityUtilsService())
+
+        // Register LivenessHandler plugin
+        flutterEngine.plugins.add(LivenessHandler())
 
         imageService = ImageService(applicationContext)
 

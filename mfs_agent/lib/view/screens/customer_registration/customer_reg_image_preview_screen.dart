@@ -237,20 +237,21 @@ class CustomerRegImagePreviewScreenState
         );
         controller.apiResponseMessage = "";
       }
-    } else if (AppConstants.REG_IMAGE_TYPE_CUSTOMER == imageType) {
-      bool isSuccess = await controller.submitCustomerKycReg();
-      if (isSuccess) {
-        Get.offNamed(RouteHelper.getCustomerRegSecondStepCompleteRoute());
-      } else {
-        Get.offNamed(
-          RouteHelper.getTechnicalErrorRoute(
-            controller.apiResponseMessage ?? "something_went_wrong".tr,
-            'please_try_again'.tr,
-            AppConstants.CUST_REG_PHOTO_STEP,
-          ),
-        );
-        controller.apiResponseMessage = "";
-      }
-    }
+    } 
+    // else if (AppConstants.REG_IMAGE_TYPE_CUSTOMER == imageType) {
+    //   bool isSuccess = await controller.submitCustomerKycReg();
+    //   if (isSuccess) {
+    //     Get.offNamed(RouteHelper.getCustomerRegSecondStepCompleteRoute());
+    //   } else {
+    //     Get.offNamed(
+    //       RouteHelper.getTechnicalErrorRoute(
+    //         controller.apiResponseMessage ?? "something_went_wrong".tr,
+    //         'please_try_again'.tr,
+    //         AppConstants.CUST_REG_PHOTO_STEP,
+    //       ),
+    //     );
+    //     controller.apiResponseMessage = "";
+    //   }
+    // }
   }
 }

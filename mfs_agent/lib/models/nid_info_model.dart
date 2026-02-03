@@ -1,4 +1,5 @@
 class NidInfoModel {
+  String? referenceId;
   String? nidNo;
   String? dob;
   String? applicantNameBen;
@@ -7,12 +8,14 @@ class NidInfoModel {
   String? motherName;
   String? spouseName;
   String? address;
+  String? postCode;
   String? idFrontImage;
   String? idBackImage;
   String? idFrontName;
   String? idBackName;
 
   NidInfoModel({
+    this.referenceId,
     this.nidNo,
     this.dob,
     this.applicantNameBen,
@@ -21,6 +24,7 @@ class NidInfoModel {
     this.motherName,
     this.spouseName,
     this.address,
+    this.postCode,
     this.idFrontImage,
     this.idBackImage,
     this.idFrontName,
@@ -28,6 +32,7 @@ class NidInfoModel {
   });
 
   NidInfoModel.fromJson(Map<String, dynamic> json) {
+    referenceId = json['reference_id'];
     nidNo = json['nid_no'];
     dob = json['dob'];
     applicantNameBen = json['applicant_name_ben'];
@@ -36,6 +41,7 @@ class NidInfoModel {
     motherName = json['mother_name'];
     spouseName = json['spouse_name'];
     address = json['address'];
+    postCode = json['post_code'];
     idFrontImage = json['id_front_image'];
     idBackImage = json['id_back_image'];
     idFrontName = json['id_front_name'];
@@ -44,6 +50,7 @@ class NidInfoModel {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
+    data['reference_id'] = referenceId;
     data['nid_no'] = nidNo;
     data['dob'] = dob;
     data['applicant_name_ben'] = applicantNameBen;
@@ -52,6 +59,7 @@ class NidInfoModel {
     data['mother_name'] = motherName;
     data['spouse_name'] = spouseName;
     data['address'] = address;
+    data['post_code'] = postCode;
     data['id_front_image'] = idFrontImage;
     data['id_back_image'] = idBackImage;
     data['id_front_name'] = idFrontName;

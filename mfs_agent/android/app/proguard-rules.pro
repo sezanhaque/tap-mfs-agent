@@ -72,3 +72,7 @@
 -dontwarn com.google.android.play.core.splitinstall.**
 -dontwarn java.awt.**
 -dontwarn javax.imageio.ImageIO
+
+# Keep LivenessHandler and SSCL SDK
+-keep class com.trustandpay.agentapp.service.LivenessHandler { *; }
+-keep class com.sscl.liveness.api.** { *; }

@@ -3,8 +3,10 @@ import 'dart:io';
 import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/repository/customer_onboarding_repo.dart';
 import 'package:agentapp/models/kyc_registration_response_model.dart';
+import 'package:agentapp/models/liveness/liveness_response.dart';
 import 'package:agentapp/models/nid_info_model.dart';
 import 'package:agentapp/models/reg_other_info_model.dart';
+import 'package:agentapp/services/liveness_handler.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/app_enums.dart';
 import 'package:agentapp/util/date_time_util.dart';
@@ -13,6 +15,8 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../helper/route_helper.dart';
 
 class CustomerOnboardingController extends GetxController
     implements GetxService {
@@ -55,6 +59,7 @@ class CustomerOnboardingController extends GetxController
   File? nidFrontImageFile;
   File? nidBackImageFile;
   File? customerImageFile;
+  String? applicantPhoto; //base64 string from liveness
   File? tradeLicenseImageFile;
   File? tinImageFile;
   File? shopImageFile;
@@ -68,6 +73,12 @@ class CustomerOnboardingController extends GetxController
 
   NidInfoModel? nidInfoModel = NidInfoModel();
   RegOtherInfo regOtherInfo = RegOtherInfo();
+
+  /// Reference ID for the liveness verification session
+  String referenceId = "";
+
+  // Liveness verification result
+  LivenessResponse? livenessResponse;
 
   Future<ResponseModel> checkUserStatus() async {
     _isLoading = true;
@@ -205,6 +216,7 @@ class CustomerOnboardingController extends GetxController
       Map<String, dynamic> data = response['data'];
 
       if (statusCode == 200 && response['status'] == 'success') {
+        referenceId = data['referenceId'] ?? "";
         nidInfoModel = NidInfoModel.fromJson(data);
 
         _isLoading = false;
@@ -237,13 +249,23 @@ class CustomerOnboardingController extends GetxController
     try {
       Map<String, dynamic> response = await repository.submitCustomerKycReg(
         nidInfoModel!,
-        customerImageFile!,
+        applicantPhoto!,
+        referenceId,
         customerMobileNumber.value,
         nominee,
         nomineeRelation,
         gender,
         occupation,
       );
+
+      String code = response['code'];
+      if (code == '111') {
+        apiResponseMessage = response["message"] ?? "something_went_wrong".tr;
+
+        _isLoading = false;
+        update();
+        return false;
+      }
 
       int statusCode = response['statusCode'];
 
@@ -351,6 +373,103 @@ class CustomerOnboardingController extends GetxController
     return true;
   }
 
+  /// Performs liveness verification for customer registration
+  ///
+  /// Returns `true` if verification is successful and rawResponse is obtained,
+  /// `false` otherwise (error message already shown via snackbar)
+  Future<bool> performLivenessVerification() async {
+    // Validate nominee inputs first
+    // if (!isNomineeInputsValid()) {
+    //   return false;
+    // }
+
+    try {
+      String language = getLanguageCode();
+
+      // Start liveness verification
+      final livenessResult = await LivenessHandler.start(
+        apiKey: AppConstants.LIVENESS_API_KEY,
+        referenceId: referenceId,
+        mobileNumber: customerMobileNumber.value,
+        voiceEnabled: true,
+        language: language,
+      );
+
+      // Check if verification was successful
+      if (livenessResult.match == true &&
+          livenessResult.livenessOk == true &&
+          livenessResult.rawResponse != null) {
+        debugPrint(
+          'Liveness verification successful. Raw response: ${livenessResult.rawResponse}',
+        );
+
+        // Extract and store the captured image (base64)
+        final capturedImage = livenessResult.rawResponse?.body?.image;
+
+        if (capturedImage != null && capturedImage.isNotEmpty) {
+          // Store the image in nidInfoModel for KYC submission
+          applicantPhoto = capturedImage;
+
+          debugPrint(
+            'Applicant photo extracted from liveness response (${capturedImage.length} chars)',
+          );
+        } else {
+          debugPrint('Warning: Liveness image is null or empty');
+        }
+
+        return true;
+      } else {
+        // Verification failed - error already shown to user via snackbar in LivenessHandler
+        debugPrint(
+          'Liveness verification failed: match=${livenessResult.match}, '
+          'livenessOk=${livenessResult.livenessOk}, error=${livenessResult.error}',
+        );
+        return false;
+      }
+    } on LivenessException catch (e) {
+      // Error already shown to user via snackbar in LivenessHandler
+      debugPrint('Liveness exception: ${e.code} - ${e.message}');
+      return false;
+    } catch (e) {
+      debugPrint('Unexpected error during liveness verification: $e');
+      showCustomSnackBar('liveness_error_unknown'.tr, isError: true);
+      return false;
+    }
+  }
+
+  /// Gets the current language code for liveness SDK
+  String getLanguageCode() {
+    var languageCode = sharedPreferences.getString(AppConstants.LANGUAGE_CODE);
+    debugPrint('Liveness language code: $languageCode');
+    return languageCode ?? 'en';
+  }
+
+  /// Handler for NID Details button press
+  ///
+  /// Performs liveness verification and submits KYC registration if successful
+  void onNIDDetailsPressed() async {
+    final bool livenessCheck = await performLivenessVerification();
+
+    if (livenessCheck) {
+      final bool isSuccess = await submitCustomerKycReg();
+
+      if (isSuccess) {
+        Get.offNamed(RouteHelper.getCustomerRegSecondStepCompleteRoute());
+      } else {
+        Get.offNamed(
+          RouteHelper.getTechnicalErrorRoute(
+            apiResponseMessage ?? "something_went_wrong".tr,
+            'please_try_again'.tr,
+            AppConstants.CUST_REG_PHOTO_STEP,
+          ),
+        );
+        apiResponseMessage = "";
+      }
+    } else {
+      debugPrint('Liveness verification: $livenessCheck.');
+    }
+  }
+
   CustomerStatus getCustomerFlag(Response<dynamic> response) {
     String status = response.body["RegistrationStatus"].toString();
     String userType = response.body["UserType"].toString();
@@ -409,6 +528,7 @@ class CustomerOnboardingController extends GetxController
 
     nidInfoModel = null;
     regOtherInfo = RegOtherInfo();
+    livenessResponse = null;
   }
 
   void toggleAgreeToTerms() {

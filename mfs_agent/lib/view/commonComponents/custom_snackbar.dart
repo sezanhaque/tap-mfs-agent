@@ -4,10 +4,46 @@ import 'package:agentapp/util/dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+/// Helper function to safely show snackbar with overlay check
+void _safeShowSnackbar(GetSnackBar snackBar) {
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    try {
+      final context = Get.context;
+      if (context == null) return;
+
+      // Check if overlay is available before showing snackbar
+      final overlay = Overlay.maybeOf(context);
+      if (overlay == null) {
+        // Fallback: Use ScaffoldMessenger if available
+        final scaffoldMessenger = ScaffoldMessenger.maybeOf(context);
+        if (scaffoldMessenger != null) {
+          scaffoldMessenger.clearSnackBars();
+          scaffoldMessenger.showSnackBar(
+            SnackBar(
+              content: Text(snackBar.message ?? ''),
+              backgroundColor: snackBar.backgroundColor,
+              duration: snackBar.duration ?? const Duration(seconds: 3),
+              behavior: SnackBarBehavior.floating,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+          );
+        }
+        return;
+      }
+
+      Get.showSnackbar(snackBar);
+    } catch (e) {
+      debugPrint('Error showing snackbar: $e');
+    }
+  });
+}
+
 void showCustomSnackBar(String? message, {bool isError = true}) {
   if (message == null || message.isBlank!) message = " ";
 
-  Get.showSnackbar(
+  _safeShowSnackbar(
     GetSnackBar(
       backgroundColor: isError ? Colors.red : Colors.green,
       message: message,
@@ -43,7 +79,7 @@ void showSnackBar({
     backgroundColor = ErrorColor;
   }
 
-  Get.showSnackbar(
+  _safeShowSnackbar(
     GetSnackBar(
       title: title,
       message: message,

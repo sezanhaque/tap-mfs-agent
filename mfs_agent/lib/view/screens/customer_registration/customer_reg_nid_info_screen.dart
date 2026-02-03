@@ -56,7 +56,7 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
     return SafeArea(
       child: GetBuilder<CustomerOnboardingController>(
         initState: (_) {
-          setTextFieldValue();
+          // setTextFieldValue();
         },
         builder: (onboardController) {
           return Scaffold(
@@ -274,13 +274,8 @@ class CustomerRegNidInfoScreen extends StatelessWidget {
                           children: [
                             FooterButton(
                               title: 'continue_with_this'.tr,
-                              onPress: () {
-                                if (onboardController.isNomineeInputsValid()) {
-                                  Get.offNamed(
-                                    RouteHelper.getCustomerRegPhotoInstructionRoute(),
-                                  );
-                                }
-                              },
+                              onPress: () =>
+                                  onboardController.onNIDDetailsPressed(),
                             ),
                             SizedBox(height: 15),
                             FooterButton(

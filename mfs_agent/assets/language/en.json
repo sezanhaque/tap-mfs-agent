@@ -414,7 +414,6 @@
   "sequence": "Sequence",
   "bdt": "BDT",
   "services": "Services",
-
   "gas": "Gas",
   "gas_bill": "Gas Bill",
   "water": "Water",
@@ -425,7 +424,6 @@
   "search_company": "Search Company",
   "service_name_hint": "Type here service name / code",
   "type_company_name_code": "Type here company name / code",
-  
   "recruitment": "Recruitment",
   "application_code": "Application Code",
   "invalid_application_code": "Invalid Application Code",
@@ -436,6 +434,25 @@
   "fee_amount": "Fee Amount",
   "confirm_pay": "Confirm Pay",
   "share_title": "Check this out from TAP Agent App",
-
+  "liveness_error_user_cancelled": "Verification cancelled. Please try again.",
+  "liveness_error_sdk_null_result": "Failed to get verification result. Please try again.",
+  "liveness_error_sdk_error": "Verification failed. Please try again.",
+  "liveness_error_verification_failed": "Verification failed. Please ensure proper lighting and hold your device steady.",
+  "liveness_error_missing_response_id": "Unable to retrieve verification data. Please try again.",
+  "liveness_error_no_activity": "App not ready. Please restart and try again.",
+  "liveness_error_already_in_progress": "Verification already in progress. Please wait.",
+  "liveness_error_invalid_api_key": "Configuration error. Please contact support.",
+  "liveness_error_invalid_argument": "Invalid input. Please try again.",
+  "liveness_error_permission_denied": "Camera permission is required for face verification.",
+  "liveness_error_invalid_sdk_argument": "Configuration error. Please contact support.",
+  "liveness_error_start_activity": "Unable to start verification. Please try again.",
+  "liveness_error_invalid_response_id": "Unable to retrieve verification data.",
+  "liveness_error_empty_raw_response": "Unable to retrieve verification details. Please try again.",
+  "liveness_error_invalid_response_id_format": "Invalid verification data format.",
+  "liveness_error_raw_response": "Unable to retrieve verification details. Please try again.",
+  "liveness_error_parse": "Failed to process verification response. Please try again.",
+  "liveness_error_processing": "An error occurred while processing verification. Please try again.",
+  "liveness_error_unknown": "An unexpected error occurred. Please try again.",
+  "liveness_verification_success": "Verification successful!",
   "version": "Version 2.0.2, Build 2"
 }
