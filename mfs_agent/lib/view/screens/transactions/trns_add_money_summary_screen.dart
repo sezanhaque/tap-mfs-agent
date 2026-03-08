@@ -93,6 +93,32 @@ class _TrnsAddMoneySummaryScreen extends State<TrnsAddMoneySummaryScreen> {
               ),
             ),
             SpaceVerticalMedium(),
+            Obx(
+              () => Row(
+                children: [
+                  Checkbox(
+                    value: controller.isSave.value,
+                    onChanged: (val) =>
+                        controller.isSave.value = val ?? false,
+                    activeColor: PrimaryColor,
+                    visualDensity: VisualDensity.compact,
+                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  GestureDetector(
+                    onTap: () =>
+                        controller.isSave.value = !controller.isSave.value,
+                    child: Text(
+                      'save_account'.tr,
+                      style: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                        color: Colors.black87,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SpaceVerticalMedium(),
             TransactionInfoWidget(
               newBalance: controller.currentBalance.value,
               rows: [
@@ -100,20 +126,20 @@ class _TrnsAddMoneySummaryScreen extends State<TrnsAddMoneySummaryScreen> {
                   cells: [
                     InfoCellModel(
                       title: "amount".tr,
-                      text: "৳ ${controller.totalAmount.toString()}",
+                      text: "৳ ${controller.amount.toStringAsFixed(2)}",
                     ),
-                    InfoCellModel(title: "commission".tr, text: "0.0"),
+                    InfoCellModel(title: "commission".tr, text: "0.00"),
                   ],
                 ),
                 TransactionRow(
                   cells: [
                     InfoCellModel(
                       title: "charge".tr,
-                      text: "৳ ${controller.transactionFee.toString()}",
+                      text: "৳ ${controller.transactionFee.toStringAsFixed(2)}",
                     ),
                     InfoCellModel(
                       title: "net_amount".tr,
-                      text: "৳ ${controller.amount.toString()}",
+                      text: "৳ ${controller.totalAmount.toStringAsFixed(2)}",
                     ),
                   ],
                 ),

@@ -117,7 +117,7 @@ class _TrnsAddMoneySummaryScreen extends State<TrnsAddMoneySuccessScreen> {
                 padding: const EdgeInsets.all(15.0),
                 child: getTransactionSummary(
                   info: TransactionSummaryInfoModel(
-                    transactionId: "123456",
+                    transactionId: controller.transactionId,
                     toAccountHolderText: "account_holder_name",
                     toAccountHolderValue: controller.accountHolderName,
                     accountNumberValue: controller.accountNumber,
@@ -127,27 +127,27 @@ class _TrnsAddMoneySummaryScreen extends State<TrnsAddMoneySuccessScreen> {
             ),
             SpaceVerticalMedium(),
             TransactionInfoWidget(
-              transactionId: "123456",
+              transactionId: controller.transactionId,
               newBalance: controller.currentBalance.value,
               rows: [
                 TransactionRow(
                   cells: [
                     InfoCellModel(
                       title: "amount".tr,
-                      text: "৳ ${controller.totalAmount.toString()}",
+                      text: "৳ ${controller.amount.toStringAsFixed(2)}",
                     ),
-                    InfoCellModel(title: "commission".tr, text: "0.0"),
+                    InfoCellModel(title: "commission".tr, text: "0.00"),
                   ],
                 ),
                 TransactionRow(
                   cells: [
                     InfoCellModel(
                       title: "charge".tr,
-                      text: "৳ ${controller.transactionFee.toString()}",
+                      text: "৳ ${controller.transactionFee.toStringAsFixed(2)}",
                     ),
                     InfoCellModel(
                       title: "net_amount".tr,
-                      text: "৳ ${controller.amount.toString()}",
+                      text: "৳ ${controller.totalAmount.toStringAsFixed(2)}",
                     ),
                   ],
                 ),

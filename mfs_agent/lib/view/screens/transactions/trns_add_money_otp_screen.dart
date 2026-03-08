@@ -33,7 +33,8 @@ class _TrnsAddMoneyOtpScreenState extends State<TrnsAddMoneyOtpScreen> {
 
   @override
   void dispose() {
-    otpController.onClose();
+    otpTextController.dispose();
+    Get.delete<AddMoneyOtpController>(force: true);
     super.dispose();
   }
 

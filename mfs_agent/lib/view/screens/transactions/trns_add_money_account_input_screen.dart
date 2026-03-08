@@ -49,8 +49,7 @@ class _TrnsAddMoneyAccountInputScreenState
 
     controller.setAccountDetails(
       accNumber: controller.accountNumberController.text,
-      accHolderName:
-          'Default Account Holder', // Placeholder since field is not shown
+      accHolderName: controller.accountHolderNameController.text,
       accRemarks: controller.remarksController.text,
     );
 

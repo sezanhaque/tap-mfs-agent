@@ -62,7 +62,7 @@ class AddMoneyController extends GetxController implements GetxService {
     FormBuilderValidators.match(RegExp(r'[a-zA-Z]')),
   ]);
   List<TextInputFormatter> accountHolderNameInputFormatters = [
-    FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z]')),
+    FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z ]')),
   ];
 
   TextEditingController remarksController = TextEditingController();
@@ -82,6 +82,7 @@ class AddMoneyController extends GetxController implements GetxService {
   String bankCode = '240';
   bool acceptTerms = false;
   double chargeAmount = 0.0;
+  RxBool isSave = false.obs;
 
   // Account List
   List<AccountListResponse> savedAccounts = [];
@@ -129,6 +130,7 @@ class AddMoneyController extends GetxController implements GetxService {
     bankCode = '240';
     acceptTerms = false;
     errorMessage = '';
+    isSave.value = false;
     savedAccounts = [];
 
     isLoading.value = false;
@@ -210,7 +212,9 @@ class AddMoneyController extends GetxController implements GetxService {
 
   void validateAmount() {
     final text = amountTextController.text;
-    isValidAmount.value = text.isNotEmpty;
+    final value = double.tryParse(text);
+    isValidAmount.value =
+        value != null && value >= minAmount && value <= maxAmount;
   }
 
   String getAmountValidationMessage() {
@@ -354,7 +358,7 @@ class AddMoneyController extends GetxController implements GetxService {
   }
 
   /// Initialize add money transaction (send OTP)
-  Future<void> initAddMoney({bool isSave = false}) async {
+  Future<void> initAddMoney() async {
     isButtonLoading.value = true;
 
     try {
@@ -363,7 +367,7 @@ class AddMoneyController extends GetxController implements GetxService {
         accountNumber: accountNumber,
         purpose: remarks.isEmpty ? 'Add Money' : remarks,
         amount: amount.toString(),
-        isSave: isSave,
+        isSave: isSave.value,
         bankCode: bankCode,
       );
 
@@ -394,6 +398,7 @@ class AddMoneyController extends GetxController implements GetxService {
 
       if (response.statusCode == 200) {
         Get.offAllNamed(RouteHelper.getAddMoneySuccessScreen());
+        getCurrentBalance();
       } else {
         showCustomSnackBar(getResponseMessage(response));
       }

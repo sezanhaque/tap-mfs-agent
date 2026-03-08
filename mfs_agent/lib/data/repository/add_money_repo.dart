@@ -56,15 +56,9 @@ class AddMoneyRepo {
   }
   
   Future<Response> getCurrentBalance() async {
-    String? token = sharedPreferences.getString(AppConstants.TOKEN);
-    String phoneNumber = sharedPreferences.getString(
-      AppConstants.USER_MOBILE_NUMBER,
-    )!;
-    
     return await apiClient.postData(
       AppConstants.BALANCE_CHECK,
       {},
-      headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'},
     );
   }
 
