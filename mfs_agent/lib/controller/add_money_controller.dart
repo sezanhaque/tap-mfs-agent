@@ -200,11 +200,19 @@ class AddMoneyController extends GetxController implements GetxService {
         currentBalance.value = double.tryParse(
           response.body["currentBalance"],
         )!.toStringAsFixed(2);
+      } else {
+        showCustomSnackBar(
+          response.body is Map
+              ? (response.body['message'] ?? 'failed_to_fetch_balance'.tr)
+              : 'failed_to_fetch_balance'.tr,
+          isError: true,
+        );
       }
     } catch (e) {
       if (kDebugMode) {
         debugPrint(e.toString());
       }
+      showCustomSnackBar('failed_to_fetch_balance'.tr, isError: true);
     } finally {
       isLoading.value = false;
     }
@@ -254,6 +262,8 @@ class AddMoneyController extends GetxController implements GetxService {
       } else {
         showCustomSnackBar(errorMessage, isError: true);
       }
+    } catch (e) {
+      showCustomSnackBar('Failed to connect to server', isError: true);
     } finally {
       isButtonLoading.value = false;
     }
@@ -323,12 +333,16 @@ class AddMoneyController extends GetxController implements GetxService {
           savedAccounts = simulateDemoAccount ? demoAccounts : [];
         }
       } else {
-        errorMessage = response.body['message'] ?? 'Failed to fetch accounts';
+        errorMessage = response.body is Map
+            ? (response.body['message'] ?? 'Failed to fetch accounts')
+            : 'Failed to fetch accounts';
+        showCustomSnackBar(errorMessage, isError: true);
       }
       return response;
     } catch (e) {
       isLoading.value = false;
       errorMessage = 'Failed to connect to server';
+      showCustomSnackBar(errorMessage, isError: true);
       rethrow;
     }
   }
@@ -347,12 +361,15 @@ class AddMoneyController extends GetxController implements GetxService {
         transactionFee = double.tryParse(chargeResponse.transactionFee) ?? 0.0;
         totalAmount = amount + transactionFee;
       } else {
-        errorMessage =
-            response.body['message'] ?? 'Failed to get transaction fee';
+        errorMessage = response.body is Map
+            ? (response.body['message'] ?? 'Failed to get transaction fee')
+            : 'Failed to get transaction fee';
+        showCustomSnackBar(errorMessage, isError: true);
       }
       return response;
     } catch (e) {
       errorMessage = 'Failed to connect to server';
+      showCustomSnackBar(errorMessage, isError: true);
       rethrow;
     }
   }
@@ -377,11 +394,14 @@ class AddMoneyController extends GetxController implements GetxService {
 
         Get.toNamed(RouteHelper.getAddMoneyOtpScreen());
       } else {
-        showCustomSnackBar(getResponseMessage(response), isError: true);
-        errorMessage = response.body['message'] ?? 'Failed to send OTP';
+        errorMessage = response.body is Map
+            ? (response.body['message'] ?? 'Failed to send OTP')
+            : 'Failed to send OTP';
+        showCustomSnackBar(errorMessage, isError: true);
       }
     } catch (e) {
       errorMessage = 'Failed to connect to server';
+      showCustomSnackBar(errorMessage, isError: true);
     } finally {
       isButtonLoading.value = false;
     }

@@ -4,20 +4,76 @@ import 'package:agentapp/util/dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+void _safeShowMaterialSnackBar({
+  String? title,
+  required String message,
+  required Color backgroundColor,
+  Duration duration = const Duration(seconds: 3),
+  bool showAtTop = false,
+  Widget? action,
+}) {
+  final context = Get.context;
+  if (context == null) {
+    debugPrint('Snackbar: No context available. Message: $message');
+    return;
+  }
+
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  if (messenger == null) {
+    debugPrint('Snackbar: No ScaffoldMessenger found. Message: $message');
+    return;
+  }
+
+  messenger.clearSnackBars();
+
+  final content = title != null && title.isNotEmpty
+      ? Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+                fontSize: Dimensions.FONT_SIZE_DEFAULT,
+              ),
+            ),
+            SizedBox(height: 4),
+            Text(
+              message,
+              style: TextStyle(color: Colors.white),
+            ),
+          ],
+        )
+      : Text(message, style: TextStyle(color: Colors.white));
+
+  messenger.showSnackBar(
+    SnackBar(
+      content: content,
+      backgroundColor: backgroundColor,
+      duration: duration,
+      behavior: SnackBarBehavior.floating,
+      margin: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      dismissDirection: DismissDirection.horizontal,
+      action: action != null
+          ? SnackBarAction(
+              label: '',
+              onPressed: () {},
+              textColor: Colors.transparent,
+            )
+          : null,
+    ),
+  );
+}
+
 void showCustomSnackBar(String? message, {bool isError = true}) {
   if (message == null || message.isBlank!) message = " ";
 
-  Get.showSnackbar(
-    GetSnackBar(
-      backgroundColor: isError ? Colors.red : Colors.green,
-      message: message,
-      duration: Duration(seconds: 3),
-      snackStyle: SnackStyle.FLOATING,
-      margin: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-      borderRadius: 10,
-      isDismissible: true,
-      dismissDirection: DismissDirection.horizontal,
-    ),
+  _safeShowMaterialSnackBar(
+    message: message!,
+    backgroundColor: isError ? Colors.red : Colors.green,
   );
 }
 
@@ -43,31 +99,9 @@ void showSnackBar({
     backgroundColor = ErrorColor;
   }
 
-  Get.showSnackbar(
-    GetSnackBar(
-      title: title,
-      message: message,
-      backgroundColor: backgroundColor,
-      duration: Duration(seconds: 3),
-      snackStyle: SnackStyle.FLOATING,
-      borderRadius: 0,
-      isDismissible: true,
-      dismissDirection: DismissDirection.horizontal,
-      snackPosition: position,
-      mainButton: (onPressed != null)
-          ? ElevatedButton(
-              onPressed: onPressed as void Function()?,
-              style: ElevatedButton.styleFrom(
-                shape: CircleBorder(),
-                backgroundColor: Colors.white,
-              ),
-              child: Icon(
-                icon,
-                color: backgroundColor,
-                size: Dimensions.PADDING_SIZE_EXTRA_LARGE,
-              ),
-            )
-          : null,
-    ),
+  _safeShowMaterialSnackBar(
+    title: title,
+    message: message!,
+    backgroundColor: backgroundColor,
   );
 }
