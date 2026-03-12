@@ -12,7 +12,6 @@ import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
-import 'package:agentapp/view/commonComponents/custom_download_button.dart';
 import 'package:agentapp/view/commonComponents/info_cell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -248,16 +247,7 @@ class UtilityBillService {
           ),
         ),
 
-        /// Download Receipt Button
-        payload != null && enableDownloadButton
-            ? CustomDownloadButton(
-                text: 'download_receipt'.tr.toUpperCase(),
-                onPressed: () => onDownloadReceiptButtonPressed(
-                  serviceCode: serviceCode!,
-                  trxRefNo: payload.trxRefNo,
-                ),
-              )
-            : SizedBox.shrink(),
+
       ],
     );
   }

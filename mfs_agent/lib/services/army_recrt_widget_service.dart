@@ -1,18 +1,15 @@
-import 'package:agentapp/services/receipt_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 import '../controller/army_recrt_fees_controller.dart';
 import '../helper/colors_utils.dart';
-import '../helper/route_helper.dart';
 import '../helper/ui_utils.dart';
 import '../models/army_recruitment_fees/payment/response/army_recrt_pay_bill_response_model.dart';
 import '../util/date_time_util.dart';
 import '../util/dimensions.dart';
 import '../util/image_constants.dart';
 import '../view/commonComponents/card.dart';
-import '../view/commonComponents/custom_download_button.dart';
 import '../view/commonComponents/info_cell.dart';
 
 class ArmyRecrtWidgetService {
@@ -55,26 +52,7 @@ class ArmyRecrtWidgetService {
           ),
         ),
 
-        /// Download Receipt Button
-        payload != null
-            ? CustomDownloadButton(
-                text: 'download_receipt'.tr.toUpperCase(),
-                onPressed: () {
-                  Get.toNamed(
-                    RouteHelper.getReceiptDetailsRoute(),
-                    arguments: [
-                      {"transactionId": payload.trxRefNo},
-                      {
-                        "transactionType": ReceiptService.getServiceCode(
-                          ServiceType.MODC,
-                        ),
-                      },
-                    ],
-                    preventDuplicates: false,
-                  );
-                },
-              )
-            : SizedBox.shrink(),
+
       ],
     );
   }

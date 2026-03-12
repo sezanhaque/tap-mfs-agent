@@ -4,11 +4,9 @@ import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/system_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/statement_model.dart';
-import 'package:agentapp/services/receipt_service.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
-import 'package:agentapp/view/commonComponents/custom_download_button.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/shadowed_dropdown_field.dart';
 import 'package:agentapp/view/commonComponents/shadowed_text_field.dart';
@@ -47,42 +45,7 @@ class StatementPageState extends State<StatementPage> {
     required StatementModel item,
     StatementController? controller,
   }) {
-    /// Check if the transactionType is in implementedPDFStatement
-    /// is so then there will be the PDF Download button
-    if (implementedPDFStatement.contains(item.transactionType)) {
-      return CustomDownloadButton(
-        text: 'download_receipt'.tr.toUpperCase(),
-        onPressed: () => controller?.onPDFDownloadButtonPressed(item: item),
-      );
-    } else if (controller!.checkReceiptConfigData(
-      transactionType: item.transactionType,
-    )) {
-      return CustomDownloadButton(
-        text: 'download_receipt'.tr.toUpperCase(),
-        onPressed: () => controller.StatementReceipt(
-          code: item.transactionType,
-          txCode: item.txCode,
-        ),
-      );
-    }
-    /// For Dynamic Receipt
-    /// Check if transactionType is in Receipt Service
-    else if (ReceiptService.isServiceValueImplemented(item.transactionType!)) {
-      return CustomDownloadButton(
-        text: 'download_receipt'.tr.toUpperCase(),
-        onPressed: () {
-          Get.toNamed(
-            RouteHelper.getReceiptDetailsRoute(),
-            arguments: [
-              {"transactionId": item.txCode},
-              {"transactionType": item.transactionType},
-            ],
-          );
-        },
-      );
-    } else {
-      return SizedBox.shrink();
-    }
+    return SizedBox.shrink();
   }
 
   Widget getListTile(StatementModel item, StatementController controller) {

@@ -1,11 +1,9 @@
 import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
-import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/dynamic_response_payload.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
-import 'package:agentapp/services/receipt_service.dart';
 import 'package:agentapp/util/date_time_util.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
@@ -13,7 +11,6 @@ import 'package:agentapp/view/clonedWidgets/slide_to_confirm.dart';
 import 'package:agentapp/view/commonComponents/card.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
-import 'package:agentapp/view/commonComponents/custom_download_button.dart';
 import 'package:agentapp/view/commonComponents/info_cell.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:flutter/material.dart';
@@ -703,26 +700,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
         ),
 
-        /// Download Receipt Button
-        payload != null && payload.containsKey('trxId')
-            ? CustomDownloadButton(
-                text: 'download_receipt'.tr.toUpperCase(),
-                onPressed: () {
-                  Get.toNamed(
-                    RouteHelper.getReceiptDetailsRoute(),
-                    arguments: [
-                      {"transactionId": payload['trxId']},
-                      {
-                        "transactionType": ReceiptService.getServiceCode(
-                          ServiceType.School_Payment,
-                        ),
-                      },
-                    ],
-                    preventDuplicates: false,
-                  );
-                },
-              )
-            : SizedBox.shrink(),
+
       ],
     );
   }
@@ -854,18 +832,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
         ),
 
-        /// Button
-        payload != null && payload.containsKey('trxId')
-            ? CustomDownloadButton(
-                text: 'download_receipt'.tr.toUpperCase(),
-                onPressed: () {
-                  controller.DPDCPostpaidReceipt(
-                    that: this,
-                    trxId: payload['trxId'],
-                  );
-                },
-              )
-            : SizedBox.shrink(),
+
       ],
     );
   }
@@ -899,18 +866,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
         ),
 
-        /// Button
-        payload != null && payload.containsKey('trxId')
-            ? CustomDownloadButton(
-                text: 'download_receipt'.tr.toUpperCase(),
-                onPressed: () {
-                  controller.DPDCPrepaidReceipt(
-                    that: this,
-                    trxId: payload['trxId'],
-                  );
-                },
-              )
-            : SizedBox.shrink(),
+
       ],
     );
   }
@@ -992,26 +948,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
         ),
 
-        /// Button
-        payload != null && payload.containsKey('trxId')
-            ? CustomDownloadButton(
-                text: 'download_receipt'.tr.toUpperCase(),
-                onPressed: () {
-                  Get.toNamed(
-                    RouteHelper.getReceiptDetailsRoute(),
-                    arguments: [
-                      {"transactionId": payload['trxId']},
-                      {
-                        "transactionType": ReceiptService.getServiceCode(
-                          ServiceType.NESCO_PREPAID,
-                        ),
-                      },
-                    ],
-                    preventDuplicates: false,
-                  );
-                },
-              )
-            : SizedBox.shrink(),
+
       ],
     );
   }
@@ -1045,26 +982,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
         ),
 
-        /// Button
-        payload != null && payload.containsKey('trxId')
-            ? CustomDownloadButton(
-                text: 'download_receipt'.tr.toUpperCase(),
-                onPressed: () {
-                  Get.toNamed(
-                    RouteHelper.getReceiptDetailsRoute(),
-                    arguments: [
-                      {"transactionId": payload['trxId']},
-                      {
-                        "transactionType": ReceiptService.getServiceCode(
-                          ServiceType.NESCO_POSTPAID,
-                        ),
-                      },
-                    ],
-                    preventDuplicates: false,
-                  );
-                },
-              )
-            : SizedBox.shrink(),
+
       ],
     );
   }
@@ -1120,18 +1038,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
         ),
 
-        /// Button
-        payload != null && payload.containsKey('trxId')
-            ? CustomDownloadButton(
-                text: 'download_receipt'.tr.toUpperCase(),
-                onPressed: () {
-                  controller.REBPrepaidReceipt(
-                    that: this,
-                    trxId: payload['trxId'],
-                  );
-                },
-              )
-            : SizedBox.shrink(),
+
       ],
     );
   }
@@ -1169,18 +1076,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
         ),
 
-        /// Button
-        payload != null && payload.containsKey('trxId')
-            ? CustomDownloadButton(
-                text: 'download_receipt'.tr.toUpperCase(),
-                onPressed: () {
-                  controller.REBPostpaidReceipt(
-                    that: this,
-                    trxId: payload['trxId'],
-                  );
-                },
-              )
-            : SizedBox.shrink(),
+
       ],
     );
   }
@@ -1235,22 +1131,7 @@ class TrnsSubmitScreen extends StatelessWidget {
             ),
           ),
         ),
-        SpaceHorizontalSmall(),
-        payload != null && payload.containsKey('trxId')
-            ? CustomDownloadButton(
-                text: 'download_receipt'.tr.toUpperCase(),
-                onPressed: () {
-                  Get.toNamed(
-                    RouteHelper.getReceiptDetailsRoute(),
-                    arguments: [
-                      {"transactionId": payload['trxId']},
-                      {"transactionType": controller.selectedEkPayBillerType},
-                    ],
-                    preventDuplicates: false,
-                  );
-                },
-              )
-            : SizedBox.shrink(),
+
       ],
     );
   }
@@ -1297,15 +1178,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           ),
         ),
 
-        /// Button
-        payload != null && payload.containsKey('trxId')
-            ? CustomDownloadButton(
-                text: 'download_receipt'.tr.toUpperCase(),
-                onPressed: () {
-                  controller.BPDBPRReceipt(that: this, trxId: payload['trxId']);
-                },
-              )
-            : SizedBox.shrink(),
+
       ],
     );
   }
