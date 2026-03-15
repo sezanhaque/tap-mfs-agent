@@ -56,26 +56,27 @@ class _UbInputAmountsScreenState extends State<UbInputAmountsScreen>
                 right: AppRightPadding,
                 top: AppTopPadding,
               ),
-              child: Obx(
-                () {
-                  if (controller.isLoading.value) {
-                    return Center(child: CircularProgressIndicator());
-                  } else {
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                            child: GestureDetector(
+              child: Obx(() {
+                if (controller.isLoading.value) {
+                  return Center(child: CircularProgressIndicator());
+                } else {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: GestureDetector(
                           onTap: FocusScope.of(context).unfocus,
                           child: SingleChildScrollView(
                             physics: NeverScrollableScrollPhysics(),
                             child: Column(
                               children: [
                                 getHeaderInfo(
-                                    title: controller
-                                        .selectedUtilityCompany.billerName,
-                                    imageUrl: controller
-                                        .selectedUtilityCompany.logo),
+                                  title: controller
+                                      .selectedUtilityCompany
+                                      .billerName,
+                                  imageUrl:
+                                      controller.selectedUtilityCompany.logo,
+                                ),
                                 SpaceVerticalMedium(),
                                 GestureDetector(
                                   onTap: () =>
@@ -83,9 +84,12 @@ class _UbInputAmountsScreenState extends State<UbInputAmountsScreen>
                                   child: Container(
                                     height: 176,
                                     decoration: BoxDecoration(
-                                        border: Border.all(
-                                            color: RadiusColor, width: 1),
-                                        borderRadius: BorderRadiusSmall),
+                                      border: Border.all(
+                                        color: RadiusColor,
+                                        width: 1,
+                                      ),
+                                      borderRadius: BorderRadiusSmall,
+                                    ),
                                     child: Column(
                                       children: [
                                         Expanded(
@@ -102,15 +106,18 @@ class _UbInputAmountsScreenState extends State<UbInputAmountsScreen>
                                                   Text(
                                                     "৳ ",
                                                     style: TextStyle(
-                                                        fontSize: Dimensions
-                                                            .FONT_SIZE_EXTRA_OVER_LARGE),
+                                                      fontSize: Dimensions
+                                                          .FONT_SIZE_EXTRA_OVER_LARGE,
+                                                    ),
                                                   ),
                                                   ConstrainedBox(
                                                     constraints: BoxConstraints(
-                                                        minWidth: 10,
-                                                        maxWidth: SizeConfig
-                                                                .screenWidth! -
-                                                            120),
+                                                      minWidth: 10,
+                                                      maxWidth:
+                                                          SizeConfig
+                                                              .screenWidth! -
+                                                          120,
+                                                    ),
                                                     child: IntrinsicWidth(
                                                       child: TextField(
                                                         // autofocus: true,
@@ -118,26 +125,26 @@ class _UbInputAmountsScreenState extends State<UbInputAmountsScreen>
                                                             _inputAmountFocusNode,
                                                         maxLength: 40,
                                                         inputFormatters: [
-                                                          FilteringTextInputFormatter
-                                                              .allow(RegExp(
-                                                                  r'[0-9]')),
+                                                          FilteringTextInputFormatter.allow(
+                                                            RegExp(r'[0-9]'),
+                                                          ),
                                                         ],
                                                         controller: controller
                                                             .inputAmountController,
                                                         style: TextStyle(
-                                                            fontSize: Dimensions
-                                                                .FONT_SIZE_EXTRA_OVER_LARGE),
+                                                          fontSize: Dimensions
+                                                              .FONT_SIZE_EXTRA_OVER_LARGE,
+                                                        ),
                                                         keyboardType:
                                                             TextInputType
                                                                 .number,
-                                                        decoration:
-                                                            InputDecoration(
+                                                        decoration: InputDecoration(
                                                           counterText: "",
                                                           prefixIconConstraints:
                                                               BoxConstraints(
-                                                            minWidth: 5,
-                                                            minHeight: 5,
-                                                          ),
+                                                                minWidth: 5,
+                                                                minHeight: 5,
+                                                              ),
                                                           border:
                                                               InputBorder.none,
                                                           focusedBorder:
@@ -157,7 +164,9 @@ class _UbInputAmountsScreenState extends State<UbInputAmountsScreen>
                                                   ),
                                                 ],
                                               ),
-                                              Text("${"current_balance".tr}: ৳${controller.walletBalance.value}")
+                                              Text(
+                                                "${"current_balance".tr}: ৳${controller.walletBalance.value}",
+                                              ),
                                             ],
                                           ),
                                         ),
@@ -167,40 +176,42 @@ class _UbInputAmountsScreenState extends State<UbInputAmountsScreen>
                                             color: Green100,
                                             // border: Border.all(color: RadiusColor, width: 1),
                                             borderRadius: BorderRadius.only(
-                                                bottomLeft: Radius.circular(8),
-                                                bottomRight:
-                                                    Radius.circular(8)),
+                                              bottomLeft: Radius.circular(8),
+                                              bottomRight: Radius.circular(8),
+                                            ),
                                           ),
                                           child: ListView(
-                                              scrollDirection: Axis.horizontal,
-                                              children: [
-                                                ...List.generate(
-                                                    4,
-                                                    (index) => Row(
-                                                          children: [
-                                                            SpaceHorizontalMedium(),
-                                                            GestureDetector(
-                                                              onTap: () {
-                                                                controller
-                                                                    .inputAmountController
-                                                                    .text = _inputAmounts[
-                                                                        index]
-                                                                    .toString();
-                                                                controller
-                                                                    .update();
-                                                                    shiftCursorToLeft(
-                                                                        _controller
-                                                                            .inputAmountController);
-                                                              },
-                                                              child: AmountTag(
-                                                                  amount:
-                                                                      _inputAmounts[
-                                                                          index]),
-                                                            )
-                                                          ],
-                                                        )),
-                                                SpaceHorizontalMedium(),
-                                              ]),
+                                            scrollDirection: Axis.horizontal,
+                                            children: [
+                                              ...List.generate(
+                                                4,
+                                                (index) => Row(
+                                                  children: [
+                                                    SpaceHorizontalMedium(),
+                                                    GestureDetector(
+                                                      onTap: () {
+                                                        controller
+                                                                .inputAmountController
+                                                                .text =
+                                                            _inputAmounts[index]
+                                                                .toString();
+                                                        controller.update();
+                                                        shiftCursorToLeft(
+                                                          _controller
+                                                              .inputAmountController,
+                                                        );
+                                                      },
+                                                      child: AmountTag(
+                                                        amount:
+                                                            _inputAmounts[index],
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                              SpaceHorizontalMedium(),
+                                            ],
+                                          ),
                                         ),
                                       ],
                                     ),
@@ -209,32 +220,33 @@ class _UbInputAmountsScreenState extends State<UbInputAmountsScreen>
                               ],
                             ),
                           ),
-                        ))
-                      ],
-                    );
-                  }
-                },
-              ),
+                        ),
+                      ),
+                    ],
+                  );
+                }
+              }),
             ),
             bottomNavigationBar: BottomWidget(
               children: [
                 Padding(
                   padding: EdgeInsets.only(
-                      bottom: SizeConfig.screenHeight! * FooterTextPadding),
+                    bottom: SizeConfig.screenHeight! * FooterTextPadding,
+                  ),
                   child: Obx(() {
                     if (controller.isButtonLoading.value) {
                       return Center(child: CircularProgressIndicator());
                     } else {
                       return FooterButton(
-                        title: controller
-                            .utilityBill.inputAmountsFooterButtonText,
+                        title:
+                            controller.utilityBill.inputAmountsFooterButtonText,
                         onPress: controller.isButtonLoading.value
                             ? null
-                            : controller.onInputAmountNextButtonPressed,
+                            : () => controller.onInputAmountNextButtonPressed(),
                       );
                     }
                   }),
-                )
+                ),
               ],
             ),
           );

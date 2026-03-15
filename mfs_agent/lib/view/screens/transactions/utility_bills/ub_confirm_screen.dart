@@ -86,7 +86,8 @@ class UbConfirmScreen extends StatelessWidget with UbDetailsWidgetMixin {
                             ),
                         onPress: _controller.isButtonLoading.value
                             ? null
-                            : () => _controller.onUbInfoNextButtonPressed,
+                            : () async =>
+                                  await _controller.onUbInfoNextButtonPressed(),
                       );
               }),
             ),
