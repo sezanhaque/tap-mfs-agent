@@ -93,7 +93,8 @@ class _UbDynamicInputScreenState extends State<UbDynamicInputScreen>
                         ? Center(child: CircularProgressIndicator())
                         : FooterButton(
                             title: "next_step".tr,
-                            onPress: controller.onDynamicInputNextButtonPressed,
+                            onPress: () =>
+                                controller.onDynamicInputNextButtonPressed(),
                           );
                   }),
                 ),

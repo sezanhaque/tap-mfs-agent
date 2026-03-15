@@ -9,11 +9,9 @@ import '../../../controller/add_money_controller.dart';
 import '../../../helper/ui_utils.dart';
 import '../../../models/transaction/transaction_info_model.dart';
 import '../../../models/transaction/transaction_summary_info_model.dart';
-import '../../../services/receipt_service.dart';
 import '../../../util/dimensions.dart';
 import '../../commonComponents/card.dart';
 import '../../commonComponents/custom_app_bar.dart';
-import '../../commonComponents/custom_download_button.dart';
 import '../../commonComponents/footer_button.dart';
 import '../../commonComponents/transaction/transaction_info_widget.dart';
 
@@ -128,7 +126,7 @@ class _TrnsAddMoneySummaryScreen extends State<TrnsAddMoneySuccessScreen> {
             SpaceVerticalMedium(),
             TransactionInfoWidget(
               transactionId: controller.transactionId,
-              newBalance: controller.currentBalance.value,
+              newBalance: controller.projectedBalance,
               rows: [
                 TransactionRow(
                   cells: [
@@ -174,27 +172,6 @@ class _TrnsAddMoneySummaryScreen extends State<TrnsAddMoneySuccessScreen> {
             ),
           ),
         ),
-
-        /// Download Receipt Button
-        info.transactionId != null && info.transactionId!.isNotEmpty
-            ? CustomDownloadButton(
-                text: 'download_receipt'.tr.toUpperCase(),
-                onPressed: () {
-                  Get.toNamed(
-                    RouteHelper.getReceiptDetailsRoute(),
-                    arguments: [
-                      {"transactionId": info.transactionId},
-                      {
-                        "transactionType": ReceiptService.getServiceCode(
-                          ServiceType.School_Payment,
-                        ),
-                      },
-                    ],
-                    preventDuplicates: false,
-                  );
-                },
-              )
-            : SizedBox.shrink(),
       ],
     );
   }
