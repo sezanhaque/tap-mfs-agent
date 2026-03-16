@@ -48,10 +48,26 @@ class ProfileButton extends StatelessWidget {
                 ? Switch(
                     value: isButtonActive!,
                     onChanged: (bool isActive) => onTap(),
-                    activeThumbColor: Theme.of(context).primaryColor,
-                    activeTrackColor: Theme.of(
-                      context,
-                    ).primaryColor.withValues(alpha: 0.5),
+                    // Use thumbColor instead of activeThumbColor
+                    thumbColor: WidgetStateProperty.resolveWith<Color?>((
+                      states,
+                    ) {
+                      if (states.contains(WidgetState.selected)) {
+                        return Theme.of(context).primaryColor;
+                      }
+                      return null; // Fallback to default for unselected
+                    }),
+                    // Use trackColor instead of activeTrackColor
+                    trackColor: WidgetStateProperty.resolveWith<Color?>((
+                      states,
+                    ) {
+                      if (states.contains(WidgetState.selected)) {
+                        return Theme.of(
+                          context,
+                        ).primaryColor.withValues(alpha: 0.5);
+                      }
+                      return null;
+                    }),
                   )
                 : SizedBox(),
           ],
