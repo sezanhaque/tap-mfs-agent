@@ -117,7 +117,7 @@ class _TrnsAddMoneySummaryScreen extends State<TrnsAddMoneySummaryScreen> {
             ),
             SpaceVerticalMedium(),
             TransactionInfoWidget(
-              newBalance: ((double.tryParse(controller.currentBalance.value) ?? 0.0) + controller.amount).toStringAsFixed(2),
+              newBalance: controller.projectedBalance,
               rows: [
                 TransactionRow(
                   cells: [
@@ -163,8 +163,6 @@ class _TrnsAddMoneySummaryScreen extends State<TrnsAddMoneySummaryScreen> {
             ),
           ),
         ),
-
-
       ],
     );
   }

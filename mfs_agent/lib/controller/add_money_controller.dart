@@ -82,6 +82,7 @@ class AddMoneyController extends GetxController implements GetxService {
   String bankCode = '240';
   bool acceptTerms = false;
   double chargeAmount = 0.0;
+  double startingBalance = 0.0;
   RxBool isSave = false.obs;
 
   // Account List
@@ -96,6 +97,8 @@ class AddMoneyController extends GetxController implements GetxService {
   final RxString currentBalance = "".obs;
   final RxBool isValidAmount = false.obs;
   final bool simulateDemoAccount = false;
+
+  String get projectedBalance => (startingBalance + amount).toStringAsFixed(2);
 
   @override
   void onInit() {
@@ -129,6 +132,7 @@ class AddMoneyController extends GetxController implements GetxService {
     transactionId = '';
     bankCode = '240';
     acceptTerms = false;
+    startingBalance = 0.0;
     errorMessage = '';
     isSave.value = false;
     savedAccounts = [];
@@ -245,6 +249,8 @@ class AddMoneyController extends GetxController implements GetxService {
       showCustomSnackBar(checkValidation, isError: true);
       return;
     }
+
+    startingBalance = double.tryParse(currentBalance.value) ?? 0.0;
 
     isButtonLoading.value = true;
 
