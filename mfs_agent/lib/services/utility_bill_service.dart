@@ -17,6 +17,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
+import '../util/date_time_util.dart';
+
 /// Enum for Utility Bill Type
 enum UTILITY_BILL_TYPE { INSURANCE, INTERNET, GAS, GOVT, WATER, ELECTRICITY }
 
@@ -60,6 +62,7 @@ enum UTILITY_BILL_FIELD_TYPES {
 class UtilityBillService {
   /// Singleton instance of UtilityBillService.
   static final UtilityBillService _instance = UtilityBillService._internal();
+
   UtilityBillService._internal();
 
   /// Method to get the instance of UtilityBillService.
@@ -124,6 +127,18 @@ class UtilityBillService {
     required FeesAndChargesModel feesAndCharges,
     UbSuccessPayload? payload,
   }) {
+    late String formattedDate;
+    final bool isISODate = DateTimeUtil.isIsoDate(payload?.txDatetime ?? "");
+
+    if (isISODate) {
+      formattedDate = DateTimeUtil.formatDateToString(
+        date: DateTime.parse(payload?.txDatetime ?? ""),
+        format: DateTimeUtil.DATE_TIME_FORMAT_1,
+      );
+    } else {
+      formattedDate = payload?.txDatetime ?? "";
+    }
+
     return [
       payload != null
           ? Row(
@@ -134,7 +149,7 @@ class UtilityBillService {
                   enableCopy: true,
                 ),
                 SpaceHorizontalMedium(),
-                InfoCell(title: "date".tr, text: payload.txDatetime),
+                InfoCell(title: "date".tr, text: formattedDate),
               ],
             )
           : SizedBox.shrink(),
@@ -194,7 +209,7 @@ class UtilityBillService {
       /**
        * We have commented out the code below because we are not using this method right now.
        * We will use this method if we have different biller code and different service code for each biller.
-       * 
+       *
        * Here, we are mapping the dynamic utility bill service code to the dynamic receipt service code so that if this scenario happens in the future,
        * we can easily map the biller code to the service code.
        */
@@ -207,7 +222,7 @@ class UtilityBillService {
       // }
 
       /**
-       * Here, for simple solution, we are assuming that 
+       * Here, for simple solution, we are assuming that
        * the dynamic utility bill service biller code is same as Dynamic Receipt service code.
        * So, we are checking if the biller code is implemented or not.
        * If it is implemented, then we enable the download button.
@@ -246,8 +261,6 @@ class UtilityBillService {
             ),
           ),
         ),
-
-
       ],
     );
   }

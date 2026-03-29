@@ -39,6 +39,11 @@ class DateTimeUtil {
     }
   }
 
+  /// tryParse returns null if the string doesn't match ISO 8601
+  static bool isIsoDate(String input) {
+    return DateTime.tryParse(input) != null;
+  }
+
   static List<String> months = [
     'January',
     'February',

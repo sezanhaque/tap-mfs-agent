@@ -45,7 +45,9 @@ class StatementController extends GetxController implements GetxService {
       TextEditingController();
 
   bool _isLoading = false;
+
   bool get isLoading => _isLoading;
+
   set isLoading(bool val) => _isLoading = val != _isLoading ? val : _isLoading;
 
   Future<void> getStatement() async {
@@ -92,19 +94,7 @@ class StatementController extends GetxController implements GetxService {
   }
 
   void downloadManualStatement(String transactionType, String trxCode) {
-    if (transactionType == "BPDB Prepaid" || transactionType == "BPDBPR") {
-      BPDBPRReceipt(trxId: trxCode);
-    } else if (transactionType == "Palli Bidyut Prepaid") {
-      REBPrepaidReceipt(trxId: trxCode);
-    } else if (transactionType == "Palli Bidyut Postpaid") {
-      REBPostpaidReceipt(trxId: trxCode);
-    } else if (transactionType == "DPDC Postpaid") {
-      DPDCPostpaidReceipt(trxId: trxCode);
-    } else if (transactionType == "DPDC Prepaid") {
-      DPDCPrepaidReceipt(trxId: trxCode);
-    } else if (checkReceiptConfigData(transactionType: transactionType)) {
-      StatementReceipt(code: transactionType, txCode: trxCode);
-    } else if (ReceiptService.isServiceValueImplemented(transactionType)) {
+    if (ReceiptService.isServiceValueImplemented(transactionType)) {
       Get.toNamed(
         RouteHelper.getReceiptDetailsRoute(),
         arguments: [
@@ -113,6 +103,20 @@ class StatementController extends GetxController implements GetxService {
         ],
       );
     }
+    // else if (checkReceiptConfigData(transactionType: transactionType)) {
+    //   StatementReceipt(code: transactionType, txCode: trxCode);
+    // }
+    // if (transactionType == "BPDB Prepaid" || transactionType == "BPDBPR") {
+    //   BPDBPRReceipt(trxId: trxCode);
+    // } else if (transactionType == "Palli Bidyut Prepaid") {
+    //   REBPrepaidReceipt(trxId: trxCode);
+    // } else if (transactionType == "Palli Bidyut Postpaid") {
+    //   REBPostpaidReceipt(trxId: trxCode);
+    // } else if (transactionType == "DPDC Postpaid") {
+    //   DPDCPostpaidReceipt(trxId: trxCode);
+    // } else if (transactionType == "DPDC Prepaid") {
+    //   DPDCPrepaidReceipt(trxId: trxCode);
+    // }
   }
 
   /// Add dynamic receipt service codes to dropdown list

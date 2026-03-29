@@ -1,7 +1,6 @@
 import 'package:agentapp/controller/statement_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
-import 'package:agentapp/helper/system_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/statement_model.dart';
 import 'package:agentapp/util/dimensions.dart';
@@ -47,27 +46,9 @@ class StatementPageState extends State<StatementPage> {
     required StatementModel item,
     StatementController? controller,
   }) {
-    /// Check if the transactionType is in implementedPDFStatement
-    /// is so then there will be the PDF Download button
-    if (implementedPDFStatement.contains(item.transactionType)) {
-      return CustomDownloadButton(
-        text: 'download_receipt'.tr.toUpperCase(),
-        onPressed: () => controller?.onPDFDownloadButtonPressed(item: item),
-      );
-    } else if (controller!.checkReceiptConfigData(
-      transactionType: item.transactionType,
-    )) {
-      return CustomDownloadButton(
-        text: 'download_receipt'.tr.toUpperCase(),
-        onPressed: () => controller.StatementReceipt(
-          code: item.transactionType,
-          txCode: item.txCode,
-        ),
-      );
-    }
     /// For Dynamic Receipt
     /// Check if transactionType is in Receipt Service
-    else if (ReceiptService.isServiceValueImplemented(item.transactionType!)) {
+    if (ReceiptService.isServiceValueImplemented(item.transactionType!)) {
       return CustomDownloadButton(
         text: 'download_receipt'.tr.toUpperCase(),
         onPressed: () {
@@ -80,7 +61,27 @@ class StatementPageState extends State<StatementPage> {
           );
         },
       );
-    } else {
+    }
+    // else if (controller!.checkReceiptConfigData(
+    //   transactionType: item.transactionType,
+    // )) {
+    //   return CustomDownloadButton(
+    //     text: 'download_receipt'.tr.toUpperCase(),
+    //     onPressed: () => controller.StatementReceipt(
+    //       code: item.transactionType,
+    //       txCode: item.txCode,
+    //     ),
+    //   );
+    // }
+    /// Check if the transactionType is in implementedPDFStatement
+    /// is so then there will be the PDF Download button
+    // else if (implementedPDFStatement.contains(item.transactionType)) {
+    //   return CustomDownloadButton(
+    //     text: 'download_receipt'.tr.toUpperCase(),
+    //     onPressed: () => controller?.onPDFDownloadButtonPressed(item: item),
+    //   );
+    // }
+    else {
       return SizedBox.shrink();
     }
   }
