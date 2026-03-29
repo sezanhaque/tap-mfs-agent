@@ -20,7 +20,7 @@ class AppConstants {
       : app_mode == APP_MODE.STAGING
       ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.13-TESTING"
       : app_mode == APP_MODE.UAT
-      ? "https://api.bdkepler.com/agent_middleware-0.0.1-UAT"
+      ? "https://api.tapbd.com/agent_middleware-0.0.1-UAT"
       : "https://api.tapbd.com/agent_middleware-0.0.13-RELEASE";
 
   static String TERMS_AND_CONDITIONS_URL =
@@ -28,18 +28,18 @@ class AppConstants {
               .languages[Get.find<LocalizationController>().selectedIndex]
               .languageCode ==
           "en"
-      ? "https://api.bdkepler.com/agent-terms-and-conditions-en.html"
-      : "https://api.bdkepler.com/agent-terms-and-conditions-bn.html";
+      ? "https://api.tapbd.com/agent-terms-and-conditions-en.html"
+      : "https://api.tapbd.com/agent-terms-and-conditions-bn.html";
 
   static String CUSTOMER_REG_TERMS_EN =
-      "https://api.bdkepler.com/agent-customer-acquisition-terms-and-conditions-en.html";
+      "https://api.tapbd.com/agent-customer-acquisition-terms-and-conditions-en.html";
   static String CUSTOMER_REG_TERMS_BN =
-      "https://api.bdkepler.com/agent-customer-acquisition-terms-and-conditions-bn.html";
+      "https://api.tapbd.com/agent-customer-acquisition-terms-and-conditions-bn.html";
 
-  static String APP_DOMAIN = "https://api.bdkepler.com/";
+  static String APP_DOMAIN = "https://api.tapbd.com/";
 
   static String FEES_BILLER_ICON_SOURCE =
-      "https://api.bdkepler.com/images/biller-icon/";
+      "https://api.tapbd.com/images/biller-icon/";
 
   // Manually adding Wada Insurance
   static Map<String, String> WADA_INSURANCE = {
@@ -57,8 +57,8 @@ class AppConstants {
               .languages[Get.find<LocalizationController>().selectedIndex]
               .languageCode ==
           "en"
-      ? "https://api.bdkepler.com/privacy-policy-en.html"
-      : "https://api.bdkepler.com/privacy-policy-bn.html";
+      ? "https://api.tapbd.com/privacy-policy-en.html"
+      : "https://api.tapbd.com/privacy-policy-bn.html";
 
   static const String REG_USER_PRESENCE_CHECK_URI =
       "/user_presence?userNumber=";
