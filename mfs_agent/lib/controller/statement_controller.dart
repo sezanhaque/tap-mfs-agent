@@ -10,7 +10,6 @@ import 'package:agentapp/data/repository/statement_repo.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
-import 'package:agentapp/helper/system_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/statement_model.dart';
 import 'package:agentapp/services/receipt_service.dart';
@@ -118,16 +117,22 @@ class StatementController extends GetxController implements GetxService {
 
   /// Add dynamic receipt service codes to dropdown list
   void addServiceCodes() {
-    // Get Receipt Config Data Model
-    serviceCodesForDropdown.addAll(implementedPDFStatement);
+    // 2. Collect all items into a temporary list
+    List<String> rawList = [];
+
     for (var element in ReceiptService.servicesList) {
       element.forEach((key, value) {
-        print("Key: $key, Value: $value");
-        serviceCodesForDropdown.add(value);
+        rawList.add(value);
       });
     }
 
+    // 3. Remove duplicates using .toSet() and re-assign
+    serviceCodesForDropdown = rawList.toSet().toList();
+
+    // 4. Sort the unique list
     serviceCodesForDropdown.sort((a, b) => a.compareTo(b));
+
+    update();
   }
 
   /// Add a temporary statement for testing purpose

@@ -19,6 +19,9 @@ import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import '../../../services/receipt_service.dart';
+import '../../commonComponents/custom_download_button.dart';
+
 class StatementPage extends StatefulWidget {
   const StatementPage({super.key});
 
@@ -40,12 +43,46 @@ class StatementPageState extends State<StatementPage> {
     super.dispose();
   }
 
-  /// Widget to get PDF Download button for statement screen
   Widget getDownloadButton({
     required StatementModel item,
     StatementController? controller,
   }) {
-    return SizedBox.shrink();
+    /// Check if the transactionType is in implementedPDFStatement
+    /// is so then there will be the PDF Download button
+    if (implementedPDFStatement.contains(item.transactionType)) {
+      return CustomDownloadButton(
+        text: 'download_receipt'.tr.toUpperCase(),
+        onPressed: () => controller?.onPDFDownloadButtonPressed(item: item),
+      );
+    } else if (controller!.checkReceiptConfigData(
+      transactionType: item.transactionType,
+    )) {
+      return CustomDownloadButton(
+        text: 'download_receipt'.tr.toUpperCase(),
+        onPressed: () => controller.StatementReceipt(
+          code: item.transactionType,
+          txCode: item.txCode,
+        ),
+      );
+    }
+    /// For Dynamic Receipt
+    /// Check if transactionType is in Receipt Service
+    else if (ReceiptService.isServiceValueImplemented(item.transactionType!)) {
+      return CustomDownloadButton(
+        text: 'download_receipt'.tr.toUpperCase(),
+        onPressed: () {
+          Get.toNamed(
+            RouteHelper.getReceiptDetailsRoute(),
+            arguments: [
+              {"transactionId": item.txCode},
+              {"transactionType": item.transactionType},
+            ],
+          );
+        },
+      );
+    } else {
+      return SizedBox.shrink();
+    }
   }
 
   Widget getListTile(StatementModel item, StatementController controller) {

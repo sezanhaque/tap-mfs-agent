@@ -45,3 +45,6 @@ app.*.map.json
 /android/app/release
 
 /kepler-app-android-release-1.5.001
+
+# FVM Version Cache
+.fvm/

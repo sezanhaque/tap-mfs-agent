@@ -237,11 +237,7 @@ class ApiClient extends GetConnect implements GetxService {
 
       Get.find<NetworkServiceController>().updateInternetConnection();
 
-      response0 = Response(
-        statusCode: 0,
-        statusText:
-            'Connection to API server failed due to internet connection',
-      );
+      response0 = Response(statusCode: 0, statusText: 'Something went wrong.');
     }
     return response0;
   }
