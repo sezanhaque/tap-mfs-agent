@@ -44,6 +44,14 @@ enum UTILITY_BILL_FIELD_TYPES {
   ///
   /// When the amount from [UbInputAmountsScreen] is provided, then we will call [fetchUtilityBillDetails] to get the bill details.
   prepaidWidget,
+
+  /// For Titas Gas Non Metered service,
+  /// we need to have 2 extra fields:
+  /// 1. amount
+  /// 2. surcharge
+  ///
+  /// These two fields needs to populate if we get `amountInputWidget` field type.
+  amountInputWidget,
 }
 
 /// Class to handle utility bill related operations.

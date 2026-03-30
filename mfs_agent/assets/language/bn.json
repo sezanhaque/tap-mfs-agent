@@ -289,6 +289,7 @@
   "nominee_relation_empty_error": "Please enter relation with nominee!",
   "dso_error_text": "আপনার এজেন্ট নাম্বারটি কোন ডিএসও নাম্বারের সাথে সংযুক্ত নয়। অনুগ্রহ করে ডিস্ট্রিবিউটরের সাথে যোগাযোগ করুন।",
   "amount": "অ্যামাউণ্ট",
+  "surcharge": "সারচার্জ",
   "back": "ফিরে যান",
   "commission": "কমিশন",
   "instant_commission": "ইনস্ট্যান্ট কমিশন",
