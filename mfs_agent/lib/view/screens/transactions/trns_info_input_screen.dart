@@ -1511,15 +1511,13 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         children: [
           SpaceVerticalMedium(),
           ShadowedTextField(
-            maxLength: 11,
+            keyboardType: TextInputType.text,
             suffixIconPath: ImageConstants.PERSON,
             formControlName: 'notificationNumber',
             ctrl: controller.recipientPhoneNumberController,
             hintText: "b2b_collection_mobile_number".tr,
             inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
-              // FilteringTextInputFormatter.allow(
-              //     RegExp(r'(^(\+8801|8801|01|008801))[1|3-9]{1}(\d){8}')),
+              FilteringTextInputFormatter.allow(RegExp(r'[0-9a-zA-Z.]')),
             ],
             onChange: (val) {
               controller.recipientPhoneNumberController.value =
@@ -1543,8 +1541,6 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             validator: (value) {
               if (value == null || value.trim() == "") {
                 return "required".tr;
-              } else if (!AppConstants.BD_PHONE_REGEX.hasMatch(value)) {
-                return "invalid_phone_message".tr;
               } else {
                 return null;
               }

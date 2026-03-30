@@ -2143,12 +2143,13 @@ class TrnsController extends GetxController implements GetxService {
                   );
                 }
               } else {
+                final message = response.body['message'] ?? 'something_went_wrong'.tr;
                 showMessageDialog(
                   isError: true,
                   isDismissible: true,
                   onClose: () {},
                   bodyContent: Text(
-                    'something_went_wrong'.tr,
+                    message,
                     textAlign: TextAlign.center,
                   ),
                   footerContent: Text(
