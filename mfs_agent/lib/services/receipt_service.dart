@@ -34,6 +34,7 @@ enum ServiceType {
 
   // REB Electricity Bill: Start
   REB_PREPAID,
+  REB_PREPAID_2,
   REB_POSTPAID,
   REB_POSTPAID_2,
   REB_POSTPAID_3,
@@ -133,10 +134,11 @@ class ReceiptService {
 
     // REB Electricity Bill: Start
     ServiceType.REB_PREPAID: "REBPR",
+    ServiceType.REB_PREPAID_2: "Palli Bidyut Prepaid",
     ServiceType.REB_POSTPAID: "REBPO",
     ServiceType.REB_POSTPAID_2: "Palli Bidyut Postpaid",
     ServiceType.REB_POSTPAID_3: "REBPOPayment",
-    ServiceType.REB_POSTPAID_4: "REBPOPayment",
+    ServiceType.REB_POSTPAID_4: "Polli Bidyut Postpaid",
     ServiceType.REB_APPLICATION_FEES: "REB01",
     ServiceType.REB_JAMANAT: "REB02",
 
