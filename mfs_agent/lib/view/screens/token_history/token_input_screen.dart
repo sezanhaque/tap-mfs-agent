@@ -103,12 +103,12 @@ class TokenInputScreenState extends State<TokenInputScreen> {
                   child: ShadowedTextField(
                     maxLength: 40,
                     formKey: _formKey,
-                    keyboardType: TextInputType.number,
+                    keyboardType: TextInputType.text,
                     formControlName: 'meterNumber',
                     ctrl: _meterNumberTextController,
                     hintText: "meter_number".tr,
                     inputFormatters: [
-                      FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                      FilteringTextInputFormatter.allow(RegExp(r'[0-9a-zA-Z.]')),
                     ],
                     onChange: (String? value) =>
                         _onMeterNumberChange(value ?? ""),
