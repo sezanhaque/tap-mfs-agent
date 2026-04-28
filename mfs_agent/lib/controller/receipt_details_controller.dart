@@ -40,9 +40,10 @@ class ReceiptDetailsController extends GetxController {
             ReceiptDetailsResponseDataModel.fromJson(response.body);
 
         if (receiptDetailsResponseDataModel?.responseType == "ERROR" ||
-            receiptDetailsResponseDataModel?.responseCode == "501") {
+            receiptDetailsResponseDataModel?.responseCode == "501" ||
+            receiptDetailsResponseDataModel?.responseCode == "101") {
           showErrorDialogMessage(
-            message: "data_not_found".tr,
+            message: receiptDetailsResponseDataModel?.responseMessage ?? "data_not_found".tr,
             isDismissible: false,
           );
         }

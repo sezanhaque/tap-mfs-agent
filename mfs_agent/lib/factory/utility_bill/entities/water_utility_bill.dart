@@ -47,5 +47,5 @@ class WaterUtilityBill implements IUtilityBill {
 
   @override
   String get successDialogDescriptionText =>
-      "${'internet'.tr} ${'payment_collected_successfully'.tr}";
+      "${'water'.tr} ${'payment_collected_successfully'.tr}";
 }

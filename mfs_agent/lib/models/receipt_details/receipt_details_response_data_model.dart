@@ -5,7 +5,7 @@ class ReceiptDetailsResponseDataModel {
   final String? responseType;
   final String? responseMessage;
   final List<BillingDataModel>? billingData;
-  final String logo;
+  final String? logo;
 
   ReceiptDetailsResponseDataModel({
     required this.responseCode,
@@ -16,6 +16,16 @@ class ReceiptDetailsResponseDataModel {
   });
 
   factory ReceiptDetailsResponseDataModel.fromJson(Map<String, dynamic> json) {
+    if (json['billingData'] == null) {
+      return ReceiptDetailsResponseDataModel(
+        responseCode: json['responseCode'],
+        responseType: json['responseType'],
+        responseMessage: json['responseMessage'],
+        billingData: [],
+        logo: json['logo'] ?? "",
+      );
+    }
+
     var list = json['billingData'] as List;
     List<BillingDataModel> billingDataList = list
         .map((i) => BillingDataModel.fromJson(i))

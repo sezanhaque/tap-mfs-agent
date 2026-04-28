@@ -341,7 +341,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
                             fit: BoxFit.contain,
                             imageUrl: controller
                                 .receiptDetailsResponseDataModel!
-                                .logo,
+                                .logo ?? "",
                             placeholder: (context, url) =>
                                 CircularProgressIndicator(),
                             errorWidget: (context, url, error) => Image.asset(

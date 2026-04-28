@@ -53,7 +53,9 @@ enum ServiceType {
 
   // __________ EkPay Service: Start __________
   DHAKA_WASA,
+  DHAKA_WASA_2,
   KHULNA_WASA,
+  KHULNA_WASA_2,
   RAJSHAHI_WASA,
   WEST_ZONE_POSTPAID,
   WEST_ZONE_POSTPAID_2,
@@ -66,7 +68,6 @@ enum ServiceType {
   KGDCL,
 
   // Gas Service: End
-  RWASA,
   EPORCHA,
   EMUT,
   NSDA,
@@ -83,6 +84,23 @@ enum ServiceType {
   MODC,
 
   // Army Recruitment Fees: End
+
+  // Insurance : Start
+  Astha_Life_Insurance,
+  Charter_Life_Insurance,
+  Guardian_Life_Insurance_Limited,
+  MetLife_Alico,
+  Prime_Islami_Life_Insurance,
+  Rupali_Life_Insurance,
+  // Insurance : End
+
+  // Internet Service: Start
+  Trust_Innovation_Limited,
+  Carnival_Internet,
+  AMBER_IT_Internet,
+  LINK3,
+  // Internet Service: End
+
   UNKNOWN,
 }
 
@@ -153,7 +171,9 @@ class ReceiptService {
 
     // __________ EkPay Service: Start __________
     ServiceType.DHAKA_WASA: "Dhaka WASA",
+    ServiceType.DHAKA_WASA_2: "WASADE",
     ServiceType.KHULNA_WASA: "Khulna WASA",
+    ServiceType.KHULNA_WASA_2: "WASAKE",
     ServiceType.RAJSHAHI_WASA: "RWASA",
     ServiceType.WEST_ZONE_POSTPAID: "West Zone Postpaid",
     ServiceType.WEST_ZONE_POSTPAID_2: "WZPDC",
@@ -166,7 +186,6 @@ class ReceiptService {
     ServiceType.KGDCL: "KGDCL",
 
     // Gas Service: End
-    ServiceType.RWASA: "RWASA",
     ServiceType.EPORCHA: "EPORCHA",
     ServiceType.EMUT: "EMUT",
     ServiceType.NSDA: "NSDA",
@@ -183,6 +202,23 @@ class ReceiptService {
     ServiceType.MODC: "MODC",
 
     // Army Recruitment Fees: End
+
+    // Insurance : Start
+    ServiceType.Astha_Life_Insurance: "ALIC",
+    ServiceType.Charter_Life_Insurance: "CLI",
+    ServiceType.Guardian_Life_Insurance_Limited: "GLIL",
+    ServiceType.MetLife_Alico: "MA",
+    ServiceType.Prime_Islami_Life_Insurance: "PIL",
+    ServiceType.Rupali_Life_Insurance: "RLI",
+    // Insurance : End
+
+    // Internet Service: Start
+    ServiceType.Trust_Innovation_Limited: "TIL",
+    ServiceType.Carnival_Internet: "CARNIVAL",
+    ServiceType.AMBER_IT_Internet: "AMBERIT",
+    ServiceType.LINK3: "LINK3",
+    // Internet Service: End
+
     ServiceType.UNKNOWN: "Unknown Service",
   };
 
