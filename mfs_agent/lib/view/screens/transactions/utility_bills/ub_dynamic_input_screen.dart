@@ -1,7 +1,9 @@
 import 'package:agentapp/controller/utility_bill_controller.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/mixins/utility_bill/ub_widget_mixin.dart';
+import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:agentapp/view/commonComponents/bottom_widget.dart';
 import 'package:agentapp/view/commonComponents/custom_app_bar.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
@@ -40,6 +42,17 @@ class _UbDynamicInputScreenState extends State<UbDynamicInputScreen>
     _controller.initializeFieldValues(_controller.fieldList);
     _controller.selectedBillUserType = BillUserType.Self.index;
     _controller.dynamicInputFieldValues.clear();
+
+    // If the form contains an amountInputWidget, the surcharge field is optional
+    // but must always be submitted. Default it to "0" so it is never empty.
+    final hasAmountInputWidget = _controller.fieldList.any(
+      (field) =>
+          field.type ==
+          enumToString(value: UTILITY_BILL_FIELD_TYPES.amountInputWidget),
+    );
+    if (hasAmountInputWidget) {
+      _controller.updateFieldValue("surcharge", "0");
+    }
   }
 
   @override

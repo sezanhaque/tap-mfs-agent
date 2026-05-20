@@ -216,6 +216,17 @@ class UtilityBillController extends GetxController {
 
       inputAmountController.text = "";
 
+      // Safety net: ensure surcharge always has a valid value before
+      // submitting. If the user cleared the field, onChange may not have
+      // had a chance to normalise it, so we do it here as well.
+      // Currently, it is handled in the onChanged callback of the surcharge field in the [UtilityBillDynamicForm] dynamic form widget.
+      if (dynamicInputFieldValues.containsKey("surcharge")) {
+        final surcharge = dynamicInputFieldValues["surcharge"];
+        if (surcharge == null || (surcharge as String).trim().isEmpty) {
+          dynamicInputFieldValues["surcharge"] = "0";
+        }
+      }
+
       // If we have prepaid widget, then we will not go to the input amount screen for prepaid services.
       // Instead, we will directly go to the confirm screen.
       if (isPrepaidWidgetEnabled) {

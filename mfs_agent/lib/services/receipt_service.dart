@@ -66,8 +66,11 @@ enum ServiceType {
   PASGE,
   BAKHRE,
   KGDCL,
+  TITAS_GAS_NON_METER,
+  TITAS_GAS_NON_METER_2,
 
   // Gas Service: End
+
   EPORCHA,
   EMUT,
   NSDA,
@@ -184,6 +187,8 @@ class ReceiptService {
     ServiceType.PASGE: "PASGE",
     ServiceType.BAKHRE: "BAKHRE",
     ServiceType.KGDCL: "KGDCL",
+    ServiceType.TITAS_GAS_NON_METER: "TGTNM",
+    ServiceType.TITAS_GAS_NON_METER_2: "Titas Gas Non Meter",
 
     // Gas Service: End
     ServiceType.EPORCHA: "EPORCHA",

@@ -1,4 +1,6 @@
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/models/utility_bill/ub_dynamic_field_model.dart';
+import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
@@ -37,6 +39,19 @@ class UtilityBillDynamicFormController extends GetxController {
     for (var field in fieldList) {
       controllers[field.name] = TextEditingController();
       focusNodes[field.name] = FocusNode();
+    }
+
+    /// amountInputWidget contains two implicit sub-fields: "amount" and "surcharge".
+    /// "amount" shares the same name as the field itself so it is already created above.
+    /// "surcharge" is not in fieldList, so we create it explicitly here.
+    final hasAmountInputWidget = fieldList.any(
+      (field) =>
+          field.type ==
+          enumToString(value: UTILITY_BILL_FIELD_TYPES.amountInputWidget),
+    );
+    if (hasAmountInputWidget) {
+      controllers["surcharge"] = TextEditingController();
+      focusNodes["surcharge"] = FocusNode();
     }
   }
 

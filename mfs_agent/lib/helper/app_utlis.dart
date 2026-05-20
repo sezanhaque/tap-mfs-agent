@@ -2940,8 +2940,14 @@ Map<String, dynamic> parsePattern(String pattern) {
       ? int.parse(lengthMatch.group(2)!)
       : 100;
 
-  // Remove length constraint from pattern for character filtering
-  final charPattern = pattern.replaceAll(RegExp(r'\{\d+,\d+\}'), '');
+  // Remove length constraint and anchors (^ / $) from pattern for character filtering.
+  // FilteringTextInputFormatter.allow uses allMatches on the full input string,
+  // so anchored patterns like ^\d$ would reject any input longer than 1 character.
+  // We only want the character-class portion (e.g. ^\d{1,12}$ → \d).
+  final charPattern = pattern
+      .replaceAll(RegExp(r'\{\d+,\d+\}'), '')
+      .replaceAll(RegExp(r'^\^'), '')
+      .replaceAll(RegExp(r'\$$'), '');
 
   return {
     'minLength': minLength,

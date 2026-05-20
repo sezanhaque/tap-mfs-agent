@@ -337,11 +337,11 @@ class UtilityBillDynamicForm extends StatelessWidget {
               FormBuilderValidators.required(errorText: "required".tr),
             FormBuilderValidators.minLength(
               minLength,
-              errorText: 'Minimum $minLength characters required',
+              errorText: "min_length".trArgs([minLength.toString()]),
             ),
             FormBuilderValidators.maxLength(
               maxLength,
-              errorText: 'Maximum $maxLength characters allowed',
+              errorText: "max_length".trArgs([maxLength.toString()]),
             ),
           ]),
           onChange: (value) {
@@ -377,28 +377,17 @@ class UtilityBillDynamicForm extends StatelessWidget {
           inputFormatters: [
             FilteringTextInputFormatter.allow(RegExp(charPattern)),
           ],
-          validator: FormBuilderValidators.compose([
-            if (field.required)
-              FormBuilderValidators.required(errorText: "required".tr),
-            FormBuilderValidators.minLength(
-              minLength,
-              errorText: 'Minimum $minLength characters required',
-            ),
-            FormBuilderValidators.maxLength(
-              maxLength,
-              errorText: 'Maximum $maxLength characters allowed',
-            ),
-          ]),
           onChange: (value) {
-            formController.controllers["surcharge"]!.value = TextEditingValue(
-              text: value,
-              selection: TextSelection(
-                baseOffset: value.length,
-                extentOffset: value.length,
-              ),
-            );
+            // Guard against null values (e.g. field reset).
+            final String rawValue = (value as String?) ?? "";
 
-            controller.updateFieldValue("surcharge", value);
+            // Default to "0" when the field is empty so surcharge is never
+            // submitted as an empty string.
+            final String surchargeValue =
+                rawValue.trim().isEmpty ? "0" : rawValue;
+
+            controller.updateFieldValue("surcharge", surchargeValue);
+
             if (formController
                 .formKey
                 .currentState!
