@@ -278,6 +278,50 @@ class ImageService {
   //   }
   // }
 
+  /// Save or share pre-rendered PNG bytes (from [ReceiptRenderer.render]).
+  ///
+  /// Unlike [generateImageFromWidget] this takes raw bytes directly — no widget
+  /// tree / screenshot — so the output is exactly the thermal-print PNG.
+  ///
+  /// Reuses [createFile], GAL (save), [openFile]/[scanFile] (open) and
+  /// [shareFile] (share) depending on [option].
+  static Future<void> saveOrSharePngBytes({
+    required Uint8List bytes,
+    required String fileName,
+    required int option,
+  }) async {
+    final File file = await createFile(
+      fileName: fileName,
+      imageBytes: bytes,
+      extension: '.png',
+    );
+
+    if (await file.exists()) {
+      if (option == RECEIPT_DOWNLOAD_OPTION.DOWNLOAD.index) {
+        try {
+          await Gal.putImage(
+            file.path,
+            album: AppConstants.RECEIPT_IMAGE_ALBUM_NAME,
+          );
+          await openFile(file: file);
+          await scanFile(file.uri.toString());
+        } on GalException catch (e) {
+          showSnackBar(
+            message: e.type.message,
+            type: SnackbarType.Failed.index,
+          );
+        }
+      } else if (option == RECEIPT_DOWNLOAD_OPTION.SHARE.index) {
+        await shareFile(file: file, text: fileName, title: 'share_text'.tr);
+      }
+    } else {
+      showSnackBar(
+        message: 'failed_to_create_file'.tr,
+        type: SnackbarType.Failed.index,
+      );
+    }
+  }
+
   /// Create a file as per fileName and image bytes.
   static Future<File> createFile({
     required String fileName,

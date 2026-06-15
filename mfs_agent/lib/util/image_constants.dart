@@ -96,4 +96,5 @@ class ImageConstants {
   static const BPDB_LOGO = "assets/image/bpdp_logo.png";
   static const DPDC_LOGO = "assets/image/dpdc_logo.png";
   static const TBL_LOGO = "assets/image/tbl_logo.png";
+  static const PAID_LOGO = "assets/image/paid_logo.png";
 }
