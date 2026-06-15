@@ -330,7 +330,9 @@ class ImageService {
   }) async {
     final String directory = (await getApplicationDocumentsDirectory()).path;
     final String filePath =
-        '$directory/$fileName + "_" + ${DateTime.now().microsecondsSinceEpoch.toString()}$extension';
+        '$directory/$fileName'
+        '_'
+        '${DateTime.now().microsecondsSinceEpoch.toString()}$extension';
     final File file = File(filePath);
 
     await file.writeAsBytes(imageBytes);
