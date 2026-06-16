@@ -1,4 +1,5 @@
 class DeviceInfo {
+  String? appVersionName;
   String? deviceId;
   String? osName;
   String? osVersion;
@@ -10,19 +11,21 @@ class DeviceInfo {
   String? deviceInfoSignature;
 
   DeviceInfo({
+    this.appVersionName = "",
     this.deviceId,
     this.osName,
     this.osVersion,
     this.manufacturer,
-    this.osFirmWireBuild,
+    this.osFirmWireBuild = "",
     this.modelName,
-    this.firebaseDeviceToken,
+    this.firebaseDeviceToken = "",
     this.rootDevice,
-    this.deviceInfoSignature,
+    this.deviceInfoSignature = "",
   });
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
+    data['appVersionName'] = appVersionName;
     data['deviceId'] = deviceId;
     data['osName'] = osName;
     data['osVersion'] = osVersion;

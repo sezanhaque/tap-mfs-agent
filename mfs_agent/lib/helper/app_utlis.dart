@@ -18,9 +18,11 @@ import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -2671,18 +2673,38 @@ Future<bool> clearToken() async {
 }
 
 Future<DeviceInfo> getDeviceInfo() async {
-  DeviceInfo deviceInfo = DeviceInfo();
+  final deviceInfo = DeviceInfo();
+  final packageInfo = await PackageInfo.fromPlatform();
   final deviceInfoPlugin = DeviceInfoPlugin();
-  AndroidDeviceInfo androidDeviceInfo = await deviceInfoPlugin.androidInfo;
 
+  deviceInfo.appVersionName =
+      "${packageInfo.version}, Build ${packageInfo.buildNumber}";
   deviceInfo.deviceId = await DeviceIdentifierService.getId();
-  deviceInfo.osVersion =
-      '${androidDeviceInfo.version.release}(Sdk ${androidDeviceInfo.version.sdkInt})';
-  deviceInfo.manufacturer = androidDeviceInfo.manufacturer;
-  deviceInfo.modelName = androidDeviceInfo.model;
   deviceInfo.rootDevice = (await SecurityUtils.isRooted()) ? 1 : 0;
-  // deviceInfo.firebaseDeviceToken = await FirebaseMessaging.instance.getToken();
-  deviceInfo.osName = 'android';
+  deviceInfo.firebaseDeviceToken = await FirebaseMessaging.instance.getToken();
+
+  if (Platform.isAndroid) {
+    final androidInfo = await deviceInfoPlugin.androidInfo;
+
+    deviceInfo.deviceInfoSignature = androidInfo.fingerprint;
+    deviceInfo.osFirmWireBuild = androidInfo.display;
+    deviceInfo.osVersion =
+        '${androidInfo.version.release} (Sdk ${androidInfo.version.sdkInt})';
+    deviceInfo.osName = 'android';
+
+    deviceInfo.manufacturer = androidInfo.manufacturer;
+    deviceInfo.modelName = '${androidInfo.brand} ${androidInfo.name} ${androidInfo.model}';
+  } else if (Platform.isIOS) {
+    final iosInfo = await deviceInfoPlugin.iosInfo;
+
+    deviceInfo.deviceInfoSignature = iosInfo.identifierForVendor;
+    deviceInfo.osFirmWireBuild = iosInfo.utsname.version;
+    deviceInfo.osVersion = iosInfo.systemVersion;
+    deviceInfo.osName = 'iOS';
+
+    deviceInfo.manufacturer = "apple";
+    deviceInfo.modelName = iosInfo.model;
+  }
   return deviceInfo;
 }
 
@@ -2976,9 +2998,10 @@ String enumToString<T>({required T value}) {
 }
 
 /// Method to shift the cursor to the left of the text controller.
-/// 
+///
 /// @param textController The [TextEditingController] to shift the cursor in.
 void shiftCursorToLeft(TextEditingController textController) {
   textController.selection = TextSelection.fromPosition(
-      TextPosition(offset: textController.text.length));
+    TextPosition(offset: textController.text.length),
+  );
 }
