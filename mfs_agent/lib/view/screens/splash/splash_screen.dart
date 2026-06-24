@@ -1,4 +1,3 @@
-import 'package:agentapp/controller/network_service_controller.dart';
 import 'package:agentapp/controller/sim_state_controller.dart';
 import 'package:agentapp/controller/splash_controller.dart';
 import 'package:agentapp/helper/app_utlis.dart';
@@ -38,7 +37,6 @@ class SplashScreenState extends State<SplashScreen>
   /// Navigate to the appropriate screen based on the user's login status
   void _route() async {
     Future.delayed(Duration(seconds: 3)).then((value) async {
-      Get.put(NetworkServiceController());
       Get.put(SimStateController());
     });
 

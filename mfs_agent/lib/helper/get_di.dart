@@ -34,6 +34,13 @@ import 'package:agentapp/data/repository/trns_repo.dart';
 import 'package:agentapp/data/repository/user_status_repo.dart';
 import 'package:agentapp/data/repository/add_money_repo.dart';
 import 'package:agentapp/controller/add_money_controller.dart';
+import 'package:agentapp/data/security/security_data_source.dart';
+import 'package:agentapp/data/security/security_repository_impl.dart';
+import 'package:agentapp/domain/security/evaluate_device_security.dart';
+import 'package:agentapp/presentation/security/security_gate_service.dart';
+import 'package:agentapp/data/connectivity/reachability_repository_impl.dart';
+import 'package:agentapp/domain/connectivity/check_reachability.dart';
+import 'package:agentapp/presentation/connectivity/connectivity_gate_service.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -147,6 +154,28 @@ Future<Map<String, Map<String, String>>> init() async {
   //     TokenHistoryRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
   // Get.lazyPut(() => TokenHistoryController(
   //     tokenHistoryRepo: Get.find(), sharedPreferences: Get.find()));
+
+  // Security gate (PART A) — permanent process-lifetime service.
+  final securityDataSource = SecurityDataSource();
+  Get.put<SecurityGateService>(
+    SecurityGateService(
+      evaluate: EvaluateDeviceSecurity(
+        SecurityRepositoryImpl(securityDataSource),
+      ),
+      dataSource: securityDataSource,
+    ),
+    permanent: true,
+  );
+
+  // No-internet gate (PART B) — permanent process-lifetime service.
+  final reachabilityRepo = ReachabilityRepositoryImpl();
+  Get.put<ConnectivityGateService>(
+    ConnectivityGateService(
+      checkReachability: CheckReachability(reachabilityRepo),
+      repository: reachabilityRepo,
+    ),
+    permanent: true,
+  );
 
   // Retrieving localized data
   Map<String, Map<String, String>> languages = {};

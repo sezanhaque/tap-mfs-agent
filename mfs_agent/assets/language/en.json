@@ -403,6 +403,24 @@
   "utility_bill": "Utility Bill",
   "unpaid": "Unpaid",
   "vpn_detected": "VPN detected. Please disable VPN to proceed with login.",
+  "security_gate_title_blocking": "Your device isn't secure",
+  "security_gate_title_recoverable": "Action needed to continue",
+  "security_root_title": "Rooted device detected",
+  "security_root_desc": "For your safety, this app can't run on a rooted device. Please use a device that hasn't been modified.",
+  "security_emulator_title": "Emulator detected",
+  "security_emulator_desc": "This app can only be used on a real phone or tablet, not on an emulator.",
+  "security_debug_title": "Debug build detected",
+  "security_debug_desc": "This copy of the app is a debug build and can't be used. Please install the official release.",
+  "security_debugger_title": "Debugging detected",
+  "security_debugger_desc": "A debugging tool is connected to this app. Please disconnect it and reopen the app.",
+  "security_tamper_title": "App integrity check failed",
+  "security_tamper_desc": "This copy of the app appears to have been modified. Please reinstall the official app from a trusted app store.",
+  "security_hook_title": "Unsafe tool detected",
+  "security_hook_desc": "A tool that can tamper with the app is running on this device. Please remove it and reopen the app.",
+  "security_adb_title": "USB debugging is on",
+  "security_adb_desc": "USB debugging is currently enabled. Please turn it off to continue using the app.",
+  "security_adb_instruction": "Tap the button below to open settings, turn OFF USB debugging, then return and retry.",
+  "security_open_settings": "Open Settings",
   "give_otp_read_permission": "Allow the Tap Agent app to automatically fill in the 6-digit secret verification code from SMS.",
   "okay": "Okay",
   "sim_not_present": "Sim not present or ready!",
@@ -461,5 +479,5 @@
   "min_amount_args": "Minimum amount is %s BDT",
   "max_amount_args": "Maximum amount is %s BDT",
 
-  "version": "Version 2.0.12, Build 12"
+  "version": "Version 2.0.13, Build 13"
 }
