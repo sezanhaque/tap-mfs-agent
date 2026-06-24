@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:agentapp/controller/network_service_controller.dart';
 import 'package:agentapp/controller/user_status_controller.dart';
+import 'package:agentapp/presentation/connectivity/connectivity_gate_service.dart';
 import 'package:agentapp/data/model/response/error_response.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/route_helper.dart';
@@ -232,10 +232,12 @@ class ApiClient extends GetConnect implements GetxService {
         );
       }
     } else if (response0.hasError && response0.body == null) {
-      // Get.find<InternetController>().isOnline = false;
-      // Get.find<InternetController>().recheckInternet();
-
-      Get.find<NetworkServiceController>().updateInternetConnection();
+      // A null-body API error may mean the connection dropped — re-probe so the
+      // no-internet gate surfaces if we are genuinely offline. Backend-down is
+      // not "no internet", so this only triggers a probe; it never forces it.
+      if (Get.isRegistered<ConnectivityGateService>()) {
+        Get.find<ConnectivityGateService>().updateInternetConnection();
+      }
 
       response0 = Response(statusCode: 0, statusText: 'Something went wrong.');
     }

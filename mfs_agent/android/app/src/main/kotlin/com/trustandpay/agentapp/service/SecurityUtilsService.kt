@@ -313,7 +313,17 @@ class SecurityUtilsService : FlutterPlugin, MethodChannel.MethodCallHandler, Act
      * @return [Boolean]
      */
     private fun isAdbEnabled(context: Context): Boolean = try {
-        Settings.Global.getInt(context.contentResolver, Settings.Global.ADB_ENABLED, 0) == 1
+        val adbEnabled = Settings.Global.getInt(
+            context.contentResolver, Settings.Global.ADB_ENABLED, 0
+        ) == 1
+        val devOptionsEnabled = Settings.Global.getInt(
+            context.contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0
+        ) == 1
+        // Only treat ADB as a recoverable gate when the toggle is actually reachable.
+        // On some Chinese OEMs ADB_ENABLED stays 1 (stale) while Developer Options is
+        // off — USB debugging isn't functional and the settings intent dead-ends, so
+        // gating here would trap the user with no way out.
+        adbEnabled && devOptionsEnabled
     } catch (_: Exception) {
         false
     }

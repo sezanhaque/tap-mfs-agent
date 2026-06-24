@@ -72,3 +72,13 @@
 -dontwarn com.google.android.play.core.splitinstall.**
 -dontwarn java.awt.**
 -dontwarn javax.imageio.ImageIO
+
+# Strip standard Android platform logs
+-assumenosideeffects class android.util.Log {
+    public static boolean isLoggable(java.lang.String, int);
+    public static int v(...);
+    public static int d(...);
+    public static int i(...);
+    public static int w(...);
+    public static int e(...);
+}
