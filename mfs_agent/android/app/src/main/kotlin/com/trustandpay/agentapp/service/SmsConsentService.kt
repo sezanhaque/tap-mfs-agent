@@ -106,15 +106,9 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
                 // Log.d(TAG, "$NAME: Requesting SMS consent for $senderPhoneNumber, regex: $regexPattern")
                 try {
                     /**
-                     * Starts the SMS consent, prompting the user for verification.
-                     * */
-                    SmsRetriever.getClient(mActivity!!.applicationContext)
-                        .startSmsUserConsent(senderPhoneNumber)
-
-                    /**
-                     * Registers smsVerificationReceiver if not already registered,
-                     * preventing duplicate registration.
-                     * */
+                     * Register the receiver before requesting consent so we do not
+                     * miss a fast SMS that arrives as soon as consent starts.
+                     */
                     if (!isReceiverRegistered) {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                             mActivity?.registerReceiver(
@@ -130,6 +124,12 @@ class SmsConsentService : FlutterPlugin, MethodCallHandler, ActivityAware {
                         }
                         isReceiverRegistered = true
                     }
+
+                    /**
+                     * Starts the SMS consent, prompting the user for verification.
+                     * */
+                    SmsRetriever.getClient(mActivity!!.applicationContext)
+                        .startSmsUserConsent(senderPhoneNumber)
                     result.success("SMS consent initiated")
                 } catch (e: Exception) {
                     Log.e(TAG, "Error starting SMS user consent", e)

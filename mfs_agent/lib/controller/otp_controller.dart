@@ -37,12 +37,13 @@ class OtpController extends GetxController {
 
   late SmsConsentService _smsConsentService;
   late Timer _timer;
+  bool _isTimerStarted = false;
+  bool _areSmsListenersInitialized = false;
+  Future<void>? _smsListenersInitializationFuture;
 
   @override
   void onInit() {
     super.onInit();
-    startTimer();
-
     initSmsListeners();
   }
 
@@ -57,6 +58,11 @@ class OtpController extends GetxController {
   ///
   /// It sets the remaining time to the timeout value and starts the timer.
   void startTimer() {
+    if (_isTimerStarted) {
+      return;
+    }
+
+    _isTimerStarted = true;
     _timer = Timer.periodic(Duration(seconds: 1), (Timer timer) {
       if (remainingTime.value > 0) {
         remainingTime.value--;
@@ -83,6 +89,20 @@ class OtpController extends GetxController {
   ///
   /// It also sets the otpListener to the onMessageReceived method.
   Future<void> initSmsListeners() async {
+    if (_smsListenersInitializationFuture != null) {
+      await _smsListenersInitializationFuture;
+      return;
+    }
+
+    _smsListenersInitializationFuture = _initializeSmsListeners();
+    await _smsListenersInitializationFuture;
+  }
+
+  Future<void> _initializeSmsListeners() async {
+    if (_areSmsListenersInitialized) {
+      return;
+    }
+
     _smsConsentService = SmsConsentService(
       smsListener: (String code) {
         otpTextController.text = code;
@@ -112,37 +132,44 @@ class OtpController extends GetxController {
     );
 
     // Register the phone numbers to receive the otp messages.
-    registerOtpReceiverNumbers();
+    await registerOtpReceiverNumbers();
+    _areSmsListenersInitialized = true;
+  }
+
+  /// Start the OTP timer and SMS listener, if they are not already running.
+  Future<void> prepareForOtpEntry() async {
+    startTimer();
+    await initSmsListeners();
   }
 
   /// This method is used to register the phone numbers to receive the otp messages.
-  void registerOtpReceiverNumbers() {
-    _smsConsentService.requestSmsConsent(senderPhoneNumber: 'tap');
-    _smsConsentService.requestSmsConsent(senderPhoneNumber: 'tap.');
+  Future<void> registerOtpReceiverNumbers() async {
+    await _smsConsentService.requestSmsConsent(senderPhoneNumber: 'tap');
+    await _smsConsentService.requestSmsConsent(senderPhoneNumber: 'tap.');
 
-    _smsConsentService.requestSmsConsent(senderPhoneNumber: '16733');
+    await _smsConsentService.requestSmsConsent(senderPhoneNumber: '16733');
 
-    _smsConsentService.requestSmsConsent(senderPhoneNumber: '01321170263');
-    _smsConsentService.requestSmsConsent(senderPhoneNumber: '01321-170263');
-    _smsConsentService.requestSmsConsent(senderPhoneNumber: '8801321170263');
-    _smsConsentService.requestSmsConsent(senderPhoneNumber: '8801321-170263');
-    _smsConsentService.requestSmsConsent(senderPhoneNumber: '+8801321-170263');
-    _smsConsentService.requestSmsConsent(senderPhoneNumber: '+880 1321-170263');
+    await _smsConsentService.requestSmsConsent(senderPhoneNumber: '01321170263');
+    await _smsConsentService.requestSmsConsent(senderPhoneNumber: '01321-170263');
+    await _smsConsentService.requestSmsConsent(senderPhoneNumber: '8801321170263');
+    await _smsConsentService.requestSmsConsent(senderPhoneNumber: '8801321-170263');
+    await _smsConsentService.requestSmsConsent(senderPhoneNumber: '+8801321-170263');
+    await _smsConsentService.requestSmsConsent(senderPhoneNumber: '+880 1321-170263');
 
-    _smsConsentService.requestSmsConsent(senderPhoneNumber: '01552146292');
-    _smsConsentService.requestSmsConsent(senderPhoneNumber: '01552-146292');
-    _smsConsentService.requestSmsConsent(senderPhoneNumber: '8801552146292');
-    _smsConsentService.requestSmsConsent(senderPhoneNumber: '8801552-146292');
-    _smsConsentService.requestSmsConsent(senderPhoneNumber: '+8801552-146292');
-    _smsConsentService.requestSmsConsent(senderPhoneNumber: '+880 1552-146292');
+    await _smsConsentService.requestSmsConsent(senderPhoneNumber: '01552146292');
+    await _smsConsentService.requestSmsConsent(senderPhoneNumber: '01552-146292');
+    await _smsConsentService.requestSmsConsent(senderPhoneNumber: '8801552146292');
+    await _smsConsentService.requestSmsConsent(senderPhoneNumber: '8801552-146292');
+    await _smsConsentService.requestSmsConsent(senderPhoneNumber: '+8801552-146292');
+    await _smsConsentService.requestSmsConsent(senderPhoneNumber: '+880 1552-146292');
 
-    _smsConsentService.requestSmsConsent(senderPhoneNumber: '01969935565');
-    _smsConsentService.requestSmsConsent(senderPhoneNumber: '01969-935565');
-    _smsConsentService.requestSmsConsent(senderPhoneNumber: '8801969935565');
-    _smsConsentService.requestSmsConsent(senderPhoneNumber: '8801969-935565');
-    _smsConsentService.requestSmsConsent(senderPhoneNumber: '880 1969-935565');
-    _smsConsentService.requestSmsConsent(senderPhoneNumber: '+8801969-935565');
-    _smsConsentService.requestSmsConsent(senderPhoneNumber: '+880 1969-935565');
+    await _smsConsentService.requestSmsConsent(senderPhoneNumber: '01969935565');
+    await _smsConsentService.requestSmsConsent(senderPhoneNumber: '01969-935565');
+    await _smsConsentService.requestSmsConsent(senderPhoneNumber: '8801969935565');
+    await _smsConsentService.requestSmsConsent(senderPhoneNumber: '8801969-935565');
+    await _smsConsentService.requestSmsConsent(senderPhoneNumber: '880 1969-935565');
+    await _smsConsentService.requestSmsConsent(senderPhoneNumber: '+8801969-935565');
+    await _smsConsentService.requestSmsConsent(senderPhoneNumber: '+880 1969-935565');
   }
 
   /// This method is called when sms is received.
