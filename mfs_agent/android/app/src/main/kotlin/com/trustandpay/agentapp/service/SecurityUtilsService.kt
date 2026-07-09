@@ -1,5 +1,6 @@
 package com.trustandpay.agentapp.service
 
+import android.accessibilityservice.AccessibilityServiceInfo
 import android.app.Activity
 import android.content.Context
 import android.content.pm.PackageManager
@@ -7,8 +8,11 @@ import android.os.Build
 import android.os.Debug
 import android.util.Log
 import android.provider.Settings
+import android.view.accessibility.AccessibilityManager
 import androidx.annotation.RequiresApi
 import com.scottyab.rootbeer.RootBeer
+import com.trustandpay.agentapp.BuildConfig
+import com.trustandpay.agentapp.security.RiskSignalStore
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.embedding.engine.plugins.activity.ActivityAware
 import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding
@@ -51,17 +55,48 @@ object SecurityConstants {
     )
 
     /**
-     * Installer-source enforcement. Disabled by default: we ship to Google Play,
-     * Samsung Galaxy Store and Chinese OEM stores; enforcing causes false positives.
+     * Installer allowlist — soft signal only (never gates). We ship to Google Play,
+     * Samsung Galaxy Store and Chinese OEM stores; the installer id cannot distinguish
+     * a repackaged app from a legitimate OEM-store / migrated / restored install, so it
+     * is published to [RiskSignalStore] for backend risk scoring instead of enforcing.
+     * Mirrors the Customer App's 12-entry list.
      */
-    const val ENFORCE_INSTALLER_SOURCE = false
-
     val ALLOWED_INSTALLERS: Set<String> = setOf(
         "com.android.vending",              // Google Play
+        "com.amazon.venezia",               // Amazon Appstore
         "com.sec.android.app.samsungapps",  // Samsung Galaxy Store
         "com.huawei.appmarket",             // Huawei AppGallery
-        "com.amazon.venezia",               // Amazon Appstore
+        "com.xiaomi.market",                // Xiaomi GetApps
+        "com.xiaomi.mipicks",               // Xiaomi Market (global)
+        "com.bbk.appstore",                 // Vivo App Store (CN)
+        "com.vivo.appstore",                // Vivo App Store (global)
+        "com.oppo.market",                  // OPPO App Market
+        "com.heytap.market",                // OPPO/HeyTap Market
+        "com.hihonor.appmarket",            // Honor App Market
+        "com.transsnet.store",              // Transsion Palm Store
     )
+
+    /**
+     * Accessibility services that are never flagged: screen readers, password-manager
+     * autofill, OEM accessibility suites. Identity is the OWNING package. Mirrors the
+     * Customer App's list verbatim.
+     */
+    val A11Y_ALLOWLIST: Set<String> = setOf(
+        "com.google.android.marvin.talkback",         // Google TalkBack
+        "com.samsung.android.accessibility.talkback", // Samsung TalkBack
+        "com.samsung.accessibility",                  // Samsung accessibility suite
+        "com.lastpass.lpandroid",                     // LastPass autofill
+        "com.x8bit.bitwarden",                        // Bitwarden autofill
+        "com.agilebits.onepassword",                  // 1Password autofill
+        "com.microsoft.appmanager",                   // Phone Link
+    )
+
+    /**
+     * Known-malicious accessibility packages — the ONLY set that gates (RECOVERABLE).
+     * Intentionally empty until backed by threat intel; extend as intel lands.
+     * Mirrors the Customer App's placeholder.
+     */
+    val A11Y_BLACKLIST: Set<String> = setOf()
 }
 
 /**
@@ -101,6 +136,14 @@ class SecurityUtilsService : FlutterPlugin, MethodChannel.MethodCallHandler, Act
         private val XPOSED_STACK_MARKERS = listOf(
             "de.robv.android.xposed",
             "com.saurik.substrate"
+        )
+
+        /** Known Xposed / LSPosed manager packages (installed-app probe). */
+        private val XPOSED_INSTALLER_PACKAGES = listOf(
+            "de.robv.android.xposed.installer",
+            "org.meowcat.edxposed.manager",
+            "io.va.exposed",
+            "org.lsposed.manager"
         )
     }
 
@@ -142,10 +185,14 @@ class SecurityUtilsService : FlutterPlugin, MethodChannel.MethodCallHandler, Act
             "isEmulator" -> launchSafe(result) { result.success(isEmulator()) }
             "isDebuggerAttached" -> launchSafe(result) { result.success(isDebuggerActive(ctx)) }
             "isTampered" -> launchSafe(result) { result.success(isTampered(ctx)) }
-            "isHooked" -> launchSafe(result) { result.success(isHookingDetected()) }
+            "isHooked" -> launchSafe(result) { result.success(isHookingDetected(ctx)) }
             "evaluateSecurity" -> launchSafe(result) { result.success(evaluateSecurity(ctx)) }
             "openDeveloperSettings" -> {
                 result.success(openDeveloperSettings(ctx))
+            }
+
+            "openAccessibilitySettings" -> {
+                result.success(openAccessibilitySettings(ctx))
             }
 
             else -> result.notImplemented()
@@ -172,8 +219,12 @@ class SecurityUtilsService : FlutterPlugin, MethodChannel.MethodCallHandler, Act
 
     /**
      * Aggregate evaluation: runs every detector and returns a flat flag map in a
-     * single round trip. Each detector is wrapped so a failure never throws — a
-     * detector that errors reports false (fail-safe).
+     * single round trip. Each detector is wrapped by [safeCheck]: a failure is
+     * rethrown on debug builds and emitted as a `detectionErrors` risk signal on
+     * release — never silently reported as "all clear".
+     *
+     * Also publishes the soft signals (installer source, accessibility scan) into
+     * [RiskSignalStore] so they ride the X-Risk-Signals header.
      *
      * @param context: [Context]
      * @return [Map] of detection flags.
@@ -185,18 +236,39 @@ class SecurityUtilsService : FlutterPlugin, MethodChannel.MethodCallHandler, Act
         "isDebuggerAttached" to safeCheck("debugger") { isDebuggerActive(context) },
         "isAdbEnabled" to safeCheck("adb") { isAdbEnabled(context) },
         "isTampered" to safeCheck("tamper") { isTampered(context) },
-        "isHooked" to safeCheck("hook") { isHookingDetected() },
+        "isHooked" to safeCheck("hook") { isHookingDetected(context) },
+        "isAccessibilityAbuse" to safeCheck("accessibility") {
+            val scan = scanAccessibilityServices(context)
+            // Always published (even when clean) — unknown services are a soft
+            // backend signal; ONLY blacklist hits gate (RECOVERABLE).
+            RiskSignalStore.updateAccessibility(scan.blacklisted, scan.unknown)
+            scan.blacklisted.isNotEmpty()
+        },
         "sdkInt" to Build.VERSION.SDK_INT
-    )
+    ).also {
+        safeCheck("installer") {
+            val installer = getInstallerPackage(context)
+            RiskSignalStore.updateInstaller(
+                installer,
+                installer != null && installer in SecurityConstants.ALLOWED_INSTALLERS
+            )
+            false // soft signal only — never contributes a gate flag
+        }
+    }
 
     /**
-     * Runs a detector defensively. Any throwable is swallowed and reported as
+     * Runs a detector defensively — but never silently: on debug builds the
+     * throwable is rethrown (surfaces to Flutter via [launchSafe]); on release it
+     * is logged and latched into the `detectionErrors` risk signal so the backend
+     * can tell "check passed" from "check errored". The detector then reports
      * false so one failing check never breaks the aggregate.
      */
     private inline fun safeCheck(name: String, block: () -> Boolean): Boolean = try {
         block()
     } catch (e: Throwable) {
+        if (BuildConfig.DEBUG) throw e
         Log.w(TAG, "detection '$name' failed: ${e.javaClass.simpleName}")
+        RiskSignalStore.markDetectionErrored(name)
         false
     }
 
@@ -252,13 +324,26 @@ class SecurityUtilsService : FlutterPlugin, MethodChannel.MethodCallHandler, Act
     }
 
     /**
-     * Check for root using RootBeer library
+     * Check for root using the RootBeer library.
+     *
+     * Deliberately does NOT use the blanket `rootBeer.isRooted`: that aggregate includes
+     * `detectTestKeys()` (some stock Chinese-OEM ROMs ship `test-keys` build tags) and
+     * `checkForRWPaths()` (nonstandard rw mounts on some OEM firmwares) — both known
+     * false-positive sources on unrooted devices. We run the individual checks that
+     * actually indicate root tooling and skip those two. Mirrors the Customer App.
      *
      * @param context: [Context]
      * @return [Boolean]
      * */
     private fun checkWithRootBeer(context: Context): Boolean = try {
-        RootBeer(context).isRooted
+        val rootBeer = RootBeer(context)
+        rootBeer.detectRootManagementApps() ||
+                rootBeer.detectPotentiallyDangerousApps() ||
+                rootBeer.checkForSuBinary() ||
+                rootBeer.checkForMagiskBinary() ||
+                rootBeer.checkForDangerousProps() ||
+                rootBeer.checkSuExists() ||
+                rootBeer.checkForRootNative()
     } catch (_: Throwable) {
         false
     }
@@ -354,8 +439,12 @@ class SecurityUtilsService : FlutterPlugin, MethodChannel.MethodCallHandler, Act
     // region Tamper / repackaging ------------------------------------------------
 
     /**
-     * Aggregate tamper check: signature mismatch OR package mismatch OR (when
-     * enabled) an untrusted installer source.
+     * Aggregate tamper check: signature mismatch OR package mismatch.
+     *
+     * Installer source is deliberately NOT part of this check — it cannot distinguish
+     * a repackaged app from a legitimate OEM-store / migrated / restored install, so it
+     * is published to [RiskSignalStore] as a soft signal instead (see [evaluateSecurity]).
+     * Mirrors the Customer App.
      *
      * @param context: [Context]
      * @return [Boolean]
@@ -363,9 +452,7 @@ class SecurityUtilsService : FlutterPlugin, MethodChannel.MethodCallHandler, Act
     private fun isTampered(context: Context): Boolean {
         val signatureMismatch = isSignatureMismatch(context)
         val packageMismatch = context.packageName != SecurityConstants.EXPECTED_PACKAGE_NAME
-        val installerUntrusted =
-            SecurityConstants.ENFORCE_INSTALLER_SOURCE && isInstallerUntrusted(context)
-        return signatureMismatch || packageMismatch || installerUntrusted
+        return signatureMismatch || packageMismatch
     }
 
     /**
@@ -410,19 +497,84 @@ class SecurityUtilsService : FlutterPlugin, MethodChannel.MethodCallHandler, Act
         }
     }
 
-    private fun isInstallerUntrusted(context: Context): Boolean {
+    /**
+     * @return the package name of whatever installed this app, or null when unknown
+     * (sideload, `adb install`, some phone-clone/restore paths, or a failed read).
+     * Feeds the installer soft signal only — see [evaluateSecurity] and
+     * [SecurityConstants.ALLOWED_INSTALLERS].
+     */
+    private fun getInstallerPackage(context: Context): String? {
         return try {
             val pm = context.packageManager
-            val installer = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 pm.getInstallSourceInfo(context.packageName).installingPackageName
             } else {
                 @Suppress("DEPRECATION")
                 pm.getInstallerPackageName(context.packageName)
             }
-            installer == null || installer !in SecurityConstants.ALLOWED_INSTALLERS
         } catch (e: Throwable) {
             Log.w(TAG, "installer read failed: ${e.javaClass.simpleName}")
-            false
+            null
+        }
+    }
+
+    // endregion
+
+    // region Accessibility-abuse detection (graded allowlist / blacklist / unknown) ----
+
+    /**
+     * Result of one accessibility-services scan, already partitioned by our policy.
+     *
+     * @property blacklisted enabled services on [SecurityConstants.A11Y_BLACKLIST] —
+     *   these drive a RECOVERABLE gate.
+     * @property unknown enabled services that are neither allowlisted nor blacklisted —
+     *   a soft risk signal only (surfaced to the backend), never a block.
+     *
+     * (Allowlisted services aren't carried here — they're dropped entirely.)
+     */
+    data class AccessibilityScan(
+        val blacklisted: List<String>,
+        val unknown: List<String>
+    )
+
+    /**
+     * Enumerate the currently-enabled accessibility services and classify each by
+     * package id. Mirrors the Customer App's graded policy: allowlist → dropped,
+     * blacklist → gates (RECOVERABLE), anything else → soft backend signal.
+     *
+     * Unlike the Customer App, a throwing scan (device-specific
+     * [AccessibilityManager] quirks — the Samsung One UI case) is never silently
+     * treated as "all clear": it latches the distinct `a11yScanErrored` risk signal,
+     * rethrows on debug builds, and only then degrades to an empty scan on release.
+     *
+     * @param context: [Context]
+     * @return [AccessibilityScan]
+     */
+    private fun scanAccessibilityServices(context: Context): AccessibilityScan {
+        return try {
+            val am = context.getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager
+                ?: return AccessibilityScan(emptyList(), emptyList())
+            val enabled =
+                am.getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK)
+
+            // A service's identity is its OWNING package, not the service class. Our
+            // own app is never a threat to itself, so drop it.
+            val packages = enabled.orEmpty()
+                .mapNotNull { it.resolveInfo?.serviceInfo?.packageName }
+                .filter { it != context.packageName }
+                .distinct()
+
+            AccessibilityScan(
+                blacklisted = packages.filter { it in SecurityConstants.A11Y_BLACKLIST },
+                unknown = packages.filter {
+                    it !in SecurityConstants.A11Y_ALLOWLIST && it !in SecurityConstants.A11Y_BLACKLIST
+                }
+            )
+        } catch (e: Throwable) {
+            RiskSignalStore.markA11yScanErrored()
+            if (BuildConfig.DEBUG) throw e
+            Log.w(TAG, "accessibility scan failed: ${e.javaClass.simpleName}")
+            AccessibilityScan(emptyList(), emptyList())
         }
     }
 
@@ -455,19 +607,59 @@ class SecurityUtilsService : FlutterPlugin, MethodChannel.MethodCallHandler, Act
         return false
     }
 
+    /**
+     * Opens the system Accessibility settings so the user can disable a flagged
+     * service (RECOVERABLE flow). Falls back to the generic settings screen.
+     *
+     * @param context: [Context]
+     * @return [Boolean] true if an activity was launched.
+     */
+    private fun openAccessibilitySettings(context: Context): Boolean {
+        val intents = listOf(
+            android.content.Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS),
+            android.content.Intent(Settings.ACTION_SETTINGS)
+        )
+        for (intent in intents) {
+            try {
+                val target = activity ?: context
+                if (target !is Activity) {
+                    intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                target.startActivity(intent)
+                return true
+            } catch (_: Throwable) {
+                // try next fallback
+            }
+        }
+        return false
+    }
+
     // region Hooking frameworks (Frida / Xposed / Substrate) ---------------------
 
     /**
-     * Aggregate hooking-framework detection across five independent signals.
+     * Aggregate hooking-framework detection across six independent signals.
      *
+     * @param context: [Context]
      * @return [Boolean]
      */
-    private fun isHookingDetected(): Boolean =
+    private fun isHookingDetected(context: Context): Boolean =
         checkHookLibrariesInMaps() ||
                 checkFridaPorts() ||
                 checkFridaArtifacts() ||
                 checkXposedOnStack() ||
-                checkXposedClassesLoaded()
+                checkXposedClassesLoaded() ||
+                checkXposedInstallerPackages(context)
+
+    /** @return true when any known Xposed / LSPosed manager package is installed. */
+    private fun checkXposedInstallerPackages(context: Context): Boolean =
+        XPOSED_INSTALLER_PACKAGES.any { pkg ->
+            try {
+                context.packageManager.getPackageInfo(pkg, 0)
+                true
+            } catch (_: Throwable) {
+                false
+            }
+        }
 
     private fun checkHookLibrariesInMaps(): Boolean = try {
         File("/proc/self/maps").bufferedReader().useLines { lines ->

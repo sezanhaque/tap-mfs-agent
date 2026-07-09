@@ -68,6 +68,19 @@ android {
         }
     }
 
+    // BuildConfig.DEBUG is read by the security services (debug-only log/rethrow).
+    buildFeatures {
+        buildConfig = true
+    }
+
+    // Native Level 1 SSL-pin comparison module (mirrors the Customer App's cpp/ setup).
+    // No abiFilters on purpose: all default ABIs are built; ABI split handles delivery.
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+        }
+    }
+
     defaultConfig {
         applicationId = "com.trustandpay.agentapp"
         minSdk = 23

@@ -89,6 +89,20 @@ class RouteHelper {
   static const String _initial = '/';
   static const String _splash = '/splash';
 
+  /// Routes that get the sensitive-screen guard (FLAG_SECURE + overlay defense).
+  /// Mirrors the Customer App's scope: auth host + PIN screens. Driven from the
+  /// GetX `routingCallback` via `SensitiveScreenService`.
+  static const List<String> sensitiveRoutePaths = [
+    _pinInput,
+    _pinInputForRegistration,
+    _pinChange,
+    _forgotPin,
+    _signIn,
+    _otpInput,
+    _userStatusMobileNumberInput,
+    _customerRegOtpInput,
+  ];
+
   static const String _userStatusMobileNumberInput =
       '/user-status-mobile-number-input';
   static const String _otpInput = '/otp-input';

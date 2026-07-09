@@ -21,6 +21,7 @@ import 'package:get/get.dart';
 
 import 'helper/get_di.dart' as di;
 import 'presentation/gate/gate_host.dart';
+import 'presentation/security/sensitive_screen_service.dart';
 import 'models/firebase_notification_model.dart' show FirebaseNotificationModel;
 import 'services/device_identifier_service.dart';
 import 'services/firebase_notification_service.dart';
@@ -287,6 +288,10 @@ class _MyAppState extends State<MyApp> {
               ),
               initialRoute: RouteHelper.getSplashRoute(),
               getPages: RouteHelper.routes,
+              // Toggle the native sensitive-screen guard (FLAG_SECURE + overlay
+              // defense) as auth/PIN routes are entered and left.
+              routingCallback: (routing) => Get.find<SensitiveScreenService>()
+                  .onRouteChanged(routing?.current),
               defaultTransition: Transition.topLevel,
               transitionDuration: Duration(milliseconds: 500),
               // Host the security / no-internet / VPN gates ABOVE the Navigator

@@ -13,8 +13,9 @@ enum SecurityThreat {
   debugBuild,
   debuggerAttached,
   adbEnabled,
-  // tamper,
-  // hook,
+  tamper,
+  hook,
+  accessibility,
 }
 
 /// Severity tier that decides how the startup gate reacts.
@@ -24,11 +25,24 @@ enum SecurityThreat {
 enum ThreatSeverity { blocking, recoverable }
 
 extension SecurityThreatSeverity on SecurityThreat {
-  /// Severity classification. Only [SecurityThreat.adbEnabled] is recoverable;
-  /// everything else hard-blocks.
-  ThreatSeverity get severity => this == SecurityThreat.adbEnabled
-      ? ThreatSeverity.recoverable
-      : ThreatSeverity.blocking;
+  /// Severity classification. [SecurityThreat.adbEnabled] and
+  /// [SecurityThreat.accessibility] are recoverable (the user can turn the
+  /// setting/service off and retry); everything else hard-blocks. Mirrors the
+  /// Customer App's BLOCKING vs RECOVERABLE tiers.
+  ThreatSeverity get severity {
+    switch (this) {
+      case SecurityThreat.adbEnabled:
+      case SecurityThreat.accessibility:
+        return ThreatSeverity.recoverable;
+      case SecurityThreat.root:
+      case SecurityThreat.emulator:
+      case SecurityThreat.debugBuild:
+      case SecurityThreat.debuggerAttached:
+      case SecurityThreat.tamper:
+      case SecurityThreat.hook:
+        return ThreatSeverity.blocking;
+    }
+  }
 
   /// Stable key matching the native `evaluateSecurity` map.
   String get nativeKey {
@@ -43,10 +57,12 @@ extension SecurityThreatSeverity on SecurityThreat {
         return 'isDebuggerAttached';
       case SecurityThreat.adbEnabled:
         return 'isAdbEnabled';
-      // case SecurityThreat.tamper:
-      //   return 'isTampered';
-      // case SecurityThreat.hook:
-      //   return 'isHooked';
+      case SecurityThreat.tamper:
+        return 'isTampered';
+      case SecurityThreat.hook:
+        return 'isHooked';
+      case SecurityThreat.accessibility:
+        return 'isAccessibilityAbuse';
     }
   }
 }

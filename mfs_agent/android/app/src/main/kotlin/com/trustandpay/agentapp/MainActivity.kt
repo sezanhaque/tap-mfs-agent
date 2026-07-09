@@ -21,6 +21,10 @@ import com.trustandpay.agentapp.service.SmsConsentService
 import com.trustandpay.agentapp.service.SimStateReceiver
 import com.trustandpay.agentapp.service.SimStateHandler
 import com.trustandpay.agentapp.service.SecurityUtilsService
+import com.trustandpay.agentapp.service.SecureTransportService
+import com.trustandpay.agentapp.service.ScreenGuardService
+import com.trustandpay.agentapp.security.SensitiveScreenGuard
+import android.view.MotionEvent
 
 
 class MainActivity : FlutterFragmentActivity() {
@@ -45,6 +49,12 @@ class MainActivity : FlutterFragmentActivity() {
 
         // Register security utils plugin
         flutterEngine.plugins.add(SecurityUtilsService())
+
+        // Register SSL-pin verify + X-Risk-Signals plugin
+        flutterEngine.plugins.add(SecureTransportService())
+
+        // Register sensitive-screen guard (FLAG_SECURE + overlay defense) plugin
+        flutterEngine.plugins.add(ScreenGuardService())
 
         imageService = ImageService(applicationContext)
 
@@ -131,6 +141,18 @@ class MainActivity : FlutterFragmentActivity() {
         simStateReceiver = SimStateReceiver()
         val intentFilter = IntentFilter("android.intent.action.SIM_STATE_CHANGED")
         registerReceiver(simStateReceiver, intentFilter)
+    }
+
+    /**
+     * Drop touches that arrived through an obscuring window while a sensitive screen
+     * (auth / PIN) is up — tapjacking defense. The activity-level entry point sees every
+     * touch before any child view consumes it. Non-sensitive screens are unaffected.
+     */
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        if (ScreenGuardService.isSensitiveActive && SensitiveScreenGuard.shouldRejectTouch(ev)) {
+            return true
+        }
+        return super.dispatchTouchEvent(ev)
     }
 
     override fun onDestroy() {

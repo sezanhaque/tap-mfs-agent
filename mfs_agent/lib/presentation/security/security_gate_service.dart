@@ -13,7 +13,8 @@ import '../gate/gate_coordinator.dart';
 /// * Evaluates at startup and again on every app resume.
 /// * BLOCKING findings (root, emulator, debug build, debugger, tamper, hook):
 ///   non-dismissible, no path forward.
-/// * RECOVERABLE findings (ADB): user disables it and retries; we re-evaluate.
+/// * RECOVERABLE findings (ADB, blacklisted accessibility service): user
+///   disables it and retries; we re-evaluate.
 ///
 /// @author Sayedul Haque Sarker sezansarker@gmail.com
 class SecurityGateService extends GetxService with WidgetsBindingObserver {
@@ -78,4 +79,8 @@ class SecurityGateService extends GetxService with WidgetsBindingObserver {
 
   /// Opens the device Developer Options (RECOVERABLE / ADB flow).
   Future<void> openDeveloperSettings() => _dataSource.openDeveloperSettings();
+
+  /// Opens the Accessibility settings (RECOVERABLE / accessibility flow).
+  Future<void> openAccessibilitySettings() =>
+      _dataSource.openAccessibilitySettings();
 }

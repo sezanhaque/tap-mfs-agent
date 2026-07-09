@@ -3,7 +3,10 @@ import 'dart:io';
 
 import 'package:agentapp/controller/user_status_controller.dart';
 import 'package:agentapp/presentation/connectivity/connectivity_gate_service.dart';
+import 'package:agentapp/data/api/pinned_io_client.dart';
 import 'package:agentapp/data/model/response/error_response.dart';
+import 'package:agentapp/data/security/certificate_pin_verifier.dart';
+import 'package:agentapp/data/security/risk_signals_client.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
@@ -16,6 +19,41 @@ import 'package:shared_preferences/shared_preferences.dart';
 class ApiClient extends GetConnect implements GetxService {
   final String appBaseUrl;
   final SharedPreferences sharedPreferences;
+
+  /// Level 1 SSL pinning (Android): certificate verdicts via the native pin
+  /// table, and the X-Risk-Signals header from the native RiskSignalStore.
+  final CertificatePinVerifier _pinVerifier = CertificatePinVerifier();
+  final RiskSignalsClient _riskSignals = RiskSignalsClient();
+  GetHttpClient? _pinnedClient;
+
+  /// GetConnect never passes a custom [IClient] to its internal client, so the
+  /// only supported seam for certificate pinning is overriding this getter.
+  /// Android gets the pinned transport; iOS/web keep the stock transport
+  /// (pinning there is a separate track — this must stay a safe no-op).
+  @override
+  GetHttpClient get httpClient {
+    if (kIsWeb || !Platform.isAndroid) return super.httpClient;
+    return _pinnedClient ??= GetHttpClient(
+      userAgent: userAgent,
+      sendUserAgent: sendUserAgent,
+      timeout: timeout,
+      followRedirects: followRedirects,
+      maxRedirects: maxRedirects,
+      maxAuthRetries: maxAuthRetries,
+      allowAutoSignedCert: allowAutoSignedCert,
+      baseUrl: baseUrl,
+      trustedCertificates: trustedCertificates,
+      withCredentials: withCredentials,
+      findProxy: findProxy,
+      customClient: PinnedIoClient(_pinVerifier),
+    );
+  }
+
+  @override
+  void onClose() {
+    _pinnedClient?.close();
+    super.onClose();
+  }
 
   ApiClient({required this.appBaseUrl, required this.sharedPreferences}) {
     baseUrl = appBaseUrl;
@@ -52,6 +90,16 @@ class ApiClient extends GetConnect implements GetxService {
       //   request.headers['Content-Type'] = 'application/json; charset=UTF-8';
       // }
       print("Request header content type: ${request.headers['Content-Type']}");
+      return request;
+    });
+
+    // Soft fraud-risk signals for backend scoring — same header name/format as
+    // the Customer App's OkHttp interceptor (see native RiskSignalStore).
+    httpClient.addRequestModifier<void>((request) async {
+      final riskSignals = await _riskSignals.headerJson();
+      if (riskSignals != null) {
+        request.headers['X-Risk-Signals'] = riskSignals;
+      }
       return request;
     });
 

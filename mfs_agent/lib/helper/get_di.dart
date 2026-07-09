@@ -38,6 +38,7 @@ import 'package:agentapp/data/security/security_data_source.dart';
 import 'package:agentapp/data/security/security_repository_impl.dart';
 import 'package:agentapp/domain/security/evaluate_device_security.dart';
 import 'package:agentapp/presentation/security/security_gate_service.dart';
+import 'package:agentapp/presentation/security/sensitive_screen_service.dart';
 import 'package:agentapp/data/connectivity/reachability_repository_impl.dart';
 import 'package:agentapp/domain/connectivity/check_reachability.dart';
 import 'package:agentapp/presentation/connectivity/connectivity_gate_service.dart';
@@ -166,6 +167,10 @@ Future<Map<String, Map<String, String>>> init() async {
     ),
     permanent: true,
   );
+
+  // Sensitive-screen guard (FLAG_SECURE + overlay defense) — driven off GetX
+  // routing; permanent process-lifetime service.
+  Get.put<SensitiveScreenService>(SensitiveScreenService(), permanent: true);
 
   // No-internet gate (PART B) — permanent process-lifetime service.
   final reachabilityRepo = ReachabilityRepositoryImpl();

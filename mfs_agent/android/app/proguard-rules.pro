@@ -1,5 +1,16 @@
 # Note: This file is not required for flutter_local_notifications v19 and higher
 
+# Remove source file names and lines from the bytecode
+-renamesourcefileattribute SourceFile
+#-keepattributes SourceFile,LineNumberTable
+
+# Flatten the package hierarchy into a single anonymous package
+-repackageclasses ''
+
+# JNI: the native symbol Java_com_trustandpay_agentapp_security_TapCodec_fmt encodes
+# this exact class FQN — renaming/repackaging it would break the pin check in release.
+-keep class com.trustandpay.agentapp.security.TapCodec { *; }
+
 ## Gson rules
 # Gson uses generic type information stored in a class file when working with fields. Proguard
 # removes such information by default, so configure it to keep all of it.
