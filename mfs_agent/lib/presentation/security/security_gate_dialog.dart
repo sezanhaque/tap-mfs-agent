@@ -24,10 +24,10 @@ const Map<SecurityThreat, _ThreatStrings> _threatStrings = {
       _ThreatStrings('security_debugger_title', 'security_debugger_desc'),
   SecurityThreat.adbEnabled:
       _ThreatStrings('security_adb_title', 'security_adb_desc'),
-  // SecurityThreat.tamper:
-  //     _ThreatStrings('security_tamper_title', 'security_tamper_desc'),
-  // SecurityThreat.hook:
-  //     _ThreatStrings('security_hook_title', 'security_hook_desc'),
+  SecurityThreat.tamper:
+      _ThreatStrings('security_tamper_title', 'security_tamper_desc'),
+  SecurityThreat.hook:
+      _ThreatStrings('security_hook_title', 'security_hook_desc'),
 };
 
 /// Full-screen security gate overlay. Hosted by `GateHost` above the Navigator

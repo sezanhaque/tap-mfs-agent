@@ -13,8 +13,8 @@ enum SecurityThreat {
   debugBuild,
   debuggerAttached,
   adbEnabled,
-  // tamper,
-  // hook,
+  tamper,
+  hook,
 }
 
 /// Severity tier that decides how the startup gate reacts.
@@ -43,10 +43,10 @@ extension SecurityThreatSeverity on SecurityThreat {
         return 'isDebuggerAttached';
       case SecurityThreat.adbEnabled:
         return 'isAdbEnabled';
-      // case SecurityThreat.tamper:
-      //   return 'isTampered';
-      // case SecurityThreat.hook:
-      //   return 'isHooked';
+      case SecurityThreat.tamper:
+        return 'isTampered';
+      case SecurityThreat.hook:
+        return 'isHooked';
     }
   }
 }
