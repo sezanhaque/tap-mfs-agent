@@ -4,7 +4,6 @@ import android.app.Activity
 import android.os.Build
 import android.util.Log
 import android.view.MotionEvent
-import android.view.View
 import android.view.WindowManager
 
 /**
@@ -14,16 +13,21 @@ import android.view.WindowManager
  *
  * Verbatim port of the Customer App's `security/overlay/SensitiveScreenGuard.kt` (Timber → Log).
  *
+ * Policy: DETECT + SIGNAL, never block the user's touches. Hard-dropping obscured touches (via
+ * either `filterTouchesWhenObscured` or an activity-level reject) locks out legitimate users who
+ * run a full-screen blue-light / eye-comfort filter, a screen dimmer, or a floating assistive-
+ * touch widget — all of which set the window-obscured flag. So we surface the event to the backend
+ * (which owns risk scoring) and let the touch through, mirroring the soft-signal approach used
+ * across [RiskSignalStore].
+ *
  * Layered, because no single mechanism is sufficient:
- * 1. [applyTouchFiltering] — the framework drops touches delivered through another window
- *    sitting over ours (tapjacking floor). Cheap and works on every API level.
- * 2. [shouldRejectTouch] — finer control, called from the activity's `dispatchTouchEvent` (so it
- *    sees every touch before any child consumes it): reject touches carrying the obscured flags
- *    and record the event as a soft signal. We never escalate a touch to a gate dialog — touch
- *    events are far too jittery to drive a full-screen block.
- * 3. [onScreenForeground]/[onScreenBackground] — API 31+ `setHideOverlayWindows`, which hides
- *    other apps' overlays entirely while a sensitive screen is foregrounded.
- * 4. [applyFlagSecure] — `FLAG_SECURE`. Note: this is anti-screen-capture (blocks
+ * 1. [recordObscuredTouch] — called from the activity's `dispatchTouchEvent` (so it sees every
+ *    touch before any child consumes it): if the touch arrived through an obscuring window, record
+ *    a soft risk signal. It does NOT drop the touch and never escalates to a gate dialog.
+ * 2. [onScreenForeground]/[onScreenBackground] — API 31+ `setHideOverlayWindows`, which hides
+ *    other apps' overlays entirely while a sensitive screen is foregrounded (the one mechanism
+ *    that actually neutralises an overlay without penalising the user's input).
+ * 3. [applyFlagSecure] — `FLAG_SECURE`. Note: this is anti-screen-capture (blocks
  *    screenshots/recording/non-secure displays), NOT an overlay defense; included because
  *    sensitive screens want both.
  *
@@ -31,7 +35,7 @@ import android.view.WindowManager
  * cannot be reliably prevented client-side. We don't pretend otherwise: [onScreenForeground]
  * emits a risk signal so the server-side team owns the compensating control.
  *
- * Stateless by design: every method takes the [Activity]/[View] it needs and stores nothing, so
+ * Stateless by design: every method takes the [Activity] it needs and stores nothing, so
  * a long-lived caller can never leak a Window or Activity through this guard.
  *
  * @author Sayedul Haque Sarker Sezan, email: sezansarker@gmail.com
@@ -45,8 +49,8 @@ object SensitiveScreenGuard {
      *
      * IMPORTANT: FLAG_SECURE is an ANTI-SCREEN-CAPTURE control (no screenshots, no screen
      * recording, content excluded from non-secure displays). It is NOT an overlay/tapjacking
-     * defense — an overlay can still be drawn on top. Touch filtering ([applyTouchFiltering] /
-     * [shouldRejectTouch]) is the overlay defense; this is a separate, complementary control.
+     * defense — an overlay can still be drawn on top. Overlay handling ([recordObscuredTouch] +
+     * [onScreenForeground]) is separate; this is a complementary control.
      */
     fun applyFlagSecure(activity: Activity) {
         try {
@@ -76,36 +80,19 @@ object SensitiveScreenGuard {
     }
 
     /**
-     * Tapjacking floor: tell the framework to drop any touch that passed through an obscuring
-     * window before reaching [rootView]. Cheap, works on all API levels, no signal emitted here
-     * (the framework swallows the event silently). Apply to the sensitive root view.
-     */
-    fun applyTouchFiltering(rootView: View) {
-        try {
-            rootView.filterTouchesWhenObscured = true
-        } catch (e: Exception) {
-            Log.w(TAG, "applyTouchFiltering failed: ${e.javaClass.simpleName}")
-        }
-    }
-
-    /**
-     * Finer-grained overlay touch rejection. Call from the sensitive activity's
-     * `dispatchTouchEvent` (the activity-level entry point sees every touch *before* any child
-     * view consumes it — an `OnTouchListener` on a container would miss touches the children eat).
+     * Overlay touch detection. Call from the sensitive activity's `dispatchTouchEvent` (the
+     * activity-level entry point sees every touch *before* any child view consumes it — an
+     * `OnTouchListener` on a container would miss touches the children eat).
      *
-     * Returns true when the [event] arrived through an obscuring window (and, on API 29+, a
-     * partially obscuring one): the caller should drop it. Also logs and records a soft risk
-     * signal. Returns false for normal touches.
-     *
-     * Decision: an obscured touch is dropped + logged + signalled — it does NOT pop a gate.
-     * A touch is a single, transient event; promoting one to a full-screen block would flicker
-     * and false-positive. The backend weighs [RiskSignalStore.markObscuredTouchSeen] instead.
+     * When the [event] arrived through an obscuring window (and, on API 29+, a partially obscuring
+     * one), record a soft risk signal so the backend can weigh it. The touch is NOT dropped and
+     * never pops a gate: hard-blocking would lock out legitimate users running a blue-light filter,
+     * screen dimmer, or floating assistive-touch app. No-op for normal touches.
      */
-    fun shouldRejectTouch(event: MotionEvent): Boolean {
-        if (!isObscured(event)) return false
-        Log.w(TAG, "Rejected obscured touch over a sensitive screen")
+    fun recordObscuredTouch(event: MotionEvent) {
+        if (!isObscured(event)) return
+        Log.w(TAG, "Obscured touch observed over a sensitive screen (allowed, signalled)")
         RiskSignalStore.markObscuredTouchSeen()
-        return true
     }
 
     private fun isObscured(event: MotionEvent): Boolean {

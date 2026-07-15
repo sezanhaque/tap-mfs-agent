@@ -13,12 +13,12 @@ import io.flutter.plugin.common.MethodChannel
  * ScreenGuardService — Flutter plugin that drives [SensitiveScreenGuard] off GetX routing.
  *
  * Dart calls `setSensitive(true)` when a sensitive route (auth / PIN) is entered and
- * `setSensitive(false)` when it is left. This applies/clears FLAG_SECURE, touch filtering
- * and (API 31+) overlay hiding on the current activity — the Flutter analog of the Customer
- * App wiring the guard from `BaseActivity` / `BasePinFragment`.
+ * `setSensitive(false)` when it is left. This applies/clears FLAG_SECURE and (API 31+) overlay
+ * hiding on the current activity — the Flutter analog of the Customer App wiring the guard from
+ * `BaseActivity` / `BasePinFragment`.
  *
  * [isSensitiveActive] is read by [com.trustandpay.agentapp.MainActivity.dispatchTouchEvent]
- * to reject obscured touches only while a sensitive screen is up.
+ * to record (never drop) obscured touches only while a sensitive screen is up.
  *
  * @author Sayedul Haque Sarker Sezan, email: sezansarker@gmail.com
  */
@@ -72,15 +72,9 @@ class ScreenGuardService : FlutterPlugin, MethodChannel.MethodCallHandler, Activ
         }
         if (active) {
             SensitiveScreenGuard.applyFlagSecure(a)
-            SensitiveScreenGuard.applyTouchFiltering(a.window.decorView)
             SensitiveScreenGuard.onScreenForeground(a)
         } else {
             SensitiveScreenGuard.clearFlagSecure(a)
-            try {
-                a.window.decorView.filterTouchesWhenObscured = false
-            } catch (e: Exception) {
-                Log.w(TAG, "clear touch filtering failed: ${e.javaClass.simpleName}")
-            }
             SensitiveScreenGuard.onScreenBackground(a)
         }
         return true

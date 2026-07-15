@@ -14,11 +14,10 @@ import '../../util/app_constants.dart';
 /// are Android concepts; iOS hardening is a separate track) so the app
 /// compiles and runs there without a channel counterpart.
 ///
-/// Failure policy (no silent swallowing): a [PlatformException] is rethrown on
-/// debug builds so device-specific quirks surface immediately; on release the
-/// native side has already latched the corresponding risk signal
-/// (`detectionErrors` / `a11yScanErrored`), so degrading to the benign default
-/// here never masks the failure from the backend.
+/// Failure policy: a [PlatformException] is rethrown on debug builds so
+/// device-specific quirks surface immediately; on release it degrades to the
+/// benign default (the native detectors are fail-open, treating a throwing check
+/// as "not detected", the same as the Customer App's `SecurityUtils`).
 ///
 /// @author Sayedul Haque Sarker sezansarker@gmail.com
 class SecurityDataSource {

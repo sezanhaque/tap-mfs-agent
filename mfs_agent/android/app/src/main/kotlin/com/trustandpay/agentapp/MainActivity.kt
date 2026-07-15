@@ -144,13 +144,16 @@ class MainActivity : FlutterFragmentActivity() {
     }
 
     /**
-     * Drop touches that arrived through an obscuring window while a sensitive screen
-     * (auth / PIN) is up — tapjacking defense. The activity-level entry point sees every
-     * touch before any child view consumes it. Non-sensitive screens are unaffected.
+     * Record (never drop) touches that arrived through an obscuring window while a sensitive
+     * screen (auth / PIN) is up — a soft tapjacking signal. The activity-level entry point sees
+     * every touch before any child view consumes it. Mirrors the Customer App's
+     * `BaseActivity.dispatchTouchEvent`: DETECT + SIGNAL, never block the user's touch (hard-
+     * dropping would lock out blue-light-filter / dimmer / assistive-touch users). Non-sensitive
+     * screens are unaffected.
      */
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
-        if (ScreenGuardService.isSensitiveActive && SensitiveScreenGuard.shouldRejectTouch(ev)) {
-            return true
+        if (ScreenGuardService.isSensitiveActive) {
+            SensitiveScreenGuard.recordObscuredTouch(ev)
         }
         return super.dispatchTouchEvent(ev)
     }

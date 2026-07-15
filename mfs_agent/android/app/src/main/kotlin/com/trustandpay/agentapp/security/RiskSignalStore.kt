@@ -12,10 +12,8 @@ package com.trustandpay.agentapp.security
  * fetches [asHeaderJson] over the `secure_transport` MethodChannel and attaches it in the
  * `ApiClient` request modifier (the Flutter analog of the Customer App's OkHttp interceptor).
  *
- * Mirrors the Customer App's `security/risk/RiskSignalStore.kt`. The first nine JSON keys are
- * byte-identical and in identical order so the middleware parses both apps the same way; the
- * agent app appends two extra keys (`a11yScanErrored`, `detectionErrors`) mandated by the
- * no-silent-swallow rule — flagged to the backend team.
+ * Mirrors the Customer App's `security/risk/RiskSignalStore.kt` — the nine JSON keys are
+ * byte-identical and in identical order so the middleware parses both apps the same way.
  *
  * All fields are `@Volatile`: written from detection (IO / main / platform) threads and read
  * from the Dart-facing channel handler, so reads must always see the latest value.
@@ -31,9 +29,7 @@ package com.trustandpay.agentapp.security
  *   "sslPinMismatch":     Boolean,    // native SPKI pin check rejected a leaf cert this session
  *   "secLibLoadFailed":   Boolean,    // libtapcodec.so missing/failed to load (tamper indicator)
  *   "installer":          String?,    // installing package id; null = unknown (sideload/clone/restore)
- *   "installerTrusted":   Boolean,    // installer is on SecurityConstants.ALLOWED_INSTALLERS
- *   "a11yScanErrored":    Boolean,    // AGENT-ONLY: accessibility scan threw (≠ genuinely empty)
- *   "detectionErrors":    [String]    // AGENT-ONLY: detector names that threw in release (capped)
+ *   "installerTrusted":   Boolean     // installer is on SecurityConstants.ALLOWED_INSTALLERS
  * }
  * ```
  *
@@ -77,12 +73,6 @@ object RiskSignalStore {
     @Volatile
     private var installerTrusted: Boolean = true
 
-    @Volatile
-    private var a11yScanErrored: Boolean = false
-
-    @Volatile
-    private var detectionErrors: List<String> = emptyList()
-
     /** Update the accessibility picture after each `SecurityUtilsService` scan. */
     fun updateAccessibility(blacklisted: List<String>, unknown: List<String>) {
         a11yBlacklisted = blacklisted.take(MAX_PACKAGES)
@@ -109,8 +99,9 @@ object RiskSignalStore {
     }
 
     /**
-     * Mark that an obscured touch was observed during a sensitive flow. The touch is already
-     * dropped at the framework level (filterTouchesWhenObscured); this only records that an
+     * Mark that an obscured touch was observed during a sensitive flow. Detect-only: the touch is
+     * ALLOWED through (we no longer drop it — hard-blocking would lock out users running a
+     * blue-light filter / screen dimmer / floating assistive-touch app). This only records that an
      * overlay was sitting over a sensitive screen so the backend can weigh it. Latched on.
      */
     fun markObscuredTouchSeen() {
@@ -137,27 +128,6 @@ object RiskSignalStore {
         secLibLoadFailed = true
     }
 
-    /**
-     * Mark that the accessibility scan threw (e.g. a device-specific
-     * [android.view.accessibility.AccessibilityManager] quirk). Distinguishes an errored
-     * scan from a genuinely empty one, so an all-clear header is never a masked failure.
-     * Latched on.
-     */
-    fun markA11yScanErrored() {
-        a11yScanErrored = true
-    }
-
-    /**
-     * Record a detector that threw in release mode (debug builds rethrow instead). Keeps the
-     * no-silent-swallow contract: the backend can tell "check passed" from "check errored".
-     */
-    @Synchronized
-    fun markDetectionErrored(name: String) {
-        if (name !in detectionErrors) {
-            detectionErrors = (detectionErrors + name).take(MAX_PACKAGES)
-        }
-    }
-
     /** Compact JSON for the `X-Risk-Signals` header. Built by hand to avoid a JSON dependency. */
     fun asHeaderJson(): String {
         return buildString {
@@ -173,8 +143,6 @@ object RiskSignalStore {
             if (inst == null) append("\"installer\":null,")
             else append("\"installer\":\"").append(escape(inst)).append("\",")
             append("\"installerTrusted\":").append(installerTrusted)
-            append(",\"a11yScanErrored\":").append(a11yScanErrored)
-            append(",\"detectionErrors\":").append(toJsonArray(detectionErrors))
             append('}')
         }
     }

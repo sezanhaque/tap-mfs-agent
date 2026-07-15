@@ -11,7 +11,6 @@ import android.provider.Settings
 import android.view.accessibility.AccessibilityManager
 import androidx.annotation.RequiresApi
 import com.scottyab.rootbeer.RootBeer
-import com.trustandpay.agentapp.BuildConfig
 import com.trustandpay.agentapp.security.RiskSignalStore
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.embedding.engine.plugins.activity.ActivityAware
@@ -219,12 +218,13 @@ class SecurityUtilsService : FlutterPlugin, MethodChannel.MethodCallHandler, Act
 
     /**
      * Aggregate evaluation: runs every detector and returns a flat flag map in a
-     * single round trip. Each detector is wrapped by [safeCheck]: a failure is
-     * rethrown on debug builds and emitted as a `detectionErrors` risk signal on
-     * release — never silently reported as "all clear".
+     * single round trip. Each detector is wrapped by [safeCheck]: a failed detection
+     * is logged and treated as "not detected" so one throwing check never breaks the
+     * aggregate (mirrors the Customer App's `SecurityUtils.evaluate`).
      *
-     * Also publishes the soft signals (installer source, accessibility scan) into
-     * [RiskSignalStore] so they ride the X-Risk-Signals header.
+     * Also publishes the installer-source soft signal into [RiskSignalStore] so it
+     * rides the X-Risk-Signals header. The accessibility scan is kept dormant to match
+     * the Customer App (see the commented block below).
      *
      * @param context: [Context]
      * @return [Map] of detection flags.
@@ -237,13 +237,20 @@ class SecurityUtilsService : FlutterPlugin, MethodChannel.MethodCallHandler, Act
         "isAdbEnabled" to safeCheck("adb") { isAdbEnabled(context) },
         "isTampered" to safeCheck("tamper") { isTampered(context) },
         "isHooked" to safeCheck("hook") { isHookingDetected(context) },
-        "isAccessibilityAbuse" to safeCheck("accessibility") {
-            val scan = scanAccessibilityServices(context)
-            // Always published (even when clean) — unknown services are a soft
-            // backend signal; ONLY blacklist hits gate (RECOVERABLE).
-            RiskSignalStore.updateAccessibility(scan.blacklisted, scan.unknown)
-            scan.blacklisted.isNotEmpty()
-        },
+        // Accessibility-abuse — GRADED, never a blanket block. Kept dormant to match the
+        // Customer App, where the accessibility block in `SecurityUtils.evaluate()` is
+        // commented out (staged rollout, pending threat intel). The scan, the A11Y_*
+        // tables and the gate's accessibility tile all remain in place but are not
+        // invoked, so `updateAccessibility` is never called (a11y header arrays stay
+        // empty) and no accessibility gate fires. Re-enable by restoring the block below.
+//        "isAccessibilityAbuse" to safeCheck("accessibility") {
+//            val scan = scanAccessibilityServices(context)
+//            // Always published (even when clean) — unknown services are a soft
+//            // backend signal; ONLY blacklist hits gate (RECOVERABLE).
+//            RiskSignalStore.updateAccessibility(scan.blacklisted, scan.unknown)
+//            scan.blacklisted.isNotEmpty()
+//        },
+        "isAccessibilityAbuse" to false,
         "sdkInt" to Build.VERSION.SDK_INT
     ).also {
         safeCheck("installer") {
@@ -257,18 +264,14 @@ class SecurityUtilsService : FlutterPlugin, MethodChannel.MethodCallHandler, Act
     }
 
     /**
-     * Runs a detector defensively — but never silently: on debug builds the
-     * throwable is rethrown (surfaces to Flutter via [launchSafe]); on release it
-     * is logged and latched into the `detectionErrors` risk signal so the backend
-     * can tell "check passed" from "check errored". The detector then reports
-     * false so one failing check never breaks the aggregate.
+     * Runs a single detection defensively. A failed detection attempt is logged (not fatal)
+     * and treated as "not detected" so a throwing check never crashes the app nor blocks a
+     * legitimate user. Mirrors the Customer App's `SecurityUtils.safeCheck`.
      */
     private inline fun safeCheck(name: String, block: () -> Boolean): Boolean = try {
         block()
     } catch (e: Throwable) {
-        if (BuildConfig.DEBUG) throw e
         Log.w(TAG, "detection '$name' failed: ${e.javaClass.simpleName}")
-        RiskSignalStore.markDetectionErrored(name)
         false
     }
 
@@ -542,10 +545,9 @@ class SecurityUtilsService : FlutterPlugin, MethodChannel.MethodCallHandler, Act
      * package id. Mirrors the Customer App's graded policy: allowlist → dropped,
      * blacklist → gates (RECOVERABLE), anything else → soft backend signal.
      *
-     * Unlike the Customer App, a throwing scan (device-specific
-     * [AccessibilityManager] quirks — the Samsung One UI case) is never silently
-     * treated as "all clear": it latches the distinct `a11yScanErrored` risk signal,
-     * rethrows on debug builds, and only then degrades to an empty scan on release.
+     * Defensive: any failure yields an empty scan (treated as "nothing detected") so a
+     * throwing probe never crashes the app nor traps a legitimate user — same as the
+     * Customer App's `scanAccessibilityServices`.
      *
      * @param context: [Context]
      * @return [AccessibilityScan]
@@ -571,8 +573,6 @@ class SecurityUtilsService : FlutterPlugin, MethodChannel.MethodCallHandler, Act
                 }
             )
         } catch (e: Throwable) {
-            RiskSignalStore.markA11yScanErrored()
-            if (BuildConfig.DEBUG) throw e
             Log.w(TAG, "accessibility scan failed: ${e.javaClass.simpleName}")
             AccessibilityScan(emptyList(), emptyList())
         }
