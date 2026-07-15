@@ -98,6 +98,182 @@ static void wipe(uint8_t *buf, size_t len)
     }
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════════
+ * Payload-encryption key offset (consumed by security/PayloadCrypto.kt).
+ *
+ * The 16-byte offset is the static half of the per-request AES-256 key
+ * (key = IV(16) || offset(16)). It is stored here through a three-layer chain so
+ * that neither the raw bytes, their base64, nor their hex ever appear in .rodata:
+ *
+ *   forward (offline, payload_offset_builder.py in the ssl-pinning repo):
+ *     rawOffset(16) -> base64 (24 ASCII) -> hex (48 ASCII) -> XOR K_OFF_MASK(48)
+ *   runtime reversal (below):
+ *     MASKED XOR K_OFF_MASK -> hex-decode -> base64-decode -> rawOffset(16)
+ *
+ * Same honesty note as the pins: this raises the STATIC-analysis bar only. The
+ * decoded bytes cross into the JVM and are recoverable by dynamic instrumentation.
+ *
+ * Two slots: the app talks either to the staging or the production middleware
+ * (APP_MODE switch in Dart's AppConstants); the Kotlin side passes which one.
+ * ═══════════════════════════════════════════════════════════════════════════════ */
+
+#define OFFSET_RAW_LEN 16
+#define OFFSET_B64_LEN 24
+#define OFFSET_HEX_LEN 48
+
+/* Mask for the offset chain — independent of the pin K_MASK. MUST match
+ * K_OFF_MASK in payload_offset_builder.py byte-for-byte. */
+static const uint8_t K_OFF_MASK[OFFSET_HEX_LEN] = {
+    0x8D, 0x2F, 0xB6, 0x41, 0xD3, 0x5A, 0x09, 0xE7,
+    0x74, 0xC8, 0x1B, 0x92, 0x6E, 0x35, 0xF0, 0xAC,
+    0x57, 0x83, 0x2A, 0xDE, 0x40, 0xB1, 0x7C, 0x08,
+    0xC5, 0x99, 0x62, 0x3F, 0xEA, 0x16, 0xD8, 0x71,
+    0x0B, 0xA4, 0x5D, 0xC2, 0x38, 0x8F, 0xE1, 0x66,
+    0x2D, 0x90, 0x4B, 0xF3, 0x17, 0xAE, 0x84, 0x59,
+};
+
+/* TEST / staging middleware offset (masked — bytes generated 2026-07-07). */
+static const uint8_t OFF_MASKED_TEST[OFFSET_HEX_LEN] = {
+    0xB9, 0x4A, 0x81, 0x75, 0xE4, 0x69, 0x3E, 0xDF,
+    0x42, 0xFA, 0x28, 0xA7, 0x59, 0x04, 0xC5, 0x9A,
+    0x61, 0xE6, 0x19, 0xED, 0x74, 0xD7, 0x49, 0x30,
+    0xF2, 0xAD, 0x55, 0x09, 0xD9, 0x22, 0xEA, 0x13,
+    0x3F, 0x92, 0x6A, 0xF4, 0x0D, 0xB7, 0xD2, 0x53,
+    0x18, 0xA5, 0x7D, 0xC4, 0x24, 0xCA, 0xB7, 0x3D,
+};
+
+/* PRODUCTION middleware offset (masked — bytes generated 2026-07-07). */
+static const uint8_t OFF_MASKED_PROD[OFFSET_HEX_LEN] = {
+    0xB8, 0x18, 0x82, 0x70, 0xE4, 0x69, 0x3B, 0x85,
+    0x43, 0xF0, 0x2E, 0xA2, 0x59, 0x0C, 0xC3, 0x9D,
+    0x64, 0xB7, 0x1D, 0xED, 0x76, 0x87, 0x48, 0x69,
+    0xF1, 0xFB, 0x55, 0x08, 0xD9, 0x21, 0xEE, 0x14,
+    0x3C, 0x92, 0x6B, 0xF4, 0x0F, 0xB7, 0xD7, 0x55,
+    0x19, 0xA8, 0x7C, 0xC4, 0x24, 0xCA, 0xB7, 0x3D,
+};
+
+/* One hex nibble -> value, or -1 on a non-hex character. */
+static int hex_nibble(uint8_t c)
+{
+    if (c >= '0' && c <= '9') return c - '0';
+    if (c >= 'a' && c <= 'f') return c - 'a' + 10;
+    if (c >= 'A' && c <= 'F') return c - 'A' + 10;
+    return -1;
+}
+
+/* Decode `len` hex chars into len/2 bytes. Returns 0 on success. */
+static int hex_decode(const uint8_t *hex, size_t len, uint8_t *out)
+{
+    size_t i;
+    for (i = 0; i + 1 < len; i += 2) {
+        int hi = hex_nibble(hex[i]);
+        int lo = hex_nibble(hex[i + 1]);
+        if (hi < 0 || lo < 0) {
+            return -1;
+        }
+        out[i / 2] = (uint8_t) ((hi << 4) | lo);
+    }
+    return 0;
+}
+
+/* One base64 char -> value, '=' -> -2, anything else -> -1. */
+static int b64_value(uint8_t c)
+{
+    if (c >= 'A' && c <= 'Z') return c - 'A';
+    if (c >= 'a' && c <= 'z') return c - 'a' + 26;
+    if (c >= '0' && c <= '9') return c - '0' + 52;
+    if (c == '+') return 62;
+    if (c == '/') return 63;
+    if (c == '=') return -2;
+    return -1;
+}
+
+/*
+ * Minimal standard-alphabet base64 decoder, sized for exactly the 24-char /
+ * 16-byte case used here (out must hold in_len/4*3 bytes). Returns the number
+ * of decoded bytes, or -1 on malformed input.
+ */
+static int b64_decode(const uint8_t *in, size_t in_len, uint8_t *out)
+{
+    size_t i, o = 0;
+    if (in_len == 0 || (in_len & 3u) != 0) {
+        return -1;
+    }
+    for (i = 0; i < in_len; i += 4) {
+        int v0 = b64_value(in[i]);
+        int v1 = b64_value(in[i + 1]);
+        int v2 = b64_value(in[i + 2]);
+        int v3 = b64_value(in[i + 3]);
+
+        if (v0 < 0 || v1 < 0) {
+            return -1;                       /* '=' illegal in the first two slots */
+        }
+        if (v2 == -1 || v3 == -1) {
+            return -1;
+        }
+        if (v2 == -2 && v3 != -2) {
+            return -1;                       /* "=X" is malformed */
+        }
+        if ((v2 == -2 || v3 == -2) && i + 4 != in_len) {
+            return -1;                       /* padding only allowed in last quad */
+        }
+
+        out[o++] = (uint8_t) ((v0 << 2) | (v1 >> 4));
+        if (v2 != -2) {
+            out[o++] = (uint8_t) (((v1 & 0x0F) << 4) | (v2 >> 2));
+        }
+        if (v2 != -2 && v3 != -2) {
+            out[o++] = (uint8_t) (((v2 & 0x03) << 6) | v3);
+        }
+    }
+    return (int) o;
+}
+
+/*
+ * Nondescript on purpose (same policy as fmt — no "key"/"offset"/"crypto" in the
+ * dynamic symbol table). Reverses the obfuscation chain for the slot selected by
+ * `production` and returns the 16 raw offset bytes, or an EMPTY array on any
+ * failure. Kotlin (PayloadCrypto) treats an empty result as "sec lib unavailable"
+ * and refuses to send plaintext.
+ */
+JNIEXPORT jbyteArray JNICALL
+Java_com_trustandpay_agentapp_security_TapCodec_mix(JNIEnv *env, jobject thiz, jboolean production)
+{
+    (void) thiz;
+
+    const uint8_t *masked = production ? OFF_MASKED_PROD : OFF_MASKED_TEST;
+
+    uint8_t hex[OFFSET_HEX_LEN];
+    uint8_t b64[OFFSET_B64_LEN];
+    uint8_t raw[OFFSET_RAW_LEN];
+    size_t i;
+    int ok = 1;
+
+    for (i = 0; i < OFFSET_HEX_LEN; i++) {
+        hex[i] = masked[i] ^ K_OFF_MASK[i];
+    }
+    if (hex_decode(hex, OFFSET_HEX_LEN, b64) != 0) {
+        ok = 0;
+    }
+    if (ok && b64_decode(b64, OFFSET_B64_LEN, raw) != OFFSET_RAW_LEN) {
+        ok = 0;
+    }
+
+    jbyteArray result = (*env)->NewByteArray(env, ok ? OFFSET_RAW_LEN : 0);
+    if (result != NULL && ok) {
+        (*env)->SetByteArrayRegion(env, result, 0, OFFSET_RAW_LEN, (const jbyte *) raw);
+    }
+
+    wipe(hex, sizeof(hex));
+    wipe(b64, sizeof(b64));
+    wipe(raw, sizeof(raw));
+
+    /* result == NULL only if NewByteArray threw OutOfMemoryError; returning NULL
+       propagates the pending exception, which the Kotlin side surfaces as a
+       failure (never plaintext). */
+    return result;
+}
+
 /*
  * Constant-time: reconstruct slot `s` (stored XOR key), test "unconfigured" (plaintext
  * all-zero) and "equals digest" by accumulating over all 32 bytes — no early return,

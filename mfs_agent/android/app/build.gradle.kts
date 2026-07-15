@@ -90,6 +90,10 @@ android {
 
         multiDexEnabled = true
         ndk.debugSymbolLevel = "FULL"
+
+        // For the instrumented PayloadCrypto Known-Answer Tests (androidTest) —
+        // they exercise the real libtapcodec.so offset chain on a device.
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     signingConfigs {
@@ -148,6 +152,12 @@ dependencies {
     
     // Root detection library
     implementation("com.scottyab:rootbeer-lib:0.1.1")
+
+    // Instrumented tests for the payload-encryption crypto (PayloadCryptoTest —
+    // cross-platform Known-Answer Test against the real libtapcodec.so).
+    androidTestImplementation("junit:junit:4.13.2")
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
+    androidTestImplementation("androidx.test:runner:1.7.0")
 }
 
 flutter {

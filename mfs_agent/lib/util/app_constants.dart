@@ -60,6 +60,31 @@ class AppConstants {
       ? "https://api.tapbd.com/privacy-policy-en.html"
       : "https://api.tapbd.com/privacy-policy-bn.html";
 
+  /// Application-layer AES-256-CBC payload encryption
+  /// (data/api/encryption_interceptor.dart — mirrors the Customer App's
+  /// security/net/EncryptionInterceptor).
+  /// Single-line kill switch: flip to false if the server middleware isn't
+  /// decrypting yet (the Flutter analog of the Customer App's
+  /// BuildConfig.ENCRYPTION_ENABLED gradle flag).
+  static const bool ENCRYPTION_ENABLED = true;
+
+  /* Payload-encryption endpoint allowlist (data/api/encryption_interceptor.dart).
+     NON-EMPTY: only these endpoints get encrypted headers + request body and a
+     decrypted response; every other endpoint passes through fully untouched.
+     EMPTY: every endpoint is encrypted/decrypted. Values are the relative API
+     paths (path segment only — no query string); endpoints with {path}
+     placeholders won't match after substitution — list their static prefix or
+     keep them out. Mirrors ApiVariables.API_ENCRYPTION_ALLOWLIST in the
+     Customer App byte-for-byte. */
+  static const Set<String> API_ENCRYPTION_ALLOWLIST = {
+    "get-service-config",
+    "checkUser",
+    "check-device",
+    "device-validate-otp",
+    "login",
+    "check_balance",
+  };
+
   static const String REG_USER_PRESENCE_CHECK_URI =
       "/user_presence?userNumber=";
   static const String REG_USER_PRESENCE_CHECK_URI_V2 = "/checkUser?msisdn=";

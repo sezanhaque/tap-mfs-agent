@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io' as io;
+import 'dart:typed_data';
 
 // GetConnect internals: IClient is not exported from package:get/get.dart, and
 // the send() plumbing below is a trimmed adaptation of get's HttpRequestImpl
@@ -14,8 +15,10 @@ import 'package:get/get_connect/http/src/request/request.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
 
 import '../security/certificate_pin_verifier.dart';
+import 'encryption_interceptor.dart';
 
-/// A `dart:io` [IClient] with Level 1 leaf-SPKI pinning.
+/// A `dart:io` [IClient] with Level 1 leaf-SPKI pinning and transparent
+/// application-layer payload encryption.
 ///
 /// Why this exists: GetConnect's stock `HttpRequestImpl` hardcodes
 /// `badCertificateCallback` and exposes no certificate hook — and dart:io's
@@ -31,6 +34,13 @@ import '../security/certificate_pin_verifier.dart';
 /// the native pin table via [CertificatePinVerifier]. Mismatch destroys the
 /// socket and fails the request. This mirrors the Customer App's
 /// `PinnedTrustManager` delegate-then-pin order.
+///
+/// Payload encryption ([EncryptionInterceptor]): applied inside [send] — the
+/// Flutter analog of the Customer App's OkHttp interceptor placement, AFTER
+/// the ApiClient request modifiers (so it encrypts the final headers + body)
+/// and at the last hop before the wire (so what goes out is ciphertext).
+/// Allowlisted endpoints get the full treatment; everything else passes
+/// through fully untouched. See `encryption_interceptor.dart` for the rules.
 ///
 /// @author Sayedul Haque Sarker sezansarker@gmail.com
 class PinnedIoClient extends IClient {
@@ -62,6 +72,7 @@ class PinnedIoClient extends IClient {
   }
 
   final CertificatePinVerifier _verifier;
+  final EncryptionInterceptor _encryption = EncryptionInterceptor();
   io.HttpClient? _httpClient;
 
   @override
@@ -69,18 +80,47 @@ class PinnedIoClient extends IClient {
     var stream = request.bodyBytes.asBroadcastStream();
     io.HttpClientRequest? ioRequest;
     try {
+      // --- Application-layer payload encryption (allowlisted endpoints) ---
+      // Endpoint not allowlisted → fully untouched: plaintext headers + body,
+      // response passed through with no decrypt attempt.
+      final bool encrypt = _encryption.shouldEncrypt(request.url);
+      Map<String, String> sendHeaders = request.headers;
+      Uint8List? encryptedBody;
+      if (encrypt) {
+        // Encrypt body (methods that carry one; GET/no-body falls through).
+        // A crypto failure throws BEFORE the socket is written — the request
+        // fails through the normal error path; plaintext is never sent.
+        final Uint8List plaintext = await _collectBytes(stream);
+        if (plaintext.isNotEmpty) {
+          encryptedBody = await _encryption.encryptBody(plaintext);
+        }
+        // Encrypt allowlisted header values.
+        sendHeaders = await _encryption.encryptHeaderValues(request.headers);
+        if (encryptedBody != null) {
+          // GetConnect bakes the ORIGINAL body's content-length into the
+          // headers map (get/http.dart); dropping it lets the contentLength
+          // set below (the envelope's true size) reach the wire un-overridden.
+          sendHeaders = Map.of(sendHeaders)
+            ..removeWhere((k, _) => k.toLowerCase() == 'content-length');
+        }
+      }
+
       _httpClient!.connectionTimeout = timeout;
       ioRequest = (await _httpClient!.openUrl(request.method, request.url))
         ..followRedirects = request.followRedirects
         ..persistentConnection = request.persistentConnection
         ..maxRedirects = request.maxRedirects
-        ..contentLength = request.contentLength ?? -1;
-      request.headers.forEach(ioRequest.headers.set);
+        ..contentLength =
+            encryptedBody?.length ?? request.contentLength ?? -1;
+      sendHeaders.forEach(ioRequest.headers.set);
+
+      final Future<dynamic> sendFuture = encryptedBody == null
+          ? stream.pipe(ioRequest)
+          : (ioRequest..add(encryptedBody)).close();
 
       var response = timeout == null
-          ? await stream.pipe(ioRequest) as io.HttpClientResponse
-          : await stream.pipe(ioRequest).timeout(timeout!)
-              as io.HttpClientResponse;
+          ? await sendFuture as io.HttpClientResponse
+          : await sendFuture.timeout(timeout!) as io.HttpClientResponse;
 
       var headers = <String, String>{};
       response.headers.forEach((key, values) {
@@ -93,7 +133,12 @@ class PinnedIoClient extends IClient {
           ?.call(request, T, IOHttpResponse(response: response));
       if (interceptionResponse != null) return interceptionResponse;
 
-      final stringBody = await bodyBytesToString(bodyBytes, headers);
+      final rawStringBody = await bodyBytesToString(bodyBytes, headers);
+
+      // Decrypt response (never throws — a non-envelope body falls back raw).
+      final stringBody = encrypt
+          ? await _encryption.decryptResponseBody(rawStringBody)
+          : rawStringBody;
 
       final body = bodyDecoded<T>(
         request,
@@ -116,6 +161,17 @@ class PinnedIoClient extends IClient {
     } on io.HttpException catch (error) {
       throw GetHttpException(error.message, error.uri);
     }
+  }
+
+  /// Drains [stream] into a single byte buffer (the request body is a
+  /// broadcast stream, consumed exactly once — either here for encryption or
+  /// by the pipe below for plaintext sends).
+  static Future<Uint8List> _collectBytes(Stream<List<int>> stream) async {
+    final builder = BytesBuilder(copy: false);
+    await for (final List<int> chunk in stream) {
+      builder.add(chunk);
+    }
+    return builder.takeBytes();
   }
 
   @override

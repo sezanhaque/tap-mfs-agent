@@ -67,4 +67,17 @@ object TapCodec {
      * `SecurityConstants.EXPECTED_SIGNATURE_SHA256` placeholder-skip convention).
      */
     external fun fmt(data: ByteArray): Boolean
+
+    /**
+     * Returns the de-obfuscated 16-byte payload-encryption key offset for the selected
+     * environment ([production] follows the APP_MODE switch in Dart's AppConstants,
+     * passed over the `secure_transport` channel), or an **empty array** when the
+     * native chain fails — callers must treat empty as "unavailable" and never fall
+     * back to sending plaintext (see [PayloadCrypto]).
+     *
+     * Deliberately nondescript name, same policy as [fmt]: nothing resembling
+     * "key"/"offset"/"crypto" survives into the dynamic symbol table. Never call while
+     * [isLoaded] is false.
+     */
+    external fun mix(production: Boolean): ByteArray
 }

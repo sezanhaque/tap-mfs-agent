@@ -2,6 +2,7 @@ package com.trustandpay.agentapp.service
 
 import android.util.Log
 import com.trustandpay.agentapp.BuildConfig
+import com.trustandpay.agentapp.security.PayloadCrypto
 import com.trustandpay.agentapp.security.RiskSignalStore
 import com.trustandpay.agentapp.security.TapCodec
 import io.flutter.embedding.engine.plugins.FlutterPlugin
@@ -13,8 +14,9 @@ import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 
 /**
- * SecureTransportService — Flutter plugin backing the Level 1 SSL-pin check and the
- * `X-Risk-Signals` header.
+ * SecureTransportService — Flutter plugin backing the Level 1 SSL-pin check, the
+ * `X-Risk-Signals` header, and the application-layer payload encryption
+ * ([PayloadCrypto], consumed by Dart's `EncryptionInterceptor`).
  *
  * Mirrors the Customer App's `PinnedTrustManager`, split across the platform boundary:
  * the platform chain validation (trust anchors, expiry, hostname) happens on the Dart
@@ -66,6 +68,37 @@ class SecureTransportService : FlutterPlugin, MethodChannel.MethodCallHandler, C
             }
 
             "getRiskSignalsHeader" -> result.success(RiskSignalStore.asHeaderJson())
+
+            // Application-layer AES-256-CBC payload encryption (see PayloadCrypto).
+            // A crypto failure (missing native lib, unrecoverable offset) surfaces as a
+            // PlatformException on the Dart side — the request FAILS; plaintext is
+            // never sent. Mirrors the Customer App's EncryptionInterceptor fail-safe.
+            "encryptPayload" -> {
+                val plaintext = call.argument<ByteArray>("plaintext")
+                val production = call.argument<Boolean>("production")
+                if (plaintext == null || production == null) {
+                    result.error("BAD_ARGS", "expected plaintext bytes + production flag", null)
+                    return
+                }
+                launchSafe(result) {
+                    result.success(PayloadCrypto.encrypt(plaintext, production))
+                }
+            }
+
+            // Decrypts a Base64(IV ‖ ciphertext) blob from the server middleware.
+            // Throws on malformed input — the Dart interceptor catches and falls back
+            // to the raw body (never throws downstream).
+            "decryptPayload" -> {
+                val blob = call.argument<String>("blob")
+                val production = call.argument<Boolean>("production")
+                if (blob == null || production == null) {
+                    result.error("BAD_ARGS", "expected blob string + production flag", null)
+                    return
+                }
+                launchSafe(result) {
+                    result.success(PayloadCrypto.decrypt(blob, production))
+                }
+            }
 
             else -> result.notImplemented()
         }
