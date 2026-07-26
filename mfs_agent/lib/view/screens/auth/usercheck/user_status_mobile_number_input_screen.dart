@@ -99,14 +99,14 @@ class UserStatusMobileNumberInputScreenState
                                 ? () {
                                     userStatusController.checkUserStatus().then(
                                       (checkUser) async {
-                                        if (checkUser!.doesUserExist != null &&
-                                            checkUser.doesUserExist != false) {
+                                        if (checkUser?.doesUserExist != null &&
+                                            checkUser?.doesUserExist != false) {
                                           showOperatorSelectorBottomSheet(
                                             userStatusController,
                                             null,
                                           );
                                         } else {
-                                          showCustomSnackBar(checkUser.message);
+                                          showCustomSnackBar(checkUser?.message ?? "something_went_wrong".tr);
                                         }
                                       },
                                     );

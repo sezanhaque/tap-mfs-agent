@@ -20,6 +20,7 @@ enum ServiceType {
   DPDC_POSTPAID_2,
   DPDC_POSTPAID_3,
   DPDC_PREPAID,
+  DPDC_PREPAID_2,
   DPDC_MISCELLANEOUS,
 
   // DPDC Service: End
@@ -104,6 +105,8 @@ enum ServiceType {
   LINK3,
   // Internet Service: End
 
+  UNIVERSAL_PENSION_AUTHORITY_SHORTCODE,
+
   UNKNOWN,
 }
 
@@ -141,6 +144,8 @@ class ReceiptService {
     ServiceType.DPDC_POSTPAID_2: "DPDCPO",
     ServiceType.DPDC_POSTPAID_3: "DPDC Postpaid",
     ServiceType.DPDC_PREPAID: "DPDCPR",
+    ServiceType.DPDC_PREPAID_2: "DPDC Prepaid",
+
     ServiceType.DPDC_MISCELLANEOUS: "DPDCM",
 
     // DPDC Service: End
@@ -223,6 +228,8 @@ class ReceiptService {
     ServiceType.AMBER_IT_Internet: "AMBERIT",
     ServiceType.LINK3: "LINK3",
     // Internet Service: End
+
+    ServiceType.UNIVERSAL_PENSION_AUTHORITY_SHORTCODE: "NPA",
 
     ServiceType.UNKNOWN: "Unknown Service",
   };

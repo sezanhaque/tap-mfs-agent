@@ -8,7 +8,7 @@ import 'package:get/get.dart';
 enum APP_MODE { MOCK, STAGING, PRODUCTION, UAT }
 
 class AppConstants {
-    static const APP_MODE app_mode = APP_MODE.PRODUCTION;
+  static const APP_MODE app_mode = APP_MODE.STAGING;
 
   static const String APP_NAME = 'Trust And Pay Agent';
 
@@ -16,9 +16,9 @@ class AppConstants {
   static const String APP_PACKAGE_NAME = 'com.trustandpay.agentapp';
 
   static String BASE_URL = app_mode == APP_MODE.MOCK
-      ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.1-SNAPSHOT"
+      ? "https://mwstaging.tapbd.com/agent_middleware-0.0.1-SNAPSHOT"
       : app_mode == APP_MODE.STAGING
-      ? "https://mwstaging.tadlbd.com/agent_middleware-0.0.13-TESTING"
+      ? "https://mwstaging.tapbd.com/agent_middleware-0.0.13-TESTING"
       : app_mode == APP_MODE.UAT
       ? "https://api.tapbd.com/agent_middleware-0.0.1-UAT"
       : "https://api.tapbd.com/agent_middleware-0.0.13-RELEASE";
@@ -77,17 +77,16 @@ class AppConstants {
      keep them out. Mirrors ApiVariables.API_ENCRYPTION_ALLOWLIST in the
      Customer App byte-for-byte. */
   static const Set<String> API_ENCRYPTION_ALLOWLIST = {
-    "get-service-config",
-    "checkUser",
-    "check-device",
-    "device-validate-otp",
-    "login",
-    "check_balance",
+    CUSTOMER_CHECK_URI,
+    CHECK_DEVICE,
+    DEVICE_VALIDATE_OTP_URI,
+    LOGIN_URI,
+    BALANCE_CHECK,
   };
 
   static const String REG_USER_PRESENCE_CHECK_URI =
       "/user_presence?userNumber=";
-  static const String REG_USER_PRESENCE_CHECK_URI_V2 = "/checkUser?msisdn=";
+  static const String CUSTOMER_CHECK_URI = "/checkUser";
   static const String CHECK_DEVICE = "/check-device";
   static const String GENERATE_OTP_URI = "/generate-otp";
   static const String VALIDATE_OTP_URI = "/validate-otp";
@@ -104,7 +103,6 @@ class AppConstants {
 
   static const String PIN_UPDATE = '/update_pin';
 
-  static const String CUSTOMER_CHECK_URI = "/checkUser?msisdn=";
   static const String CUSTOMER_REG_CHECK_URI =
       "/GetUserRegistrationStatus?userNumber=";
   static const String CUSTOMER_NID_UPLOAD_URI = '/nidUpload';
@@ -212,7 +210,7 @@ class AppConstants {
 
   static const String FETCH_TOKEN_SERVICE_LIST = "/fetchTokens";
   static const String FETCH_PREPAID_TOKENS = "/api/v1/prepaid-token/fetch";
-  
+
   // _____ Token History Apis: End _____
 
   //bill apis
@@ -307,12 +305,12 @@ class AppConstants {
       countryCode: 'US',
       languageCode: 'en',
     ),
-        LanguageModel(
-            imageUrl: ImageConstants.arabic,
-            languageName: 'বাংলা',
-            countryCode: 'BN',
-            languageCode: 'bn',
-        ),
+    LanguageModel(
+      imageUrl: ImageConstants.arabic,
+      languageName: 'বাংলা',
+      countryCode: 'BN',
+      languageCode: 'bn',
+    ),
   ];
   static List<String> MAPolicyTypes = [
     "Premium",

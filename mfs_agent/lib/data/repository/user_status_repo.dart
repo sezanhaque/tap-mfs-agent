@@ -15,7 +15,7 @@ class UserStatusRepo {
 
   Future<Response> checkUserStatus(String phoneNumber) async {
     return await apiClient.postData(
-      AppConstants.REG_USER_PRESENCE_CHECK_URI_V2 + phoneNumber,
+      AppConstants.CUSTOMER_CHECK_URI,
       {'msisdn': phoneNumber},
       headers: {'deviceId': await DeviceIdentifierService.getId()},
     );
