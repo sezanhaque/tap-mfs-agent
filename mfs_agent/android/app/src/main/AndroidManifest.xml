@@ -34,6 +34,39 @@
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <!-- Bluetooth thermal printer: Start -->
+
+    <!-- Legacy Bluetooth permissions, implicitly granted up to Android 11 (API 30). -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+
+    <!-- Android 12+ (API 31) runtime permission. Only CONNECT is declared because
+         printers are chosen from the already-paired (bonded) device list, so the
+         app never performs a Bluetooth scan and needs no location permission. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    <!-- Required even though the app never scans: print_bluetooth_thermal calls
+         BluetoothAdapter.cancelDiscovery() before opening the socket, and that
+         call needs BLUETOOTH_SCAN on Android 12+. Without it the connect throws
+         SecurityException and every print fails.
+
+         neverForLocation declares that the app does not derive physical location
+         from Bluetooth, which keeps this off the location-permission path. -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="s" />
+
+    <uses-feature
+        android:name="android.hardware.bluetooth"
+        android:required="false" />
+
+    <!-- Bluetooth thermal printer: End -->
+
     <!-- For Sim State permission -->
 
     <!-- Forcefully declaring these permissions should be ignored -->

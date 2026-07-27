@@ -479,5 +479,21 @@
   "min_amount_args": "Minimum amount is %s BDT",
   "max_amount_args": "Maximum amount is %s BDT",
 
+  "print": "Print",
+  "printing": "Printing",
+  "printing_started": "Sent to printer",
+  "select_printer": "Select Printer",
+  "no_paired_printer_found": "No paired printer found",
+  "unknown_device": "Unknown device",
+  "refresh": "Refresh",
+  "open_bluetooth_settings": "Open Bluetooth Settings",
+  "printer_pairing_hint": "Pair your printer in phone Bluetooth settings first, then select it here.",
+  "printer_permission_denied": "Bluetooth permission is required to print",
+  "printer_permission_permanently_denied": "Allow Bluetooth permission from app settings to print",
+  "printer_bluetooth_off": "Please turn on Bluetooth",
+  "printer_connect_failed": "Could not connect to the printer. Make sure it is on and nearby.",
+  "printer_write_failed": "Printing failed. Please check the printer and try again.",
+  "printer_invalid_image": "Could not prepare the receipt for printing",
+
   "version": "Version 2.0.15, Build 15"
 }

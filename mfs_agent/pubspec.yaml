@@ -76,6 +76,10 @@ dependencies:
   package_info_plus: ^9.0.1
   # firebase_installations: ^16.3.6
 
+  # Bluetooth thermal (POS) receipt printing
+  print_bluetooth_thermal: ^1.2.1
+  esc_pos_utils_plus: ^2.0.4
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

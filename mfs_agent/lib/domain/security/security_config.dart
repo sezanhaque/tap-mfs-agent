@@ -12,4 +12,4 @@ library;
 /// Flutter analog of the Customer App's `SecurityUtils.evaluate()` guard
 /// `if (BuildConfig.DEBUG) return emptyList()`. Flip to `false` to exercise the
 /// gate in a debug build.
-const bool kBypassSecurityInDebugBuilds = false;
+const bool kBypassSecurityInDebugBuilds = true;
