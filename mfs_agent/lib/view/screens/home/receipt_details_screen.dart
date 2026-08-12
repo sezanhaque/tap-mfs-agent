@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:agentapp/controller/receipt_details_controller.dart';
 import 'package:agentapp/data/api/api_client.dart';
+import 'package:agentapp/data/api/services/receipt_details_api_service.dart';
 import 'package:agentapp/data/repository/receipt_details_repo.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
@@ -97,6 +98,7 @@ class ReceiptDetailsScreen extends StatelessWidget {
     Get.lazyPut<ReceiptDetailsRepo>(
       () => ReceiptDetailsRepo(
         apiClient: Get.find<ApiClient>(),
+        receiptDetailsApiService: Get.find<ReceiptDetailsApiService>(),
         sharedPreferences: Get.find<SharedPreferences>(),
       ),
     );

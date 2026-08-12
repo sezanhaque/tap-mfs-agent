@@ -91,7 +91,7 @@ class _UbListScreenState extends State<UbListScreen> with UbWidgetMixin {
                     return CustomScrollView(
                       keyboardDismissBehavior:
                           ScrollViewKeyboardDismissBehavior.onDrag,
-                      physics: BouncingScrollPhysics(),
+                      physics: const BouncingScrollPhysics(),
                       slivers: [
                         SliverList(
                           delegate: SliverChildBuilderDelegate((

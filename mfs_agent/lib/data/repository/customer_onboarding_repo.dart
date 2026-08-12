@@ -4,6 +4,10 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:agentapp/data/api/api_client.dart';
+import 'package:agentapp/data/api/encrypted_query_payload.dart';
+import 'package:agentapp/data/api/services/customer_onboarding_api_service.dart';
+import 'package:agentapp/data/model/body/user_registration_status_request_param.dart';
+import 'package:agentapp/data/model/response/user_registration_status_response.dart';
 import 'package:agentapp/models/kyc_registration_request_model.dart';
 import 'package:agentapp/models/nid_info_model.dart';
 import 'package:agentapp/services/device_identifier_service.dart';
@@ -17,18 +21,28 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class CustomerOnboardingRepo {
   final ApiClient apiClient;
+  final CustomerOnboardingApiService customerOnboardingApiService;
   final SharedPreferences sharedPreferences;
 
   CustomerOnboardingRepo({
     required this.apiClient,
+    required this.customerOnboardingApiService,
     required this.sharedPreferences,
   });
 
-  Future<Response> checkUserStatus(String phoneNumber) async {
-    return await apiClient.getData(
-      "${AppConstants.CUSTOMER_REG_CHECK_URI}$phoneNumber",
-      headers: {},
-    );
+  /// Customer registration-status lookup. Params travel as a typed
+  /// [UserRegistrationStatusRequestParam] in `@Extras()`, so
+  /// `PayloadEncryptionInterceptor` can encrypt them into a single `?data=`
+  /// param on allowlisted endpoints.
+  ///
+  /// Throws [DioException] on a non-2xx / transport failure.
+  Future<UserRegistrationStatusResponse> checkUserStatus(
+    String phoneNumber,
+  ) async {
+    return await customerOnboardingApiService.getUserRegistrationStatus({
+      kEncryptedQueryExtra:
+          UserRegistrationStatusRequestParam(userNumber: phoneNumber),
+    });
   }
 
   Future<Response> generateOtp(String deviceType, String phoneNumber) async {

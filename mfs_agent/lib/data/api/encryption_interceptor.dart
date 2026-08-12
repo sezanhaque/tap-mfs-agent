@@ -4,19 +4,20 @@ import 'package:flutter/foundation.dart';
 
 import '../../util/app_constants.dart';
 import '../security/payload_crypto.dart';
+import 'encrypted_query_payload.dart';
 
 /// Transparent application-layer encryption for API calls.
 ///
 /// The Flutter analog of the Customer App's `security/net/EncryptionInterceptor`
-/// (OkHttp), applied inside `PinnedIoClient.send()` — the last hop before the
-/// wire, so it sees the final headers (auth, msisdn, deviceId, X-Risk-Signals
-/// are all attached by the `ApiClient` request modifiers, which run earlier).
+/// (OkHttp). This class holds the transport-agnostic crypto rules; the Dio
+/// plumbing lives in `interceptors/payload_encryption_interceptor.dart`, which
+/// runs after the auth-header interceptor (so it sees the final headers: auth,
+/// msisdn, deviceId, X-Risk-Signals) and before the request reaches the adapter.
 ///
 /// Outbound: the original JSON request body is encrypted by [PayloadCrypto]
 /// and wrapped as `{"data":"<encrypted>"}`. Inbound: a `{"data":"<encrypted>"}`
-/// envelope is decrypted back to the original JSON before GetConnect's body
-/// decoder sees it — repositories, controllers and response models are
-/// untouched.
+/// envelope is decrypted back to the original JSON before it is decoded —
+/// repositories, controllers and response models are untouched.
 ///
 /// Endpoint allowlist ([AppConstants.API_ENCRYPTION_ALLOWLIST]):
 ///  - NON-EMPTY → only requests whose URL path ends with a listed endpoint get
@@ -30,7 +31,9 @@ import '../security/payload_crypto.dart';
 /// Rules (all mirrored from the Customer App):
 ///  - GET / no-body requests fall through untouched (body encryption only
 ///    applies when a body exists); header encryption still applies on
-///    allowlisted endpoints.
+///    allowlisted endpoints. An allowlisted GET carrying an
+///    [EncryptedQueryPayload] additionally has its query params encrypted into a
+///    single `?data=` param — see [encryptQueryBlob].
 ///  - Header encryption is ON by default for the app's regular headers except
 ///    `Accept-Language` and `Content-Type`, which the server framework reads
 ///    before the decrypting middleware.
@@ -82,6 +85,33 @@ class EncryptionInterceptor {
   Future<Uint8List> encryptBody(Uint8List plaintext) async {
     final String encrypted = await _crypto.encrypt(plaintext);
     return Uint8List.fromList(utf8.encode(jsonEncode({'data': encrypted})));
+  }
+
+  /// Encrypts an about-to-be-sent request body that is still a Dart object
+  /// (Dio hands us `options.data` before its transformer serializes it) and
+  /// returns the `{"data":"<encrypted>"}` envelope as a map for Dio to encode.
+  ///
+  /// [data] is JSON-encoded first so the ciphertext covers exactly the bytes the
+  /// server would otherwise have received. Throws when the crypto layer is
+  /// unavailable — the request must fail; plaintext is never sent.
+  Future<Map<String, String>> encryptBodyEnvelope(Object? data) async {
+    final String plaintext = data is String ? data : jsonEncode(data);
+    return {
+      'data': await _crypto.encrypt(Uint8List.fromList(utf8.encode(plaintext))),
+    };
+  }
+
+  /// Serializes [payload] and returns the ciphertext for a GET's single `data`
+  /// query param. Mirrors the Customer App's `EncryptionInterceptor` GET branch:
+  /// same [PayloadCrypto] path as the body, so the middleware decrypts both the
+  /// same way.
+  ///
+  /// The JSON is built from the LIVE typed model, so real JSON types reach the
+  /// server (a `bool` stays `true`, not `"true"`). Throws on crypto failure —
+  /// fail-closed; plaintext params are never sent.
+  Future<String> encryptQueryBlob(EncryptedQueryPayload payload) async {
+    final String json = jsonEncode(payload.toJson());
+    return _crypto.encrypt(Uint8List.fromList(utf8.encode(json)));
   }
 
   /// Returns [headers] with every allowlisted header value replaced by its

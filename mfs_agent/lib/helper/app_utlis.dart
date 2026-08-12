@@ -1,5 +1,6 @@
 // ignore_for_file: non_constant_identifier_names
 
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:agentapp/data/model/response/bpdb_prepaid_receipt_model.dart';
@@ -65,6 +66,7 @@ Future<void> generateReceiptPdf(pw.Widget content, Map statementDetails) async {
       (await rootBundle.load(ImageConstants.DPDC_LOGO)).buffer.asUint8List(),
     );
   }
+
   /// Else get the logo url from response
   else {
     Uint8List bytes = (await NetworkAssetBundle(
@@ -79,121 +81,126 @@ Future<void> generateReceiptPdf(pw.Widget content, Map statementDetails) async {
       pageFormat: PdfPageFormat(1800, 2800),
       build: (pw.Context context) {
         return pw.LayoutBuilder(
-          builder: (lcontext, pw.BoxConstraints? lconstraints) => pw.Container(
-            child: pw.Stack(
-              children: [
-                pw.Container(
-                  child: pw.Column(
-                    mainAxisAlignment: pw.MainAxisAlignment.start,
-                    crossAxisAlignment: pw.CrossAxisAlignment.start,
-                    children: [
-                      pw.Container(
-                        alignment: pw.Alignment.center,
-                        height: 400,
-                        padding: pw.EdgeInsets.only(
-                          top: 20,
-                          left: 60,
-                          bottom: 20,
-                          right: 60,
-                        ),
-                        color: PdfColor.fromInt(REBPrepaidReceiptHeaderColor),
-                        child: pw.Row(
-                          children: [
-                            pw.Expanded(
-                              flex: 40,
-                              child: pw.Container(
-                                alignment: pw.Alignment.center,
-                                // color: PdfColors.red,
-                                child: pw.Row(
-                                  children: [
-                                    /// TAP Logo
-                                    pw.Image(
-                                      tapLogo,
-                                      alignment: pw.Alignment.center,
-                                      width: lconstraints!.maxWidth * .12,
-                                      fit: pw.BoxFit.fitWidth,
-                                    ),
-
-                                    /// Green bar
-                                    pw.Padding(
-                                      padding: pw.EdgeInsets.only(
-                                        left: 80,
-                                        top: 50,
-                                        bottom: 50,
-                                        right: 80,
-                                      ),
-                                      child: pw.Container(
-                                        width: 5,
-                                        color: PdfColor.fromInt(
-                                          REBPrepaidReceiptHeaderTextColor,
-                                        ),
-                                      ),
-                                    ),
-
-                                    /// REB Logo
-                                    pw.Image(
-                                      logo,
-                                      alignment: pw.Alignment.center,
-                                      width: lconstraints.maxWidth * .10,
-                                      height: lconstraints.maxHeight * .08,
-                                      fit: pw.BoxFit.fill,
-                                    ),
-                                  ],
-                                ),
-                              ),
+          builder: (lcontext, pw.BoxConstraints? lconstraints) =>
+              pw.Container(
+                child: pw.Stack(
+                  children: [
+                    pw.Container(
+                      child: pw.Column(
+                        mainAxisAlignment: pw.MainAxisAlignment.start,
+                        crossAxisAlignment: pw.CrossAxisAlignment.start,
+                        children: [
+                          pw.Container(
+                            alignment: pw.Alignment.center,
+                            height: 400,
+                            padding: pw.EdgeInsets.only(
+                              top: 20,
+                              left: 60,
+                              bottom: 20,
+                              right: 60,
                             ),
-                            pw.Expanded(
-                              flex: 60,
-                              child: pw.Container(
-                                alignment: pw.Alignment.center,
-                                // color: PdfColors.blue,
-                                child: pw.Row(
-                                  mainAxisAlignment: pw.MainAxisAlignment.end,
-                                  crossAxisAlignment: pw.CrossAxisAlignment.end,
-                                  children: [
-                                    pw.Text(
-                                      "Money Receipt",
-                                      textAlign: pw.TextAlign.right,
-                                      style: pw.TextStyle(
-                                        fontSize: 100,
-                                        color: PdfColor.fromInt(
-                                          REBPrepaidReceiptHeaderTextColor,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      pw.Container(
-                        height: 15,
-                        color: PdfColor.fromInt(PrimaryColor.toARGB32()),
-                      ),
-                      pw.Expanded(
-                        child: pw.Container(
-                          padding: pw.EdgeInsets.all(57),
-                          child: content,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                            color: PdfColor.fromInt(
+                                REBPrepaidReceiptHeaderColor),
+                            child: pw.Row(
+                              children: [
+                                pw.Expanded(
+                                  flex: 40,
+                                  child: pw.Container(
+                                    alignment: pw.Alignment.center,
+                                    // color: PdfColors.red,
+                                    child: pw.Row(
+                                      children: [
 
-                /// Footer Image
-                pw.Positioned.fill(
-                  child: pw.Image(
-                    footerImage,
-                    alignment: pw.Alignment(-1, -1),
-                    width: lconstraints.maxWidth * .50,
-                    fit: pw.BoxFit.fitWidth,
-                  ),
+                                        /// TAP Logo
+                                        pw.Image(
+                                          tapLogo,
+                                          alignment: pw.Alignment.center,
+                                          width: lconstraints!.maxWidth * .12,
+                                          fit: pw.BoxFit.fitWidth,
+                                        ),
+
+                                        /// Green bar
+                                        pw.Padding(
+                                          padding: pw.EdgeInsets.only(
+                                            left: 80,
+                                            top: 50,
+                                            bottom: 50,
+                                            right: 80,
+                                          ),
+                                          child: pw.Container(
+                                            width: 5,
+                                            color: PdfColor.fromInt(
+                                              REBPrepaidReceiptHeaderTextColor,
+                                            ),
+                                          ),
+                                        ),
+
+                                        /// REB Logo
+                                        pw.Image(
+                                          logo,
+                                          alignment: pw.Alignment.center,
+                                          width: lconstraints.maxWidth * .10,
+                                          height: lconstraints.maxHeight * .08,
+                                          fit: pw.BoxFit.fill,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                pw.Expanded(
+                                  flex: 60,
+                                  child: pw.Container(
+                                    alignment: pw.Alignment.center,
+                                    // color: PdfColors.blue,
+                                    child: pw.Row(
+                                      mainAxisAlignment: pw.MainAxisAlignment
+                                          .end,
+                                      crossAxisAlignment: pw.CrossAxisAlignment
+                                          .end,
+                                      children: [
+                                        pw.Text(
+                                          "Money Receipt",
+                                          textAlign: pw.TextAlign.right,
+                                          style: pw.TextStyle(
+                                            fontSize: 100,
+                                            color: PdfColor.fromInt(
+                                              REBPrepaidReceiptHeaderTextColor,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          pw.Container(
+                            height: 15,
+                            color: PdfColor.fromInt(PrimaryColor.toARGB32()),
+                          ),
+                          pw.Expanded(
+                            child: pw.Container(
+                              padding: pw.EdgeInsets.all(57),
+                              child: content,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    /// Footer Image
+                    pw.Positioned.fill(
+                      child: pw.Image(
+                        footerImage,
+                        alignment: pw.Alignment(-1, -1),
+                        width: lconstraints.maxWidth * .50,
+                        fit: pw.BoxFit.fitWidth,
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ),
+              ),
         ); // Center
       },
     ),
@@ -221,6 +228,7 @@ pw.Widget REBPrepaidReceiptPDF(REBPrepaidReceiptModel model) {
       mainAxisAlignment: pw.MainAxisAlignment.start,
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
+
         /// Billing Information
         pw.Column(
           children: [
@@ -265,6 +273,7 @@ pw.Widget REBPrepaidReceiptPDF(REBPrepaidReceiptModel model) {
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               crossAxisAlignment: pw.CrossAxisAlignment.center,
               children: [
+
                 /// Details
                 pw.Expanded(
                   flex: 50,
@@ -413,6 +422,7 @@ pw.Widget REBPrepaidReceiptPDF(REBPrepaidReceiptModel model) {
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               crossAxisAlignment: pw.CrossAxisAlignment.center,
               children: [
+
                 /// Details
                 pw.Expanded(
                   flex: 50,
@@ -542,6 +552,7 @@ pw.Widget REBPostpaidReceiptPDF(REBPostpaidReceiptModel model) {
       mainAxisAlignment: pw.MainAxisAlignment.start,
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
+
         /// Billing Information
         pw.Column(
           children: [
@@ -586,6 +597,7 @@ pw.Widget REBPostpaidReceiptPDF(REBPostpaidReceiptModel model) {
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               crossAxisAlignment: pw.CrossAxisAlignment.center,
               children: [
+
                 /// Details
                 pw.Expanded(
                   flex: 50,
@@ -768,6 +780,7 @@ pw.Widget REBPostpaidReceiptPDF(REBPostpaidReceiptModel model) {
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               crossAxisAlignment: pw.CrossAxisAlignment.center,
               children: [
+
                 /// Details
                 pw.Expanded(
                   flex: 50,
@@ -915,6 +928,7 @@ pw.Widget StatementReceiptPDF(StatementReceiptDataModel model) {
       mainAxisAlignment: pw.MainAxisAlignment.start,
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
+
         /// Billing Information
         pw.Column(
           children: [
@@ -959,6 +973,7 @@ pw.Widget StatementReceiptPDF(StatementReceiptDataModel model) {
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               crossAxisAlignment: pw.CrossAxisAlignment.center,
               children: [
+
                 /// Details
                 pw.Expanded(
                   flex: 50,
@@ -969,7 +984,7 @@ pw.Widget StatementReceiptPDF(StatementReceiptDataModel model) {
                       crossAxisAlignment: pw.CrossAxisAlignment.start,
                       children: [
                         for (var iterate
-                            in model.billingInformation["billDetails"]) ...[
+                        in model.billingInformation["billDetails"]) ...[
                           pw.Text(
                             iterate['label'],
                             style: pw.TextStyle(
@@ -995,7 +1010,7 @@ pw.Widget StatementReceiptPDF(StatementReceiptDataModel model) {
                       crossAxisAlignment: pw.CrossAxisAlignment.start,
                       children: [
                         for (var iterate
-                            in model.billingInformation["billDetails"]) ...[
+                        in model.billingInformation["billDetails"]) ...[
                           pw.Text(
                             iterate['value'] == "" ? "-" : iterate['value'],
                             style: pw.TextStyle(
@@ -1059,6 +1074,7 @@ pw.Widget StatementReceiptPDF(StatementReceiptDataModel model) {
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               crossAxisAlignment: pw.CrossAxisAlignment.center,
               children: [
+
                 /// Details
                 pw.Expanded(
                   flex: 50,
@@ -1128,6 +1144,7 @@ pw.Widget DPDCPostpaidReceiptPDF(DPDCPostPaidReceiptModel model) {
       mainAxisAlignment: pw.MainAxisAlignment.start,
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
+
         /// Billing Information
         pw.Column(
           children: [
@@ -1172,6 +1189,7 @@ pw.Widget DPDCPostpaidReceiptPDF(DPDCPostPaidReceiptModel model) {
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               crossAxisAlignment: pw.CrossAxisAlignment.center,
               children: [
+
                 /// Details
                 pw.Expanded(
                   flex: 50,
@@ -1372,6 +1390,7 @@ pw.Widget DPDCPostpaidReceiptPDF(DPDCPostPaidReceiptModel model) {
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               crossAxisAlignment: pw.CrossAxisAlignment.center,
               children: [
+
                 /// Details
                 pw.Expanded(
                   flex: 50,
@@ -1519,6 +1538,7 @@ pw.Widget DPDCPrepaidReceiptPDF(DPDCPrePaidReceiptModel model) {
       mainAxisAlignment: pw.MainAxisAlignment.start,
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
+
         /// Billing Information
         pw.Column(
           children: [
@@ -1563,6 +1583,7 @@ pw.Widget DPDCPrepaidReceiptPDF(DPDCPrePaidReceiptModel model) {
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               crossAxisAlignment: pw.CrossAxisAlignment.center,
               children: [
+
                 /// Details
                 pw.Expanded(
                   flex: 50,
@@ -1727,6 +1748,7 @@ pw.Widget DPDCPrepaidReceiptPDF(DPDCPrePaidReceiptModel model) {
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               crossAxisAlignment: pw.CrossAxisAlignment.center,
               children: [
+
                 /// Details
                 pw.Expanded(
                   flex: 50,
@@ -1921,6 +1943,7 @@ pw.Widget DPDCPrepaidReceiptPDF(DPDCPrePaidReceiptModel model) {
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               crossAxisAlignment: pw.CrossAxisAlignment.center,
               children: [
+
                 /// Details
                 pw.Expanded(
                   flex: 50,
@@ -2088,6 +2111,7 @@ pw.Widget BPDBPRReceiptPDF(BPDBPRReceiptModel model) {
       mainAxisAlignment: pw.MainAxisAlignment.start,
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
+
         /// Billing Information
         pw.Column(
           children: [
@@ -2132,6 +2156,7 @@ pw.Widget BPDBPRReceiptPDF(BPDBPRReceiptModel model) {
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               crossAxisAlignment: pw.CrossAxisAlignment.center,
               children: [
+
                 /// Details
                 pw.Expanded(
                   flex: 50,
@@ -2278,6 +2303,7 @@ pw.Widget BPDBPRReceiptPDF(BPDBPRReceiptModel model) {
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               crossAxisAlignment: pw.CrossAxisAlignment.center,
               children: [
+
                 /// Details
                 pw.Expanded(
                   flex: 50,
@@ -2472,6 +2498,7 @@ pw.Widget BPDBPRReceiptPDF(BPDBPRReceiptModel model) {
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               crossAxisAlignment: pw.CrossAxisAlignment.center,
               children: [
+
                 /// Details
                 pw.Expanded(
                   flex: 50,
@@ -2678,7 +2705,7 @@ Future<DeviceInfo> getDeviceInfo() async {
   final deviceInfoPlugin = DeviceInfoPlugin();
 
   deviceInfo.appVersionName =
-      "${packageInfo.version}, Build ${packageInfo.buildNumber}";
+  "${packageInfo.version}, Build ${packageInfo.buildNumber}";
   deviceInfo.deviceId = await DeviceIdentifierService.getId();
   deviceInfo.rootDevice = (await SecurityUtils.isRooted()) ? 1 : 0;
   deviceInfo.firebaseDeviceToken = await FirebaseMessaging.instance.getToken();
@@ -2689,11 +2716,12 @@ Future<DeviceInfo> getDeviceInfo() async {
     deviceInfo.deviceInfoSignature = androidInfo.fingerprint;
     deviceInfo.osFirmWireBuild = androidInfo.display;
     deviceInfo.osVersion =
-        '${androidInfo.version.release} (Sdk ${androidInfo.version.sdkInt})';
+    '${androidInfo.version.release} (Sdk ${androidInfo.version.sdkInt})';
     deviceInfo.osName = 'android';
 
     deviceInfo.manufacturer = androidInfo.manufacturer;
-    deviceInfo.modelName = '${androidInfo.brand} ${androidInfo.name} ${androidInfo.model}';
+    deviceInfo.modelName =
+    '${androidInfo.brand} ${androidInfo.name} ${androidInfo.model}';
   } else if (Platform.isIOS) {
     final iosInfo = await deviceInfoPlugin.iosInfo;
 
@@ -2712,7 +2740,8 @@ Future<DeviceInfo> getDeviceInfo() async {
 void getCameraDisclosure({Function? onAccept, Function? onDecline}) {
   Get.dialog(
     PopScope(
-      onPopInvokedWithResult: (didPop, result) => () async {
+      onPopInvokedWithResult: (didPop, result) =>
+          () async {
         if (didPop) {
           return;
         }
@@ -2762,9 +2791,10 @@ void getCameraDisclosure({Function? onAccept, Function? onDecline}) {
 }
 
 /// Launch URL
-void launchURL({required Uri url}) async => await canLaunchUrl(url)
-    ? await launchUrl(url)
-    : throw 'Could not launch $url';
+void launchURL({required Uri url}) async =>
+    await canLaunchUrl(url)
+        ? await launchUrl(url)
+        : throw 'Could not launch $url';
 
 class MyCheckBox extends StatefulWidget {
   MyCheckBox({super.key, this.listTileCheckBox, this.onAccept, this.onDecline});
@@ -2825,7 +2855,7 @@ class _MyCheckBoxState extends State<MyCheckBox> {
                     EdgeInsets.symmetric(vertical: 8, horizontal: 8),
                   ),
                   backgroundColor: WidgetStateColor.resolveWith(
-                    (states) => RadiusColor,
+                        (states) => RadiusColor,
                   ),
                   shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                     RoundedRectangleBorder(borderRadius: BorderRadiusSmall),
@@ -2840,15 +2870,15 @@ class _MyCheckBoxState extends State<MyCheckBox> {
               ElevatedButton(
                 onPressed: widget.listTileCheckBox!
                     ? () {
-                        widget.onAccept!();
-                      }
+                  widget.onAccept!();
+                }
                     : null,
                 style: ButtonStyle(
                   padding: WidgetStateProperty.all(
                     EdgeInsets.symmetric(vertical: 8, horizontal: 8),
                   ),
                   backgroundColor: WidgetStateColor.resolveWith(
-                    (states) => PrimaryColor,
+                        (states) => PrimaryColor,
                   ),
                   shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                     RoundedRectangleBorder(borderRadius: BorderRadiusSmall),
@@ -2871,16 +2901,22 @@ class _MyCheckBoxState extends State<MyCheckBox> {
 ///
 /// It will check if the response body has a
 /// key value or it will return default error message.
-String getResponseMessage(
-  Response response, {
+String getResponseMessage(Response response, {
   List<String> keys = const ['message', 'responseMessage', 'error'],
 }) {
   String message = 'something_went_wrong'.tr;
+  Map<String, dynamic> body = {};
 
   if (response.body != null) {
+    if (response.body is String) {
+      body = jsonDecode(response.body);
+    } else {
+      body = response.body;
+    }
+
     for (var key in keys) {
-      if (response.body[key] != null && response.body[key] != "") {
-        message = response.body[key];
+      if (body[key] != null && body[key] != "") {
+        message = body[key];
       }
     }
   }
@@ -2897,8 +2933,7 @@ String getResponseMessage(
 ///     "responseMessage": "Internal processing error, Unable to process at this moment. Please try after sometime."
 ///   }
 /// }
-String getResponseMessageFrom3rdParty(
-  Response response, {
+String getResponseMessageFrom3rdParty(Response response, {
   List<String> keys = const ['message', 'error'],
 }) {
   String message = 'something_went_wrong'.tr;
@@ -2991,7 +3026,10 @@ String nameRegexPattern = r'^[a-zA-Z .]+$';
 String enumToString<T>({required T value}) {
   String result = value.toString();
   if (result.isNotEmpty) {
-    return value.toString().split('.').last;
+    return value
+        .toString()
+        .split('.')
+        .last;
   } else {
     return '';
   }

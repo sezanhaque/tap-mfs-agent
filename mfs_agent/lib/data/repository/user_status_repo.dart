@@ -16,7 +16,7 @@ class UserStatusRepo {
   Future<Response> checkUserStatus(String phoneNumber) async {
     return await apiClient.postData(
       AppConstants.CUSTOMER_CHECK_URI,
-      {'msisdn': phoneNumber},
+      {'msisdn': phoneNumber, "osType": "android"},
       headers: {'deviceId': await DeviceIdentifierService.getId()},
     );
   }
@@ -39,7 +39,7 @@ class UserStatusRepo {
       "otp": otp,
       "otpReferenceId": otpReferenceId,
       "deviceId": await DeviceIdentifierService.getId(),
-      "walletNumber": "88$phoneNumber",
+      "walletNumber": phoneNumber, // "88$phoneNumber",
       "serviceName": serviceName,
     });
   }

@@ -4,6 +4,7 @@ import 'package:agentapp/controller/about_controller.dart';
 import 'package:agentapp/controller/add_money_otp_controller.dart';
 import 'package:agentapp/controller/auth_controller.dart';
 import 'package:agentapp/controller/customer_onboarding_controller.dart';
+import 'package:agentapp/controller/fund_transfer_controller.dart';
 import 'package:agentapp/controller/home_controller.dart';
 import 'package:agentapp/controller/localization_controller.dart';
 import 'package:agentapp/controller/notification_controller.dart';
@@ -21,6 +22,7 @@ import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/data/model/response/language_model.dart';
 import 'package:agentapp/data/repository/auth_repo.dart';
 import 'package:agentapp/data/repository/customer_onboarding_repo.dart';
+import 'package:agentapp/data/repository/fund_transfer_repo.dart';
 import 'package:agentapp/data/repository/home_repo.dart';
 import 'package:agentapp/data/repository/language_repo.dart';
 import 'package:agentapp/data/repository/menu_repo.dart';
@@ -42,6 +44,10 @@ import 'package:agentapp/presentation/security/sensitive_screen_service.dart';
 import 'package:agentapp/data/connectivity/reachability_repository_impl.dart';
 import 'package:agentapp/domain/connectivity/check_reachability.dart';
 import 'package:agentapp/presentation/connectivity/connectivity_gate_service.dart';
+import 'package:agentapp/data/api/services/customer_onboarding_api_service.dart';
+import 'package:agentapp/data/api/services/receipt_details_api_service.dart';
+import 'package:agentapp/data/api/services/sign_in_api_service.dart';
+import 'package:agentapp/data/api/services/trns_api_service.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -58,6 +64,35 @@ Future<Map<String, Map<String, String>>> init() async {
     ),
   );
 
+  // Retrofit services — they share the ApiClient's Dio, so they inherit the same
+  // interceptor chain (auth headers, payload encryption, session handling,
+  // pinning). Params for these GETs travel as a typed EncryptedQueryPayload in
+  // @Extras(); see data/api/services/.
+  Get.lazyPut(
+    () => SignInApiService(
+      Get.find<ApiClient>().dioClient,
+      baseUrl: AppConstants.BASE_URL,
+    ),
+  );
+  Get.lazyPut(
+    () => CustomerOnboardingApiService(
+      Get.find<ApiClient>().dioClient,
+      baseUrl: AppConstants.BASE_URL,
+    ),
+  );
+  Get.lazyPut(
+    () => TrnsApiService(
+      Get.find<ApiClient>().dioClient,
+      baseUrl: AppConstants.BASE_URL,
+    ),
+  );
+  Get.lazyPut(
+    () => ReceiptDetailsApiService(
+      Get.find<ApiClient>().dioClient,
+      baseUrl: AppConstants.BASE_URL,
+    ),
+  );
+
   // Repository
   Get.lazyPut(
     () => SplashRepo(sharedPreferences: Get.find(), apiClient: Get.find()),
@@ -66,7 +101,11 @@ Future<Map<String, Map<String, String>>> init() async {
     () => UserStatusRepo(sharedPreferences: Get.find(), apiClient: Get.find()),
   );
   Get.lazyPut(
-    () => SignInRepo(sharedPreferences: Get.find(), apiClient: Get.find()),
+    () => SignInRepo(
+      sharedPreferences: Get.find(),
+      apiClient: Get.find(),
+      signInApiService: Get.find(),
+    ),
   );
   Get.lazyPut(
     () =>
@@ -88,7 +127,11 @@ Future<Map<String, Map<String, String>>> init() async {
     () => OrderRepo(apiClient: Get.find(), sharedPreferences: Get.find()),
   );
   Get.lazyPut(
-    () => TrnsRepo(sharedPreferences: Get.find(), apiClient: Get.find()),
+    () => TrnsRepo(
+      sharedPreferences: Get.find(),
+      apiClient: Get.find(),
+      trnsApiService: Get.find(),
+    ),
   );
   Get.lazyPut(
     () => StatementRepo(sharedPreferences: Get.find(), apiClient: Get.find()),
@@ -101,6 +144,7 @@ Future<Map<String, Map<String, String>>> init() async {
     () => CustomerOnboardingRepo(
       sharedPreferences: Get.find(),
       apiClient: Get.find(),
+      customerOnboardingApiService: Get.find(),
     ),
   );
 
@@ -150,6 +194,9 @@ Future<Map<String, Map<String, String>>> init() async {
       sharedPreferences: Get.find(),
     ),
   );
+
+  Get.lazyPut(() => FundTransferRepo(client: Get.find()), fenix: true);
+  Get.lazyPut(() => FundTransferController(repo: Get.find(), sharedPreferences: Get.find()), fenix: true);
 
   // Get.lazyPut(() =>
   //     TokenHistoryRepo(sharedPreferences: Get.find(), apiClient: Get.find()));

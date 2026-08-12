@@ -483,5 +483,9 @@
   "min_amount_args": "Minimum amount is %s BDT",
   "max_amount_args": "Maximum amount is %s BDT",
 
+  "fund_transfer": "Fund Transfer",
+  "generic_text_linked_accounts": "Link your bank account to transfer fund directly from your tap account within seconds",
+  "link_bank_account": "Link Bank Account",
+
   "version": "Version 2.0.14, Build 14"
 }

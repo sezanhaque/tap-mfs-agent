@@ -79,12 +79,12 @@ class HomeController extends GetxController implements GetxService {
         Get.toNamed(RouteHelper.getAddMoneyScreen());
       },
     ),
-    // CardGridItem(
-    //   title: 'bank_transfer',
-    //   color: GridColor1,
-    //   imagePath: ImageConstants.cashin,
-    //   onTap: () {},
-    // ),
+    CardGridItem(
+      title: 'fund_transfer',
+      color: GridColor1,
+      imagePath: ImageConstants.ic_fund_transfer,
+      onTap: () => Get.toNamed(RouteHelper.getFundTransferScreenRoute()),
+    ),
   ];
 
   Future<ResponseModel> checkBalance() async {

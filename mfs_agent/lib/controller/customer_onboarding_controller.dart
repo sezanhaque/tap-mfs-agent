@@ -1,7 +1,9 @@
 import 'dart:io';
 
 import 'package:agentapp/data/model/response/response_model.dart';
+import 'package:agentapp/data/model/response/user_registration_status_response.dart';
 import 'package:agentapp/data/repository/customer_onboarding_repo.dart';
+import 'package:dio/dio.dart' show DioException;
 import 'package:agentapp/models/kyc_registration_response_model.dart';
 import 'package:agentapp/models/nid_info_model.dart';
 import 'package:agentapp/models/reg_other_info_model.dart';
@@ -72,17 +74,20 @@ class CustomerOnboardingController extends GetxController
   Future<ResponseModel> checkUserStatus() async {
     _isLoading = true;
     update();
-    Response response = await repository.checkUserStatus(
-      customerMobileNumber.value,
-    );
     ResponseModel responseModel;
-    if (response.statusCode == 200) {
-      customerFlag = getCustomerFlag(response);
-      responseModel = ResponseModel(true, response.toString());
-    } else {
+    try {
+      final UserRegistrationStatusResponse status =
+          await repository.checkUserStatus(customerMobileNumber.value);
+      customerFlag = getCustomerFlag(status);
+      responseModel = ResponseModel(true, status.message ?? 'Successful');
+    } on DioException catch (e) {
+      final dynamic body = e.response?.data;
       responseModel = ResponseModel(
         false,
-        response.body["message"] ?? "Failed!",
+        body is Map && body['message'] is String
+            ? body['message'] as String
+            : (e.response?.statusMessage ?? e.message ?? 'Failed!'),
+        statusCode: e.response?.statusCode ?? 0,
       );
     }
     _isLoading = false;
@@ -351,9 +356,9 @@ class CustomerOnboardingController extends GetxController
     return true;
   }
 
-  CustomerStatus getCustomerFlag(Response<dynamic> response) {
-    String status = response.body["RegistrationStatus"].toString();
-    String userType = response.body["UserType"].toString();
+  CustomerStatus getCustomerFlag(UserRegistrationStatusResponse response) {
+    String status = response.registrationStatus.toString();
+    String userType = response.userType.toString();
     print("Status of customer ---> $status");
     print("Status of customer ---> $userType");
 

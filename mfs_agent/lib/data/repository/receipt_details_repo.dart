@@ -3,38 +3,46 @@
 import 'dart:developer';
 
 import 'package:agentapp/data/api/api_client.dart';
-import 'package:agentapp/util/app_constants.dart';
-import 'package:get/get_connect/http/src/response/response.dart';
+import 'package:agentapp/data/api/encrypted_query_payload.dart';
+import 'package:agentapp/data/api/services/receipt_details_api_service.dart';
+import 'package:agentapp/data/model/body/receipt_download_request_param.dart';
+import 'package:agentapp/models/receipt_details/receipt_details_response_data_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ReceiptDetailsRepo {
   final ApiClient apiClient;
+  final ReceiptDetailsApiService receiptDetailsApiService;
   final SharedPreferences sharedPreferences;
   static const String TAG = "ReceiptDetailsRepo";
 
   ReceiptDetailsRepo({
     required this.apiClient,
+    required this.receiptDetailsApiService,
     required this.sharedPreferences,
   });
 
-  /// Get Receipt data
-  Future<Response> getReceiptData({
+  /// Get Receipt data.
+  ///
+  /// Params travel as a typed [ReceiptDownloadRequestParam] in `@Extras()`, so
+  /// `PayloadEncryptionInterceptor` can encrypt them into a single `?data=` param
+  /// on allowlisted endpoints. The msisdn/Authorization headers are attached by
+  /// `AuthHeaderInterceptor`.
+  ///
+  /// Throws [DioException] on a non-2xx / transport failure.
+  Future<ReceiptDetailsResponseDataModel> getReceiptData({
     required String transactionId,
     required String transactionType,
   }) async {
-    String token = sharedPreferences.getString(AppConstants.TOKEN)!;
-    String msisdn = sharedPreferences.getString(
-      AppConstants.USER_MOBILE_NUMBER,
-    )!;
-
     log(
       "##### Getting receipt data ##### \ntransactionId: $transactionId \ntransactionType: $transactionType",
       name: TAG,
     );
 
-    return await apiClient.getData(
-      "${AppConstants.Get_RECEIPT_DOWNLOAD_DATA}transactionId=$transactionId&transactionType=$transactionType",
-      headers: {"msisdn": msisdn, 'Authorization': 'Bearer $token'},
-    );
+    return await receiptDetailsApiService.getReceiptData({
+      kEncryptedQueryExtra: ReceiptDownloadRequestParam(
+        transactionId: transactionId,
+        transactionType: transactionType,
+      ),
+    });
   }
 }

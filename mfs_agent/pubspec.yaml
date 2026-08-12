@@ -24,6 +24,21 @@ dependencies:
   get: ^4.7.2
   shared_preferences: ^2.5.3
   http: ^1.5.0
+
+  # Networking: Dio transport + Retrofit codegen. Retrofit's @Extras() is the
+  # Dart analog of the Customer App's OkHttp @Tag — it carries a LIVE typed
+  # object into the interceptor before Dio builds the URI, which is what lets
+  # data/api/interceptors/payload_encryption_interceptor.dart encrypt GET query
+  # params with their JSON types intact. json_annotation must stay <4.10.0
+  # while the project is on Dart 3.8.1 — 4.10.0 requires Dart 3.9.
+  dio: ^5.9.0
+  # Pinned: 4.9.2 adds Parser.DartMappable, which retrofit_generator 10.2.0
+  # cannot compile against — and 10.2.1+ is unreachable on Dart 3.8.1 (it needs
+  # analyzer >=8.4.1 / dart_style >=3.1.3, both of which require Dart 3.9).
+  # Raise both together when the project moves to Flutter 3.35+ / Dart 3.9.
+  retrofit: 4.9.1
+  json_annotation: ^4.9.0
+  talker_dio_logger: ^5.1.16
   lottie: ^3.3.1
   camera: ^0.11.2
   path_provider: ^2.1.5
@@ -74,6 +89,7 @@ dependencies:
   crypto: ^3.0.6
   uuid: ^4.5.2
   package_info_plus: ^9.0.1
+  freezed_annotation: ^3.1.0
   # firebase_installations: ^16.3.6
 
 dev_dependencies:
@@ -86,6 +102,14 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+
+  # Codegen for the Retrofit services + json_serializable models.
+  build_runner: ^2.4.13
+  # Newest generator that resolves on Dart 3.8.1; must stay in lockstep with the
+  # pinned `retrofit: 4.9.1` above.
+  retrofit_generator: ^10.2.0
+  json_serializable: ^6.8.0
+  freezed: ^3.2.3
 
 
 flutter_icons:

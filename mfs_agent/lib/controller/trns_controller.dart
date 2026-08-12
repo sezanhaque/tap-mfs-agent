@@ -16,6 +16,7 @@ import '../data/model/response/reb_postpaid_receipt_model.dart';
 import '../data/model/response/reb_prepaid_receipt_model.dart';
 import '../data/model/response/reb_prepaid_service_model.dart';
 import '../data/model/response/response_model.dart';
+import '../data/model/response/user_type_response.dart';
 import '../data/repository/trns_repo.dart';
 import '../helper/app_utlis.dart';
 import '../helper/colors_utils.dart';
@@ -888,7 +889,7 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
-  Future<Response> checkUserType(String number) {
+  Future<UserTypeResponse> checkUserType(String number) {
     return trnsRepo.userType(number);
   }
 
@@ -1941,9 +1942,11 @@ class TrnsController extends GetxController implements GetxService {
             .then((response) {
               isNextLoading = false;
               update();
-              if (response.statusCode == 200 &&
-                  response.body.containsKey('userType')) {
-                if (response.body['userType'] == 'User') {
+              // A non-2xx now throws and lands in catchError below, so reaching
+              // here means a parsed response: a missing userType is still the
+              // "something went wrong" case, exactly as before.
+              if (response.userType != null) {
+                if (response.userType == 'User') {
                   Get.toNamed(
                     RouteHelper.getTrnsAmountInputScreen(
                       int.parse(Get.parameters['trnsType']!),
@@ -2109,11 +2112,10 @@ class TrnsController extends GetxController implements GetxService {
               isNextLoading = false;
               merchantNameController.text = "";
               update();
-              if (response.statusCode == 200 &&
-                  response.body.containsKey('userType')) {
-                if (response.body['userType'] == 'Merchant') {
+              if (response.userType != null) {
+                if (response.userType == 'Merchant') {
                   merchantNameController.text == ""
-                      ? merchantNameController.text = response.body['userName']
+                      ? merchantNameController.text = response.userName ?? ""
                       : "";
                   Get.toNamed(
                     RouteHelper.getTrnsAmountInputScreen(
@@ -2143,7 +2145,7 @@ class TrnsController extends GetxController implements GetxService {
                   );
                 }
               } else {
-                final message = response.body['message'] ?? 'something_went_wrong'.tr;
+                final message = response.message ?? 'something_went_wrong'.tr;
                 showMessageDialog(
                   isError: true,
                   isDismissible: true,

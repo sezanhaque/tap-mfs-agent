@@ -1,3 +1,6 @@
+import 'package:agentapp/view/screens/transactions/fund_transfer/fund_transfer_amount_input_screen.dart';
+import 'package:agentapp/view/screens/transactions/fund_transfer/fund_transfer_bank_info_screen.dart';
+import 'package:agentapp/view/screens/transactions/fund_transfer/fund_transfer_screen.dart';
 import 'package:get/get.dart';
 
 import '../binding/army_recrt_fees_binding.dart';
@@ -56,6 +59,9 @@ import '../view/screens/transactions/army_recruitment_fees/army_recrt_fees_list_
 import '../view/screens/transactions/army_recruitment_fees/army_recrt_fees_submit_screen.dart';
 import '../view/screens/transactions/billpay_main_screen.dart';
 import '../view/screens/transactions/fees_main_screen.dart';
+import '../view/screens/transactions/fund_transfer/fund_transfer_link_account_screen.dart';
+import '../view/screens/transactions/fund_transfer/fund_transfer_submit_screen.dart';
+import '../view/screens/transactions/fund_transfer/fund_transfer_summary_screen.dart';
 import '../view/screens/transactions/reb_prepaid_receipt.dart';
 import '../view/screens/transactions/reb_prepaid_screen.dart';
 import '../view/screens/transactions/sub_utilities_screen.dart';
@@ -203,24 +209,31 @@ class RouteHelper {
 
   static const String _utilityBillSubmitScreen =
       '/trns_utility_bill_submit_screen';
-  
+
   static const String _addMoneyScreen = '/trns_add_money_screen';
-  static const String _addMoneyAccountInputScreen = '/trns_add_money_account_input_screen';
-  static const String _addMoneyAmountEntryScreen = '/trns_add_money_amount_entry_screen';
+  static const String _addMoneyAccountInputScreen =
+      '/trns_add_money_account_input_screen';
+  static const String _addMoneyAmountEntryScreen =
+      '/trns_add_money_amount_entry_screen';
   static const String _addMoneySummaryScreen = '/trns_add_money_summary_screen';
   static const String _addMoneyOtpScreen = '/trns_add_money_otp_screen';
   static const String _addMoneySuccessScreen = '/trns_add_money_success_screen';
+
   /// _____ Utility Bill Payment: End _____
 
   // _____ Token History: Start _____
   static const String _tokenServiceList = '/token-service-list';
+
   static String getTokenServiceListRoute() => _tokenServiceList;
 
   static const String _tokenInputScreen = '/token-input-screen';
+
   static String getTokenInputScreenRoute() => _tokenInputScreen;
 
   static const String _tokenListScreen = '/token-list-screen';
+
   static String getTokenListScreenRoute() => _tokenListScreen;
+
   // _____ Token History: End _____
 
   // Army Recruitment Fees: Start
@@ -247,9 +260,39 @@ class RouteHelper {
 
   static String getArmyRecruitmentFeesSubmitScreenRoute() =>
       _armyRecruitmentFeesSubmitScreen;
+
   // Army Recruitment Fees: End
 
   static const String _receiptDetails = '/receipt_details';
+
+  static const String _fundTransferScreen = "/fund_transfer_screen";
+  static const String _fundTransferBankInfoScreen =
+      "/fund_transfer_bank_info_screen";
+  static const String _fundTransferLinkAccountScreen =
+      "/fund_transfer_link_account_screen";
+  static const String _fundTransferAmountInputScreen =
+      "/fund_transfer_amount_input_screen";
+  static const String _fundTransferSummaryScreen =
+      "/fund_transfer_summary_screen";
+  static const String _fundTransferSubmitScreen =
+      "/fund_transfer_submit_screen";
+
+  static String getFundTransferScreenRoute() => _fundTransferScreen;
+
+  static String getFundTransferBankInfoScreenRoute() =>
+      _fundTransferBankInfoScreen;
+
+  static String getFundTransferLinkAccountScreenRoute() =>
+      _fundTransferLinkAccountScreen;
+
+  static String getFundTransferAmountInputScreenRoute() =>
+      _fundTransferAmountInputScreen;
+
+  static String getFundTransferSummaryScreenRoute() =>
+      _fundTransferSummaryScreen;
+
+  static String getFundTransferSubmitScreenRoute() =>
+      _fundTransferSubmitScreen;
 
   static String getReceiptDetailsRoute() => _receiptDetails;
 
@@ -279,7 +322,9 @@ class RouteHelper {
   static String getTapLimit() => _tapLimit;
 
   static String getAbout() => _about;
+
   static String getAboutWebView() => _aboutWebView;
+
   static String getPinInputForRegRoute() => '_pinInputForRegistration';
 
   static String getRegSuccessScreenRoute(
@@ -408,10 +453,13 @@ class RouteHelper {
   /// _____ Institute Bill Payment: Start _____
 
   static String getTrnsInstituteListScreen() => _trnsInstituteListScreen;
+
   static String getTrnsInstituteConfigDataScreen() =>
       _trnsInstituteConfigDataScreen;
+
   static String getTrnsInstituteDynamicInputScreen() =>
       _trnsInstituteDynamicInputScreen;
+
   static String getTrnsInstituteConfirmScreen() => _trnsInstituteConfirmScreen;
 
   /// _____ Institute Bill Payment: End _____
@@ -430,13 +478,18 @@ class RouteHelper {
 
   static String getTrnsUtilityBillSubmitScreen() => _utilityBillSubmitScreen;
 
-
   static String getAddMoneyScreen() => _addMoneyScreen;
+
   static String getAddMoneyAccountInputScreen() => _addMoneyAccountInputScreen;
+
   static String getAddMoneyAmountEntryScreen() => _addMoneyAmountEntryScreen;
+
   static String getAddMoneySummaryScreen() => _addMoneySummaryScreen;
+
   static String getAddMoneyOtpScreen() => _addMoneyOtpScreen;
+
   static String getAddMoneySuccessScreen() => _addMoneySuccessScreen;
+
   /// _____ Utility Bill Payment: End _____
 
   static List<GetPage> routes = [
@@ -693,10 +746,7 @@ class RouteHelper {
     // Army Recruitment Fees: End
 
     // Add Money
-    GetPage(
-      name: _addMoneyScreen,
-      page: () => TrnsAddMoneyScreen(),
-    ),
+    GetPage(name: _addMoneyScreen, page: () => TrnsAddMoneyScreen()),
 
     GetPage(
       name: _addMoneyAccountInputScreen,
@@ -722,6 +772,32 @@ class RouteHelper {
     GetPage(
       name: _addMoneySuccessScreen,
       page: () => TrnsAddMoneySuccessScreen(),
+    ),
+
+    GetPage(name: _fundTransferScreen, page: () => const FundTransferScreen()),
+    GetPage(
+      name: _fundTransferBankInfoScreen,
+      page: () => const FundTransferBankInfoScreen(),
+    ),
+
+    GetPage(
+      name: _fundTransferLinkAccountScreen,
+      page: () => const FundTransferLinkAccountScreen(),
+    ),
+
+    GetPage(
+      name: _fundTransferAmountInputScreen,
+      page: () => const FundTransferAmountInputScreen(),
+    ),
+
+    GetPage(
+      name: _fundTransferSummaryScreen,
+      page: () => const FundTransferSummaryScreen(),
+    ),
+
+    GetPage(
+      name: _fundTransferSubmitScreen,
+      page: () => const FundTransferSubmitScreen(),
     ),
 
     /*GetPage(

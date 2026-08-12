@@ -73,10 +73,14 @@ class _AmountInputFieldState extends State<AmountInputField> {
                         child: TextField(
                           focusNode: widget.focusNode,
                           controller: widget.controller,
-                          keyboardType: TextInputType.number,
+                          keyboardType: TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
                           maxLength: 40,
                           inputFormatters: [
-                            FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                            FilteringTextInputFormatter.allow(
+                              RegExp(r'[0-9.]'),
+                            ),
                           ],
                           style: TextStyle(
                             fontSize: Dimensions.FONT_SIZE_EXTRA_OVER_LARGE,

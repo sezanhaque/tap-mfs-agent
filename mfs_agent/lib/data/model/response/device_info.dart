@@ -30,6 +30,7 @@ class DeviceInfo {
     data['osName'] = osName;
     data['osVersion'] = osVersion;
     data['manufacturer'] = manufacturer;
+    data['OSFirmwareBuild'] = osFirmWireBuild;
     data['osFirmWireBuild'] = osFirmWireBuild;
     data['modelName'] = modelName;
     data['firebaseDeviceToken'] = firebaseDeviceToken;

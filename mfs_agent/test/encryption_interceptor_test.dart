@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:agentapp/data/api/encrypted_query_payload.dart';
 import 'package:agentapp/data/api/encryption_interceptor.dart';
 import 'package:agentapp/data/security/payload_crypto.dart';
 import 'package:agentapp/util/app_constants.dart';
@@ -107,6 +108,55 @@ void main() {
     });
   });
 
+  group('outbound query', () {
+    test('encryptQueryBlob ciphertext decrypts to the model JSON', () async {
+      final String blob = await interceptor()
+          .encryptQueryBlob(const _FakeQueryPayload(userNumber: '8801700000000'));
+
+      // Ciphertext on the wire, original JSON recoverable — same PayloadCrypto
+      // path as the body, so the middleware decrypts both identically.
+      expect(blob, isNot(contains('8801700000000')));
+      expect(
+        utf8.decode(base64Decode(blob)),
+        '{"userNumber":"8801700000000"}',
+      );
+    });
+
+    test('typed fields keep their JSON types', () async {
+      final String blob = await interceptor().encryptQueryBlob(
+        const _FakeQueryPayload(userNumber: '88', isEkycCompleted: true),
+      );
+
+      final Map<String, dynamic> json =
+          jsonDecode(utf8.decode(base64Decode(blob))) as Map<String, dynamic>;
+      expect(json['isEkycCompleted'], isTrue);
+      expect(json['isEkycCompleted'], isA<bool>());
+    });
+  });
+
+  group('outbound body envelope', () {
+    test('encryptBodyEnvelope wraps the JSON-encoded object', () async {
+      final Map<String, String> envelope =
+          await interceptor().encryptBodyEnvelope({'amount': 100});
+
+      expect(envelope.keys, ['data']);
+      expect(
+        utf8.decode(base64Decode(envelope['data']!)),
+        '{"amount":100}',
+      );
+    });
+
+    test('a String body is encrypted as-is, not re-encoded', () async {
+      final Map<String, String> envelope =
+          await interceptor().encryptBodyEnvelope('{"already":"json"}');
+
+      expect(
+        utf8.decode(base64Decode(envelope['data']!)),
+        '{"already":"json"}',
+      );
+    });
+  });
+
   group('header encryption', () {
     test('allowlisted headers are encrypted, others untouched', () async {
       const String jwt = 'Bearer abc.def.ghi';
@@ -170,4 +220,18 @@ void main() {
       );
     });
   });
+}
+
+/// Minimal [EncryptedQueryPayload] stand-in for the query tests.
+class _FakeQueryPayload implements EncryptedQueryPayload {
+  const _FakeQueryPayload({required this.userNumber, this.isEkycCompleted});
+
+  final String userNumber;
+  final bool? isEkycCompleted;
+
+  @override
+  Map<String, dynamic> toJson() => {
+        'userNumber': userNumber,
+        if (isEkycCompleted != null) 'isEkycCompleted': isEkycCompleted,
+      };
 }

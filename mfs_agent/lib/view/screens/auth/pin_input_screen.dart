@@ -9,9 +9,11 @@ import 'package:agentapp/view/commonComponents/bottom_widget.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class PinInputScreen extends StatefulWidget {
   const PinInputScreen({super.key});
@@ -38,17 +40,29 @@ class PinInputScreenState extends State<PinInputScreen> {
     signInController.checkDeviceInfo().then((Response response) async {
       if (response.statusCode == 200) {
         bool disableOtpAutoread = false;
-        if (response.body.containsKey("disableOtpAutoread")) {
-          disableOtpAutoread = response.body["disableOtpAutoread"];
+        final int statusCode = response.body["statusCode"] ?? 0;
+        final String otpRefId = response.body["otpReferenceId"] ?? "";
+
+        if ((statusCode != 0 && statusCode != 201) || (otpRefId.length > 4)) {
+          if (response.body.containsKey("disableOtpAutoread")) {
+            disableOtpAutoread = response.body["disableOtpAutoread"];
+          }
+
+          if (kDebugMode &&
+              signInController.mobileNumber!.contains("01550703243")) {
+            disableOtpAutoread = true;
+          }
+
+          signInController.pin.value = "";
+          ctrl1.clear();
+
+          Get.toNamed(
+            RouteHelper.getOtpInputRoute(),
+            parameters: {"disableOtpAutoread": disableOtpAutoread ? '1' : '0'},
+          );
+        } else {
+          showCustomSnackBar(getResponseMessage(response));
         }
-
-        signInController.pin.value = "";
-        ctrl1.clear();
-
-        Get.toNamed(
-          RouteHelper.getOtpInputRoute(),
-          parameters: {"disableOtpAutoread": disableOtpAutoread ? '1' : '0'},
-        );
       } else if (response.statusCode != 401 &&
           response.statusCode != 406 &&
           response.statusCode != 409) {

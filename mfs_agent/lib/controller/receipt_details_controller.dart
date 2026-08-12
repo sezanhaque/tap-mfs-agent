@@ -4,6 +4,7 @@ import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/models/receipt_details/receipt_details_response_data_model.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
+import 'package:dio/dio.dart' show DioException;
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -30,29 +31,33 @@ class ReceiptDetailsController extends GetxController {
   }) async {
     try {
       isLoading(true);
-      Response response = await receiptDetailsRepo.getReceiptData(
+      receiptDetailsResponseDataModel = await receiptDetailsRepo.getReceiptData(
         transactionId: transactionId,
         transactionType: transactionType,
       );
 
-      if (response.statusCode == 200) {
-        receiptDetailsResponseDataModel =
-            ReceiptDetailsResponseDataModel.fromJson(response.body);
-
-        if (receiptDetailsResponseDataModel?.responseType == "ERROR" ||
-            receiptDetailsResponseDataModel?.responseCode == "501" ||
-            receiptDetailsResponseDataModel?.responseCode == "101") {
-          showErrorDialogMessage(
-            message: receiptDetailsResponseDataModel?.responseMessage ?? "data_not_found".tr,
-            isDismissible: false,
-          );
-        }
-      } else {
+      if (receiptDetailsResponseDataModel?.responseType == "ERROR" ||
+          receiptDetailsResponseDataModel?.responseCode == "501" ||
+          receiptDetailsResponseDataModel?.responseCode == "101") {
         showErrorDialogMessage(
-          message: getResponseMessage(response),
+          message: receiptDetailsResponseDataModel?.responseMessage ??
+              "data_not_found".tr,
           isDismissible: false,
         );
       }
+    } on DioException catch (e) {
+      // Non-2xx now arrives as an exception; keep surfacing the server message.
+      final dynamic body = e.response?.data;
+      showErrorDialogMessage(
+        message: getResponseMessage(
+          Response<dynamic>(
+            statusCode: e.response?.statusCode,
+            body: body is Map ? body : null,
+            statusText: e.response?.statusMessage,
+          ),
+        ),
+        isDismissible: false,
+      );
     } catch (e) {
       showErrorDialogMessage(isDismissible: false);
     } finally {

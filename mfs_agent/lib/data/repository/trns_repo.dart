@@ -1,6 +1,10 @@
 import 'package:agentapp/controller/localization_controller.dart';
 import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/data/api/api_client.dart';
+import 'package:agentapp/data/api/encrypted_query_payload.dart';
+import 'package:agentapp/data/api/services/trns_api_service.dart';
+import 'package:agentapp/data/model/body/user_type_request_param.dart';
+import 'package:agentapp/data/model/response/user_type_response.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/date_time_util.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
@@ -14,13 +18,18 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class TrnsRepo {
   final ApiClient apiClient;
+  final TrnsApiService trnsApiService;
   final SharedPreferences sharedPreferences;
 
   String getUserToken() {
     return sharedPreferences.getString(AppConstants.TOKEN) ?? "";
   }
 
-  TrnsRepo({required this.sharedPreferences, required this.apiClient});
+  TrnsRepo({
+    required this.sharedPreferences,
+    required this.apiClient,
+    required this.trnsApiService,
+  });
 
   Future<Response> getNidServicesList() async {
     String? token = sharedPreferences.getString(AppConstants.TOKEN);
@@ -618,16 +627,17 @@ class TrnsRepo {
     );
   }
 
-  Future<Response> userType(String number) async {
-    String? token = sharedPreferences.getString(AppConstants.TOKEN);
-    String phoneNumber = sharedPreferences.getString(
-      AppConstants.USER_MOBILE_NUMBER,
-    )!;
-    return await apiClient.getData(
-      // AppConstants.DSO_NUMBER + '?UserNumber=880166912860',
-      '${AppConstants.USER_TYPE}?userNumber=88$number',
-      headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'},
-    );
+  /// Recipient classification (User / Merchant). Params travel as a typed
+  /// [UserTypeRequestParam] in `@Extras()`, so `PayloadEncryptionInterceptor`
+  /// can encrypt them into a single `?data=` param on allowlisted endpoints.
+  /// The msisdn/Authorization headers are attached by `AuthHeaderInterceptor`.
+  ///
+  /// Throws [DioException] on a non-2xx / transport failure.
+  Future<UserTypeResponse> userType(String number) async {
+    return await trnsApiService.getUserType({
+      kEncryptedQueryExtra: UserTypeRequestParam(userNumber: number),
+      // kEncryptedQueryExtra: UserTypeRequestParam(userNumber: '88$number'),
+    });
   }
 
   Future<Response> fetchConfigData() async {
@@ -675,7 +685,7 @@ class TrnsRepo {
     print(body);
 
     return await apiClient.postData(
-      AppConstants.GET_INSTITUTION_FEE_CHARGE,
+      AppConstants.BILL_CHARGE,
       body,
       headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'},
     );

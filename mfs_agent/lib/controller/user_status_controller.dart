@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:agentapp/controller/sign_in_controller.dart';
 import 'package:agentapp/data/model/response/check_user.dart';
 import 'package:agentapp/data/model/response/response_model.dart';
@@ -95,7 +97,6 @@ class UserStatusController extends GetxController implements GetxService {
 
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      print("JWT Token: ${response.body["jwt"]}");
       userStatusRepo.saveUserToken(response.body["jwt"]);
 
       Get.find<SignInController>().saveUserName(
@@ -108,6 +109,15 @@ class UserStatusController extends GetxController implements GetxService {
       // showCustomSnackBar(response?.body["message"]);
       responseModel = ResponseModel(false, response.body["message"]);
       Get.offAllNamed(RouteHelper.getPinInputRoute());
+    } else if (response.statusCode == 400) {
+      if (response.body is String) {
+        responseModel = ResponseModel(
+          false,
+          jsonDecode(response.body)["message"],
+        );
+      } else {
+        responseModel = ResponseModel(false, response.body['message']);
+      }
     } else {
       responseModel = ResponseModel(false, response.body["message"]);
     }
@@ -226,7 +236,8 @@ class UserStatusController extends GetxController implements GetxService {
     if (Get.currentRoute !=
         RouteHelper.getSignInRoute(userStatusRepo.getUserMobile())) {
       Get.offAllNamed(
-          RouteHelper.getSignInRoute(userStatusRepo.getUserMobile()));
+        RouteHelper.getSignInRoute(userStatusRepo.getUserMobile()),
+      );
     }
   }
 

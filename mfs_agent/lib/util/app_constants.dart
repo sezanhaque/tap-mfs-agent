@@ -81,11 +81,108 @@ class AppConstants {
     CHECK_DEVICE,
     DEVICE_VALIDATE_OTP_URI,
     LOGIN_URI,
+    SIGN_OUT,
+
+    // GET endpoints whose query params travel encrypted inside a single `data`
+    // param (data/api/services/*, via EncryptedQueryPayload). Listing a path
+    // here also switches on header encryption + response-envelope decryption
+    // for it, so these must land together with the middleware deploy.
+    USER_PRESENCE,
+    USER_REGISTRATION_STATUS,
+    USER_TYPE,
+    RECEIPT_DOWNLOAD,
+
+    // Add Money
+    accountListUri,
+    addMoneyChargeUri,
+    tblAddMoneyInitUri,
+    tblAddMoneyCompleteUri,
+
+    // Agent / Distributor
     BALANCE_CHECK,
+    DSO_NUMBER,
+
+    // App Config
+    CONFIG_DATA,
+
+    // Army Recruitment
+    GET_ARMY_RECRUIT_FEES_LIST,
+    FETCH_ARMY_RECRUIT_BILL,
+    POST_ARMY_RECRUIT_PAY_BILL,
+
+    // Cash In
+    CASH_IN,
+
+    // EkPay
+    EKPAY_BILL,
+    EKPAY_PAYMENT,
+
+    // Fee / Charge
+    BILL_CHARGE,
+    GETFEESANDCHARGES,
+    GET_FEES_AND_COMMISSION,
+
+    // Fund Transfer
+    getBankList,
+    bank_link_account,
+    bank_unlink_account,
+    fund_transfer_fee,
+    fund_transfer,
+    func_transfer_history,
+
+    // Merchant Pay
+    MERCHANT_PAYMENT,
+
+    // NID
+    NID_SERVICES_LIST,
+    NID_FEE_PAYMENT,
+    NID_FEE_CHARGES,
+
+    // OTP
+    GENERATE_OTP_URI,
+    VALIDATE_OTP_URI,
+
+    // Receipt
+    GET_RECEIPT_CONFIG_DATA,
+
+    // Registration
+    CUSTOMER_PHOTO_UPLOAD_URI,
+    CUSTOMER_REGISTRATION_URI,
+
+    // B2B
+    B2b_REFUND,
+
+    // Mini Statement
+    MINI_STATEMENT,
+
+    // Token History
+    FETCH_TOKEN_SERVICE_LIST,
+    FETCH_PREPAID_TOKENS,
+
+    // Tuition Payment
+    GET_INSTITUTIONS,
+    GET_INSTITUTION_LIST,
+    INSTITUTION_CONFIG_DATA,
+    GET_INSTITUTION_PREVIEW_PAYMENT,
+    SUBMIT_INSTITUTE_PAYMENT,
+    TUITION_PAYMENT,
+
+    // User Account
+    PIN_UPDATE,
+
+    // Utility
+    GET_UTILITIES, // Legacy
+    GET_UTILITY_LIST_PAYLOAD,
+    FETCH_UTILITY_BILL_DETAILS,
+    SUBMIT_UTILITY_PAYMENT,
   };
 
-  static const String REG_USER_PRESENCE_CHECK_URI =
-      "/user_presence?userNumber=";
+  /* Bare paths (no query string) for the endpoints whose params are carried by a
+     typed EncryptedQueryPayload. The allowlist above matches on the path only,
+     so a constant with `?param=` baked in could never match. */
+  static const String USER_PRESENCE = "/user_presence";
+  static const String USER_REGISTRATION_STATUS = "/GetUserRegistrationStatus";
+  static const String RECEIPT_DOWNLOAD = "/receipt_download";
   static const String CUSTOMER_CHECK_URI = "/checkUser";
   static const String CHECK_DEVICE = "/check-device";
   static const String GENERATE_OTP_URI = "/generate-otp";
@@ -103,8 +200,6 @@ class AppConstants {
 
   static const String PIN_UPDATE = '/update_pin';
 
-  static const String CUSTOMER_REG_CHECK_URI =
-      "/GetUserRegistrationStatus?userNumber=";
   static const String CUSTOMER_NID_UPLOAD_URI = '/nidUpload';
   static const String CUSTOMER_PHOTO_UPLOAD_URI = '/kycRegistration';
   static const String CUSTOMER_REGISTRATION_URI = '/user_basic_registration';
@@ -272,7 +367,14 @@ class AppConstants {
   static const String MINI_STATEMENT = "/mini_statement";
   static const String GET_RECEIPT_CONFIG_DATA = "/receipt_get_config_data";
 
-  static const String Get_RECEIPT_DOWNLOAD_DATA = "/receipt_download?";
+  // Fund Transfer
+  static const String getBankList = "/bank/bank_list";
+  static const String fund_transfer_bank_account_list = "/bank/account_list";
+  static const String bank_link_account = "/bank/link_account";
+  static const String bank_unlink_account = "/bank/delink_account";
+  static const String fund_transfer_fee = "/bank/transfer_fee";
+  static const String fund_transfer = "/bank/fund_transfer";
+  static const String func_transfer_history = "/bank/transfer_bank_list";
 
   static const String FIRST_REG_DONE = "first_reg_done";
   static const String READY_VERSION = "ready_version";

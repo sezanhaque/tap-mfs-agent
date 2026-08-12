@@ -1,8 +1,10 @@
+import 'package:dio/dio.dart' show DioException;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/model/response/response_model.dart';
+import '../data/model/response/user_presence_response.dart';
 import '../data/repository/sign_in_repo.dart';
 import '../helper/colors_utils.dart';
 import '../helper/route_helper.dart';
@@ -37,32 +39,43 @@ class SignInController extends GetxController implements GetxService {
   Future<ResponseModel> checkUserStatus() async {
     _isLoading = true;
     update();
-    Response response = await signInRepo.checkUserStatus(mobileNumber!);
     late ResponseModel responseModel;
-    if (response.statusCode == 200) {
-      String? userStatus = response.body["userStatus"];
-      String? verificationStatus = response.body["verificationStatus"];
+    try {
+      final UserPresenceResponse presence =
+          await signInRepo.checkUserStatus(mobileNumber!);
 
-      if (shouldAllowLogin(userStatus, verificationStatus)) {
-        responseModel =
-            ResponseModel(true, response.body["message"] ?? 'Successful');
+      if (shouldAllowLogin(presence.userStatus, presence.verificationStatus)) {
+        responseModel = ResponseModel(true, presence.message ?? 'Successful');
       } else {
         responseModel =
-            ResponseModel(false, response.body["message"] ?? 'No Agent Found!');
+            ResponseModel(false, presence.message ?? 'No Agent Found!');
       }
-    } else if (response.statusCode != 406 && response.statusCode != 409) {
-      responseModel = ResponseModel(false, response.statusText ?? "Failed!");
-
-      showSnackBar(
-          message: responseModel.message,
-          type: SnackbarType.Failed.index,
-          position: SnackPosition.TOP);
-    } else {
-      responseModel = ResponseModel(false, response.statusText ?? "Failed!");
+    } on DioException catch (e) {
+      // 406/409 are handled globally by ApiCheckerInterceptor (session cleared +
+      // snackbar), so they must not raise a second snackbar here.
+      final int? statusCode = e.response?.statusCode;
+      responseModel = ResponseModel(
+        false,
+        _errorMessage(e),
+        statusCode: statusCode ?? 0,
+      );
+      if (statusCode != 406 && statusCode != 409) {
+        showSnackBar(
+            message: responseModel.message,
+            type: SnackbarType.Failed.index,
+            position: SnackPosition.TOP);
+      }
     }
     _isLoading = false;
     update();
     return responseModel;
+  }
+
+  /// Server message when there is one, otherwise the transport error text.
+  String _errorMessage(DioException e) {
+    final dynamic body = e.response?.data;
+    if (body is Map && body['message'] is String) return body['message'];
+    return e.response?.statusMessage ?? e.message ?? 'Failed!';
   }
 
   Future<ResponseModel> login() async {
