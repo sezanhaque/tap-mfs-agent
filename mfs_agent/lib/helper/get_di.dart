@@ -4,7 +4,6 @@ import 'package:agentapp/controller/about_controller.dart';
 import 'package:agentapp/controller/add_money_otp_controller.dart';
 import 'package:agentapp/controller/auth_controller.dart';
 import 'package:agentapp/controller/customer_onboarding_controller.dart';
-import 'package:agentapp/controller/fund_transfer_controller.dart';
 import 'package:agentapp/controller/home_controller.dart';
 import 'package:agentapp/controller/localization_controller.dart';
 import 'package:agentapp/controller/notification_controller.dart';
@@ -22,7 +21,6 @@ import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/data/model/response/language_model.dart';
 import 'package:agentapp/data/repository/auth_repo.dart';
 import 'package:agentapp/data/repository/customer_onboarding_repo.dart';
-import 'package:agentapp/data/repository/fund_transfer_repo.dart';
 import 'package:agentapp/data/repository/home_repo.dart';
 import 'package:agentapp/data/repository/language_repo.dart';
 import 'package:agentapp/data/repository/menu_repo.dart';
@@ -195,8 +193,7 @@ Future<Map<String, Map<String, String>>> init() async {
     ),
   );
 
-  Get.lazyPut(() => FundTransferRepo(client: Get.find()), fenix: true);
-  Get.lazyPut(() => FundTransferController(repo: Get.find(), sharedPreferences: Get.find()), fenix: true);
+  // Fund transfer is scoped to its entry route via FundTransferBinding.
 
   // Get.lazyPut(() =>
   //     TokenHistoryRepo(sharedPreferences: Get.find(), apiClient: Get.find()));

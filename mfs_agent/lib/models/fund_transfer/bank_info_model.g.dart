@@ -10,14 +10,22 @@ _BankInfoModel _$BankInfoModelFromJson(Map<String, dynamic> json) =>
     _BankInfoModel(
       bankCode: json['bankCode'] as String,
       bankName: json['bankName'] as String,
-      bankShortName: json['bankShortName'] as String,
-      logo: json['logo'] as String,
-      accountType: $enumDecode(_$AccountTypeEnumMap, json['accountType']),
-      addMoneyVisibility: json['addMoneyVisibility'] as bool,
-      transferMoneyVisibility: json['transferMoneyVisibility'] as bool,
-      addMoneyLinkRequired: json['addMoneyLinkRequired'] as bool,
-      transferMoneyLinkRequired: json['transferMoneyLinkRequired'] as bool,
-      directConnect: json['directConnect'] as bool,
+      bankShortName: json['bankShortName'] as String? ?? "",
+      logo: json['logo'] as String? ?? "",
+      accountType:
+          $enumDecodeNullable(
+            _$AccountTypeEnumMap,
+            json['accountType'],
+            unknownValue: AccountType.unknown,
+          ) ??
+          AccountType.unknown,
+      addMoneyVisibility: json['addMoneyVisibility'] as bool? ?? false,
+      transferMoneyVisibility:
+          json['transferMoneyVisibility'] as bool? ?? false,
+      addMoneyLinkRequired: json['addMoneyLinkRequired'] as bool? ?? false,
+      transferMoneyLinkRequired:
+          json['transferMoneyLinkRequired'] as bool? ?? false,
+      directConnect: json['directConnect'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$BankInfoModelToJson(_BankInfoModel instance) =>
@@ -37,4 +45,5 @@ Map<String, dynamic> _$BankInfoModelToJson(_BankInfoModel instance) =>
 const _$AccountTypeEnumMap = {
   AccountType.BANK: 'Bank',
   AccountType.CARD: 'Card',
+  AccountType.unknown: 'unknown',
 };

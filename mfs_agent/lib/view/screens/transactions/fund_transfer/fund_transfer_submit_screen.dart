@@ -21,13 +21,29 @@ class FundTransferSubmitScreen extends StatefulWidget {
 class _FundTransferSubmitScreen extends State<FundTransferSubmitScreen> {
   final FundTransferController controller = Get.find<FundTransferController>();
 
-  final TextEditingController pinController = TextEditingController(text: '');
+  /// Owned here rather than on the controller: [PinCodeTextField] disposes the
+  /// controller it is handed (`autoDisposeControllers` defaults to true), so it
+  /// has to be a fresh instance on every mount of this screen. It also keeps
+  /// the plaintext PIN scoped to the one screen that needs it.
+  final TextEditingController pinController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
 
-    pinController.clear();
+    controller.isPinValid.value = false;
+  }
+
+  Future<void> _onConfirmed() async {
+    final bool succeeded = await controller.submitFundTransfer(
+      pin: pinController.text,
+    );
+
+    // On success the flow navigates away; only a failure leaves the user here
+    // with a stale PIN in the field.
+    if (!succeeded && mounted) {
+      pinController.clear();
+    }
   }
 
   @override
@@ -35,7 +51,7 @@ class _FundTransferSubmitScreen extends State<FundTransferSubmitScreen> {
     SizeConfig().init(context);
 
     return Scaffold(
-      appBar: CustomAppBar(title: "recruitment".tr),
+      appBar: CustomAppBar(title: "fund_transfer".tr),
       body: SingleChildScrollView(
         physics: BouncingScrollPhysics(),
         child: Padding(
@@ -60,19 +76,13 @@ class _FundTransferSubmitScreen extends State<FundTransferSubmitScreen> {
                 color: COLOR_INPUT_TEXT_BACKGROUND,
                 child: Padding(
                   padding: const EdgeInsets.all(15.0),
-                  child: controller.getTransactionSummary(
-                    controller: controller,
+                  child: controller.widgetService.transactionSummary(
+                    controller,
                   ),
                 ),
               ),
               SpaceVerticalMedium(),
-              Obx(
-                () => Column(
-                  children: controller.getTransactionInfoCells(
-                    controller: controller,
-                  ),
-                ),
-              ),
+              Obx(() => controller.widgetService.transactionInfo(controller)),
               SpaceVerticalMedium(),
               Center(child: Text("enter_your_pin_correctly".tr)),
               SpaceVerticalMedium(),
@@ -99,15 +109,8 @@ class _FundTransferSubmitScreen extends State<FundTransferSubmitScreen> {
                 enableActiveFill: true,
                 keyboardType: TextInputType.number,
                 boxShadows: [ShadowMedium],
-                onCompleted: (v) {
-                  print("Pin Input Completed");
-                  controller.isPinValid.value = true;
-                  controller.update();
-                },
-                onChanged: (value) {
-                  print("Pin Input Changed: $value");
-                  controller.isPinValid.value = false;
-                },
+                onCompleted: (_) => controller.isPinValid.value = true,
+                onChanged: (_) => controller.isPinValid.value = false,
                 beforeTextPaste: (text) => false,
               ),
             ],
@@ -121,21 +124,19 @@ class _FundTransferSubmitScreen extends State<FundTransferSubmitScreen> {
           bottom: SizeConfig.screenHeight! * FooterTextPadding,
         ),
         child: LayoutBuilder(
-          builder: (BuildContext lcontext, BoxConstraints lconstraints) =>
-              Container(
-                width: lconstraints.maxWidth,
-                decoration: BoxDecoration(
-                  // shape: BoxShape.circle,
-                  borderRadius: BorderRadius.all(Radius.circular(100)),
-                ),
-                child: ConfirmationSlider(
-                  disabled: !controller.isPinValid.value,
-                  text: 'slide_to_pay'.tr,
-                  backgroundColorEnd: Colors.green,
-                  onConfirmation: () =>
-                      controller.submitFundTransfer(pin: pinController.text),
-                ),
+          builder: (BuildContext lcontext, BoxConstraints lconstraints) => Obx(
+            () => SizedBox(
+              width: lconstraints.maxWidth,
+              child: ConfirmationSlider(
+                disabled:
+                    !controller.isPinValid.value ||
+                    controller.isSubmitting.value,
+                text: 'slide_to_pay'.tr,
+                backgroundColorEnd: Colors.green,
+                onConfirmation: _onConfirmed,
               ),
+            ),
+          ),
         ),
       ),
     );

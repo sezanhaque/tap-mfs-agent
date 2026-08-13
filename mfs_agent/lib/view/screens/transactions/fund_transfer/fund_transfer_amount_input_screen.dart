@@ -1,15 +1,15 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../controller/fund_transfer_controller.dart';
 import '../../../../helper/colors_utils.dart';
+import '../../../../helper/size_config.dart';
 import '../../../../helper/ui_utils.dart';
 import '../../../../util/dimensions.dart';
-import '../../../../util/image_constants.dart';
 import '../../../commonComponents/amount_input_field.dart';
+import '../../../commonComponents/bank_logo.dart';
+import '../../../commonComponents/bottom_widget.dart';
 import '../../../commonComponents/custom_app_bar.dart';
-import '../../../commonComponents/custom_image_view.dart';
 import '../../../commonComponents/footer_button.dart';
 
 class FundTransferAmountInputScreen extends StatefulWidget {
@@ -50,8 +50,7 @@ class _FundTransferAmountInputScreen
 
   void validateAmount() {
     final value = double.tryParse(amountTextController.text);
-    controller.isValidAmount.value = value != null;
-    debugPrint("isValidAmount: ${controller.isValidAmount.value}");
+    controller.isValidAmount.value = value != null && value > 0;
   }
 
   Widget _buildHeaderInfoSection() {
@@ -115,15 +114,7 @@ class _FundTransferAmountInputScreen
         Spacer(),
         Align(
           alignment: Alignment.centerRight,
-          child: CachedNetworkImage(
-            width: Dimensions.LOGO_WIDTH,
-            height: Dimensions.LOGO_HEIGHT,
-            imageUrl: controller.selectedBank?.logo ?? "",
-            fit: BoxFit.contain,
-            placeholder: (context, url) => CircularProgressIndicator(),
-            errorWidget: (context, url, error) =>
-                Image.asset(ImageConstants.TAP_LOGO, fit: BoxFit.contain),
-          ),
+          child: BankLogo(logoUrl: controller.selectedBank?.logo ?? ""),
         ),
       ],
     );
@@ -131,34 +122,34 @@ class _FundTransferAmountInputScreen
 
   @override
   Widget build(BuildContext context) {
+    SizeConfig().init(context);
+
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: Colors.grey[50],
       appBar: CustomAppBar(title: 'fund_transfer'.tr),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.only(
-          left: AppLeftPadding,
-          right: AppRightPadding,
-          bottom: AppRightPadding,
-        ),
-        child: Obx(() {
-          if (controller.isLoading.value) {
-            return Center(
-              child: CircularProgressIndicator(
-                strokeWidth: 2,
-                valueColor: AlwaysStoppedAnimation<Color>(PrimaryColor),
-              ),
-            );
-          }
-
-          return FooterButton(
-            title: 'next'.tr,
-            fontSize: Dimensions.FONT_SIZE_DEFAULT,
-            onPress: controller.isValidAmount.value
-                ? () => controller.onAmountNextButtonPressed(amountTextController.text)
-                : null,
-          );
-        }),
+      bottomNavigationBar: BottomWidget(
+        children: [
+          Padding(
+            padding: EdgeInsets.only(
+              bottom: SizeConfig.screenHeight! * FooterTextPadding,
+            ),
+            child: Obx(() {
+              if (controller.isButtonLoading.value) {
+                return Center(child: CircularProgressIndicator());
+              } else {
+                return FooterButton(
+                  title: 'next'.tr,
+                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                  onPress: controller.isButtonLoading.value
+                      ? null
+                      : () => controller.onAmountNextButtonPressed(
+                          amountTextController.text,
+                        ),
+                );
+              }
+            }),
+          ),
+        ],
       ),
       body: Padding(
         padding: EdgeInsets.only(

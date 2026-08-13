@@ -105,7 +105,8 @@ class _AmountInputFieldState extends State<AmountInputField> {
                   SpaceVerticalSmall(),
                   Obx(
                     () => Text(
-                      "${'current_balance'.tr}: ৳${widget.currentBalance.value}",
+                      "${'current_balance'.tr}: "
+                      "${widget.currencySymbol}${widget.currentBalance.value}",
                     ),
                   ),
                 ],

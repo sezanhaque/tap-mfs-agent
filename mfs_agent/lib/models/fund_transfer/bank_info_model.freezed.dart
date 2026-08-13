@@ -15,7 +15,9 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$BankInfoModel {
 
-@JsonKey(name: "bankCode") String get bankCode;@JsonKey(name: "bankName") String get bankName;@JsonKey(name: "bankShortName") String get bankShortName;@JsonKey(name: "logo") String get logo;@JsonKey(name: "accountType") AccountType get accountType;@JsonKey(name: "addMoneyVisibility") bool get addMoneyVisibility;@JsonKey(name: "transferMoneyVisibility") bool get transferMoneyVisibility;@JsonKey(name: "addMoneyLinkRequired") bool get addMoneyLinkRequired;@JsonKey(name: "transferMoneyLinkRequired") bool get transferMoneyLinkRequired;@JsonKey(name: "directConnect") bool get directConnect;
+ String get bankCode; String get bankName; String get bankShortName; String get logo;// A bank type the app does not know about must not take down the whole
+// list, so unrecognised values decode to [AccountType.unknown].
+@JsonKey(unknownEnumValue: AccountType.unknown) AccountType get accountType; bool get addMoneyVisibility; bool get transferMoneyVisibility; bool get addMoneyLinkRequired; bool get transferMoneyLinkRequired; bool get directConnect;
 /// Create a copy of BankInfoModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +50,7 @@ abstract mixin class $BankInfoModelCopyWith<$Res>  {
   factory $BankInfoModelCopyWith(BankInfoModel value, $Res Function(BankInfoModel) _then) = _$BankInfoModelCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: "bankCode") String bankCode,@JsonKey(name: "bankName") String bankName,@JsonKey(name: "bankShortName") String bankShortName,@JsonKey(name: "logo") String logo,@JsonKey(name: "accountType") AccountType accountType,@JsonKey(name: "addMoneyVisibility") bool addMoneyVisibility,@JsonKey(name: "transferMoneyVisibility") bool transferMoneyVisibility,@JsonKey(name: "addMoneyLinkRequired") bool addMoneyLinkRequired,@JsonKey(name: "transferMoneyLinkRequired") bool transferMoneyLinkRequired,@JsonKey(name: "directConnect") bool directConnect
+ String bankCode, String bankName, String bankShortName, String logo,@JsonKey(unknownEnumValue: AccountType.unknown) AccountType accountType, bool addMoneyVisibility, bool transferMoneyVisibility, bool addMoneyLinkRequired, bool transferMoneyLinkRequired, bool directConnect
 });
 
 
@@ -159,7 +161,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: "bankCode")  String bankCode, @JsonKey(name: "bankName")  String bankName, @JsonKey(name: "bankShortName")  String bankShortName, @JsonKey(name: "logo")  String logo, @JsonKey(name: "accountType")  AccountType accountType, @JsonKey(name: "addMoneyVisibility")  bool addMoneyVisibility, @JsonKey(name: "transferMoneyVisibility")  bool transferMoneyVisibility, @JsonKey(name: "addMoneyLinkRequired")  bool addMoneyLinkRequired, @JsonKey(name: "transferMoneyLinkRequired")  bool transferMoneyLinkRequired, @JsonKey(name: "directConnect")  bool directConnect)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String bankCode,  String bankName,  String bankShortName,  String logo, @JsonKey(unknownEnumValue: AccountType.unknown)  AccountType accountType,  bool addMoneyVisibility,  bool transferMoneyVisibility,  bool addMoneyLinkRequired,  bool transferMoneyLinkRequired,  bool directConnect)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BankInfoModel() when $default != null:
 return $default(_that.bankCode,_that.bankName,_that.bankShortName,_that.logo,_that.accountType,_that.addMoneyVisibility,_that.transferMoneyVisibility,_that.addMoneyLinkRequired,_that.transferMoneyLinkRequired,_that.directConnect);case _:
@@ -180,7 +182,7 @@ return $default(_that.bankCode,_that.bankName,_that.bankShortName,_that.logo,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: "bankCode")  String bankCode, @JsonKey(name: "bankName")  String bankName, @JsonKey(name: "bankShortName")  String bankShortName, @JsonKey(name: "logo")  String logo, @JsonKey(name: "accountType")  AccountType accountType, @JsonKey(name: "addMoneyVisibility")  bool addMoneyVisibility, @JsonKey(name: "transferMoneyVisibility")  bool transferMoneyVisibility, @JsonKey(name: "addMoneyLinkRequired")  bool addMoneyLinkRequired, @JsonKey(name: "transferMoneyLinkRequired")  bool transferMoneyLinkRequired, @JsonKey(name: "directConnect")  bool directConnect)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String bankCode,  String bankName,  String bankShortName,  String logo, @JsonKey(unknownEnumValue: AccountType.unknown)  AccountType accountType,  bool addMoneyVisibility,  bool transferMoneyVisibility,  bool addMoneyLinkRequired,  bool transferMoneyLinkRequired,  bool directConnect)  $default,) {final _that = this;
 switch (_that) {
 case _BankInfoModel():
 return $default(_that.bankCode,_that.bankName,_that.bankShortName,_that.logo,_that.accountType,_that.addMoneyVisibility,_that.transferMoneyVisibility,_that.addMoneyLinkRequired,_that.transferMoneyLinkRequired,_that.directConnect);}
@@ -197,7 +199,7 @@ return $default(_that.bankCode,_that.bankName,_that.bankShortName,_that.logo,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: "bankCode")  String bankCode, @JsonKey(name: "bankName")  String bankName, @JsonKey(name: "bankShortName")  String bankShortName, @JsonKey(name: "logo")  String logo, @JsonKey(name: "accountType")  AccountType accountType, @JsonKey(name: "addMoneyVisibility")  bool addMoneyVisibility, @JsonKey(name: "transferMoneyVisibility")  bool transferMoneyVisibility, @JsonKey(name: "addMoneyLinkRequired")  bool addMoneyLinkRequired, @JsonKey(name: "transferMoneyLinkRequired")  bool transferMoneyLinkRequired, @JsonKey(name: "directConnect")  bool directConnect)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String bankCode,  String bankName,  String bankShortName,  String logo, @JsonKey(unknownEnumValue: AccountType.unknown)  AccountType accountType,  bool addMoneyVisibility,  bool transferMoneyVisibility,  bool addMoneyLinkRequired,  bool transferMoneyLinkRequired,  bool directConnect)?  $default,) {final _that = this;
 switch (_that) {
 case _BankInfoModel() when $default != null:
 return $default(_that.bankCode,_that.bankName,_that.bankShortName,_that.logo,_that.accountType,_that.addMoneyVisibility,_that.transferMoneyVisibility,_that.addMoneyLinkRequired,_that.transferMoneyLinkRequired,_that.directConnect);case _:
@@ -212,19 +214,21 @@ return $default(_that.bankCode,_that.bankName,_that.bankShortName,_that.logo,_th
 @JsonSerializable()
 
 class _BankInfoModel implements BankInfoModel {
-  const _BankInfoModel({@JsonKey(name: "bankCode") required this.bankCode, @JsonKey(name: "bankName") required this.bankName, @JsonKey(name: "bankShortName") required this.bankShortName, @JsonKey(name: "logo") required this.logo, @JsonKey(name: "accountType") required this.accountType, @JsonKey(name: "addMoneyVisibility") required this.addMoneyVisibility, @JsonKey(name: "transferMoneyVisibility") required this.transferMoneyVisibility, @JsonKey(name: "addMoneyLinkRequired") required this.addMoneyLinkRequired, @JsonKey(name: "transferMoneyLinkRequired") required this.transferMoneyLinkRequired, @JsonKey(name: "directConnect") required this.directConnect});
+  const _BankInfoModel({required this.bankCode, required this.bankName, this.bankShortName = "", this.logo = "", @JsonKey(unknownEnumValue: AccountType.unknown) this.accountType = AccountType.unknown, this.addMoneyVisibility = false, this.transferMoneyVisibility = false, this.addMoneyLinkRequired = false, this.transferMoneyLinkRequired = false, this.directConnect = false});
   factory _BankInfoModel.fromJson(Map<String, dynamic> json) => _$BankInfoModelFromJson(json);
 
-@override@JsonKey(name: "bankCode") final  String bankCode;
-@override@JsonKey(name: "bankName") final  String bankName;
-@override@JsonKey(name: "bankShortName") final  String bankShortName;
-@override@JsonKey(name: "logo") final  String logo;
-@override@JsonKey(name: "accountType") final  AccountType accountType;
-@override@JsonKey(name: "addMoneyVisibility") final  bool addMoneyVisibility;
-@override@JsonKey(name: "transferMoneyVisibility") final  bool transferMoneyVisibility;
-@override@JsonKey(name: "addMoneyLinkRequired") final  bool addMoneyLinkRequired;
-@override@JsonKey(name: "transferMoneyLinkRequired") final  bool transferMoneyLinkRequired;
-@override@JsonKey(name: "directConnect") final  bool directConnect;
+@override final  String bankCode;
+@override final  String bankName;
+@override@JsonKey() final  String bankShortName;
+@override@JsonKey() final  String logo;
+// A bank type the app does not know about must not take down the whole
+// list, so unrecognised values decode to [AccountType.unknown].
+@override@JsonKey(unknownEnumValue: AccountType.unknown) final  AccountType accountType;
+@override@JsonKey() final  bool addMoneyVisibility;
+@override@JsonKey() final  bool transferMoneyVisibility;
+@override@JsonKey() final  bool addMoneyLinkRequired;
+@override@JsonKey() final  bool transferMoneyLinkRequired;
+@override@JsonKey() final  bool directConnect;
 
 /// Create a copy of BankInfoModel
 /// with the given fields replaced by the non-null parameter values.
@@ -259,7 +263,7 @@ abstract mixin class _$BankInfoModelCopyWith<$Res> implements $BankInfoModelCopy
   factory _$BankInfoModelCopyWith(_BankInfoModel value, $Res Function(_BankInfoModel) _then) = __$BankInfoModelCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: "bankCode") String bankCode,@JsonKey(name: "bankName") String bankName,@JsonKey(name: "bankShortName") String bankShortName,@JsonKey(name: "logo") String logo,@JsonKey(name: "accountType") AccountType accountType,@JsonKey(name: "addMoneyVisibility") bool addMoneyVisibility,@JsonKey(name: "transferMoneyVisibility") bool transferMoneyVisibility,@JsonKey(name: "addMoneyLinkRequired") bool addMoneyLinkRequired,@JsonKey(name: "transferMoneyLinkRequired") bool transferMoneyLinkRequired,@JsonKey(name: "directConnect") bool directConnect
+ String bankCode, String bankName, String bankShortName, String logo,@JsonKey(unknownEnumValue: AccountType.unknown) AccountType accountType, bool addMoneyVisibility, bool transferMoneyVisibility, bool addMoneyLinkRequired, bool transferMoneyLinkRequired, bool directConnect
 });
 
 

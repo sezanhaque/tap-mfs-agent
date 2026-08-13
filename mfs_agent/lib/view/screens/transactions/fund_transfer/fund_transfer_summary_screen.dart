@@ -1,19 +1,18 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../controller/fund_transfer_controller.dart';
 import '../../../../helper/colors_utils.dart';
 import '../../../../helper/route_helper.dart';
+import '../../../../helper/size_config.dart';
 import '../../../../helper/ui_utils.dart';
-import '../../../../models/transaction/transaction_info_model.dart';
 import '../../../../models/transaction/transaction_summary_info_model.dart';
 import '../../../../util/dimensions.dart';
-import '../../../../util/image_constants.dart';
+import '../../../commonComponents/bank_header_card.dart';
+import '../../../commonComponents/bottom_widget.dart';
 import '../../../commonComponents/card.dart';
 import '../../../commonComponents/custom_app_bar.dart';
 import '../../../commonComponents/footer_button.dart';
-import '../../../commonComponents/transaction/transaction_info_widget.dart';
 
 class FundTransferSummaryScreen extends StatefulWidget {
   const FundTransferSummaryScreen({super.key});
@@ -28,32 +27,25 @@ class _FundTransferSummaryScreen extends State<FundTransferSummaryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    SizeConfig().init(context);
+
     return Scaffold(
       resizeToAvoidBottomInset: true,
       appBar: CustomAppBar(title: 'fund_transfer'.tr),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.only(
-          left: AppLeftPadding,
-          right: AppRightPadding,
-          bottom: AppRightPadding,
-        ),
-        child: Obx(() {
-          if (controller.isButtonLoading.value) {
-            return Center(
-              child: CircularProgressIndicator(
-                strokeWidth: 2,
-                valueColor: AlwaysStoppedAnimation<Color>(PrimaryColor),
-              ),
-            );
-          }
-
-          return FooterButton(
-            title: 'next'.tr,
-            fontSize: Dimensions.FONT_SIZE_DEFAULT,
-            onPress: () =>
-                Get.toNamed(RouteHelper.getFundTransferSubmitScreenRoute()),
-          );
-        }),
+      bottomNavigationBar: BottomWidget(
+        children: [
+          Padding(
+            padding: EdgeInsets.only(
+              bottom: SizeConfig.screenHeight! * FooterTextPadding,
+            ),
+            child: FooterButton(
+              title: 'next'.tr,
+              fontSize: Dimensions.FONT_SIZE_DEFAULT,
+              onPress: () =>
+                  Get.toNamed(RouteHelper.getFundTransferSubmitScreenRoute()),
+            ),
+          ),
+        ],
       ),
       body: Padding(
         padding: EdgeInsets.only(
@@ -64,7 +56,10 @@ class _FundTransferSummaryScreen extends State<FundTransferSummaryScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildBankInfoSection(),
+            BankHeaderCard(
+              logoUrl: controller.selectedBank?.logo ?? "",
+              bankName: controller.selectedBank?.bankName ?? "",
+            ),
             SpaceVerticalMedium(),
             Text(
               "billing_information".tr,
@@ -93,35 +88,7 @@ class _FundTransferSummaryScreen extends State<FundTransferSummaryScreen> {
               ),
             ),
             SpaceVerticalMedium(),
-            Obx(
-              () => TransactionInfoWidget(
-                newBalance: controller.projectedBalance,
-                rows: [
-                  TransactionRow(
-                    cells: [
-                      InfoCellModel(
-                        title: "amount".tr,
-                        text: "৳ ${controller.amount.toStringAsFixed(2)}",
-                      ),
-                      InfoCellModel(title: "commission".tr, text: "0.00"),
-                    ],
-                  ),
-                  TransactionRow(
-                    cells: [
-                      InfoCellModel(
-                        title: "charge".tr,
-                        text:
-                            "৳ ${controller.transactionFee.toStringAsFixed(2)}",
-                      ),
-                      InfoCellModel(
-                        title: "net_amount".tr,
-                        text: "৳ ${controller.totalAmount.toStringAsFixed(2)}",
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
+            Obx(() => controller.widgetService.transactionInfo(controller)),
           ],
         ),
       ),
@@ -144,53 +111,6 @@ class _FundTransferSummaryScreen extends State<FundTransferSummaryScreen> {
           ),
         ),
       ],
-    );
-  }
-
-  Widget _buildBankInfoSection() {
-    return Container(
-      padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadiusMedium,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.1),
-            spreadRadius: 1,
-            blurRadius: 4,
-            offset: Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 52,
-            height: 52,
-            decoration: BoxDecoration(borderRadius: BorderRadiusMedium),
-            child: CachedNetworkImage(
-              width: Dimensions.LOGO_WIDTH,
-              height: Dimensions.LOGO_HEIGHT,
-              imageUrl: controller.selectedBank?.logo ?? "",
-              fit: BoxFit.contain,
-              placeholder: (context, url) => CircularProgressIndicator(),
-              errorWidget: (context, url, error) =>
-                  Image.asset(ImageConstants.TAP_LOGO, fit: BoxFit.contain),
-            ),
-          ),
-          SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
-          Expanded(
-            child: Text(
-              controller.selectedBank!.bankName,
-              style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_LARGE,
-                fontWeight: FontWeight.w600,
-                color: Colors.black87,
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 

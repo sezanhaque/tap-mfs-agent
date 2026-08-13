@@ -11,5 +11,6 @@ sealed class BankAccountListRequestModel with _$BankAccountListRequestModel {
     required int linkedAccountListType,
   }) = _BankAccountListRequestModel;
 
-  factory BankAccountListRequestModel.fromJson(Map<String, dynamic> json) => _$BankAccountListRequestModelFromJson(json);
+  factory BankAccountListRequestModel.fromJson(Map<String, dynamic> json) =>
+      _$BankAccountListRequestModelFromJson(json);
 }

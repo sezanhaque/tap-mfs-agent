@@ -123,6 +123,8 @@ class AppConstants {
     GET_FEES_AND_COMMISSION,
 
     // Fund Transfer
+    // NOTE: the account-list endpoint is already covered by `accountListUri`
+    // above — it and `fund_transfer_bank_account_list` are the same path.
     getBankList,
     bank_link_account,
     bank_unlink_account,

@@ -12,7 +12,8 @@ sealed class BankAccountResponseModel with _$BankAccountResponseModel {
     String? token,
     String? status,
     String? remark,
-}) = _BankAccountResponseModel;
+  }) = _BankAccountResponseModel;
 
-  factory BankAccountResponseModel.fromJson(Map<String, dynamic> json) => _$BankAccountResponseModelFromJson(json);
+  factory BankAccountResponseModel.fromJson(Map<String, dynamic> json) =>
+      _$BankAccountResponseModelFromJson(json);
 }

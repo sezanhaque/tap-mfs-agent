@@ -4,6 +4,7 @@ import 'package:agentapp/view/screens/transactions/fund_transfer/fund_transfer_s
 import 'package:get/get.dart';
 
 import '../binding/army_recrt_fees_binding.dart';
+import '../binding/fund_transfer_binding.dart';
 import '../binding/token_history_binding.dart';
 import '../binding/utility_bill_binding.dart';
 import '../view/screens/about/about_screen.dart';
@@ -107,6 +108,8 @@ class RouteHelper {
     _otpInput,
     _userStatusMobileNumberInput,
     _customerRegOtpInput,
+    // PIN entry for a fund transfer — same exposure as any other PIN screen.
+    _fundTransferSubmitScreen,
   ];
 
   static const String _userStatusMobileNumberInput =
@@ -291,8 +294,7 @@ class RouteHelper {
   static String getFundTransferSummaryScreenRoute() =>
       _fundTransferSummaryScreen;
 
-  static String getFundTransferSubmitScreenRoute() =>
-      _fundTransferSubmitScreen;
+  static String getFundTransferSubmitScreenRoute() => _fundTransferSubmitScreen;
 
   static String getReceiptDetailsRoute() => _receiptDetails;
 
@@ -774,7 +776,11 @@ class RouteHelper {
       page: () => TrnsAddMoneySuccessScreen(),
     ),
 
-    GetPage(name: _fundTransferScreen, page: () => const FundTransferScreen()),
+    GetPage(
+      name: _fundTransferScreen,
+      page: () => const FundTransferScreen(),
+      binding: FundTransferBinding(),
+    ),
     GetPage(
       name: _fundTransferBankInfoScreen,
       page: () => const FundTransferBankInfoScreen(),

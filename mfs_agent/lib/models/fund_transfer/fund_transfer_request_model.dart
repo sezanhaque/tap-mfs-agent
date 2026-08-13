@@ -5,7 +5,7 @@ part 'fund_transfer_request_model.freezed.dart';
 part 'fund_transfer_request_model.g.dart';
 
 @freezed
-sealed class FundTransferRequestModel with _$FundTransferRequestModel{
+sealed class FundTransferRequestModel with _$FundTransferRequestModel {
   const factory FundTransferRequestModel({
     required String accountName,
     required String accountNumber,
@@ -14,7 +14,8 @@ sealed class FundTransferRequestModel with _$FundTransferRequestModel{
     required String bankCode,
     required String pin,
     required String amount,
-}) = _FundTransferRequestModel;
+  }) = _FundTransferRequestModel;
 
-  factory FundTransferRequestModel.fromJson(Map<String, dynamic> json) => _$FundTransferRequestModelFromJson(json);
+  factory FundTransferRequestModel.fromJson(Map<String, dynamic> json) =>
+      _$FundTransferRequestModelFromJson(json);
 }

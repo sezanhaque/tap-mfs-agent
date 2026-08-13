@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
@@ -7,10 +6,13 @@ import 'package:get/get.dart';
 import '../../../../controller/fund_transfer_controller.dart';
 import '../../../../helper/colors_utils.dart';
 import '../../../../helper/route_helper.dart';
+import '../../../../helper/size_config.dart';
 import '../../../../helper/ui_utils.dart';
 import '../../../../util/dimensions.dart';
-import '../../../../util/image_constants.dart';
+import '../../../commonComponents/bank_header_card.dart';
+import '../../../commonComponents/bottom_widget.dart';
 import '../../../commonComponents/custom_app_bar.dart';
+import '../../../commonComponents/custom_snackbar.dart';
 import '../../../commonComponents/footer_button.dart';
 import '../../../commonComponents/shadowed_text_field.dart';
 
@@ -24,16 +26,23 @@ class FundTransferLinkAccountScreen extends StatefulWidget {
 
 class _FundTransferLinkAccountScreen
     extends State<FundTransferLinkAccountScreen> {
-  final FundTransferController controller = Get.find();
+  final FundTransferController controller = Get.find<FundTransferController>();
+
+  /// Belongs to this screen instance. Held on the controller it would be shared
+  /// by two live `FormBuilder`s if this route were ever pushed twice.
+  final GlobalKey<FormBuilderState> linkAccountInputFormKey =
+      GlobalKey<FormBuilderState>();
+
+  @override
+  void initState() {
+    super.initState();
+    controller.accountHolderNameController.clear();
+    controller.accountNumberController.clear();
+  }
 
   void _onNextPressed(FundTransferController controller) {
-    if (controller.accountNumberController.text.isEmpty) {
-      Get.snackbar(
-        'Error',
-        'Please enter account number',
-        backgroundColor: Colors.red[100],
-        colorText: Colors.red[900],
-      );
+    if (controller.accountNumberController.text.trim().isEmpty) {
+      showCustomSnackBar('required'.tr, isError: true);
       return;
     }
 
@@ -42,25 +51,26 @@ class _FundTransferLinkAccountScreen
 
   @override
   Widget build(BuildContext context) {
+    SizeConfig().init(context);
+
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: Colors.grey[50],
       appBar: CustomAppBar(title: 'fund_transfer'.tr),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.only(
-          left: AppLeftPadding,
-          right: AppRightPadding,
-          bottom: AppRightPadding,
-        ),
-        child: Obx(
-          () => FooterButton(
-            title: 'next'.tr,
-            fontSize: Dimensions.FONT_SIZE_DEFAULT,
-            onPress: controller.isLinkAccountInputFormValid.value
-                ? () => _onNextPressed(controller)
-                : null,
+      bottomNavigationBar: BottomWidget(
+        children: [
+          Padding(
+            padding: EdgeInsets.only(
+              bottom: SizeConfig.screenHeight! * FooterTextPadding,
+            ),
+            child: FooterButton(
+              title: 'next'.tr,
+              fontSize: Dimensions.FONT_SIZE_DEFAULT,
+              onPress: controller.isLinkAccountInputFormValid.value
+                  ? () => _onNextPressed(controller)
+                  : null,
+            ),
           ),
-        ),
+        ],
       ),
       body: Padding(
         padding: EdgeInsets.only(
@@ -70,7 +80,10 @@ class _FundTransferLinkAccountScreen
         ),
         child: Column(
           children: [
-            _buildBankInfoSection(),
+            BankHeaderCard(
+              logoUrl: controller.selectedBank?.logo ?? "",
+              bankName: controller.selectedBank?.bankName ?? "",
+            ),
             SpaceVerticalMedium(),
             Expanded(
               child: SingleChildScrollView(
@@ -78,13 +91,13 @@ class _FundTransferLinkAccountScreen
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
                 child: FormBuilder(
-                  key: controller.linkAccountInputFormKey,
+                  key: linkAccountInputFormKey,
                   autovalidateMode: AutovalidateMode.disabled,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _buildInputField(
-                        formKey: controller.linkAccountInputFormKey,
+                        formKey: linkAccountInputFormKey,
                         label: 'account_number'.tr,
                         hint: 'account_number_hint'.tr,
                         controller: controller.accountNumberController,
@@ -95,6 +108,7 @@ class _FundTransferLinkAccountScreen
                             controller.accountNumberInputFormatters,
                         onChange: (val) {
                           controller.onTextInputChange(
+                            formKey: linkAccountInputFormKey,
                             formControlName: 'account_number',
                             value: val,
                           );
@@ -108,7 +122,7 @@ class _FundTransferLinkAccountScreen
                       ),
                       SpaceVerticalMedium(),
                       _buildInputField(
-                        formKey: controller.linkAccountInputFormKey,
+                        formKey: linkAccountInputFormKey,
                         label: 'account_holder_name'.tr,
                         hint: 'account_holder_name_hint'.tr,
                         controller: controller.accountHolderNameController,
@@ -119,6 +133,7 @@ class _FundTransferLinkAccountScreen
                             controller.accountHolderNameInputFormatters,
                         onChange: (val) {
                           controller.onTextInputChange(
+                            formKey: linkAccountInputFormKey,
                             formControlName: 'account_holder_name',
                             value: val,
                           );
@@ -165,53 +180,6 @@ class _FundTransferLinkAccountScreen
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildBankInfoSection() {
-    return Container(
-      padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(10.0),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.1),
-            spreadRadius: 1,
-            blurRadius: 4,
-            offset: Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 52,
-            height: 52,
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
-            child: CachedNetworkImage(
-              width: Dimensions.LOGO_WIDTH,
-              height: Dimensions.LOGO_HEIGHT,
-              imageUrl: controller.selectedBank?.logo ?? "",
-              fit: BoxFit.contain,
-              placeholder: (context, url) => CircularProgressIndicator(),
-              errorWidget: (context, url, error) =>
-                  Image.asset(ImageConstants.TAP_LOGO, fit: BoxFit.contain),
-            ),
-          ),
-          SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
-          Expanded(
-            child: Text(
-              controller.selectedBank?.bankName ?? "",
-              style: TextStyle(
-                fontSize: Dimensions.FONT_SIZE_LARGE,
-                fontWeight: FontWeight.w600,
-                color: Colors.black87,
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }

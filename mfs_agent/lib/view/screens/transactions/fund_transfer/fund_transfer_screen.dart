@@ -1,11 +1,10 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../controller/fund_transfer_controller.dart';
+import '../../../../helper/route_helper.dart';
 import '../../../../helper/ui_utils.dart';
-import '../../../../util/dimensions.dart';
-import '../../../../util/image_constants.dart';
+import '../../../commonComponents/bank_logo.dart';
 import '../../../commonComponents/custom_app_bar.dart';
 import '../../../commonComponents/search_bar_widget.dart';
 
@@ -46,7 +45,7 @@ class _FundTransferScreenState extends State<FundTransferScreen> {
             ),
             Expanded(
               child: Obx(() {
-                if (controller.isLoading.value) {
+                if (controller.isBankListLoading.value) {
                   return const Center(child: CircularProgressIndicator());
                 }
 
@@ -61,6 +60,7 @@ class _FundTransferScreenState extends State<FundTransferScreen> {
                     final bankInfo = controller.filteredBankList[index];
 
                     return ListTile(
+                      key: ValueKey(bankInfo.bankCode),
                       contentPadding: EdgeInsets.zero,
                       shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadiusMedium,
@@ -70,23 +70,13 @@ class _FundTransferScreenState extends State<FundTransferScreen> {
                         Icons.arrow_forward,
                         color: Colors.green,
                       ),
-                      leading: SizedBox(
-                        width: Dimensions.LOGO_WIDTH,
-                        height: Dimensions.LOGO_HEIGHT,
-                        child: CachedNetworkImage(
-                          width: Dimensions.LOGO_WIDTH,
-                          height: Dimensions.LOGO_HEIGHT,
-                          imageUrl: bankInfo.logo,
-                          fit: BoxFit.contain,
-                          placeholder: (context, url) =>
-                              CircularProgressIndicator(),
-                          errorWidget: (context, url, error) => Image.asset(
-                            ImageConstants.TAP_LOGO,
-                            fit: BoxFit.contain,
-                          ),
-                        ),
-                      ),
-                      onTap: () => controller.selectBank(bankInfo),
+                      leading: BankLogo(logoUrl: bankInfo.logo),
+                      onTap: () {
+                        controller.selectBank(bankInfo);
+                        Get.toNamed(
+                          RouteHelper.getFundTransferBankInfoScreenRoute(),
+                        );
+                      },
                     );
                   },
                 );
