@@ -1,4 +1,5 @@
 import 'package:agentapp/controller/sign_in_controller.dart';
+import 'package:agentapp/controller/otp_controller.dart';
 import 'package:agentapp/controller/user_status_controller.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
@@ -33,42 +34,41 @@ class PinInputScreenState extends State<PinInputScreen> {
   }
 
   /// This function is called when the next button is pressed
-  void onNextTap(SignInController signInController) {
+  Future<void> onNextTap(SignInController signInController) async {
     signInController.mobileNumber =
         Get.find<UserStatusController>().mobileNumber.value;
 
-    signInController.checkDeviceInfo().then((Response response) async {
-      if (response.statusCode == 200) {
-        bool disableOtpAutoread = false;
-        final int statusCode = response.body["statusCode"] ?? 0;
-        final String otpRefId = response.body["otpReferenceId"] ?? "";
+    final otpController = Get.isRegistered<OtpController>()
+        ? Get.find<OtpController>()
+        : Get.put(OtpController());
 
-        if ((statusCode != 0 && statusCode != 201) || (otpRefId.length > 4)) {
-          if (response.body.containsKey("disableOtpAutoread")) {
-            disableOtpAutoread = response.body["disableOtpAutoread"];
-          }
+    await otpController.prepareForOtpEntry();
 
-          if (kDebugMode &&
-              signInController.mobileNumber!.contains("01550703243")) {
-            disableOtpAutoread = true;
-          }
+    Response response = await signInController.checkDeviceInfo();
+    if (response.statusCode == 200) {
+      bool disableOtpAutoread = false;
+      if (response.body.containsKey("disableOtpAutoread")) {
+        disableOtpAutoread = response.body["disableOtpAutoread"];
+      }
 
-          signInController.pin.value = "";
-          ctrl1.clear();
+      signInController.pin.value = "";
+      ctrl1.clear();
 
-          Get.toNamed(
-            RouteHelper.getOtpInputRoute(),
-            parameters: {"disableOtpAutoread": disableOtpAutoread ? '1' : '0'},
-          );
-        } else {
-          showCustomSnackBar(getResponseMessage(response));
-        }
-      } else if (response.statusCode != 401 &&
+      Get.toNamed(
+        RouteHelper.getOtpInputRoute(),
+        parameters: {"disableOtpAutoread": disableOtpAutoread ? '1' : '0'},
+      );
+    } else {
+      if (Get.isRegistered<OtpController>()) {
+        Get.delete<OtpController>(force: true);
+      }
+
+      if (response.statusCode != 401 &&
           response.statusCode != 406 &&
           response.statusCode != 409) {
         showCustomSnackBar(getResponseMessage(response));
       }
-    });
+    }
   }
 
   @override

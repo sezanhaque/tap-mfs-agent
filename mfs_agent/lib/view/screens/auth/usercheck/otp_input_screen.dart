@@ -12,7 +12,9 @@ import 'package:pin_code_fields/pin_code_fields.dart';
 
 /// This is the screen where the user enters the OTP sent to their phone number.
 class OtpInputScreen extends StatelessWidget {
-  final OtpController otpController = Get.put(OtpController());
+  final OtpController otpController = Get.isRegistered<OtpController>()
+      ? Get.find<OtpController>()
+      : Get.put(OtpController());
   final UserStatusController userStatusController =
       Get.find<UserStatusController>();
 
@@ -25,6 +27,7 @@ class OtpInputScreen extends StatelessWidget {
       child: GetBuilder<UserStatusController>(
         initState: (_) {
           userStatusController.otp.value = "";
+          otpController.startTimer();
         },
         builder: (userStatusController) {
           return Scaffold(

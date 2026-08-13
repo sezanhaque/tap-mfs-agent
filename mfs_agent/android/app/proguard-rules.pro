@@ -23,6 +23,13 @@
 -dontwarn sun.misc.**
 #-keep class com.google.gson.stream.** { *; }
 
+# Remove source file names and lines from the bytecode
+-renamesourcefileattribute SourceFile
+#-keepattributes SourceFile,LineNumberTable
+
+# Flatten the package hierarchy into a single anonymous package
+-repackageclasses ''
+
 # Prevent proguard from stripping interface information from TypeAdapter, TypeAdapterFactory,
 # JsonSerializer, JsonDeserializer instances (so they can be used in @JsonAdapter)
 -keep class * extends com.google.gson.TypeAdapter

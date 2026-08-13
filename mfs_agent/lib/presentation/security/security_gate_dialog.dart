@@ -18,18 +18,18 @@ const Map<SecurityThreat, _ThreatStrings> _threatStrings = {
       _ThreatStrings('security_root_title', 'security_root_desc'),
   SecurityThreat.emulator:
       _ThreatStrings('security_emulator_title', 'security_emulator_desc'),
-  // SecurityThreat.debugBuild:
-  //     _ThreatStrings('security_debug_title', 'security_debug_desc'),
-  // SecurityThreat.debuggerAttached:
-  //     _ThreatStrings('security_debugger_title', 'security_debugger_desc'),
-  // SecurityThreat.adbEnabled:
-  //     _ThreatStrings('security_adb_title', 'security_adb_desc'),
+  SecurityThreat.debugBuild:
+      _ThreatStrings('security_debug_title', 'security_debug_desc'),
+  SecurityThreat.debuggerAttached:
+      _ThreatStrings('security_debugger_title', 'security_debugger_desc'),
+  SecurityThreat.adbEnabled:
+      _ThreatStrings('security_adb_title', 'security_adb_desc'),
   SecurityThreat.tamper:
       _ThreatStrings('security_tamper_title', 'security_tamper_desc'),
   SecurityThreat.hook:
       _ThreatStrings('security_hook_title', 'security_hook_desc'),
-  SecurityThreat.accessibility: _ThreatStrings(
-      'security_accessibility_title', 'security_accessibility_desc'),
+  // SecurityThreat.accessibility: _ThreatStrings(
+  //     'security_accessibility_title', 'security_accessibility_desc'),
 };
 
 /// Full-screen security gate overlay. Hosted by `GateHost` above the Navigator
@@ -121,18 +121,18 @@ class SecurityGateOverlay extends StatelessWidget {
   List<Widget> _recoverableInstructions(List<SecurityFinding> findings) {
     final threats = findings.map((f) => f.threat).toSet();
     return [
-      // if (threats.contains(SecurityThreat.adbEnabled))
-      //   Text(
-      //     'security_adb_instruction'.tr,
-      //     textAlign: TextAlign.center,
-      //     style: const TextStyle(color: SubTextColor),
-      //   ),
-      if (threats.contains(SecurityThreat.accessibility))
+      if (threats.contains(SecurityThreat.adbEnabled))
         Text(
-          'security_accessibility_instruction'.tr,
+          'security_adb_instruction'.tr,
           textAlign: TextAlign.center,
           style: const TextStyle(color: SubTextColor),
         ),
+      // if (threats.contains(SecurityThreat.accessibility))
+      //   Text(
+      //     'security_accessibility_instruction'.tr,
+      //     textAlign: TextAlign.center,
+      //     style: const TextStyle(color: SubTextColor),
+      //   ),
     ];
   }
 
@@ -155,20 +155,20 @@ class SecurityGateOverlay extends StatelessWidget {
           ),
           SpaceVerticalSmall(),
         ],
-        if (threats.contains(SecurityThreat.accessibility)) ...[
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: PrimaryColor,
-                foregroundColor: BtnTextColor,
-              ),
-              onPressed: service.openAccessibilitySettings,
-              child: Text('security_open_accessibility_settings'.tr),
-            ),
-          ),
-          SpaceVerticalSmall(),
-        ],
+        // if (threats.contains(SecurityThreat.accessibility)) ...[
+        //   SizedBox(
+        //     width: double.infinity,
+        //     child: ElevatedButton(
+        //       style: ElevatedButton.styleFrom(
+        //         backgroundColor: PrimaryColor,
+        //         foregroundColor: BtnTextColor,
+        //       ),
+        //       onPressed: service.openAccessibilitySettings,
+        //       child: Text('security_open_accessibility_settings'.tr),
+        //     ),
+        //   ),
+        //   SpaceVerticalSmall(),
+        // ],
         Obx(
           () => SizedBox(
             width: double.infinity,

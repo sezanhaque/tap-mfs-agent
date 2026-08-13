@@ -15,7 +15,7 @@ enum SecurityThreat {
   adbEnabled,
   tamper,
   hook,
-  accessibility,
+  // accessibility,
 }
 
 /// Severity tier that decides how the startup gate reacts.
@@ -32,8 +32,8 @@ extension SecurityThreatSeverity on SecurityThreat {
   ThreatSeverity get severity {
     switch (this) {
       case SecurityThreat.adbEnabled:
-      case SecurityThreat.accessibility:
-        return ThreatSeverity.recoverable;
+      // case SecurityThreat.accessibility:
+      //   return ThreatSeverity.recoverable;
       case SecurityThreat.root:
       case SecurityThreat.emulator:
       case SecurityThreat.debugBuild:
@@ -61,8 +61,8 @@ extension SecurityThreatSeverity on SecurityThreat {
         return 'isTampered';
       case SecurityThreat.hook:
         return 'isHooked';
-      case SecurityThreat.accessibility:
-        return 'isAccessibilityAbuse';
+      // case SecurityThreat.accessibility:
+      //   return 'isAccessibilityAbuse';
     }
   }
 }
