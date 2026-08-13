@@ -34,6 +34,11 @@ class PrinterController extends GetxController {
   /// Whether the Bluetooth radio was on the last time it was checked.
   final RxBool isBluetoothOn = false.obs;
 
+  /// True when a Bluetooth permission was denied with "Don't ask again", so the
+  /// picker can send the agent to App Info — the only place that state can be
+  /// undone.
+  final RxBool permissionBlocked = false.obs;
+
   /// MAC address of the printer used last, empty until one has been picked.
   ///
   /// Only drives the highlight in the picker — printing always uses the device
@@ -53,6 +58,9 @@ class PrinterController extends GetxController {
     try {
       final PrinterFailure? failure =
           await ThermalPrinterService.ensurePermission();
+      permissionBlocked.value =
+          failure == PrinterFailure.permissionPermanentlyDenied;
+
       if (failure != null) {
         _showFailure(failure);
         devices.clear();
@@ -69,6 +77,20 @@ class PrinterController extends GetxController {
     } finally {
       isLoadingDevices.value = false;
     }
+  }
+
+  /// Switch the Bluetooth radio on and repopulate the picker.
+  ///
+  /// The system dialog keeps the agent inside the sheet, so the list can simply
+  /// reload once it is answered. When the dialog cannot be raised (or is
+  /// declined) this falls back to the Bluetooth settings screen; [loadDevices]
+  /// runs either way, which also covers the agent returning from Settings with
+  /// the radio switched on.
+  Future<void> enableBluetooth() async {
+    final bool enabled = await ThermalPrinterService.requestEnableBluetooth();
+    if (!enabled) await ThermalPrinterService.openBluetoothSettings();
+
+    await loadDevices();
   }
 
   /// Record [device] as the most recently used printer, so the picker can

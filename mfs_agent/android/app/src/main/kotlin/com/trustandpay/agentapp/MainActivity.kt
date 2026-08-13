@@ -23,6 +23,7 @@ import com.trustandpay.agentapp.service.SimStateHandler
 import com.trustandpay.agentapp.service.SecurityUtilsService
 import com.trustandpay.agentapp.service.SecureTransportService
 import com.trustandpay.agentapp.service.ScreenGuardService
+import com.trustandpay.agentapp.service.BluetoothRadioService
 import com.trustandpay.agentapp.security.SensitiveScreenGuard
 import android.view.MotionEvent
 
@@ -55,6 +56,9 @@ class MainActivity : FlutterFragmentActivity() {
 
         // Register sensitive-screen guard (FLAG_SECURE + overlay defense) plugin
         flutterEngine.plugins.add(ScreenGuardService())
+
+        // Register the enable-bluetooth / bluetooth-settings plugin used by the printer picker
+        flutterEngine.plugins.add(BluetoothRadioService())
 
         imageService = ImageService(applicationContext)
 

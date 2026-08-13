@@ -6,14 +6,16 @@ import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/view/commonComponents/custom_icon_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:print_bluetooth_thermal/print_bluetooth_thermal.dart';
 
 /// Show the paired-device picker and resolve to the chosen printer, or null if
 /// the agent dismissed the sheet without picking one.
 ///
 /// Devices come from the OS bonded list, so a printer has to be paired in
-/// Android Bluetooth settings once before it appears here. The sheet links out
-/// to those settings for exactly that reason.
+/// Android Bluetooth settings once before it appears here — hence the pairing
+/// hint at the bottom. Turning the radio on does not need that trip: the sheet
+/// raises Android's enable-Bluetooth dialog in place and reloads itself.
 Future<BluetoothInfo?> showPrinterSelectorBottomSheet() async {
   final PrinterController controller = PrinterController.instance;
 
@@ -75,12 +77,23 @@ Widget _deviceList(PrinterController controller) {
       );
     }
 
+    // Only App Info can undo a "Don't ask again", so this state links there
+    // rather than to anything Bluetooth.
+    if (controller.permissionBlocked.value) {
+      return _emptyState(
+        icon: Icons.lock_outline,
+        message: 'printer_permission_permanently_denied'.tr,
+        actionLabel: 'open_app_settings'.tr,
+        onAction: openAppSettings,
+      );
+    }
+
     if (!controller.isBluetoothOn.value) {
       return _emptyState(
         icon: Icons.bluetooth_disabled,
         message: 'printer_bluetooth_off'.tr,
-        actionLabel: 'open_bluetooth_settings'.tr,
-        onAction: ThermalPrinterService.openBluetoothSettings,
+        actionLabel: 'turn_on_bluetooth'.tr,
+        onAction: controller.enableBluetooth,
       );
     }
 

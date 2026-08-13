@@ -501,6 +501,8 @@
   "unknown_device": "অজানা ডিভাইস",
   "refresh": "রিফ্রেশ",
   "open_bluetooth_settings": "ব্লুটুথ সেটিংস খুলুন",
+  "turn_on_bluetooth": "ব্লুটুথ চালু করুন",
+  "open_app_settings": "অ্যাপ সেটিংস খুলুন",
   "printer_pairing_hint": "প্রথমে ফোনের ব্লুটুথ সেটিংস থেকে প্রিন্টারটি পেয়ার করুন, তারপর এখানে নির্বাচন করুন।",
   "printer_permission_denied": "প্রিন্ট করতে ব্লুটুথ অনুমতি প্রয়োজন",
   "printer_permission_permanently_denied": "প্রিন্ট করতে অ্যাপ সেটিংস থেকে ব্লুটুথ অনুমতি দিন",

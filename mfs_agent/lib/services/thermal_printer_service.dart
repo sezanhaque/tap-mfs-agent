@@ -1,9 +1,10 @@
 import 'dart:developer';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:agentapp/services/receipt_renderer.dart';
+import 'package:agentapp/util/app_constants.dart';
 import 'package:esc_pos_utils_plus/esc_pos_utils_plus.dart';
+import 'package:flutter/services.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:print_bluetooth_thermal/print_bluetooth_thermal.dart';
 
@@ -102,6 +103,13 @@ class ThermalPrinterService {
 
   // ____________________ Permissions & adapter state ____________________
 
+  /// Channel to `BluetoothRadioService.kt`, which owns the two Android intents
+  /// this class cannot reach from Dart: the enable-Bluetooth dialog and the
+  /// system Bluetooth settings screen.
+  static const MethodChannel _radioChannel = MethodChannel(
+    '${AppConstants.APP_PACKAGE_NAME}/bluetooth_radio',
+  );
+
   /// Request the Bluetooth permissions needed to print (Android 12+). On
   /// Android 11 and below the legacy Bluetooth permissions are granted at
   /// install time and this reports granted without prompting.
@@ -139,9 +147,38 @@ class ThermalPrinterService {
     }
   }
 
-  /// Open the OS Bluetooth settings so the agent can enable the radio or pair a
-  /// new printer.
-  static Future<void> openBluetoothSettings() => openAppSettings();
+  /// Ask the user to switch the Bluetooth radio on, via the system dialog
+  /// Android shows over the current screen. Returns whether the radio is on
+  /// afterwards.
+  ///
+  /// Nothing is shown when the radio is already on. A `false` return means the
+  /// dialog could not be raised or the user declined — call
+  /// [openBluetoothSettings] to fall back to the settings screen.
+  ///
+  /// The dialog itself needs BLUETOOTH_CONNECT on Android 12+, so permissions
+  /// are settled first.
+  static Future<bool> requestEnableBluetooth() async {
+    if (await ensurePermission() != null) return false;
+
+    try {
+      return await _radioChannel.invokeMethod<bool>('requestEnable') ?? false;
+    } catch (e) {
+      // MissingPluginException on any platform without the Android plugin.
+      log("Error requesting bluetooth enable: $e");
+      return false;
+    }
+  }
+
+  /// Open the OS Bluetooth settings screen, where the radio can be switched on
+  /// and a new printer paired — pairing happens there, never in the app, since
+  /// printers are read from the OS bonded list.
+  static Future<void> openBluetoothSettings() async {
+    try {
+      await _radioChannel.invokeMethod<void>('openSettings');
+    } catch (e) {
+      log("Error opening bluetooth settings: $e");
+    }
+  }
 
   // ____________________ Device discovery ____________________
 
