@@ -256,12 +256,12 @@ class FundTransferController extends GetxController {
     FormBuilderValidators.minLength(6, errorText: "min_length".trArgs(['6'])),
     FormBuilderValidators.maxLength(20, errorText: "max_length".trArgs(['20'])),
     FormBuilderValidators.match(
-      RegExp(r'[a-zA-Z0-9]'),
+      RegExp(r'[a-zA-Z0-9-]'),
       errorText: "invalid_account_number".tr,
     ),
   ]);
   List<TextInputFormatter> accountNumberInputFormatters = [
-    FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9]')),
+    FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9-]')),
   ];
 
   // Account Holder Name Field
