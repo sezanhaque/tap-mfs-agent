@@ -49,19 +49,8 @@ class ImageConstants {
   static const String arabic = 'assets/image/arabic.png';
   static const String english = 'assets/image/english.png';
   static const String call = 'assets/image/call.png';
-  static const String mail = 'assets/image/mail.png';
   static const String placeholder = 'assets/image/placeholder.jpg';
-  static const String log_out = 'assets/image/log_out.png';
-  static const String profile_bg = 'assets/image/profile_bg.png';
-  static const String warning = 'assets/image/warning.png';
-  static const String support = 'assets/image/support.png';
-  static const String campaign = 'assets/image/campaign.png';
-  static const String dollar = 'assets/image/dollar.png';
   static const String language = 'assets/image/language.png';
-  static const String order = 'assets/image/order.png';
-  static const String restaurant = 'assets/image/restaurant.png';
-  static const String transaction = 'assets/image/transaction.png';
-  static const String wallet = 'assets/image/wallet.png';
   static const String ICON_TOKEN_HISTORY = 'assets/icons/ic_token_history.svg';
 
   static const ICON_SHOW_PASSWORD = "assets/icons/ic_show_password.svg";
@@ -98,4 +87,5 @@ class ImageConstants {
   static const DPDC_LOGO = "assets/image/dpdc_logo.png";
   static const TBL_LOGO = "assets/image/tbl_logo.png";
   static const PAID_LOGO = "assets/image/paid_logo.png";
+  static const CIRKLE_LOGO = "assets/image/ig_cirkle.png";
 }

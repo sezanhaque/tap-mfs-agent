@@ -16,9 +16,9 @@ List<MobileOperator> operators = [
   ),
   MobileOperator(
     key: '3',
-    imagePath: ImageConstants.logo_airtel,
+    imagePath: ImageConstants.CIRKLE_LOGO,
     isSelected: false,
-    name: "Airtel",
+    name: "Cirkle (Airtel)",
   ),
   MobileOperator(
     key: '4',

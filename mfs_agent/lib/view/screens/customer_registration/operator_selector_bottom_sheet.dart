@@ -114,7 +114,7 @@ void showOperatorSelectorBottomSheet(
                     ],
                     borderRadius: BorderRadius.all(Radius.circular(10)),
                     image: DecorationImage(
-                      image: AssetImage(ImageConstants.logo_airtel),
+                      image: AssetImage(ImageConstants.CIRKLE_LOGO),
                       fit: BoxFit.scaleDown,
                     ),
                   ),
@@ -123,7 +123,7 @@ void showOperatorSelectorBottomSheet(
                   setMnoAndCallOtpApi(
                     userStatusController,
                     customerOnboardingController,
-                    "Airtel",
+                    "Cirkle (Airtel)",
                   );
                 },
               ),
