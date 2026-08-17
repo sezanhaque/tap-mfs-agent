@@ -1168,13 +1168,20 @@ class TrnsInfoConfirmScreenState extends State<TrnsInfoConfirmScreen> {
   void fetchNidCharges() {
     TrnsController controller = Get.find<TrnsController>();
     controller.isLoading = true;
-    controller.getNidCharges().then((response) {
-      controller.amountTextController.text = response.body['Amount'] != null
-          ? response.body['Amount'].toString()
-          : '';
-      controller.isLoading = false;
-      controller.update();
-    });
+    controller
+        .getNidCharges()
+        .then((response) {
+          controller.amountTextController.text = response.amount?.toString() ?? '';
+        })
+        // A non-2xx now throws instead of arriving as an empty-bodied Response,
+        // so the previous "amount stays blank" outcome is kept explicitly here.
+        .catchError((_) {
+          controller.amountTextController.text = '';
+        })
+        .whenComplete(() {
+          controller.isLoading = false;
+          controller.update();
+        });
   }
 
   /// Set footer button text.

@@ -11,6 +11,8 @@ import '../data/model/body/dpdc_postpaid_body.dart';
 import '../data/model/response/bpdb_prepaid_receipt_model.dart';
 import '../data/model/response/dpdc_postpaid_receipt_model.dart';
 import '../data/model/response/dpdc_prepaid_receipt_model.dart';
+import '../data/model/response/dso_number_response.dart';
+import '../data/model/response/nid_charge_response.dart';
 import '../data/model/response/nid_service_model.dart';
 import '../data/model/response/reb_postpaid_receipt_model.dart';
 import '../data/model/response/reb_prepaid_receipt_model.dart';
@@ -893,7 +895,7 @@ class TrnsController extends GetxController implements GetxService {
     return trnsRepo.userType(number);
   }
 
-  Future<Response> fetchRefundNumbers() async {
+  Future<DsoNumberResponse> fetchRefundNumbers() async {
     return trnsRepo.fetchDSONumber();
   }
 
@@ -1744,122 +1746,6 @@ class TrnsController extends GetxController implements GetxService {
         });
   }
 
-  /// Get Polli Bidyut Prepaid Receipt
-  void REBPrepaidReceipt({
-    required TrnsSubmitScreen that,
-    required String trxId,
-  }) async {
-    that.getProcessingDialog();
-    update();
-    Response response = await trnsRepo.REBPrepaidReceipt(trxId: trxId);
-    if (response.statusCode == 200) {
-      Get.back();
-      errorMessage = '';
-      _rebPrepaidReceiptModel = REBPrepaidReceiptModel.fromJson(response.body);
-      // generateREBPrepaidPdf(_rebPrepaidReceiptModel);
-
-      /// Using Generate PDF Function from Statement Controller
-      Get.find<StatementController>().generateREBPrepaidPdf(
-        _rebPrepaidReceiptModel,
-      );
-
-      // Get.toNamed(RouteHelper.getREBPrepaidReceipt(
-      //     int.parse(Get.parameters['trnsType'])));
-    } else {
-      Get.back();
-      var errorMessage = jsonDecode(response.body['message']);
-      that.getErrorDialog(this, '${errorMessage['message']}');
-    }
-    _isLoading = false;
-    update();
-  }
-
-  /// Get DPDC Postpaid Receipt
-  void DPDCPostpaidReceipt({
-    required TrnsSubmitScreen that,
-    required String trxId,
-  }) async {
-    that.getProcessingDialog();
-    update();
-
-    Response response = await trnsRepo.DPDCPostPaidReceipt(trxId: trxId);
-    if (response.statusCode == 200) {
-      Get.back();
-      errorMessage = '';
-      DPDCPostPaidReceiptModel dpdcPostPaidReceiptModel =
-          DPDCPostPaidReceiptModel.fromJson(response.body);
-
-      /// Using Generate PDF Function from Statement Controller
-      Get.find<StatementController>().generateDPDCPostpaidPdf(
-        dpdcPostPaidReceiptModel,
-      );
-    } else {
-      Get.back();
-      var errorMessage = jsonDecode(response.body['message']);
-      that.getErrorDialog(this, '${errorMessage['message']}');
-    }
-
-    _isLoading = false;
-    update();
-  }
-
-  /// Get BPDBPR Receipt
-  void BPDBPRReceipt({
-    required TrnsSubmitScreen that,
-    required String trxId,
-  }) async {
-    that.getProcessingDialog();
-    update();
-
-    Response response = await trnsRepo.BPDBPRReceipt(trxId: trxId);
-    if (response.statusCode == 200) {
-      Get.back();
-      errorMessage = '';
-      BPDBPRReceiptModel bpdbprReceiptModel = BPDBPRReceiptModel.fromJson(
-        response.body,
-      );
-
-      /// Using Generate PDF Function from Statement Controller
-      Get.find<StatementController>().generateBPDBPRPdf(bpdbprReceiptModel);
-    } else {
-      Get.back();
-      var errorMessage = jsonDecode(response.body['message']);
-      that.getErrorDialog(this, '${errorMessage['message']}');
-    }
-    _isLoading = false;
-    update();
-  }
-
-  /// Get DPDC Prepaid Receipt
-  void DPDCPrepaidReceipt({
-    required TrnsSubmitScreen that,
-    required String trxId,
-  }) async {
-    that.getProcessingDialog();
-    update();
-
-    Response response = await trnsRepo.DPDCPrepaidReceipt(trxId: trxId);
-
-    if (response.statusCode == 200) {
-      Get.back();
-      errorMessage = '';
-
-      DPDCPrePaidReceiptModel dpdcPrePaidReceiptModel =
-          DPDCPrePaidReceiptModel.fromJson(response.body);
-
-      /// Using Generate PDF Function from Statement Controller
-      Get.find<StatementController>().generateDPDCPrepaidPdf(
-        dpdcPrePaidReceiptModel,
-      );
-    } else {
-      Get.back();
-      var errorMessage = jsonDecode(response.body['message']);
-      that.getErrorDialog(this, '${errorMessage['message']}');
-    }
-    _isLoading = false;
-    update();
-  }
-
   void merchantPaymentSubmit(TrnsSubmitScreen that) async {
     that.getProcessingDialog();
     update();
@@ -1896,10 +1782,13 @@ class TrnsController extends GetxController implements GetxService {
     update();
   }
 
-  Future<Response> getNidCharges() async {
+  /// The `id!` is safe: a correction type is always picked from the API list
+  /// before this runs. Were it ever null, the throw surfaces on the returned
+  /// future and lands in the same error dialog as a failed request.
+  Future<NidChargeResponse> getNidCharges() async {
     return trnsRepo.nidCharges(
       nidNo: nidNumberTextController.text,
-      correctionType: selectedCorrectionType!.id,
+      correctionType: selectedCorrectionType!.id!,
     );
   }
 
@@ -2244,40 +2133,50 @@ class TrnsController extends GetxController implements GetxService {
     TrnsController controller = Get.find<TrnsController>();
     controller.isNextLoading = true;
     controller.update();
-    controller.getNidCharges().then((response) {
-      if (response.body['Amount'] == null) {
-        controller.isNextLoading = false;
-        String? message = '';
-        if (response.body['message'] != null) {
-          message = response.body['message'];
-        } else {
-          message = 'invalid_nid_number'.tr;
-        }
-        controller.update();
-        showMessageDialog(
-          onClose: () => Get.back(),
-          isError: true,
-          bodyContent: Text(message!, textAlign: TextAlign.center),
-          footerContent: Text(
-            'try_again'.tr,
-            style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_LARGE,
-              color: BtnTextColor,
-            ),
+    // A non-2xx now throws instead of arriving as a Response with a null
+    // `Amount`, so both routes end in the same failure dialog.
+    void showNidChargeError(String? message) {
+      controller.isNextLoading = false;
+      controller.update();
+      showMessageDialog(
+        onClose: () => Get.back(),
+        isError: true,
+        bodyContent: Text(
+          message == null || message.isEmpty
+              ? 'invalid_nid_number'.tr
+              : message,
+          textAlign: TextAlign.center,
+        ),
+        footerContent: Text(
+          'try_again'.tr,
+          style: TextStyle(
+            fontSize: Dimensions.FONT_SIZE_LARGE,
+            color: BtnTextColor,
           ),
-          footerBgColor: ErrorColor,
-          footerWidgetOnTap: () => Get.back(),
-        );
-      } else {
-        controller.isNextLoading = false;
-        controller.update();
-        Get.toNamed(
-          RouteHelper.getTrnsInfoConfirmationScreen(
-            int.parse(Get.parameters['trnsType']!),
-          ),
-        );
-      }
-    });
+        ),
+        footerBgColor: ErrorColor,
+        footerWidgetOnTap: () => Get.back(),
+      );
+    }
+
+    controller
+        .getNidCharges()
+        .then((response) {
+          if (response.amount == null) {
+            showNidChargeError(response.message);
+          } else {
+            controller.isNextLoading = false;
+            controller.update();
+            Get.toNamed(
+              RouteHelper.getTrnsInfoConfirmationScreen(
+                int.parse(Get.parameters['trnsType']!),
+              ),
+            );
+          }
+        })
+        .catchError((_) {
+          showNidChargeError(null);
+        });
   }
 
   /// Check Institution Bill
@@ -2959,35 +2858,6 @@ class TrnsController extends GetxController implements GetxService {
 
     _isLoading = false;
 
-    update();
-  }
-
-  /// Get REB Postpaid Receipt
-  void REBPostpaidReceipt({
-    required TrnsSubmitScreen that,
-    required String trxId,
-  }) async {
-    that.getProcessingDialog();
-    update();
-
-    Response response = await trnsRepo.REBPostpaidReceipt(trxId: trxId);
-    if (response.statusCode == 200) {
-      Get.back();
-      errorMessage = '';
-      _rebPostpaidReceiptModel = REBPostpaidReceiptModel.fromJson(
-        response.body,
-      );
-
-      /// Using Generate PDF Function from Statement Controller
-      Get.find<StatementController>().generateREBPostpaidPdf(
-        _rebPostpaidReceiptModel!,
-      );
-    } else {
-      Get.back();
-      var errorMessage = jsonDecode(response.body['message']);
-      that.getErrorDialog(this, '${errorMessage['message']}');
-    }
-    _isLoading = false;
     update();
   }
 }

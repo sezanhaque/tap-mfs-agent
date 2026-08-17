@@ -3,7 +3,11 @@ import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/data/api/encrypted_query_payload.dart';
 import 'package:agentapp/data/api/services/trns_api_service.dart';
+import 'package:agentapp/data/model/body/dso_number_request_param.dart';
+import 'package:agentapp/data/model/body/nid_charge_request_param.dart';
 import 'package:agentapp/data/model/body/user_type_request_param.dart';
+import 'package:agentapp/data/model/response/dso_number_response.dart';
+import 'package:agentapp/data/model/response/nid_charge_response.dart';
 import 'package:agentapp/data/model/response/user_type_response.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/date_time_util.dart';
@@ -91,19 +95,24 @@ class TrnsRepo {
     );
   }
 
-  Future<Response> nidCharges({
-    String? nidNo,
-    int? correctionType,
+  /// NID correction fee. Params travel as a typed [NidChargeRequestParam] in
+  /// `@Extras()`, so `PayloadEncryptionInterceptor` can encrypt them into a
+  /// single `?data=` param on allowlisted endpoints. The msisdn/Authorization
+  /// headers are attached by `AuthHeaderInterceptor`.
+  ///
+  /// Throws [DioException] on a non-2xx / transport failure.
+  Future<NidChargeResponse> nidCharges({
+    required String nidNo,
+    required int correctionType,
     int serviceType = 1,
   }) async {
-    String? token = sharedPreferences.getString(AppConstants.TOKEN);
-    String phoneNumber = sharedPreferences.getString(
-      AppConstants.USER_MOBILE_NUMBER,
-    )!;
-    return await apiClient.getData(
-      '${AppConstants.NID_FEE_CHARGES}?nidNo=$nidNo&correctionType=$correctionType&serviceType=$serviceType',
-      headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'},
-    );
+    return await trnsApiService.getNidCharges({
+      kEncryptedQueryExtra: NidChargeRequestParam(
+        nidNo: nidNo,
+        correctionType: correctionType,
+        serviceType: serviceType,
+      ),
+    });
   }
 
   Future<Response> nidFeePayment({
@@ -464,42 +473,6 @@ class TrnsRepo {
     );
   }
 
-  /// Get Polli Bidyut Prepaid Receipt
-  Future<Response> REBPrepaidReceipt({required String trxId}) async {
-    String? token = sharedPreferences.getString(AppConstants.TOKEN);
-    String phoneNumber = sharedPreferences.getString(
-      AppConstants.USER_MOBILE_NUMBER,
-    )!;
-    return await apiClient.getData(
-      AppConstants.REBPrepaidReceipt + trxId,
-      headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'},
-    );
-  }
-
-  /// Get BPDBPR Receipt
-  Future<Response> BPDBPRReceipt({required String trxId}) async {
-    String? token = sharedPreferences.getString(AppConstants.TOKEN);
-    String phoneNumber = sharedPreferences.getString(
-      AppConstants.USER_MOBILE_NUMBER,
-    )!;
-    return await apiClient.getData(
-      AppConstants.BPDBPRReceipt + trxId,
-      headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'},
-    );
-  }
-
-  /// Get DPDC PostPaid Receipt
-  Future<Response> DPDCPostPaidReceipt({required String trxId}) async {
-    String? token = sharedPreferences.getString(AppConstants.TOKEN);
-    String phoneNumber = sharedPreferences.getString(
-      AppConstants.USER_MOBILE_NUMBER,
-    )!;
-    return await apiClient.getData(
-      AppConstants.DPDCPostPaidReceipt + trxId,
-      headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'},
-    );
-  }
-
   String getUserMobile() {
     return sharedPreferences.getString(AppConstants.USER_MOBILE_NUMBER) ?? "";
   }
@@ -615,16 +588,21 @@ class TrnsRepo {
     );
   }
 
-  Future<Response> fetchDSONumber() async {
-    String? token = sharedPreferences.getString(AppConstants.TOKEN);
+  /// DSR / distributor numbers for a B2B refund. Params travel as a typed
+  /// [DsoNumberRequestParam] in `@Extras()`, so `PayloadEncryptionInterceptor`
+  /// can encrypt them into a single `?data=` param on allowlisted endpoints. The
+  /// msisdn/Authorization headers are attached by `AuthHeaderInterceptor`.
+  ///
+  /// Throws [DioException] on a non-2xx / transport failure.
+  Future<DsoNumberResponse> fetchDSONumber() async {
     String phoneNumber = sharedPreferences.getString(
       AppConstants.USER_MOBILE_NUMBER,
     )!;
-    return await apiClient.getData(
-      // AppConstants.DSO_NUMBER + '?UserNumber=880166912860',
-      '${AppConstants.DSO_NUMBER}?UserNumber=88$phoneNumber',
-      headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'},
-    );
+    return await trnsApiService.getDsoNumber({
+      kEncryptedQueryExtra: DsoNumberRequestParam(
+        userNumber: '88$phoneNumber',
+      ),
+    });
   }
 
   /// Recipient classification (User / Merchant). Params travel as a typed
@@ -1235,30 +1213,6 @@ class TrnsRepo {
     return await apiClient.postData(
       AppConstants.REBPostpaidSubmit,
       body,
-      headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'},
-    );
-  }
-
-  /// Get REB Postpaid Receipt
-  Future<Response> REBPostpaidReceipt({required String trxId}) async {
-    String? token = sharedPreferences.getString(AppConstants.TOKEN);
-    String phoneNumber = sharedPreferences.getString(
-      AppConstants.USER_MOBILE_NUMBER,
-    )!;
-    return await apiClient.getData(
-      AppConstants.REBPostpaidReceipt + trxId,
-      headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'},
-    );
-  }
-
-  /// Get DPDC Prepaid Receipt
-  Future<Response> DPDCPrepaidReceipt({required String trxId}) async {
-    String? token = sharedPreferences.getString(AppConstants.TOKEN);
-    String phoneNumber = sharedPreferences.getString(
-      AppConstants.USER_MOBILE_NUMBER,
-    )!;
-    return await apiClient.getData(
-      AppConstants.DPDCPrepaidReceipt + trxId,
       headers: {"msisdn": phoneNumber, 'Authorization': 'Bearer $token'},
     );
   }

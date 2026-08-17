@@ -1,4 +1,5 @@
 import 'package:agentapp/controller/trns_controller.dart';
+import 'package:agentapp/data/model/response/dso_number_response.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
@@ -650,38 +651,38 @@ class TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
   void getRefundNumbers() async {
     TrnsController controller = Get.find<TrnsController>();
     controller.isLoading = true;
-    List<Future<Response>> actions = [
-      controller.fetchRefundNumbers(),
-      controller.fetchCurrentBalance(),
-    ];
-    List<Response> responses = await Future.wait(actions);
-    Response response = responses[0];
-    bool numberExists =
-        response.body != null &&
-        response.body?.containsKey('dsrNumber') &&
-        response.body['dsrNumber'] != null &&
-        response.body['dsrNumber'] != '';
-    numberExists =
-        numberExists ||
-        (response.body != null &&
-            response.body?.containsKey('distributorNumber') &&
-            response.body['distributorNumber'] != null &&
-            response.body['distributorNumber'] != '');
+    // Both calls still go out in parallel: the futures are started here and only
+    // awaited below. fetchRefundNumbers() now returns a typed model and throws on
+    // a non-2xx, so it can no longer share a Future.wait list with the untyped
+    // balance call.
+    final Future<DsoNumberResponse> dsoFuture = controller.fetchRefundNumbers();
+    final Future<Response> balanceFuture = controller.fetchCurrentBalance();
+
+    DsoNumberResponse? dso;
+    try {
+      dso = await dsoFuture;
+    } catch (_) {
+      // Same outcome as the old null-body case: the dso_error dialog below.
+      dso = null;
+    }
+    final Response balanceResponse = await balanceFuture;
+
+    final String dsrNumber = dso?.dsrNumber ?? '';
+    final String distributorNumber = dso?.distributorNumber ?? '';
+    final bool numberExists = dsrNumber != '' || distributorNumber != '';
+
     if (numberExists) {
       isDsrSelected = false;
-      if (response.body['dsrNumber'] != null &&
-          response.body['dsrNumber'] != '') {
+      if (dsrNumber != '') {
         isDsrSelected = true;
-        dsrPhoneNumberController.text = response.body['dsrNumber'];
+        dsrPhoneNumberController.text = dsrNumber;
       }
-      if (response.body['distributorNumber'] != null &&
-          response.body['distributorNumber'] != '') {
-        destributorPhoneNumberController.text =
-            response.body['distributorNumber'];
+      if (distributorNumber != '') {
+        destributorPhoneNumberController.text = distributorNumber;
       }
-      if (responses[1].statusCode == 200) {
+      if (balanceResponse.statusCode == 200) {
         controller.walletBalance = double.parse(
-          double.parse(responses[1].body["currentBalance"]).toStringAsFixed(2),
+          double.parse(balanceResponse.body["currentBalance"]).toStringAsFixed(2),
         );
       } else {
         showMessageDialog(
