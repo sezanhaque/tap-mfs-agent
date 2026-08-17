@@ -3,9 +3,6 @@ import 'dart:typed_data';
 
 import 'package:agentapp/controller/printer_controller.dart';
 import 'package:agentapp/controller/receipt_details_controller.dart';
-import 'package:agentapp/data/api/api_client.dart';
-import 'package:agentapp/data/api/services/receipt_details_api_service.dart';
-import 'package:agentapp/data/repository/receipt_details_repo.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
 import 'package:agentapp/helper/ui_utils.dart';
@@ -17,7 +14,6 @@ import 'package:agentapp/view/screens/home/printer_selector_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:print_bluetooth_thermal/print_bluetooth_thermal.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 /// The long-running action currently occupying the receipt action bar. Only one
 /// can run at a time, because all three share the same rendered PNG.
@@ -142,21 +138,6 @@ class ReceiptDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-
-    Get.lazyPut<ReceiptDetailsRepo>(
-      () => ReceiptDetailsRepo(
-        apiClient: Get.find<ApiClient>(),
-        receiptDetailsApiService: Get.find<ReceiptDetailsApiService>(),
-        sharedPreferences: Get.find<SharedPreferences>(),
-      ),
-    );
-
-    Get.lazyPut<ReceiptDetailsController>(
-      () => ReceiptDetailsController(
-        receiptDetailsRepo: Get.find<ReceiptDetailsRepo>(),
-        sharedPreferences: Get.find<SharedPreferences>(),
-      ),
-    );
 
     return SafeArea(
       child: GetBuilder<ReceiptDetailsController>(

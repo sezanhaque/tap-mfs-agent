@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 
 import '../binding/army_recrt_fees_binding.dart';
 import '../binding/fund_transfer_binding.dart';
+import '../binding/receipt_details_binding.dart';
 import '../binding/token_history_binding.dart';
 import '../binding/utility_bill_binding.dart';
 import '../view/screens/about/about_screen.dart';
@@ -712,7 +713,11 @@ class RouteHelper {
     GetPage(name: _utilityBillSubmitScreen, page: () => UbSubmitScreen()),
 
     /// _____ Utility Bill Payment: End _____
-    GetPage(name: _receiptDetails, page: () => ReceiptDetailsScreen()),
+    GetPage(
+      name: _receiptDetails,
+      page: () => ReceiptDetailsScreen(),
+      binding: ReceiptDetailsBinding(),
+    ),
 
     GetPage(
       name: _tokenServiceList,

@@ -72,24 +72,28 @@ Future<Map<String, Map<String, String>>> init() async {
       Get.find<ApiClient>().dioClient,
       baseUrl: AppConstants.BASE_URL,
     ),
+    fenix: true,
   );
   Get.lazyPut(
     () => CustomerOnboardingApiService(
       Get.find<ApiClient>().dioClient,
       baseUrl: AppConstants.BASE_URL,
     ),
+    fenix: true,
   );
   Get.lazyPut(
     () => TrnsApiService(
       Get.find<ApiClient>().dioClient,
       baseUrl: AppConstants.BASE_URL,
     ),
+    fenix: true,
   );
   Get.lazyPut(
     () => ReceiptDetailsApiService(
       Get.find<ApiClient>().dioClient,
       baseUrl: AppConstants.BASE_URL,
     ),
+    fenix: true,
   );
 
   // Repository

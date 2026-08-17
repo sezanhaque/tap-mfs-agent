@@ -18,6 +18,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 import '../util/date_time_util.dart';
+import '../view/commonComponents/custom_download_button.dart';
 
 /// Enum for Utility Bill Type
 enum UTILITY_BILL_TYPE { INSURANCE, INTERNET, GAS, GOVT, WATER, ELECTRICITY }
@@ -269,6 +270,17 @@ class UtilityBillService {
             ),
           ),
         ),
+
+        /// Download Receipt Button
+        payload != null && enableDownloadButton
+            ? CustomDownloadButton(
+                text: 'download_receipt'.tr.toUpperCase(),
+                onPressed: () => onDownloadReceiptButtonPressed(
+                  serviceCode: serviceCode!,
+                  trxRefNo: payload.trxRefNo,
+                ),
+              )
+            : SizedBox.shrink(),
       ],
     );
   }
