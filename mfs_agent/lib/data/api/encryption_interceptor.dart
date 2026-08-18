@@ -55,7 +55,7 @@ class EncryptionInterceptor {
   /// VALUES are encrypted before send. The server middleware decrypts them.
   /// Same names as the Customer App's DEFAULT_ENCRYPTED_HEADERS.
   static const Set<String> defaultEncryptedHeaders = {
-    'Authorization',
+    // 'Authorization',
     'msisdn',
     'requestTime',
     'deviceId',
