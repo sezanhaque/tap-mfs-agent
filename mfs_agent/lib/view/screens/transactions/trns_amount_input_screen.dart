@@ -43,6 +43,7 @@ class TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
       TextEditingController(text: "");
   bool isDsrSelected = true;
   FeesAndChargesModel feesAndCharges = FeesAndChargesModel();
+
   Widget nidHeaderInfo() => Row(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     crossAxisAlignment: CrossAxisAlignment.center,
@@ -84,6 +85,7 @@ class TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
       ),
     ],
   );
+
   Widget b2bRefundHeaderInfo(String recipientNumber) =>
       dsrPhoneNumberController.text != '' &&
           destributorPhoneNumberController.text != ''
@@ -139,6 +141,7 @@ class TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
             ),
           ],
         );
+
   Widget insuranceHeaderInfo(TrnsController controller) => Row(
     mainAxisAlignment: MainAxisAlignment.start,
     crossAxisAlignment: CrossAxisAlignment.center,
@@ -669,7 +672,9 @@ class TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
 
     final String dsrNumber = dso?.dsrNumber ?? '';
     final String distributorNumber = dso?.distributorNumber ?? '';
-    final bool numberExists = dsrNumber != '' || distributorNumber != '';
+    final bool numberExists =
+        (dsrNumber != '' && dsrNumber != 'N/A') ||
+        (distributorNumber != '' && distributorNumber != 'N/A');
 
     if (numberExists) {
       isDsrSelected = false;
@@ -682,41 +687,44 @@ class TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
       }
       if (balanceResponse.statusCode == 200) {
         controller.walletBalance = double.parse(
-          double.parse(balanceResponse.body["currentBalance"]).toStringAsFixed(2),
+          double.parse(
+            balanceResponse.body["currentBalance"],
+          ).toStringAsFixed(2),
         );
       } else {
         showMessageDialog(
-          onClose: () => controller.backToHome(),
+          onClose: () => Get.back(closeOverlays: true),
           isError: true,
+          isDismissible: false,
           bodyContent: Text(
             'something_went_wrong'.tr,
             textAlign: TextAlign.center,
           ),
           footerContent: Text(
-            'home'.tr,
+            'back'.tr,
             style: TextStyle(
               fontSize: Dimensions.FONT_SIZE_LARGE,
               color: BtnTextColor,
             ),
           ),
           footerBgColor: ErrorColor,
-          footerWidgetOnTap: () => controller.backToHome(),
+          footerWidgetOnTap: () => Get.back(closeOverlays: true),
         );
       }
     } else {
       showMessageDialog(
-        onClose: () => controller.backToHome(),
+        onClose: () => Get.back(closeOverlays: true),
         isError: true,
         bodyContent: Text('dso_error_text'.tr, textAlign: TextAlign.center),
         footerContent: Text(
-          'home'.tr,
+          'back'.tr,
           style: TextStyle(
             fontSize: Dimensions.FONT_SIZE_LARGE,
             color: BtnTextColor,
           ),
         ),
         footerBgColor: ErrorColor,
-        footerWidgetOnTap: () => controller.backToHome(),
+        footerWidgetOnTap: () => Get.back(closeOverlays: true),
       );
     }
     controller.isLoading = false;
