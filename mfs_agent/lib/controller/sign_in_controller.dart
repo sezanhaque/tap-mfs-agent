@@ -1,3 +1,4 @@
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:dio/dio.dart' show DioException;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -20,10 +21,7 @@ class SignInController extends GetxController implements GetxService {
   final SignInRepo signInRepo;
   final SharedPreferences sharedPreferences;
 
-  SignInController({
-    required this.signInRepo,
-    required this.sharedPreferences,
-  });
+  SignInController({required this.signInRepo, required this.sharedPreferences});
 
   bool _isLoading = false;
 
@@ -41,14 +39,17 @@ class SignInController extends GetxController implements GetxService {
     update();
     late ResponseModel responseModel;
     try {
-      final UserPresenceResponse presence =
-          await signInRepo.checkUserStatus(mobileNumber!);
+      final UserPresenceResponse presence = await signInRepo.checkUserStatus(
+        mobileNumber!,
+      );
 
       if (shouldAllowLogin(presence.userStatus, presence.verificationStatus)) {
         responseModel = ResponseModel(true, presence.message ?? 'Successful');
       } else {
-        responseModel =
-            ResponseModel(false, presence.message ?? 'No Agent Found!');
+        responseModel = ResponseModel(
+          false,
+          presence.message ?? 'No Agent Found!',
+        );
       }
     } on DioException catch (e) {
       // 406/409 are handled globally by ApiCheckerInterceptor (session cleared +
@@ -61,9 +62,10 @@ class SignInController extends GetxController implements GetxService {
       );
       if (statusCode != 406 && statusCode != 409) {
         showSnackBar(
-            message: responseModel.message,
-            type: SnackbarType.Failed.index,
-            position: SnackPosition.TOP);
+          message: responseModel.message,
+          type: SnackbarType.Failed.index,
+          position: SnackPosition.TOP,
+        );
       }
     }
     _isLoading = false;
@@ -78,30 +80,47 @@ class SignInController extends GetxController implements GetxService {
     return e.response?.statusMessage ?? e.message ?? 'Failed!';
   }
 
-  Future<ResponseModel> login() async {
+  Future<ResponseModel?> login() async {
     _isLoading = true;
     update();
     Response response = await signInRepo.login(mobileNumber, pin.value);
-    ResponseModel responseModel;
-    if (response.statusCode == 200) {
-      signInRepo.saveUserToken(response.body["jwt"]);
-      saveUserName(response.body["userLoginInfo"]["userName"]);
-      saveUserMobileNumber(mobileNumber);
-      responseModel =
-          ResponseModel(true, response.body["message"] ?? 'Successful');
-    } else if (response.statusCode != 406 && response.statusCode != 409) {
-      responseModel = ResponseModel(false, response.body["message"] ?? 'Failed',
-          statusCode: response.statusCode!);
-      showSnackBar(
+    ResponseModel? responseModel;
+    try {
+      if (response.statusCode == 200) {
+        signInRepo.saveUserToken(response.body["jwt"]);
+        saveUserName(response.body["userLoginInfo"]["userName"]);
+        saveUserMobileNumber(mobileNumber);
+        responseModel = ResponseModel(
+          true,
+          response.body["message"] ?? 'Successful',
+        );
+      } else if (response.statusCode != 406 && response.statusCode != 409) {
+        responseModel = ResponseModel(
+          false,
+          response.body["message"] ?? 'Failed',
+          statusCode: response.statusCode!,
+        );
+        showSnackBar(
           message: responseModel.message,
           type: SnackbarType.Failed.index,
-          position: SnackPosition.TOP);
-    } else {
-      responseModel =
-          ResponseModel(false, response.body["message"] ?? 'Failed');
+          position: SnackPosition.TOP,
+        );
+      } else {
+        responseModel = ResponseModel(
+          false,
+          response.body["message"] ?? 'Failed',
+        );
+      }
+    } catch (e) {
+      showSnackBar(
+        message: getResponseMessage(response),
+        type: SnackbarType.Failed.index,
+        position: SnackPosition.TOP,
+      );
+    } finally {
+      _isLoading = false;
+      update();
     }
-    _isLoading = false;
-    update();
     return responseModel;
   }
 
@@ -117,12 +136,16 @@ class SignInController extends GetxController implements GetxService {
       newPhoneNumber = phoneNumber;
     }
     return await sharedPreferences.setString(
-        AppConstants.USER_MOBILE_NUMBER, newPhoneNumber!);
+      AppConstants.USER_MOBILE_NUMBER,
+      newPhoneNumber!,
+    );
   }
 
   Future<bool> saveUserName(String userName) async {
     return await sharedPreferences.setString(
-        AppConstants.AGENT_USER_NAME, userName);
+      AppConstants.AGENT_USER_NAME,
+      userName,
+    );
   }
 
   bool isInputsValid() {
@@ -135,7 +158,7 @@ class SignInController extends GetxController implements GetxService {
       shouldShowError.value = true;
       return false;
     } else if ( //mobileNumber.length != 11 ||
-        !regExp.hasMatch(mobileNumber!)) {
+    !regExp.hasMatch(mobileNumber!)) {
       errorMessage.value = 'mobile_number_error_msg'.tr;
       shouldShowError.value = true;
       return false;
@@ -158,10 +181,9 @@ class SignInController extends GetxController implements GetxService {
 
   bool shouldAllowLogin(String? userStatus, String? verificationStatus) {
     return userStatus ==
-            AppConstants
-                .USER_STATUS_PRESENT /* &&
-        (verificationStatus == null || verificationStatus == "null")*/
-        ;
+        AppConstants
+            .USER_STATUS_PRESENT /* &&
+        (verificationStatus == null || verificationStatus == "null")*/;
   }
 
   Future<bool> clearSharedData() async {
@@ -185,17 +207,18 @@ class SignInController extends GetxController implements GetxService {
 
     Future.delayed(Duration(seconds: 1), () {
       showErrorDialogMessage(
-          message: "sim_not_present".tr,
-          buttonText: "try_again",
-          isDismissible: false,
-          canPop: false,
-          footerWidgetOnTap: () async {
-            bool isSimPresent = await checkSimStatus();
+        message: "sim_not_present".tr,
+        buttonText: "try_again",
+        isDismissible: false,
+        canPop: false,
+        footerWidgetOnTap: () async {
+          bool isSimPresent = await checkSimStatus();
 
-            if (isSimPresent) {
-              Get.back();
-            }
-          });
+          if (isSimPresent) {
+            Get.back();
+          }
+        },
+      );
     });
   }
 
@@ -205,39 +228,47 @@ class SignInController extends GetxController implements GetxService {
   Future<bool> checkSimStatus() async {
     Map<String, dynamic> simStates = await SimStateService.getSimStates();
     return simStates["hasSim"] ?? false;
-    
+
     // return await SmsConsentService.isSimPresent();
   }
 
   /// Show error dialog message
-  void showErrorDialogMessage(
-      {String? message,
-      bool isError = true,
-      bool isDismissible = true,
-      bool canPop = true,
-      String buttonText = 'back',
-      Function? footerWidgetOnTap,
-      Function? onClose}) {
+  void showErrorDialogMessage({
+    String? message,
+    bool isError = true,
+    bool isDismissible = true,
+    bool canPop = true,
+    String buttonText = 'back',
+    Function? footerWidgetOnTap,
+    Function? onClose,
+  }) {
     showMessageDialog(
-        canPop: canPop,
-        isError: isError,
-        isDismissible: isDismissible,
-        onClose: onClose ??
-            () {
-              Get.back();
-            },
-        bodyContent: Text(message ?? 'something_went_wrong'.tr,
-            textAlign: TextAlign.center),
-        footerContent: Text(
-          buttonText.tr,
-          style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_LARGE, color: BtnTextColor),
+      canPop: canPop,
+      isError: isError,
+      isDismissible: isDismissible,
+      onClose:
+          onClose ??
+          () {
+            Get.back();
+          },
+      bodyContent: Text(
+        message ?? 'something_went_wrong'.tr,
+        textAlign: TextAlign.center,
+      ),
+      footerContent: Text(
+        buttonText.tr,
+        style: TextStyle(
+          fontSize: Dimensions.FONT_SIZE_LARGE,
+          color: BtnTextColor,
         ),
-        footerBgColor: ErrorColor,
-        footerWidgetOnTap: footerWidgetOnTap ??
-            () {
-              Get.back();
-            });
+      ),
+      footerBgColor: ErrorColor,
+      footerWidgetOnTap:
+          footerWidgetOnTap ??
+          () {
+            Get.back();
+          },
+    );
   }
 
   // Check device info
@@ -245,8 +276,10 @@ class SignInController extends GetxController implements GetxService {
     _isLoading = true;
     update();
 
-    Response response =
-        await signInRepo.checkDeviceInfo(mobileNumber, pin.value);
+    Response response = await signInRepo.checkDeviceInfo(
+      mobileNumber,
+      pin.value,
+    );
 
     if (response.statusCode == 200) {
       var otpReferenceId = response.body["otpReferenceId"];

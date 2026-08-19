@@ -77,10 +77,16 @@ class ThermalPrinterService {
   /// printable characters per line (42 on 58mm, 64 on 80mm).
   static const int _fontBWidthDots = 9;
 
+  /// Width of one Font A character in dots. Font A is the printer's default font
+  /// (12x24 vs Font B's 9x17), so it fits fewer characters per line — 32 on
+  /// 58mm, 48 on 80mm. Emphasised rows are printed in it.
+  static const int _fontAWidthDots = 12;
+
   // ESC/POS core commands — nothing outside this set is ever sent, because
   // clone firmware that half-parses an unknown command garbles the rest of the
   // receipt.
   static const List<int> _cmdInit = <int>[0x1B, 0x40]; // ESC @
+  static const List<int> _cmdFontA = <int>[0x1B, 0x4D, 0x00]; // ESC M 0
   static const List<int> _cmdFontB = <int>[0x1B, 0x4D, 0x01]; // ESC M 1
   static const List<int> _cmdBoldOn = <int>[0x1B, 0x45, 0x01]; // ESC E 1
   static const List<int> _cmdBoldOff = <int>[0x1B, 0x45, 0x00]; // ESC E 0
@@ -94,6 +100,28 @@ class ThermalPrinterService {
 
   /// ESC 3 n — set line spacing to [_lineSpacingDots].
   static const List<int> _cmdLineSpacing = <int>[0x1B, 0x33, _lineSpacingDots];
+
+  /// Blank-line advance above the title.
+  static const int _titleGapDots = 7;
+
+  /// The title's own line advance — the gap between it and the first rule. Floored
+  /// by Font A's 24-dot glyphs: go lower and the rule overprints the title.
+  static const int _titleAdvanceDots = 26;
+
+  /// Advance for a section's last row and for the dashed rule below it, so the rule
+  /// sits close to both. 25 leaves a Font B line 8 dots clear — a third of the 23
+  /// dots a full 40-dot advance gives it.
+  static const int _ruleAdvanceDots = 25;
+
+  /// Advance closing each side of the `*** PAID ***` / footer-code block.
+  static const int _blockGapDots = 10;
+
+  /// ESC 3 0 — zero line spacing, left set at the very end of a payload so the LF
+  /// the plugin prepends to the *next* write costs nothing. `writebytes` builds
+  /// every payload as a newline plus our bytes, so that LF lands ahead of our own
+  /// `ESC @` and there is no other way to stop it opening the next receipt with a
+  /// blank line. Safe because every receipt re-sends `ESC 3` right after `ESC @`.
+  static const List<int> _cmdZeroLineSpacing = <int>[0x1B, 0x33, 0x00];
 
   /// Whether receipts include the raster logo band. The on-device self-test
   /// (long-press a device in the printer picker) confirmed `ESC *` 24-dot
@@ -274,13 +302,15 @@ class ThermalPrinterService {
 
   /// Print [data] as ESC/POS text on the printer at [macAddress].
   ///
-  /// [feedLines] blank lines are fed at the end so the receipt clears the tear
-  /// bar; MP58C7-class printers have no auto-cutter, hence no cut command.
+  /// [feedLines] blank lines are fed at the end. It defaults to none, so the
+  /// receipt does **not** clear the tear bar — the agent feeds by hand, or the next
+  /// print pushes it out. Raise it if that proves unworkable in the field.
+  /// MP58C7-class printers have no auto-cutter, hence no cut command either.
   static Future<PrinterResult> printReceipt({
     required String macAddress,
     required ReceiptData data,
     PaperSize paperSize = defaultPaperSize,
-    int feedLines = 3,
+    int feedLines = 0,
   }) async {
     final PrinterFailure? permissionFailure = await ensurePermission();
     if (permissionFailure != null) {
@@ -295,6 +325,9 @@ class ThermalPrinterService {
       ...await _buildReceipt(data, paperSize),
       // Feed with plain line feeds rather than ESC d, which some clones lack.
       ...List<int>.filled(feedLines, _lf),
+      // Leave the printer on zero spacing so the LF the plugin prepends to the next
+      // write, which lands before our own ESC @, costs no paper.
+      ..._cmdZeroLineSpacing,
     ];
 
     if (!await connect(macAddress)) {
@@ -428,6 +461,10 @@ class ThermalPrinterService {
     PaperSize paperSize,
   ) async {
     final int lineWidth = paperSize.width ~/ _fontBWidthDots;
+    // Characters per line for anything printed in Font A — the title and the
+    // emphasised rows. Font A's wider cell fits fewer of them than Font B, and
+    // padding is counted in characters, so the two widths can never be swapped.
+    final int fontALineWidth = paperSize.width ~/ _fontAWidthDots;
     final List<int> bytes = <int>[
       ..._cmdInit,
       // Font B is the printer's condensed font — smaller than the Font A
@@ -444,38 +481,80 @@ class ThermalPrinterService {
         _enableLogoBand ? await _logoBand(data, paperSize) : const <int>[];
     if (logoBand.isNotEmpty) {
       bytes.addAll(logoBand);
-      bytes.add(_lf);
+      bytes.addAll(_blankLine(_titleGapDots));
     }
 
+    // The title is set like an emphasised row — Font A, bold — so it reads as
+    // the largest thing on the receipt. Its own advance is the gap down to the
+    // first rule, so nothing follows it.
+    bytes.addAll(_cmdAdvance(_titleAdvanceDots));
     bytes.addAll(
-      _line(data.title, lineWidth, bold: true, align: _LineAlign.center),
+      _line(
+        data.title,
+        fontALineWidth,
+        bold: true,
+        fontA: true,
+        align: _LineAlign.center,
+      ),
     );
-    bytes.add(_lf);
 
     for (final ReceiptSection section in data.sections) {
       bytes.addAll(_hr(lineWidth));
       bytes.addAll(_line(section.header, lineWidth, bold: true));
 
-      for (final ReceiptKeyValueRow row in section.rows) {
-        bytes.addAll(_keyValueLine(row, lineWidth));
+      // Whether row [j] opens a run of emphasised rows — only the first of a run
+      // gets a rule above it, so a block of them is never split up by rules.
+      bool opensEmphasisedBlock(int j) =>
+          section.rows[j].isEmphasised &&
+          (j == 0 || !section.rows[j - 1].isEmphasised);
+
+      for (int i = 0; i < section.rows.length; i++) {
+        // A rule sets an emphasised block apart from the rows above it. None is
+        // added below: emphasised rows always come last, so the section's own
+        // closing rule already sits under them. This has to precede the advance
+        // below, because [_hr] restores the text spacing on its way out and would
+        // otherwise wipe it.
+        if (opensEmphasisedBlock(i)) bytes.addAll(_hr(lineWidth));
+
+        // A row that ends at a rule — the section's closing one, or the one
+        // opening an emphasised block beneath it — carries that rule's top gap.
+        // Rows *inside* a run keep the normal advance, since no rule separates
+        // them.
+        final bool endsAtRule =
+            i == section.rows.length - 1 || opensEmphasisedBlock(i + 1);
+        if (endsAtRule) {
+          bytes.addAll(_cmdAdvance(_ruleAdvanceDots));
+        }
+
+        final ReceiptKeyValueRow row = section.rows[i];
+        bytes.addAll(
+          _keyValueLine(row, row.isEmphasised ? fontALineWidth : lineWidth),
+        );
       }
     }
 
     bytes.addAll(_hr(lineWidth));
 
     if (data.footerText.isNotEmpty) {
+      bytes.addAll(_cmdAdvance(_blockGapDots));
       bytes.addAll(_line(data.footerText, lineWidth, align: _LineAlign.center));
-      bytes.add(_lf);
+      bytes.addAll(_cmdLineSpacing);
     }
 
-    // The seal is an image in the on-screen receipt; text mode approximates it.
+    // The seal and the code read as one block, so only its last line carries the
+    // closing gap — ESC 3 reaches forward, never back. The seal itself is an image
+    // in the on-screen receipt; text mode approximates it.
+    final bool hasCode = data.footerCode.isNotEmpty;
+
     if (data.showStamp) {
+      if (!hasCode) bytes.addAll(_cmdAdvance(_blockGapDots));
       bytes.addAll(
         _line('*** PAID ***', lineWidth, bold: true, align: _LineAlign.center),
       );
     }
 
-    if (data.footerCode.isNotEmpty) {
+    if (hasCode) {
+      bytes.addAll(_cmdAdvance(_blockGapDots));
       bytes.addAll(
         _line(
           data.footerCode,
@@ -495,7 +574,7 @@ class ThermalPrinterService {
   static const int _logoBoxDots = 72;
 
   /// Blank dots above and below the logo boxes.
-  static const int _logoBandPadDots = 4;
+  static const int _logoBandPadDots = 2;
 
   /// Dots of side margin, mirroring the on-screen receipt's page padding.
   static const int _logoSidePadDots = 16;
@@ -654,39 +733,91 @@ class ThermalPrinterService {
   /// Both are placed on a single line with the value flushed right, padded to
   /// [lineWidth]. Padding by hand rather than sending alignment commands keeps
   /// the full line available and works on printers that ignore `ESC a`.
+  ///
+  /// Rows the receipt marks as emphasised (see [ReceiptKeyValueRow.emphasisKeys])
+  /// are switched to Font A and bolded, matching the larger, heavier type the
+  /// on-screen receipt gives them. [lineWidth] must therefore be the caller's
+  /// Font A width for those rows — see `fontALineWidth` in [_buildReceipt].
+  ///
+  /// The wrap goes around the finished line so it survives the two-line fallback
+  /// below; the inner [_line] calls stay unbolded so none of them emits a
+  /// bold-off in the middle of the row.
   static List<int> _keyValueLine(ReceiptKeyValueRow row, int lineWidth) {
     final String key = _printable(row.key);
     final String value = _printable(row.value);
 
-    if (value.isEmpty) return _line(key, lineWidth);
-
-    // +1 so key and value never touch.
-    if (key.length + value.length + 1 <= lineWidth) {
+    final List<int> body;
+    if (value.isEmpty) {
+      body = _line(key, lineWidth);
+    } else if (key.length + value.length + 1 <= lineWidth) {
+      // +1 so key and value never touch.
       final String gap = ' ' * (lineWidth - key.length - value.length);
-      return <int>[...'$key$gap$value'.codeUnits, _lf];
+      body = <int>[...'$key$gap$value'.codeUnits, _lf];
+    } else {
+      // Too wide to share a line: key first, value right-aligned beneath it.
+      body = <int>[
+        ..._line(key, lineWidth),
+        ..._line(value, lineWidth, align: _LineAlign.right),
+      ];
     }
 
-    // Too wide to share a line: key first, value right-aligned beneath it.
+    if (!row.isEmphasised) return body;
+
+    // Font A is the printer's larger default (12x24 against Font B's 9x17) — it
+    // is how the on-screen receipt's bigger emphasised type is expressed on
+    // paper, using only a command already proven on this hardware. ESC E on top
+    // carries the heavier weight. Both are restored so later rows are unaffected.
     return <int>[
-      ..._line(key, lineWidth),
-      ..._line(value, lineWidth, align: _LineAlign.right),
+      ..._cmdFontA,
+      ..._cmdBoldOn,
+      ...body,
+      ..._cmdBoldOff,
+      ..._cmdFontB,
     ];
   }
 
-  /// A full-width dashed rule.
-  static List<int> _hr(int lineWidth) =>
-      <int>[...('-' * lineWidth).codeUnits, _lf];
+  /// A full-width dashed rule, set tight against the line below it. The gap
+  /// *above* a rule belongs to whatever line precedes it — see [_buildReceipt].
+  static List<int> _hr(int lineWidth) => <int>[
+    ..._cmdAdvance(_ruleAdvanceDots),
+    ...('-' * lineWidth).codeUnits,
+    _lf,
+    ..._cmdLineSpacing,
+  ];
+
+  /// ESC 3 n — how far every LF after it advances the paper, until changed.
+  ///
+  /// The gap *above* a line is the previous line's advance, so tightening a gap
+  /// means emitting this before the line that ends at that gap, never after. An
+  /// advance below the glyph height (17 dots in Font B, 24 in Font A) makes the
+  /// next line print on top of this one.
+  static List<int> _cmdAdvance(int dots) => <int>[0x1B, 0x33, dots];
+
+  /// A blank line [dots] tall.
+  ///
+  /// A plain LF always advances by the current line spacing, so a shorter gap
+  /// has to set the spacing, feed, and put it back — the same `ESC 3` dance
+  /// [_rasterCommand] uses for the logo stripes, which this hardware honours.
+  static List<int> _blankLine(int dots) =>
+      <int>[..._cmdAdvance(dots), _lf, ..._cmdLineSpacing];
 
   /// Emit [text] as one or more LF-terminated lines, word-wrapped to
   /// [lineWidth] and aligned by space padding. [text] is folded to printable
   /// ASCII first, so every byte sent is either a core command or 0x20–0x7E.
+  ///
+  /// [fontA] prints the line in the larger 12x24 font instead of the 9x17 Font B
+  /// the receipt is otherwise laid out for. Wrapping and padding count
+  /// characters, not dots, so a `fontA` line must be given the matching Font A
+  /// width — `fontALineWidth` in [_buildReceipt] — or it will not sit centred.
   static List<int> _line(
     String text,
     int lineWidth, {
     bool bold = false,
+    bool fontA = false,
     _LineAlign align = _LineAlign.left,
   }) {
     final List<int> bytes = <int>[];
+    if (fontA) bytes.addAll(_cmdFontA);
     if (bold) bytes.addAll(_cmdBoldOn);
 
     for (final String chunk in _wrap(_printable(text), lineWidth)) {
@@ -695,6 +826,8 @@ class ThermalPrinterService {
     }
 
     if (bold) bytes.addAll(_cmdBoldOff);
+    // Back to Font B, which every other line's width was computed for.
+    if (fontA) bytes.addAll(_cmdFontB);
     return bytes;
   }
 

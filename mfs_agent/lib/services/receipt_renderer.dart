@@ -14,10 +14,24 @@ enum ValueAlign { left, right }
 /// A single key/value row. Key sits in the left column, value in the right
 /// column. The vertical dashed divider separates them.
 class ReceiptKeyValueRow {
+  /// Key fragments that mark a row for emphasis, matched case-insensitively as
+  /// a substring of [key] — so 'token' catches "Token No." and "token id".
+  ///
+  /// Emphasis is a print-only treatment: only the ESC/POS path in
+  /// `ThermalPrinterService` reads this, and the rendered PNG draws every row
+  /// alike. Add future keys here.
+  static const List<String> emphasisKeys = <String>['token'];
+
   final String key;
   final String value;
 
   const ReceiptKeyValueRow(this.key, this.value);
+
+  /// Whether this row prints in the larger, bolder emphasised type.
+  bool get isEmphasised {
+    final String lowerKey = key.toLowerCase();
+    return emphasisKeys.any((String hint) => lowerKey.contains(hint.toLowerCase()));
+  }
 }
 
 /// A titled block of key/value rows (e.g. "Billing Information"). The header is
@@ -162,13 +176,13 @@ class ReceiptRenderer {
     final titleStyle = TextStyle(
       fontFamily: _font,
       fontSize: titleFontSize,
-      fontWeight: FontWeight.bold,
+      fontWeight: FontWeight.w900,
       color: _black,
     );
     final sectionStyle = TextStyle(
       fontFamily: _font,
       fontSize: sectionFontSize,
-      fontWeight: FontWeight.bold,
+      fontWeight: FontWeight.w900,
       color: _black,
     );
     final keyStyle = TextStyle(

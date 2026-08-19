@@ -1,5 +1,6 @@
 import 'package:agentapp/controller/localization_controller.dart';
 import 'package:agentapp/controller/sign_in_controller.dart';
+import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
@@ -71,9 +72,9 @@ class SignInScreenState extends State<SignInScreen> {
                                   ) async {
                                     if (checkUser.isSuccess) {
                                       signinController.login().then((
-                                        loginStatus,
+                                        ResponseModel? loginStatus,
                                       ) async {
-                                        if (loginStatus.isSuccess) {
+                                        if (loginStatus != null && loginStatus.isSuccess) {
                                           Get.offAllNamed(
                                             RouteHelper.getDashboardRoute(),
                                           );
