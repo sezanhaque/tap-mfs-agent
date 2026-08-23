@@ -21,7 +21,7 @@ class AppConstants {
       ? "https://mwstaging.tapbd.com/agent_middleware-0.0.13-TESTING"
       : app_mode == APP_MODE.UAT
       ? "https://api.tapbd.com/agent_middleware-0.0.1-UAT"
-      : "https://api.tapbd.com/agent_middleware-0.0.14-RELEASE";
+      : "https://api.tapbd.com/agent_middleware-0.0.15-RELEASE";
 
   static String TERMS_AND_CONDITIONS_URL =
       AppConstants
