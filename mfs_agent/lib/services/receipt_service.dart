@@ -22,6 +22,7 @@ enum ServiceType {
   DPDC_PREPAID,
   DPDC_PREPAID_2,
   DPDC_MISCELLANEOUS,
+  DPDC_MISCELLANEOUS_2,
 
   // DPDC Service: End
 
@@ -147,6 +148,7 @@ class ReceiptService {
     ServiceType.DPDC_PREPAID_2: "DPDC Prepaid",
 
     ServiceType.DPDC_MISCELLANEOUS: "DPDCM",
+    ServiceType.DPDC_MISCELLANEOUS_2: "DPDC Miscellaneous",
 
     // DPDC Service: End
 
@@ -308,6 +310,7 @@ class ReceiptService {
       ServiceType.DPDC_POSTPAID_3,
       ServiceType.DPDC_PREPAID,
       ServiceType.DPDC_MISCELLANEOUS,
+      ServiceType.DPDC_MISCELLANEOUS_2,
 
       ServiceType.NESCO_PREPAID,
       ServiceType.NESCO_PREPAID_2,

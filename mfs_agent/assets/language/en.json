@@ -506,5 +506,5 @@
   "printer_write_failed": "Printing failed. Please check the printer and try again.",
   "printer_invalid_image": "Could not prepare the receipt for printing",
 
-  "version": "Version 2.0.16, Build 16"
+  "version": "Version 2.0.17, Build 17"
 }

@@ -1,8 +1,10 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/model/response/user_registration_status_response.dart';
 import 'package:agentapp/data/repository/customer_onboarding_repo.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:dio/dio.dart' show DioException;
 import 'package:agentapp/models/kyc_registration_response_model.dart';
 import 'package:agentapp/models/nid_info_model.dart';
@@ -15,6 +17,8 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../helper/route_helper.dart';
 
 class CustomerOnboardingController extends GetxController
     implements GetxService {
@@ -76,8 +80,8 @@ class CustomerOnboardingController extends GetxController
     update();
     ResponseModel responseModel;
     try {
-      final UserRegistrationStatusResponse status =
-          await repository.checkUserStatus(customerMobileNumber.value);
+      final UserRegistrationStatusResponse status = await repository
+          .checkUserStatus(customerMobileNumber.value);
       customerFlag = getCustomerFlag(status);
       responseModel = ResponseModel(true, status.message ?? 'Successful');
     } on DioException catch (e) {
@@ -141,46 +145,48 @@ class CustomerOnboardingController extends GetxController
     return responseModel;
   }
 
-  Future<ResponseModel> registerCustomer() async {
+  Future<void> registerCustomer() async {
     _isLoading = true;
     update();
-    String firstName;
-    String lastName;
 
     try {
-      firstName = name;
-      lastName = this.lastName;
-    } catch (e) {
-      firstName = name;
-      lastName = "";
-    }
-    Response response = await repository.registerCustomerFirstStep(
-      getUserToken(),
-      getAgentMobileNumber(),
-      customerMobileNumber.value,
-      "",
-      "1234",
-      //the default pin is 1234, will be reset from server
-      firstName,
-      lastName,
-      getGenderValue(),
-      "GENERAL",
-      DateTimeUtil.formatDateToString(date: DateTime.now()),
-      occupation,
-      mno,
-    );
-    ResponseModel responseModel;
-    if (response.statusCode == 200) {
-      responseModel = ResponseModel(true, 'Successful');
-    } else {
-      responseModel = ResponseModel(
-        false,
-        response.body["message"] ?? "Failed!",
+      Response response = await repository.registerCustomerFirstStep(
+        getUserToken(),
+        getAgentMobileNumber(),
+        customerMobileNumber.value,
+        "",
+        "1234",
+        //the default pin is 1234, will be reset from server
+        name,
+        lastName,
+        getGenderValue(),
+        "GENERAL",
+        DateTimeUtil.formatDateToString(date: DateTime.now()),
+        occupation,
+        mno,
       );
+      _isLoading = false;
+      update();
+      if (response.statusCode == 200) {
+        Get.offNamed(
+          RouteHelper.getCustomerRegNidCameraRoute(
+            AppConstants.REG_IMAGE_TYPE_NID_FRONT,
+          ),
+        );
+      } else {
+        final decoded = jsonDecode(response.body);
+        final errorMessage =
+            jsonDecode(decoded["message"])["message"] ??
+            "something_went_wrong".tr;
+
+        showCustomSnackBar(errorMessage);
+      }
+    } catch (e) {
+      showCustomSnackBar('something_went_wrong'.tr);
+    } finally {
+      _isLoading = false;
+      update();
     }
-    _isLoading = false;
-    update();
-    return responseModel;
   }
 
   String getAgentMobileNumber() {

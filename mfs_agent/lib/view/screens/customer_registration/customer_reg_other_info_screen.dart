@@ -148,23 +148,7 @@ class CustomerRegOtherInfoScreen extends StatelessWidget {
         * if success, go to next step,
         * if failed, get the pin again.try
        * */
-      controller.registerCustomer().then((status) async {
-        if (status.isSuccess) {
-          Get.offNamed(
-            RouteHelper.getCustomerRegNidCameraRoute(
-              AppConstants.REG_IMAGE_TYPE_NID_FRONT,
-            ),
-          );
-        } else {
-          Get.toNamed(
-            RouteHelper.getTechnicalErrorRoute(
-              status.message,
-              'try_again'.tr,
-              AppConstants.CUST_REG_BASIC_STEP,
-            ),
-          );
-        }
-      });
+      controller.registerCustomer();
     }
   }
 }
