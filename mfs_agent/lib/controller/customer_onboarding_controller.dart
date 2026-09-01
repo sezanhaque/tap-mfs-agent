@@ -213,9 +213,9 @@ class CustomerOnboardingController extends GetxController
       );
 
       int statusCode = response['statusCode'];
-      Map<String, dynamic> data = response['data'];
 
       if (statusCode == 200 && response['status'] == 'success') {
+        Map<String, dynamic> data = response['data'];
         nidInfoModel = NidInfoModel.fromJson(data);
 
         _isLoading = false;
@@ -246,7 +246,7 @@ class CustomerOnboardingController extends GetxController
     update();
 
     try {
-      Map<String, dynamic> response = await repository.submitCustomerKycReg(
+      Response response = await repository.submitCustomerKycReg(
         nidInfoModel!,
         customerImageFile!,
         customerMobileNumber.value,
@@ -256,19 +256,20 @@ class CustomerOnboardingController extends GetxController
         occupation,
       );
 
-      int statusCode = response['statusCode'];
+      int? statusCode = response.statusCode;
+      final Map<String, dynamic> responseBody = jsonDecode(response.body);
 
-      if (statusCode == 200 && response['status'] == 'success') {
+      if ((statusCode != null && statusCode == 200) &&
+          responseBody['status'] == 'success') {
         KycRegistrationResponseModel responseModel =
-            KycRegistrationResponseModel.fromJson(response);
+            KycRegistrationResponseModel.fromJson(responseBody);
         apiResponseMessage = responseModel.message;
-        print(responseModel.message);
 
         _isLoading = false;
         update();
         return true;
       } else {
-        apiResponseMessage = response["message"] ?? "something_went_wrong".tr;
+        apiResponseMessage = getResponseMessage(response.body);
       }
 
       _isLoading = false;
