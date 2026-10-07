@@ -43,6 +43,8 @@ import 'package:agentapp/presentation/security/sensitive_screen_service.dart';
 import 'package:agentapp/data/connectivity/reachability_repository_impl.dart';
 import 'package:agentapp/domain/connectivity/check_reachability.dart';
 import 'package:agentapp/presentation/connectivity/connectivity_gate_service.dart';
+import 'package:agentapp/presentation/app_update/app_update_gate_service.dart';
+import 'package:agentapp/data/api/services/app_config_api_service.dart';
 import 'package:agentapp/data/api/services/customer_onboarding_api_service.dart';
 import 'package:agentapp/data/api/services/receipt_details_api_service.dart';
 import 'package:agentapp/data/api/services/sign_in_api_service.dart';
@@ -95,10 +97,21 @@ Future<Map<String, Map<String, String>>> init() async {
     ),
     fenix: true,
   );
+  Get.lazyPut(
+    () => AppConfigApiService(
+      Get.find<ApiClient>().dioClient,
+      baseUrl: AppConstants.BASE_URL,
+    ),
+    fenix: true,
+  );
 
   // Repository
   Get.lazyPut(
-    () => SplashRepo(sharedPreferences: Get.find(), apiClient: Get.find()),
+    () => SplashRepo(
+      sharedPreferences: Get.find(),
+      apiClient: Get.find(),
+      appConfigApiService: Get.find(),
+    ),
   );
   Get.lazyPut(
     () => UserStatusRepo(sharedPreferences: Get.find(), apiClient: Get.find()),
@@ -224,6 +237,10 @@ Future<Map<String, Map<String, String>>> init() async {
     ),
     permanent: true,
   );
+
+  // Force update / maintenance gate — permanent process-lifetime service;
+  // raised from splash by SplashController.checkAppUpdateGate().
+  Get.put<AppUpdateGateService>(AppUpdateGateService(), permanent: true);
 
   // Sensitive-screen guard (FLAG_SECURE + overlay defense) — driven off GetX
   // routing; permanent process-lifetime service.

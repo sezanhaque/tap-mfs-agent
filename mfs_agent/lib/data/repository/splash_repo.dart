@@ -1,4 +1,6 @@
 import 'package:agentapp/data/api/api_client.dart';
+import 'package:agentapp/data/api/services/app_config_api_service.dart';
+import 'package:agentapp/models/force_update/force_update_config_response.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
@@ -12,12 +14,23 @@ class SplashRepo {
   final deviceInfoPlugin = DeviceInfoPlugin();
   ApiClient apiClient;
   final SharedPreferences sharedPreferences;
+  final AppConfigApiService appConfigApiService;
   // final uuid = Uuid();
 
-  SplashRepo({required this.sharedPreferences, required this.apiClient});
+  SplashRepo({
+    required this.sharedPreferences,
+    required this.apiClient,
+    required this.appConfigApiService,
+  });
 
   Future<Response> getConfigData() async {
     return await apiClient.getData(AppConstants.CONFIG_URI);
+  }
+
+  /// Force update / maintenance config. Throws [DioException] on failure; the
+  /// caller decides how to degrade.
+  Future<ForceUpdateConfigResponse> getForceUpdateConfig() {
+    return appConfigApiService.getForceUpdateConfig();
   }
 
   String? getUserMobileNumber() {

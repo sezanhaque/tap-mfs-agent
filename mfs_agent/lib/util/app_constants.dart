@@ -18,7 +18,7 @@ class AppConstants {
   static String BASE_URL = app_mode == APP_MODE.MOCK
       ? "https://mwstaging.tapbd.com/agent_middleware-0.0.1-SNAPSHOT"
       : app_mode == APP_MODE.STAGING
-      ? "https://mwstaging.tapbd.com/agent_middleware-0.0.13-TESTING"
+      ? "https://mwstaging.tapbd.com/agent_middleware-0.0.14-TESTING"
       : app_mode == APP_MODE.UAT
       ? "https://api.tapbd.com/agent_middleware-0.0.1-UAT"
       : "https://api.tapbd.com/agent_middleware-0.0.16-RELEASE";
@@ -82,6 +82,7 @@ class AppConstants {
     DEVICE_VALIDATE_OTP_URI,
     LOGIN_URI,
     SIGN_OUT,
+    GET_FORCE_UPDATE_CONFIG,
 
     // GET endpoints whose query params travel encrypted inside a single `data`
     // param (data/api/services/*, via EncryptedQueryPayload). Listing a path
@@ -125,13 +126,12 @@ class AppConstants {
     // Fund Transfer
     // NOTE: the account-list endpoint is already covered by `accountListUri`
     // above — it and `fund_transfer_bank_account_list` are the same path.
-    getBankList,
-    bank_link_account,
-    bank_unlink_account,
-    fund_transfer_fee,
-    fund_transfer,
-    func_transfer_history,
-
+    getBankList, // /bank/bank_list — not in allowlist
+    bank_link_account, // /bank/link_account — not in allowlist
+    bank_unlink_account, // /bank/delink_account — not in allowlist
+    fund_transfer_fee, // /bank/transfer_fee — not in allowlist
+    fund_transfer, // /bank/fund_transfer — not in allowlist
+    func_transfer_history, // /bank/transfer_bank_list — not in allowlist
     // Merchant Pay
     MERCHANT_PAYMENT,
 
@@ -175,8 +175,8 @@ class AppConstants {
     // Utility
     GET_UTILITIES, // Legacy
     GET_UTILITY_LIST_PAYLOAD,
-    FETCH_UTILITY_BILL_DETAILS,
-    SUBMIT_UTILITY_PAYMENT,
+    FETCH_UTILITY_BILL_DETAILS, // /fetch-bill — not in allowlist
+    SUBMIT_UTILITY_PAYMENT, // /pay-bill — not in allowlist
   };
 
   /* Bare paths (no query string) for the endpoints whose params are carried by a
@@ -191,6 +191,7 @@ class AppConstants {
   static const String VALIDATE_OTP_URI = "/validate-otp";
   static const String DEVICE_VALIDATE_OTP_URI = "/device-validate-otp";
   static const String LOGIN_URI = '/login';
+  static const String GET_FORCE_UPDATE_CONFIG = "/get-service-config";
 
   static const String AGENT_NID_UPLOAD_URI = '/nidUpload';
   static const String REG_AGENT_URI = '/agent_registration_kyc';

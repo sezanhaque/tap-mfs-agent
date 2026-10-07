@@ -506,5 +506,12 @@
   "printer_write_failed": "Printing failed. Please check the printer and try again.",
   "printer_invalid_image": "Could not prepare the receipt for printing",
 
+
+  "new_update_available": "New Update Available",
+  "new_update_msg": "A new version is currently available. Please update the application.",
+  "disagree": "Disagree",
+  "agree": "Agree",
+  "warning": "Warning!",
+
   "version": "Version 2.0.17, Build 17"
 }

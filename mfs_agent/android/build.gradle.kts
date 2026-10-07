@@ -1,6 +1,7 @@
 import com.android.build.gradle.BaseExtension
 import com.android.build.gradle.LibraryExtension
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
 group = "com.trustandpay.agentapp"
 
@@ -9,14 +10,6 @@ allprojects {
         google()
         mavenCentral()
     }
-
-    plugins.withId("org.jetbrains.kotlin.android") {
-        extensions.configure<org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension> {
-            compilerOptions {
-                jvmTarget.set(JvmTarget.JVM_17)
-            }
-        }
-    }
 }
 
 val newBuildDir = rootProject.layout.buildDirectory.dir("../../build").get()
@@ -24,9 +17,9 @@ rootProject.layout.buildDirectory.set(newBuildDir)
 
 subprojects {
     // Skip any Flutter plugin in Pub cache (avoids D:/ vs C:/ root mismatch)
-    if (project.projectDir.absolutePath.contains("\\AppData\\Local\\Pub\\Cache\\hosted")) {
-        return@subprojects
-    }
+//    if (project.projectDir.absolutePath.contains("\\AppData\\Local\\Pub\\Cache\\hosted")) {
+//        return@subprojects
+//    }
 
     afterEvaluate {
         // Fix missing namespace in libraries
@@ -50,6 +43,16 @@ subprojects {
             }
         }
     }
+
+    // Kotlin half of the pair above. Registered lazily via configureEach so it is
+    // applied when the compile tasks are realized - after every plugin build script
+    // and every plugin afterEvaluate block. Plugins that pin themselves to an older
+    // target (camera_android_camerax pins 11) cannot overwrite it back.
+    tasks.withType<KotlinJvmCompile>().configureEach {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
+        }
+    }
 }
 
 // Force Kotlin version
@@ -71,17 +74,17 @@ subprojects {
     evaluationDependsOn(":app")
 }
 
-gradle.beforeProject {
-    val manifest = project.file("src/main/AndroidManifest.xml")
-    if (manifest.exists() &&
-        project.projectDir.absolutePath.contains("\\AppData\\Local\\Pub\\Cache\\hosted") &&
-        manifest.readText().contains("package=")
-    ) {
-        println("🧹 Cleaning package attribute in ${project.name} manifest")
-        val cleaned = manifest.readText().replace(Regex("""package="[^"]*"""", RegexOption.MULTILINE), "")
-        manifest.writeText(cleaned)
-    }
-}
+//gradle.beforeProject {
+//    val manifest = project.file("src/main/AndroidManifest.xml")
+//    if (manifest.exists() &&
+//        project.projectDir.absolutePath.contains("\\AppData\\Local\\Pub\\Cache\\hosted") &&
+//        manifest.readText().contains("package=")
+//    ) {
+//        println("🧹 Cleaning package attribute in ${project.name} manifest")
+//        val cleaned = manifest.readText().replace(Regex("""package="[^"]*"""", RegexOption.MULTILINE), "")
+//        manifest.writeText(cleaned)
+//    }
+//}
 
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)

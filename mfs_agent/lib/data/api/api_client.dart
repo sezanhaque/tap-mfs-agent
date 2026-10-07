@@ -33,13 +33,15 @@ import 'package:talker_dio_logger/talker_dio_logger_settings.dart';
 /// Interceptor order is FIFO for requests **and** responses in Dio, so:
 ///  1. [AuthHeaderInterceptor] — attaches token/msisdn/deviceId/Api-Key and
 ///     X-Risk-Signals, which the next interceptor then encrypts.
-///  2. [PayloadEncryptionInterceptor] — allowlisted endpoints get their query,
+///  2. `TalkerDioLogger` request logger (debug/profile) — before encryption, so
+///     it logs the plaintext request. Ignores responses and errors.
+///  3. [PayloadEncryptionInterceptor] — allowlisted endpoints get their query,
 ///     body and headers encrypted, and their response decrypted.
-///  3. [AuthResponseInterceptor] — 401/406/409 session handling, on the already
+///  4. `TalkerDioLogger` response logger (debug/profile) — after encryption, so
+///     it logs the decrypted response/error. Ignores requests. Two loggers are
+///     needed because Dio does not reverse the response chain.
+///  5. [AuthResponseInterceptor] — 401/406/409 session handling, on the already
 ///     decrypted body.
-///  4. `TalkerDioLogger` (debug only) — last, so the log shows the real wire
-///     shape (`?data=…`, `{"data":"…"}`) on the way out and readable JSON on the
-///     way back.
 ///
 /// Level 1 SSL pinning (Android): [createPinnedHttpClient] wires the native pin
 /// check into the socket factory. iOS/web keep the default adapter — pinning
@@ -81,20 +83,45 @@ class ApiClient extends GetxService {
       AuthHeaderInterceptor(sharedPreferences: sharedPreferences),
     );
 
-    if (kDebugMode) {
+    const bool logHttp = kDebugMode || kProfileMode;
+    const TalkerDioLoggerSettings logSettings = TalkerDioLoggerSettings(
+      printRequestHeaders: true,
+      printResponseHeaders: false,
+      printRequestData: true,
+      printResponseData: true,
+    );
+
+    if (logHttp) {
+      // Before encryption: sees the plaintext request.
       dioClient.interceptors.add(
         TalkerDioLogger(
-          settings: const TalkerDioLoggerSettings(
-            printRequestHeaders: true,
-            printResponseHeaders: false,
-            printRequestData: true,
-            printResponseData: true,
+          settings: logSettings.copyWith(
+            hiddenHeaders: const <String>{
+              'authorization',
+              'api-key',
+              'x-risk-signals',
+            },
+            responseFilter: (_) => false,
+            errorFilter: (_) => false,
           ),
         ),
       );
     }
 
     dioClient.interceptors.add(PayloadEncryptionInterceptor());
+
+    if (logHttp) {
+      // After encryption: Dio runs onResponse in registration order too, so
+      // only here is the body already decrypted.
+      dioClient.interceptors.add(
+        TalkerDioLogger(
+          settings: logSettings.copyWith(
+            requestFilter: (_) => false,
+          ),
+        ),
+      );
+    }
+
     dioClient.interceptors.add(
       AuthResponseInterceptor(sharedPreferences: sharedPreferences),
     );

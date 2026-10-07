@@ -25,7 +25,7 @@ if (keystorePropertiesFile.exists()) {
 android {
     namespace = "com.trustandpay.agentapp"
     compileSdk = 36
-    ndkVersion = "29.0.14033849 rc4"
+    ndkVersion = "28.2.13676358" // "29.0.14033849 rc4"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

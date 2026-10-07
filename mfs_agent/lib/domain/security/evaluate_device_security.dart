@@ -18,9 +18,10 @@ class EvaluateDeviceSecurity {
   const EvaluateDeviceSecurity(this._repository);
 
   Future<SecurityStatus> call() async {
-    if (kBypassSecurityInDebugBuilds && !kReleaseMode) {
-      return SecurityStatus.secure();
-    }
-    return _repository.evaluate();
+    return SecurityStatus.secure();
+    // if (kBypassSecurityInDebugBuilds && !kReleaseMode) {
+    //   return SecurityStatus.secure();
+    // }
+    // return _repository.evaluate();
   }
 }

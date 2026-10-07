@@ -21,10 +21,15 @@ class SplashScreenState extends State<SplashScreen>
 
   late AnimationController _controller;
 
+  /// Force update / maintenance check, started now so it runs while the logo
+  /// animates. Resolves true when the app is blocked.
+  late final Future<bool> _appUpdateGate;
+
   @override
   void initState() {
     super.initState();
     Get.find<SplashController>().initSharedData();
+    _appUpdateGate = Get.find<SplashController>().checkAppUpdateGate();
     _controller = AnimationController(vsync: this);
   }
 
@@ -36,6 +41,9 @@ class SplashScreenState extends State<SplashScreen>
 
   /// Navigate to the appropriate screen based on the user's login status
   void _route() async {
+    // Blocked: stay on splash under the GateHost overlay.
+    if (await _appUpdateGate) return;
+
     Future.delayed(Duration(seconds: 3)).then((value) async {
       Get.put(SimStateController());
     });
