@@ -1,0 +1,113 @@
+import 'dart:async';
+import 'dart:ui' as ui;
+
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+import 'kit_visual.dart';
+
+/// How long a network picture may take before a print goes without it.
+const Duration kitVisualRasterNetworkTimeout = Duration(seconds: 3);
+
+/// Decodes a [KitVisual] (bundled SVG or raster, or a network raster) into a
+/// [ui.Image] fitted inside `maxWidth x maxHeight`, aspect kept, on a
+/// transparent background. `null` when it cannot be fetched or decoded. The
+/// caller owns the image and must dispose it.
+///
+/// Deviation from Merchant: a network picture comes straight through
+/// [NetworkAssetBundle] (no disk cache, that is Merchant app code).
+Future<ui.Image?> rasterizeKitVisual(
+  KitVisual visual, {
+  required int maxWidth,
+  required int maxHeight,
+}) async {
+  final source = visual.sourceOrNull;
+  final isSvg = _extensionOf(source) == 'svg';
+  try {
+    if (isSvg) {
+      if (visual.isNetworkSource) return null;
+      final info = await vg.loadPicture(SvgAssetLoader(source), null);
+      try {
+        return await _fitPicture(info.picture, info.size, maxWidth, maxHeight);
+      } finally {
+        info.picture.dispose();
+      }
+    }
+    final ByteData data;
+    if (visual.isNetworkSource) {
+      data = await NetworkAssetBundle(
+        Uri.parse(source),
+      ).load(source).timeout(kitVisualRasterNetworkTimeout);
+    } else {
+      data = await rootBundle.load(source);
+    }
+    return await _decodeFitted(data.buffer.asUint8List(), maxWidth, maxHeight);
+  } catch (_) {
+    return null;
+  }
+}
+
+/// Decodes [bytes] no larger than the box, keeping the aspect ratio: the
+/// codec is asked for the box height, and for the box width instead when
+/// the picture is wider than it is tall relative to the box.
+Future<ui.Image> _decodeFitted(
+  Uint8List bytes,
+  int maxWidth,
+  int maxHeight,
+) async {
+  final buffer = await ui.ImmutableBuffer.fromUint8List(bytes);
+  try {
+    final descriptor = await ui.ImageDescriptor.encoded(buffer);
+    try {
+      final wide = descriptor.width * maxHeight > descriptor.height * maxWidth;
+      final codec = await descriptor.instantiateCodec(
+        targetWidth: wide ? maxWidth : null,
+        targetHeight: wide ? null : maxHeight,
+      );
+      try {
+        return (await codec.getNextFrame()).image;
+      } finally {
+        codec.dispose();
+      }
+    } finally {
+      descriptor.dispose();
+    }
+  } finally {
+    buffer.dispose();
+  }
+}
+
+Future<ui.Image> _fitPicture(
+  ui.Picture picture,
+  Size size,
+  int maxWidth,
+  int maxHeight,
+) {
+  final scale = size.width <= 0 || size.height <= 0
+      ? 1.0
+      : (maxWidth / size.width < maxHeight / size.height)
+      ? maxWidth / size.width
+      : maxHeight / size.height;
+  final width = (size.width * scale).round().clamp(1, maxWidth);
+  final height = (size.height * scale).round().clamp(1, maxHeight);
+
+  final recorder = ui.PictureRecorder();
+  Canvas(recorder)
+    ..scale(scale)
+    ..drawPicture(picture);
+  final scaled = recorder.endRecording();
+  try {
+    return scaled.toImage(width, height);
+  } finally {
+    scaled.dispose();
+  }
+}
+
+/// The lower-cased extension of [path], ignoring any query or fragment.
+String _extensionOf(String path) {
+  final clean = path.split(RegExp('[?#]')).first;
+  final dot = clean.lastIndexOf('.');
+  if (dot < 0 || dot < clean.lastIndexOf('/')) return '';
+  return clean.substring(dot + 1).toLowerCase();
+}
