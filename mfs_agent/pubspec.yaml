@@ -96,6 +96,11 @@ dependencies:
   print_bluetooth_thermal: ^1.2.1
   esc_pos_utils_plus: ^2.0.4
 
+  # Receipt kit (ported from Tap Merchant)
+  flutter_bloc: ^9.1.1
+  bloc_concurrency: ^0.3.0
+  equatable: ^3.0.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -114,6 +119,10 @@ dev_dependencies:
   retrofit_generator: ^10.2.0
   json_serializable: ^6.8.0
   freezed: ^3.2.3
+
+  # Receipt kit tests
+  bloc_test: ^10.0.0
+  mocktail: ^1.0.4
 
 
 flutter_icons:
