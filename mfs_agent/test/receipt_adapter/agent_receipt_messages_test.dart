@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:agentapp/receipt_adapter/agent_receipt_defaults.dart';
 import 'package:agentapp/receipt_adapter/agent_receipt_ports.dart';
 import 'package:agentapp/receipt_kit/receipt/receipt.dart';
@@ -40,7 +42,7 @@ Future<void> _openDialog(WidgetTester tester, ReceiptPorts ports) async {
 
 /// Lets the message's dismiss timer run out so no timer is left pending.
 Future<void> _expire(WidgetTester tester) async {
-  await tester.pump(const Duration(seconds: 5));
+  await tester.pump(const Duration(seconds: 7));
   await tester.pumpAndSettle();
 }
 
@@ -115,6 +117,41 @@ void main() {
     await tester.pumpAndSettle();
     expect(settings, 1);
   });
+
+  // Success (white on PrimaryColor, ~2.8:1) is left as Agent's app-wide
+  // snack bar colour by the controller's ruling; see the task report.
+  for (final kind in [ReceiptMessageKind.warning, ReceiptMessageKind.failure]) {
+    testWidgets('$kind bar: message and action meet WCAG AA contrast', (
+      tester,
+    ) async {
+      final ports = agentReceiptPorts();
+      await _openDialog(tester, ports);
+      ports.showMessage('msg', kind: kind, actionLabel: 'act', onAction: () {});
+      await tester.pump(const Duration(milliseconds: 400));
+
+      final background = tester
+          .widget<Material>(
+            find
+                .ancestor(of: find.text('msg'), matching: find.byType(Material))
+                .first,
+          )
+          .color!;
+      double ratio(Color a, Color b) {
+        final la = a.computeLuminance(), lb = b.computeLuminance();
+        return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
+      }
+
+      for (final label in ['msg', 'act']) {
+        final color = tester.widget<Text>(find.text(label)).style!.color!;
+        expect(
+          ratio(color, background),
+          greaterThanOrEqualTo(4.5),
+          reason: '$label on $kind',
+        );
+      }
+      await _expire(tester);
+    });
+  }
 
   testWidgets('a new message replaces the previous one', (tester) async {
     final ports = agentReceiptPorts();

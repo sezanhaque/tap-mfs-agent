@@ -123,6 +123,10 @@ void agentShowReceiptMessage(
   if (overlay == null) return;
   _hideMessage();
   final hasAction = actionLabel != null && onAction != null;
+  // White on Yellow400 is ~2:1; dark text reaches WCAG AA (~9:1).
+  final foreground = kind == ReceiptMessageKind.warning
+      ? Colors.grey.shade900
+      : Colors.white;
   final entry = OverlayEntry(
     builder: (context) => Positioned(
       left: Dimensions.PADDING_SIZE_SMALL,
@@ -146,10 +150,7 @@ void agentShowReceiptMessage(
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 8),
-                    child: Text(
-                      message,
-                      style: const TextStyle(color: Colors.white),
-                    ),
+                    child: Text(message, style: TextStyle(color: foreground)),
                   ),
                 ),
                 if (hasAction)
@@ -160,8 +161,8 @@ void agentShowReceiptMessage(
                     },
                     child: Text(
                       actionLabel,
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: foreground,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
