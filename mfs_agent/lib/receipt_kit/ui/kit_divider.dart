@@ -30,3 +30,18 @@ class KitDivider extends StatelessWidget {
     );
   }
 }
+
+/// Vertical counterpart of [KitDivider]; Merchant's `AppVerticalDivider`.
+class KitVerticalDivider extends StatelessWidget {
+  const KitVerticalDivider({super.key, this.width = 1, this.thickness = 1});
+
+  final double width;
+  final double thickness;
+
+  @override
+  Widget build(BuildContext context) => VerticalDivider(
+    width: width,
+    thickness: thickness,
+    color: Theme.of(context).colorScheme.outlineVariant,
+  );
+}

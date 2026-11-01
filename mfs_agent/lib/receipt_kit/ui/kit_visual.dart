@@ -12,6 +12,9 @@ sealed class KitVisual {
   /// Both variants are already concrete; kept so ported call sites read alike.
   KitVisual get resolved => this;
 
+  /// Height of the box the picture is fitted into, logical pixels.
+  double get size;
+
   String get sourceOrNull;
 
   bool get isNetworkSource;
@@ -21,6 +24,7 @@ final class KitVisualAsset extends KitVisual {
   const KitVisualAsset({required this.path, required this.size});
 
   final String path;
+  @override
   final double size;
 
   @override
@@ -41,6 +45,7 @@ final class KitVisualNetwork extends KitVisual {
   const KitVisualNetwork({required this.url, required this.size});
 
   final String url;
+  @override
   final double size;
 
   @override
