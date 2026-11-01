@@ -554,8 +554,16 @@ class BluetoothPrinterService :
                 bt.cancelDiscovery()
             } catch (_: Exception) {
             }
-            if (!device.createBond()) {
-                finishPair(Result.failure(error(E_PAIR_FAILED, "createBond refused")))
+            // Deviation from Merchant: a bond left BONDING by a cancelled pairing is re-picked here;
+            // createBond() would refuse, so wait for the receiver/timeout above. State is read after
+            // the receiver is registered, so a bond finishing meanwhile is not missed.
+            when (bondActionFor(device.bondState)) {
+                BondAction.WAIT -> Unit
+                BondAction.DONE -> finishPair(Result.success(Unit))
+                BondAction.CREATE ->
+                    if (!device.createBond()) {
+                        finishPair(Result.failure(error(E_PAIR_FAILED, "createBond refused")))
+                    }
             }
         } catch (e: SecurityException) {
             finishPair(Result.failure(error(E_PERMISSION, e.message)))
