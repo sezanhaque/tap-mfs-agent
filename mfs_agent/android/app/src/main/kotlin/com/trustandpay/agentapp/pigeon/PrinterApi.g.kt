@@ -220,6 +220,10 @@ interface PrinterHostApi {
    * chunks, on a background thread. Completes once all bytes are flushed.
    */
   fun write(bytes: ByteArray, chunkSize: Long, chunkDelayMs: Long, callback: (Result<Unit>) -> Unit)
+  /**
+   * Stops a write (or a connect) at once by closing the connection; the
+   * pending call fails with `cancelled`. Follow with [disconnect].
+   */
   fun cancelWrite()
   fun disconnect(callback: (Result<Unit>) -> Unit)
 

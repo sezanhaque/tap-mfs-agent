@@ -11,7 +11,8 @@ import java.util.concurrent.atomic.AtomicBoolean
  * but not after the last, and the cancel flag checked before each chunk.
  *
  * [sleep] is injectable so tests do not sleep; it may throw [InterruptedException], which is
- * left to the caller.
+ * left to the caller. Any [IOException] or [RuntimeException] from the stream ends the loop as
+ * [Outcome.Failed] (a socket closed by cancel may throw either, depending on the OEM stack).
  */
 class ChunkedWriter(private val sleep: (Long) -> Unit = { Thread.sleep(it) }) {
 
@@ -20,7 +21,7 @@ class ChunkedWriter(private val sleep: (Long) -> Unit = { Thread.sleep(it) }) {
         object Cancelled : Outcome()
 
         /** [sent] bytes went out before [error]; nothing more was written. */
-        class Failed(val error: IOException, val sent: Int) : Outcome()
+        class Failed(val error: Exception, val sent: Int) : Outcome()
     }
 
     fun write(
@@ -46,6 +47,8 @@ class ChunkedWriter(private val sleep: (Long) -> Unit = { Thread.sleep(it) }) {
                 if (delay > 0 && offset < total) sleep(delay)
             }
         } catch (e: IOException) {
+            return Outcome.Failed(e, offset)
+        } catch (e: RuntimeException) {
             return Outcome.Failed(e, offset)
         }
         return Outcome.Done

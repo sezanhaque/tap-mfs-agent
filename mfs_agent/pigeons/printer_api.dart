@@ -99,6 +99,8 @@ abstract class PrinterHostApi {
   @async
   void write(Uint8List bytes, int chunkSize, int chunkDelayMs);
 
+  /// Stops a write (or a connect) at once by closing the connection; the
+  /// pending call fails with `cancelled`. Follow with [disconnect].
   void cancelWrite();
 
   @async

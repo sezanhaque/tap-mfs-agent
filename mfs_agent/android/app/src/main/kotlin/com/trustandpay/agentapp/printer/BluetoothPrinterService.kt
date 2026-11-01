@@ -612,21 +612,35 @@ class BluetoothPrinterService :
                 openSocket(device, timeoutMs)
             } catch (e: SecurityException) {
                 Result.failure(error(E_PERMISSION, e.message))
+            } catch (e: Exception) {
+                // Deviation from Merchant: anything unchecked still answers the pigeon call once.
+                Result.failure(error(E_CONNECT_FAILED, e.message))
+            }.mapCatching { opened ->
+                socket = opened
+                output = opened.outputStream
+                // Deviation from Merchant: re-check after publishing socket; abortIo sets the flag
+                // before reading socket, so either it closed this socket or we see the flag here.
+                if (connectCancelled.get()) {
+                    closeSocket()
+                    throw error(E_CANCELLED, "Connect cancelled")
+                }
+                opened
             }
             result.fold(
-                onSuccess = { opened ->
-                    socket = opened
-                    output = opened.outputStream
+                onSuccess = {
                     onMain {
                         flutterApi?.onConnectionStateChanged(PrinterConnectionStateDto.CONNECTED, null) {}
                         callback(Result.success(Unit))
                     }
                 },
                 onFailure = { failure ->
-                    val code = (failure as? PrinterFlutterError)?.code ?: E_CONNECT_FAILED
+                    // Deviation from Merchant: only mapCatching above can yield a non-pigeon error
+                    // (e.g. outputStream threw); drop the half-published socket, reply with a code.
+                    val err = failure as? PrinterFlutterError
+                        ?: error(E_CONNECT_FAILED, failure.message).also { closeSocket() }
                     onMain {
-                        flutterApi?.onConnectionStateChanged(PrinterConnectionStateDto.FAILED, code) {}
-                        callback(Result.failure(failure))
+                        flutterApi?.onConnectionStateChanged(PrinterConnectionStateDto.FAILED, err.code) {}
+                        callback(Result.failure(err))
                     }
                 },
             )
@@ -672,22 +686,18 @@ class BluetoothPrinterService :
                 candidate.connect()
                 mainHandler.removeCallbacks(watchdog)
                 connecting = null
-                // Deviation from Merchant: a cancel that raced the successful connect wins.
-                if (connectCancelled.get()) {
-                    closeQuietly(candidate)
-                    return Result.failure(error(E_CANCELLED, "Connect cancelled"))
-                }
                 return Result.success(candidate)
-            } catch (e: IOException) {
+            } catch (e: Exception) {
+                // Deviation from Merchant: Exception, not only IOException, so an unchecked throw
+                // (e.g. SecurityException) still removes the watchdog and closes the candidate.
                 mainHandler.removeCallbacks(watchdog)
                 connecting = null
-                try {
-                    candidate.close()
-                } catch (_: IOException) {
-                }
+                closeQuietly(candidate)
                 // Deviation from Merchant: a socket closed by cancel is a cancel, not a timeout/failure.
                 if (connectCancelled.get()) return Result.failure(error(E_CANCELLED, "Connect cancelled"))
+                if (e is SecurityException) return Result.failure(error(E_PERMISSION, e.message))
                 if (timedOut.get()) return Result.failure(error(E_CONNECT_TIMEOUT, "Connect timed out"))
+                if (e !is IOException) return Result.failure(error(E_CONNECT_FAILED, e.message))
                 lastError = e
                 // Fall through to the insecure attempt.
             }
@@ -739,6 +749,12 @@ class BluetoothPrinterService :
             } catch (e: InterruptedException) {
                 writing.set(false)
                 onMain { callback(Result.failure(error(E_CANCELLED, "Interrupted"))) }
+            } catch (e: Exception) {
+                // Deviation from Merchant: last resort; every branch above replies as its final
+                // step, so reaching here means no reply was sent yet. Never leave `writing` stuck.
+                writing.set(false)
+                val code = if (cancelWriteFlag.get()) E_CANCELLED else E_WRITE_FAILED
+                onMain { callback(Result.failure(error(code, e.message))) }
             }
         }
     }
@@ -778,19 +794,20 @@ class BluetoothPrinterService :
     private fun closeQuietly(s: BluetoothSocket) {
         try {
             s.close()
-        } catch (_: IOException) {
+        } catch (_: Exception) {
         }
     }
 
     /** io thread. Never throws. */
     private fun closeSocket() {
+        // Deviation from Merchant: catch Exception so an unchecked throw on close cannot skip a reply.
         try {
             output?.close()
-        } catch (_: IOException) {
+        } catch (_: Exception) {
         }
         try {
             socket?.close()
-        } catch (_: IOException) {
+        } catch (_: Exception) {
         }
         output = null
         socket = null

@@ -14,6 +14,7 @@ class ChunkedWriterTest {
     /** Records every write and flush; optionally fails or runs a hook on a given chunk. */
     private class RecordingStream(
         private val failOnChunk: Int? = null,
+        private val failure: () -> Exception = { IOException("broken pipe") },
         private val afterChunk: (Int) -> Unit = {},
     ) : OutputStream() {
         val chunks = mutableListOf<ByteArray>()
@@ -23,7 +24,7 @@ class ChunkedWriterTest {
         override fun write(b: Int) = throw UnsupportedOperationException("byte-by-byte write")
 
         override fun write(b: ByteArray, off: Int, len: Int) {
-            if (failOnChunk == chunks.size) throw IOException("broken pipe")
+            if (failOnChunk == chunks.size) throw failure()
             chunks += b.copyOfRange(off, off + len)
             events += "write"
             afterChunk(chunks.size)
@@ -124,6 +125,21 @@ class ChunkedWriterTest {
         assertEquals(192, outcome.sent)
         assertEquals(3, stream.chunks.size)
         assertEquals(3, progress.size)
+    }
+
+    @Test fun runtimeExceptionOnChunkKStopsWritingAndSurfacesTheError() {
+        // A closed stream on some OEM stacks throws unchecked instead of IOException.
+        val stream = RecordingStream(failOnChunk = 2, failure = { IllegalStateException("socket closed") })
+
+        val outcome = run(stream, bytes(640))
+
+        assertTrue(outcome is ChunkedWriter.Outcome.Failed)
+        outcome as ChunkedWriter.Outcome.Failed
+        assertTrue(outcome.error is IllegalStateException)
+        assertEquals("socket closed", outcome.error.message)
+        assertEquals(128, outcome.sent)
+        assertEquals(2, stream.chunks.size)
+        assertEquals(2, progress.size)
     }
 
     @Test fun emptyInputWritesNothingAndCompletes() {

@@ -448,6 +448,8 @@ class PrinterHostApi {
     }
   }
 
+  /// Stops a write (or a connect) at once by closing the connection; the
+  /// pending call fails with `cancelled`. Follow with [disconnect].
   Future<void> cancelWrite() async {
     final String pigeonVar_channelName = 'dev.flutter.pigeon.agentapp.PrinterHostApi.cancelWrite$pigeonVar_messageChannelSuffix';
     final BasicMessageChannel<Object?> pigeonVar_channel = BasicMessageChannel<Object?>(
