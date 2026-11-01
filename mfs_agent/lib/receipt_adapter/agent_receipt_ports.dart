@@ -123,10 +123,11 @@ void agentShowReceiptMessage(
   if (overlay == null) return;
   _hideMessage();
   final hasAction = actionLabel != null && onAction != null;
-  // White on Yellow400 is ~2:1; dark text reaches WCAG AA (~9:1).
-  final foreground = kind == ReceiptMessageKind.warning
-      ? Colors.grey.shade900
-      : Colors.white;
+  // White on PrimaryColor (~2.8:1) or Yellow400 (~2:1) fails WCAG AA; dark
+  // text reaches it (~7.6:1 / ~9:1). White on ErrorColor passes.
+  final foreground = kind == ReceiptMessageKind.failure
+      ? Colors.white
+      : Colors.grey.shade900;
   final entry = OverlayEntry(
     builder: (context) => Positioned(
       left: Dimensions.PADDING_SIZE_SMALL,

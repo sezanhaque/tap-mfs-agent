@@ -118,9 +118,7 @@ void main() {
     expect(settings, 1);
   });
 
-  // Success (white on PrimaryColor, ~2.8:1) is left as Agent's app-wide
-  // snack bar colour by the controller's ruling; see the task report.
-  for (final kind in [ReceiptMessageKind.warning, ReceiptMessageKind.failure]) {
+  for (final kind in ReceiptMessageKind.values) {
     testWidgets('$kind bar: message and action meet WCAG AA contrast', (
       tester,
     ) async {
