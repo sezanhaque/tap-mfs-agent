@@ -44,18 +44,15 @@
         android:name="android.permission.BLUETOOTH_ADMIN"
         android:maxSdkVersion="30" />
 
-    <!-- Android 12+ (API 31) runtime permission. Only CONNECT is declared because
-         printers are chosen from the already-paired (bonded) device list, so the
-         app never performs a Bluetooth scan and needs no location permission. -->
+    <uses-permission
+        android:name="android.permission.ACCESS_FINE_LOCATION"
+        android:maxSdkVersion="30" />
+
+    <!-- Receipt printing over Bluetooth Classic (BluetoothPrinterService). Android 12+ asks
+         for CONNECT and SCAN at runtime (SCAN flagged neverForLocation: the app derives no
+         location from it). Android 11 and below use the legacy install-time permissions and
+         need fine location, granted at runtime, for discovery. -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
-
-    <!-- Required even though the app never scans: print_bluetooth_thermal calls
-         BluetoothAdapter.cancelDiscovery() before opening the socket, and that
-         call needs BLUETOOTH_SCAN on Android 12+. Without it the connect throws
-         SecurityException and every print fails.
-
-         neverForLocation declares that the app does not derive physical location
-         from Bluetooth, which keeps this off the location-permission path. -->
     <uses-permission
         android:name="android.permission.BLUETOOTH_SCAN"
         android:usesPermissionFlags="neverForLocation"

@@ -24,6 +24,7 @@ import com.trustandpay.agentapp.service.SecurityUtilsService
 import com.trustandpay.agentapp.service.SecureTransportService
 import com.trustandpay.agentapp.service.ScreenGuardService
 import com.trustandpay.agentapp.service.BluetoothRadioService
+import com.trustandpay.agentapp.printer.BluetoothPrinterService
 import com.trustandpay.agentapp.security.SensitiveScreenGuard
 import android.view.MotionEvent
 
@@ -59,6 +60,9 @@ class MainActivity : FlutterFragmentActivity() {
 
         // Register the enable-bluetooth / bluetooth-settings plugin used by the printer picker
         flutterEngine.plugins.add(BluetoothRadioService())
+
+        // Register the Bluetooth Classic receipt-printer transport (pigeon PrinterHostApi)
+        flutterEngine.plugins.add(BluetoothPrinterService())
 
         imageService = ImageService(applicationContext)
 

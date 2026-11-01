@@ -153,6 +153,9 @@ dependencies {
     // Root detection library
     implementation("com.scottyab:rootbeer-lib:0.1.1")
 
+    // JVM unit tests (ChunkedWriter is pure Kotlin).
+    testImplementation("junit:junit:4.13.2")
+
     // Instrumented tests for the payload-encryption crypto (PayloadCryptoTest —
     // cross-platform Known-Answer Test against the real libtapcodec.so).
     androidTestImplementation("junit:junit:4.13.2")
