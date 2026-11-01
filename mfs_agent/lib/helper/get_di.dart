@@ -49,6 +49,11 @@ import 'package:agentapp/data/api/services/customer_onboarding_api_service.dart'
 import 'package:agentapp/data/api/services/receipt_details_api_service.dart';
 import 'package:agentapp/data/api/services/sign_in_api_service.dart';
 import 'package:agentapp/data/api/services/trns_api_service.dart';
+import 'package:agentapp/data/repository/receipt_details_repo.dart';
+import 'package:agentapp/receipt_adapter/agent_printer_prefs.dart';
+import 'package:agentapp/receipt_adapter/agent_receipt_defaults.dart';
+import 'package:agentapp/receipt_kit/platform/pigeon_printer_transport.dart';
+import 'package:agentapp/receipt_kit/printer/printer.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -156,6 +161,16 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(
     () => MenuRepo(sharedPreferences: Get.find(), apiClient: Get.find()),
   );
+  // Global (not only ReceiptDetailsBinding): the receipt dialog opens from
+  // the statement and utility bill screens without a route.
+  Get.lazyPut(
+    () => ReceiptDetailsRepo(
+      apiClient: Get.find<ApiClient>(),
+      receiptDetailsApiService: Get.find<ReceiptDetailsApiService>(),
+      sharedPreferences: Get.find<SharedPreferences>(),
+    ),
+    fenix: true,
+  );
   Get.lazyPut(
     () => CustomerOnboardingRepo(
       sharedPreferences: Get.find(),
@@ -211,6 +226,24 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(
     () => PrinterController(sharedPreferences: Get.find()),
     fenix: true,
+  );
+  // One print job owner for the app: a job outlives the dialog and sheet
+  // that started it. Rasterised with the app font so Bangla prints.
+  Get.put<PrintJobService>(
+    PrintJobService(
+      PrintJobBloc(
+        transport: PigeonPrinterTransport(),
+        prefs: AgentPrinterPrefs(Get.find<SharedPreferences>()),
+        testPageStrings: agentPrintTestPageStrings,
+        render: rendererOver(
+          (job, profile) async => (await PrintRasterizer(
+            profile: profile,
+            fontFamily: 'Roboto',
+          ).render(job.document)).bands,
+        ),
+      ),
+    ),
+    permanent: true,
   );
   Get.lazyPut(
     () => CustomerOnboardingController(

@@ -1,6 +1,5 @@
 import 'package:agentapp/controller/statement_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
-import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/statement_model.dart';
 import 'package:agentapp/util/dimensions.dart';
@@ -16,6 +15,7 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
+import 'package:agentapp/receipt_adapter/agent_receipt_launcher.dart';
 import 'package:intl/intl.dart';
 
 import '../../../services/receipt_service.dart';
@@ -51,15 +51,10 @@ class StatementPageState extends State<StatementPage> {
     if (ReceiptService.isServiceValueImplemented(item.transactionType!)) {
       return CustomDownloadButton(
         text: 'download_receipt'.tr.toUpperCase(),
-        onPressed: () {
-          Get.toNamed(
-            RouteHelper.getReceiptDetailsRoute(),
-            arguments: [
-              {"transactionId": item.txCode},
-              {"transactionType": item.transactionType},
-            ],
-          );
-        },
+        onPressed: () => showAgentReceipt(
+          transactionId: item.txCode!,
+          transactionType: item.transactionType!,
+        ),
       );
     }
     // else if (controller!.checkReceiptConfigData(

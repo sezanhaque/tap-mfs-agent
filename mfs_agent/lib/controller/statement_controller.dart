@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:agentapp/data/repository/statement_repo.dart';
 import 'package:agentapp/helper/colors_utils.dart';
-import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/statement_model.dart';
 import 'package:agentapp/services/receipt_service.dart';
@@ -15,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:agentapp/receipt_adapter/agent_receipt_launcher.dart';
 
 class StatementController extends GetxController implements GetxService {
   StatementController({required this.statementRepo});
@@ -83,15 +83,7 @@ class StatementController extends GetxController implements GetxService {
   }
 
   void downloadManualStatement(String transactionType, String trxCode) {
-    if (ReceiptService.isServiceValueImplemented(transactionType)) {
-      Get.toNamed(
-        RouteHelper.getReceiptDetailsRoute(),
-        arguments: [
-          {"transactionId": trxCode},
-          {"transactionType": transactionType},
-        ],
-      );
-    }
+    showAgentReceipt(transactionId: trxCode, transactionType: transactionType);
   }
 
   /// Add dynamic receipt service codes to dropdown list

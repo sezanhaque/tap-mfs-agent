@@ -16,6 +16,7 @@ import 'package:agentapp/view/commonComponents/info_cell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:agentapp/receipt_adapter/agent_receipt_launcher.dart';
 
 import '../util/date_time_util.dart';
 import '../view/commonComponents/custom_download_button.dart';
@@ -293,14 +294,7 @@ class UtilityBillService {
     required String serviceCode,
     required String trxRefNo,
   }) {
-    Get.toNamed(
-      RouteHelper.getReceiptDetailsRoute(),
-      arguments: [
-        {"transactionId": trxRefNo},
-        {"transactionType": serviceCode},
-      ],
-      preventDuplicates: false,
-    );
+    showAgentReceipt(transactionId: trxRefNo, transactionType: serviceCode);
   }
 
   /// Method to show success dialog.

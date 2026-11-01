@@ -1,0 +1,245 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:agentapp/controller/statement_controller.dart';
+import 'package:agentapp/data/repository/receipt_details_repo.dart';
+import 'package:agentapp/data/repository/statement_repo.dart';
+import 'package:agentapp/models/receipt_details/receipt_details_response_data_model.dart';
+import 'package:agentapp/receipt_adapter/agent_receipt_defaults.dart';
+import 'package:agentapp/receipt_adapter/agent_receipt_launcher.dart';
+import 'package:agentapp/receipt_kit/printer/printer.dart';
+import 'package:agentapp/receipt_kit/receipt/receipt.dart';
+import 'package:dio/dio.dart' as dio;
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get/get.dart';
+import 'package:mocktail/mocktail.dart';
+
+import '../support/fake_printer_transport.dart';
+import '../support/memory_printer_prefs.dart';
+
+class _ReceiptRepo extends Mock implements ReceiptDetailsRepo {}
+
+class _StatementRepo extends Mock implements StatementRepo {}
+
+Map<String, String> _en() =>
+    (jsonDecode(File('assets/language/en.json').readAsStringSync())
+            as Map<String, dynamic>)
+        .map((k, v) => MapEntry(k, '$v'));
+
+Map<String, dynamic> _fixture() =>
+    jsonDecode(
+            File(
+              'test/fixtures/receipt/dpdcpr_receipt_download.json',
+            ).readAsStringSync(),
+          )
+          as Map<String, dynamic>
+      // No network logo: a widget test has no HTTP or cache plugins.
+      ..['logo'] = null;
+
+Future<void> _pumpApp(WidgetTester tester) async {
+  await tester.pumpWidget(
+    GetMaterialApp(
+      translationsKeys: {'en_US': _en()},
+      locale: const Locale('en', 'US'),
+      home: const Scaffold(body: SizedBox()),
+    ),
+  );
+}
+
+/// Lets the fake repo answer and the dialogs animate in.
+Future<void> _settle(WidgetTester tester) async {
+  for (var i = 0; i < 10; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+void main() {
+  late _ReceiptRepo repo;
+  late StatementController controller;
+
+  setUp(() {
+    repo = _ReceiptRepo();
+    Get.put<ReceiptDetailsRepo>(repo);
+    controller = StatementController(statementRepo: _StatementRepo());
+  });
+
+  tearDown(Get.reset);
+
+  void answer(Future<ReceiptDetailsResponseDataModel> Function() body) => when(
+    () => repo.getReceiptData(
+      transactionId: any(named: 'transactionId'),
+      transactionType: any(named: 'transactionType'),
+    ),
+  ).thenAnswer((_) => body());
+
+  group('U1 downloadManualStatement', () {
+    testWidgets('opens the receipt dialog with the fixture', (tester) async {
+      answer(() async => ReceiptDetailsResponseDataModel.fromJson(_fixture()));
+      await _pumpApp(tester);
+
+      controller.downloadManualStatement('DPDCPR', 'DPDCR197E79O656');
+      await _settle(tester);
+
+      verify(
+        () => repo.getReceiptData(
+          transactionId: 'DPDCR197E79O656',
+          transactionType: 'DPDCPR',
+        ),
+      ).called(1);
+      expect(find.byType(AppReceiptDialog), findsOneWidget);
+      expect(find.text('Money Receipt'), findsOneWidget);
+      expect(find.text('DPDC Prepaid'), findsOneWidget);
+      // The processing dialog is gone.
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+    });
+
+    testWidgets('an ERROR response shows the server message, no receipt', (
+      tester,
+    ) async {
+      answer(
+        () async => ReceiptDetailsResponseDataModel.fromJson({
+          'responseType': 'ERROR',
+          'responseCode': '501',
+          'responseMessage': 'Transaction not found',
+        }),
+      );
+      await _pumpApp(tester);
+
+      controller.downloadManualStatement('DPDCPR', 'X1');
+      await _settle(tester);
+
+      expect(find.byType(AppReceiptDialog), findsNothing);
+      expect(find.text('Transaction not found'), findsOneWidget);
+      expect(find.text('Back'), findsOneWidget);
+
+      // Back closes only the error dialog.
+      await tester.tap(find.text('Back'));
+      await _settle(tester);
+      expect(find.text('Transaction not found'), findsNothing);
+      expect(find.byType(Scaffold), findsOneWidget);
+    });
+
+    testWidgets('a DioException shows the server message', (tester) async {
+      answer(
+        () async => throw dio.DioException(
+          requestOptions: dio.RequestOptions(path: '/receipt_download'),
+          response: dio.Response(
+            requestOptions: dio.RequestOptions(path: '/receipt_download'),
+            statusCode: 500,
+            data: {'message': 'Server busy'},
+          ),
+        ),
+      );
+      await _pumpApp(tester);
+
+      controller.downloadManualStatement('DPDCPR', 'X1');
+      await _settle(tester);
+
+      expect(find.byType(AppReceiptDialog), findsNothing);
+      expect(find.text('Server busy'), findsOneWidget);
+    });
+
+    testWidgets('any other exception shows something_went_wrong', (
+      tester,
+    ) async {
+      answer(() async => throw StateError('boom'));
+      await _pumpApp(tester);
+
+      controller.downloadManualStatement('DPDCPR', 'X1');
+      await _settle(tester);
+
+      expect(find.byType(AppReceiptDialog), findsNothing);
+      expect(find.text('Something Went Wrong'), findsOneWidget);
+    });
+
+    testWidgets('empty sections show data_not_found', (tester) async {
+      answer(
+        () async => ReceiptDetailsResponseDataModel.fromJson({
+          'responseType': 'success',
+          'responseCode': '000',
+          'billingData': [],
+        }),
+      );
+      await _pumpApp(tester);
+
+      controller.downloadManualStatement('DPDCPR', 'X1');
+      await _settle(tester);
+
+      expect(find.byType(AppReceiptDialog), findsNothing);
+      expect(find.text('Data not found'), findsOneWidget);
+    });
+
+    testWidgets('a second call while loading is ignored; unknown type is '
+        'ignored', (tester) async {
+      final pending = Completer<ReceiptDetailsResponseDataModel>();
+      answer(() => pending.future);
+      await _pumpApp(tester);
+
+      controller.downloadManualStatement('NOT_A_SERVICE', 'X1');
+      controller.downloadManualStatement('DPDCPR', 'X1');
+      controller.downloadManualStatement('DPDCPR', 'X1');
+      await tester.pump();
+      pending.complete(ReceiptDetailsResponseDataModel.fromJson(_fixture()));
+      await _settle(tester);
+
+      verify(
+        () => repo.getReceiptData(
+          transactionId: any(named: 'transactionId'),
+          transactionType: any(named: 'transactionType'),
+        ),
+      ).called(1);
+      expect(find.byType(AppReceiptDialog), findsOneWidget);
+    });
+  });
+
+  group('U3 print', () {
+    testWidgets('two quick Print taps start one job: one connect, one write', (
+      tester,
+    ) async {
+      final transport = FakePrinterTransport();
+      final prefs = MemoryPrinterPrefs();
+      await prefs.rememberDevice(FakePrinterTransport.bonded.first);
+      final service = PrintJobService(
+        PrintJobBloc(
+          transport: transport,
+          prefs: prefs,
+          render: (_, _) async => Uint8List.fromList([1, 2, 3, 4]),
+          testPageStrings: agentPrintTestPageStrings,
+        ),
+      );
+      Get.put<PrintJobService>(service);
+      await _pumpApp(tester);
+      final context = tester.element(find.byType(Scaffold));
+      const data = ReceiptData(
+        sections: [
+          ReceiptSection(
+            title: 'Payment',
+            rows: [ReceiptRow(label: 'Id', value: 'X1')],
+          ),
+        ],
+      );
+
+      unawaited(agentPrintReceipt(context, data));
+      unawaited(agentPrintReceipt(context, data));
+      for (var i = 0; i < 50 && service.bloc.state is! PrintDone; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+
+      expect(service.bloc.state, isA<PrintDone>());
+      expect(transport.callNames.where((c) => c == 'connect'), hasLength(1));
+      expect(transport.writes, hasLength(1));
+      expect(find.byType(AppPrinterSheet), findsOneWidget);
+
+      // Let "Done" close the sheet, then release the bloc.
+      await tester.pump(AppPrinterSheet.doneLinger);
+      await _settle(tester);
+      // Not awaited: under the fake clock close() never resolves; pumping
+      // lets its teardown timers run so none is left pending.
+      unawaited(service.bloc.close());
+      await _settle(tester);
+    });
+  });
+}
