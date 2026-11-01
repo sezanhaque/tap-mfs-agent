@@ -7,7 +7,7 @@ class BillingDataModel {
   BillingDataModel({required this.billDetails, required this.title});
 
   factory BillingDataModel.fromJson(Map<String, dynamic> json) {
-    var list = json['billDetails'] as List;
+    final list = (json['billDetails'] as List?) ?? const [];
 
     List<BillDetailsModel> billDetailList = list
         .map((i) => BillDetailsModel.fromJson(i))
