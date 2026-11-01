@@ -141,7 +141,8 @@ class BluetoothPrinterService :
         stopDiscovery()
         unregisterBondReceiver()
         unregisterAdapterReceiver()
-        io.execute { closeSocket() }
+        // Deviation from Merchant: a second detach (executor already shut down) closes directly.
+        io.executeOr(onRejected = { closeSocket() }) { closeSocket() }
         // One plugin per engine: the thread goes with it.
         io.shutdown()
         flutterApi = null
@@ -210,7 +211,7 @@ class BluetoothPrinterService :
             else PrinterAvailabilityDto.PERMISSION_REQUIRED
         }
         if (!locationServicesOn()) return PrinterAvailabilityDto.LOCATION_SERVICES_OFF
-        if (!bt.isEnabled) return PrinterAvailabilityDto.BLUETOOTH_OFF
+        if (!bt.isOn()) return PrinterAvailabilityDto.BLUETOOTH_OFF
         return PrinterAvailabilityDto.READY
     }
 
@@ -270,7 +271,7 @@ class BluetoothPrinterService :
             callback(Result.success(false))
             return
         }
-        if (bt.isEnabled) {
+        if (bt.isOn()) {
             callback(Result.success(true))
             return
         }
@@ -296,7 +297,7 @@ class BluetoothPrinterService :
         pendingEnable = null
         // The adapter, not resultCode: several OEM builds (and Android 13+) answer
         // RESULT_CANCELED even after the user allowed.
-        callback(Result.success(adapter?.isEnabled == true))
+        callback(Result.success(adapter?.isOn() == true))
         return true
     }
 
@@ -336,7 +337,8 @@ class BluetoothPrinterService :
                     BluetoothAdapter.STATE_ON -> onMain { flutterApi?.onAdapterStateChanged(true) {} }
                     BluetoothAdapter.STATE_OFF, BluetoothAdapter.STATE_TURNING_OFF -> {
                         stopDiscovery()
-                        io.execute { closeSocket() }
+                        // Deviation from Merchant: after engine detach the executor is gone; close here.
+                        io.executeOr(onRejected = { closeSocket() }) { closeSocket() }
                         onMain { flutterApi?.onAdapterStateChanged(false) {} }
                     }
                 }
@@ -365,14 +367,15 @@ class BluetoothPrinterService :
     // ---------------------------------------------------------------------------------
 
     private fun dto(device: BluetoothDevice, rssi: Int? = null): PrinterDeviceDto {
+        // Deviation from Merchant: Exception, not only SecurityException; this runs in a receiver.
         val name = try {
             device.name
-        } catch (_: SecurityException) {
+        } catch (_: Exception) {
             null
         }
         val bonded = try {
             device.bondState == BluetoothDevice.BOND_BONDED
-        } catch (_: SecurityException) {
+        } catch (_: Exception) {
             false
         }
         return PrinterDeviceDto(id = device.address, name = name, bonded = bonded, rssi = rssi?.toLong())
@@ -388,11 +391,16 @@ class BluetoothPrinterService :
             callback(Result.failure(error(E_PERMISSION, "Bluetooth permission missing")))
             return
         }
-        try {
-            callback(Result.success(bt.bondedDevices.map { dto(it) }))
+        // Deviation from Merchant: getBondedDevices() returns null when the stack's binder call
+        // fails, and any throw is caught; the reply is sent outside the try so it is sent once.
+        val result = try {
+            Result.success(bt.bondedDevices.orEmpty().map { dto(it) })
         } catch (e: SecurityException) {
-            callback(Result.failure(error(E_PERMISSION, e.message)))
+            Result.failure(error(E_PERMISSION, e.message))
+        } catch (e: Exception) {
+            Result.failure(error(E_BLUETOOTH_OFF, e.message))
         }
+        callback(result)
     }
 
     override fun startDiscovery(timeoutMs: Long, callback: (Result<Unit>) -> Unit) {
@@ -406,7 +414,7 @@ class BluetoothPrinterService :
             callback(Result.failure(error(E_PERMISSION, "Bluetooth permission missing")))
             return
         }
-        if (!bt.isEnabled) {
+        if (!bt.isOn()) {
             callback(Result.failure(error(E_BLUETOOTH_OFF, "Bluetooth is off")))
             return
         }
@@ -416,13 +424,7 @@ class BluetoothPrinterService :
             override fun onReceive(c: Context?, intent: Intent?) {
                 when (intent?.action) {
                     BluetoothDevice.ACTION_FOUND -> {
-                        @Suppress("DEPRECATION")
-                        val device: BluetoothDevice? =
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                                intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice::class.java)
-                            } else {
-                                intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE)
-                            }
+                        val device = deviceOf(intent)
                         val rssi = intent.getShortExtra(BluetoothDevice.EXTRA_RSSI, Short.MIN_VALUE).toInt()
                         if (device != null) {
                             val found = dto(device, if (rssi == Short.MIN_VALUE.toInt()) null else rssi)
@@ -447,6 +449,10 @@ class BluetoothPrinterService :
             finishDiscovery()
             callback(Result.failure(error(E_PERMISSION, e.message)))
             return
+        } catch (e: Exception) {
+            // Deviation from Merchant: an unchecked stack error is "could not start", not a crash.
+            Log.w(TAG, "startDiscovery threw", e)
+            false
         }
         if (!started) {
             finishDiscovery()
@@ -461,9 +467,10 @@ class BluetoothPrinterService :
 
     override fun stopDiscovery() {
         if (discoveryReceiver == null) return
+        // Deviation from Merchant: Exception; also reached from the adapter receiver and detach.
         try {
             adapter?.cancelDiscovery()
-        } catch (_: SecurityException) {
+        } catch (_: Exception) {
         }
         finishDiscovery()
     }
@@ -497,17 +504,18 @@ class BluetoothPrinterService :
                 callback(Result.success(Unit))
                 return
             }
-            unregisterBondReceiver()
+            // Deviation from Merchant: replacing the receiver dropped the first call unanswered;
+            // the in-flight pairing keeps its receiver/timeout and the new call is told busy.
+            if (bondReceiver != null) {
+                callback(Result.failure(error(E_BUSY, "Pairing in progress")))
+                return
+            }
             val receiver = object : BroadcastReceiver() {
                 override fun onReceive(c: Context?, intent: Intent?) {
+                    // Deviation from Merchant: a broadcast already queued after unregister must not reply twice.
+                    if (bondReceiver !== this) return
                     if (intent?.action != BluetoothDevice.ACTION_BOND_STATE_CHANGED) return
-                    @Suppress("DEPRECATION")
-                    val changed: BluetoothDevice? =
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                            intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice::class.java)
-                        } else {
-                            intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE)
-                        }
+                    val changed = deviceOf(intent)
                     if (changed?.address != device.address) return
                     when (intent.getIntExtra(BluetoothDevice.EXTRA_BOND_STATE, BluetoothDevice.BOND_NONE)) {
                         BluetoothDevice.BOND_BONDED -> {
@@ -541,7 +549,7 @@ class BluetoothPrinterService :
             // Discovery slows bonding to a crawl.
             try {
                 bt.cancelDiscovery()
-            } catch (_: SecurityException) {
+            } catch (_: Exception) {
             }
             if (!device.createBond()) {
                 unregisterBondReceiver()
@@ -550,6 +558,11 @@ class BluetoothPrinterService :
         } catch (e: SecurityException) {
             unregisterBondReceiver()
             callback(Result.failure(error(E_PERMISSION, e.message)))
+        } catch (e: Exception) {
+            // Deviation from Merchant: bondState/createBond can throw unchecked on some stacks; every
+            // reply above is the last step of its branch, so none was sent yet.
+            unregisterBondReceiver()
+            callback(Result.failure(error(E_PAIR_FAILED, e.message)))
         }
     }
 
@@ -567,7 +580,21 @@ class BluetoothPrinterService :
     private fun remoteDevice(bt: BluetoothAdapter, id: String): BluetoothDevice? =
         try {
             if (BluetoothAdapter.checkBluetoothAddress(id)) bt.getRemoteDevice(id) else null
-        } catch (_: IllegalArgumentException) {
+        } catch (_: Exception) {
+            // Deviation from Merchant: Exception, not only IllegalArgumentException; main thread.
+            null
+        }
+
+    /** Deviation from Merchant: one guarded read; the typed getter throws on some Android 13 builds. */
+    private fun deviceOf(intent: Intent): BluetoothDevice? =
+        try {
+            @Suppress("DEPRECATION")
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice::class.java)
+            } else {
+                intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE)
+            }
+        } catch (_: Exception) {
             null
         }
 
@@ -585,7 +612,7 @@ class BluetoothPrinterService :
             callback(Result.failure(error(E_PERMISSION, "Bluetooth permission missing")))
             return
         }
-        if (!bt.isEnabled) {
+        if (!bt.isOn()) {
             callback(Result.failure(error(E_BLUETOOTH_OFF, "Bluetooth is off")))
             return
         }
@@ -601,11 +628,18 @@ class BluetoothPrinterService :
         // Deviation from Merchant: a cancel from here on aborts this connect with E_CANCELLED.
         connectCancelled.set(false)
         onMain { flutterApi?.onConnectionStateChanged(PrinterConnectionStateDto.CONNECTING, null) {} }
-        io.execute {
+        // Deviation from Merchant: a shut-down executor answers once instead of throwing on main.
+        io.executeOr(onRejected = {
+            onMain {
+                flutterApi?.onConnectionStateChanged(PrinterConnectionStateDto.FAILED, E_CONNECT_FAILED) {}
+                callback(Result.failure(error(E_CONNECT_FAILED, "Transport shut down")))
+            }
+        }) {
             closeSocket()
+            // Deviation from Merchant: Exception; an uncaught throw on io kills the process.
             try {
                 bt.cancelDiscovery()
-            } catch (_: SecurityException) {
+            } catch (_: Exception) {
             }
 
             val result = try {
@@ -676,10 +710,8 @@ class BluetoothPrinterService :
             val timedOut = AtomicBoolean(false)
             val watchdog = Runnable {
                 timedOut.set(true)
-                try {
-                    candidate.close()
-                } catch (_: IOException) {
-                }
+                // Deviation from Merchant: main thread; any throw from close() would crash the app.
+                closeQuietly(candidate)
             }
             mainHandler.postDelayed(watchdog, timeoutMs.coerceIn(1_000L, 60_000L))
             try {
@@ -712,12 +744,16 @@ class BluetoothPrinterService :
             return
         }
         cancelWriteFlag.set(false)
-        io.execute {
+        // Deviation from Merchant: a shut-down executor answers once instead of throwing on main.
+        io.executeOr(onRejected = {
+            writing.set(false)
+            onMain { callback(Result.failure(error(E_WRITE_FAILED, "Transport shut down"))) }
+        }) {
             val stream = output
             if (stream == null) {
                 writing.set(false)
                 onMain { callback(Result.failure(error(E_NOT_CONNECTED, "Not connected"))) }
-                return@execute
+                return@executeOr
             }
             val total = bytes.size
             try {
@@ -766,7 +802,7 @@ class BluetoothPrinterService :
     override fun disconnect(callback: (Result<Unit>) -> Unit) {
         abortIo()
         // The cleanup, event and callback stay on io so a later connect still runs after them.
-        io.execute {
+        val finish = {
             val wasOpen = socket != null
             closeSocket()
             onMain {
@@ -776,6 +812,8 @@ class BluetoothPrinterService :
                 callback(Result.success(Unit))
             }
         }
+        // Deviation from Merchant: a shut-down executor runs the same cleanup and reply right here.
+        io.executeOr(onRejected = finish, block = finish)
     }
 
     /**
@@ -787,28 +825,15 @@ class BluetoothPrinterService :
     private fun abortIo() {
         cancelWriteFlag.set(true)
         connectCancelled.set(true)
-        connecting?.let { closeQuietly(it) }
-        socket?.let { closeQuietly(it) }
-    }
-
-    private fun closeQuietly(s: BluetoothSocket) {
-        try {
-            s.close()
-        } catch (_: Exception) {
-        }
+        closeQuietly(connecting)
+        closeQuietly(socket)
     }
 
     /** io thread. Never throws. */
     private fun closeSocket() {
-        // Deviation from Merchant: catch Exception so an unchecked throw on close cannot skip a reply.
-        try {
-            output?.close()
-        } catch (_: Exception) {
-        }
-        try {
-            socket?.close()
-        } catch (_: Exception) {
-        }
+        // Deviation from Merchant: closeQuietly swallows any Exception so a close cannot skip a reply.
+        closeQuietly(output)
+        closeQuietly(socket)
         output = null
         socket = null
     }
@@ -816,6 +841,14 @@ class BluetoothPrinterService :
     // ---------------------------------------------------------------------------------
     // Helpers
     // ---------------------------------------------------------------------------------
+
+    /** Deviation from Merchant: a stack that throws from isEnabled reads as "off", not a crash. */
+    private fun BluetoothAdapter.isOn(): Boolean =
+        try {
+            isEnabled
+        } catch (_: Exception) {
+            false
+        }
 
     private fun onMain(block: () -> Unit) {
         if (Looper.myLooper() == Looper.getMainLooper()) block() else mainHandler.post(block)
