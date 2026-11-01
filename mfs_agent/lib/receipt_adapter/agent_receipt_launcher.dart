@@ -1,11 +1,9 @@
 import 'package:agentapp/data/repository/receipt_details_repo.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
-import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/services/receipt_service.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
-import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:dio/dio.dart' show DioException;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -27,7 +25,9 @@ Future<void> showAgentReceipt({
   required String transactionId,
   required String transactionType,
 }) async {
-  if (!ReceiptService.isServiceValueImplemented(transactionType) || _loading) {
+  if (transactionId.isEmpty ||
+      !ReceiptService.isServiceValueImplemented(transactionType) ||
+      _loading) {
     return;
   }
   _loading = true;
@@ -115,7 +115,7 @@ Future<void> agentPrintReceipt(BuildContext context, ReceiptData data) async {
       service: service,
       strings: agentPrinterStrings(),
       showMessage: (message) =>
-          showSnackBar(message: message, type: SnackbarType.Success.index),
+          agentShowReceiptMessage(message, kind: ReceiptMessageKind.success),
     );
   } finally {
     _printing = false;

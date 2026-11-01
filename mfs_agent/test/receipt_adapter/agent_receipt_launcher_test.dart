@@ -195,6 +195,19 @@ void main() {
     });
   });
 
+  testWidgets('an empty transaction id never calls the repo', (tester) async {
+    await _pumpApp(tester);
+    controller.downloadManualStatement('DPDCPR', '');
+    await _settle(tester);
+    verifyNever(
+      () => repo.getReceiptData(
+        transactionId: any(named: 'transactionId'),
+        transactionType: any(named: 'transactionType'),
+      ),
+    );
+    expect(find.byType(AppReceiptDialog), findsNothing);
+  });
+
   group('U3 print', () {
     testWidgets('two quick Print taps start one job: one connect, one write', (
       tester,
@@ -232,6 +245,9 @@ void main() {
       expect(transport.callNames.where((c) => c == 'connect'), hasLength(1));
       expect(transport.writes, hasLength(1));
       expect(find.byType(AppPrinterSheet), findsOneWidget);
+      // "Sent to printer" shows above the sheet, not in the page behind.
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text('Sent to printer').hitTestable(), findsOneWidget);
 
       // Let "Done" close the sheet, then release the bloc.
       await tester.pump(AppPrinterSheet.doneLinger);
@@ -240,6 +256,7 @@ void main() {
       // lets its teardown timers run so none is left pending.
       unawaited(service.bloc.close());
       await _settle(tester);
+      await tester.pump(const Duration(seconds: 5));
     });
   });
 }
