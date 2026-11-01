@@ -36,6 +36,7 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
     KitLogger? logger,
     this.connectTimeout = const Duration(seconds: 15),
     this.discoveryTimeout = const Duration(seconds: 12),
+    this.teardownStepTimeout = const Duration(seconds: 5),
   }) : _transport = transport,
        _prefs = prefs,
        _render = render,
@@ -84,6 +85,10 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
   final Duration connectTimeout;
   final Duration discoveryTimeout;
 
+  /// Bound on each teardown step, so a hung transport delays later flows
+  /// (which wait for pending teardowns) by a bounded time, never forever.
+  final Duration teardownStepTimeout;
+
   late final StreamSubscription<PrinterTransportEvent> _events;
 
   /// The job behind the current flow, kept across picker and retries.
@@ -101,10 +106,11 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
   /// picker, no transport call — and frees its `droppable()` slot.
   _Run _run = _Run();
 
-  /// Set while a cancel, change printer or Bluetooth-off teardown runs. New
-  /// flow handlers start only after it, so its final emit (Idle, picker,
-  /// BluetoothOff) and its job reset never land on a flow started later.
-  Future<void>? _settling;
+  /// Every teardown still running, and every cancel / change printer /
+  /// Bluetooth-off body around one. New flow handlers start only when this
+  /// is empty, so no late disconnect or final emit (Idle, picker,
+  /// BluetoothOff) ever lands on a flow started later.
+  final Set<Future<void>> _pending = {};
 
   /// Ends the current run and starts a new one, which is returned.
   _Run _invalidate() {
@@ -115,29 +121,32 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
     return _run;
   }
 
-  /// Runs [body] as the teardown new flows wait for.
-  Future<void> _settle(Future<void> Function() body) async {
-    final done = Completer<void>();
-    _settling = done.future;
-    try {
-      await body();
-    } finally {
-      if (identical(_settling, done.future)) _settling = null;
-      done.complete();
-    }
+  /// Adds [future] to [_pending] until it completes; returns it unchanged.
+  Future<void> _track(Future<void> future) {
+    late final Future<void> done;
+    done = future
+        .then<void>((_) {}, onError: (Object _) {})
+        .whenComplete(() => _pending.remove(done));
+    _pending.add(done);
+    return future;
   }
+
+  /// Runs [body] as work new flows wait for.
+  Future<void> _settle(Future<void> Function() body) => _track(body());
 
   /// Registers [handler] as a flow handler of the current run.
   EventHandler<E, PrintJobState> _flow<E extends PrintJobEvent>(
     Future<void> Function(E event, Emitter<PrintJobState> emit, _Run run)
     handler,
   ) => (event, emit) async {
-    while (_settling != null) {
-      await _settling;
+    // Bound to the run it was requested in: a cancel while it waits drops it.
+    final run = _run;
+    while (_pending.isNotEmpty) {
+      await Future.wait([..._pending]);
     }
-    if (emit.isDone) return;
+    if (emit.isDone || run.ended) return;
     try {
-      await handler(event, emit, _run);
+      await handler(event, emit, run);
     } on _Stale {
       // Cancelled meanwhile: the canceller owns the state now.
     }
@@ -286,6 +295,7 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
     Emitter<PrintJobState> emit,
     _Run run,
   ) async {
+    if (_job == null) return; // only from an open picker
     await _guard(run, _transport.stopDiscovery, emit);
     final profile = _profileFor(event.device);
     _oneOffJob = PrintJob.testPage(
@@ -314,7 +324,7 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
     _Run _,
   ) => _settle(() async {
     final run = _invalidate();
-    await _live(run, _teardown);
+    await _teardown();
     await _showPicker(emit, run);
   });
 
@@ -466,7 +476,8 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
 
     Future<void> fail(PrinterFailure failure) async {
       _logger?.warning('Print failed on ${device.id}: $failure');
-      await _live(run, _teardown);
+      await _teardown();
+      if (run.ended) throw const _Stale();
       if (fallbackToPicker) {
         await _showPicker(emit, run, highlight: device, failure: failure);
       } else {
@@ -531,16 +542,23 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
     }
   }
 
-  /// Stop everything the transport may still be doing. Never throws.
-  Future<void> _teardown() async {
+  /// Stop everything the transport may still be doing. Never throws; each
+  /// step is bounded by [teardownStepTimeout]. Tracked in [_pending].
+  Future<void> _teardown() {
     _writing = false;
+    return _track(_teardownSteps());
+  }
+
+  Future<void> _teardownSteps() async {
     for (final step in [
       _transport.stopDiscovery,
       _transport.cancelWrite,
       _transport.disconnect,
     ]) {
       try {
-        await step();
+        await step().timeout(teardownStepTimeout);
+      } on TimeoutException {
+        _logger?.warning('Print teardown step timed out');
       } catch (error) {
         _logger?.warning('Print teardown step failed: $error');
       }

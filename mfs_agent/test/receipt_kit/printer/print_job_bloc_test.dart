@@ -41,6 +41,7 @@ void main() {
   PrintJobBloc build({
     FakePrinterScenario scenario = FakePrinterScenario.success,
     PrintRenderer? render,
+    Duration teardownStepTimeout = const Duration(seconds: 5),
   }) {
     transport = FakePrinterTransport(
       scenario: scenario,
@@ -61,6 +62,7 @@ void main() {
       testPageStrings: () => _strings,
       connectTimeout: const Duration(milliseconds: 50),
       discoveryTimeout: const Duration(milliseconds: 50),
+      teardownStepTimeout: teardownStepTimeout,
     );
   }
 
@@ -745,6 +747,98 @@ void main() {
       await settle();
       await sub.cancel();
       expect(bloc.state, isA<PrintDone>());
+      await bloc.close();
+    });
+  });
+
+  group('pending teardowns and run binding (Agent fix, round 3)', () {
+    test('P1: a Print waiting behind a teardown is dropped by a later '
+        'cancel', () async {
+      final bloc = build();
+      await prefs.rememberDevice(_printer);
+      final states = <PrintJobState>[];
+      final sub = bloc.stream.listen(states.add);
+      final sending = transport.hold('write');
+      bloc.add(const PrintRequested(_job));
+      await reach(bloc, (s) => s is PrintSending);
+      final disconnecting = transport.hold('disconnect');
+      bloc.add(const PrintChangePrinterRequested());
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      bloc.add(const PrintRequested(_job)); // waits behind the teardown
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      bloc.add(const PrintCancelled());
+      await reach(bloc, (s) => s is PrintIdle);
+      final from = states.length;
+      final callsAt = transport.calls.length;
+
+      disconnecting.complete();
+      await settle();
+      sending.complete();
+      await settle();
+      await sub.cancel();
+      expect(bloc.state, const PrintIdle());
+      expect(states.sublist(from), isEmpty);
+      final after = transport.callNames.sublist(callsAt);
+      expect(after, isNot(contains('availability')));
+      expect(after, isNot(contains('connect')));
+      expect(after, isNot(contains('write')));
+      await bloc.close();
+    });
+
+    test('P3: a Print after cancel waits for a still-running change-printer '
+        'teardown, then prints', () async {
+      final bloc = build();
+      await prefs.rememberDevice(_printer);
+      final sending = transport.hold('write');
+      bloc.add(const PrintRequested(_job));
+      await reach(bloc, (s) => s is PrintSending);
+      final disconnecting = transport.hold('disconnect');
+      bloc.add(const PrintChangePrinterRequested());
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      bloc.add(const PrintCancelled());
+      await reach(bloc, (s) => s is PrintIdle);
+      final writesBefore = transport.writes.length;
+
+      bloc.add(const PrintRequested(_job));
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+      // The old disconnect is still out: connecting now would be cut by it.
+      expect(bloc.state, const PrintIdle());
+      expect(transport.writes.length, writesBefore);
+
+      disconnecting.complete();
+      await reach(bloc, (s) => s is PrintDone || s is PrintFailed);
+      await settle();
+      expect(bloc.state, isA<PrintDone>());
+      expect(transport.writes.length - writesBefore, 1);
+      sending.complete();
+      await settle();
+      expect(bloc.state, isA<PrintDone>());
+      await bloc.close();
+    });
+
+    test('P2: a hung teardown step times out; the next Print runs', () async {
+      final bloc = build(teardownStepTimeout: const Duration(milliseconds: 50));
+      await prefs.rememberDevice(_printer);
+      transport.hold('disconnect'); // never released
+      bloc.add(const PrintCancelled());
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      bloc.add(const PrintRequested(_job));
+      await reach(bloc, (s) => s is PrintDone || s is PrintFailed);
+      expect(bloc.state, isA<PrintDone>());
+      expect(transport.writes.length, 1);
+      await bloc.close();
+    });
+
+    test('a test page request after a cancel prints nothing', () async {
+      final bloc = build();
+      bloc.add(const PrintRequested(_job));
+      await settle();
+      bloc.add(const PrintCancelled());
+      await reach(bloc, (s) => s is PrintIdle);
+      bloc.add(PrintTestPageRequested(_printer));
+      await settle();
+      expect(bloc.state, const PrintIdle());
+      expect(transport.writes, isEmpty);
       await bloc.close();
     });
   });
