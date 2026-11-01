@@ -21,6 +21,7 @@ import android.provider.Settings
 import android.util.Log
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.IntentCompat
 import androidx.core.location.LocationManagerCompat
 import com.trustandpay.agentapp.pigeon.PrinterAvailabilityDto
 import com.trustandpay.agentapp.pigeon.PrinterConnectionStateDto
@@ -112,6 +113,8 @@ class BluetoothPrinterService :
 
     private var pendingPermissions: ((Result<PrinterAvailabilityDto>) -> Unit)? = null
     private var pendingEnable: ((Result<Boolean>) -> Unit)? = null
+    // Deviation from Merchant: one pair() call at a time; a new one cancels the stale bond's call.
+    private val pendingPair = PendingCallback<Unit>()
 
     /** True after the user refused with "Don't ask again" during this process. */
     private var permissionPermanentlyDenied = false
@@ -139,8 +142,12 @@ class BluetoothPrinterService :
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         PrinterHostApi.setUp(binding.binaryMessenger, null)
         stopDiscovery()
-        unregisterBondReceiver()
+        // Deviation from Merchant: the in-flight pair() call is answered, not dropped.
+        finishPair(Result.failure(error(E_CANCELLED, "Engine detached")))
         unregisterAdapterReceiver()
+        // Deviation from Merchant: close now so a blocked write/connect ends instead of holding
+        // the io thread (and the queued cleanup behind it).
+        abortIo()
         // Deviation from Merchant: a second detach (executor already shut down) closes directly.
         io.executeOr(onRejected = { closeSocket() }) { closeSocket() }
         // One plugin per engine: the thread goes with it.
@@ -391,14 +398,18 @@ class BluetoothPrinterService :
             callback(Result.failure(error(E_PERMISSION, "Bluetooth permission missing")))
             return
         }
-        // Deviation from Merchant: getBondedDevices() returns null when the stack's binder call
-        // fails, and any throw is caught; the reply is sent outside the try so it is sent once.
+        // Deviation from Merchant: a stack failure (null or a throw) lists nothing so the picker and
+        // discovery still run; "bluetooth-off" here would loop the user on a radio that is on.
+        // The reply is sent outside the try so it is sent once.
         val result = try {
-            Result.success(bt.bondedDevices.orEmpty().map { dto(it) })
+            val bonded = bt.bondedDevices
+            if (bonded == null) Log.w(TAG, "Bonded devices unavailable: null")
+            Result.success(bonded.orEmpty().map { dto(it) })
         } catch (e: SecurityException) {
             Result.failure(error(E_PERMISSION, e.message))
         } catch (e: Exception) {
-            Result.failure(error(E_BLUETOOTH_OFF, e.message))
+            Log.w(TAG, "Bonded devices unavailable: ${e.javaClass.simpleName}")
+            Result.success(emptyList())
         }
         callback(result)
     }
@@ -489,25 +500,24 @@ class BluetoothPrinterService :
     }
 
     override fun pair(deviceId: String, callback: (Result<Unit>) -> Unit) {
+        // Deviation from Merchant: Merchant dropped a stale bond's receiver with its call unanswered.
+        // The stale call is answered "cancelled" once, its receiver and timeout go, and this call
+        // becomes the pending one; every reply below goes through finishPair (exactly once).
+        unregisterBondReceiver()
+        pendingPair.replace(Result.failure(error(E_CANCELLED, "Superseded by a new pairing")), callback)
         val bt = adapter
         val ctx = context
         if (bt == null || ctx == null) {
-            callback(Result.failure(error(E_UNSUPPORTED, "No Bluetooth adapter")))
+            finishPair(Result.failure(error(E_UNSUPPORTED, "No Bluetooth adapter")))
             return
         }
         val device = remoteDevice(bt, deviceId) ?: run {
-            callback(Result.failure(error(E_NOT_FOUND, "Unknown device $deviceId")))
+            finishPair(Result.failure(error(E_NOT_FOUND, "Unknown device $deviceId")))
             return
         }
         try {
             if (device.bondState == BluetoothDevice.BOND_BONDED) {
-                callback(Result.success(Unit))
-                return
-            }
-            // Deviation from Merchant: replacing the receiver dropped the first call unanswered;
-            // the in-flight pairing keeps its receiver/timeout and the new call is told busy.
-            if (bondReceiver != null) {
-                callback(Result.failure(error(E_BUSY, "Pairing in progress")))
+                finishPair(Result.success(Unit))
                 return
             }
             val receiver = object : BroadcastReceiver() {
@@ -518,15 +528,9 @@ class BluetoothPrinterService :
                     val changed = deviceOf(intent)
                     if (changed?.address != device.address) return
                     when (intent.getIntExtra(BluetoothDevice.EXTRA_BOND_STATE, BluetoothDevice.BOND_NONE)) {
-                        BluetoothDevice.BOND_BONDED -> {
-                            unregisterBondReceiver()
-                            callback(Result.success(Unit))
-                        }
-                        BluetoothDevice.BOND_NONE -> {
-                            // Rejected, wrong PIN, or timed out on the printer side.
-                            unregisterBondReceiver()
-                            callback(Result.failure(error(E_PAIR_FAILED, "Bonding failed")))
-                        }
+                        BluetoothDevice.BOND_BONDED -> finishPair(Result.success(Unit))
+                        // Rejected, wrong PIN, or timed out on the printer side.
+                        BluetoothDevice.BOND_NONE -> finishPair(Result.failure(error(E_PAIR_FAILED, "Bonding failed")))
                     }
                 }
             }
@@ -539,8 +543,7 @@ class BluetoothPrinterService :
             bondReceiver = receiver
             val timeout = Runnable {
                 if (bondReceiver === receiver) {
-                    unregisterBondReceiver()
-                    callback(Result.failure(error(E_PAIR_FAILED, "Bonding timed out")))
+                    finishPair(Result.failure(error(E_PAIR_FAILED, "Bonding timed out")))
                 }
             }
             bondTimeout = timeout
@@ -552,18 +555,21 @@ class BluetoothPrinterService :
             } catch (_: Exception) {
             }
             if (!device.createBond()) {
-                unregisterBondReceiver()
-                callback(Result.failure(error(E_PAIR_FAILED, "createBond refused")))
+                finishPair(Result.failure(error(E_PAIR_FAILED, "createBond refused")))
             }
         } catch (e: SecurityException) {
-            unregisterBondReceiver()
-            callback(Result.failure(error(E_PERMISSION, e.message)))
+            finishPair(Result.failure(error(E_PERMISSION, e.message)))
         } catch (e: Exception) {
-            // Deviation from Merchant: bondState/createBond can throw unchecked on some stacks; every
-            // reply above is the last step of its branch, so none was sent yet.
-            unregisterBondReceiver()
-            callback(Result.failure(error(E_PAIR_FAILED, e.message)))
+            // Deviation from Merchant: bondState/createBond can throw unchecked on some stacks;
+            // finishPair is a no-op if this call was already answered.
+            finishPair(Result.failure(error(E_PAIR_FAILED, e.message)))
         }
+    }
+
+    /** Deviation from Merchant: the one way pair() answers; drops the bond receiver and timeout first. */
+    private fun finishPair(result: Result<Unit>) {
+        unregisterBondReceiver()
+        pendingPair.settle(result)
     }
 
     private fun unregisterBondReceiver() {
@@ -585,15 +591,13 @@ class BluetoothPrinterService :
             null
         }
 
-    /** Deviation from Merchant: one guarded read; the typed getter throws on some Android 13 builds. */
+    /**
+     * Deviation from Merchant: IntentCompat works around the Android 13 bug in the typed
+     * getParcelableExtra (it falls back to the untyped getter there); the try is a last resort.
+     */
     private fun deviceOf(intent: Intent): BluetoothDevice? =
         try {
-            @Suppress("DEPRECATION")
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice::class.java)
-            } else {
-                intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE)
-            }
+            IntentCompat.getParcelableExtra(intent, BluetoothDevice.EXTRA_DEVICE, BluetoothDevice::class.java)
         } catch (_: Exception) {
             null
         }
