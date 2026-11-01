@@ -1,0 +1,5 @@
+tags:
+  legacy:
+    skip: "R1 against the old pipeline: evidence only, run with --run-skipped -t legacy"
+  manual:
+    skip: "manual preview tests"

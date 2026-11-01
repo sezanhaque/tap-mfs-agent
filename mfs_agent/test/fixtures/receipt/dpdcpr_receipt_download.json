@@ -1,0 +1,91 @@
+{
+  "responseType": "success",
+  "logo": "https://api.tapbd.com/images/biller-icon/DPDC.png",
+  "responseMessage": "success",
+  "billingData": [
+    {
+      "title": "Billing Information",
+      "billDetails": [
+        {
+          "label": "Organization Name",
+          "value": "DPDC Prepaid"
+        },
+        {
+          "label": "Customer Name",
+          "value": "MD. KAMRUZZ AMANUL HOSSEN"
+        },
+        {
+          "label": "Bill No",
+          "value": "40918327"
+        },
+        {
+          "label": "Meter Type",
+          "value": "Offline Meter"
+        }
+      ]
+    },
+    {
+      "title": "Electricity Cost Breakdown",
+      "billDetails": [
+        {
+          "label": "Vending Amount",
+          "value": "5000.00"
+        },
+        {
+          "label": "Energy Cost",
+          "value": "4577.39"
+        },
+        {
+          "label": "Total Charge",
+          "value": "422.61"
+        },
+        {
+          "label": "Demand Charge",
+          "value": "168.00"
+        },
+        {
+          "label": "Meter Rent",
+          "value": "40.00"
+        },
+        {
+          "label": "VAT",
+          "value": "238.10"
+        },
+        {
+          "label": "Rebate",
+          "value": "-23.49"
+        }
+      ]
+    },
+    {
+      "title": "Payment Information",
+      "billDetails": [
+        {
+          "label": "Bill Amount",
+          "value": "5000.00"
+        },
+        {
+          "label": "Charge Amount",
+          "value": "30.00"
+        },
+        {
+          "label": "Total Paid Amount",
+          "value": "5030.00"
+        },
+        {
+          "label": "Payment Date",
+          "value": "2026-10-31 18:14:42"
+        },
+        {
+          "label": "Transaction ID",
+          "value": "DPDCR197E79O656"
+        },
+        {
+          "label": "Token",
+          "value": "8130_2957_4416_0782_9563"
+        }
+      ]
+    }
+  ],
+  "responseCode": "000"
+}
