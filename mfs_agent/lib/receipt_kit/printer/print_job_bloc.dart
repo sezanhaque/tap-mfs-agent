@@ -1,0 +1,480 @@
+import 'dart:async';
+import 'dart:typed_data';
+
+import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../core/kit_logger.dart';
+import '../core/printer/escpos_encoder.dart';
+import '../core/printer/printer_device.dart';
+import '../core/printer/printer_failure.dart';
+import '../core/printer/printer_prefs.dart';
+import '../core/printer/printer_profile.dart';
+import '../core/printer/printer_transport.dart';
+import 'print_job.dart';
+import 'print_job_event.dart';
+import 'print_job_state.dart';
+
+/// Turns a `PrintDocument` into ESC/POS bytes for [profile].
+typedef PrintRenderer =
+    Future<Uint8List> Function(PrintJob job, PrinterProfile profile);
+
+/// The print flow (§6.2, §6.3): permission → radio → device → pair → render
+/// → connect → send → done, with every failure a state the sheet can act
+/// on. Owned by `PrintJobService`, never by a widget, so closing the sheet
+/// mid-job neither crashes nor leaks a connection.
+///
+/// With a remembered printer (C3) the job goes straight to it; a connect
+/// failure there falls back to the picker with that printer highlighted and
+/// the reason shown.
+class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
+  PrintJobBloc({
+    required PrinterTransport transport,
+    required PrinterPrefs prefs,
+    required PrintRenderer render,
+    required PrintTestPageStrings Function() testPageStrings,
+    KitLogger? logger,
+    this.connectTimeout = const Duration(seconds: 15),
+    this.discoveryTimeout = const Duration(seconds: 12),
+  }) : _transport = transport,
+       _prefs = prefs,
+       _render = render,
+       _testPageStrings = testPageStrings,
+       _logger = logger,
+       super(const PrintIdle()) {
+    on<PrintRequested>(_onRequested, transformer: droppable());
+    on<PrintAvailabilityRechecked>(_onRecheck, transformer: droppable());
+    on<PrintPermissionRequested>(_onPermission, transformer: droppable());
+    on<PrintOpenSettingsRequested>(_onOpenSettings, transformer: droppable());
+    on<PrintEnableBluetoothRequested>(_onEnable, transformer: droppable());
+    on<PrintDiscoveryRequested>(_onDiscovery, transformer: restartable());
+    on<PrintDeviceSelected>(_onDeviceSelected, transformer: droppable());
+    on<PrintTestPageRequested>(_onTestPage, transformer: droppable());
+    on<PrintProfileChanged>(_onProfileChanged, transformer: sequential());
+    on<PrintChangePrinterRequested>(_onChangePrinter, transformer: droppable());
+    on<PrintRetryRequested>(_onRetry, transformer: droppable());
+    on<PrintCancelled>(_onCancelled, transformer: sequential());
+    on<PrintTransportReported>(_onTransport, transformer: sequential());
+
+    _events = _transport.events.listen(
+      (event) => add(PrintTransportReported(event)),
+    );
+  }
+
+  final PrinterTransport _transport;
+  final PrinterPrefs _prefs;
+  final PrintRenderer _render;
+  final PrintTestPageStrings Function() _testPageStrings;
+  final KitLogger? _logger;
+  final Duration connectTimeout;
+  final Duration discoveryTimeout;
+
+  late final StreamSubscription<PrinterTransportEvent> _events;
+
+  /// The job behind the current flow, kept across picker and retries.
+  PrintJob? _job;
+
+  /// A test page replaces [_job] for one run.
+  PrintJob? _oneOffJob;
+
+  /// Set while a write runs so a disconnect event is reported as a failure.
+  bool _writing = false;
+
+  /// Bumped by cancel and change printer; a `_runJob` started under an older
+  /// value stops silently at its next await (Agent fix: Merchant has none).
+  int _run = 0;
+
+  @override
+  Future<void> close() async {
+    await _events.cancel();
+    await _teardown();
+    return super.close();
+  }
+
+  // ------------------------------------------------------------ entry points
+
+  Future<void> _onRequested(
+    PrintRequested event,
+    Emitter<PrintJobState> emit,
+  ) async {
+    _job = event.job;
+    _oneOffJob = null;
+    if (!await _ensureReady(emit)) return;
+
+    final last = _prefs.lastDevice;
+    if (last == null) {
+      await _showPicker(emit);
+      return;
+    }
+    await _runJob(last, emit, fallbackToPicker: true);
+  }
+
+  Future<void> _onRecheck(
+    PrintAvailabilityRechecked event,
+    Emitter<PrintJobState> emit,
+  ) async {
+    if (_job == null) return;
+    if (!await _ensureReady(emit)) return;
+    await _showPicker(emit);
+  }
+
+  Future<void> _onPermission(
+    PrintPermissionRequested event,
+    Emitter<PrintJobState> emit,
+  ) async {
+    emit(const PrintCheckingPermission());
+    final availability = await _guard(_transport.requestPermissions, emit);
+    if (availability == null) return;
+    if (availability == PrinterAvailability.ready) {
+      await _showPicker(emit);
+    } else {
+      emit(_stateFor(availability));
+    }
+  }
+
+  Future<void> _onOpenSettings(
+    PrintOpenSettingsRequested event,
+    Emitter<PrintJobState> emit,
+  ) async {
+    await _guard(_transport.openAppSettings, emit);
+  }
+
+  Future<void> _onEnable(
+    PrintEnableBluetoothRequested event,
+    Emitter<PrintJobState> emit,
+  ) async {
+    final enabled = await _guard(_transport.requestEnableBluetooth, emit);
+    if (enabled == null) return;
+    if (!enabled) {
+      // iOS cannot prompt; Android user declined. Offer settings next.
+      await _guard(_transport.openBluetoothSettings, emit);
+      return;
+    }
+    if (!await _ensureReady(emit)) return;
+    await _showPicker(emit);
+  }
+
+  Future<void> _onDiscovery(
+    PrintDiscoveryRequested event,
+    Emitter<PrintJobState> emit,
+  ) async {
+    final current = state;
+    if (current is! PrintSelectingDevice) return;
+    await _guard(_transport.stopDiscovery, emit);
+    final bonded = await _guard(_transport.bondedDevices, emit) ?? const [];
+    // The failure that brought the user here (C3 fallback) stays visible.
+    emit(
+      current.copyWith(
+        bonded: sortPrintersFirst(bonded),
+        discovered: const [],
+        discovering: true,
+      ),
+    );
+    await _guard(() => _transport.startDiscovery(discoveryTimeout), emit);
+  }
+
+  Future<void> _onDeviceSelected(
+    PrintDeviceSelected event,
+    Emitter<PrintJobState> emit,
+  ) async {
+    if (_job == null) return;
+    await _guard(_transport.stopDiscovery, emit);
+    await _prefs.rememberDevice(event.device);
+    await _runJob(event.device, emit, fallbackToPicker: false);
+  }
+
+  Future<void> _onTestPage(
+    PrintTestPageRequested event,
+    Emitter<PrintJobState> emit,
+  ) async {
+    await _guard(_transport.stopDiscovery, emit);
+    final profile = _profileFor(event.device);
+    _oneOffJob = PrintJob.testPage(
+      device: event.device,
+      profile: profile,
+      strings: _testPageStrings(),
+    );
+    await _runJob(event.device, emit, fallbackToPicker: false);
+  }
+
+  Future<void> _onProfileChanged(
+    PrintProfileChanged event,
+    Emitter<PrintJobState> emit,
+  ) async {
+    await _prefs.setProfileId(event.device.id, event.profileId);
+    if (state case final PrintSelectingDevice s) {
+      emit(
+        s.copyWith(profiles: {...s.profiles, event.device.id: event.profileId}),
+      );
+    }
+  }
+
+  Future<void> _onChangePrinter(
+    PrintChangePrinterRequested event,
+    Emitter<PrintJobState> emit,
+  ) async {
+    _run++;
+    await _teardown();
+    await _showPicker(emit);
+  }
+
+  Future<void> _onRetry(
+    PrintRetryRequested event,
+    Emitter<PrintJobState> emit,
+  ) async {
+    final current = state;
+    if (current is! PrintFailed || current.device == null || _job == null) {
+      return;
+    }
+    await _runJob(current.device!, emit, fallbackToPicker: false);
+  }
+
+  Future<void> _onCancelled(
+    PrintCancelled event,
+    Emitter<PrintJobState> emit,
+  ) async {
+    _run++;
+    await _teardown();
+    _job = null;
+    _oneOffJob = null;
+    emit(const PrintIdle());
+  }
+
+  Future<void> _onTransport(
+    PrintTransportReported event,
+    Emitter<PrintJobState> emit,
+  ) async {
+    final current = state;
+    switch (event.event) {
+      case PrinterDeviceFound(:final device):
+        if (current is PrintSelectingDevice) {
+          final known = {
+            ...current.bonded,
+            ...current.discovered,
+          }.map((d) => d.id);
+          if (known.contains(device.id)) return;
+          emit(
+            current.copyWith(
+              discovered: sortPrintersFirst([...current.discovered, device]),
+            ),
+          );
+        }
+      case PrinterDiscoveryFinished():
+        if (current is PrintSelectingDevice) {
+          emit(current.copyWith(discovering: false));
+        }
+      case PrinterWriteProgress(:final sent, :final total):
+        if (current is PrintSending) {
+          emit(
+            PrintSending(
+              current.device,
+              current.profile,
+              sent: sent,
+              total: total,
+            ),
+          );
+        }
+      case PrinterConnectionChanged(:final state, :final failure):
+        if (_writing &&
+            state == PrinterConnectionState.disconnected &&
+            current is PrintOnDevice) {
+          emit(
+            PrintFailed(
+              failure ?? const PrinterFailure.disconnected(),
+              device: current.device,
+              profile: current.profile,
+            ),
+          );
+        }
+      case PrinterAdapterChanged(:final enabled):
+        if (!enabled && current is! PrintIdle) {
+          await _teardown();
+          emit(const PrintBluetoothOff());
+        }
+    }
+  }
+
+  // ------------------------------------------------------------------ flow
+
+  /// Permission and radio, mapped to a state when not ready.
+  Future<bool> _ensureReady(Emitter<PrintJobState> emit) async {
+    emit(const PrintCheckingPermission());
+    var availability = await _guard(_transport.availability, emit);
+    if (availability == null) return false;
+    if (availability == PrinterAvailability.permissionRequired) {
+      availability = await _guard(_transport.requestPermissions, emit);
+      if (availability == null) return false;
+    }
+    if (availability != PrinterAvailability.ready) {
+      emit(_stateFor(availability));
+      return false;
+    }
+    return true;
+  }
+
+  PrintJobState _stateFor(PrinterAvailability availability) =>
+      switch (availability) {
+        PrinterAvailability.ready => const PrintSelectingDevice(),
+        PrinterAvailability.unsupported => const PrintUnsupported(),
+        PrinterAvailability.permissionRequired => const PrintPermissionDenied(
+          permanently: false,
+        ),
+        PrinterAvailability.permissionPermanentlyDenied =>
+          const PrintPermissionDenied(permanently: true),
+        PrinterAvailability.locationServicesOff => const PrintLocationOff(),
+        PrinterAvailability.bluetoothOff => const PrintBluetoothOff(),
+      };
+
+  Future<void> _showPicker(
+    Emitter<PrintJobState> emit, {
+    PrinterDevice? highlight,
+    PrinterFailure? failure,
+  }) async {
+    emit(
+      PrintSelectingDevice(
+        lastDevice: highlight ?? _prefs.lastDevice,
+        failure: failure,
+      ),
+    );
+    add(const PrintDiscoveryRequested());
+  }
+
+  /// The profile id the picker shows for [device].
+  String profileIdOf(PrinterDevice device) => _profileFor(device).id;
+
+  PrinterProfile _profileFor(PrinterDevice device) =>
+      _oneOffJob?.profile ??
+      _job?.profile ??
+      PrinterProfile.byId(_prefs.profileIdFor(device.id));
+
+  /// Pair if needed, render, connect, send, disconnect — reporting each step.
+  Future<void> _runJob(
+    PrinterDevice device,
+    Emitter<PrintJobState> emit, {
+    required bool fallbackToPicker,
+  }) async {
+    final job = _oneOffJob ?? _job;
+    if (job == null) return;
+    final profile = _profileFor(device);
+    final run = _run;
+    bool stale() => run != _run;
+
+    Future<void> fail(PrinterFailure failure) async {
+      _logger?.warning('Print failed on ${device.id}: $failure');
+      await _teardown();
+      if (stale()) return;
+      if (fallbackToPicker) {
+        await _showPicker(emit, highlight: device, failure: failure);
+      } else {
+        emit(PrintFailed(failure, device: device, profile: profile));
+      }
+    }
+
+    try {
+      if (!device.bonded) {
+        emit(PrintPairing(device, profile));
+        await _transport.pair(device.id);
+        if (stale()) return;
+      }
+
+      emit(PrintRendering(device, profile));
+      final Uint8List bytes;
+      try {
+        bytes = await _render(job, profile);
+      } catch (error, stackTrace) {
+        _logger?.error('Print render failed', error, stackTrace);
+        throw const PrinterException(PrinterFailure.renderFailed());
+      }
+      if (emit.isDone || stale()) return;
+
+      emit(PrintConnecting(device, profile));
+      await _transport.connect(device.id, connectTimeout);
+      if (emit.isDone || stale()) return;
+
+      emit(PrintSending(device, profile, total: bytes.length));
+      _writing = true;
+      try {
+        await _transport.write(
+          bytes,
+          chunkSize: profile.chunkSize,
+          chunkDelay: Duration(milliseconds: profile.chunkDelayMs),
+        );
+      } finally {
+        _writing = false;
+      }
+      if (emit.isDone || stale()) return;
+      // A disconnect mid-write has already moved the state on.
+      if (state is PrintFailed) return;
+
+      await _transport.disconnect();
+      if (stale()) return;
+      emit(PrintDone(device, profile));
+    } on PrinterException catch (error) {
+      if (emit.isDone || stale()) return;
+      await fail(error.failure);
+    } catch (error, stackTrace) {
+      _logger?.error('Print job failed', error, stackTrace);
+      if (emit.isDone || stale()) return;
+      await fail(PrinterFailure.unknown(error.toString()));
+    } finally {
+      _oneOffJob = null;
+    }
+  }
+
+  /// Stop everything the transport may still be doing. Never throws.
+  Future<void> _teardown() async {
+    _writing = false;
+    for (final step in [
+      _transport.stopDiscovery,
+      _transport.cancelWrite,
+      _transport.disconnect,
+    ]) {
+      try {
+        await step();
+      } catch (error) {
+        _logger?.warning('Print teardown step failed: $error');
+      }
+    }
+  }
+
+  /// Runs a transport call; a [PrinterException] becomes [PrintFailed] and
+  /// `null` is returned so the caller stops.
+  Future<T?> _guard<T>(
+    Future<T> Function() call,
+    Emitter<PrintJobState> emit,
+  ) async {
+    try {
+      return await call();
+    } on PrinterException catch (error) {
+      if (!emit.isDone) emit(_failedFrom(error.failure));
+      return null;
+    } catch (error, stackTrace) {
+      _logger?.error('Printer transport call failed', error, stackTrace);
+      if (!emit.isDone) {
+        emit(_failedFrom(PrinterFailure.unknown(error.toString())));
+      }
+      return null;
+    }
+  }
+
+  PrintJobState _failedFrom(PrinterFailure failure) => switch (failure.code) {
+    PrinterFailure.codeBluetoothOff => const PrintBluetoothOff(),
+    PrinterFailure.codeLocationOff => const PrintLocationOff(),
+    PrinterFailure.codePermissionDenied => const PrintPermissionDenied(
+      permanently: false,
+    ),
+    PrinterFailure.codePermissionPermanentlyDenied =>
+      const PrintPermissionDenied(permanently: true),
+    PrinterFailure.codeUnsupported => const PrintUnsupported(),
+    _ => PrintFailed(failure),
+  };
+}
+
+/// `EscPosEncoder.job` over a rasteriser, as the [PrintRenderer] the bloc
+/// takes. Lives here so `receipt_printing` and tests share it.
+PrintRenderer rendererOver(
+  Future<List<Uint8List>> Function(PrintJob job, PrinterProfile profile)
+  rasterize,
+) =>
+    (job, profile) async =>
+        EscPosEncoder.job(profile, await rasterize(job, profile));
