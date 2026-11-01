@@ -110,24 +110,35 @@ void main() {
       expect(data.sections.single.rows.single.displayValue, '-');
     });
 
-    // Pins the real behaviour: BillDetailsModel.fromJson turns JSON null (and a
-    // missing key) into 'N/A' BEFORE the mapper runs, so the paper prints N/A.
-    test('JSON null / missing label+value become N/A, not dash', () {
+    test('JSON null / missing label+value render as dash', () {
       final data = toReceiptData(
         _parse({
           'billingData': [
             _section('S', [
               {'label': null, 'value': null},
+              {'label': 'A'},
               <String, dynamic>{},
             ]),
           ],
         }),
       );
-      for (final r in data.sections.single.rows) {
-        expect(r.label, 'N/A');
-        expect(r.value, 'N/A');
-        expect(r.displayValue, 'N/A');
-      }
+      final rows = data.sections.single.rows;
+      expect(rows.map((r) => r.value), ['', '', '']);
+      expect(rows.map((r) => r.displayValue), ['-', '-', '-']);
+      expect(rows[1].label, 'A');
+    });
+
+    test('whitespace-only value -> displayValue dash', () {
+      final data = toReceiptData(
+        _parse({
+          'billingData': [
+            _section('S', [
+              {'label': 'A', 'value': '   '},
+            ]),
+          ],
+        }),
+      );
+      expect(data.sections.single.rows.single.displayValue, '-');
     });
 
     test('billDetails missing or null does not throw; section is dropped', () {

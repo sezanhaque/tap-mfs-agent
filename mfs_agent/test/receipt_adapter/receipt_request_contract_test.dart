@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/data/api/encrypted_query_payload.dart';
 import 'package:agentapp/data/api/services/receipt_details_api_service.dart';
 import 'package:agentapp/data/repository/receipt_details_repo.dart';
@@ -10,8 +11,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import 'package:agentapp/data/api/api_client.dart';
 
 class _MockApiClient extends Mock implements ApiClient {}
 
@@ -54,6 +53,11 @@ class _RecordingAdapter implements HttpClientAdapter {
   void close({bool force = false}) {}
 }
 
+class _Payload implements EncryptedQueryPayload {
+  @override
+  Map<String, dynamic> toJson() => {};
+}
+
 void main() {
   const id = 'DPDCR197E79O656';
   const type = 'DPDCPR';
@@ -94,9 +98,4 @@ void main() {
     expect(adapter.seen!.path, '/receipt_download');
     expect(adapter.seen!.extra[kEncryptedQueryExtra], isA<_Payload>());
   });
-}
-
-class _Payload implements EncryptedQueryPayload {
-  @override
-  Map<String, dynamic> toJson() => {};
 }
