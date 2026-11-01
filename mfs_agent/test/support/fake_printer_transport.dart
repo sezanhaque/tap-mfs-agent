@@ -88,7 +88,8 @@ class FakePrinterTransport implements PrinterTransport {
   final Map<String, Completer<void>> _holds = {};
 
   /// The next call named [name] (`availability`, `requestPermissions`,
-  /// `bondedDevices`, `stopDiscovery`, `pair`, `connect`, `write`) waits
+  /// `bondedDevices`, `stopDiscovery`, `pair`, `connect`, `write`,
+  /// `disconnect`) waits
   /// until the returned completer completes.
   Completer<void> hold(String name) => _holds[name] = Completer<void>();
 
@@ -296,6 +297,7 @@ class FakePrinterTransport implements PrinterTransport {
   @override
   Future<void> disconnect() async {
     calls.add('disconnect');
+    await _gate('disconnect');
     if (_connected) {
       _connected = false;
       _events.add(

@@ -96,18 +96,35 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
   bool _writing = false;
 
   /// The current run (Agent fix: Merchant has none). Every flow handler
-  /// captures it on entry; cancel, change printer and Bluetooth off complete
-  /// it, so a handler started before stops at once and silently — no emit,
-  /// no picker, no transport call — and frees its `droppable()` slot.
-  Completer<void> _run = Completer<void>();
+  /// captures it on entry; cancel, change printer and Bluetooth off end it,
+  /// so a handler started before stops at once and silently — no emit, no
+  /// picker, no transport call — and frees its `droppable()` slot.
+  _Run _run = _Run();
+
+  /// Set while a cancel, change printer or Bluetooth-off teardown runs. New
+  /// flow handlers start only after it, so its final emit (Idle, picker,
+  /// BluetoothOff) and its job reset never land on a flow started later.
+  Future<void>? _settling;
 
   /// Ends the current run and starts a new one, which is returned.
-  Completer<void> _invalidate() {
-    _run.complete();
-    _run = Completer<void>();
+  _Run _invalidate() {
+    _run.end();
+    _run = _Run();
     _writing = false;
     _oneOffJob = null;
     return _run;
+  }
+
+  /// Runs [body] as the teardown new flows wait for.
+  Future<void> _settle(Future<void> Function() body) async {
+    final done = Completer<void>();
+    _settling = done.future;
+    try {
+      await body();
+    } finally {
+      if (identical(_settling, done.future)) _settling = null;
+      done.complete();
+    }
   }
 
   /// Registers [handler] as a flow handler of the current run.
@@ -115,6 +132,10 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
     Future<void> Function(E event, Emitter<PrintJobState> emit, _Run run)
     handler,
   ) => (event, emit) async {
+    while (_settling != null) {
+      await _settling;
+    }
+    if (emit.isDone) return;
     try {
       await handler(event, emit, _run);
     } on _Stale {
@@ -123,17 +144,32 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
   };
 
   /// Awaits [call] unless [run] ends first. Throws [_Stale] if [run] has
-  /// ended before the call, during it, or by the time it returns.
+  /// ended before the call, during it, or by the time it returns. Nothing
+  /// of the call is kept once it settles, and an abandoned call's late
+  /// error is swallowed.
   Future<T> _live<T>(_Run run, Future<T> Function() call) async {
-    if (run.isCompleted) throw const _Stale();
-    // The abandoned future must not surface as an unhandled error.
-    final future = call()..ignore();
-    final result = await Future.any<T>([
-      future,
-      run.future.then<T>((_) => throw const _Stale()),
-    ]);
-    if (run.isCompleted) throw const _Stale();
-    return result;
+    if (run.ended) throw const _Stale();
+    final result = Completer<T>();
+    void abort() {
+      if (!result.isCompleted) result.completeError(const _Stale());
+    }
+
+    run.aborts.add(abort);
+    try {
+      call().then(
+        (value) {
+          if (!result.isCompleted) result.complete(value);
+        },
+        onError: (Object error, StackTrace stackTrace) {
+          if (!result.isCompleted) result.completeError(error, stackTrace);
+        },
+      );
+      final value = await result.future;
+      if (run.ended) throw const _Stale();
+      return value;
+    } finally {
+      run.aborts.remove(abort);
+    }
   }
 
   @override
@@ -276,11 +312,11 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
     PrintChangePrinterRequested event,
     Emitter<PrintJobState> emit,
     _Run _,
-  ) async {
+  ) => _settle(() async {
     final run = _invalidate();
     await _live(run, _teardown);
     await _showPicker(emit, run);
-  }
+  });
 
   Future<void> _onRetry(
     PrintRetryRequested event,
@@ -297,13 +333,12 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
   Future<void> _onCancelled(
     PrintCancelled event,
     Emitter<PrintJobState> emit,
-  ) async {
+  ) => _settle(() async {
     _invalidate();
-    await _teardown();
     _job = null;
-    _oneOffJob = null;
+    await _teardown();
     emit(const PrintIdle());
-  }
+  });
 
   Future<void> _onTransport(
     PrintTransportReported event,
@@ -353,9 +388,11 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
         }
       case PrinterAdapterChanged(:final enabled):
         if (!enabled && current is! PrintIdle) {
-          _invalidate();
-          await _teardown();
-          emit(const PrintBluetoothOff());
+          await _settle(() async {
+            _invalidate();
+            await _teardown();
+            emit(const PrintBluetoothOff());
+          });
         }
     }
   }
@@ -397,7 +434,7 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
     PrinterDevice? highlight,
     PrinterFailure? failure,
   }) async {
-    if (run.isCompleted) throw const _Stale();
+    if (run.ended) throw const _Stale();
     emit(
       PrintSelectingDevice(
         lastDevice: highlight ?? _prefs.lastDevice,
@@ -471,7 +508,7 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
           ),
         );
       } finally {
-        if (!run.isCompleted) _writing = false;
+        if (!run.ended) _writing = false;
       }
       if (emit.isDone) return;
       // A disconnect mid-write has already moved the state on.
@@ -490,7 +527,7 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
       await fail(PrinterFailure.unknown(error.toString()));
     } finally {
       // A stale run must not clear a newer run's test page.
-      if (!run.isCompleted) _oneOffJob = null;
+      if (!run.ended) _oneOffJob = null;
     }
   }
 
@@ -547,8 +584,20 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
   };
 }
 
-/// One run of the flow; completed when it is cancelled.
-typedef _Run = Completer<void>;
+/// One run of the flow; [end]ed when it is cancelled.
+final class _Run {
+  bool ended = false;
+
+  /// One per pending [PrintJobBloc._live] await.
+  final Set<void Function()> aborts = {};
+
+  void end() {
+    ended = true;
+    for (final abort in [...aborts]) {
+      abort();
+    }
+  }
+}
 
 /// Thrown inside a flow handler whose run was cancelled.
 final class _Stale implements Exception {

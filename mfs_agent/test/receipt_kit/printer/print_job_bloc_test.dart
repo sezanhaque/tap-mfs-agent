@@ -678,4 +678,74 @@ void main() {
       await bloc.close();
     });
   });
+
+  group('cancel teardown vs a newer flow (Agent fix, round 2)', () {
+    /// States from the first one the new flow emits (CheckingPermission).
+    List<PrintJobState> fromNewFlow(List<PrintJobState> states, int from) {
+      final rest = states.sublist(from);
+      final start = rest.indexWhere((s) => s is PrintCheckingPermission);
+      expect(start, greaterThanOrEqualTo(0), reason: 'new flow never ran');
+      return rest.sublist(start);
+    }
+
+    test('N1a: Print during a cancel teardown prints and is not reset to '
+        'Idle', () async {
+      final bloc = build();
+      final states = <PrintJobState>[];
+      final sub = bloc.stream.listen(states.add);
+      bloc.add(const PrintRequested(_job));
+      await settle();
+      final disconnecting = transport.hold('disconnect');
+      bloc.add(const PrintCancelled());
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      await prefs.rememberDevice(_printer);
+      final from = states.length;
+      final writesBefore = transport.writes.length;
+      bloc.add(const PrintRequested(_job)); // tapped while teardown hangs
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+
+      disconnecting.complete();
+      await reach(bloc, (s) => s is PrintDone || s is PrintFailed);
+      await settle();
+      await sub.cancel();
+      expect(bloc.state, isA<PrintDone>());
+      expect(transport.writes.length - writesBefore, 1);
+      expect(fromNewFlow(states, from), isNot(contains(const PrintIdle())));
+      await bloc.close();
+    });
+
+    test('N1b: Print during a change-printer teardown is not replaced by the '
+        'picker', () async {
+      final bloc = build();
+      await prefs.rememberDevice(_printer);
+      final states = <PrintJobState>[];
+      final sub = bloc.stream.listen(states.add);
+      final sending = transport.hold('write');
+      bloc.add(const PrintRequested(_job));
+      await reach(bloc, (s) => s is PrintSending);
+      final disconnecting = transport.hold('disconnect');
+      bloc.add(const PrintChangePrinterRequested());
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      final from = states.length;
+      final writesBefore = transport.writes.length;
+      bloc.add(const PrintRequested(_job));
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+
+      disconnecting.complete();
+      await reach(bloc, (s) => s is PrintDone || s is PrintFailed);
+      await settle();
+      expect(bloc.state, isA<PrintDone>());
+      expect(transport.writes.length - writesBefore, 1);
+      expect(
+        fromNewFlow(states, from),
+        isNot(contains(isA<PrintSelectingDevice>())),
+      );
+
+      sending.complete(); // the abandoned first write ends late
+      await settle();
+      await sub.cancel();
+      expect(bloc.state, isA<PrintDone>());
+      await bloc.close();
+    });
+  });
 }
