@@ -504,4 +504,178 @@ void main() {
       await bloc.close();
     });
   });
+
+  group('cancel at every step (Agent fix, round 1)', () {
+    /// Starts a flow with call [name] held, cancels while it is held, then
+    /// releases it. Returns states and calls seen after the cancel.
+    Future<(List<PrintJobState>, List<String>)> cancelWhileHeld(
+      PrintJobBloc bloc,
+      String name, {
+      required bool Function(PrintJobState) heldIn,
+    }) async {
+      final held = transport.hold(name);
+      final states = <PrintJobState>[];
+      final sub = bloc.stream.listen(states.add);
+      bloc.add(const PrintRequested(_job));
+      await reach(bloc, heldIn);
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      bloc.add(const PrintCancelled());
+      await reach(bloc, (s) => s is PrintIdle);
+      final afterCancel = states.length;
+      final callsAtCancel = transport.calls.length;
+      held.complete();
+      await settle();
+      await sub.cancel();
+      return (
+        states.sublist(afterCancel),
+        transport.calls.sublist(callsAtCancel),
+      );
+    }
+
+    test('C1: cancel while checking availability reopens nothing', () async {
+      final bloc = build();
+      final (states, calls) = await cancelWhileHeld(
+        bloc,
+        'availability',
+        heldIn: (s) => s is PrintCheckingPermission,
+      );
+      expect(bloc.state, const PrintIdle());
+      expect(states, isEmpty);
+      expect(calls, isNot(contains('startDiscovery')));
+      expect(calls, isNot(contains('requestPermissions')));
+      await bloc.close();
+    });
+
+    test('C2: cancel while discovery lists bonded devices', () async {
+      final bloc = build();
+      final (states, calls) = await cancelWhileHeld(
+        bloc,
+        'bondedDevices',
+        heldIn: (s) => s is PrintSelectingDevice,
+      );
+      expect(bloc.state, const PrintIdle());
+      expect(states, isEmpty);
+      expect(calls, isNot(contains('startDiscovery')));
+      expect(transport.calls, isNot(contains('startDiscovery')));
+      await bloc.close();
+    });
+
+    test('C3: cancel while discovery stops the previous scan', () async {
+      final bloc = build();
+      final (states, calls) = await cancelWhileHeld(
+        bloc,
+        'stopDiscovery',
+        heldIn: (s) => s is PrintSelectingDevice,
+      );
+      expect(bloc.state, const PrintIdle());
+      expect(states, isEmpty);
+      expect(calls, isNot(contains('bondedDevices')));
+      expect(transport.calls, isNot(contains('startDiscovery')));
+      await bloc.close();
+    });
+
+    test('I2a: Print again after a cancel while Connecting prints', () async {
+      final bloc = build();
+      final connecting = transport.hold('connect');
+      await prefs.rememberDevice(_printer);
+      bloc.add(const PrintRequested(_job));
+      await reach(bloc, (s) => s is PrintConnecting);
+      bloc.add(const PrintCancelled());
+      await reach(bloc, (s) => s is PrintIdle);
+
+      bloc.add(const PrintRequested(_job)); // the printer was off; tap again
+      await reach(bloc, (s) => s is PrintDone || s is PrintFailed);
+      expect(bloc.state, isA<PrintDone>());
+      expect(transport.calls.where((c) => c == 'availability').length, 2);
+      expect(transport.writes.length, 1);
+
+      connecting.complete(); // the abandoned connect resolves late
+      await settle();
+      expect(bloc.state, isA<PrintDone>());
+      expect(transport.writes.length, 1);
+      await bloc.close();
+    });
+
+    test(
+      'I2b: pick again after change printer while Connecting prints',
+      () async {
+        final bloc = build();
+        bloc.add(const PrintRequested(_job));
+        await settle();
+        final connecting = transport.hold('connect');
+        bloc.add(PrintDeviceSelected(_printer));
+        await reach(bloc, (s) => s is PrintConnecting);
+        bloc.add(const PrintChangePrinterRequested());
+        await reach(bloc, (s) => s is PrintSelectingDevice);
+        await settle();
+
+        bloc.add(PrintDeviceSelected(_printer));
+        await reach(bloc, (s) => s is PrintDone || s is PrintFailed);
+        expect(bloc.state, isA<PrintDone>());
+        expect(transport.writes.length, 1);
+
+        connecting.complete();
+        await settle();
+        expect(bloc.state, isA<PrintDone>());
+        expect(transport.writes.length, 1);
+        await bloc.close();
+      },
+    );
+
+    test(
+      'M1: Bluetooth turned off mid-write stays BluetoothOff, no picker',
+      () async {
+        final bloc = build();
+        final sending = transport.hold('write');
+        await prefs.rememberDevice(_printer);
+        final states = <PrintJobState>[];
+        final sub = bloc.stream.listen(states.add);
+        bloc.add(const PrintRequested(_job));
+        await reach(bloc, (s) => s is PrintSending);
+        transport.report(const PrinterAdapterChanged(enabled: false));
+        await reach(bloc, (s) => s is PrintBluetoothOff);
+        final afterOff = states.length;
+        final callsAtOff = transport.calls.length;
+
+        sending.complete(); // the write now fails with `cancelled`
+        await settle();
+        await sub.cancel();
+        expect(bloc.state, const PrintBluetoothOff());
+        expect(states.sublist(afterOff), isEmpty);
+        expect(
+          transport.calls.sublist(callsAtOff),
+          isNot(contains('startDiscovery')),
+        );
+        await bloc.close();
+      },
+    );
+
+    test('M2: change printer during a test page; the next pick prints the '
+        'job', () async {
+      final rendered = <PrintJob>[];
+      final bloc = build(
+        render: (job, profile) async {
+          rendered.add(job);
+          return Uint8List.fromList([1, 2, 3, 4]);
+        },
+      );
+      bloc.add(const PrintRequested(_job));
+      await settle();
+      final connecting = transport.hold('connect');
+      bloc.add(PrintTestPageRequested(_printer));
+      await reach(bloc, (s) => s is PrintConnecting);
+      bloc.add(const PrintChangePrinterRequested());
+      await reach(bloc, (s) => s is PrintSelectingDevice);
+      await settle();
+
+      bloc.add(PrintDeviceSelected(_printer));
+      await reach(bloc, (s) => s is PrintDone || s is PrintFailed);
+      expect(bloc.state, isA<PrintDone>());
+      expect(rendered.map((j) => j.label), ['test-page', null]);
+      expect(rendered.last, same(_job));
+      connecting.complete();
+      await settle();
+      await bloc.close();
+    });
+  });
 }

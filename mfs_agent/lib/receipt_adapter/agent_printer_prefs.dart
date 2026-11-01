@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:developer';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../receipt_kit/core/printer/printer_device.dart';
@@ -26,14 +29,24 @@ class AgentPrinterPrefs implements PrinterPrefs {
 
   // SharedPreferences updates its cache synchronously, so reads right after
   // construction already see the migration; the disk writes finish later.
+  // A failed disk write is logged by type only and never left unhandled.
   void _migrate() {
     if (!_prefs.containsKey(legacyMacKey)) return;
     final mac = _prefs.getString(legacyMacKey) ?? '';
-    if (mac.isNotEmpty && !_prefs.containsKey(lastDeviceIdKey)) {
-      _prefs.setString(lastDeviceIdKey, mac);
-      _prefs.setBool(lastDeviceBondedKey, true);
-    }
-    _prefs.remove(legacyMacKey);
+    final writes = <Future<bool>>[
+      if (mac.isNotEmpty && !_prefs.containsKey(lastDeviceIdKey)) ...[
+        _prefs.setString(lastDeviceIdKey, mac),
+        _prefs.setBool(lastDeviceBondedKey, true),
+      ],
+      _prefs.remove(legacyMacKey),
+    ];
+    unawaited(
+      Future.wait(writes).then<void>(
+        (_) {},
+        onError: (Object error) =>
+            log('Printer prefs migration failed: ${error.runtimeType}'),
+      ),
+    );
   }
 
   @override

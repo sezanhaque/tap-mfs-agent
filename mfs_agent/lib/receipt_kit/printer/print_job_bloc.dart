@@ -42,17 +42,32 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
        _testPageStrings = testPageStrings,
        _logger = logger,
        super(const PrintIdle()) {
-    on<PrintRequested>(_onRequested, transformer: droppable());
-    on<PrintAvailabilityRechecked>(_onRecheck, transformer: droppable());
-    on<PrintPermissionRequested>(_onPermission, transformer: droppable());
-    on<PrintOpenSettingsRequested>(_onOpenSettings, transformer: droppable());
-    on<PrintEnableBluetoothRequested>(_onEnable, transformer: droppable());
-    on<PrintDiscoveryRequested>(_onDiscovery, transformer: restartable());
-    on<PrintDeviceSelected>(_onDeviceSelected, transformer: droppable());
-    on<PrintTestPageRequested>(_onTestPage, transformer: droppable());
+    on<PrintRequested>(_flow(_onRequested), transformer: droppable());
+    on<PrintAvailabilityRechecked>(_flow(_onRecheck), transformer: droppable());
+    on<PrintPermissionRequested>(
+      _flow(_onPermission),
+      transformer: droppable(),
+    );
+    on<PrintOpenSettingsRequested>(
+      _flow(_onOpenSettings),
+      transformer: droppable(),
+    );
+    on<PrintEnableBluetoothRequested>(
+      _flow(_onEnable),
+      transformer: droppable(),
+    );
+    on<PrintDiscoveryRequested>(
+      _flow(_onDiscovery),
+      transformer: restartable(),
+    );
+    on<PrintDeviceSelected>(_flow(_onDeviceSelected), transformer: droppable());
+    on<PrintTestPageRequested>(_flow(_onTestPage), transformer: droppable());
     on<PrintProfileChanged>(_onProfileChanged, transformer: sequential());
-    on<PrintChangePrinterRequested>(_onChangePrinter, transformer: droppable());
-    on<PrintRetryRequested>(_onRetry, transformer: droppable());
+    on<PrintChangePrinterRequested>(
+      _flow(_onChangePrinter),
+      transformer: droppable(),
+    );
+    on<PrintRetryRequested>(_flow(_onRetry), transformer: droppable());
     on<PrintCancelled>(_onCancelled, transformer: sequential());
     on<PrintTransportReported>(_onTransport, transformer: sequential());
 
@@ -80,9 +95,46 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
   /// Set while a write runs so a disconnect event is reported as a failure.
   bool _writing = false;
 
-  /// Bumped by cancel and change printer; a `_runJob` started under an older
-  /// value stops silently at its next await (Agent fix: Merchant has none).
-  int _run = 0;
+  /// The current run (Agent fix: Merchant has none). Every flow handler
+  /// captures it on entry; cancel, change printer and Bluetooth off complete
+  /// it, so a handler started before stops at once and silently — no emit,
+  /// no picker, no transport call — and frees its `droppable()` slot.
+  Completer<void> _run = Completer<void>();
+
+  /// Ends the current run and starts a new one, which is returned.
+  Completer<void> _invalidate() {
+    _run.complete();
+    _run = Completer<void>();
+    _writing = false;
+    _oneOffJob = null;
+    return _run;
+  }
+
+  /// Registers [handler] as a flow handler of the current run.
+  EventHandler<E, PrintJobState> _flow<E extends PrintJobEvent>(
+    Future<void> Function(E event, Emitter<PrintJobState> emit, _Run run)
+    handler,
+  ) => (event, emit) async {
+    try {
+      await handler(event, emit, _run);
+    } on _Stale {
+      // Cancelled meanwhile: the canceller owns the state now.
+    }
+  };
+
+  /// Awaits [call] unless [run] ends first. Throws [_Stale] if [run] has
+  /// ended before the call, during it, or by the time it returns.
+  Future<T> _live<T>(_Run run, Future<T> Function() call) async {
+    if (run.isCompleted) throw const _Stale();
+    // The abandoned future must not surface as an unhandled error.
+    final future = call()..ignore();
+    final result = await Future.any<T>([
+      future,
+      run.future.then<T>((_) => throw const _Stale()),
+    ]);
+    if (run.isCompleted) throw const _Stale();
+    return result;
+  }
 
   @override
   Future<void> close() async {
@@ -96,37 +148,40 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
   Future<void> _onRequested(
     PrintRequested event,
     Emitter<PrintJobState> emit,
+    _Run run,
   ) async {
     _job = event.job;
     _oneOffJob = null;
-    if (!await _ensureReady(emit)) return;
+    if (!await _ensureReady(emit, run)) return;
 
     final last = _prefs.lastDevice;
     if (last == null) {
-      await _showPicker(emit);
+      await _showPicker(emit, run);
       return;
     }
-    await _runJob(last, emit, fallbackToPicker: true);
+    await _runJob(last, emit, run, fallbackToPicker: true);
   }
 
   Future<void> _onRecheck(
     PrintAvailabilityRechecked event,
     Emitter<PrintJobState> emit,
+    _Run run,
   ) async {
     if (_job == null) return;
-    if (!await _ensureReady(emit)) return;
-    await _showPicker(emit);
+    if (!await _ensureReady(emit, run)) return;
+    await _showPicker(emit, run);
   }
 
   Future<void> _onPermission(
     PrintPermissionRequested event,
     Emitter<PrintJobState> emit,
+    _Run run,
   ) async {
     emit(const PrintCheckingPermission());
-    final availability = await _guard(_transport.requestPermissions, emit);
+    final availability = await _guard(run, _transport.requestPermissions, emit);
     if (availability == null) return;
     if (availability == PrinterAvailability.ready) {
-      await _showPicker(emit);
+      await _showPicker(emit, run);
     } else {
       emit(_stateFor(availability));
     }
@@ -135,33 +190,39 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
   Future<void> _onOpenSettings(
     PrintOpenSettingsRequested event,
     Emitter<PrintJobState> emit,
+    _Run run,
   ) async {
-    await _guard(_transport.openAppSettings, emit);
+    await _guard(run, _transport.openAppSettings, emit);
   }
 
   Future<void> _onEnable(
     PrintEnableBluetoothRequested event,
     Emitter<PrintJobState> emit,
+    _Run run,
   ) async {
-    final enabled = await _guard(_transport.requestEnableBluetooth, emit);
+    final enabled = await _guard(run, _transport.requestEnableBluetooth, emit);
     if (enabled == null) return;
     if (!enabled) {
       // iOS cannot prompt; Android user declined. Offer settings next.
-      await _guard(_transport.openBluetoothSettings, emit);
+      await _guard(run, _transport.openBluetoothSettings, emit);
       return;
     }
-    if (!await _ensureReady(emit)) return;
-    await _showPicker(emit);
+    if (!await _ensureReady(emit, run)) return;
+    await _showPicker(emit, run);
   }
 
   Future<void> _onDiscovery(
     PrintDiscoveryRequested event,
     Emitter<PrintJobState> emit,
+    _Run run,
   ) async {
     final current = state;
     if (current is! PrintSelectingDevice) return;
-    await _guard(_transport.stopDiscovery, emit);
-    final bonded = await _guard(_transport.bondedDevices, emit) ?? const [];
+    await _guard(run, _transport.stopDiscovery, emit);
+    final bonded =
+        await _guard(run, _transport.bondedDevices, emit) ?? const [];
+    // The picker may have been left meanwhile (device picked, failure).
+    if (state is! PrintSelectingDevice || emit.isDone) return;
     // The failure that brought the user here (C3 fallback) stays visible.
     emit(
       current.copyWith(
@@ -170,31 +231,33 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
         discovering: true,
       ),
     );
-    await _guard(() => _transport.startDiscovery(discoveryTimeout), emit);
+    await _guard(run, () => _transport.startDiscovery(discoveryTimeout), emit);
   }
 
   Future<void> _onDeviceSelected(
     PrintDeviceSelected event,
     Emitter<PrintJobState> emit,
+    _Run run,
   ) async {
     if (_job == null) return;
-    await _guard(_transport.stopDiscovery, emit);
-    await _prefs.rememberDevice(event.device);
-    await _runJob(event.device, emit, fallbackToPicker: false);
+    await _guard(run, _transport.stopDiscovery, emit);
+    await _live(run, () => _prefs.rememberDevice(event.device));
+    await _runJob(event.device, emit, run, fallbackToPicker: false);
   }
 
   Future<void> _onTestPage(
     PrintTestPageRequested event,
     Emitter<PrintJobState> emit,
+    _Run run,
   ) async {
-    await _guard(_transport.stopDiscovery, emit);
+    await _guard(run, _transport.stopDiscovery, emit);
     final profile = _profileFor(event.device);
     _oneOffJob = PrintJob.testPage(
       device: event.device,
       profile: profile,
       strings: _testPageStrings(),
     );
-    await _runJob(event.device, emit, fallbackToPicker: false);
+    await _runJob(event.device, emit, run, fallbackToPicker: false);
   }
 
   Future<void> _onProfileChanged(
@@ -212,28 +275,30 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
   Future<void> _onChangePrinter(
     PrintChangePrinterRequested event,
     Emitter<PrintJobState> emit,
+    _Run _,
   ) async {
-    _run++;
-    await _teardown();
-    await _showPicker(emit);
+    final run = _invalidate();
+    await _live(run, _teardown);
+    await _showPicker(emit, run);
   }
 
   Future<void> _onRetry(
     PrintRetryRequested event,
     Emitter<PrintJobState> emit,
+    _Run run,
   ) async {
     final current = state;
     if (current is! PrintFailed || current.device == null || _job == null) {
       return;
     }
-    await _runJob(current.device!, emit, fallbackToPicker: false);
+    await _runJob(current.device!, emit, run, fallbackToPicker: false);
   }
 
   Future<void> _onCancelled(
     PrintCancelled event,
     Emitter<PrintJobState> emit,
   ) async {
-    _run++;
+    _invalidate();
     await _teardown();
     _job = null;
     _oneOffJob = null;
@@ -288,6 +353,7 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
         }
       case PrinterAdapterChanged(:final enabled):
         if (!enabled && current is! PrintIdle) {
+          _invalidate();
           await _teardown();
           emit(const PrintBluetoothOff());
         }
@@ -297,12 +363,12 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
   // ------------------------------------------------------------------ flow
 
   /// Permission and radio, mapped to a state when not ready.
-  Future<bool> _ensureReady(Emitter<PrintJobState> emit) async {
+  Future<bool> _ensureReady(Emitter<PrintJobState> emit, _Run run) async {
     emit(const PrintCheckingPermission());
-    var availability = await _guard(_transport.availability, emit);
+    var availability = await _guard(run, _transport.availability, emit);
     if (availability == null) return false;
     if (availability == PrinterAvailability.permissionRequired) {
-      availability = await _guard(_transport.requestPermissions, emit);
+      availability = await _guard(run, _transport.requestPermissions, emit);
       if (availability == null) return false;
     }
     if (availability != PrinterAvailability.ready) {
@@ -326,10 +392,12 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
       };
 
   Future<void> _showPicker(
-    Emitter<PrintJobState> emit, {
+    Emitter<PrintJobState> emit,
+    _Run run, {
     PrinterDevice? highlight,
     PrinterFailure? failure,
   }) async {
+    if (run.isCompleted) throw const _Stale();
     emit(
       PrintSelectingDevice(
         lastDevice: highlight ?? _prefs.lastDevice,
@@ -348,23 +416,22 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
       PrinterProfile.byId(_prefs.profileIdFor(device.id));
 
   /// Pair if needed, render, connect, send, disconnect — reporting each step.
+  /// Every await is raced against [run], so a cancel stops it at once.
   Future<void> _runJob(
     PrinterDevice device,
-    Emitter<PrintJobState> emit, {
+    Emitter<PrintJobState> emit,
+    _Run run, {
     required bool fallbackToPicker,
   }) async {
     final job = _oneOffJob ?? _job;
     if (job == null) return;
     final profile = _profileFor(device);
-    final run = _run;
-    bool stale() => run != _run;
 
     Future<void> fail(PrinterFailure failure) async {
       _logger?.warning('Print failed on ${device.id}: $failure');
-      await _teardown();
-      if (stale()) return;
+      await _live(run, _teardown);
       if (fallbackToPicker) {
-        await _showPicker(emit, highlight: device, failure: failure);
+        await _showPicker(emit, run, highlight: device, failure: failure);
       } else {
         emit(PrintFailed(failure, device: device, profile: profile));
       }
@@ -373,51 +440,57 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
     try {
       if (!device.bonded) {
         emit(PrintPairing(device, profile));
-        await _transport.pair(device.id);
-        if (stale()) return;
+        await _live(run, () => _transport.pair(device.id));
       }
 
       emit(PrintRendering(device, profile));
       final Uint8List bytes;
       try {
-        bytes = await _render(job, profile);
+        bytes = await _live(run, () => _render(job, profile));
+      } on _Stale {
+        rethrow;
       } catch (error, stackTrace) {
         _logger?.error('Print render failed', error, stackTrace);
         throw const PrinterException(PrinterFailure.renderFailed());
       }
-      if (emit.isDone || stale()) return;
+      if (emit.isDone) return;
 
       emit(PrintConnecting(device, profile));
-      await _transport.connect(device.id, connectTimeout);
-      if (emit.isDone || stale()) return;
+      await _live(run, () => _transport.connect(device.id, connectTimeout));
+      if (emit.isDone) return;
 
       emit(PrintSending(device, profile, total: bytes.length));
       _writing = true;
       try {
-        await _transport.write(
-          bytes,
-          chunkSize: profile.chunkSize,
-          chunkDelay: Duration(milliseconds: profile.chunkDelayMs),
+        await _live(
+          run,
+          () => _transport.write(
+            bytes,
+            chunkSize: profile.chunkSize,
+            chunkDelay: Duration(milliseconds: profile.chunkDelayMs),
+          ),
         );
       } finally {
-        _writing = false;
+        if (!run.isCompleted) _writing = false;
       }
-      if (emit.isDone || stale()) return;
+      if (emit.isDone) return;
       // A disconnect mid-write has already moved the state on.
       if (state is PrintFailed) return;
 
-      await _transport.disconnect();
-      if (stale()) return;
+      await _live(run, _transport.disconnect);
       emit(PrintDone(device, profile));
+    } on _Stale {
+      rethrow;
     } on PrinterException catch (error) {
-      if (emit.isDone || stale()) return;
+      if (emit.isDone) return;
       await fail(error.failure);
     } catch (error, stackTrace) {
       _logger?.error('Print job failed', error, stackTrace);
-      if (emit.isDone || stale()) return;
+      if (emit.isDone) return;
       await fail(PrinterFailure.unknown(error.toString()));
     } finally {
-      _oneOffJob = null;
+      // A stale run must not clear a newer run's test page.
+      if (!run.isCompleted) _oneOffJob = null;
     }
   }
 
@@ -437,14 +510,18 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
     }
   }
 
-  /// Runs a transport call; a [PrinterException] becomes [PrintFailed] and
-  /// `null` is returned so the caller stops.
+  /// Runs a transport call within [run]; a [PrinterException] becomes
+  /// [PrintFailed] and `null` is returned so the caller stops. A stale run
+  /// throws [_Stale].
   Future<T?> _guard<T>(
+    _Run run,
     Future<T> Function() call,
     Emitter<PrintJobState> emit,
   ) async {
     try {
-      return await call();
+      return await _live(run, call);
+    } on _Stale {
+      rethrow;
     } on PrinterException catch (error) {
       if (!emit.isDone) emit(_failedFrom(error.failure));
       return null;
@@ -468,6 +545,14 @@ class PrintJobBloc extends Bloc<PrintJobEvent, PrintJobState> {
     PrinterFailure.codeUnsupported => const PrintUnsupported(),
     _ => PrintFailed(failure),
   };
+}
+
+/// One run of the flow; completed when it is cancelled.
+typedef _Run = Completer<void>;
+
+/// Thrown inside a flow handler whose run was cancelled.
+final class _Stale implements Exception {
+  const _Stale();
 }
 
 /// `EscPosEncoder.job` over a rasteriser, as the [PrintRenderer] the bloc
