@@ -1,6 +1,8 @@
 import 'package:agentapp/services/telemetry.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -124,4 +126,27 @@ void main() {
       Telemetry.nonFatal('e', StackTrace.current, 'r');
     }, returnsNormally);
   });
+
+  test(
+    'a rejected Firebase future never escapes as an uncaught error',
+    () async {
+      when(
+        () => analytics.logEvent(
+          name: any(named: 'name'),
+          parameters: any(named: 'parameters'),
+        ),
+      ).thenAnswer((_) => Future<void>.error('boom'));
+      when(
+        () =>
+            crashlytics.recordError(any(), any(), reason: any(named: 'reason')),
+      ).thenAnswer((_) => Future<void>.error('boom'));
+      final uncaught = <Object>[];
+      await runZonedGuarded(() async {
+        Telemetry.paymentStart('x');
+        Telemetry.nonFatal('e', StackTrace.current, 'r');
+        await Future<void>.delayed(Duration.zero);
+      }, (e, _) => uncaught.add(e));
+      expect(uncaught, isEmpty);
+    },
+  );
 }

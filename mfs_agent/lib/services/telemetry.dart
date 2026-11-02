@@ -15,7 +15,7 @@ class Telemetry {
   // (RouteHelper.getSignInRoute ?mobile=, getRegSuccessScreenRoute &userPin=).
   static String? screenName(RouteSettings s) => s.name?.split('?').first;
 
-  static void paymentStart(String type) => unawaited(
+  static void paymentStart(String type) => _fire(
     analytics?.logEvent(name: 'payment_start', parameters: {'trns_type': type}),
   );
 
@@ -23,7 +23,7 @@ class Telemetry {
     String type, {
     required bool success,
     double? amount,
-  }) => unawaited(
+  }) => _fire(
     analytics?.logEvent(
       name: success ? 'payment_success' : 'payment_failure',
       parameters: {
@@ -34,14 +34,18 @@ class Telemetry {
     ),
   );
 
-  static void login() => unawaited(analytics?.logLogin(loginMethod: 'pin'));
+  static void login() => _fire(analytics?.logLogin(loginMethod: 'pin'));
 
-  static void logout() => unawaited(analytics?.logEvent(name: 'logout'));
+  static void logout() => _fire(analytics?.logEvent(name: 'logout'));
 
   /// [action] is 'print' or 'share'.
   static void receipt(String action) =>
-      unawaited(analytics?.logEvent(name: 'receipt_$action'));
+      _fire(analytics?.logEvent(name: 'receipt_$action'));
 
   static void nonFatal(Object error, StackTrace stack, String reason) =>
-      unawaited(crashlytics?.recordError(error, stack, reason: reason));
+      _fire(crashlytics?.recordError(error, stack, reason: reason));
+
+  // A rejected Firebase future must not reach PlatformDispatcher.onError, which
+  // would record it as a fatal crash.
+  static void _fire(Future<void>? f) => unawaited(f?.catchError((_) {}));
 }
