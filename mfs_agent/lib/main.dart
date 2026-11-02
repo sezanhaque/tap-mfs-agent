@@ -39,9 +39,16 @@ Future<void> main() async {
   await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(
     !kDebugMode,
   );
-  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+  FlutterError.onError = (d) =>
+      FirebaseCrashlytics.instance.recordFlutterFatalError(
+        d.copyWith(exception: Telemetry.scrub(d.exception)),
+      );
   PlatformDispatcher.instance.onError = (e, s) {
-    FirebaseCrashlytics.instance.recordError(e, s, fatal: true);
+    FirebaseCrashlytics.instance.recordError(
+      Telemetry.scrub(e),
+      s,
+      fatal: true,
+    );
     return true;
   };
   await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(!kDebugMode);

@@ -1,3 +1,4 @@
+import 'package:agentapp/services/telemetry.dart';
 import 'dart:convert';
 
 import 'package:agentapp/controller/sign_in_controller.dart';
@@ -98,6 +99,7 @@ class UserStatusController extends GetxController implements GetxService {
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       userStatusRepo.saveUserToken(response.body["jwt"]);
+      Telemetry.login();
 
       Get.find<SignInController>().saveUserName(
         response.body["userLoginInfo"]["userName"],

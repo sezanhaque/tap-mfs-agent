@@ -42,6 +42,9 @@ class Telemetry {
   static void receipt(String action) =>
       _fire(analytics?.logEvent(name: 'receipt_$action'));
 
+  // FormatException.toString() embeds the parsed input (e.g. a server body).
+  static Object scrub(Object e) => e is FormatException ? e.runtimeType : e;
+
   static void nonFatal(Object error, StackTrace stack, String reason) =>
       _fire(crashlytics?.recordError(error, stack, reason: reason));
 

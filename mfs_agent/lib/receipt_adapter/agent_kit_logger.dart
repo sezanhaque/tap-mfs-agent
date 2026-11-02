@@ -31,7 +31,7 @@ class AgentKitLogger implements KitLogger {
       stackTrace: stackTrace,
     );
     Telemetry.nonFatal(
-      error ?? message,
+      error?.runtimeType ?? message,
       stackTrace ?? StackTrace.current,
       'ReceiptKit: $message',
     );

@@ -158,4 +158,10 @@ void main() {
     expect(trnsTypeName('-1'), 'Unknown');
     expect(trnsTypeName('${TrnsType.values.length}'), 'Unknown');
   });
+
+  test('scrub hides FormatException text, passes other errors through', () {
+    expect(Telemetry.scrub(FormatException('secret body')), FormatException);
+    final other = StateError('x');
+    expect(Telemetry.scrub(other), same(other));
+  });
 }
