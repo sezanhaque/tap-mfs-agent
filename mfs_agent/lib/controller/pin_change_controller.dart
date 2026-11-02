@@ -1,3 +1,4 @@
+import 'package:agentapp/services/telemetry.dart';
 import 'package:agentapp/controller/user_status_controller.dart';
 import 'package:agentapp/data/repository/menu_repo.dart';
 import 'package:agentapp/helper/colors_utils.dart';
@@ -87,6 +88,7 @@ class PinChangeController extends GetxController implements GetxService {
 
   void logout() {
     UserStatusController controller = Get.find<UserStatusController>();
+    Telemetry.logout();
     controller.logout();
   }
 }

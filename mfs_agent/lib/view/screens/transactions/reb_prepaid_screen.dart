@@ -1,4 +1,3 @@
-import 'package:agentapp/services/telemetry.dart';
 import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
@@ -138,7 +137,6 @@ class REBPrepaidScreen extends StatelessWidget {
   }
 
   void getSuccessDialog(TrnsController controller, payload) {
-    Telemetry.paymentResult('REBPrepaidRetry', success: true);
     showMessageDialog(
       onClose: () => controller.backToHome(),
       isDismissible: false,
@@ -224,7 +222,6 @@ class REBPrepaidScreen extends StatelessWidget {
   }
 
   void getErrorDialog(TrnsController controller, String errorText) {
-    Telemetry.paymentResult('REBPrepaidRetry', success: false);
     Get.dialog(
       PopScope(
         onPopInvokedWithResult: (didPop, result) => () async {

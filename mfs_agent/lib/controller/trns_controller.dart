@@ -1090,7 +1090,7 @@ class TrnsController extends GetxController implements GetxService {
   }
 
   void transactionSubmit(TrnsSubmitScreen that, int trnsType) {
-    Telemetry.paymentStart(TrnsType.values[trnsType].name);
+    Telemetry.paymentStart(trnsTypeName(trnsType.toString()));
     pinValid = false;
     if (trnsType == TrnsType.NIDFees.index) {
       nidFeesSubmit(that);
@@ -1683,7 +1683,6 @@ class TrnsController extends GetxController implements GetxService {
 
   /// Submit for Polli Bidyut PrePaid "REBPR"
   void REBPrepaidRetry(REBPrepaidScreen that, String transactionId) async {
-    Telemetry.paymentStart('REBPrepaidRetry');
     that.getProcessingDialog(message: 'making_payment'.tr);
     update();
     Response response = await trnsRepo.REBPrepaidRetry(

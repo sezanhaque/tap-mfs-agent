@@ -1,3 +1,4 @@
+import 'package:agentapp/services/telemetry.dart';
 import 'package:agentapp/controller/localization_controller.dart';
 import 'package:agentapp/controller/user_status_controller.dart';
 import 'package:agentapp/helper/route_helper.dart';
@@ -168,7 +169,10 @@ Widget SideMenuList(UserStatusController controller) {
         SideMenuItem(
           icon: "assets/icons/ic_logout.svg",
           text: "text_side_menu_logout".tr,
-          onTap: () => controller.logout(),
+          onTap: () {
+            Telemetry.logout();
+            controller.logout();
+          },
         ),
       ],
     ),
