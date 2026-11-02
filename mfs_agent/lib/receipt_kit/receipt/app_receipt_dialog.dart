@@ -240,13 +240,12 @@ class _AppReceiptDialogState extends State<AppReceiptDialog> {
                 child: KitButton.text(
                   text: config.strings.close,
                   size: KitButtonSize.compact,
-                  customColor: Colors.black,
+                  customColor: Colors.white,
                   semanticLabel: config.strings.close,
                   suffixIcon: const Icon(Icons.close_rounded, size: 18),
                   onPressed: () => Navigator.of(context).maybePop(),
                 ),
               ),
-              KitSpacing.spaceVerticalSmall,
               Expanded(
                 child: Center(
                   child: ConstrainedBox(

@@ -26,7 +26,7 @@ class KitDivider extends StatelessWidget {
       thickness: thickness,
       indent: indent,
       endIndent: endIndent,
-      color: color ?? Theme.of(context).colorScheme.outlineVariant,
+      color: color ?? Colors.black26,
     );
   }
 }
@@ -42,6 +42,6 @@ class KitVerticalDivider extends StatelessWidget {
   Widget build(BuildContext context) => VerticalDivider(
     width: width,
     thickness: thickness,
-    color: Theme.of(context).colorScheme.outlineVariant,
+    color: Colors.black26,
   );
 }

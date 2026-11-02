@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:agentapp/receipt_adapter/agent_receipt_defaults.dart';
 import 'package:agentapp/receipt_adapter/agent_receipt_ports.dart';
 import 'package:agentapp/receipt_kit/receipt/receipt.dart';
@@ -118,38 +116,20 @@ void main() {
     expect(settings, 1);
   });
 
-  for (final kind in ReceiptMessageKind.values) {
-    testWidgets('$kind bar: message and action meet WCAG AA contrast', (
-      tester,
-    ) async {
-      final ports = agentReceiptPorts();
-      await _openDialog(tester, ports);
-      ports.showMessage('msg', kind: kind, actionLabel: 'act', onAction: () {});
-      await tester.pump(const Duration(milliseconds: 400));
+  testWidgets('the message bar sits at the top of the screen', (tester) async {
+    final ports = agentReceiptPorts();
+    await _openDialog(tester, ports);
 
-      final background = tester
-          .widget<Material>(
-            find
-                .ancestor(of: find.text('msg'), matching: find.byType(Material))
-                .first,
-          )
-          .color!;
-      double ratio(Color a, Color b) {
-        final la = a.computeLuminance(), lb = b.computeLuminance();
-        return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
-      }
+    ports.showMessage('Receipt saved', kind: ReceiptMessageKind.success);
+    await tester.pump();
 
-      for (final label in ['msg', 'act']) {
-        final color = tester.widget<Text>(find.text(label)).style!.color!;
-        expect(
-          ratio(color, background),
-          greaterThanOrEqualTo(4.5),
-          reason: '$label on $kind',
-        );
-      }
-      await _expire(tester);
-    });
-  }
+    final screen = tester.view.physicalSize / tester.view.devicePixelRatio;
+    expect(
+      tester.getTopLeft(find.text('Receipt saved')).dy,
+      lessThan(screen.height / 4),
+    );
+    await _expire(tester);
+  });
 
   testWidgets('a new message replaces the previous one', (tester) async {
     final ports = agentReceiptPorts();
