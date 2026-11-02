@@ -1,3 +1,4 @@
+import 'package:agentapp/services/telemetry.dart';
 import 'dart:convert';
 
 import 'package:agentapp/controller/sign_in_controller.dart';
@@ -227,6 +228,7 @@ class UserStatusController extends GetxController implements GetxService {
   }
 
   void logout() async {
+    Telemetry.logout();
     _isLoading = true;
     if (getUserToken() != '' || getUserToken().isNotEmpty) {
       await userStatusRepo.logoutUser();

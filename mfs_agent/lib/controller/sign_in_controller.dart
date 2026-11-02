@@ -1,3 +1,4 @@
+import 'package:agentapp/services/telemetry.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:dio/dio.dart' show DioException;
 import 'package:flutter/material.dart';
@@ -90,6 +91,7 @@ class SignInController extends GetxController implements GetxService {
         signInRepo.saveUserToken(response.body["jwt"]);
         saveUserName(response.body["userLoginInfo"]["userName"]);
         saveUserMobileNumber(mobileNumber);
+        Telemetry.login();
         responseModel = ResponseModel(
           true,
           response.body["message"] ?? 'Successful',

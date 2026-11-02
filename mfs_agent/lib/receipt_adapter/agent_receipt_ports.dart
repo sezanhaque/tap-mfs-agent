@@ -1,3 +1,4 @@
+import 'package:agentapp/services/telemetry.dart';
 import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
@@ -84,6 +85,7 @@ ReceiptPorts agentReceiptPorts({
               sharePositionOrigin: origin,
             ),
           );
+          Telemetry.receipt('share');
           return ReceiptExportOutcome.success;
         } catch (error) {
           log('Receipt share failed: ${error.runtimeType}', name: _tag);

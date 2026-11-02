@@ -1,3 +1,4 @@
+import 'package:agentapp/services/telemetry.dart';
 import 'package:agentapp/data/repository/receipt_details_repo.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
@@ -102,6 +103,7 @@ void _showError(String message) => showMessageDialog(
 Future<void> agentPrintReceipt(BuildContext context, ReceiptData data) async {
   if (_printing) return;
   _printing = true;
+  Telemetry.receipt('print');
   try {
     final service = Get.find<PrintJobService>();
     printReceipt(
