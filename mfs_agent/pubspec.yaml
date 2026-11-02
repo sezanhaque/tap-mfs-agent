@@ -2,7 +2,7 @@ name: agentapp
 description: "TAP Agent App"
 publish_to: 'none'
 
-version: 2.0.17+17
+version: 2.0.19+19
 
 environment:
   sdk: ^3.8.1

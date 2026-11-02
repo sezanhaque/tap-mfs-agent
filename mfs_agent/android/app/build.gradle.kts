@@ -83,7 +83,7 @@ android {
 
     defaultConfig {
         applicationId = "com.trustandpay.agentapp"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName

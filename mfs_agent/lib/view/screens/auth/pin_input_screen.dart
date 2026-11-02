@@ -1,5 +1,5 @@
-import 'package:agentapp/controller/sign_in_controller.dart';
 import 'package:agentapp/controller/otp_controller.dart';
+import 'package:agentapp/controller/sign_in_controller.dart';
 import 'package:agentapp/controller/user_status_controller.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
@@ -10,11 +10,9 @@ import 'package:agentapp/view/commonComponents/bottom_widget.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:agentapp/view/commonComponents/footer_button.dart';
 import 'package:agentapp/view/commonComponents/title_text.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class PinInputScreen extends StatefulWidget {
   const PinInputScreen({super.key});

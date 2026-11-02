@@ -1,7 +1,7 @@
-import 'package:agentapp/services/telemetry.dart';
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:agentapp/services/telemetry.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
@@ -9,9 +9,6 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/model/body/dpdc_postpaid_body.dart';
-import '../data/model/response/bpdb_prepaid_receipt_model.dart';
-import '../data/model/response/dpdc_postpaid_receipt_model.dart';
-import '../data/model/response/dpdc_prepaid_receipt_model.dart';
 import '../data/model/response/dso_number_response.dart';
 import '../data/model/response/nid_charge_response.dart';
 import '../data/model/response/nid_service_model.dart';
@@ -43,7 +40,6 @@ import '../view/commonComponents/custom_snackbar.dart';
 import '../view/screens/transactions/reb_prepaid_screen.dart';
 import '../view/screens/transactions/trns_helper.dart';
 import '../view/screens/transactions/trns_submit_screen.dart';
-import 'statement_controller.dart';
 
 class TrnsController extends GetxController implements GetxService {
   final TrnsRepo trnsRepo;
@@ -2041,10 +2037,7 @@ class TrnsController extends GetxController implements GetxService {
                   isError: true,
                   isDismissible: true,
                   onClose: () {},
-                  bodyContent: Text(
-                    message,
-                    textAlign: TextAlign.center,
-                  ),
+                  bodyContent: Text(message, textAlign: TextAlign.center),
                   footerContent: Text(
                     'back'.tr,
                     style: TextStyle(

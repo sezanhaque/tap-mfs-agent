@@ -48,3 +48,6 @@ app.*.map.json
 
 # FVM Version Cache
 .fvm/
+# Dart split-debug-info output from build_android.sh
+/debug-symbols/
+.crashlytics
