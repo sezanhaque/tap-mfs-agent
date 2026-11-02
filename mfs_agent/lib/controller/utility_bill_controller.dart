@@ -1,3 +1,4 @@
+import 'package:agentapp/services/telemetry.dart';
 import 'dart:convert';
 import 'dart:developer';
 
@@ -406,6 +407,7 @@ class UtilityBillController extends GetxController {
   Future<void> submitUtilityBill({
     required TextEditingController pinCodeController,
   }) async {
+    Telemetry.paymentStart('UtilityBill');
     try {
       showProcessingDialog();
 
@@ -452,14 +454,21 @@ class UtilityBillController extends GetxController {
           controller: this,
           payload: payload,
         );
+        Telemetry.paymentResult(
+          'UtilityBill',
+          success: true,
+          amount: double.tryParse(trxAmount),
+        );
 
         print(submitResponseModel!.trxRefNo);
       } else if (response.statusCode != 406 && response.statusCode != 409) {
+        Telemetry.paymentResult('UtilityBill', success: false);
         log("Error submitting utility bill");
 
         showErrorDialogMessage(message: getResponseMessage(response));
       }
     } catch (e) {
+      Telemetry.paymentResult('UtilityBill', success: false);
       showErrorDialogMessage();
     } finally {
       pinCodeController.clear();

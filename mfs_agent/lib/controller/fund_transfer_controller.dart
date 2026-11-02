@@ -1,3 +1,4 @@
+import 'package:agentapp/services/telemetry.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -472,6 +473,7 @@ class FundTransferController extends GetxController {
     }
 
     isSubmitting.value = true;
+    Telemetry.paymentStart('FundTransfer');
 
     bool succeeded = false;
 
@@ -519,19 +521,27 @@ class FundTransferController extends GetxController {
                 footerWidgetOnTap: () => backToDashboard(),
               );
               succeeded = true;
+              Telemetry.paymentResult(
+                'FundTransfer',
+                success: true,
+                amount: amount.value,
+              );
 
             case StatusCode.error:
+              Telemetry.paymentResult('FundTransfer', success: false);
               showErrorDialogMessage(
                 message: data.message ?? 'something_went_wrong'.tr,
               );
           }
 
         case ApiFailure(:final message, :final isHandledElsewhere):
+          Telemetry.paymentResult('FundTransfer', success: false);
           if (!isHandledElsewhere) {
             showErrorDialogMessage(message: message);
           }
       }
     } catch (e) {
+      Telemetry.paymentResult('FundTransfer', success: false);
       closeProcessingDialog();
       showErrorDialogMessage();
     } finally {

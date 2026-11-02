@@ -1,3 +1,4 @@
+import 'package:agentapp/services/telemetry.dart';
 // ignore_for_file: constant_pattern_never_matches_value_type
 
 import 'dart:convert';
@@ -280,6 +281,7 @@ class ArmyRecrtFeesController extends GetxController {
   }
 
   Future<void> payBill({required String pin}) async {
+    Telemetry.paymentStart('ArmyRecruitmentFees');
     try {
       showProcessingDialog();
 
@@ -329,17 +331,25 @@ class ArmyRecrtFeesController extends GetxController {
               onClose: () => backToDashboard(),
               footerWidgetOnTap: () => backToDashboard(),
             );
+            Telemetry.paymentResult(
+              'ArmyRecruitmentFees',
+              success: true,
+              amount: billDetails!.amountToPay,
+            );
             break;
 
           case StatusCode.error:
+            Telemetry.paymentResult('ArmyRecruitmentFees', success: false);
             log("Error paying bill: ${payBillResponse!.message}");
             showErrorDialogMessage(message: getResponseMessage(response));
             break;
         }
       } else if (response.statusCode != 406 && response.statusCode != 409) {
+        Telemetry.paymentResult('ArmyRecruitmentFees', success: false);
         showErrorDialogMessage(message: getResponseMessage(response));
       }
     } catch (e) {
+      Telemetry.paymentResult('ArmyRecruitmentFees', success: false);
       log("Error paying bill: $e");
       showErrorDialogMessage();
     }

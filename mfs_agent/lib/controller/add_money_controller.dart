@@ -1,3 +1,4 @@
+import 'package:agentapp/services/telemetry.dart';
 import 'package:agentapp/data/repository/add_money_repo.dart';
 import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/models/account_list_response.dart';
@@ -415,6 +416,7 @@ class AddMoneyController extends GetxController implements GetxService {
 
   Future<void> onOTPSubmit() async {
     isButtonLoading.value = true;
+    Telemetry.paymentStart('AddMoney');
 
     try {
       final response = await addMoneyRepo.tblAddMoneyComplete(
@@ -425,10 +427,13 @@ class AddMoneyController extends GetxController implements GetxService {
       if (response.statusCode == 200) {
         Get.offAllNamed(RouteHelper.getAddMoneySuccessScreen());
         getCurrentBalance();
+        Telemetry.paymentResult('AddMoney', success: true, amount: amount);
       } else {
+        Telemetry.paymentResult('AddMoney', success: false);
         showCustomSnackBar(getResponseMessage(response));
       }
     } catch (e) {
+      Telemetry.paymentResult('AddMoney', success: false);
       debugPrint("error on add money otp submit: ${e.toString()}");
       showCustomSnackBar("something_went_wrong".tr);
     } finally {

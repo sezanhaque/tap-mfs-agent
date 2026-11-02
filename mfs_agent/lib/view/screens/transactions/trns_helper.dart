@@ -27,6 +27,14 @@ enum TrnsType {
   KGDCL,
 }
 
+/// Analytics-safe name for the route's trnsType index string; never throws.
+String trnsTypeName(String? index) {
+  final i = int.tryParse(index ?? '');
+  return i != null && i >= 0 && i < TrnsType.values.length
+      ? TrnsType.values[i].name
+      : 'Unknown';
+}
+
 enum BillUserType { Self, Other }
 
 String? getTrnsAppBarTitle({

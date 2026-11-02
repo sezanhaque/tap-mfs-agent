@@ -1,4 +1,5 @@
 import 'package:agentapp/services/telemetry.dart';
+import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'dart:async';
@@ -149,4 +150,12 @@ void main() {
       expect(uncaught, isEmpty);
     },
   );
+
+  test('trnsTypeName maps an index string to the enum name, else Unknown', () {
+    expect(trnsTypeName(TrnsType.CashIn.index.toString()), 'CashIn');
+    expect(trnsTypeName(null), 'Unknown');
+    expect(trnsTypeName('abc'), 'Unknown');
+    expect(trnsTypeName('-1'), 'Unknown');
+    expect(trnsTypeName('${TrnsType.values.length}'), 'Unknown');
+  });
 }

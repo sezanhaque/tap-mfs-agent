@@ -1,3 +1,4 @@
+import 'package:agentapp/services/telemetry.dart';
 import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/size_config.dart';
@@ -1227,6 +1228,11 @@ class TrnsSubmitScreen extends StatelessWidget {
   }
 
   void getSuccessDialog(TrnsController controller, payload) {
+    Telemetry.paymentResult(
+      trnsTypeName(Get.parameters['trnsType']),
+      success: true,
+      amount: double.tryParse(controller.amountTextController.text),
+    );
     String descText = '';
     successMessage = '';
     if (payload.containsKey('message')) successMessage = payload['message'];
@@ -1445,6 +1451,10 @@ class TrnsSubmitScreen extends StatelessWidget {
   }
 
   void getErrorDialog(TrnsController controller, String errorText) {
+    Telemetry.paymentResult(
+      trnsTypeName(Get.parameters['trnsType']),
+      success: false,
+    );
     Get.dialog(
       PopScope(
         onPopInvokedWithResult: (didPop, result) => () async {
