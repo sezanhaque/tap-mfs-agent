@@ -130,7 +130,9 @@ void agentShowReceiptMessage(
     builder: (context) => Positioned(
       left: Dimensions.PADDING_SIZE_SMALL,
       right: Dimensions.PADDING_SIZE_SMALL,
-      top: MediaQuery.paddingOf(context).top + Dimensions.PADDING_SIZE_SMALL,
+      top:
+          MediaQuery.paddingOf(context).top +
+          Dimensions.PADDING_SIZE_EXTRA_LARGE,
       child: Semantics(
         liveRegion: true,
         child: Material(
