@@ -67,7 +67,6 @@ dependencies:
   gal: ^2.3.2
   image: ^4.5.4
   image_picker: ^1.2.0
-  screenshot: ^3.0.0
   cached_network_image: ^3.4.1
   
   # Share utilities
@@ -91,10 +90,6 @@ dependencies:
   package_info_plus: ^9.0.1
   freezed_annotation: ^3.1.0
   # firebase_installations: ^16.3.6
-
-  # Bluetooth thermal (POS) receipt printing
-  print_bluetooth_thermal: ^1.2.1
-  esc_pos_utils_plus: ^2.0.4
 
   # Receipt kit (ported from Tap Merchant)
   flutter_bloc: ^9.1.1

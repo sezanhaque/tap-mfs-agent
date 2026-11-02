@@ -69,7 +69,7 @@ class BluetoothPrinterService :
         /** Serial Port Profile — what every ESC/POS Bluetooth printer speaks. */
         private val SPP_UUID: UUID = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB")
 
-        /** Request codes. SmsConsentService owns 10020/10021, BluetoothRadioService 10030. */
+        /** Request codes. SmsConsentService owns 10020/10021. */
         private const val REQUEST_PERMISSIONS = 10040
         private const val REQUEST_ENABLE_BLUETOOTH = 10041
 

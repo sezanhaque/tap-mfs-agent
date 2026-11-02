@@ -25,7 +25,7 @@ ReceiptData toReceiptData(ReceiptDetailsResponseDataModel model) {
   );
 }
 
-/// Same rule as `ReceiptDetailsController.getReceiptData`.
+/// Same rule as the old receipt screen.
 bool isReceiptErrorResponse(ReceiptDetailsResponseDataModel model) =>
     model.responseType == 'ERROR' ||
     model.responseCode == '501' ||

@@ -24,7 +24,7 @@ class AgentPrinterPrefs implements PrinterPrefs {
   static const String lastDeviceBondedKey = 'APP_PRINTER_LAST_DEVICE_BONDED';
   static String profileKey(String deviceId) => 'APP_PRINTER_PROFILE_$deviceId';
 
-  /// Written by the old `PrinterController`.
+  /// Written by the old printer picker.
   static const String legacyMacKey = 'printer_mac_address';
 
   // SharedPreferences updates its cache synchronously, so reads right after

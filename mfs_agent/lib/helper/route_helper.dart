@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 
 import '../binding/army_recrt_fees_binding.dart';
 import '../binding/fund_transfer_binding.dart';
-import '../binding/receipt_details_binding.dart';
 import '../binding/token_history_binding.dart';
 import '../binding/utility_bill_binding.dart';
 import '../view/screens/about/about_screen.dart';
@@ -45,7 +44,6 @@ import '../view/screens/customer_registration/customer_reg_terms_conditions_scre
 import '../view/screens/dashboard/dashboard_screen.dart';
 import '../view/screens/home/notification.dart';
 import '../view/screens/home/qrcode_screen.dart';
-import '../view/screens/home/receipt_details_screen.dart';
 import '../view/screens/pin_change/pin_change_screen.dart';
 import '../view/screens/registration/forget_pin.dart';
 import '../view/screens/registration/nid_info_complete.dart';
@@ -267,8 +265,6 @@ class RouteHelper {
 
   // Army Recruitment Fees: End
 
-  static const String _receiptDetails = '/receipt_details';
-
   static const String _fundTransferScreen = "/fund_transfer_screen";
   static const String _fundTransferBankInfoScreen =
       "/fund_transfer_bank_info_screen";
@@ -296,8 +292,6 @@ class RouteHelper {
       _fundTransferSummaryScreen;
 
   static String getFundTransferSubmitScreenRoute() => _fundTransferSubmitScreen;
-
-  static String getReceiptDetailsRoute() => _receiptDetails;
 
   static String getInitialRoute() => _initial;
 
@@ -713,12 +707,6 @@ class RouteHelper {
     GetPage(name: _utilityBillSubmitScreen, page: () => UbSubmitScreen()),
 
     /// _____ Utility Bill Payment: End _____
-    GetPage(
-      name: _receiptDetails,
-      page: () => ReceiptDetailsScreen(),
-      binding: ReceiptDetailsBinding(),
-    ),
-
     GetPage(
       name: _tokenServiceList,
       page: () => TokenServiceListScreen(),

@@ -9,7 +9,6 @@ import 'package:agentapp/controller/localization_controller.dart';
 import 'package:agentapp/controller/notification_controller.dart';
 import 'package:agentapp/controller/order_controller.dart';
 import 'package:agentapp/controller/pin_change_controller.dart';
-import 'package:agentapp/controller/printer_controller.dart';
 import 'package:agentapp/controller/registration_controller.dart';
 import 'package:agentapp/controller/sign_in_controller.dart';
 import 'package:agentapp/controller/splash_controller.dart';
@@ -161,7 +160,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(
     () => MenuRepo(sharedPreferences: Get.find(), apiClient: Get.find()),
   );
-  // Global (not only ReceiptDetailsBinding): the receipt dialog opens from
+  // Global: the receipt dialog opens from
   // the statement and utility bill screens without a route.
   Get.lazyPut(
     () => ReceiptDetailsRepo(
@@ -219,14 +218,6 @@ Future<Map<String, Map<String, String>>> init() async {
   );
   Get.lazyPut(() => AboutController(sharedPreferences: Get.find()));
   Get.lazyPut(() => TapLimitController(sharedPreferences: Get.find()));
-  // fenix: the printer is first resolved from inside the receipt route, so GetX
-  // binds it to that route and disposes it on close. Without fenix the builder
-  // is consumed by the first find() and every later print fails with
-  // "PrinterController not found".
-  Get.lazyPut(
-    () => PrinterController(sharedPreferences: Get.find()),
-    fenix: true,
-  );
   // One print job owner for the app: a job outlives the dialog and sheet
   // that started it. Rasterised with the app font so Bangla prints.
   Get.put<PrintJobService>(

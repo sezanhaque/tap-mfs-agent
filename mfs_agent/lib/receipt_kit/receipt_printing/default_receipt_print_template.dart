@@ -5,7 +5,7 @@ import '../receipt/app_receipt_branding_config.dart';
 import '../ui/kit_visual.dart';
 import 'receipt_print_template.dart';
 
-/// Tap Agent's slip, block for block (`ThermalPrinterService._buildReceipt`):
+/// Tap Agent's slip, block for block (the former thermal printer service):
 ///
 /// ```
 /// [service logo]                 [TAP logo]      ← one band, 72-dot boxes

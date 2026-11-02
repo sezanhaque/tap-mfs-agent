@@ -20,7 +20,7 @@ bool _printing = false;
 
 /// Fetches the receipt for [transactionId] behind Agent's processing dialog
 /// and opens it in the receipt_kit dialog. API errors show the same dialog
-/// `ReceiptDetailsController` showed. A call while one is loading is ignored.
+/// the old receipt screen showed. A call while one is loading is ignored.
 Future<void> showAgentReceipt({
   required String transactionId,
   required String transactionType,
@@ -81,7 +81,7 @@ Future<void> showAgentReceipt({
   );
 }
 
-/// `ReceiptDetailsController.showErrorDialogMessage`, closing only itself:
+/// the old receipt screen error dialog, closing only itself:
 /// no receipt route is pushed any more.
 void _showError(String message) => showMessageDialog(
   isError: true,
