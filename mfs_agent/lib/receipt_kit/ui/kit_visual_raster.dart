@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -15,12 +17,14 @@ const Duration kitVisualRasterNetworkTimeout = Duration(seconds: 3);
 /// transparent background. `null` when it cannot be fetched or decoded. The
 /// caller owns the image and must dispose it.
 ///
-/// Deviation from Merchant: a network picture comes straight through
-/// [NetworkAssetBundle] (no disk cache, that is Merchant app code).
+/// Deviation from Merchant: a network picture is fetched straight over
+/// [fetchNetwork] (no disk cache, that is Merchant app code).
 Future<ui.Image?> rasterizeKitVisual(
   KitVisual visual, {
   required int maxWidth,
   required int maxHeight,
+  Future<Uint8List> Function(Uri uri, Duration timeout) fetchNetwork =
+      fetchKitNetworkBytes,
 }) async {
   final source = visual.sourceOrNull;
   final isSvg = _extensionOf(source) == 'svg';
@@ -34,17 +38,35 @@ Future<ui.Image?> rasterizeKitVisual(
         info.picture.dispose();
       }
     }
-    final ByteData data;
+    final Uint8List bytes;
     if (visual.isNetworkSource) {
-      data = await NetworkAssetBundle(
+      bytes = await fetchNetwork(
         Uri.parse(source),
-      ).load(source).timeout(kitVisualRasterNetworkTimeout);
+        kitVisualRasterNetworkTimeout,
+      );
     } else {
-      data = await rootBundle.load(source);
+      bytes = (await rootBundle.load(source)).buffer.asUint8List();
     }
-    return await _decodeFitted(data.buffer.asUint8List(), maxWidth, maxHeight);
+    return await _decodeFitted(bytes, maxWidth, maxHeight);
   } catch (_) {
     return null;
+  }
+}
+
+/// GETs [uri] on a client it owns and force-closes it when done, so a slow
+/// or hung request is aborted at [timeout] instead of running on.
+Future<Uint8List> fetchKitNetworkBytes(Uri uri, Duration timeout) async {
+  final client = HttpClient();
+  try {
+    return await (() async {
+      final response = await (await client.getUrl(uri)).close();
+      if (response.statusCode != HttpStatus.ok) {
+        throw HttpException('HTTP ${response.statusCode}', uri: uri);
+      }
+      return consolidateHttpClientResponseBytes(response);
+    })().timeout(timeout);
+  } finally {
+    client.close(force: true);
   }
 }
 

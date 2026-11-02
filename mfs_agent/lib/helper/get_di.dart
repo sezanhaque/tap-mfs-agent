@@ -49,6 +49,7 @@ import 'package:agentapp/data/api/services/receipt_details_api_service.dart';
 import 'package:agentapp/data/api/services/sign_in_api_service.dart';
 import 'package:agentapp/data/api/services/trns_api_service.dart';
 import 'package:agentapp/data/repository/receipt_details_repo.dart';
+import 'package:agentapp/receipt_adapter/agent_kit_logger.dart';
 import 'package:agentapp/receipt_adapter/agent_printer_prefs.dart';
 import 'package:agentapp/receipt_adapter/agent_receipt_defaults.dart';
 import 'package:agentapp/receipt_kit/platform/pigeon_printer_transport.dart';
@@ -223,7 +224,8 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.put<PrintJobService>(
     PrintJobService(
       PrintJobBloc(
-        transport: PigeonPrinterTransport(),
+        transport: PigeonPrinterTransport(logger: const AgentKitLogger()),
+        logger: const AgentKitLogger(),
         prefs: AgentPrinterPrefs(Get.find<SharedPreferences>()),
         testPageStrings: agentPrintTestPageStrings,
         render: rendererOver(

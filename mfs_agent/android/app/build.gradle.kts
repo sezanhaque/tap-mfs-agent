@@ -149,6 +149,9 @@ dependencies {
     // One possible fix is adding the WindowManager library as a dependency
     implementation("androidx.window:window:1.5.0")
     implementation("androidx.window:window-java:1.5.0")
+
+    // BluetoothPrinterService uses IntentCompat (>= 1.10) and LocationManagerCompat directly.
+    implementation("androidx.core:core-ktx:1.16.0")
     
     // Root detection library
     implementation("com.scottyab:rootbeer-lib:0.1.1")

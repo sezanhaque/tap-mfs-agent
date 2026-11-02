@@ -7,6 +7,9 @@ import 'package:agentapp/controller/statement_controller.dart';
 import 'package:agentapp/data/repository/receipt_details_repo.dart';
 import 'package:agentapp/data/repository/statement_repo.dart';
 import 'package:agentapp/models/receipt_details/receipt_details_response_data_model.dart';
+import 'package:agentapp/models/statement_model.dart';
+import 'package:agentapp/services/utility_bill_service.dart';
+import 'package:agentapp/view/screens/home/statement_screen.dart';
 import 'package:agentapp/receipt_adapter/agent_receipt_defaults.dart';
 import 'package:agentapp/receipt_adapter/agent_receipt_launcher.dart';
 import 'package:agentapp/receipt_kit/printer/printer.dart';
@@ -23,6 +26,14 @@ import '../support/memory_printer_prefs.dart';
 class _ReceiptRepo extends Mock implements ReceiptDetailsRepo {}
 
 class _StatementRepo extends Mock implements StatementRepo {}
+
+/// A statement list without the network call.
+class _ListedStatementController extends StatementController {
+  _ListedStatementController() : super(statementRepo: _StatementRepo());
+
+  @override
+  Future<void> getStatement() async {}
+}
 
 Map<String, String> _en() =>
     (jsonDecode(File('assets/language/en.json').readAsStringSync())
@@ -192,6 +203,64 @@ void main() {
         ),
       ).called(1);
       expect(find.byType(AppReceiptDialog), findsOneWidget);
+    });
+  });
+
+  // Characterisation tests on already-wired call sites: green on first run.
+  group('U1 other entry points', () {
+    testWidgets('the statement row button opens the receipt dialog', (
+      tester,
+    ) async {
+      answer(() async => ReceiptDetailsResponseDataModel.fromJson(_fixture()));
+      Get.put<StatementController>(
+        _ListedStatementController()
+          ..statements = [
+            StatementModel(
+              transactionType: 'DPDCPR',
+              amount: 100,
+              transactionDate: '2025-01-02T10:00:00',
+              txCode: 'DPDCR197E79O656',
+              receiverName: 'Receiver',
+              actionType: 'DEBIT',
+            ),
+          ],
+      );
+      await tester.pumpWidget(
+        GetMaterialApp(
+          translationsKeys: {'en_US': _en()},
+          locale: const Locale('en', 'US'),
+          home: const StatementPage(),
+        ),
+      );
+      await tester.pump();
+
+      await tester.tap(find.text('DOWNLOAD RECEIPT'));
+      await _settle(tester);
+
+      verify(
+        () => repo.getReceiptData(
+          transactionId: 'DPDCR197E79O656',
+          transactionType: 'DPDCPR',
+        ),
+      ).called(1);
+      expect(find.byType(AppReceiptDialog), findsOneWidget);
+      expect(find.text('Money Receipt'), findsOneWidget);
+    });
+
+    testWidgets('the utility bill success button opens the receipt dialog', (
+      tester,
+    ) async {
+      answer(() async => ReceiptDetailsResponseDataModel.fromJson(_fixture()));
+      await _pumpApp(tester);
+
+      UtilityBillService().onDownloadReceiptButtonPressed(
+        serviceCode: 'DPDCPR',
+        trxRefNo: 'DPDCR197E79O656',
+      );
+      await _settle(tester);
+
+      expect(find.byType(AppReceiptDialog), findsOneWidget);
+      expect(find.text('Money Receipt'), findsOneWidget);
     });
   });
 

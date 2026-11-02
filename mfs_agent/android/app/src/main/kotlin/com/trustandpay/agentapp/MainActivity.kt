@@ -26,9 +26,6 @@ import android.view.MotionEvent
 
 class MainActivity : FlutterFragmentActivity() {
 
-    private val PACKAGE_NAME = "com.trustandpay.agentapp"
-    private val ALBUM_NAME: String = "TAP"
-
     private val SIM_STATE_CHANNEL = "sim_state_listener"
     
     // SecurityUtilsService plugin channel handled internally
