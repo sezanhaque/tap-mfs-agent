@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 /// Merchant `ButtonSize.small()`, plus [compact]: drawn as small as its
-/// content (the dialog's Close), still a 48 dp tap target.
-enum KitButtonSize { small, compact }
+/// content (the dialog's Close), still a 48 dp tap target; and [block]: fills
+/// its parent with square corners, so a pressed cell between dividers
+/// highlights as one block (the receipt action bar).
+enum KitButtonSize { small, compact, block }
 
 /// Haptic played on press; Merchant's `ButtonHaptic`, trimmed to what is used.
 enum KitButtonHaptic {
@@ -67,16 +69,22 @@ class KitButton extends StatelessWidget {
     final enabled = !isDisabled && !isLoading && onPressed != null;
     final color = customColor;
     final compact = size == KitButtonSize.compact;
+    final block = size == KitButtonSize.block;
     final style = ButtonStyle(
       // Agent's theme fills every TextButton white; Merchant's are transparent.
       backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
       minimumSize: WidgetStatePropertyAll(
         compact ? Size.zero : const Size(48, 48),
       ),
-      padding: compact
-          ? const WidgetStatePropertyAll(
-              EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            )
+      padding: switch (size) {
+        KitButtonSize.compact => const WidgetStatePropertyAll(
+          EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        ),
+        KitButtonSize.block => const WidgetStatePropertyAll(EdgeInsets.zero),
+        KitButtonSize.small => null,
+      },
+      shape: block
+          ? const WidgetStatePropertyAll(RoundedRectangleBorder())
           : null,
       // Keeps the hit area at 48 dp even when compact draws smaller.
       tapTargetSize: MaterialTapTargetSize.padded,
@@ -85,7 +93,10 @@ class KitButton extends StatelessWidget {
     final child = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (prefixIcon != null) ...[prefixIcon!, const SizedBox(width: 6)],
+        if (prefixIcon != null && !isLoading) ...[
+          prefixIcon!,
+          const SizedBox(width: 6),
+        ],
         if (isLoading)
           const SizedBox(
             width: 16,
@@ -94,7 +105,10 @@ class KitButton extends StatelessWidget {
           )
         else
           Flexible(child: Text(text)),
-        if (suffixIcon != null) ...[const SizedBox(width: 6), suffixIcon!],
+        if (suffixIcon != null && !isLoading) ...[
+          const SizedBox(width: 6),
+          suffixIcon!,
+        ],
       ],
     );
     void press() {
@@ -102,23 +116,25 @@ class KitButton extends StatelessWidget {
       onPressed!();
     }
 
+    final Widget button = _outlined
+        ? OutlinedButton(
+            style: style,
+            onPressed: enabled ? press : null,
+            child: child,
+          )
+        : TextButton(
+            style: style,
+            onPressed: enabled ? press : null,
+            child: child,
+          );
+
     return Semantics(
       label: semanticLabel ?? text,
       button: true,
       enabled: enabled,
       onTap: enabled ? press : null,
       excludeSemantics: true,
-      child: _outlined
-          ? OutlinedButton(
-              style: style,
-              onPressed: enabled ? press : null,
-              child: child,
-            )
-          : TextButton(
-              style: style,
-              onPressed: enabled ? press : null,
-              child: child,
-            ),
+      child: block ? SizedBox.expand(child: button) : button,
     );
   }
 }

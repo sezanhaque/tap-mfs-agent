@@ -54,4 +54,48 @@ void main() {
     expect(drawn.height, lessThan(48));
     await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
   });
+
+  testWidgets('loading shows only the spinner: no prefix or suffix icon', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      KitButton.text(
+        text: 'Save',
+        isLoading: true,
+        prefixIcon: const Icon(Icons.download_rounded),
+        suffixIcon: const Icon(Icons.close_rounded),
+        onPressed: () {},
+      ),
+    );
+
+    expect(find.byType(Icon), findsNothing);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+  });
+
+  testWidgets('a block button fills its cell with square corners', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      SizedBox(
+        width: 120,
+        height: 52,
+        child: KitButton.text(
+          text: 'Save',
+          size: KitButtonSize.block,
+          onPressed: () {},
+        ),
+      ),
+    );
+
+    final material = find.descendant(
+      of: find.byType(TextButton),
+      matching: find.byType(Material),
+    );
+    expect(tester.getSize(material), const Size(120, 52));
+    final shape = tester.widget<Material>(material).shape;
+    expect(shape, isA<RoundedRectangleBorder>());
+    expect((shape! as RoundedRectangleBorder).borderRadius, BorderRadius.zero);
+  });
 }

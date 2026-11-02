@@ -111,4 +111,22 @@ void main() {
     await tester.pump();
     expect(saved, 1);
   });
+
+  testWidgets('each pressed area fills its whole cell, up to the dividers', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      const ResolvedReceiptActionsConfig(save: true, share: true, print: true),
+    );
+    final buttons = find.descendant(
+      of: find.byType(TextButton),
+      matching: find.byType(Material),
+    );
+    expect(buttons, findsNWidgets(3));
+    for (final element in buttons.evaluate()) {
+      final box = element.renderObject! as RenderBox;
+      expect(box.size.height, AppReceiptActionBar.height);
+    }
+  });
 }

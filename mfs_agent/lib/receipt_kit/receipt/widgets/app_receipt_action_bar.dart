@@ -82,7 +82,7 @@ class AppReceiptActionBar extends StatelessWidget {
   ) => Builder(
     builder: (buttonContext) => KitButton.text(
       text: label,
-      size: KitButtonSize.small,
+      size: KitButtonSize.block,
       haptic: KitButtonHaptic.light,
       isLoading: busy == action,
       isDisabled: busy != null && busy != action,
