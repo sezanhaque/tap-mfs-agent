@@ -239,8 +239,8 @@ class _AppReceiptDialogState extends State<AppReceiptDialog> {
                 alignment: Alignment.topRight,
                 child: KitButton.text(
                   text: config.strings.close,
-                  size: KitButtonSize.small,
-                  customColor: Colors.white,
+                  size: KitButtonSize.compact,
+                  customColor: Colors.black,
                   semanticLabel: config.strings.close,
                   suffixIcon: const Icon(Icons.close_rounded, size: 18),
                   onPressed: () => Navigator.of(context).maybePop(),

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Only the size the receipt module uses (Merchant `ButtonSize.small()`).
-enum KitButtonSize { small }
+/// Merchant `ButtonSize.small()`, plus [compact]: drawn as small as its
+/// content (the dialog's Close), still a 48 dp tap target.
+enum KitButtonSize { small, compact }
 
 /// Haptic played on press; Merchant's `ButtonHaptic`, trimmed to what is used.
 enum KitButtonHaptic {
@@ -65,8 +66,19 @@ class KitButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final enabled = !isDisabled && !isLoading && onPressed != null;
     final color = customColor;
+    final compact = size == KitButtonSize.compact;
     final style = ButtonStyle(
-      minimumSize: const WidgetStatePropertyAll(Size(48, 48)),
+      // Agent's theme fills every TextButton white; Merchant's are transparent.
+      backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
+      minimumSize: WidgetStatePropertyAll(
+        compact ? Size.zero : const Size(48, 48),
+      ),
+      padding: compact
+          ? const WidgetStatePropertyAll(
+              EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            )
+          : null,
+      // Keeps the hit area at 48 dp even when compact draws smaller.
       tapTargetSize: MaterialTapTargetSize.padded,
       foregroundColor: color == null ? null : WidgetStatePropertyAll(color),
     );
