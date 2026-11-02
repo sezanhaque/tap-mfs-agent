@@ -8,6 +8,7 @@ import 'package:agentapp/data/model/response/error_response.dart';
 import 'package:agentapp/data/security/certificate_pin_verifier.dart';
 import 'package:agentapp/data/security/pinned_http_client_factory.dart';
 import 'package:agentapp/presentation/connectivity/connectivity_gate_service.dart';
+import 'package:agentapp/services/telemetry.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:dio/io.dart';
 import 'package:flutter/foundation.dart';
@@ -154,7 +155,9 @@ class ApiClient extends GetxService {
       return response;
     } on dio.DioException catch (e) {
       return _fromDioException(e, decoder: decoder);
-    } catch (e) {
+    } catch (e, s) {
+      // runtimeType only: e.g. a FormatException message can embed response text.
+      Telemetry.nonFatal(e.runtimeType, s, 'ApiClient.getData');
       return _toErrorResponse(e);
     }
   }
@@ -184,7 +187,9 @@ class ApiClient extends GetxService {
       return response;
     } on dio.DioException catch (e) {
       return _fromDioException(e, decoder: decoder);
-    } catch (e) {
+    } catch (e, s) {
+      // runtimeType only: e.g. a FormatException message can embed response text.
+      Telemetry.nonFatal(e.runtimeType, s, 'ApiClient.postData');
       return _toErrorResponse(e);
     }
   }
@@ -214,7 +219,9 @@ class ApiClient extends GetxService {
       return response;
     } on dio.DioException catch (e) {
       return _fromDioException(e, decoder: decoder);
-    } catch (e) {
+    } catch (e, s) {
+      // runtimeType only: e.g. a FormatException message can embed response text.
+      Telemetry.nonFatal(e.runtimeType, s, 'ApiClient.putData');
       return _toErrorResponse(e);
     }
   }
@@ -240,7 +247,9 @@ class ApiClient extends GetxService {
       return response;
     } on dio.DioException catch (e) {
       return _fromDioException(e, decoder: decoder);
-    } catch (e) {
+    } catch (e, s) {
+      // runtimeType only: e.g. a FormatException message can embed response text.
+      Telemetry.nonFatal(e.runtimeType, s, 'ApiClient.deleteData');
       return _toErrorResponse(e);
     }
   }

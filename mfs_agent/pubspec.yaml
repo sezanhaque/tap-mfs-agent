@@ -95,6 +95,8 @@ dependencies:
   flutter_bloc: ^9.1.1
   bloc_concurrency: ^0.3.0
   equatable: ^3.0.0
+  firebase_crashlytics: ^5.4.1
+  firebase_analytics: ^12.6.1
 
 dev_dependencies:
   flutter_test:

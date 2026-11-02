@@ -12,8 +12,11 @@ import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/messages.dart';
 import 'package:camera/camera.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -25,12 +28,23 @@ import 'presentation/security/sensitive_screen_service.dart';
 import 'models/firebase_notification_model.dart' show FirebaseNotificationModel;
 import 'services/device_identifier_service.dart';
 import 'services/firebase_notification_service.dart';
+import 'services/telemetry.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Initialize Firebase FIRST
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(!kDebugMode);
+  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+  PlatformDispatcher.instance.onError = (e, s) {
+    FirebaseCrashlytics.instance.recordError(e, s, fatal: true);
+    return true;
+  };
+  await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(!kDebugMode);
+  Telemetry.analytics = FirebaseAnalytics.instance;
+  Telemetry.crashlytics = FirebaseCrashlytics.instance;
 
   // Register background FCM handler as early as possible to avoid race conditions.
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
@@ -143,6 +157,12 @@ class _MyAppState extends State<MyApp> {
               title: AppConstants.APP_NAME,
               debugShowCheckedModeBanner: false,
               navigatorKey: Get.key,
+              navigatorObservers: [
+                FirebaseAnalyticsObserver(
+                  analytics: FirebaseAnalytics.instance,
+                  nameExtractor: Telemetry.screenName,
+                ),
+              ],
               locale: localizeController.locale,
               theme:
                   ThemeData(
