@@ -1,5 +1,6 @@
 import 'package:agentapp/controller/trns_controller.dart';
 import 'package:agentapp/data/model/response/dso_number_response.dart';
+import 'package:agentapp/helper/app_utlis.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/route_helper.dart';
 import 'package:agentapp/helper/size_config.dart';
@@ -20,6 +21,7 @@ import 'package:agentapp/view/commonComponents/shadowed_radio_button.dart';
 import 'package:agentapp/view/commonComponents/shadowed_text_field.dart';
 import 'package:agentapp/view/screens/transactions/trns_helper.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:dio/dio.dart' show DioException;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
@@ -654,81 +656,78 @@ class TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
   void getRefundNumbers() async {
     TrnsController controller = Get.find<TrnsController>();
     controller.isLoading = true;
-    // Both calls still go out in parallel: the futures are started here and only
-    // awaited below. fetchRefundNumbers() now returns a typed model and throws on
-    // a non-2xx, so it can no longer share a Future.wait list with the untyped
-    // balance call.
+
+    void showError(String message) => showMessageDialog(
+      onClose: () => Get.back(closeOverlays: true),
+      isError: true,
+      isDismissible: false,
+      bodyContent: Text(message, textAlign: TextAlign.center),
+      footerContent: Text(
+        'back'.tr,
+        style: TextStyle(
+          fontSize: Dimensions.FONT_SIZE_LARGE,
+          color: BtnTextColor,
+        ),
+      ),
+      footerBgColor: ErrorColor,
+      footerWidgetOnTap: () => Get.back(closeOverlays: true),
+    );
+
+    // '' and 'N/A' both mean "no number" from the backend.
+    String? validNumber(String? n) =>
+        (n == null || n.isEmpty || n == 'N/A') ? null : n;
+
+    // Started together so both calls run in parallel; awaited separately because
+    // fetchRefundNumbers() is typed and throws DioException on a non-2xx.
     final Future<DsoNumberResponse> dsoFuture = controller.fetchRefundNumbers();
     final Future<Response> balanceFuture = controller.fetchCurrentBalance();
 
-    DsoNumberResponse? dso;
     try {
-      dso = await dsoFuture;
-    } catch (_) {
-      // Same outcome as the old null-body case: the dso_error dialog below.
-      dso = null;
-    }
-    final Response balanceResponse = await balanceFuture;
-
-    final String dsrNumber = dso?.dsrNumber ?? '';
-    final String distributorNumber = dso?.distributorNumber ?? '';
-    final bool numberExists =
-        (dsrNumber != '' && dsrNumber != 'N/A') ||
-        (distributorNumber != '' && distributorNumber != 'N/A');
-
-    if (numberExists) {
-      isDsrSelected = false;
-      if (dsrNumber != '') {
-        isDsrSelected = true;
-        dsrPhoneNumberController.text = dsrNumber;
-      }
-      if (distributorNumber != '') {
-        destributorPhoneNumberController.text = distributorNumber;
-      }
-      if (balanceResponse.statusCode == 200) {
-        controller.walletBalance = double.parse(
-          double.parse(
-            balanceResponse.body["currentBalance"],
-          ).toStringAsFixed(2),
-        );
-      } else {
-        showMessageDialog(
-          onClose: () => Get.back(closeOverlays: true),
-          isError: true,
-          isDismissible: false,
-          bodyContent: Text(
-            'something_went_wrong'.tr,
-            textAlign: TextAlign.center,
-          ),
-          footerContent: Text(
-            'back'.tr,
-            style: TextStyle(
-              fontSize: Dimensions.FONT_SIZE_LARGE,
-              color: BtnTextColor,
+      final DsoNumberResponse dso;
+      try {
+        dso = await dsoFuture;
+      } on DioException catch (e) {
+        final int? statusCode = e.response?.statusCode;
+        // AuthResponseInterceptor already logs out / redirects for these.
+        if (statusCode == 401 || statusCode == 406 || statusCode == 409) return;
+        final dynamic body = e.response?.data;
+        showError(
+          getResponseMessage(
+            Response<dynamic>(
+              statusCode: statusCode,
+              body: body is Map ? body : null,
+              statusText: e.response?.statusMessage,
             ),
           ),
-          footerBgColor: ErrorColor,
-          footerWidgetOnTap: () => Get.back(closeOverlays: true),
         );
+        return;
       }
-    } else {
-      showMessageDialog(
-        onClose: () => Get.back(closeOverlays: true),
-        isError: true,
-        bodyContent: Text('dso_error_text'.tr, textAlign: TextAlign.center),
-        footerContent: Text(
-          'back'.tr,
-          style: TextStyle(
-            fontSize: Dimensions.FONT_SIZE_LARGE,
-            color: BtnTextColor,
-          ),
-        ),
-        footerBgColor: ErrorColor,
-        footerWidgetOnTap: () => Get.back(closeOverlays: true),
-      );
+
+      final String? dsrNumber = validNumber(dso.dsrNumber);
+      final String? distributorNumber = validNumber(dso.distributorNumber);
+      if (dsrNumber == null && distributorNumber == null) {
+        final String? message = dso.message;
+        showError(
+          message != null && message.isNotEmpty ? message : 'dso_error_text'.tr,
+        );
+        return;
+      }
+      isDsrSelected = dsrNumber != null;
+      dsrPhoneNumberController.text = dsrNumber ?? '';
+      destributorPhoneNumberController.text = distributorNumber ?? '';
+
+      final Response balanceResponse = await balanceFuture;
+      if (balanceResponse.statusCode == 200) {
+        controller.setBalanceFromResponse(balanceResponse);
+      } else {
+        showError(getResponseMessage(balanceResponse));
+      }
+    } catch (_) {
+      showError('something_went_wrong'.tr);
+    } finally {
+      controller.isLoading = false;
+      controller.update();
     }
-    controller.isLoading = false;
-    controller.update();
   }
 
   @override
