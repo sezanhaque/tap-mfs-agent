@@ -72,7 +72,6 @@ enum ServiceType {
   TITAS_GAS_NON_METER_2,
 
   // Gas Service: End
-
   EPORCHA,
   EMUT,
   NSDA,
@@ -81,7 +80,9 @@ enum ServiceType {
 
   // GOVT Fees: Start
   DNCC_TRADE_LICENSE,
+  DNCC_TRADE_LICENSE_2,
   DNCC_HOLDING_TAX,
+  DNCC_HOLDING_TAX_2,
   LAND_TAX,
   // GOVT Fees: End
 
@@ -104,8 +105,8 @@ enum ServiceType {
   Carnival_Internet,
   AMBER_IT_Internet,
   LINK3,
-  // Internet Service: End
 
+  // Internet Service: End
   UNIVERSAL_PENSION_AUTHORITY_SHORTCODE,
 
   UNKNOWN,
@@ -206,7 +207,9 @@ class ReceiptService {
 
     // GOVT Fees: Start
     ServiceType.DNCC_TRADE_LICENSE: "DNCCTradeLicense",
+    ServiceType.DNCC_TRADE_LICENSE_2: "DNCCTL",
     ServiceType.DNCC_HOLDING_TAX: "DNCCHoldingTax",
+    ServiceType.DNCC_HOLDING_TAX_2: "DNCCHT",
     ServiceType.LAND_TAX: "LNTX",
     // GOVT Fees: End
 
@@ -229,8 +232,8 @@ class ReceiptService {
     ServiceType.Carnival_Internet: "CARNIVAL",
     ServiceType.AMBER_IT_Internet: "AMBERIT",
     ServiceType.LINK3: "LINK3",
-    // Internet Service: End
 
+    // Internet Service: End
     ServiceType.UNIVERSAL_PENSION_AUTHORITY_SHORTCODE: "NPA",
 
     ServiceType.UNKNOWN: "Unknown Service",
@@ -297,7 +300,9 @@ class ReceiptService {
     ],
     UTILITY_BILL_TYPE.GOVT: [
       ServiceType.DNCC_TRADE_LICENSE,
+      ServiceType.DNCC_TRADE_LICENSE_2,
       ServiceType.DNCC_HOLDING_TAX,
+      ServiceType.DNCC_HOLDING_TAX_2,
       ServiceType.LAND_TAX,
     ],
     UTILITY_BILL_TYPE.ELECTRICITY: [
@@ -329,13 +334,13 @@ class ReceiptService {
       ServiceType.BPDB_PREPAID_2,
 
       ServiceType.WEST_ZONE_POSTPAID,
-      ServiceType.WEST_ZONE_POSTPAID_2
-    ], 
+      ServiceType.WEST_ZONE_POSTPAID_2,
+    ],
     UTILITY_BILL_TYPE.WATER: [
       ServiceType.DHAKA_WASA,
       ServiceType.KHULNA_WASA,
-      ServiceType.RAJSHAHI_WASA
-    ]
+      ServiceType.RAJSHAHI_WASA,
+    ],
   };
 
   /// Function to get the ServiceType from Utility Bill Type and Service Name
