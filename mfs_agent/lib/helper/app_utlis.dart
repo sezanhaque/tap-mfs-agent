@@ -2905,18 +2905,21 @@ String getResponseMessage(Response response, {
   List<String> keys = const ['message', 'responseMessage', 'error'],
 }) {
   String message = 'something_went_wrong'.tr;
-  Map<String, dynamic> body = {};
+  dynamic body = response.body;
 
-  if (response.body != null) {
-    if (response.body is String) {
-      body = jsonDecode(response.body);
-    } else {
-      body = response.body;
+  if (body is String) {
+    try {
+      body = jsonDecode(body);
+    } on FormatException {
+      return message;
     }
+  }
 
+  if (body is Map) {
     for (var key in keys) {
-      if (body[key] != null && body[key] != "") {
-        message = body[key];
+      final value = body[key];
+      if (value is String && value.isNotEmpty) {
+        message = value;
       }
     }
   }

@@ -5,7 +5,6 @@ import 'package:agentapp/data/model/response/response_model.dart';
 import 'package:agentapp/data/model/response/user_registration_status_response.dart';
 import 'package:agentapp/data/repository/customer_onboarding_repo.dart';
 import 'package:agentapp/helper/app_utlis.dart';
-import 'package:dio/dio.dart' show DioException;
 import 'package:agentapp/models/kyc_registration_response_model.dart';
 import 'package:agentapp/models/nid_info_model.dart';
 import 'package:agentapp/models/reg_other_info_model.dart';
@@ -14,6 +13,7 @@ import 'package:agentapp/util/app_enums.dart';
 import 'package:agentapp/util/date_time_util.dart';
 import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:camera/camera.dart';
+import 'package:dio/dio.dart' show DioException;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -174,10 +174,11 @@ class CustomerOnboardingController extends GetxController
           ),
         );
       } else {
-        final decoded = jsonDecode(response.body);
-        final errorMessage =
-            jsonDecode(decoded["message"])["message"] ??
-            "something_went_wrong".tr;
+        String errorMessage = getResponseMessage(response);
+        // backend may nest a JSON-encoded {"message": ...} inside message
+        try {
+          errorMessage = jsonDecode(errorMessage)['message'] ?? errorMessage;
+        } catch (_) {}
 
         showCustomSnackBar(errorMessage);
       }
@@ -256,20 +257,21 @@ class CustomerOnboardingController extends GetxController
         occupation,
       );
 
-      int? statusCode = response.statusCode;
-      final Map<String, dynamic> responseBody = jsonDecode(response.body);
+      // Dio already decodes JSON, so body is a Map here
+      final dynamic body = response.body;
 
-      if ((statusCode != null && statusCode == 200) &&
-          responseBody['status'] == 'success') {
-        KycRegistrationResponseModel responseModel =
-            KycRegistrationResponseModel.fromJson(responseBody);
-        apiResponseMessage = responseModel.message;
+      if (response.statusCode == 200 &&
+          body is Map &&
+          body['status'] == 'success') {
+        apiResponseMessage = KycRegistrationResponseModel.fromJson(
+          Map<String, dynamic>.from(body),
+        ).message;
 
         _isLoading = false;
         update();
         return true;
       } else {
-        apiResponseMessage = getResponseMessage(response.body);
+        apiResponseMessage = getResponseMessage(response);
       }
 
       _isLoading = false;
