@@ -157,13 +157,14 @@ class TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
       SpaceHorizontalMedium(),
       Expanded(
         child: Text(
-          controller.selectedCompany!.description!,
+          controller.selectedCompany?.description ?? '',
           style: TextStyle(color: SubTextColor),
         ),
       ),
       SpaceHorizontalMedium(),
       CachedNetworkImage(
-        imageUrl: controller.selectedCompany!.iconSource!,
+        // Empty URL falls through to errorWidget (TAP logo).
+        imageUrl: controller.selectedCompany?.iconSource ?? '',
         height: 40,
         width: 40,
         fit: BoxFit.contain,
@@ -278,10 +279,18 @@ class TrnsAmountInputScreenState extends State<TrnsAmountInputScreen> {
             FeaturesConfigList? feature = configDataModel.featuresConfigList
                 .firstWhereOrNull((f) => f.code == code);
 
+            if (feature == null) {
+              showSnackBar(
+                message: 'something_went_wrong'.tr,
+                type: SnackbarType.Failed.index,
+              );
+              return;
+            }
+
             bool exceedMaxAmount = false;
             bool exceedMinAmount = false;
 
-            if (feature!.maxAmount != -1 &&
+            if (feature.maxAmount != -1 &&
                 double.parse(controller.amountTextController.text) >
                     feature.maxAmount!) {
               exceedMaxAmount = true;
