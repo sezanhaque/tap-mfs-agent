@@ -169,23 +169,20 @@ void main() {
         'Accept-Language': 'en',
       });
 
-      // Encrypted headers still present…
-      expect(out['Authorization'], isNotNull);
-      expect(out['msisdn'], isNotNull);
-      // …but as ciphertext that decrypts back to the original values
-      expect(out['Authorization'], isNot(jwt));
+      // Allowlisted header is ciphertext that decrypts back to the original
       expect(out['msisdn'], isNot(msisdn));
-      expect(utf8.decode(base64Decode(out['Authorization']!)), jwt);
       expect(utf8.decode(base64Decode(out['msisdn']!)), msisdn);
+      // Authorization is excluded from encryption (a8f1dd4) and stays plaintext
+      expect(out['Authorization'], jwt);
       // Non-allowlisted header stays plaintext
       expect(out['Accept-Language'], 'en');
     });
 
     test('lookup is case-insensitive, casing preserved', () async {
       final Map<String, String> out =
-          await interceptor().encryptHeaderValues(const {'authorization': 'tok'});
-      expect(out.keys, ['authorization']);
-      expect(utf8.decode(base64Decode(out['authorization']!)), 'tok');
+          await interceptor().encryptHeaderValues(const {'MSISDN': '017'});
+      expect(out.keys, ['MSISDN']);
+      expect(utf8.decode(base64Decode(out['MSISDN']!)), '017');
     });
   });
 

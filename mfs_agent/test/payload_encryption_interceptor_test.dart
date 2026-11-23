@@ -215,15 +215,18 @@ void main() {
         '/user_presence',
         options: Options(headers: {
           'Authorization': 'Bearer abc.def',
+          'msisdn': '01700000000',
           'Accept-Language': 'en',
         }),
       );
 
       final Map<String, dynamic> headers = adapter.captured!.headers;
       expect(
-        utf8.decode(base64Decode(headers['Authorization'] as String)),
-        'Bearer abc.def',
+        utf8.decode(base64Decode(headers['msisdn'] as String)),
+        '01700000000',
       );
+      // Authorization is excluded from encryption (a8f1dd4).
+      expect(headers['Authorization'], 'Bearer abc.def');
       expect(headers['Accept-Language'], 'en');
     });
 

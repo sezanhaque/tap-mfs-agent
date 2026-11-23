@@ -79,7 +79,7 @@ void main() {
     });
 
     for (final (type, expected) in [
-      (GalExceptionType.accessDenied, ReceiptExportOutcome.permissionDenied),
+      (GalExceptionType.permissionDenied, ReceiptExportOutcome.permissionDenied),
       (GalExceptionType.notEnoughSpace, ReceiptExportOutcome.notEnoughStorage),
       (GalExceptionType.notSupportedFormat, ReceiptExportOutcome.failed),
       (GalExceptionType.unexpected, ReceiptExportOutcome.failed),

@@ -98,17 +98,18 @@ class PigeonPrinterTransport implements PrinterTransport, PrinterFlutterApi {
   // ---------------------------------------------------------- flutter api
 
   @override
-  void onDeviceFound(PrinterDeviceDto device) =>
+  Future<void> onDeviceFound(PrinterDeviceDto device) async =>
       _events.add(PrinterDeviceFound(_device(device)));
 
   @override
-  void onDiscoveryFinished() => _events.add(const PrinterDiscoveryFinished());
+  Future<void> onDiscoveryFinished() async =>
+      _events.add(const PrinterDiscoveryFinished());
 
   @override
-  void onConnectionStateChanged(
+  Future<void> onConnectionStateChanged(
     PrinterConnectionStateDto state,
     String? errorCode,
-  ) => _events.add(
+  ) async => _events.add(
     PrinterConnectionChanged(switch (state) {
       PrinterConnectionStateDto.disconnected =>
         PrinterConnectionState.disconnected,
@@ -119,11 +120,11 @@ class PigeonPrinterTransport implements PrinterTransport, PrinterFlutterApi {
   );
 
   @override
-  void onWriteProgress(int sentBytes, int totalBytes) =>
+  Future<void> onWriteProgress(int sentBytes, int totalBytes) async =>
       _events.add(PrinterWriteProgress(sent: sentBytes, total: totalBytes));
 
   @override
-  void onAdapterStateChanged(bool enabled) =>
+  Future<void> onAdapterStateChanged(bool enabled) async =>
       _events.add(PrinterAdapterChanged(enabled: enabled));
 
   // ---------------------------------------------------------------- mapping

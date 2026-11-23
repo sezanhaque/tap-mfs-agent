@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'bank_account_list_request_model.dart';
@@ -9,6 +9,7 @@ part of 'bank_account_list_request_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $BankAccountListRequestModelCopyWith<BankAccountListRequestModel> get copyWith =
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BankAccountListRequestModel&&(identical(other.bankCode, bankCode) || other.bankCode == bankCode)&&(identical(other.linkedAccountListType, linkedAccountListType) || other.linkedAccountListType == linkedAccountListType));
+  final _this = this as BankAccountListRequestModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BankAccountListRequestModel&&(identical(other.bankCode, _this.bankCode) || other.bankCode == _this.bankCode)&&(identical(other.linkedAccountListType, _this.linkedAccountListType) || other.linkedAccountListType == _this.linkedAccountListType));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,bankCode,linkedAccountListType);
+int get hashCode {
+  final _this = this as BankAccountListRequestModel;
+  return Object.hash(runtimeType,_this.bankCode,_this.linkedAccountListType);
+}
 
 @override
 String toString() {
-  return 'BankAccountListRequestModel(bankCode: $bankCode, linkedAccountListType: $linkedAccountListType)';
+  final _this = this as BankAccountListRequestModel;
+  return 'BankAccountListRequestModel(bankCode: ${_this.bankCode}, linkedAccountListType: ${_this.linkedAccountListType})';
 }
 
 
@@ -66,7 +72,7 @@ class _$BankAccountListRequestModelCopyWithImpl<$Res>
 /// Create a copy of BankAccountListRequestModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? bankCode = null,Object? linkedAccountListType = null,}) {
-  return _then(_self.copyWith(
+  return _then(BankAccountListRequestModel(
 bankCode: null == bankCode ? _self.bankCode : bankCode // ignore: cast_nullable_to_non_nullable
 as String,linkedAccountListType: null == linkedAccountListType ? _self.linkedAccountListType : linkedAccountListType // ignore: cast_nullable_to_non_nullable
 as int,
@@ -223,16 +229,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BankAccountListRequestModel&&(identical(other.bankCode, bankCode) || other.bankCode == bankCode)&&(identical(other.linkedAccountListType, linkedAccountListType) || other.linkedAccountListType == linkedAccountListType));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BankAccountListRequestModel&&(identical(other.bankCode, bankCode) || other.bankCode == bankCode)&&(identical(other.linkedAccountListType, linkedAccountListType) || other.linkedAccountListType == linkedAccountListType));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,bankCode,linkedAccountListType);
+int get hashCode {
+    return Object.hash(runtimeType,bankCode,linkedAccountListType);
+}
 
 @override
 String toString() {
-  return 'BankAccountListRequestModel(bankCode: $bankCode, linkedAccountListType: $linkedAccountListType)';
+    return 'BankAccountListRequestModel(bankCode: $bankCode, linkedAccountListType: $linkedAccountListType)';
 }
 
 

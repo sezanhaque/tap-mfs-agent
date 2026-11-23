@@ -26,8 +26,8 @@ const String agentReceiptExportsFolder = 'image_exports';
 /// plugins.
 ReceiptPorts agentReceiptPorts({
   Future<Directory> Function() tempDir = getTemporaryDirectory,
-  Future<bool> Function() hasAccess = Gal.hasAccess,
-  Future<bool> Function() requestAccess = Gal.requestAccess,
+  Future<bool> Function() hasAccess = Gal.hasPermission,
+  Future<bool> Function() requestAccess = Gal.requestPermission,
   Future<void> Function(String path, {String? album}) putImage = Gal.putImage,
   Future<void> Function(String path) openImage = _openImage,
   Future<ShareResult> Function(ShareParams params)? share,
@@ -52,7 +52,7 @@ ReceiptPorts agentReceiptPorts({
     } on GalException catch (error) {
       log('Receipt save failed: ${error.type}', name: _tag);
       return switch (error.type) {
-        GalExceptionType.accessDenied => ReceiptExportOutcome.permissionDenied,
+        GalExceptionType.permissionDenied => ReceiptExportOutcome.permissionDenied,
         GalExceptionType.notEnoughSpace =>
           ReceiptExportOutcome.notEnoughStorage,
         _ => ReceiptExportOutcome.failed,

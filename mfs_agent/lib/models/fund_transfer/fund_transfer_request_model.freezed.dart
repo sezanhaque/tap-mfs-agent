@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'fund_transfer_request_model.dart';
@@ -9,6 +9,7 @@ part of 'fund_transfer_request_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $FundTransferRequestModelCopyWith<FundTransferRequestModel> get copyWith => _$Fu
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FundTransferRequestModel&&(identical(other.accountName, accountName) || other.accountName == accountName)&&(identical(other.accountNumber, accountNumber) || other.accountNumber == accountNumber)&&(identical(other.isSave, isSave) || other.isSave == isSave)&&(identical(other.purpose, purpose) || other.purpose == purpose)&&(identical(other.bankCode, bankCode) || other.bankCode == bankCode)&&(identical(other.pin, pin) || other.pin == pin)&&(identical(other.amount, amount) || other.amount == amount));
+  final _this = this as FundTransferRequestModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FundTransferRequestModel&&(identical(other.accountName, _this.accountName) || other.accountName == _this.accountName)&&(identical(other.accountNumber, _this.accountNumber) || other.accountNumber == _this.accountNumber)&&(identical(other.isSave, _this.isSave) || other.isSave == _this.isSave)&&(identical(other.purpose, _this.purpose) || other.purpose == _this.purpose)&&(identical(other.bankCode, _this.bankCode) || other.bankCode == _this.bankCode)&&(identical(other.pin, _this.pin) || other.pin == _this.pin)&&(identical(other.amount, _this.amount) || other.amount == _this.amount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,accountName,accountNumber,isSave,purpose,bankCode,pin,amount);
+int get hashCode {
+  final _this = this as FundTransferRequestModel;
+  return Object.hash(runtimeType,_this.accountName,_this.accountNumber,_this.isSave,_this.purpose,_this.bankCode,_this.pin,_this.amount);
+}
 
 @override
 String toString() {
-  return 'FundTransferRequestModel(accountName: $accountName, accountNumber: $accountNumber, isSave: $isSave, purpose: $purpose, bankCode: $bankCode, pin: $pin, amount: $amount)';
+  final _this = this as FundTransferRequestModel;
+  return 'FundTransferRequestModel(accountName: ${_this.accountName}, accountNumber: ${_this.accountNumber}, isSave: ${_this.isSave}, purpose: ${_this.purpose}, bankCode: ${_this.bankCode}, pin: ${_this.pin}, amount: ${_this.amount})';
 }
 
 
@@ -66,7 +72,7 @@ class _$FundTransferRequestModelCopyWithImpl<$Res>
 /// Create a copy of FundTransferRequestModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? accountName = null,Object? accountNumber = null,Object? isSave = null,Object? purpose = null,Object? bankCode = null,Object? pin = null,Object? amount = null,}) {
-  return _then(_self.copyWith(
+  return _then(FundTransferRequestModel(
 accountName: null == accountName ? _self.accountName : accountName // ignore: cast_nullable_to_non_nullable
 as String,accountNumber: null == accountNumber ? _self.accountNumber : accountNumber // ignore: cast_nullable_to_non_nullable
 as String,isSave: null == isSave ? _self.isSave : isSave // ignore: cast_nullable_to_non_nullable
@@ -233,16 +239,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FundTransferRequestModel&&(identical(other.accountName, accountName) || other.accountName == accountName)&&(identical(other.accountNumber, accountNumber) || other.accountNumber == accountNumber)&&(identical(other.isSave, isSave) || other.isSave == isSave)&&(identical(other.purpose, purpose) || other.purpose == purpose)&&(identical(other.bankCode, bankCode) || other.bankCode == bankCode)&&(identical(other.pin, pin) || other.pin == pin)&&(identical(other.amount, amount) || other.amount == amount));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FundTransferRequestModel&&(identical(other.accountName, accountName) || other.accountName == accountName)&&(identical(other.accountNumber, accountNumber) || other.accountNumber == accountNumber)&&(identical(other.isSave, isSave) || other.isSave == isSave)&&(identical(other.purpose, purpose) || other.purpose == purpose)&&(identical(other.bankCode, bankCode) || other.bankCode == bankCode)&&(identical(other.pin, pin) || other.pin == pin)&&(identical(other.amount, amount) || other.amount == amount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,accountName,accountNumber,isSave,purpose,bankCode,pin,amount);
+int get hashCode {
+    return Object.hash(runtimeType,accountName,accountNumber,isSave,purpose,bankCode,pin,amount);
+}
 
 @override
 String toString() {
-  return 'FundTransferRequestModel(accountName: $accountName, accountNumber: $accountNumber, isSave: $isSave, purpose: $purpose, bankCode: $bankCode, pin: $pin, amount: $amount)';
+    return 'FundTransferRequestModel(accountName: $accountName, accountNumber: $accountNumber, isSave: $isSave, purpose: $purpose, bankCode: $bankCode, pin: $pin, amount: $amount)';
 }
 
 

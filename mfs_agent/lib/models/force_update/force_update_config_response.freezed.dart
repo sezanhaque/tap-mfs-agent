@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'force_update_config_response.dart';
@@ -9,6 +9,7 @@ part of 'force_update_config_response.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $ForceUpdateConfigResponseCopyWith<ForceUpdateConfigResponse> get copyWith => _$
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ForceUpdateConfigResponse&&(identical(other.serverConfig, serverConfig) || other.serverConfig == serverConfig)&&(identical(other.clientConfig, clientConfig) || other.clientConfig == clientConfig));
+  final _this = this as ForceUpdateConfigResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ForceUpdateConfigResponse&&(identical(other.serverConfig, _this.serverConfig) || other.serverConfig == _this.serverConfig)&&(identical(other.clientConfig, _this.clientConfig) || other.clientConfig == _this.clientConfig));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,serverConfig,clientConfig);
+int get hashCode {
+  final _this = this as ForceUpdateConfigResponse;
+  return Object.hash(runtimeType,_this.serverConfig,_this.clientConfig);
+}
 
 @override
 String toString() {
-  return 'ForceUpdateConfigResponse(serverConfig: $serverConfig, clientConfig: $clientConfig)';
+  final _this = this as ForceUpdateConfigResponse;
+  return 'ForceUpdateConfigResponse(serverConfig: ${_this.serverConfig}, clientConfig: ${_this.clientConfig})';
 }
 
 
@@ -66,7 +72,7 @@ class _$ForceUpdateConfigResponseCopyWithImpl<$Res>
 /// Create a copy of ForceUpdateConfigResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? serverConfig = freezed,Object? clientConfig = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ForceUpdateConfigResponse(
 serverConfig: freezed == serverConfig ? _self.serverConfig : serverConfig // ignore: cast_nullable_to_non_nullable
 as ServerConfig?,clientConfig: freezed == clientConfig ? _self.clientConfig : clientConfig // ignore: cast_nullable_to_non_nullable
 as ClientConfig?,
@@ -253,16 +259,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ForceUpdateConfigResponse&&(identical(other.serverConfig, serverConfig) || other.serverConfig == serverConfig)&&(identical(other.clientConfig, clientConfig) || other.clientConfig == clientConfig));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ForceUpdateConfigResponse&&(identical(other.serverConfig, serverConfig) || other.serverConfig == serverConfig)&&(identical(other.clientConfig, clientConfig) || other.clientConfig == clientConfig));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,serverConfig,clientConfig);
+int get hashCode {
+    return Object.hash(runtimeType,serverConfig,clientConfig);
+}
 
 @override
 String toString() {
-  return 'ForceUpdateConfigResponse(serverConfig: $serverConfig, clientConfig: $clientConfig)';
+    return 'ForceUpdateConfigResponse(serverConfig: $serverConfig, clientConfig: $clientConfig)';
 }
 
 
@@ -342,16 +350,21 @@ $ClientConfigCopyWith<ClientConfig> get copyWith => _$ClientConfigCopyWithImpl<C
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ClientConfig&&(identical(other.forceUpdateList, forceUpdateList) || other.forceUpdateList == forceUpdateList)&&(identical(other.forceUpdateEnabled, forceUpdateEnabled) || other.forceUpdateEnabled == forceUpdateEnabled)&&(identical(other.hiddenFeatureInfo, hiddenFeatureInfo) || other.hiddenFeatureInfo == hiddenFeatureInfo));
+  final _this = this as ClientConfig;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ClientConfig&&(identical(other.forceUpdateList, _this.forceUpdateList) || other.forceUpdateList == _this.forceUpdateList)&&(identical(other.forceUpdateEnabled, _this.forceUpdateEnabled) || other.forceUpdateEnabled == _this.forceUpdateEnabled)&&(identical(other.hiddenFeatureInfo, _this.hiddenFeatureInfo) || other.hiddenFeatureInfo == _this.hiddenFeatureInfo));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,forceUpdateList,forceUpdateEnabled,hiddenFeatureInfo);
+int get hashCode {
+  final _this = this as ClientConfig;
+  return Object.hash(runtimeType,_this.forceUpdateList,_this.forceUpdateEnabled,_this.hiddenFeatureInfo);
+}
 
 @override
 String toString() {
-  return 'ClientConfig(forceUpdateList: $forceUpdateList, forceUpdateEnabled: $forceUpdateEnabled, hiddenFeatureInfo: $hiddenFeatureInfo)';
+  final _this = this as ClientConfig;
+  return 'ClientConfig(forceUpdateList: ${_this.forceUpdateList}, forceUpdateEnabled: ${_this.forceUpdateEnabled}, hiddenFeatureInfo: ${_this.hiddenFeatureInfo})';
 }
 
 
@@ -380,7 +393,7 @@ class _$ClientConfigCopyWithImpl<$Res>
 /// Create a copy of ClientConfig
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? forceUpdateList = freezed,Object? forceUpdateEnabled = freezed,Object? hiddenFeatureInfo = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ClientConfig(
 forceUpdateList: freezed == forceUpdateList ? _self.forceUpdateList : forceUpdateList // ignore: cast_nullable_to_non_nullable
 as ForceUpdateList?,forceUpdateEnabled: freezed == forceUpdateEnabled ? _self.forceUpdateEnabled : forceUpdateEnabled // ignore: cast_nullable_to_non_nullable
 as bool?,hiddenFeatureInfo: freezed == hiddenFeatureInfo ? _self.hiddenFeatureInfo : hiddenFeatureInfo // ignore: cast_nullable_to_non_nullable
@@ -569,16 +582,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ClientConfig&&(identical(other.forceUpdateList, forceUpdateList) || other.forceUpdateList == forceUpdateList)&&(identical(other.forceUpdateEnabled, forceUpdateEnabled) || other.forceUpdateEnabled == forceUpdateEnabled)&&(identical(other.hiddenFeatureInfo, hiddenFeatureInfo) || other.hiddenFeatureInfo == hiddenFeatureInfo));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ClientConfig&&(identical(other.forceUpdateList, forceUpdateList) || other.forceUpdateList == forceUpdateList)&&(identical(other.forceUpdateEnabled, forceUpdateEnabled) || other.forceUpdateEnabled == forceUpdateEnabled)&&(identical(other.hiddenFeatureInfo, hiddenFeatureInfo) || other.hiddenFeatureInfo == hiddenFeatureInfo));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,forceUpdateList,forceUpdateEnabled,hiddenFeatureInfo);
+int get hashCode {
+    return Object.hash(runtimeType,forceUpdateList,forceUpdateEnabled,hiddenFeatureInfo);
+}
 
 @override
 String toString() {
-  return 'ClientConfig(forceUpdateList: $forceUpdateList, forceUpdateEnabled: $forceUpdateEnabled, hiddenFeatureInfo: $hiddenFeatureInfo)';
+    return 'ClientConfig(forceUpdateList: $forceUpdateList, forceUpdateEnabled: $forceUpdateEnabled, hiddenFeatureInfo: $hiddenFeatureInfo)';
 }
 
 
@@ -659,16 +674,21 @@ $ForceUpdateListCopyWith<ForceUpdateList> get copyWith => _$ForceUpdateListCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ForceUpdateList&&(identical(other.android, android) || other.android == android)&&(identical(other.huawei, huawei) || other.huawei == huawei)&&(identical(other.ios, ios) || other.ios == ios));
+  final _this = this as ForceUpdateList;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ForceUpdateList&&(identical(other.android, _this.android) || other.android == _this.android)&&(identical(other.huawei, _this.huawei) || other.huawei == _this.huawei)&&(identical(other.ios, _this.ios) || other.ios == _this.ios));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,android,huawei,ios);
+int get hashCode {
+  final _this = this as ForceUpdateList;
+  return Object.hash(runtimeType,_this.android,_this.huawei,_this.ios);
+}
 
 @override
 String toString() {
-  return 'ForceUpdateList(android: $android, huawei: $huawei, ios: $ios)';
+  final _this = this as ForceUpdateList;
+  return 'ForceUpdateList(android: ${_this.android}, huawei: ${_this.huawei}, ios: ${_this.ios})';
 }
 
 
@@ -697,7 +717,7 @@ class _$ForceUpdateListCopyWithImpl<$Res>
 /// Create a copy of ForceUpdateList
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? android = freezed,Object? huawei = freezed,Object? ios = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ForceUpdateList(
 android: freezed == android ? _self.android : android // ignore: cast_nullable_to_non_nullable
 as Android?,huawei: freezed == huawei ? _self.huawei : huawei // ignore: cast_nullable_to_non_nullable
 as Android?,ios: freezed == ios ? _self.ios : ios // ignore: cast_nullable_to_non_nullable
@@ -898,16 +918,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ForceUpdateList&&(identical(other.android, android) || other.android == android)&&(identical(other.huawei, huawei) || other.huawei == huawei)&&(identical(other.ios, ios) || other.ios == ios));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ForceUpdateList&&(identical(other.android, android) || other.android == android)&&(identical(other.huawei, huawei) || other.huawei == huawei)&&(identical(other.ios, ios) || other.ios == ios));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,android,huawei,ios);
+int get hashCode {
+    return Object.hash(runtimeType,android,huawei,ios);
+}
 
 @override
 String toString() {
-  return 'ForceUpdateList(android: $android, huawei: $huawei, ios: $ios)';
+    return 'ForceUpdateList(android: $android, huawei: $huawei, ios: $ios)';
 }
 
 
@@ -1000,16 +1022,21 @@ $AndroidCopyWith<Android> get copyWith => _$AndroidCopyWithImpl<Android>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Android&&(identical(other.forceUpdateVersion, forceUpdateVersion) || other.forceUpdateVersion == forceUpdateVersion)&&(identical(other.blacklistVersion, blacklistVersion) || other.blacklistVersion == blacklistVersion)&&(identical(other.message, message) || other.message == message)&&(identical(other.link, link) || other.link == link));
+  final _this = this as Android;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Android&&(identical(other.forceUpdateVersion, _this.forceUpdateVersion) || other.forceUpdateVersion == _this.forceUpdateVersion)&&(identical(other.blacklistVersion, _this.blacklistVersion) || other.blacklistVersion == _this.blacklistVersion)&&(identical(other.message, _this.message) || other.message == _this.message)&&(identical(other.link, _this.link) || other.link == _this.link));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,forceUpdateVersion,blacklistVersion,message,link);
+int get hashCode {
+  final _this = this as Android;
+  return Object.hash(runtimeType,_this.forceUpdateVersion,_this.blacklistVersion,_this.message,_this.link);
+}
 
 @override
 String toString() {
-  return 'Android(forceUpdateVersion: $forceUpdateVersion, blacklistVersion: $blacklistVersion, message: $message, link: $link)';
+  final _this = this as Android;
+  return 'Android(forceUpdateVersion: ${_this.forceUpdateVersion}, blacklistVersion: ${_this.blacklistVersion}, message: ${_this.message}, link: ${_this.link})';
 }
 
 
@@ -1038,7 +1065,7 @@ class _$AndroidCopyWithImpl<$Res>
 /// Create a copy of Android
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? forceUpdateVersion = freezed,Object? blacklistVersion = freezed,Object? message = freezed,Object? link = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(Android(
 forceUpdateVersion: freezed == forceUpdateVersion ? _self.forceUpdateVersion : forceUpdateVersion // ignore: cast_nullable_to_non_nullable
 as String?,blacklistVersion: freezed == blacklistVersion ? _self.blacklistVersion : blacklistVersion // ignore: cast_nullable_to_non_nullable
 as String?,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
@@ -1205,16 +1232,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Android&&(identical(other.forceUpdateVersion, forceUpdateVersion) || other.forceUpdateVersion == forceUpdateVersion)&&(identical(other.blacklistVersion, blacklistVersion) || other.blacklistVersion == blacklistVersion)&&(identical(other.message, message) || other.message == message)&&(identical(other.link, link) || other.link == link));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Android&&(identical(other.forceUpdateVersion, forceUpdateVersion) || other.forceUpdateVersion == forceUpdateVersion)&&(identical(other.blacklistVersion, blacklistVersion) || other.blacklistVersion == blacklistVersion)&&(identical(other.message, message) || other.message == message)&&(identical(other.link, link) || other.link == link));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,forceUpdateVersion,blacklistVersion,message,link);
+int get hashCode {
+    return Object.hash(runtimeType,forceUpdateVersion,blacklistVersion,message,link);
+}
 
 @override
 String toString() {
-  return 'Android(forceUpdateVersion: $forceUpdateVersion, blacklistVersion: $blacklistVersion, message: $message, link: $link)';
+    return 'Android(forceUpdateVersion: $forceUpdateVersion, blacklistVersion: $blacklistVersion, message: $message, link: $link)';
 }
 
 
@@ -1272,16 +1301,21 @@ $HiddenFeatureInfoCopyWith<HiddenFeatureInfo> get copyWith => _$HiddenFeatureInf
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HiddenFeatureInfo&&(identical(other.hiddenFeatureVersion, hiddenFeatureVersion) || other.hiddenFeatureVersion == hiddenFeatureVersion)&&(identical(other.hiddenFeatureStatus, hiddenFeatureStatus) || other.hiddenFeatureStatus == hiddenFeatureStatus));
+  final _this = this as HiddenFeatureInfo;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HiddenFeatureInfo&&(identical(other.hiddenFeatureVersion, _this.hiddenFeatureVersion) || other.hiddenFeatureVersion == _this.hiddenFeatureVersion)&&(identical(other.hiddenFeatureStatus, _this.hiddenFeatureStatus) || other.hiddenFeatureStatus == _this.hiddenFeatureStatus));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,hiddenFeatureVersion,hiddenFeatureStatus);
+int get hashCode {
+  final _this = this as HiddenFeatureInfo;
+  return Object.hash(runtimeType,_this.hiddenFeatureVersion,_this.hiddenFeatureStatus);
+}
 
 @override
 String toString() {
-  return 'HiddenFeatureInfo(hiddenFeatureVersion: $hiddenFeatureVersion, hiddenFeatureStatus: $hiddenFeatureStatus)';
+  final _this = this as HiddenFeatureInfo;
+  return 'HiddenFeatureInfo(hiddenFeatureVersion: ${_this.hiddenFeatureVersion}, hiddenFeatureStatus: ${_this.hiddenFeatureStatus})';
 }
 
 
@@ -1310,7 +1344,7 @@ class _$HiddenFeatureInfoCopyWithImpl<$Res>
 /// Create a copy of HiddenFeatureInfo
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? hiddenFeatureVersion = freezed,Object? hiddenFeatureStatus = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(HiddenFeatureInfo(
 hiddenFeatureVersion: freezed == hiddenFeatureVersion ? _self.hiddenFeatureVersion : hiddenFeatureVersion // ignore: cast_nullable_to_non_nullable
 as String?,hiddenFeatureStatus: freezed == hiddenFeatureStatus ? _self.hiddenFeatureStatus : hiddenFeatureStatus // ignore: cast_nullable_to_non_nullable
 as bool?,
@@ -1473,16 +1507,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HiddenFeatureInfo&&(identical(other.hiddenFeatureVersion, hiddenFeatureVersion) || other.hiddenFeatureVersion == hiddenFeatureVersion)&&(identical(other.hiddenFeatureStatus, hiddenFeatureStatus) || other.hiddenFeatureStatus == hiddenFeatureStatus));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HiddenFeatureInfo&&(identical(other.hiddenFeatureVersion, hiddenFeatureVersion) || other.hiddenFeatureVersion == hiddenFeatureVersion)&&(identical(other.hiddenFeatureStatus, hiddenFeatureStatus) || other.hiddenFeatureStatus == hiddenFeatureStatus));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,hiddenFeatureVersion,hiddenFeatureStatus);
+int get hashCode {
+    return Object.hash(runtimeType,hiddenFeatureVersion,hiddenFeatureStatus);
+}
 
 @override
 String toString() {
-  return 'HiddenFeatureInfo(hiddenFeatureVersion: $hiddenFeatureVersion, hiddenFeatureStatus: $hiddenFeatureStatus)';
+    return 'HiddenFeatureInfo(hiddenFeatureVersion: $hiddenFeatureVersion, hiddenFeatureStatus: $hiddenFeatureStatus)';
 }
 
 
@@ -1538,16 +1574,21 @@ $ServerConfigCopyWith<ServerConfig> get copyWith => _$ServerConfigCopyWithImpl<S
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerConfig&&(identical(other.deviceBindingEnabled, deviceBindingEnabled) || other.deviceBindingEnabled == deviceBindingEnabled)&&(identical(other.serviceInfo, serviceInfo) || other.serviceInfo == serviceInfo));
+  final _this = this as ServerConfig;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerConfig&&(identical(other.deviceBindingEnabled, _this.deviceBindingEnabled) || other.deviceBindingEnabled == _this.deviceBindingEnabled)&&(identical(other.serviceInfo, _this.serviceInfo) || other.serviceInfo == _this.serviceInfo));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,deviceBindingEnabled,serviceInfo);
+int get hashCode {
+  final _this = this as ServerConfig;
+  return Object.hash(runtimeType,_this.deviceBindingEnabled,_this.serviceInfo);
+}
 
 @override
 String toString() {
-  return 'ServerConfig(deviceBindingEnabled: $deviceBindingEnabled, serviceInfo: $serviceInfo)';
+  final _this = this as ServerConfig;
+  return 'ServerConfig(deviceBindingEnabled: ${_this.deviceBindingEnabled}, serviceInfo: ${_this.serviceInfo})';
 }
 
 
@@ -1576,7 +1617,7 @@ class _$ServerConfigCopyWithImpl<$Res>
 /// Create a copy of ServerConfig
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? deviceBindingEnabled = freezed,Object? serviceInfo = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ServerConfig(
 deviceBindingEnabled: freezed == deviceBindingEnabled ? _self.deviceBindingEnabled : deviceBindingEnabled // ignore: cast_nullable_to_non_nullable
 as bool?,serviceInfo: freezed == serviceInfo ? _self.serviceInfo : serviceInfo // ignore: cast_nullable_to_non_nullable
 as ServiceInfo?,
@@ -1751,16 +1792,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ServerConfig&&(identical(other.deviceBindingEnabled, deviceBindingEnabled) || other.deviceBindingEnabled == deviceBindingEnabled)&&(identical(other.serviceInfo, serviceInfo) || other.serviceInfo == serviceInfo));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ServerConfig&&(identical(other.deviceBindingEnabled, deviceBindingEnabled) || other.deviceBindingEnabled == deviceBindingEnabled)&&(identical(other.serviceInfo, serviceInfo) || other.serviceInfo == serviceInfo));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,deviceBindingEnabled,serviceInfo);
+int get hashCode {
+    return Object.hash(runtimeType,deviceBindingEnabled,serviceInfo);
+}
 
 @override
 String toString() {
-  return 'ServerConfig(deviceBindingEnabled: $deviceBindingEnabled, serviceInfo: $serviceInfo)';
+    return 'ServerConfig(deviceBindingEnabled: $deviceBindingEnabled, serviceInfo: $serviceInfo)';
 }
 
 
@@ -1828,16 +1871,21 @@ $ServiceInfoCopyWith<ServiceInfo> get copyWith => _$ServiceInfoCopyWithImpl<Serv
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ServiceInfo&&(identical(other.isServiceAvailable, isServiceAvailable) || other.isServiceAvailable == isServiceAvailable)&&(identical(other.notificationMessageBn, notificationMessageBn) || other.notificationMessageBn == notificationMessageBn)&&(identical(other.notificationMessageEn, notificationMessageEn) || other.notificationMessageEn == notificationMessageEn));
+  final _this = this as ServiceInfo;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ServiceInfo&&(identical(other.isServiceAvailable, _this.isServiceAvailable) || other.isServiceAvailable == _this.isServiceAvailable)&&(identical(other.notificationMessageBn, _this.notificationMessageBn) || other.notificationMessageBn == _this.notificationMessageBn)&&(identical(other.notificationMessageEn, _this.notificationMessageEn) || other.notificationMessageEn == _this.notificationMessageEn));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,isServiceAvailable,notificationMessageBn,notificationMessageEn);
+int get hashCode {
+  final _this = this as ServiceInfo;
+  return Object.hash(runtimeType,_this.isServiceAvailable,_this.notificationMessageBn,_this.notificationMessageEn);
+}
 
 @override
 String toString() {
-  return 'ServiceInfo(isServiceAvailable: $isServiceAvailable, notificationMessageBn: $notificationMessageBn, notificationMessageEn: $notificationMessageEn)';
+  final _this = this as ServiceInfo;
+  return 'ServiceInfo(isServiceAvailable: ${_this.isServiceAvailable}, notificationMessageBn: ${_this.notificationMessageBn}, notificationMessageEn: ${_this.notificationMessageEn})';
 }
 
 
@@ -1866,7 +1914,7 @@ class _$ServiceInfoCopyWithImpl<$Res>
 /// Create a copy of ServiceInfo
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? isServiceAvailable = freezed,Object? notificationMessageBn = freezed,Object? notificationMessageEn = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ServiceInfo(
 isServiceAvailable: freezed == isServiceAvailable ? _self.isServiceAvailable : isServiceAvailable // ignore: cast_nullable_to_non_nullable
 as bool?,notificationMessageBn: freezed == notificationMessageBn ? _self.notificationMessageBn : notificationMessageBn // ignore: cast_nullable_to_non_nullable
 as String?,notificationMessageEn: freezed == notificationMessageEn ? _self.notificationMessageEn : notificationMessageEn // ignore: cast_nullable_to_non_nullable
@@ -2031,16 +2079,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ServiceInfo&&(identical(other.isServiceAvailable, isServiceAvailable) || other.isServiceAvailable == isServiceAvailable)&&(identical(other.notificationMessageBn, notificationMessageBn) || other.notificationMessageBn == notificationMessageBn)&&(identical(other.notificationMessageEn, notificationMessageEn) || other.notificationMessageEn == notificationMessageEn));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ServiceInfo&&(identical(other.isServiceAvailable, isServiceAvailable) || other.isServiceAvailable == isServiceAvailable)&&(identical(other.notificationMessageBn, notificationMessageBn) || other.notificationMessageBn == notificationMessageBn)&&(identical(other.notificationMessageEn, notificationMessageEn) || other.notificationMessageEn == notificationMessageEn));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,isServiceAvailable,notificationMessageBn,notificationMessageEn);
+int get hashCode {
+    return Object.hash(runtimeType,isServiceAvailable,notificationMessageBn,notificationMessageEn);
+}
 
 @override
 String toString() {
-  return 'ServiceInfo(isServiceAvailable: $isServiceAvailable, notificationMessageBn: $notificationMessageBn, notificationMessageEn: $notificationMessageEn)';
+    return 'ServiceInfo(isServiceAvailable: $isServiceAvailable, notificationMessageBn: $notificationMessageBn, notificationMessageEn: $notificationMessageEn)';
 }
 
 

@@ -144,7 +144,7 @@ class FirebaseNotificationService {
     );
 
     await _local.initialize(
-      initSettings,
+      settings: initSettings,
       onDidReceiveNotificationResponse: (NotificationResponse response) async {
         // it is responsible for when app is in foreground / background and user taps the notification
         // If in notification request body there is "data" payload, it will be in response.payload as JSON string
@@ -316,10 +316,10 @@ class FirebaseNotificationService {
     );
 
     await _local.show(
-      DateTime.now().millisecondsSinceEpoch ~/ 1000,
-      notificationModel.title,
-      notificationModel.body,
-      details,
+      id: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+      title: notificationModel.title,
+      body: notificationModel.body,
+      notificationDetails: details,
       payload: const JsonEncoder().convert(data),
     );
   }

@@ -15,6 +15,9 @@ import 'package:pigeon/pigeon.dart';
 /// stable strings `PrinterFailure` decodes (`permission-denied`,
 /// `bluetooth-off`, `connect-timeout`, …).
 ///
+/// Uses `@asyncCallback` (not `@async`) so Kotlin keeps callback signatures;
+/// pigeon >=28 otherwise generates `suspend` functions.
+///
 /// Regenerate with:
 ///   dart run pigeon --input pigeons/printer_api.dart
 @ConfigurePigeon(
@@ -27,7 +30,7 @@ import 'package:pigeon/pigeon.dart';
       package: 'com.trustandpay.agentapp.pigeon',
       errorClassName: 'PrinterFlutterError',
     ),
-    dartPackageName: 'agentapp',
+    // dartPackageName omitted: pigeon deduces it from pubspec.yaml (`agentapp`).
   ),
 )
 /// Whether printing can start, and if not, what stands in the way.
@@ -60,16 +63,16 @@ class PrinterDeviceDto {
 /// Flutter → native.
 @HostApi()
 abstract class PrinterHostApi {
-  @async
+  @asyncCallback
   PrinterAvailabilityDto getAvailability();
 
   /// Shows the system permission dialogs; answers the state after them.
-  @async
+  @asyncCallback
   PrinterAvailabilityDto requestPermissions();
 
   /// Android: the system enable-Bluetooth prompt, true when the radio is on
   /// afterwards. iOS: false.
-  @async
+  @asyncCallback
   bool requestEnableBluetooth();
 
   void openAppSettings();
@@ -77,49 +80,54 @@ abstract class PrinterHostApi {
   void openBluetoothSettings();
 
   /// Paired devices. Empty on iOS.
-  @async
+  @asyncCallback
   List<PrinterDeviceDto> getBondedDevices();
 
   /// Reports devices through [PrinterFlutterApi.onDeviceFound] until
   /// [timeoutMs] or [stopDiscovery], then [PrinterFlutterApi.onDiscoveryFinished].
-  @async
+  @asyncCallback
   void startDiscovery(int timeoutMs);
 
   void stopDiscovery();
 
   /// Android: bonds (system PIN dialog) and completes once bonded. iOS: no-op.
-  @async
+  @asyncCallback
   void pair(String deviceId);
 
-  @async
+  @asyncCallback
   void connect(String deviceId, int timeoutMs);
 
   /// Writes every byte, [chunkSize] at a time with [chunkDelayMs] between
   /// chunks, on a background thread. Completes once all bytes are flushed.
-  @async
+  @asyncCallback
   void write(Uint8List bytes, int chunkSize, int chunkDelayMs);
 
   /// Stops a write (or a connect) at once by closing the connection; the
   /// pending call fails with `cancelled`. Follow with [disconnect].
   void cancelWrite();
 
-  @async
+  @asyncCallback
   void disconnect();
 }
 
 /// Native → Flutter.
 @FlutterApi()
 abstract class PrinterFlutterApi {
+  @asyncCallback
   void onDeviceFound(PrinterDeviceDto device);
 
+  @asyncCallback
   void onDiscoveryFinished();
 
+  @asyncCallback
   void onConnectionStateChanged(
     PrinterConnectionStateDto state,
     String? errorCode,
   );
 
+  @asyncCallback
   void onWriteProgress(int sentBytes, int totalBytes);
 
+  @asyncCallback
   void onAdapterStateChanged(bool enabled);
 }

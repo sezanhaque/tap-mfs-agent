@@ -24,8 +24,8 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "com.trustandpay.agentapp"
-    compileSdk = 36
-    ndkVersion = "28.2.13676358" // "29.0.14033849 rc4"
+    compileSdk = 37
+    ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -73,8 +73,8 @@ android {
 
     defaultConfig {
         applicationId = "com.trustandpay.agentapp"
-        minSdk = 24
-        targetSdk = 36
+        minSdk = flutter.minSdkVersion
+        targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
 

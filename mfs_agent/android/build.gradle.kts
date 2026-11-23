@@ -34,7 +34,7 @@ subprojects {
         // Android/Kotlin setup
         if (extensions.findByName("android") is BaseExtension) {
             extensions.configure<BaseExtension>("android") {
-                compileSdkVersion(36)
+                compileSdkVersion(37)
 
                 compileOptions {
                     sourceCompatibility = JavaVersion.VERSION_17

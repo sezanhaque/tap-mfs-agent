@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'bank_account_response_model.dart';
@@ -9,6 +9,7 @@ part of 'bank_account_response_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $BankAccountResponseModelCopyWith<BankAccountResponseModel> get copyWith => _$Ba
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BankAccountResponseModel&&(identical(other.accountName, accountName) || other.accountName == accountName)&&(identical(other.accountNumber, accountNumber) || other.accountNumber == accountNumber)&&(identical(other.bankCode, bankCode) || other.bankCode == bankCode)&&(identical(other.token, token) || other.token == token)&&(identical(other.status, status) || other.status == status)&&(identical(other.remark, remark) || other.remark == remark));
+  final _this = this as BankAccountResponseModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BankAccountResponseModel&&(identical(other.accountName, _this.accountName) || other.accountName == _this.accountName)&&(identical(other.accountNumber, _this.accountNumber) || other.accountNumber == _this.accountNumber)&&(identical(other.bankCode, _this.bankCode) || other.bankCode == _this.bankCode)&&(identical(other.token, _this.token) || other.token == _this.token)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.remark, _this.remark) || other.remark == _this.remark));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,accountName,accountNumber,bankCode,token,status,remark);
+int get hashCode {
+  final _this = this as BankAccountResponseModel;
+  return Object.hash(runtimeType,_this.accountName,_this.accountNumber,_this.bankCode,_this.token,_this.status,_this.remark);
+}
 
 @override
 String toString() {
-  return 'BankAccountResponseModel(accountName: $accountName, accountNumber: $accountNumber, bankCode: $bankCode, token: $token, status: $status, remark: $remark)';
+  final _this = this as BankAccountResponseModel;
+  return 'BankAccountResponseModel(accountName: ${_this.accountName}, accountNumber: ${_this.accountNumber}, bankCode: ${_this.bankCode}, token: ${_this.token}, status: ${_this.status}, remark: ${_this.remark})';
 }
 
 
@@ -66,7 +72,7 @@ class _$BankAccountResponseModelCopyWithImpl<$Res>
 /// Create a copy of BankAccountResponseModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? accountName = freezed,Object? accountNumber = freezed,Object? bankCode = freezed,Object? token = freezed,Object? status = freezed,Object? remark = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(BankAccountResponseModel(
 accountName: freezed == accountName ? _self.accountName : accountName // ignore: cast_nullable_to_non_nullable
 as String?,accountNumber: freezed == accountNumber ? _self.accountNumber : accountNumber // ignore: cast_nullable_to_non_nullable
 as String?,bankCode: freezed == bankCode ? _self.bankCode : bankCode // ignore: cast_nullable_to_non_nullable
@@ -231,16 +237,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BankAccountResponseModel&&(identical(other.accountName, accountName) || other.accountName == accountName)&&(identical(other.accountNumber, accountNumber) || other.accountNumber == accountNumber)&&(identical(other.bankCode, bankCode) || other.bankCode == bankCode)&&(identical(other.token, token) || other.token == token)&&(identical(other.status, status) || other.status == status)&&(identical(other.remark, remark) || other.remark == remark));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BankAccountResponseModel&&(identical(other.accountName, accountName) || other.accountName == accountName)&&(identical(other.accountNumber, accountNumber) || other.accountNumber == accountNumber)&&(identical(other.bankCode, bankCode) || other.bankCode == bankCode)&&(identical(other.token, token) || other.token == token)&&(identical(other.status, status) || other.status == status)&&(identical(other.remark, remark) || other.remark == remark));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,accountName,accountNumber,bankCode,token,status,remark);
+int get hashCode {
+    return Object.hash(runtimeType,accountName,accountNumber,bankCode,token,status,remark);
+}
 
 @override
 String toString() {
-  return 'BankAccountResponseModel(accountName: $accountName, accountNumber: $accountNumber, bankCode: $bankCode, token: $token, status: $status, remark: $remark)';
+    return 'BankAccountResponseModel(accountName: $accountName, accountNumber: $accountNumber, bankCode: $bankCode, token: $token, status: $status, remark: $remark)';
 }
 
 

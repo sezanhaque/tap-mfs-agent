@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'fund_transfer_charge_request_model.dart';
@@ -9,6 +9,7 @@ part of 'fund_transfer_charge_request_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $FundTransferChargeRequestModelCopyWith<FundTransferChargeRequestModel> get copy
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FundTransferChargeRequestModel&&(identical(other.bankCode, bankCode) || other.bankCode == bankCode)&&(identical(other.walletNumber, walletNumber) || other.walletNumber == walletNumber)&&(identical(other.amount, amount) || other.amount == amount));
+  final _this = this as FundTransferChargeRequestModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FundTransferChargeRequestModel&&(identical(other.bankCode, _this.bankCode) || other.bankCode == _this.bankCode)&&(identical(other.walletNumber, _this.walletNumber) || other.walletNumber == _this.walletNumber)&&(identical(other.amount, _this.amount) || other.amount == _this.amount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,bankCode,walletNumber,amount);
+int get hashCode {
+  final _this = this as FundTransferChargeRequestModel;
+  return Object.hash(runtimeType,_this.bankCode,_this.walletNumber,_this.amount);
+}
 
 @override
 String toString() {
-  return 'FundTransferChargeRequestModel(bankCode: $bankCode, walletNumber: $walletNumber, amount: $amount)';
+  final _this = this as FundTransferChargeRequestModel;
+  return 'FundTransferChargeRequestModel(bankCode: ${_this.bankCode}, walletNumber: ${_this.walletNumber}, amount: ${_this.amount})';
 }
 
 
@@ -66,7 +72,7 @@ class _$FundTransferChargeRequestModelCopyWithImpl<$Res>
 /// Create a copy of FundTransferChargeRequestModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? bankCode = null,Object? walletNumber = null,Object? amount = null,}) {
-  return _then(_self.copyWith(
+  return _then(FundTransferChargeRequestModel(
 bankCode: null == bankCode ? _self.bankCode : bankCode // ignore: cast_nullable_to_non_nullable
 as String,walletNumber: null == walletNumber ? _self.walletNumber : walletNumber // ignore: cast_nullable_to_non_nullable
 as String,amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
@@ -225,16 +231,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FundTransferChargeRequestModel&&(identical(other.bankCode, bankCode) || other.bankCode == bankCode)&&(identical(other.walletNumber, walletNumber) || other.walletNumber == walletNumber)&&(identical(other.amount, amount) || other.amount == amount));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FundTransferChargeRequestModel&&(identical(other.bankCode, bankCode) || other.bankCode == bankCode)&&(identical(other.walletNumber, walletNumber) || other.walletNumber == walletNumber)&&(identical(other.amount, amount) || other.amount == amount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,bankCode,walletNumber,amount);
+int get hashCode {
+    return Object.hash(runtimeType,bankCode,walletNumber,amount);
+}
 
 @override
 String toString() {
-  return 'FundTransferChargeRequestModel(bankCode: $bankCode, walletNumber: $walletNumber, amount: $amount)';
+    return 'FundTransferChargeRequestModel(bankCode: $bankCode, walletNumber: $walletNumber, amount: $amount)';
 }
 
 
