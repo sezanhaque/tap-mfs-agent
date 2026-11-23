@@ -178,12 +178,12 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           InfoCell(
             title: "amount".tr,
-            text: "৳ ${feesAndCharges.Amount!.toStringAsFixed(2)}",
+            text: "৳ ${feesAndCharges.Amount?.toStringAsFixed(2) ?? '-'}",
           ),
           SpaceHorizontalMedium(),
           InfoCell(
             title: "commission".tr,
-            text: "৳ ${feesAndCharges.CommissionAmount!.toStringAsFixed(2)}",
+            text: "৳ ${feesAndCharges.CommissionAmount?.toStringAsFixed(2) ?? '-'}",
           ),
         ],
       ),
@@ -191,12 +191,12 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           InfoCell(
             title: "charge".tr,
-            text: "৳ ${feesAndCharges.ChargeAmount!.toStringAsFixed(2)}",
+            text: "৳ ${feesAndCharges.ChargeAmount?.toStringAsFixed(2) ?? '-'}",
           ),
           SpaceHorizontalMedium(),
           InfoCell(
             title: "net_amount".tr,
-            text: "৳ ${feesAndCharges.TotalPayable!.toStringAsFixed(2)}",
+            text: "৳ ${feesAndCharges.TotalPayable?.toStringAsFixed(2) ?? '-'}",
           ),
         ],
       ),
@@ -208,7 +208,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           padding: const EdgeInsets.all(15.0),
           child: Center(
             child: Text(
-              "${"new_balance".tr} ৳ ${feesAndCharges.NewBalance!.toStringAsFixed(2)}",
+              "${"new_balance".tr} ৳ ${feesAndCharges.NewBalance?.toStringAsFixed(2) ?? '-'}",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
             ),
@@ -276,6 +276,8 @@ class TrnsSubmitScreen extends StatelessWidget {
     TrnsController controller,
     payload,
   ) {
+    // Null when the fees fetch failed or values were reset; show "-" instead of crashing.
+    final m = controller.feesAndCommissionModel;
     return [
       payload != null
           ? Row(
@@ -301,13 +303,13 @@ class TrnsSubmitScreen extends StatelessWidget {
           InfoCell(
             title: "amount".tr,
             text:
-                "৳ ${controller.feesAndCommissionModel!.amount!.toStringAsFixed(2)}",
+                "৳ ${m?.amount?.toStringAsFixed(2) ?? '-'}",
           ),
           SpaceHorizontalMedium(),
           InfoCell(
             title: "commission".tr,
             text:
-                "৳ ${controller.feesAndCommissionModel!.commission!.toStringAsFixed(2)}",
+                "৳ ${m?.commission?.toStringAsFixed(2) ?? '-'}",
           ),
         ],
       ),
@@ -316,13 +318,13 @@ class TrnsSubmitScreen extends StatelessWidget {
           InfoCell(
             title: "charge".tr,
             text:
-                "৳ ${controller.feesAndCommissionModel!.transactionFee!.toStringAsFixed(2)}",
+                "৳ ${m?.transactionFee?.toStringAsFixed(2) ?? '-'}",
           ),
           SpaceHorizontalMedium(),
           InfoCell(
             title: "total_amount_2".tr,
             text:
-                "৳ ${controller.feesAndCommissionModel!.totalAmount.toStringAsFixed(2)}",
+                "৳ ${m?.totalAmount.toStringAsFixed(2) ?? '-'}",
           ),
         ],
       ),
@@ -336,7 +338,7 @@ class TrnsSubmitScreen extends StatelessWidget {
             child: Text(
               // "new_balance".tr +
               //     " ৳ ${feesAndCharges.NewBalance.toStringAsFixed(2)}",
-              "${"new_balance".tr} ৳ ${(controller.walletBalance - controller.feesAndCommissionModel!.totalAmount).toStringAsFixed(2)}",
+              "${"new_balance".tr} ৳ ${m == null ? '-' : (controller.walletBalance - m.totalAmount).toStringAsFixed(2)}",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
             ),
@@ -350,6 +352,8 @@ class TrnsSubmitScreen extends StatelessWidget {
     TrnsController controller,
     payload,
   ) {
+    // Null when the fees fetch failed or values were reset; show "-" instead of crashing.
+    final m = controller.feesAndCommissionModel;
     return [
       payload != null
           ? Row(
@@ -375,13 +379,13 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           InfoCell(
             title: "amount".tr,
-            text: "৳ ${controller.feesAndCommissionModel!.amount}",
+            text: "৳ ${m?.amount ?? '-'}",
           ),
           SpaceHorizontalMedium(),
           InfoCell(
             title: "commission".tr,
             text:
-                "৳ ${controller.feesAndCommissionModel!.commission!.toStringAsFixed(2)}",
+                "৳ ${m?.commission?.toStringAsFixed(2) ?? '-'}",
           ),
         ],
       ),
@@ -389,12 +393,12 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           InfoCell(
             title: "charge".tr,
-            text: "৳ ${controller.feesAndCommissionModel!.transactionFee}",
+            text: "৳ ${m?.transactionFee ?? '-'}",
           ),
           SpaceHorizontalMedium(),
           InfoCell(
             title: "net_amount".tr,
-            text: "৳ ${controller.feesAndCommissionModel!.totalAmount}",
+            text: "৳ ${m?.totalAmount ?? '-'}",
           ),
         ],
       ),
@@ -406,7 +410,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           padding: const EdgeInsets.all(15.0),
           child: Center(
             child: Text(
-              "${"new_balance".tr} ৳ ${(controller.walletBalance - controller.feesAndCommissionModel!.totalAmount).toStringAsFixed(2)}",
+              "${"new_balance".tr} ৳ ${m == null ? '-' : (controller.walletBalance - m.totalAmount).toStringAsFixed(2)}",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
             ),
@@ -420,6 +424,8 @@ class TrnsSubmitScreen extends StatelessWidget {
     TrnsController controller,
     payload,
   ) {
+    // Null when the fees fetch failed or values were reset; show "-" instead of crashing.
+    final m = controller.feesAndCommissionModel;
     return [
       payload != null
           ? Row(
@@ -445,13 +451,13 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           InfoCell(
             title: "amount".tr,
-            text: "৳ ${controller.feesAndCommissionModel!.amount}",
+            text: "৳ ${m?.amount ?? '-'}",
           ),
           SpaceHorizontalMedium(),
           InfoCell(
             title: "commission".tr,
             text:
-                "৳ ${controller.feesAndCommissionModel!.commission!.toStringAsFixed(2)}",
+                "৳ ${m?.commission?.toStringAsFixed(2) ?? '-'}",
           ),
         ],
       ),
@@ -459,12 +465,12 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           InfoCell(
             title: "charge".tr,
-            text: "৳ ${controller.feesAndCommissionModel!.transactionFee}",
+            text: "৳ ${m?.transactionFee ?? '-'}",
           ),
           SpaceHorizontalMedium(),
           InfoCell(
             title: "total_amount".tr,
-            text: "৳ ${controller.feesAndCommissionModel!.totalAmount}",
+            text: "৳ ${m?.totalAmount ?? '-'}",
           ),
         ],
       ),
@@ -476,7 +482,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           padding: const EdgeInsets.all(15.0),
           child: Center(
             child: Text(
-              "${"new_balance".tr} ৳ ${(controller.walletBalance - controller.feesAndCommissionModel!.totalAmount).toStringAsFixed(2)}",
+              "${"new_balance".tr} ৳ ${m == null ? '-' : (controller.walletBalance - m.totalAmount).toStringAsFixed(2)}",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
             ),
@@ -490,6 +496,8 @@ class TrnsSubmitScreen extends StatelessWidget {
     TrnsController controller,
     payload,
   ) {
+    // Null when the fees fetch failed or values were reset; show "-" instead of crashing.
+    final m = controller.feesAndCommissionModel;
     return [
       payload != null
           ? Row(
@@ -515,13 +523,13 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           InfoCell(
             title: "amount".tr,
-            text: "৳ ${controller.feesAndCommissionModel!.amount}",
+            text: "৳ ${m?.amount ?? '-'}",
           ),
           SpaceHorizontalMedium(),
           InfoCell(
             title: "commission".tr,
             text:
-                "৳ ${controller.feesAndCommissionModel!.commission!.toStringAsFixed(2)}",
+                "৳ ${m?.commission?.toStringAsFixed(2) ?? '-'}",
           ),
         ],
       ),
@@ -529,12 +537,12 @@ class TrnsSubmitScreen extends StatelessWidget {
         children: [
           InfoCell(
             title: "charge".tr,
-            text: "৳ ${controller.feesAndCommissionModel!.transactionFee}",
+            text: "৳ ${m?.transactionFee ?? '-'}",
           ),
           SpaceHorizontalMedium(),
           InfoCell(
             title: "net_amount".tr,
-            text: "৳ ${controller.feesAndCommissionModel!.totalAmount}",
+            text: "৳ ${m?.totalAmount ?? '-'}",
           ),
         ],
       ),
@@ -546,7 +554,7 @@ class TrnsSubmitScreen extends StatelessWidget {
           padding: const EdgeInsets.all(15.0),
           child: Center(
             child: Text(
-              "${"new_balance".tr} ৳ ${(controller.walletBalance - controller.feesAndCommissionModel!.totalAmount).toStringAsFixed(2)}",
+              "${"new_balance".tr} ৳ ${m == null ? '-' : (controller.walletBalance - m.totalAmount).toStringAsFixed(2)}",
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
             ),

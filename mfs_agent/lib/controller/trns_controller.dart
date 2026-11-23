@@ -96,7 +96,7 @@ class TrnsController extends GetxController implements GetxService {
   String dpdcPostPaidBillMonth = '';
   String? dpdcPostpaidTrxId = '';
   FeesAndCommissionModel? bpdbFeesAndCommission = FeesAndCommissionModel();
-  FeesAndCommissionModel? feesAndCommissionModel = FeesAndCommissionModel();
+  FeesAndCommissionModel? feesAndCommissionModel;
   DPDCFetchModal? dpdcFetchModal = DPDCFetchModal();
   String? lastDateOfPayment = "";
   TextEditingController recipientPhoneNumberController = TextEditingController(
@@ -262,79 +262,90 @@ class TrnsController extends GetxController implements GetxService {
 
   Future<void> checkBalanceAndFetchCharges({
     bool setLoading = true,
-    screen,
+    required TrnsSubmitScreen screen,
   }) async {
     if (!isLoading && setLoading) isLoading = true;
-    String? transactionType = '';
+    final int trnsType = screen.trnsType;
+    String transactionType = '';
 
-    if ((int.parse(Get.parameters['trnsType']!) == TrnsType.CashIn.index)) {
+    if ((trnsType == TrnsType.CashIn.index)) {
       transactionType = 'DP';
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.NIDFees.index)) {
       transactionType = 'NID';
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.DPDCPrePaid.index)) {
       transactionType = 'DPDCPR';
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.DESCOPrePaid.index)) {
       transactionType = 'DESPR';
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.DESCOPostPaid.index)) {
       transactionType = 'DESCO';
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.NESCOPrepaid.index)) {
       transactionType = 'NESPR';
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.NESCOPostpaid.index)) {
       transactionType = 'NESCO';
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.REBPrepaid.index)) {
       transactionType = 'REBPR';
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.B2BREFUND.index)) {
       transactionType = 'PAY';
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.Insurance.index)) {
-      transactionType = selectedCompany!.code;
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+      transactionType = selectedCompany?.code ?? '';
+    } else if ((trnsType ==
         TrnsType.MerchantPayment.index)) {
       transactionType = "MPAY";
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.WASADE.index)) {
       transactionType = "WASADE";
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.WASAKE.index)) {
       transactionType = "WASAKE";
     }
     // Ek Pay
-    else if ((int.parse(Get.parameters['trnsType']!) ==
+    else if ((trnsType ==
         TrnsType.BAKHRE.index)) {
       transactionType = "BAKHRE";
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.WZPDCE.index)) {
       transactionType = "WZPDCE";
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.JALGE.index)) {
       transactionType = "JALGE";
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.KGDCL.index)) {
       transactionType = "KGDCL";
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.PASGE.index)) {
       transactionType = "PASGE";
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.LNTXE.index)) {
       transactionType = "LNTXE";
     }
     var actions = [trnsRepo.balanceCheck()];
     if (transactionType != '') {
-      actions.add(fetchFeesAndCharges(transactionType!));
+      actions.add(fetchFeesAndCharges(transactionType));
     }
     List<Response> responses = await Future.wait(actions);
-    if (responses.any((element) => element.statusCode != 200)) {
+    if (trnsType == TrnsType.Insurance.index && transactionType.isEmpty) {
+      // Insurance fees are keyed by company code; without it charges are unknown.
+      _failAndGoBack('something_went_wrong'.tr, setLoading);
+      return;
+    }
+    final failed = responses.where((r) => r.statusCode != 200);
+    if (failed.isNotEmpty) {
+      // Screen renders fees with no fallback; never show it without them.
+      _failAndGoBack(getResponseMessage(failed.first), setLoading);
+      return;
     } else {
-      walletBalance = double.parse(responses[0].body["currentBalance"]);
-      if (responses.length > 1 && screen != null) {
+      walletBalance =
+          double.tryParse('${responses[0].body["currentBalance"]}') ?? 0;
+      if (responses.length > 1) {
         screen.feesAndCharges = FeesAndChargesModel.fromJson(responses[1].body);
       }
 
@@ -343,6 +354,14 @@ class TrnsController extends GetxController implements GetxService {
     }
     if (setLoading) _isLoading = false;
     update();
+  }
+
+  void _failAndGoBack(String message, bool setLoading) {
+    if (setLoading) _isLoading = false;
+    update();
+    // Pop before the snackbar: Get.back() with an open snackbar only closes the snackbar.
+    Get.back();
+    showSnackBar(message: message, type: SnackbarType.Failed.index);
   }
 
   Future fetchCompanies(int trnsType) async {
