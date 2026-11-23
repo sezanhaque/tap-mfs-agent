@@ -394,6 +394,7 @@
   "no_app_to_open_file": "ফাইল খোলার জন্য কোনো অ্যাপ পাওয়া যায়নি।",
   "permission_denied": "অনুমতি অস্বীকার করা হয়েছে।",
   "camera_permission_denied": "ক্যামেরার অনুমতি অস্বীকার করা হয়েছে৷",
+  "camera_unavailable": "এই ডিভাইসে ক্যামেরা পাওয়া যাচ্ছে না।",
   "camera_permission_permanently_denied": "ক্যামেরার অনুমতি স্থায়ীভাবে অস্বীকার করা হয়েছে৷\nসেটিংসে অনুমতি প্রদান করুন৷",
   "error_requesting_permission": "অনুমতি প্রেরণ করতে ত্রুটি হয়েছে।",
   "insufficient_funds": "অপর্যাপ্ত তহবিল",

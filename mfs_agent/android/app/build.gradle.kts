@@ -57,16 +57,6 @@ android {
     kotlin {
         jvmToolchain(17)
     }
-    
-    // After upgrading from minSDKVersion from 21 to 23 the apk size
-    // becomes bigger as it does not compress native libraries (.so)
-    // to improve  runtime performance.
-    // So we are forcing legacy packaging to compress.
-    packagingOptions {
-        jniLibs {
-            useLegacyPackaging = true
-        }
-    }
 
     // BuildConfig.DEBUG is read by the security services (debug-only log/rethrow).
     buildFeatures {

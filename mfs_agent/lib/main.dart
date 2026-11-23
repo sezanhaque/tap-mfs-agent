@@ -72,7 +72,13 @@ Future<void> main() async {
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
-  final cameras = await availableCameras();
+  // Camera enumeration can fail on broken OEM camera HALs; never block app start.
+  List<CameraDescription> cameras = [];
+  try {
+    cameras = await availableCameras();
+  } catch (e, s) {
+    FirebaseCrashlytics.instance.recordError(Telemetry.scrub(e), s);
+  }
   Map<String, Map<String, String>> languages = await di.init();
   await DeviceIdentifierService.getId();
 

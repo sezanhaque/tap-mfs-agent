@@ -97,6 +97,8 @@ dependencies:
   equatable: ^3.0.0
   firebase_crashlytics: ^5.4.1
   firebase_analytics: ^12.6.1
+  # Camera2 impl overrides endorsed CameraX: CameraX init crashes on HALs reporting vendor image formats (0xead9eda0).
+  camera_android: ^0.10.10+6
 
 dev_dependencies:
   flutter_test:

@@ -41,6 +41,17 @@ class CustomerRegPhotoCameraScreenState
   Future<void> initializeCamera(int cameraIndex) async {
     _cameraPermissionStatus = await Permission.camera.status;
 
+    if (cameras == null || cameras!.isEmpty) {
+      Get.back();
+      showSnackBar(
+        message: "camera_unavailable".tr,
+        type: SnackbarType.Failed.index,
+        position: SnackPosition.TOP,
+      );
+      return;
+    }
+    if (cameraIndex >= cameras!.length) cameraIndex = 0;
+
     if (_cameraPermissionStatus.isGranted) {
       _controller = CameraController(
         cameras![cameraIndex],
@@ -143,6 +154,14 @@ class CustomerRegPhotoCameraScreenState
                     child: FutureBuilder<void>(
                       future: _initializeControllerFuture,
                       builder: (context, snapshot) {
+                        if (snapshot.hasError) {
+                          return Center(
+                            child: Text(
+                              "camera_unavailable".tr,
+                              style: const TextStyle(color: Colors.white),
+                            ),
+                          );
+                        }
                         if (snapshot.connectionState == ConnectionState.done) {
                           // If the Future is complete, display the preview.
                           _controller!.setFlashMode(FlashMode.off);
