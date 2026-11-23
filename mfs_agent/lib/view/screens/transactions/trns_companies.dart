@@ -18,7 +18,9 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 
 class TrnsCompaniesScreen extends StatelessWidget {
-  const TrnsCompaniesScreen({super.key});
+  TrnsCompaniesScreen({super.key});
+  // Read once at route creation: Get.parameters is global and gets overwritten by later navigation.
+  final int trnsType = int.parse(Get.parameters['trnsType']!);
 
   //bool showBalance = false;
   void companyOnTap(CompanyModel company) {
@@ -26,26 +28,26 @@ class TrnsCompaniesScreen extends StatelessWidget {
 
     controller.resetCompanyValues();
     controller.selectedCompany = company;
-    if (int.parse(Get.parameters['trnsType']!) == TrnsType.Institution.index) {
+    if (trnsType == TrnsType.Institution.index) {
       controller.nextPageFromCompanies();
-    } else if (int.parse(Get.parameters['trnsType']!) ==
+    } else if (trnsType ==
         TrnsType.Insurance.index) {
       // Manually adding Wada Insurance
       if (company.code == "WI") {
         Get.toNamed(
           RouteHelper.getWaadaaInsureScreen(
-            int.parse(Get.parameters['trnsType']!),
+            trnsType,
           ),
         );
       } else {
         Get.toNamed(
           RouteHelper.getTrnsInfoInputScreen(
-            int.parse(Get.parameters['trnsType']!),
+            trnsType,
           ),
         );
       }
       // showTermsAndConditionDialog(controller);
-    } else if (int.parse(Get.parameters['trnsType']!) ==
+    } else if (trnsType ==
         TrnsType.Utilities.index) {
       controller.nextPageFromCompanies();
     }
@@ -108,7 +110,7 @@ class TrnsCompaniesScreen extends StatelessWidget {
 
                           Get.toNamed(
                             RouteHelper.getTrnsCompanyTermsScreen(
-                              int.parse(Get.parameters['trnsType']!),
+                              trnsType,
                             ),
                           );
                         },
@@ -130,7 +132,7 @@ class TrnsCompaniesScreen extends StatelessWidget {
                       Get.back();
                       Get.toNamed(
                         RouteHelper.getTrnsInfoInputScreen(
-                          int.parse(Get.parameters['trnsType']!),
+                          trnsType,
                         ),
                       );
                     },
@@ -179,7 +181,6 @@ class TrnsCompaniesScreen extends StatelessWidget {
 
   /// Get the placeholder text for the search bar
   String getPlaceholderText() {
-    int trnsType = int.parse(Get.parameters['trnsType']!);
     if (trnsType == TrnsType.Institution.index) {
       return "institution_name_hint".tr;
     } else if (trnsType == TrnsType.Insurance.index) {
@@ -191,7 +192,6 @@ class TrnsCompaniesScreen extends StatelessWidget {
   }
 
   String getHeaderText() {
-    int trnsType = int.parse(Get.parameters['trnsType']!);
     if (Get.find<TrnsController>().searchTextController.text.isNotEmpty) {
       return "searched_result".tr;
     }
@@ -243,12 +243,7 @@ class TrnsCompaniesScreen extends StatelessWidget {
     );
   }
 
-  int? getTrnsTypeTitle() {
-    if (Get.parameters.containsKey('trnsType')) {
-      return int.parse(Get.parameters['trnsType']!);
-    }
-    return null;
-  }
+  int? getTrnsTypeTitle() => trnsType;
 
   /// Make list of Widget for Grid Item
   List<Widget> makeGridItems(List<CompanyModel> companies) {
@@ -282,7 +277,7 @@ class TrnsCompaniesScreen extends StatelessWidget {
 
           controller.isLoading = true;
           await controller.fetchCompanies(
-            int.parse(Get.parameters['trnsType']!),
+            trnsType,
           );
 
           controller.searchTextController.text = "";
@@ -307,7 +302,7 @@ class TrnsCompaniesScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // searchBar(controller),
-                          int.parse(Get.parameters['trnsType']!) ==
+                          trnsType ==
                                   TrnsType.Institution.index
                               ? searchBar(controller)
                               : Container(),

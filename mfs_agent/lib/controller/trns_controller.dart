@@ -1540,7 +1540,7 @@ class TrnsController extends GetxController implements GetxService {
       that.getSuccessDialog(this, payload);
     } else if (response.statusCode == 400) {
       Get.back();
-      that.getErrorDialog(this, response.body['message']);
+      that.getErrorDialog(this, getResponseMessage(response.body));
       // ErrorMessage = 'something_went_wrong'.tr;
     } else {
       Get.back();

@@ -27,7 +27,9 @@ import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class TrnsPayInfoInputScreen extends StatelessWidget {
-  const TrnsPayInfoInputScreen({super.key});
+  TrnsPayInfoInputScreen({super.key});
+  // Read once at route creation: Get.parameters is global and gets overwritten by later navigation.
+  final int trnsType = int.parse(Get.parameters['trnsType']!);
 
   List<Widget> nidHeaderInfo() => [
     Text(
@@ -102,55 +104,55 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
 
   Widget getHeaderInfo(TrnsController controller) {
     List<Widget> contents = [];
-    if ((int.parse(Get.parameters['trnsType']!) == TrnsType.NIDFees.index)) {
+    if ((trnsType == TrnsType.NIDFees.index)) {
       contents = nidHeaderInfo();
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.CashIn.index)) {
       contents = cashInHeaderInfo();
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.Institution.index)) {
       contents = companyHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.Insurance.index)) {
       contents = companyHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.DPDCPostPaid.index)) {
       contents = companyHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.DPDCPrePaid.index)) {
       contents = companyHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.DESCOPrePaid.index)) {
       contents = companyHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.DESCOPostPaid.index)) {
       contents = companyHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.NESCOPrepaid.index)) {
       contents = companyHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.NESCOPostpaid.index)) {
       contents = companyHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.REBPrepaid.index)) {
       contents = companyHeaderInfo(controller);
       // contents = PalliBidyutHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.REBPostpaid.index)) {
       contents = companyHeaderInfo(controller);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.MerchantPayment.index)) {
       contents = merchantPaymentHeaderInfo();
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
             TrnsType.WASADE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.WASAKE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.WZPDCE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.JALGE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.KGDCL.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.PASGE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.LNTXE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.BPDBPR.index)) {
+        (trnsType == TrnsType.WASAKE.index) ||
+        (trnsType == TrnsType.BAKHRE.index) ||
+        (trnsType == TrnsType.WZPDCE.index) ||
+        (trnsType == TrnsType.JALGE.index) ||
+        (trnsType == TrnsType.KGDCL.index) ||
+        (trnsType == TrnsType.PASGE.index) ||
+        (trnsType == TrnsType.LNTXE.index) ||
+        (trnsType == TrnsType.BPDBPR.index)) {
       contents = companyHeaderInfo(controller);
     }
     return Row(
@@ -378,7 +380,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
             if (isFetched) {
               Get.toNamed(
                 RouteHelper.getTrnsAmountInputScreen(
-                  int.parse(Get.parameters['trnsType']!),
+                  trnsType,
                 ),
               );
             }
@@ -1586,11 +1588,11 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       SpaceVerticalMedium(),
 
       /// Meter Number Text Field
-      if (int.parse(Get.parameters['trnsType']!) == TrnsType.WZPDCE.index ||
-          int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index ||
-          int.parse(Get.parameters['trnsType']!) == TrnsType.JALGE.index ||
-          int.parse(Get.parameters['trnsType']!) == TrnsType.KGDCL.index ||
-          int.parse(Get.parameters['trnsType']!) == TrnsType.PASGE.index) ...[
+      if (trnsType == TrnsType.WZPDCE.index ||
+          trnsType == TrnsType.BAKHRE.index ||
+          trnsType == TrnsType.JALGE.index ||
+          trnsType == TrnsType.KGDCL.index ||
+          trnsType == TrnsType.PASGE.index) ...[
         ShadowedTextField(
           formKey: controller.formKey,
           keyboardType: TextInputType.text,
@@ -1624,7 +1626,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         ),
       ]
       // Land Tax Token Number input field
-      else if (int.parse(Get.parameters['trnsType']!) ==
+      else if (trnsType ==
           TrnsType.LNTXE.index) ...[
         ShadowedTextField(
           formKey: controller.formKey,
@@ -1703,10 +1705,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       /// Karnaphuli Gas (KGDCL)
       ///
       /// then show Mobile Number text field
-      if ((int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index) ||
-          (int.parse(Get.parameters['trnsType']!) == TrnsType.JALGE.index) ||
-          (int.parse(Get.parameters['trnsType']!) == TrnsType.KGDCL.index) ||
-          (int.parse(Get.parameters['trnsType']!) == TrnsType.PASGE.index)) ...[
+      if ((trnsType == TrnsType.BAKHRE.index) ||
+          (trnsType == TrnsType.JALGE.index) ||
+          (trnsType == TrnsType.KGDCL.index) ||
+          (trnsType == TrnsType.PASGE.index)) ...[
         ShadowedTextField(
           formControlName: 'mobileNumberInput',
           maxLength: 11,
@@ -1755,8 +1757,8 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       /// Bakhrabad Gas (BAKHRE)
       ///
       /// then show Bill Type field
-      if (int.parse(Get.parameters['trnsType']!) == TrnsType.WASAKE.index ||
-          int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index) ...[
+      if (trnsType == TrnsType.WASAKE.index ||
+          trnsType == TrnsType.BAKHRE.index) ...[
         ShadowedDropDownField(
           isError: controller.checkFieldHasError('billTypeSelector'),
           validator: FormBuilderValidators.required(errorText: "required".tr),
@@ -1789,8 +1791,8 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
       /// Bakhrabad Gas (BAKHRE)
       ///
       /// then create a medium space Bill Type / Meter Type Field
-      if (int.parse(Get.parameters['trnsType']!) == TrnsType.WASAKE.index ||
-          int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index)
+      if (trnsType == TrnsType.WASAKE.index ||
+          trnsType == TrnsType.BAKHRE.index)
         SpaceVerticalMedium(),
       LayoutBuilder(
         builder: (BuildContext lcontext, BoxConstraints lconstraints) => Row(
@@ -1975,55 +1977,55 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
 
   Widget getFormFields(TrnsController controller, BuildContext context) {
     print("Context: $context");
-    if ((int.parse(Get.parameters['trnsType']!) == TrnsType.NIDFees.index)) {
+    if ((trnsType == TrnsType.NIDFees.index)) {
       return nidFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.CashIn.index)) {
       return cashInFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.Institution.index)) {
       return institutionFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.Insurance.index)) {
       return insuranceFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.DPDCPostPaid.index)) {
       return DPDCPostPaidFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.DPDCPrePaid.index)) {
       return DPDCPrePaidFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.DESCOPrePaid.index)) {
       return DESCOPrePaidFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.DESCOPostPaid.index)) {
       return DESCOPostPaidFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.NESCOPrepaid.index)) {
       return NESCOPrePaidFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.NESCOPostpaid.index)) {
       return NESCOPostPaidFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.REBPrepaid.index)) {
       return REBPrepaidFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.REBPostpaid.index)) {
       return REBPostpaidFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.MerchantPayment.index)) {
       return merchantPaymentFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
             TrnsType.WASADE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.WASAKE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.BAKHRE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.WZPDCE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.JALGE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.KGDCL.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.PASGE.index) ||
-        (int.parse(Get.parameters['trnsType']!) == TrnsType.LNTXE.index)) {
+        (trnsType == TrnsType.WASAKE.index) ||
+        (trnsType == TrnsType.BAKHRE.index) ||
+        (trnsType == TrnsType.WZPDCE.index) ||
+        (trnsType == TrnsType.JALGE.index) ||
+        (trnsType == TrnsType.KGDCL.index) ||
+        (trnsType == TrnsType.PASGE.index) ||
+        (trnsType == TrnsType.LNTXE.index)) {
       return EkPayFormFields(controller, context);
-    } else if ((int.parse(Get.parameters['trnsType']!) ==
+    } else if ((trnsType ==
         TrnsType.BPDBPR.index)) {
       return BPDBPRFormFields(controller, context);
     } else {
@@ -2045,42 +2047,42 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           TrnsController controller = Get.find<TrnsController>();
           controller.resetValues();
           controller.isLoading = false;
-          if (int.parse(Get.parameters['trnsType']!) ==
+          if (trnsType ==
               TrnsType.NIDFees.index) {
             controller.isLoading = true;
             controller.fetchNidServices();
-          } else if (int.parse(Get.parameters['trnsType']!) ==
+          } else if (trnsType ==
               TrnsType.WASADE.index) {
             controller.selectedEkPayBillerType = "WASADE";
             // controller.customerNumberController.text = "210400315920";
-          } else if (int.parse(Get.parameters['trnsType']!) ==
+          } else if (trnsType ==
               TrnsType.WASAKE.index) {
             controller.selectedEkPayBillerType = "WASAKE";
             // controller.customerNumberController.text = "2987140";
-          } else if (int.parse(Get.parameters['trnsType']!) ==
+          } else if (trnsType ==
               TrnsType.BAKHRE.index) {
             controller.selectedEkPayBillerType = "BAKHRE";
             // controller.customerNumberController.text = "1010NM-101070";
-          } else if (int.parse(Get.parameters['trnsType']!) ==
+          } else if (trnsType ==
               TrnsType.WZPDCE.index) {
             controller.selectedEkPayBillerType = "WZPDCE";
             // controller.customerNumberController.text = "303222065";
-          } else if (int.parse(Get.parameters['trnsType']!) ==
+          } else if (trnsType ==
               TrnsType.JALGE.index) {
             controller.selectedEkPayBillerType = "JALGE";
-          } else if (int.parse(Get.parameters['trnsType']!) ==
+          } else if (trnsType ==
               TrnsType.PASGE.index) {
             controller.selectedEkPayBillerType = "PASGE";
-          } else if (int.parse(Get.parameters['trnsType']!) ==
+          } else if (trnsType ==
               TrnsType.LNTXE.index) {
             controller.selectedEkPayBillerType = "LNTXE";
-          } else if (int.parse(Get.parameters['trnsType']!) ==
+          } else if (trnsType ==
               TrnsType.KGDCL.index) {
             controller.selectedEkPayBillerType = "KGDCL";
-          } else if (int.parse(Get.parameters['trnsType']!) ==
+          } else if (trnsType ==
               TrnsType.BPDBPR.index) {
             controller.selectedEkPayBillerType = "BPDBPR";
-          } else if (int.parse(Get.parameters['trnsType']!) ==
+          } else if (trnsType ==
               TrnsType.DPDCPrePaid.index) {
             controller.selectedEkPayBillerType = "DPDCPR";
           }
@@ -2089,7 +2091,7 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
           return Scaffold(
             appBar: CustomAppBar(
               title: getTrnsAppBarTitle(
-                transactionType: int.parse(Get.parameters['trnsType']!),
+                transactionType: trnsType,
                 overWriteTitle: controller.companyAppBarTitle(),
               ),
             ),

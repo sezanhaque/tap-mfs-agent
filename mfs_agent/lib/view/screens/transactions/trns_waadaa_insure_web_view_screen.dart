@@ -8,7 +8,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class TrnsWaadaaInsureScreenWebView extends StatelessWidget {
-  const TrnsWaadaaInsureScreenWebView({super.key});
+  TrnsWaadaaInsureScreenWebView({super.key});
+  // Read once at route creation: Get.parameters is global and gets overwritten by later navigation.
+  final int trnsType = int.parse(Get.parameters['trnsType']!);
+  final String? url = Get.parameters['url'];
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +28,7 @@ class TrnsWaadaaInsureScreenWebView extends StatelessWidget {
           return Scaffold(
             appBar: CustomAppBar(
               title: getTrnsAppBarTitle(
-                transactionType: int.parse(Get.parameters['trnsType']!),
+                transactionType: trnsType,
                 overWriteTitle: controller.companyAppBarTitle(),
               ),
             ),
@@ -41,7 +44,7 @@ class TrnsWaadaaInsureScreenWebView extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        CustomWebView(url: Get.parameters['url']),
+                        CustomWebView(url: url),
                         SpaceVerticalSmall(),
                       ],
                     ),

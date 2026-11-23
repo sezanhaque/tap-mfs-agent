@@ -14,7 +14,9 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 
 class TrnsCompanyTermsScreen extends StatefulWidget {
-  const TrnsCompanyTermsScreen({super.key});
+  TrnsCompanyTermsScreen({super.key});
+  // Read once at route creation: Get.parameters is global and gets overwritten by later navigation.
+  final int trnsType = int.parse(Get.parameters['trnsType']!);
 
   @override
   TrnsCompanyTermsScreenState createState() => TrnsCompanyTermsScreenState();
@@ -59,7 +61,7 @@ class TrnsCompanyTermsScreenState extends State<TrnsCompanyTermsScreen> {
         initState: (_) {
           Get.find<TrnsController>().resetValues();
           Get.find<TrnsController>().isLoading = false;
-          if (int.parse(Get.parameters['trnsType']!) ==
+          if (widget.trnsType ==
               TrnsType.NIDFees.index) {
             Get.find<TrnsController>().isLoading = true;
             Get.find<TrnsController>().fetchNidServices();
@@ -69,7 +71,7 @@ class TrnsCompanyTermsScreenState extends State<TrnsCompanyTermsScreen> {
           return Scaffold(
             appBar: CustomAppBar(
               title: getTrnsAppBarTitle(
-                transactionType: int.parse(Get.parameters['trnsType']!),
+                transactionType: widget.trnsType,
               ),
             ),
             body: controller.isLoading
@@ -144,7 +146,7 @@ class TrnsCompanyTermsScreenState extends State<TrnsCompanyTermsScreen> {
                               ? () {
                                   Get.toNamed(
                                     RouteHelper.getTrnsInfoInputScreen(
-                                      int.parse(Get.parameters['trnsType']!),
+                                      widget.trnsType,
                                     ),
                                   );
                                 }

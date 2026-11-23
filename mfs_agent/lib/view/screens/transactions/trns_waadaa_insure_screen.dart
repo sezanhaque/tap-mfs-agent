@@ -12,7 +12,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 class TrnsWaadaaInsureScreen extends StatelessWidget {
-  const TrnsWaadaaInsureScreen({super.key});
+  TrnsWaadaaInsureScreen({super.key});
+  // Read once at route creation: Get.parameters is global and gets overwritten by later navigation.
+  final int trnsType = int.parse(Get.parameters['trnsType']!);
 
   Widget TypeCell(String imagePath, String text) {
     return Container(
@@ -52,7 +54,7 @@ class TrnsWaadaaInsureScreen extends StatelessWidget {
           return Scaffold(
             appBar: CustomAppBar(
               title: getTrnsAppBarTitle(
-                transactionType: int.parse(Get.parameters['trnsType']!),
+                transactionType: trnsType,
                 overWriteTitle: controller.companyAppBarTitle(),
               ),
             ),
@@ -76,7 +78,7 @@ class TrnsWaadaaInsureScreen extends StatelessWidget {
                             ),
                             onTap: () => Get.toNamed(
                               RouteHelper.getWaadaaInsureWebViewScreen(
-                                int.parse(Get.parameters['trnsType']!),
+                                trnsType,
                                 AppConstants
                                     .WADA_INSURANCE["HEALTH_AND_LIFE_URL"],
                               ),
@@ -91,7 +93,7 @@ class TrnsWaadaaInsureScreen extends StatelessWidget {
                             ),
                             onTap: () => Get.toNamed(
                               RouteHelper.getWaadaaInsureWebViewScreen(
-                                int.parse(Get.parameters['trnsType']!),
+                                trnsType,
                                 AppConstants.WADA_INSURANCE["POLICY_CLAIM_URL"],
                               ),
                             ),
@@ -105,7 +107,7 @@ class TrnsWaadaaInsureScreen extends StatelessWidget {
                             ),
                             onTap: () => Get.toNamed(
                               RouteHelper.getWaadaaInsureWebViewScreen(
-                                int.parse(Get.parameters['trnsType']!),
+                                trnsType,
                                 AppConstants.WADA_INSURANCE["TRACK_CLAIM"],
                               ),
                             ),
