@@ -4,9 +4,12 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:agentapp/controller/statement_controller.dart';
-import 'package:agentapp/data/repository/receipt_details_repo.dart';
+import 'package:agentapp/data/api/encrypted_query_payload.dart';
 import 'package:agentapp/data/repository/statement_repo.dart';
 import 'package:agentapp/src/core/receipt/data/models/receipt_details_response_data_model.dart';
+import 'package:agentapp/src/core/receipt/data/receipt_repository_impl.dart';
+import 'package:agentapp/src/core/receipt/data/sources/receipt_details_api_service.dart';
+import 'package:agentapp/src/core/receipt/domain/receipt_repository.dart';
 import 'package:agentapp/models/statement_model.dart';
 import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:agentapp/view/screens/home/statement_screen.dart';
@@ -23,7 +26,7 @@ import 'package:mocktail/mocktail.dart';
 import '../../../support/fake_printer_transport.dart';
 import '../../../support/memory_printer_prefs.dart';
 
-class _ReceiptRepo extends Mock implements ReceiptDetailsRepo {}
+class _ReceiptService extends Mock implements ReceiptDetailsApiService {}
 
 class _StatementRepo extends Mock implements StatementRepo {}
 
@@ -60,7 +63,7 @@ Future<void> _pumpApp(WidgetTester tester) async {
   );
 }
 
-/// Lets the fake repo answer and the dialogs animate in.
+/// Lets the fake service answer and the dialogs animate in.
 Future<void> _settle(WidgetTester tester) async {
   for (var i = 0; i < 10; i++) {
     await tester.pump(const Duration(milliseconds: 100));
@@ -68,23 +71,32 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 void main() {
-  late _ReceiptRepo repo;
+  late _ReceiptService service;
   late StatementController controller;
 
+  setUpAll(() => registerFallbackValue(<String, dynamic>{}));
+
   setUp(() {
-    repo = _ReceiptRepo();
-    Get.put<ReceiptDetailsRepo>(repo);
+    service = _ReceiptService();
+    Get.put<ReceiptRepository>(ReceiptRepositoryImpl(service));
     controller = StatementController(statementRepo: _StatementRepo());
   });
 
   tearDown(Get.reset);
 
-  void answer(Future<ReceiptDetailsResponseDataModel> Function() body) => when(
-    () => repo.getReceiptData(
-      transactionId: any(named: 'transactionId'),
-      transactionType: any(named: 'transactionType'),
-    ),
-  ).thenAnswer((_) => body());
+  void answer(Future<ReceiptDetailsResponseDataModel> Function() body) =>
+      when(() => service.getReceiptData(any())).thenAnswer((_) => body());
+
+  /// Exactly one request reached the service, carrying this id and type.
+  void verifyOneRequest(String id, String type) {
+    final extras =
+        verify(() => service.getReceiptData(captureAny())).captured.single
+            as Map<String, dynamic>;
+    expect((extras[kEncryptedQueryExtra] as EncryptedQueryPayload).toJson(), {
+      'transactionId': id,
+      'transactionType': type,
+    });
+  }
 
   group('U1 downloadManualStatement', () {
     testWidgets('opens the receipt dialog with the fixture', (tester) async {
@@ -94,12 +106,7 @@ void main() {
       controller.downloadManualStatement('DPDCPR', 'DPDCR197E79O656');
       await _settle(tester);
 
-      verify(
-        () => repo.getReceiptData(
-          transactionId: 'DPDCR197E79O656',
-          transactionType: 'DPDCPR',
-        ),
-      ).called(1);
+      verifyOneRequest('DPDCR197E79O656', 'DPDCPR');
       expect(find.byType(AppReceiptDialog), findsOneWidget);
       expect(find.text('Money Receipt'), findsOneWidget);
       expect(find.text('DPDC Prepaid'), findsOneWidget);
@@ -196,12 +203,7 @@ void main() {
       pending.complete(ReceiptDetailsResponseDataModel.fromJson(_fixture()));
       await _settle(tester);
 
-      verify(
-        () => repo.getReceiptData(
-          transactionId: any(named: 'transactionId'),
-          transactionType: any(named: 'transactionType'),
-        ),
-      ).called(1);
+      verifyOneRequest('X1', 'DPDCPR');
       expect(find.byType(AppReceiptDialog), findsOneWidget);
     });
   });
@@ -237,12 +239,7 @@ void main() {
       await tester.tap(find.text('DOWNLOAD RECEIPT'));
       await _settle(tester);
 
-      verify(
-        () => repo.getReceiptData(
-          transactionId: 'DPDCR197E79O656',
-          transactionType: 'DPDCPR',
-        ),
-      ).called(1);
+      verifyOneRequest('DPDCR197E79O656', 'DPDCPR');
       expect(find.byType(AppReceiptDialog), findsOneWidget);
       expect(find.text('Money Receipt'), findsOneWidget);
     });
@@ -264,16 +261,11 @@ void main() {
     });
   });
 
-  testWidgets('an empty transaction id never calls the repo', (tester) async {
+  testWidgets('an empty transaction id never calls the service', (tester) async {
     await _pumpApp(tester);
     controller.downloadManualStatement('DPDCPR', '');
     await _settle(tester);
-    verifyNever(
-      () => repo.getReceiptData(
-        transactionId: any(named: 'transactionId'),
-        transactionType: any(named: 'transactionType'),
-      ),
-    );
+    verifyNever(() => service.getReceiptData(any()));
     expect(find.byType(AppReceiptDialog), findsNothing);
   });
 

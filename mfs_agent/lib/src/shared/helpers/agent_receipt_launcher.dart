@@ -1,11 +1,9 @@
 import 'package:agentapp/services/telemetry.dart';
-import 'package:agentapp/data/repository/receipt_details_repo.dart';
-import 'package:agentapp/helper/app_utlis.dart';
+import 'package:agentapp/data/api/api_result.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/services/receipt_service.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/view/commonComponents/custom_dialog.dart';
-import 'package:dio/dio.dart' show DioException;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -13,7 +11,7 @@ import 'package:agentapp/receipt_kit/printer/printer.dart';
 import 'package:agentapp/receipt_kit/receipt/receipt.dart';
 import 'package:agentapp/receipt_kit/receipt_printing/receipt_printing.dart';
 import 'agent_receipt_defaults.dart';
-import 'package:agentapp/src/core/receipt/data/receipt_mapper.dart';
+import 'package:agentapp/src/core/receipt/domain/receipt_repository.dart';
 import 'agent_receipt_ports.dart';
 
 bool _loading = false;
@@ -32,39 +30,27 @@ Future<void> showAgentReceipt({
     return;
   }
   _loading = true;
-  ReceiptData? data;
-  String? error;
+  final ApiResult<ReceiptData> result;
   showProcessingDialog();
   try {
-    final model = await Get.find<ReceiptDetailsRepo>().getReceiptData(
-      transactionId: transactionId,
-      transactionType: transactionType,
-    );
-    if (isReceiptErrorResponse(model)) {
-      error = model.responseMessage ?? 'data_not_found'.tr;
-    } else {
-      data = toReceiptData(model);
-      if (data.sections.isEmpty) error = 'data_not_found'.tr;
-    }
-  } on DioException catch (e) {
-    // Non-2xx arrives as an exception; surface the server message.
-    final dynamic body = e.response?.data;
-    error = getResponseMessage(
-      Response<dynamic>(
-        statusCode: e.response?.statusCode,
-        body: body is Map ? body : null,
-        statusText: e.response?.statusMessage,
+    result = await Get.find<ReceiptRepository>().load(
+      ReceiptRequest(
+        transactionId: transactionId,
+        transactionType: transactionType,
       ),
     );
-  } catch (_) {
-    error = 'something_went_wrong'.tr;
   } finally {
     Get.back(); // the processing dialog
     _loading = false;
   }
 
-  if (error != null) return _showError(error);
-  final receipt = data!;
+  final ReceiptData receipt;
+  switch (result) {
+    case ApiFailure(:final message):
+      return _showError(message);
+    case ApiSuccess(:final data):
+      receipt = data;
+  }
   final context = Get.context;
   if (context == null || !context.mounted) return;
   await showAppReceiptDialog(

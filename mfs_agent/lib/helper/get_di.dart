@@ -48,7 +48,8 @@ import 'package:agentapp/data/api/services/customer_onboarding_api_service.dart'
 import 'package:agentapp/src/core/receipt/data/sources/receipt_details_api_service.dart';
 import 'package:agentapp/data/api/services/sign_in_api_service.dart';
 import 'package:agentapp/data/api/services/trns_api_service.dart';
-import 'package:agentapp/data/repository/receipt_details_repo.dart';
+import 'package:agentapp/src/core/receipt/data/receipt_repository_impl.dart';
+import 'package:agentapp/src/core/receipt/domain/receipt_repository.dart';
 import 'package:agentapp/src/shared/helpers/agent_kit_logger.dart';
 import 'package:agentapp/src/shared/helpers/agent_printer_prefs.dart';
 import 'package:agentapp/src/shared/helpers/agent_receipt_defaults.dart';
@@ -163,12 +164,8 @@ Future<Map<String, Map<String, String>>> init() async {
   );
   // Global: the receipt dialog opens from
   // the statement and utility bill screens without a route.
-  Get.lazyPut(
-    () => ReceiptDetailsRepo(
-      apiClient: Get.find<ApiClient>(),
-      receiptDetailsApiService: Get.find<ReceiptDetailsApiService>(),
-      sharedPreferences: Get.find<SharedPreferences>(),
-    ),
+  Get.lazyPut<ReceiptRepository>(
+    () => ReceiptRepositoryImpl(Get.find<ReceiptDetailsApiService>()),
     fenix: true,
   );
   Get.lazyPut(
