@@ -104,19 +104,21 @@ class ReceiptDialogCubit extends Cubit<ReceiptDialogState> {
   ) async {
     if (state.isBusy) return;
     emit(state.copyWith(busy: () => action));
+    final failed = action == ReceiptAction.save
+        ? _strings.saveFailed
+        : _strings.shareFailed;
     try {
-      final png = await _png();
+      // A thrown capture is a null capture.
+      final png = await _png().catchError((_) => null);
       if (isClosed) return;
       if (png == null) {
-        _ports.showMessage(
-          action == ReceiptAction.save
-              ? _strings.saveFailed
-              : _strings.shareFailed,
-          kind: ReceiptMessageKind.failure,
-        );
+        _ports.showMessage(failed, kind: ReceiptMessageKind.failure);
         return;
       }
       await body(png);
+    } catch (_) {
+      if (isClosed) return;
+      _ports.showMessage(failed, kind: ReceiptMessageKind.failure);
     } finally {
       if (!isClosed) emit(state.copyWith(busy: () => null));
     }
@@ -125,8 +127,9 @@ class ReceiptDialogCubit extends Cubit<ReceiptDialogState> {
   Future<Uint8List?> _png() {
     final cached = state.png;
     if (cached != null) return Future.value(cached);
-    return _inFlight ??= _capture().then((png) {
-      _inFlight = null;
+    return _inFlight ??= _capture().whenComplete(() => _inFlight = null).then((
+      png,
+    ) {
       if (png != null && !isClosed) emit(state.copyWith(png: () => png));
       return png;
     });

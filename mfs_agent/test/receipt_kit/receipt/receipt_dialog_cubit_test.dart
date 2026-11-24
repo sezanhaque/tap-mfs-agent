@@ -35,21 +35,30 @@ class _Recorder {
   ReceiptExportOutcome saveOutcome = ReceiptExportOutcome.success;
   ReceiptExportOutcome shareOutcome = ReceiptExportOutcome.success;
   Uint8List? captured;
+  Object? captureError;
+  Object? portError;
 
   _Recorder() : captured = _png;
 
   Future<Uint8List?> capture() {
     captures++;
+    final error = captureError;
+    if (error != null) {
+      captureError = null;
+      return Future.error(error);
+    }
     final gate = captureGate;
     return gate == null ? Future.value(captured) : gate.future;
   }
 
   ReceiptPorts get ports => ReceiptPorts(
     saveImage: (png, {required fileName}) async {
+      if (portError != null) throw portError!;
       saves.add((png, fileName));
       return saveOutcome;
     },
     shareImage: (png, {required fileName, text, origin}) async {
+      if (portError != null) throw portError!;
       shares.add((png, fileName, text, origin));
       return shareOutcome;
     },
@@ -144,6 +153,47 @@ void main() {
       expect(r.saves, isEmpty);
       expect(r.messages, [('saveFailed', ReceiptMessageKind.failure, null)]);
       expect(cubit.state.isBusy, isFalse);
+      await cubit.close();
+    },
+  );
+
+  test(
+    'a thrown capture reports failure and the next save recaptures',
+    () async {
+      final r = _Recorder()..captureError = StateError('boom');
+      final cubit = r.cubit();
+
+      await cubit.save();
+
+      expect(r.messages, [('saveFailed', ReceiptMessageKind.failure, null)]);
+      expect(cubit.state.busy, isNull);
+
+      await cubit.save();
+
+      expect(r.captures, 2);
+      expect(r.saves.length, 1);
+      expect(r.messages.last, ('saved', ReceiptMessageKind.success, null));
+      await cubit.close();
+    },
+  );
+
+  test(
+    'a throwing save or share port reports failure and clears busy',
+    () async {
+      final r = _Recorder()..portError = StateError('boom');
+      final cubit = r.cubit();
+
+      await cubit.save();
+      expect(r.messages.last, ('saveFailed', ReceiptMessageKind.failure, null));
+      expect(cubit.state.busy, isNull);
+
+      await cubit.share();
+      expect(r.messages.last, (
+        'shareFailed',
+        ReceiptMessageKind.failure,
+        null,
+      ));
+      expect(cubit.state.busy, isNull);
       await cubit.close();
     },
   );
