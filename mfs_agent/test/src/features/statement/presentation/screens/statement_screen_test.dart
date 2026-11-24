@@ -95,6 +95,16 @@ void main() {
     expect(find.byType(MiniStatementTile), findsNWidgets(2));
   });
 
+  testWidgets('a long error keeps clear of the screen edges', (tester) async {
+    final message = 'Server busy ' * 20;
+    await pump(tester, [() async => ApiFailure(message: message)]);
+    await tester.pump();
+
+    final text = tester.getRect(find.textContaining('Server busy'));
+    expect(text.left, greaterThanOrEqualTo(16));
+    expect(text.right, lessThanOrEqualTo(400 - 16));
+  });
+
   testWidgets('a blank error message shows something_went_wrong', (
     tester,
   ) async {

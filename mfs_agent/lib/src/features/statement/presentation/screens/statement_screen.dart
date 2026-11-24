@@ -1,6 +1,7 @@
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/receipt_kit/receipt/receipt.dart';
 import 'package:agentapp/receipt_kit/ui/kit_error_state.dart';
+import 'package:agentapp/receipt_kit/ui/kit_tokens.dart';
 import 'package:agentapp/src/features/statement/domain/repositories/statement_repository.dart';
 import 'package:agentapp/src/features/statement/presentation/bloc/statement_bloc.dart';
 import 'package:agentapp/src/features/statement/presentation/bloc/statement_event.dart';
@@ -88,10 +89,13 @@ class _StatementBody extends StatelessWidget {
           final error = state.error;
           // No error and not loaded: a 406/409 another flow reports.
           if (error == null) return const SizedBox();
-          return KitErrorState(
-            message: error.isEmpty ? 'something_went_wrong'.tr : error,
-            retryLabel: 'try_again'.tr,
-            onRetry: request,
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: KitSpacing.md),
+            child: KitErrorState(
+              message: error.isEmpty ? 'something_went_wrong'.tr : error,
+              retryLabel: 'try_again'.tr,
+              onRetry: request,
+            ),
           );
         }
         if (state.items.isEmpty) {
