@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:agentapp/data/api/api_result.dart';
 import 'package:agentapp/receipt_kit/receipt/receipt.dart';
 import 'package:agentapp/receipt_kit/ui/kit_button.dart';
+import 'package:agentapp/receipt_kit/ui/kit_divider.dart';
 import 'package:agentapp/src/core/receipt/bloc/receipt_download_bloc.dart';
 import 'package:agentapp/src/core/receipt/domain/receipt_repository.dart';
 import 'package:agentapp/src/features/statement/domain/entities/statement_item.dart';
@@ -132,6 +133,29 @@ void main() {
     expect(find.text('- ৳ 100.00'), findsOneWidget);
     expect(find.text('01733333333'), findsOneWidget);
     expect(find.text('TX1'), findsOneWidget);
+  });
+
+  testWidgets('light lines part the header, the rows and the columns', (
+    tester,
+  ) async {
+    await openSheet(tester, statementItem());
+
+    // Under the header and between the three rows; none doubled.
+    final lines = tester.widgetList<Divider>(find.byType(Divider));
+    expect(lines, hasLength(3));
+    expect(find.byType(KitVerticalDivider), findsNWidgets(2));
+    for (final line in lines) {
+      expect((line.thickness, line.color), (0.3, Colors.black26));
+    }
+    for (final line in tester.widgetList<VerticalDivider>(
+      find.byType(VerticalDivider),
+    )) {
+      expect((line.thickness, line.color), (0.3, Colors.black26));
+    }
+    expect(
+      tester.getSize(find.byType(KitVerticalDivider).first).height,
+      greaterThan(20),
+    );
   });
 
   testWidgets('a blank type shows a dash as the title', (tester) async {

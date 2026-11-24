@@ -1,4 +1,5 @@
 import 'package:agentapp/receipt_kit/ui/kit_button.dart';
+import 'package:agentapp/receipt_kit/ui/kit_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -97,5 +98,36 @@ void main() {
     final shape = tester.widget<Material>(material).shape;
     expect(shape, isA<RoundedRectangleBorder>());
     expect((shape! as RoundedRectangleBorder).borderRadius, BorderRadius.zero);
+  });
+
+  group('outline', () {
+    Material material(WidgetTester tester) => tester.widget<Material>(
+      find.descendant(
+        of: find.byType(OutlinedButton),
+        matching: find.byType(Material),
+      ),
+    );
+
+    testWidgets('has a primary border, primary text and 8 px corners', (
+      tester,
+    ) async {
+      await _pump(tester, KitButton.outline(text: 'Share', onPressed: () {}));
+
+      final shape = material(tester).shape! as RoundedRectangleBorder;
+      expect(shape.side.color, KitColors.primary);
+      expect(shape.borderRadius, BorderRadius.circular(8));
+      expect(material(tester).textStyle?.color, KitColors.primary);
+    });
+
+    testWidgets('turns grey when disabled', (tester) async {
+      await _pump(
+        tester,
+        KitButton.outline(text: 'Share', isDisabled: true, onPressed: () {}),
+      );
+
+      final shape = material(tester).shape! as RoundedRectangleBorder;
+      expect(shape.side.color, KitColors.outlineVariant);
+      expect(material(tester).textStyle?.color, KitColors.suvaGray);
+    });
   });
 }

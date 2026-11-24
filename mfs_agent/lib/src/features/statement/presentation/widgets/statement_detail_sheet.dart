@@ -1,6 +1,7 @@
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/receipt_kit/receipt/receipt.dart';
 import 'package:agentapp/receipt_kit/ui/kit_button.dart';
+import 'package:agentapp/receipt_kit/ui/kit_divider.dart';
 import 'package:agentapp/receipt_kit/ui/kit_sheet_scaffold.dart';
 import 'package:agentapp/receipt_kit/ui/kit_tokens.dart';
 import 'package:agentapp/src/features/statement/domain/entities/statement_item.dart';
@@ -71,7 +72,9 @@ class StatementDetailSheet extends StatelessWidget {
               child: Column(
                 children: [
                   _Pair(name, time),
+                  const KitDivider(thickness: 0.3),
                   _Pair(amount, number),
+                  const KitDivider(thickness: 0.3),
                   _TxIdCell(row: txId, copyable: item.txCode.trim().isNotEmpty),
                 ],
               ),
@@ -106,17 +109,16 @@ class _Pair extends StatelessWidget {
   final ReceiptRow right;
 
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      const Divider(height: 1),
-      Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(child: _Cell(left)),
-          Expanded(child: _Cell(right)),
-        ],
-      ),
-    ],
+  Widget build(BuildContext context) => IntrinsicHeight(
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(child: _Cell(left)),
+        const KitVerticalDivider(thickness: 0.3),
+        const SizedBox(width: KitSpacing.ms),
+        Expanded(child: _Cell(right)),
+      ],
+    ),
   );
 }
 
@@ -127,7 +129,12 @@ class _Cell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: KitSpacing.sm),
+    padding: const EdgeInsets.fromLTRB(
+      0,
+      KitSpacing.ms,
+      KitSpacing.sm,
+      KitSpacing.ms,
+    ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -166,20 +173,15 @@ class _TxIdCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cell = Column(
+    final cell = Row(
       children: [
-        const Divider(height: 1),
-        Row(
-          children: [
-            Expanded(child: _Cell(row)),
-            if (copyable)
-              const Icon(
-                Icons.copy_rounded,
-                size: KitIconSizes.xs,
-                color: PrimaryColor,
-              ),
-          ],
-        ),
+        Expanded(child: _Cell(row)),
+        if (copyable)
+          const Icon(
+            Icons.copy_rounded,
+            size: KitIconSizes.xs,
+            color: PrimaryColor,
+          ),
       ],
     );
     if (!copyable) return cell;

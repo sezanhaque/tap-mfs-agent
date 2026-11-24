@@ -25,6 +25,9 @@ abstract final class KitSpacing {
 abstract final class KitBorders {
   KitBorders._();
 
+  /// Merchant `CustomButton`'s corners (8).
+  static const BorderRadius button = BorderRadius.all(Radius.circular(8));
+
   /// Merchant `AppBorders.card` (12).
   static const BorderRadius card = BorderRadius.all(Radius.circular(12));
 

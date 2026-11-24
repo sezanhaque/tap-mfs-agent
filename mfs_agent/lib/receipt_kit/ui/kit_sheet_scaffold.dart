@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'kit_divider.dart';
 import 'kit_tokens.dart';
 
 /// The chrome every titled bottom sheet shares: title, an optional close
@@ -59,7 +60,7 @@ class KitSheetScaffold extends StatelessWidget {
             else
               titleText,
             KitSpacing.spaceVerticalVerySmall,
-            const Divider(),
+            const KitDivider(height: 16, thickness: 0.3),
             KitSpacing.spaceVerticalVerySmall,
             Flexible(
               child: Material(

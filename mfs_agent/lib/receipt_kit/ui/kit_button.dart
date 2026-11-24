@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'kit_tokens.dart';
+
 /// Merchant `ButtonSize.small()`, plus [compact]: drawn as small as its
 /// content (the dialog's Close), still a 48 dp tap target; and [block]: fills
 /// its parent with square corners, so a pressed cell between dividers
@@ -85,10 +87,32 @@ class KitButton extends StatelessWidget {
       },
       shape: block
           ? const WidgetStatePropertyAll(RoundedRectangleBorder())
+          : _outlined
+          ? const WidgetStatePropertyAll(
+              RoundedRectangleBorder(borderRadius: KitBorders.button),
+            )
+          : null,
+      // Set here: Agent's theme would draw the outline black.
+      side: _outlined
+          ? WidgetStateProperty.resolveWith(
+              (states) => BorderSide(
+                color: states.contains(WidgetState.disabled)
+                    ? KitColors.outlineVariant
+                    : color ?? KitColors.primary,
+              ),
+            )
           : null,
       // Keeps the hit area at 48 dp even when compact draws smaller.
       tapTargetSize: MaterialTapTargetSize.padded,
-      foregroundColor: color == null ? null : WidgetStatePropertyAll(color),
+      foregroundColor: _outlined
+          ? WidgetStateProperty.resolveWith(
+              (states) => states.contains(WidgetState.disabled)
+                  ? KitColors.suvaGray
+                  : color ?? KitColors.primary,
+            )
+          : color == null
+          ? null
+          : WidgetStatePropertyAll(color),
     );
     final child = Row(
       mainAxisSize: MainAxisSize.min,
@@ -104,7 +128,14 @@ class KitButton extends StatelessWidget {
             child: CircularProgressIndicator(strokeWidth: 2),
           )
         else
-          Flexible(child: Text(text)),
+          Flexible(
+            child: Text(
+              text,
+              style: _outlined
+                  ? const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)
+                  : null,
+            ),
+          ),
         if (suffixIcon != null && !isLoading) ...[
           const SizedBox(width: 6),
           suffixIcon!,
