@@ -1,7 +1,6 @@
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/src/features/statement/domain/entities/statement_item.dart';
-import 'package:agentapp/src/features/statement/domain/statement_detail_mapper.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 import 'package:agentapp/util/money_format.dart';
@@ -24,6 +23,20 @@ class MiniStatementTile extends StatelessWidget {
     return parsed == null ? text : DateFormat('dd/MM/yyyy').format(parsed);
   }
 
+  /// As the old tile showed it: a debit is the receiver and its number; any
+  /// other row is the sender, or just its number when the name is missing.
+  /// Numbers are shown as received.
+  static String _party(StatementItem item) {
+    String bracketed(String number) =>
+        number.trim().isEmpty ? '' : ' ($number)';
+    if (item.isDebit) {
+      return item.receiverName + bracketed(item.receiverNumber);
+    }
+    return item.senderName.trim().isNotEmpty
+        ? item.senderName
+        : bracketed(item.senderNumber);
+  }
+
   @override
   Widget build(BuildContext context) {
     final parsed = DateTime.tryParse(item.transactionDate.trim());
@@ -33,11 +46,6 @@ class MiniStatementTile extends StatelessWidget {
         parsed.year == now.year &&
         parsed.month == now.month &&
         parsed.day == now.day;
-    final name = item.counterpartyName.trim();
-    final number = displayMsisdn(item.counterpartyNumber);
-    final party = number.isEmpty || name.isEmpty
-        ? '$name$number'
-        : '$name ($number)';
     final credit = item.isCredit;
     const small = TextStyle(
       fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL + 1,
@@ -59,73 +67,80 @@ class MiniStatementTile extends StatelessWidget {
         decoration: const BoxDecoration(
           border: Border(bottom: BorderSide(color: RadiusColor)),
         ),
-        child: Row(
-          children: [
-            Container(
-              height: 40,
-              width: 40,
-              decoration: BoxDecoration(
-                color: credit ? Green100 : GridColor4,
-                borderRadius: BorderRadius.circular(100),
-              ),
-              child: Center(
-                child: SvgPicture.asset(
-                  credit
-                      ? ImageConstants.ARROW_RIGHT_GREEN
-                      : ImageConstants.ARROW_LEFT_RED,
-                  fit: BoxFit.contain,
+        child: LayoutBuilder(
+          builder: (context, constraints) => Row(
+            children: [
+              Container(
+                height: 40,
+                width: 40,
+                decoration: BoxDecoration(
+                  color: credit ? Green100 : GridColor4,
+                  borderRadius: BorderRadius.circular(100),
+                ),
+                child: Center(
+                  child: SvgPicture.asset(
+                    credit
+                        ? ImageConstants.ARROW_RIGHT_GREEN
+                        : ImageConstants.ARROW_LEFT_RED,
+                    fit: BoxFit.contain,
+                  ),
                 ),
               ),
-            ),
-            SpaceHorizontalSmall(),
-            SpaceHorizontalSmall(),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    item.transactionType,
-                    style: const TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_SMALL,
-                    ),
-                  ),
-                  Text(party, style: small),
-                  Text('Txn No: ${item.txCode}', style: small),
-                ],
-              ),
-            ),
-            // Flexible: at large text sizes the amount wraps instead of
-            // pushing the row past the screen.
-            Flexible(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    formatMoney(item.amount),
-                    style: TextStyle(
-                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                      color: credit ? PrimaryColor : ErrorColor,
-                    ),
-                  ),
-                  Text(
-                    isToday ? 'today'.tr : formattedDate(item.transactionDate),
-                    style: small.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                    ),
-                    textAlign: TextAlign.end,
-                  ),
-                  if (parsed != null)
+              SpaceHorizontalSmall(),
+              SpaceHorizontalSmall(),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(
-                      DateFormat.jm().format(parsed),
+                      item.transactionType,
+                      style: const TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                      ),
+                    ),
+                    Text(_party(item), style: small),
+                    Text('Txn No: ${item.txCode}', style: small),
+                  ],
+                ),
+              ),
+              // Its own width, flush right; the cap makes the amount wrap at
+              // large text sizes instead of squeezing the left column out.
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: constraints.maxWidth * 0.4,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      formatMoney(item.amount),
+                      style: TextStyle(
+                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                        color: credit ? PrimaryColor : ErrorColor,
+                      ),
+                    ),
+                    Text(
+                      isToday
+                          ? 'today'.tr
+                          : formattedDate(item.transactionDate),
                       style: small.copyWith(
                         fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
                       ),
                       textAlign: TextAlign.end,
                     ),
-                ],
+                    if (parsed != null)
+                      Text(
+                        DateFormat.jm().format(parsed),
+                        style: small.copyWith(
+                          fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                        ),
+                        textAlign: TextAlign.end,
+                      ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
