@@ -17,9 +17,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 
 /// The mini statement: a pull-to-refresh list whose rows open a detail sheet.
-/// Owns the statement bloc and the share bloc the sheets use.
+/// Owns the statement bloc and the share bloc the sheets use;
+/// [createShareBloc] is replaced in tests.
 class StatementScreen extends StatelessWidget {
-  const StatementScreen({super.key});
+  const StatementScreen({
+    super.key,
+    this.createShareBloc = agentGenericReceiptShareBloc,
+  });
+
+  final GenericReceiptShareBloc Function() createShareBloc;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +36,7 @@ class StatementScreen extends StatelessWidget {
               StatementBloc(Get.find<StatementRepository>())
                 ..add(const StatementRequested()),
         ),
-        BlocProvider(create: (_) => agentGenericReceiptShareBloc()),
+        BlocProvider(create: (_) => createShareBloc()),
       ],
       child: SafeArea(
         child: Scaffold(

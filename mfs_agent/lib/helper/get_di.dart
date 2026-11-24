@@ -12,7 +12,6 @@ import 'package:agentapp/controller/pin_change_controller.dart';
 import 'package:agentapp/controller/registration_controller.dart';
 import 'package:agentapp/controller/sign_in_controller.dart';
 import 'package:agentapp/controller/splash_controller.dart';
-import 'package:agentapp/controller/statement_controller.dart';
 import 'package:agentapp/controller/tap_limit_controller.dart';
 import 'package:agentapp/controller/theme_controller.dart';
 import 'package:agentapp/controller/trns_controller.dart';
@@ -29,7 +28,6 @@ import 'package:agentapp/data/repository/order_repo.dart';
 import 'package:agentapp/data/repository/registration_repo.dart';
 import 'package:agentapp/data/repository/sign_in_repo.dart';
 import 'package:agentapp/data/repository/splash_repo.dart';
-import 'package:agentapp/data/repository/statement_repo.dart';
 import 'package:agentapp/data/repository/trns_repo.dart';
 import 'package:agentapp/data/repository/user_status_repo.dart';
 import 'package:agentapp/data/repository/add_money_repo.dart';
@@ -51,6 +49,9 @@ import 'package:agentapp/data/api/services/trns_api_service.dart';
 import 'package:agentapp/src/core/receipt/bloc/receipt_download_bloc.dart';
 import 'package:agentapp/src/core/receipt/data/receipt_repository_impl.dart';
 import 'package:agentapp/src/core/receipt/domain/receipt_repository.dart';
+import 'package:agentapp/services/receipt_service.dart';
+import 'package:agentapp/src/features/statement/data/repositories/statement_repository_impl.dart';
+import 'package:agentapp/src/features/statement/domain/repositories/statement_repository.dart';
 import 'package:agentapp/src/shared/helpers/agent_kit_logger.dart';
 import 'package:agentapp/src/shared/helpers/agent_printer_prefs.dart';
 import 'package:agentapp/src/shared/helpers/agent_receipt_defaults.dart';
@@ -156,8 +157,12 @@ Future<Map<String, Map<String, String>>> init() async {
       trnsApiService: Get.find(),
     ),
   );
-  Get.lazyPut(
-    () => StatementRepo(sharedPreferences: Get.find(), apiClient: Get.find()),
+  Get.lazyPut<StatementRepository>(
+    () => StatementRepositoryImpl(
+      Get.find<ApiClient>(),
+      isListed: ReceiptService.isServiceValueImplemented,
+    ),
+    fenix: true,
   );
 
   Get.lazyPut(
@@ -195,7 +200,6 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(
     () => TrnsController(sharedPreferences: Get.find(), trnsRepo: Get.find()),
   );
-  Get.lazyPut(() => StatementController(statementRepo: Get.find()));
 
   Get.lazyPut(
     () => AddMoneyRepo(apiClient: Get.find(), sharedPreferences: Get.find()),

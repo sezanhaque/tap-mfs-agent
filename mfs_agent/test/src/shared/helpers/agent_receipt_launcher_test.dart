@@ -3,18 +3,18 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:agentapp/controller/statement_controller.dart';
 import 'package:agentapp/data/api/encrypted_query_payload.dart';
-import 'package:agentapp/data/repository/statement_repo.dart';
 import 'package:agentapp/data/api/api_result.dart';
 import 'package:agentapp/src/core/receipt/bloc/receipt_download_bloc.dart';
 import 'package:agentapp/src/core/receipt/data/models/receipt_details_response_data_model.dart';
 import 'package:agentapp/src/core/receipt/data/receipt_repository_impl.dart';
 import 'package:agentapp/src/core/receipt/data/sources/receipt_details_api_service.dart';
 import 'package:agentapp/src/core/receipt/domain/receipt_repository.dart';
-import 'package:agentapp/models/statement_model.dart';
 import 'package:agentapp/services/utility_bill_service.dart';
-import 'package:agentapp/view/screens/home/statement_screen.dart';
+import 'package:agentapp/src/features/statement/domain/entities/statement_item.dart';
+import 'package:agentapp/src/features/statement/domain/repositories/statement_repository.dart';
+import 'package:agentapp/src/features/statement/presentation/screens/statement_screen.dart';
+import 'package:agentapp/src/features/statement/presentation/widgets/mini_statement_tile.dart';
 import 'package:agentapp/src/shared/helpers/agent_receipt_defaults.dart';
 import 'package:agentapp/src/shared/helpers/agent_receipt_launcher.dart';
 import 'package:agentapp/src/shared/helpers/agent_receipt_listener.dart';
@@ -31,14 +31,15 @@ import '../../../support/memory_printer_prefs.dart';
 
 class _ReceiptService extends Mock implements ReceiptDetailsApiService {}
 
-class _StatementRepo extends Mock implements StatementRepo {}
-
 /// A statement list without the network call.
-class _ListedStatementController extends StatementController {
-  _ListedStatementController() : super(statementRepo: _StatementRepo());
+class _Statement implements StatementRepository {
+  _Statement(this._items);
+
+  final List<StatementItem> _items;
 
   @override
-  Future<void> getStatement() async {}
+  Future<ApiResult<List<StatementItem>>> getMiniStatement() async =>
+      ApiSuccess(_items);
 }
 
 Map<String, String> _en() => (jsonDecode(
@@ -94,14 +95,12 @@ Future<void> _settle(WidgetTester tester) async {
 
 void main() {
   late _ReceiptService service;
-  late StatementController controller;
 
   setUpAll(() => registerFallbackValue(<String, dynamic>{}));
 
   setUp(() {
     service = _ReceiptService();
     Get.put<ReceiptRepository>(ReceiptRepositoryImpl(service));
-    controller = StatementController(statementRepo: _StatementRepo());
   });
 
   tearDown(() {
@@ -127,12 +126,15 @@ void main() {
     });
   }
 
-  group('U1 downloadManualStatement', () {
+  group('U1 showAgentReceipt', () {
     testWidgets('opens the receipt dialog with the fixture', (tester) async {
       answer(() async => ReceiptDetailsResponseDataModel.fromJson(_fixture()));
       await _pumpApp(tester);
 
-      controller.downloadManualStatement('DPDCPR', 'DPDCR197E79O656');
+      showAgentReceipt(
+        transactionType: 'DPDCPR',
+        transactionId: 'DPDCR197E79O656',
+      );
       await _settle(tester);
 
       verifyOneRequest('DPDCR197E79O656', 'DPDCPR');
@@ -155,7 +157,7 @@ void main() {
       );
       await _pumpApp(tester);
 
-      controller.downloadManualStatement('DPDCPR', 'X1');
+      showAgentReceipt(transactionType: 'DPDCPR', transactionId: 'X1');
       await _settle(tester);
 
       expect(find.byType(AppReceiptDialog), findsNothing);
@@ -182,7 +184,7 @@ void main() {
       );
       await _pumpApp(tester);
 
-      controller.downloadManualStatement('DPDCPR', 'X1');
+      showAgentReceipt(transactionType: 'DPDCPR', transactionId: 'X1');
       await _settle(tester);
 
       expect(find.byType(AppReceiptDialog), findsNothing);
@@ -195,7 +197,7 @@ void main() {
       answer(() async => throw StateError('boom'));
       await _pumpApp(tester);
 
-      controller.downloadManualStatement('DPDCPR', 'X1');
+      showAgentReceipt(transactionType: 'DPDCPR', transactionId: 'X1');
       await _settle(tester);
 
       expect(find.byType(AppReceiptDialog), findsNothing);
@@ -212,7 +214,7 @@ void main() {
       );
       await _pumpApp(tester);
 
-      controller.downloadManualStatement('DPDCPR', 'X1');
+      showAgentReceipt(transactionType: 'DPDCPR', transactionId: 'X1');
       await _settle(tester);
 
       expect(find.byType(AppReceiptDialog), findsNothing);
@@ -224,8 +226,8 @@ void main() {
       answer(() => pending.future);
       await _pumpApp(tester);
 
-      controller.downloadManualStatement('DPDCPR', 'X1');
-      controller.downloadManualStatement('DPDCPR', 'X1');
+      showAgentReceipt(transactionType: 'DPDCPR', transactionId: 'X1');
+      showAgentReceipt(transactionType: 'DPDCPR', transactionId: 'X1');
       await tester.pump();
       pending.complete(ReceiptDetailsResponseDataModel.fromJson(_fixture()));
       await _settle(tester);
@@ -240,7 +242,7 @@ void main() {
       answer(() async => ReceiptDetailsResponseDataModel.fromJson(_fixture()));
       await _pumpApp(tester);
 
-      controller.downloadManualStatement('NOT_A_SERVICE', 'X1');
+      showAgentReceipt(transactionType: 'NOT_A_SERVICE', transactionId: 'X1');
       await _settle(tester);
 
       verifyOneRequest('X1', 'NOT_A_SERVICE');
@@ -249,27 +251,31 @@ void main() {
 
   // Characterisation tests on already-wired call sites: green on first run.
   group('U1 other entry points', () {
-    testWidgets('the statement row button opens the receipt dialog', (
+    testWidgets('View Receipt on a statement row opens the receipt dialog', (
       tester,
     ) async {
       answer(() async => ReceiptDetailsResponseDataModel.fromJson(_fixture()));
-      Get.put<StatementController>(
-        _ListedStatementController()
-          ..statements = [
-            StatementModel(
-              transactionType: 'DPDCPR',
-              amount: 100,
-              transactionDate: '2025-01-02T10:00:00',
-              txCode: 'DPDCR197E79O656',
-              receiverName: 'Receiver',
-              actionType: 'DEBIT',
-            ),
-          ],
+      Get.put<StatementRepository>(
+        _Statement([
+          const StatementItem(
+            transactionType: 'DPDCPR',
+            amount: 100,
+            transactionDate: '2025-01-02T10:00:00',
+            txCode: 'DPDCR197E79O656',
+            receiverName: 'Receiver',
+            receiverNumber: '',
+            actionType: 'DEBIT',
+            isDownloadable: true,
+          ),
+        ]),
       );
-      await _pumpApp(tester, home: const StatementPage());
+      await _pumpApp(tester, home: const StatementScreen());
+      await tester.pump();
       await tester.pump();
 
-      await tester.tap(find.text('DOWNLOAD RECEIPT'));
+      await tester.tap(find.byType(MiniStatementTile));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('View Receipt'));
       await _settle(tester);
 
       verifyOneRequest('DPDCR197E79O656', 'DPDCPR');
@@ -298,7 +304,7 @@ void main() {
     tester,
   ) async {
     await _pumpApp(tester);
-    controller.downloadManualStatement('DPDCPR', '');
+    showAgentReceipt(transactionType: 'DPDCPR', transactionId: '');
     await _settle(tester);
     verifyNever(() => service.getReceiptData(any()));
     expect(find.byType(AppReceiptDialog), findsNothing);
@@ -335,7 +341,7 @@ void main() {
       await _pumpApp(tester);
       await openSheet(tester);
 
-      controller.downloadManualStatement('DPDCPR', 'X1');
+      showAgentReceipt(transactionType: 'DPDCPR', transactionId: 'X1');
       await _settle(tester);
 
       expect(find.byType(AppReceiptDialog), findsOneWidget);
@@ -349,7 +355,7 @@ void main() {
       await _pumpApp(tester);
       await openSheet(tester);
 
-      controller.downloadManualStatement('DPDCPR', 'X1');
+      showAgentReceipt(transactionType: 'DPDCPR', transactionId: 'X1');
       await _settle(tester);
       await tester.tap(find.text('Back'));
       await _settle(tester);

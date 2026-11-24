@@ -144,9 +144,6 @@ class AppConstants {
     GENERATE_OTP_URI,
     VALIDATE_OTP_URI,
 
-    // Receipt
-    GET_RECEIPT_CONFIG_DATA,
-
     // Registration
     CUSTOMER_PHOTO_UPLOAD_URI,
     CUSTOMER_REGISTRATION_URI,
@@ -368,7 +365,6 @@ class AppConstants {
   // API for Army Recruitment Fees: End
 
   static const String MINI_STATEMENT = "/mini_statement";
-  static const String GET_RECEIPT_CONFIG_DATA = "/receipt_get_config_data";
 
   // Fund Transfer
   static const String getBankList = "/bank/bank_list";

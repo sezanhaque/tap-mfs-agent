@@ -1,7 +1,5 @@
-import 'package:agentapp/controller/statement_controller.dart';
+import 'package:agentapp/src/features/statement/presentation/screens/statement_screen.dart';
 import 'package:agentapp/view/screens/home/home_screen.dart';
-import 'package:agentapp/view/screens/home/statement_screen.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -27,7 +25,7 @@ class DashboardScreenState extends State<DashboardScreen> {
 
     _pageController = PageController(initialPage: widget.pageIndex);
 
-    _screens = [HomeScreen(), StatementPage()];
+    _screens = [HomeScreen(), StatementScreen()];
   }
 
   @override
@@ -79,12 +77,6 @@ class DashboardScreenState extends State<DashboardScreen> {
   }
 
   void _setPage(int pageIndex) {
-    // Reset the statement page when debug mode is on
-    // this is for manual receipt download in debug mode
-    if (kDebugMode && pageIndex == 1) {
-      Get.find<StatementController>().resetThisPage();
-    }
-
     setState(() {
       _pageController!.jumpToPage(pageIndex);
       _pageIndex = pageIndex;
