@@ -1,17 +1,13 @@
-class BillDetailsModel {
-  final String? label;
-  final String? value;
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  BillDetailsModel({required this.label, required this.value});
+part 'bill_details_model.freezed.dart';
+part 'bill_details_model.g.dart';
 
-  factory BillDetailsModel.fromJson(Map<String, dynamic> json) {
-    return BillDetailsModel(label: json['label'], value: json['value']);
-  }
+@freezed
+sealed class BillDetailsModel with _$BillDetailsModel {
+  const factory BillDetailsModel({String? label, String? value}) =
+      _BillDetailsModel;
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['label'] = label;
-    data['value'] = value;
-    return data;
-  }
+  factory BillDetailsModel.fromJson(Map<String, dynamic> json) =>
+      _$BillDetailsModelFromJson(json);
 }

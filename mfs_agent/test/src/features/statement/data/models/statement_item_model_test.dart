@@ -52,6 +52,18 @@ void main() {
       expect(_parse(_row({'amount': null})).amount, 0);
       expect(_parse(_row({'amount': true})).amount, 0);
     });
+    test('a non-finite number or numeric string becomes 0', () {
+      for (final bad in <Object>[
+        'NaN',
+        'Infinity',
+        '-Infinity',
+        '1e999',
+        double.nan,
+        double.infinity,
+      ]) {
+        expect(_parse(_row({'amount': bad})).amount, 0, reason: '$bad');
+      }
+    });
   });
 
   group('msisdn fields', () {

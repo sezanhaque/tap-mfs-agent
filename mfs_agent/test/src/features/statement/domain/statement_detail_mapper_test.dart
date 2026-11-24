@@ -108,6 +108,13 @@ void main() {
       expect(_value(_details(_item()), 'Time'), '15 Mar 2024, 03:05 PM');
     });
 
+    test('a Z suffix is shown as written, not converted to local time', () {
+      expect(
+        _value(_details(_item(date: '2024-03-15T15:05:00Z')), 'Time'),
+        '15 Mar 2024, 03:05 PM',
+      );
+    });
+
     test('shows an unparseable date raw and a blank one as -', () {
       expect(_value(_details(_item(date: 'yesterday')), 'Time'), 'yesterday');
       expect(_value(_details(_item(date: '  ')), 'Time'), '-');
