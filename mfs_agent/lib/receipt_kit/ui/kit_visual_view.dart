@@ -74,14 +74,14 @@ class KitVisualView extends StatelessWidget {
   }
 }
 
-/// Decodes a network raster up front so a capture does not go without it. Reads
-/// the entry [KitVisualView] reads. Never throws: a failure is the view's to
-/// hide. Bundled and SVG visuals load synchronously enough to need nothing.
+/// Decodes a raster, bundled or network, up front so a capture does not go
+/// without it. Reads the entry [KitVisualView] reads. Never throws: a failure is
+/// the view's to hide. SVG visuals are not warmed.
 Future<void> precacheKitVisual(
   KitVisual visual, {
   required BuildContext context,
 }) async {
-  if (visual is! KitVisualNetwork || _isSvg(visual)) return;
+  if (_isSvg(visual)) return;
   await precacheImage(
     _provider(visual, MediaQuery.devicePixelRatioOf(context)),
     context,
