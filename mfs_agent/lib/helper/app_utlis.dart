@@ -17,7 +17,7 @@ import 'package:agentapp/services/image_service.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
-import 'package:agentapp/view/commonComponents/custom_dialog.dart';
+// import 'package:agentapp/view/commonComponents/custom_dialog.dart'; // For the disabled camera disclosure.
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -2736,58 +2736,64 @@ Future<DeviceInfo> getDeviceInfo() async {
   return deviceInfo;
 }
 
-/// Generate a disclosure pop-up
-void getCameraDisclosure({Function? onAccept, Function? onDecline}) {
-  Get.dialog(
-    PopScope(
-      onPopInvokedWithResult: (didPop, result) =>
-          () async {
-        if (didPop) {
-          return;
-        }
-      },
-      child: AppDialog(
-        isDismissible: false,
-        child: (Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              "TAP uses your device's camera for two purposes:",
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-            SpaceVerticalSmall(),
-            Text(
-              "1. Scanning QR codes:",
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-            Text(
-              "TAP uses the camera to scan QR codes for smooth operation. No images are stored or transmitted.",
-            ),
-            SpaceVerticalSmall(),
-            Text(
-              "2. NID verification:",
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-            Text(
-              "The camera captures NID or selfie images for user identity verification, ensuring security. Your privacy is protected, and images are not shared with any third parties.",
-            ),
-            SpaceVerticalSmall(),
-            Text(
-              "We do not collect, transmits, share images or use the camera for any other purposes. Please grant camera permission to proceed.",
-              // textAlign: TextAlign.left,
-              // style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-            MyCheckBox(
-              listTileCheckBox: false,
-              onAccept: onAccept,
-              onDecline: onDecline,
-            ),
-          ],
-        )),
-      ),
-    ),
-    barrierDismissible: false,
-  );
+/// The disclosure pop-up is disabled: asks for the permission directly.
+///
+/// To show it again, also restore the `Get.back()` the callers used to close it.
+Future<void> getCameraDisclosure({
+  Function? onAccept,
+  Function? onDecline,
+}) async {
+  await onAccept?.call();
+  // Get.dialog(
+  //   PopScope(
+  //     onPopInvokedWithResult: (didPop, result) =>
+  //         () async {
+  //       if (didPop) {
+  //         return;
+  //       }
+  //     },
+  //     child: AppDialog(
+  //       isDismissible: false,
+  //       child: (Column(
+  //         crossAxisAlignment: CrossAxisAlignment.start,
+  //         children: [
+  //           Text(
+  //             "TAP uses your device's camera for two purposes:",
+  //             style: const TextStyle(fontWeight: FontWeight.bold),
+  //           ),
+  //           SpaceVerticalSmall(),
+  //           Text(
+  //             "1. Scanning QR codes:",
+  //             style: const TextStyle(fontWeight: FontWeight.bold),
+  //           ),
+  //           Text(
+  //             "TAP uses the camera to scan QR codes for smooth operation. No images are stored or transmitted.",
+  //           ),
+  //           SpaceVerticalSmall(),
+  //           Text(
+  //             "2. NID verification:",
+  //             style: const TextStyle(fontWeight: FontWeight.bold),
+  //           ),
+  //           Text(
+  //             "The camera captures NID or selfie images for user identity verification, ensuring security. Your privacy is protected, and images are not shared with any third parties.",
+  //           ),
+  //           SpaceVerticalSmall(),
+  //           Text(
+  //             "We do not collect, transmits, share images or use the camera for any other purposes. Please grant camera permission to proceed.",
+  //             // textAlign: TextAlign.left,
+  //             // style: const TextStyle(fontWeight: FontWeight.bold),
+  //           ),
+  //           MyCheckBox(
+  //             listTileCheckBox: false,
+  //             onAccept: onAccept,
+  //             onDecline: onDecline,
+  //           ),
+  //         ],
+  //       )),
+  //     ),
+  //   ),
+  //   barrierDismissible: false,
+  // );
 }
 
 /// Launch URL

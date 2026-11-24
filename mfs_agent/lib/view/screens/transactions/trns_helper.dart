@@ -1,3 +1,4 @@
+import "package:agentapp/util/app_constants.dart";
 import "package:get/get_utils/src/extensions/internacionalization.dart";
 
 enum TrnsType {
@@ -33,6 +34,16 @@ String trnsTypeName(String? index) {
   return i != null && i >= 0 && i < TrnsType.values.length
       ? TrnsType.values[i].name
       : 'Unknown';
+}
+
+/// The response of a merchant QR link sets the payment recipient, so only our own server is trusted.
+bool isMerchantQrLink(String link) {
+  final Uri? uri = Uri.tryParse(link);
+  final Uri domain = Uri.parse(AppConstants.APP_DOMAIN);
+  return uri != null &&
+      uri.scheme == domain.scheme &&
+      uri.host == domain.host &&
+      uri.port == domain.port;
 }
 
 enum BillUserType { Self, Other }

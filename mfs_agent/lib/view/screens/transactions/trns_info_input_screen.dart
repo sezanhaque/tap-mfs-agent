@@ -373,9 +373,10 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
     scanQR() async {
       // Get.back();
 
-      await Get.to(QrReaderScreen())?.then((link) async {
+      await Get.to<String>(QrReaderScreen())?.then((link) async {
+        if (link == null) return; // Scanner closed without a scan.
         print("Link: $link");
-        if (link.contains(AppConstants.APP_DOMAIN)) {
+        if (isMerchantQrLink(link)) {
           await controller.fetchMerchant(link: link).then((isFetched) {
             if (isFetched) {
               Get.toNamed(
@@ -416,29 +417,29 @@ class TrnsPayInfoInputScreen extends StatelessWidget {
         scanQR();
       } else {
         /// Else Request Camera Permission
-        getCameraDisclosure(
+        await getCameraDisclosure(
           onAccept: () async {
             var status = await Permission.camera.request();
 
             if (status.isGranted) {
-              Get.back();
+              // Get.back(); // Closed the camera disclosure dialog.
               scanQR();
             } else if (status.isDenied) {
-              Get.back();
+              // Get.back(); // Closed the camera disclosure dialog.
               showSnackBar(
                 message: "camera_permission_denied".tr,
                 type: SnackbarType.Failed.index,
                 position: SnackPosition.TOP,
               );
             } else if (status.isPermanentlyDenied) {
-              Get.back();
+              // Get.back(); // Closed the camera disclosure dialog.
               showSnackBar(
                 message: "camera_permission_permanently_denied".tr,
                 type: SnackbarType.Failed.index,
                 position: SnackPosition.TOP,
               );
             } else {
-              Get.back();
+              // Get.back(); // Closed the camera disclosure dialog.
             }
           },
         );

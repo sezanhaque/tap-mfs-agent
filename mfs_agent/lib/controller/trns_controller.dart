@@ -270,61 +270,43 @@ class TrnsController extends GetxController implements GetxService {
 
     if ((trnsType == TrnsType.CashIn.index)) {
       transactionType = 'DP';
-    } else if ((trnsType ==
-        TrnsType.NIDFees.index)) {
+    } else if ((trnsType == TrnsType.NIDFees.index)) {
       transactionType = 'NID';
-    } else if ((trnsType ==
-        TrnsType.DPDCPrePaid.index)) {
+    } else if ((trnsType == TrnsType.DPDCPrePaid.index)) {
       transactionType = 'DPDCPR';
-    } else if ((trnsType ==
-        TrnsType.DESCOPrePaid.index)) {
+    } else if ((trnsType == TrnsType.DESCOPrePaid.index)) {
       transactionType = 'DESPR';
-    } else if ((trnsType ==
-        TrnsType.DESCOPostPaid.index)) {
+    } else if ((trnsType == TrnsType.DESCOPostPaid.index)) {
       transactionType = 'DESCO';
-    } else if ((trnsType ==
-        TrnsType.NESCOPrepaid.index)) {
+    } else if ((trnsType == TrnsType.NESCOPrepaid.index)) {
       transactionType = 'NESPR';
-    } else if ((trnsType ==
-        TrnsType.NESCOPostpaid.index)) {
+    } else if ((trnsType == TrnsType.NESCOPostpaid.index)) {
       transactionType = 'NESCO';
-    } else if ((trnsType ==
-        TrnsType.REBPrepaid.index)) {
+    } else if ((trnsType == TrnsType.REBPrepaid.index)) {
       transactionType = 'REBPR';
-    } else if ((trnsType ==
-        TrnsType.B2BREFUND.index)) {
+    } else if ((trnsType == TrnsType.B2BREFUND.index)) {
       transactionType = 'PAY';
-    } else if ((trnsType ==
-        TrnsType.Insurance.index)) {
+    } else if ((trnsType == TrnsType.Insurance.index)) {
       transactionType = selectedCompany?.code ?? '';
-    } else if ((trnsType ==
-        TrnsType.MerchantPayment.index)) {
+    } else if ((trnsType == TrnsType.MerchantPayment.index)) {
       transactionType = "MPAY";
-    } else if ((trnsType ==
-        TrnsType.WASADE.index)) {
+    } else if ((trnsType == TrnsType.WASADE.index)) {
       transactionType = "WASADE";
-    } else if ((trnsType ==
-        TrnsType.WASAKE.index)) {
+    } else if ((trnsType == TrnsType.WASAKE.index)) {
       transactionType = "WASAKE";
     }
     // Ek Pay
-    else if ((trnsType ==
-        TrnsType.BAKHRE.index)) {
+    else if ((trnsType == TrnsType.BAKHRE.index)) {
       transactionType = "BAKHRE";
-    } else if ((trnsType ==
-        TrnsType.WZPDCE.index)) {
+    } else if ((trnsType == TrnsType.WZPDCE.index)) {
       transactionType = "WZPDCE";
-    } else if ((trnsType ==
-        TrnsType.JALGE.index)) {
+    } else if ((trnsType == TrnsType.JALGE.index)) {
       transactionType = "JALGE";
-    } else if ((trnsType ==
-        TrnsType.KGDCL.index)) {
+    } else if ((trnsType == TrnsType.KGDCL.index)) {
       transactionType = "KGDCL";
-    } else if ((trnsType ==
-        TrnsType.PASGE.index)) {
+    } else if ((trnsType == TrnsType.PASGE.index)) {
       transactionType = "PASGE";
-    } else if ((trnsType ==
-        TrnsType.LNTXE.index)) {
+    } else if ((trnsType == TrnsType.LNTXE.index)) {
       transactionType = "LNTXE";
     }
     var actions = [trnsRepo.balanceCheck()];
@@ -684,23 +666,31 @@ class TrnsController extends GetxController implements GetxService {
       isLoading = true;
       update();
     }
-    final response = await http.get(Uri.parse(link));
-    MerchantModel merchant = MerchantModel();
     bool isFetched = false;
 
-    if (response.statusCode == 200) {
-      merchant = MerchantModel.fromJson(jsonDecode(response.body));
-      String phoneNumber = merchant.accountNumber.toString();
+    try {
+      final response = await http
+          .get(Uri.parse(link))
+          .timeout(const Duration(seconds: 30));
 
-      if (phoneNumber.startsWith('8')) {
-        phoneNumber = phoneNumber.substring(2);
+      if (response.statusCode == 200) {
+        final merchant = MerchantModel.fromJson(jsonDecode(response.body));
+        String phoneNumber = merchant.accountNumber!.toString();
+        final String merchantName = merchant.accountName!;
+
+        if (phoneNumber.startsWith('8')) {
+          phoneNumber = phoneNumber.substring(2);
+        }
+
+        recipientPhoneNumberController.text = phoneNumber;
+        merchantNameController.text = merchantName;
+        isFetched = true;
       }
+    } catch (_) {
+      // Not logged: the error text can carry the merchant link or response.
+    }
 
-      recipientPhoneNumberController.text = phoneNumber;
-      merchantNameController.text = merchant.accountName!;
-      isFetched = true;
-    } else {
-      isFetched = false;
+    if (!isFetched) {
       showMessageDialog(
         isError: true,
         isDismissible: true,

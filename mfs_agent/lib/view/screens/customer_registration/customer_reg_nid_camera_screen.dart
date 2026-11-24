@@ -72,7 +72,7 @@ class CustomerRegNidCameraScreenState
         onAccept: () async {
           await Permission.camera.request().then((PermissionStatus status) {
             if (status.isGranted) {
-              Get.back();
+              // Get.back(); // Closed the camera disclosure dialog.
               _controller = CameraController(
                 cameras![cameraIndex],
                 ResolutionPreset.veryHigh,

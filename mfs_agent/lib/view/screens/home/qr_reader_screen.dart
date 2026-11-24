@@ -114,7 +114,9 @@ class QrReaderScreen extends StatefulWidget {
 
 class _QrReaderScreenState extends State<QrReaderScreen> {
   final MobileScannerController controller = MobileScannerController();
-  BarcodeCapture? result;
+
+  /// False once this screen starts closing, so it never pops the route below.
+  bool get _isOpen => mounted && (ModalRoute.of(context)?.isCurrent ?? false);
 
   @override
   void reassemble() {
@@ -125,11 +127,11 @@ class _QrReaderScreenState extends State<QrReaderScreen> {
     controller.start();
   }
 
-  void _handlePermissionDenied() {
-    if (mounted) {
+  void _closeWithError(String message) {
+    if (_isOpen) {
       Get.back();
       showSnackBar(
-        message: "camera_permission_denied".tr,
+        message: message,
         type: SnackbarType.Failed.index,
         position: SnackPosition.TOP,
       );
@@ -171,24 +173,26 @@ class _QrReaderScreenState extends State<QrReaderScreen> {
               },
               errorBuilder: (context, error) {
                 log("Scanner error: $error");
-                _handlePermissionDenied();
-                return const Center(
+                final String message =
+                    error.errorCode == MobileScannerErrorCode.permissionDenied
+                    ? "camera_permission_denied".tr
+                    : "camera_unavailable".tr;
+                WidgetsBinding.instance.addPostFrameCallback(
+                  (_) => _closeWithError(message),
+                );
+                return Center(
                   child: Text(
-                    "Camera permission denied",
-                    style: TextStyle(color: Colors.red),
+                    message,
+                    style: const TextStyle(color: Colors.red),
                   ),
                 );
               },
               onDetect: (capture) {
-                setState(() {
-                  result = capture;
-                });
-                if (result != null && result!.barcodes.isNotEmpty) {
-                  final code = result!.barcodes.first.rawValue;
-                  if (code != null) {
-                    controller.stop();
-                    Get.back(result: code); // return scanned result
-                  }
+                if (!_isOpen || capture.barcodes.isEmpty) return;
+                final code = capture.barcodes.first.rawValue;
+                if (code != null) {
+                  controller.stop();
+                  Get.back(result: code); // return scanned result
                 }
               },
             ),
