@@ -208,7 +208,7 @@
   "transaction_number": "ট্রানজেকশন নাম্বার",
   "transaction_number_dpdc_postpaid": "ট্রানজেকশন আইডি",
   "transaction_id": "ট্রানজেকশন আইডি",
-  "transaction_id_copied": "Transaction ID copied.",
+  "transaction_id_copied": "ট্রানজেকশন আইডি কপি করা হয়েছে।",
   "policy_number": "Policy Number",
   "first_name_empty_error": "Please enter first name!",
   "last_name_empty_error": "Please enter last name!",
@@ -549,6 +549,10 @@
   "disagree": "এখনি নয়",
   "agree": "ঠিক আছে",
   "warning": "ওয়ার্নিং!",
+  "view_receipt": "রসিদ দেখুন",
+  "number": "নম্বর",
+  "no_statement_found": "কোনো স্টেটমেন্ট পাওয়া যায়নি",
+  "receipt_share_text": "%s রসিদ · TrxID %s · %s · %s",
 
   "version": "ভার্সন ২.০.২০, বিল্ড ২০"
 }

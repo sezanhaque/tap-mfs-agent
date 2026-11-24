@@ -545,6 +545,10 @@
   "disagree": "Disagree",
   "agree": "Agree",
   "warning": "Warning!",
+  "view_receipt": "View Receipt",
+  "number": "Number",
+  "no_statement_found": "No statement found",
+  "receipt_share_text": "%s receipt · TrxID %s · %s · %s",
 
   "version": "Version 2.0.20, Build 20"
 }
