@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:agentapp/src/features/statement/domain/entities/statement_item.dart';
+import 'package:agentapp/src/shared/helpers/agent_receipt_listener.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
@@ -25,6 +26,7 @@ Future<void> pumpStatementApp(
     GetMaterialApp(
       translationsKeys: {'en_US': _en()},
       locale: const Locale('en', 'US'),
+      navigatorObservers: [agentPageObserver],
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(context)
             .copyWith(textScaler: TextScaler.linear(textScale)),
@@ -43,7 +45,7 @@ StatementItem statementItem({
   double amount = 100,
   bool isDownloadable = false,
   String receiverName = 'Rahim',
-  String receiverNumber = '8801687407370',
+  String receiverNumber = '8801733333333',
   String senderName = 'Karim',
   String senderNumber = '8801711111111',
 }) => StatementItem(

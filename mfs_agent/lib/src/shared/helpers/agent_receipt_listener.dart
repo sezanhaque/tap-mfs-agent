@@ -12,35 +12,63 @@ import 'agent_receipt_defaults.dart';
 import 'agent_receipt_launcher.dart';
 import 'agent_receipt_ports.dart';
 
+/// Must be in the app's `navigatorObservers`.
+final agentPageObserver = AgentPageObserver();
+
+/// The page under any dialogs and sheets. GetX cannot tell: after a popup
+/// closes onto another one, [Get.currentRoute] can name a popup, and a
+/// redirect can land on a page of the same name.
+class AgentPageObserver extends NavigatorObserver {
+  final _pages = <Route<dynamic>>[];
+
+  Route<dynamic>? get current => _pages.where((r) => r.isActive).lastOrNull;
+
+  void _add(Route<dynamic>? route) {
+    _pages.removeWhere((r) => !r.isActive);
+    if (route is PageRoute) _pages.add(route);
+  }
+
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) =>
+      _add(route);
+
+  @override
+  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) =>
+      _add(newRoute);
+}
+
 /// Shows [ReceiptDownloadBloc]'s state: Agent's processing dialog while it
-/// loads, then the receipt dialog or the error dialog. It sits above the
-/// Navigator, so dialogs go through [Get.context].
+/// loads, then the receipt dialog or the error dialog. A result for a page
+/// that is gone (a session redirect) is dropped. It sits above the Navigator,
+/// so dialogs go through [Get.context].
 class AgentReceiptListener extends StatefulWidget {
-  const AgentReceiptListener({super.key, required this.child, this.bloc});
+  const AgentReceiptListener({super.key, required this.child});
 
   final Widget child;
-  final ReceiptDownloadBloc? bloc;
 
   @override
   State<AgentReceiptListener> createState() => _AgentReceiptListenerState();
 }
 
 class _AgentReceiptListenerState extends State<AgentReceiptListener> {
-  bool _processingOpen = false;
+  Route<dynamic>? _processing;
+  Route<dynamic>? _page;
 
   void _onState(BuildContext _, ReceiptDownloadState state) {
-    if (state is! ReceiptLoading && _processingOpen) {
-      _processingOpen = false;
-      // A session redirect (Get.offAll) already removed the dialog: popping
-      // then would close the new page.
-      if (Get.isDialogOpen ?? false) Get.back();
+    if (state is ReceiptLoading) {
+      _page = agentPageObserver.current;
+      assert(_page != null, 'add agentPageObserver to navigatorObservers');
+      showProcessingDialog();
+      // The route just pushed: GetX records it synchronously.
+      _processing = Get.rawRoute;
+      return;
     }
+    _closeProcessing();
+    if (agentPageObserver.current != _page) return;
     switch (state) {
       case ReceiptIdle():
-        break;
       case ReceiptLoading():
-        _processingOpen = true;
-        showProcessingDialog();
+        break;
       case ReceiptLoaded():
         _showReceipt(state);
       case ReceiptFailed(:final message, :final handledElsewhere):
@@ -53,10 +81,23 @@ class _AgentReceiptListenerState extends State<AgentReceiptListener> {
     }
   }
 
+  /// Closes our dialog and nothing else: a redirect or a push may have closed
+  /// it already, or opened something over it.
+  void _closeProcessing() {
+    final route = _processing;
+    _processing = null;
+    if (route == null || !route.isActive) return;
+    if (route.isCurrent) {
+      route.navigator!.pop();
+    } else {
+      route.navigator!.removeRoute(route);
+    }
+  }
+
   @override
   Widget build(BuildContext context) =>
       BlocListener<ReceiptDownloadBloc, ReceiptDownloadState>(
-        bloc: widget.bloc ?? Get.find<ReceiptDownloadBloc>(),
+        bloc: Get.find<ReceiptDownloadBloc>(),
         listener: _onState,
         child: widget.child,
       );

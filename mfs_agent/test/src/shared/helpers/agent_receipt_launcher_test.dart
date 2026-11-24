@@ -58,20 +58,21 @@ Map<String, dynamic> _fixture() =>
 /// here, inside the test's fake-async zone, so its events run under pump.
 Future<void> _pumpApp(
   WidgetTester tester, {
-  ReceiptDownloadBloc? bloc,
   Widget home = const Scaffold(body: SizedBox()),
 }) async {
-  // permanent, as in get_di.dart: a route change must not delete it.
-  bloc ??= Get.put<ReceiptDownloadBloc>(
-    ReceiptDownloadBloc(Get.find<ReceiptRepository>()),
-    permanent: true,
-  );
+  if (!Get.isRegistered<ReceiptDownloadBloc>()) {
+    // permanent, as in get_di.dart: a route change must not delete it.
+    Get.put<ReceiptDownloadBloc>(
+      ReceiptDownloadBloc(Get.find<ReceiptRepository>()),
+      permanent: true,
+    );
+  }
   await tester.pumpWidget(
     GetMaterialApp(
       translationsKeys: {'en_US': _en()},
       locale: const Locale('en', 'US'),
-      builder: (context, child) =>
-          AgentReceiptListener(bloc: bloc, child: child!),
+      navigatorObservers: [agentPageObserver],
+      builder: (context, child) => AgentReceiptListener(child: child!),
       home: home,
     ),
   );
@@ -322,14 +323,15 @@ void main() {
       await _settle(tester);
     }
 
-    Future<ReceiptDownloadBloc> pumpWith(
+    Future<void> pumpWith(
       WidgetTester tester,
       Future<ApiResult<ReceiptData>> Function() answer,
     ) async {
-      final bloc = ReceiptDownloadBloc(_FakeRepository(answer));
-      Get.put<ReceiptDownloadBloc>(bloc, permanent: true);
-      await _pumpApp(tester, bloc: bloc);
-      return bloc;
+      Get.put<ReceiptDownloadBloc>(
+        ReceiptDownloadBloc(_FakeRepository(answer)),
+        permanent: true,
+      );
+      await _pumpApp(tester);
     }
 
     void request() =>
@@ -386,6 +388,153 @@ void main() {
 
       expect(find.text('pin'), findsOneWidget);
     });
+
+    const loaded = ApiSuccess(
+      ReceiptData(
+        sections: [
+          ReceiptSection(
+            title: 'Payment',
+            rows: [ReceiptRow(label: 'Id', value: 'X1')],
+          ),
+        ],
+      ),
+    );
+    const failed = ApiFailure<ReceiptData>(message: 'Server busy');
+
+    final results = <(String, ApiResult<ReceiptData>, Finder)>[
+      ('a receipt', loaded, find.byType(AppReceiptDialog)),
+      ('an error', failed, find.text('Server busy')),
+    ];
+
+    // What stays on screen until the result comes.
+    final processing = find.byType(CircularProgressIndicator);
+
+    /// A foreground push: its dialog opens over whatever is there.
+    Future<void> openPush(WidgetTester tester) async {
+      unawaited(Get.dialog<void>(const Dialog(child: Text('push'))));
+      await _settle(tester);
+    }
+
+    Future<void> openPage(WidgetTester tester) async {
+      unawaited(Get.to<void>(() => const Scaffold(body: Text('pin'))));
+      await _settle(tester);
+    }
+
+    Future<void> back(WidgetTester tester) async {
+      Get.back<void>();
+      await _settle(tester);
+    }
+
+    for (final (kind, result, view) in results) {
+      /// Asks for a receipt, runs [meanwhile] while it loads, then answers.
+      Future<void> during(
+        WidgetTester tester,
+        Future<void> Function() meanwhile, {
+        bool overSheet = false,
+      }) async {
+        final pending = Completer<ApiResult<ReceiptData>>();
+        await pumpWith(tester, () => pending.future);
+        if (overSheet) await openSheet(tester);
+        request();
+        await _settle(tester);
+        expect(processing, findsOneWidget);
+        await meanwhile();
+        pending.complete(result);
+        await _settle(tester);
+      }
+
+      testWidgets('$kind after Get.offAll shows nothing', (tester) async {
+        await during(tester, () async {
+          unawaited(
+            Get.offAll<void>(() => const Scaffold(body: Text('login'))),
+          );
+          await _settle(tester);
+        });
+
+        expect(view, findsNothing);
+        expect(find.text('login'), findsOneWidget);
+      });
+
+      testWidgets('$kind after Get.offAllNamed to a page of the same name '
+          'shows nothing', (tester) async {
+        await during(tester, () async {
+          final name = Get.currentRoute;
+          unawaited(Get.offAllNamed<void>('/'));
+          await _settle(tester);
+          expect(Get.currentRoute, name);
+        });
+
+        expect(view, findsNothing);
+        expect(find.byType(Scaffold), findsOneWidget);
+      });
+
+      testWidgets('$kind after a new page with a dialog on it shows nothing '
+          'and closes only ours', (tester) async {
+        await during(tester, () async {
+          await openPage(tester);
+          await openPush(tester);
+        });
+
+        expect(view, findsNothing);
+        expect(find.text('push'), findsOneWidget);
+        await back(tester);
+        expect(find.text('pin'), findsOneWidget);
+        await back(tester);
+        expect(processing, findsNothing);
+      });
+
+      testWidgets('$kind after a page came and went is shown', (tester) async {
+        await during(tester, () async {
+          await openPage(tester);
+          await back(tester);
+        });
+
+        expect(view, findsOneWidget);
+        expect(processing, findsNothing);
+      });
+
+      testWidgets('$kind leaves a dialog opened over ours alone', (
+        tester,
+      ) async {
+        await during(tester, () => openPush(tester), overSheet: true);
+
+        expect(find.text('push'), findsOneWidget);
+        expect(find.byKey(sheet), findsOneWidget);
+        expect(processing, findsNothing);
+        expect(view, findsOneWidget);
+      });
+
+      testWidgets('$kind pops nothing once ours was closed', (tester) async {
+        await during(tester, () => back(tester), overSheet: true);
+
+        expect(find.byKey(sheet), findsOneWidget);
+        expect(view, findsOneWidget);
+      });
+
+      testWidgets('$kind pops nothing once ours was closed and another dialog '
+          'opened', (tester) async {
+        await during(tester, () async {
+          await back(tester);
+          await openPush(tester);
+        }, overSheet: true);
+
+        expect(find.text('push'), findsOneWidget);
+        expect(find.byKey(sheet), findsOneWidget);
+        expect(view, findsOneWidget);
+      });
+
+      testWidgets('$kind is shown when the sheet below closed meanwhile', (
+        tester,
+      ) async {
+        await during(tester, () async {
+          await back(tester);
+          await back(tester);
+        }, overSheet: true);
+
+        expect(find.byKey(sheet), findsNothing);
+        expect(view, findsOneWidget);
+      });
+    }
 
     testWidgets('a blank message shows something_went_wrong', (tester) async {
       await pumpWith(tester, () async => const ApiFailure(message: '  '));

@@ -178,6 +178,7 @@ class _MyAppState extends State<MyApp> {
                   analytics: FirebaseAnalytics.instance,
                   nameExtractor: Telemetry.screenName,
                 ),
+                agentPageObserver,
               ],
               locale: localizeController.locale,
               theme:

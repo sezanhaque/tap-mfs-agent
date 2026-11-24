@@ -60,7 +60,7 @@ Map<String, dynamic> _row(String code, String type, {bool? isDownloadable}) => {
   'transactionDate': '2024-03-15T15:05:00',
   'txCode': code,
   'senderNumber': '8801711111111',
-  'receiverNumber': '8801687407370',
+  'receiverNumber': '8801733333333',
   'senderName': 'Karim',
   'receiverName': 'Rahim',
   'actionType': 'DEBIT',
@@ -113,16 +113,13 @@ void main() {
         isListed: ReceiptService.isServiceValueImplemented,
       ),
     );
-    final bloc = Get.put<ReceiptDownloadBloc>(
+    Get.put<ReceiptDownloadBloc>(
       ReceiptDownloadBloc(receipts),
       permanent: true,
     );
     await pumpStatementApp(
       tester,
-      AgentReceiptListener(
-        bloc: bloc,
-        child: StatementScreen(createShareBloc: shareBloc),
-      ),
+      AgentReceiptListener(child: StatementScreen(createShareBloc: shareBloc)),
     );
     await tester.pump();
     await tester.pump();
