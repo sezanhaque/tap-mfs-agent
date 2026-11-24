@@ -3,8 +3,8 @@ import 'dart:developer';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../receipt_kit/core/printer/printer_device.dart';
-import '../receipt_kit/core/printer/printer_prefs.dart';
+import 'package:agentapp/receipt_kit/core/printer/printer_device.dart';
+import 'package:agentapp/receipt_kit/core/printer/printer_prefs.dart';
 
 /// [PrinterPrefs] over SharedPreferences, with Merchant's keys and the logic
 /// of Merchant's `PrefsPrinterPrefs`.

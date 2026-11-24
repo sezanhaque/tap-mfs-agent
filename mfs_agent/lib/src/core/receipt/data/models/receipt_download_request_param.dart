@@ -1,6 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
 
-import '../../api/encrypted_query_payload.dart';
+import 'package:agentapp/data/api/encrypted_query_payload.dart';
 
 part 'receipt_download_request_param.g.dart';
 

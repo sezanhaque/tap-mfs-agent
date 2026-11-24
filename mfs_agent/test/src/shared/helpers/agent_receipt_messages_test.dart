@@ -1,5 +1,5 @@
-import 'package:agentapp/receipt_adapter/agent_receipt_defaults.dart';
-import 'package:agentapp/receipt_adapter/agent_receipt_ports.dart';
+import 'package:agentapp/src/shared/helpers/agent_receipt_defaults.dart';
+import 'package:agentapp/src/shared/helpers/agent_receipt_ports.dart';
 import 'package:agentapp/receipt_kit/receipt/receipt.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

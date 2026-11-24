@@ -6,12 +6,12 @@ import 'dart:typed_data';
 import 'package:agentapp/controller/statement_controller.dart';
 import 'package:agentapp/data/repository/receipt_details_repo.dart';
 import 'package:agentapp/data/repository/statement_repo.dart';
-import 'package:agentapp/models/receipt_details/receipt_details_response_data_model.dart';
+import 'package:agentapp/src/core/receipt/data/models/receipt_details_response_data_model.dart';
 import 'package:agentapp/models/statement_model.dart';
 import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:agentapp/view/screens/home/statement_screen.dart';
-import 'package:agentapp/receipt_adapter/agent_receipt_defaults.dart';
-import 'package:agentapp/receipt_adapter/agent_receipt_launcher.dart';
+import 'package:agentapp/src/shared/helpers/agent_receipt_defaults.dart';
+import 'package:agentapp/src/shared/helpers/agent_receipt_launcher.dart';
 import 'package:agentapp/receipt_kit/printer/printer.dart';
 import 'package:agentapp/receipt_kit/receipt/receipt.dart';
 import 'package:dio/dio.dart' as dio;
@@ -20,8 +20,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:mocktail/mocktail.dart';
 
-import '../support/fake_printer_transport.dart';
-import '../support/memory_printer_prefs.dart';
+import '../../../support/fake_printer_transport.dart';
+import '../../../support/memory_printer_prefs.dart';
 
 class _ReceiptRepo extends Mock implements ReceiptDetailsRepo {}
 

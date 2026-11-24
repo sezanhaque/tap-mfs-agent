@@ -4,9 +4,9 @@ import 'dart:developer';
 
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/data/api/encrypted_query_payload.dart';
-import 'package:agentapp/data/api/services/receipt_details_api_service.dart';
-import 'package:agentapp/data/model/body/receipt_download_request_param.dart';
-import 'package:agentapp/models/receipt_details/receipt_details_response_data_model.dart';
+import 'package:agentapp/src/core/receipt/data/sources/receipt_details_api_service.dart';
+import 'package:agentapp/src/core/receipt/data/models/receipt_download_request_param.dart';
+import 'package:agentapp/src/core/receipt/data/models/receipt_details_response_data_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ReceiptDetailsRepo {

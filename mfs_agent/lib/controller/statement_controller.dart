@@ -4,7 +4,7 @@ import 'package:agentapp/data/repository/statement_repo.dart';
 import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/statement_model.dart';
-import 'package:agentapp/receipt_adapter/agent_receipt_launcher.dart';
+import 'package:agentapp/src/shared/helpers/agent_receipt_launcher.dart';
 import 'package:agentapp/services/receipt_service.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';

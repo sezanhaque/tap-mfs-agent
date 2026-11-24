@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:agentapp/receipt_adapter/agent_receipt_ports.dart';
+import 'package:agentapp/src/shared/helpers/agent_receipt_ports.dart';
 import 'package:agentapp/receipt_kit/receipt/receipt.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

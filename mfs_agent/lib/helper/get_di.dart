@@ -45,13 +45,13 @@ import 'package:agentapp/presentation/connectivity/connectivity_gate_service.dar
 import 'package:agentapp/presentation/app_update/app_update_gate_service.dart';
 import 'package:agentapp/data/api/services/app_config_api_service.dart';
 import 'package:agentapp/data/api/services/customer_onboarding_api_service.dart';
-import 'package:agentapp/data/api/services/receipt_details_api_service.dart';
+import 'package:agentapp/src/core/receipt/data/sources/receipt_details_api_service.dart';
 import 'package:agentapp/data/api/services/sign_in_api_service.dart';
 import 'package:agentapp/data/api/services/trns_api_service.dart';
 import 'package:agentapp/data/repository/receipt_details_repo.dart';
-import 'package:agentapp/receipt_adapter/agent_kit_logger.dart';
-import 'package:agentapp/receipt_adapter/agent_printer_prefs.dart';
-import 'package:agentapp/receipt_adapter/agent_receipt_defaults.dart';
+import 'package:agentapp/src/shared/helpers/agent_kit_logger.dart';
+import 'package:agentapp/src/shared/helpers/agent_printer_prefs.dart';
+import 'package:agentapp/src/shared/helpers/agent_receipt_defaults.dart';
 import 'package:agentapp/receipt_kit/platform/pigeon_printer_transport.dart';
 import 'package:agentapp/receipt_kit/printer/printer.dart';
 import 'package:agentapp/util/app_constants.dart';

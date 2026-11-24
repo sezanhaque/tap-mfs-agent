@@ -12,8 +12,8 @@ void main() {
 
   final keys = {
     for (final file in [
-      'lib/receipt_adapter/agent_receipt_defaults.dart',
-      'lib/receipt_adapter/agent_receipt_launcher.dart',
+      'lib/src/shared/helpers/agent_receipt_defaults.dart',
+      'lib/src/shared/helpers/agent_receipt_launcher.dart',
     ])
       for (final match in RegExp(
         r"'([a-z0-9_]+)'\.tr(Args)?\b",

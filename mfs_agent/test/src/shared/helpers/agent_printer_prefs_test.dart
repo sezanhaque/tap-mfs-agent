@@ -1,4 +1,4 @@
-import 'package:agentapp/receipt_adapter/agent_printer_prefs.dart';
+import 'package:agentapp/src/shared/helpers/agent_printer_prefs.dart';
 import 'package:agentapp/receipt_kit/core/printer/printer_device.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

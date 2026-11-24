@@ -1,5 +1,5 @@
-import '../models/receipt_details/receipt_details_response_data_model.dart';
-import '../receipt_kit/core/receipt/receipt.dart';
+import 'package:agentapp/src/core/receipt/data/models/receipt_details_response_data_model.dart';
+import 'package:agentapp/receipt_kit/core/receipt/receipt.dart';
 
 /// Maps Agent's `/receipt_download` response onto the receipt_kit model:
 /// empty sections are dropped, null label/value/title become '', and a

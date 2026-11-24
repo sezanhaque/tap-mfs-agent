@@ -7,7 +7,7 @@ import 'package:agentapp/helper/ui_utils.dart';
 import 'package:agentapp/models/fees_and_charges_model.dart';
 import 'package:agentapp/models/utility_bill/ub_info_model.dart';
 import 'package:agentapp/models/utility_bill/ub_success_payload_model.dart';
-import 'package:agentapp/receipt_adapter/agent_receipt_launcher.dart';
+import 'package:agentapp/src/shared/helpers/agent_receipt_launcher.dart';
 import 'package:agentapp/services/receipt_service.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';

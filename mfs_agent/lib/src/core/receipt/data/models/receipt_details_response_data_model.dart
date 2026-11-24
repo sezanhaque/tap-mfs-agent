@@ -1,4 +1,4 @@
-import 'package:agentapp/models/receipt_details/billing_data_model.dart';
+import 'package:agentapp/src/core/receipt/data/models/billing_data_model.dart';
 
 class ReceiptDetailsResponseDataModel {
   final String? responseCode;

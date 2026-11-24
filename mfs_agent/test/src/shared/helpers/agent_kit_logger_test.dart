@@ -1,4 +1,4 @@
-import 'package:agentapp/receipt_adapter/agent_kit_logger.dart';
+import 'package:agentapp/src/shared/helpers/agent_kit_logger.dart';
 import 'package:agentapp/receipt_kit/core/kit_logger.dart';
 import 'package:flutter_test/flutter_test.dart';
 

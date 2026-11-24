@@ -1,4 +1,4 @@
-import 'package:agentapp/models/receipt_details/bill_details_model.dart';
+import 'package:agentapp/src/core/receipt/data/models/bill_details_model.dart';
 
 class BillingDataModel {
   final String? title;

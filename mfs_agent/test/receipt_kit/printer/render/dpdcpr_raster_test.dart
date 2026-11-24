@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:agentapp/models/receipt_details/receipt_details_response_data_model.dart';
-import 'package:agentapp/receipt_adapter/agent_receipt_mapper.dart';
+import 'package:agentapp/src/core/receipt/data/models/receipt_details_response_data_model.dart';
+import 'package:agentapp/src/core/receipt/data/receipt_mapper.dart';
 import 'package:agentapp/receipt_kit/core/printer/escpos_encoder.dart';
 import 'package:agentapp/receipt_kit/core/printer/print_document.dart';
 import 'package:agentapp/receipt_kit/core/printer/printer_profile.dart';

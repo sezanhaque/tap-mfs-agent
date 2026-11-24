@@ -3,9 +3,9 @@ import 'dart:typed_data';
 
 import 'package:agentapp/data/api/api_client.dart';
 import 'package:agentapp/data/api/encrypted_query_payload.dart';
-import 'package:agentapp/data/api/services/receipt_details_api_service.dart';
+import 'package:agentapp/src/core/receipt/data/sources/receipt_details_api_service.dart';
 import 'package:agentapp/data/repository/receipt_details_repo.dart';
-import 'package:agentapp/models/receipt_details/receipt_details_response_data_model.dart';
+import 'package:agentapp/src/core/receipt/data/models/receipt_details_response_data_model.dart';
 import 'package:agentapp/util/app_constants.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';

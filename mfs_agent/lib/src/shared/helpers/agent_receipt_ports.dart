@@ -15,7 +15,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../receipt_kit/receipt/receipt.dart';
+import 'package:agentapp/receipt_kit/receipt/receipt.dart';
 
 /// Cache folder that holds only the latest saved receipt: the previous one
 /// is already in the gallery, so nothing piles up (Merchant's rule).

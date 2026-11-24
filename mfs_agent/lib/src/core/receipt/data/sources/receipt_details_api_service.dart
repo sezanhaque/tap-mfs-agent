@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
-import '../../../models/receipt_details/receipt_details_response_data_model.dart';
-import '../../../util/app_constants.dart';
+import 'package:agentapp/src/core/receipt/data/models/receipt_details_response_data_model.dart';
+import 'package:agentapp/util/app_constants.dart';
 
 part 'receipt_details_api_service.g.dart';
 

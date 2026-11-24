@@ -9,11 +9,11 @@ import 'package:dio/dio.dart' show DioException;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../receipt_kit/printer/printer.dart';
-import '../receipt_kit/receipt/receipt.dart';
-import '../receipt_kit/receipt_printing/receipt_printing.dart';
+import 'package:agentapp/receipt_kit/printer/printer.dart';
+import 'package:agentapp/receipt_kit/receipt/receipt.dart';
+import 'package:agentapp/receipt_kit/receipt_printing/receipt_printing.dart';
 import 'agent_receipt_defaults.dart';
-import 'agent_receipt_mapper.dart';
+import 'package:agentapp/src/core/receipt/data/receipt_mapper.dart';
 import 'agent_receipt_ports.dart';
 
 bool _loading = false;

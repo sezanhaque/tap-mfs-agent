@@ -4,9 +4,9 @@ import 'package:agentapp/util/image_constants.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
-import '../receipt_kit/printer/printer.dart';
-import '../receipt_kit/receipt/receipt.dart';
-import '../receipt_kit/ui/kit_visual.dart';
+import 'package:agentapp/receipt_kit/printer/printer.dart';
+import 'package:agentapp/receipt_kit/receipt/receipt.dart';
+import 'package:agentapp/receipt_kit/ui/kit_visual.dart';
 
 /// Agent's side of `receipt_kit`, which never calls `.tr` itself: branding,
 /// actions and every string, from Merchant's `app_receipt_defaults.dart` and
