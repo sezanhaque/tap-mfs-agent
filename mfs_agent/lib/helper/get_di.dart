@@ -48,6 +48,7 @@ import 'package:agentapp/data/api/services/customer_onboarding_api_service.dart'
 import 'package:agentapp/src/core/receipt/data/sources/receipt_details_api_service.dart';
 import 'package:agentapp/data/api/services/sign_in_api_service.dart';
 import 'package:agentapp/data/api/services/trns_api_service.dart';
+import 'package:agentapp/src/core/receipt/bloc/receipt_download_bloc.dart';
 import 'package:agentapp/src/core/receipt/data/receipt_repository_impl.dart';
 import 'package:agentapp/src/core/receipt/domain/receipt_repository.dart';
 import 'package:agentapp/src/shared/helpers/agent_kit_logger.dart';
@@ -233,6 +234,11 @@ Future<Map<String, Map<String, String>>> init() async {
         ),
       ),
     ),
+    permanent: true,
+  );
+  // Permanent: the listener above the Navigator and every caller share it.
+  Get.put<ReceiptDownloadBloc>(
+    ReceiptDownloadBloc(Get.find<ReceiptRepository>()),
     permanent: true,
   );
   Get.lazyPut(

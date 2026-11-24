@@ -14,6 +14,7 @@ void main() {
     for (final file in [
       'lib/src/shared/helpers/agent_receipt_defaults.dart',
       'lib/src/shared/helpers/agent_receipt_launcher.dart',
+      'lib/src/shared/helpers/agent_receipt_listener.dart',
     ])
       for (final match in RegExp(
         r"'([a-z0-9_]+)'\.tr(Args)?\b",
@@ -22,7 +23,15 @@ void main() {
   };
 
   test('the adapter uses translated keys', () {
-    expect(keys, containsAll(['money_receipt', 'printer_cancel', 'back']));
+    expect(
+      keys,
+      containsAll([
+        'money_receipt',
+        'printer_cancel',
+        'back',
+        'something_went_wrong',
+      ]),
+    );
   });
 
   for (final lang in ['en', 'bn']) {

@@ -6,6 +6,8 @@ import 'dart:typed_data';
 import 'package:agentapp/controller/statement_controller.dart';
 import 'package:agentapp/data/api/encrypted_query_payload.dart';
 import 'package:agentapp/data/repository/statement_repo.dart';
+import 'package:agentapp/data/api/api_result.dart';
+import 'package:agentapp/src/core/receipt/bloc/receipt_download_bloc.dart';
 import 'package:agentapp/src/core/receipt/data/models/receipt_details_response_data_model.dart';
 import 'package:agentapp/src/core/receipt/data/receipt_repository_impl.dart';
 import 'package:agentapp/src/core/receipt/data/sources/receipt_details_api_service.dart';
@@ -15,6 +17,7 @@ import 'package:agentapp/services/utility_bill_service.dart';
 import 'package:agentapp/view/screens/home/statement_screen.dart';
 import 'package:agentapp/src/shared/helpers/agent_receipt_defaults.dart';
 import 'package:agentapp/src/shared/helpers/agent_receipt_launcher.dart';
+import 'package:agentapp/src/shared/helpers/agent_receipt_listener.dart';
 import 'package:agentapp/receipt_kit/printer/printer.dart';
 import 'package:agentapp/receipt_kit/receipt/receipt.dart';
 import 'package:dio/dio.dart' as dio;
@@ -38,29 +41,48 @@ class _ListedStatementController extends StatementController {
   Future<void> getStatement() async {}
 }
 
-Map<String, String> _en() =>
-    (jsonDecode(File('assets/language/en.json').readAsStringSync())
-            as Map<String, dynamic>)
-        .map((k, v) => MapEntry(k, '$v'));
+Map<String, String> _en() => (jsonDecode(
+  File('assets/language/en.json').readAsStringSync(),
+) as Map<String, dynamic>).map((k, v) => MapEntry(k, '$v'));
 
 Map<String, dynamic> _fixture() =>
     jsonDecode(
-            File(
-              'test/fixtures/receipt/dpdcpr_receipt_download.json',
-            ).readAsStringSync(),
-          )
-          as Map<String, dynamic>
+        File('test/fixtures/receipt/dpdcpr_receipt_download.json')
+            .readAsStringSync(),
+      ) as Map<String, dynamic>
       // No network logo: a widget test has no HTTP or cache plugins.
       ..['logo'] = null;
 
-Future<void> _pumpApp(WidgetTester tester) async {
+/// The listener sits above the Navigator, as in main.dart. The bloc is made
+/// here, inside the test's fake-async zone, so its events run under pump.
+Future<void> _pumpApp(
+  WidgetTester tester, {
+  ReceiptDownloadBloc? bloc,
+  Widget home = const Scaffold(body: SizedBox()),
+}) async {
+  // permanent, as in get_di.dart: a route change must not delete it.
+  bloc ??= Get.put<ReceiptDownloadBloc>(
+    ReceiptDownloadBloc(Get.find<ReceiptRepository>()),
+    permanent: true,
+  );
   await tester.pumpWidget(
     GetMaterialApp(
       translationsKeys: {'en_US': _en()},
       locale: const Locale('en', 'US'),
-      home: const Scaffold(body: SizedBox()),
+      builder: (context, child) =>
+          AgentReceiptListener(bloc: bloc, child: child!),
+      home: home,
     ),
   );
+}
+
+class _FakeRepository implements ReceiptRepository {
+  _FakeRepository(this._answer);
+
+  final Future<ApiResult<ReceiptData>> Function() _answer;
+
+  @override
+  Future<ApiResult<ReceiptData>> load(ReceiptRequest request) => _answer();
 }
 
 /// Lets the fake service answer and the dialogs animate in.
@@ -82,7 +104,14 @@ void main() {
     controller = StatementController(statementRepo: _StatementRepo());
   });
 
-  tearDown(Get.reset);
+  tearDown(() {
+    // Not awaited: the bloc lives in the test's fake-async zone, where
+    // close() cannot finish outside a pump.
+    if (Get.isRegistered<ReceiptDownloadBloc>()) {
+      unawaited(Get.find<ReceiptDownloadBloc>().close());
+    }
+    Get.reset();
+  });
 
   void answer(Future<ReceiptDetailsResponseDataModel> Function() body) =>
       when(() => service.getReceiptData(any())).thenAnswer((_) => body());
@@ -190,13 +219,11 @@ void main() {
       expect(find.text('Data not found'), findsOneWidget);
     });
 
-    testWidgets('a second call while loading is ignored; unknown type is '
-        'ignored', (tester) async {
+    testWidgets('a second call while loading is ignored', (tester) async {
       final pending = Completer<ReceiptDetailsResponseDataModel>();
       answer(() => pending.future);
       await _pumpApp(tester);
 
-      controller.downloadManualStatement('NOT_A_SERVICE', 'X1');
       controller.downloadManualStatement('DPDCPR', 'X1');
       controller.downloadManualStatement('DPDCPR', 'X1');
       await tester.pump();
@@ -205,6 +232,18 @@ void main() {
 
       verifyOneRequest('X1', 'DPDCPR');
       expect(find.byType(AppReceiptDialog), findsOneWidget);
+    });
+
+    testWidgets('an unlisted type is requested when the caller asks', (
+      tester,
+    ) async {
+      answer(() async => ReceiptDetailsResponseDataModel.fromJson(_fixture()));
+      await _pumpApp(tester);
+
+      controller.downloadManualStatement('NOT_A_SERVICE', 'X1');
+      await _settle(tester);
+
+      verifyOneRequest('X1', 'NOT_A_SERVICE');
     });
   });
 
@@ -227,13 +266,7 @@ void main() {
             ),
           ],
       );
-      await tester.pumpWidget(
-        GetMaterialApp(
-          translationsKeys: {'en_US': _en()},
-          locale: const Locale('en', 'US'),
-          home: const StatementPage(),
-        ),
-      );
+      await _pumpApp(tester, home: const StatementPage());
       await tester.pump();
 
       await tester.tap(find.text('DOWNLOAD RECEIPT'));
@@ -261,12 +294,122 @@ void main() {
     });
   });
 
-  testWidgets('an empty transaction id never calls the service', (tester) async {
+  testWidgets('an empty transaction id never calls the service', (
+    tester,
+  ) async {
     await _pumpApp(tester);
     controller.downloadManualStatement('DPDCPR', '');
     await _settle(tester);
     verifyNever(() => service.getReceiptData(any()));
     expect(find.byType(AppReceiptDialog), findsNothing);
+  });
+
+  group('listener', () {
+    const sheet = Key('sheet');
+
+    Future<void> openSheet(WidgetTester tester) async {
+      unawaited(
+        Get.bottomSheet<void>(
+          Container(key: sheet, height: 200, color: Colors.white),
+        ),
+      );
+      await _settle(tester);
+    }
+
+    Future<ReceiptDownloadBloc> pumpWith(
+      WidgetTester tester,
+      Future<ApiResult<ReceiptData>> Function() answer,
+    ) async {
+      final bloc = ReceiptDownloadBloc(_FakeRepository(answer));
+      Get.put<ReceiptDownloadBloc>(bloc, permanent: true);
+      await _pumpApp(tester, bloc: bloc);
+      return bloc;
+    }
+
+    void request() =>
+        showAgentReceipt(transactionId: 'X1', transactionType: 'T');
+
+    testWidgets('a bottom sheet under the processing dialog survives a '
+        'receipt', (tester) async {
+      answer(() async => ReceiptDetailsResponseDataModel.fromJson(_fixture()));
+      await _pumpApp(tester);
+      await openSheet(tester);
+
+      controller.downloadManualStatement('DPDCPR', 'X1');
+      await _settle(tester);
+
+      expect(find.byType(AppReceiptDialog), findsOneWidget);
+      expect(find.byKey(sheet), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+    });
+
+    testWidgets('a bottom sheet under the processing dialog survives an '
+        'error', (tester) async {
+      answer(() async => throw StateError('boom'));
+      await _pumpApp(tester);
+      await openSheet(tester);
+
+      controller.downloadManualStatement('DPDCPR', 'X1');
+      await _settle(tester);
+      await tester.tap(find.text('Back'));
+      await _settle(tester);
+
+      expect(find.text('Something Went Wrong'), findsNothing);
+      expect(find.byKey(sheet), findsOneWidget);
+    });
+
+    testWidgets('a session redirect while loading is not popped', (
+      tester,
+    ) async {
+      final pending = Completer<ApiResult<ReceiptData>>();
+      await pumpWith(tester, () => pending.future);
+      request();
+      await tester.pump();
+
+      unawaited(Get.offAll<void>(() => const Scaffold(body: Text('login'))));
+      await _settle(tester);
+      unawaited(
+        Get.to<void>(
+          () => const Scaffold(body: Text('pin')),
+          preventDuplicates: false,
+        ),
+      );
+      await _settle(tester);
+      pending.complete(const ApiFailure(message: 'Hidden', statusCode: 409));
+      await _settle(tester);
+
+      expect(find.text('pin'), findsOneWidget);
+    });
+
+    testWidgets('a blank message shows something_went_wrong', (tester) async {
+      await pumpWith(tester, () async => const ApiFailure(message: '  '));
+      request();
+      await _settle(tester);
+
+      expect(find.text('Something Went Wrong'), findsOneWidget);
+    });
+
+    testWidgets('a missing message shows something_went_wrong', (tester) async {
+      await pumpWith(tester, () async => throw StateError('boom'));
+      request();
+      await _settle(tester);
+
+      expect(find.text('Something Went Wrong'), findsOneWidget);
+    });
+
+    testWidgets('a failure handled elsewhere shows nothing', (tester) async {
+      await pumpWith(
+        tester,
+        () async => const ApiFailure(message: 'Hidden', statusCode: 406),
+      );
+      request();
+      await _settle(tester);
+
+      expect(find.text('Hidden'), findsNothing);
+      expect(find.text('Back'), findsNothing);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(find.byType(Scaffold), findsOneWidget);
+    });
   });
 
   group('U3 print', () {

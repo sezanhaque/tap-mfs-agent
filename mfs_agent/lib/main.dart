@@ -24,6 +24,7 @@ import 'package:get/get.dart';
 
 import 'helper/get_di.dart' as di;
 import 'presentation/gate/gate_host.dart';
+import 'src/shared/helpers/agent_receipt_listener.dart';
 import 'presentation/security/sensitive_screen_service.dart';
 import 'models/firebase_notification_model.dart' show FirebaseNotificationModel;
 import 'services/device_identifier_service.dart';
@@ -331,8 +332,11 @@ class _MyAppState extends State<MyApp> {
               transitionDuration: Duration(milliseconds: 500),
               // Host the security / no-internet / VPN gates ABOVE the Navigator
               // so route changes can never remove them.
-              builder: (context, child) =>
-                  GateHost(child: child ?? const SizedBox.shrink()),
+              builder: (context, child) => GateHost(
+                child: AgentReceiptListener(
+                  child: child ?? const SizedBox.shrink(),
+                ),
+              ),
             );
           },
         );
