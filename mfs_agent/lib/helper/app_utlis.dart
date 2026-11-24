@@ -18,6 +18,7 @@ import 'package:agentapp/util/app_constants.dart';
 import 'package:agentapp/util/dimensions.dart';
 import 'package:agentapp/util/image_constants.dart';
 // import 'package:agentapp/view/commonComponents/custom_dialog.dart'; // For the disabled camera disclosure.
+import 'package:agentapp/view/commonComponents/custom_snackbar.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -2743,7 +2744,17 @@ Future<void> getCameraDisclosure({
   Function? onAccept,
   Function? onDecline,
 }) async {
-  await onAccept?.call();
+  try {
+    await onAccept?.call();
+  } on PlatformException {
+    // e.g. another permission request is still running.
+    onDecline?.call();
+    showSnackBar(
+      message: "error_requesting_permission".tr,
+      type: SnackbarType.Failed.index,
+      position: SnackPosition.TOP,
+    );
+  }
   // Get.dialog(
   //   PopScope(
   //     onPopInvokedWithResult: (didPop, result) =>

@@ -43,6 +43,7 @@ class CustomerRegNidCameraScreenState
 
   Future<void> initializeCamera(int cameraIndex) async {
     _cameraPermissionStatus = await Permission.camera.status;
+    if (!mounted) return;
 
     if (cameras == null || cameras!.isEmpty) {
       Get.back();
@@ -71,6 +72,7 @@ class CustomerRegNidCameraScreenState
       getCameraDisclosure(
         onAccept: () async {
           await Permission.camera.request().then((PermissionStatus status) {
+            if (!mounted) return;
             if (status.isGranted) {
               // Get.back(); // Closed the camera disclosure dialog.
               _controller = CameraController(
@@ -104,7 +106,7 @@ class CustomerRegNidCameraScreenState
           });
         },
         onDecline: () {
-          Get.back(closeOverlays: true);
+          if (mounted) Get.back(closeOverlays: true);
         },
       );
     } else if (_cameraPermissionStatus.isPermanentlyDenied) {
