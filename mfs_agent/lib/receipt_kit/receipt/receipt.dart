@@ -5,6 +5,7 @@ export 'app_receipt_dialog.dart';
 export 'app_receipt_ports.dart';
 export 'app_receipt_strings.dart';
 export 'generic_receipt_image.dart';
+export 'generic_receipt_share_bloc.dart';
 export 'receipt_dialog_cubit.dart';
 export 'widgets/app_dashed_box.dart';
 export 'widgets/app_receipt_action_bar.dart';

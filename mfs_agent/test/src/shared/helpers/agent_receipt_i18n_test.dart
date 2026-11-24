@@ -12,6 +12,7 @@ void main() {
 
   final keys = {
     for (final file in [
+      'lib/src/shared/helpers/agent_generic_receipt_defaults.dart',
       'lib/src/shared/helpers/agent_receipt_defaults.dart',
       'lib/src/shared/helpers/agent_receipt_launcher.dart',
       'lib/src/shared/helpers/agent_receipt_listener.dart',
