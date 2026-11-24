@@ -76,7 +76,7 @@ final class ReceiptDialogConfig {
   final ReceiptStrings strings;
   final ReceiptPorts ports;
 
-  /// `TAP_Receipt_{trxId}`; the cubit appends the timestamp.
+  /// `TAP_Receipt_{transactionId}`; the cubit appends the timestamp.
   final String fileNameBase;
 
   /// Caption for Share, built by the caller — [ReceiptData] is generic.

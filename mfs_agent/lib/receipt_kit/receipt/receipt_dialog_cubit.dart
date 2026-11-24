@@ -40,9 +40,9 @@ final class ReceiptDialogState extends Equatable {
 /// case 14). The capture itself is injected — the widget knows the
 /// `RepaintBoundary`, the cubit does not — as is the clock, for the file name.
 ///
-/// File names follow `TAP_Receipt_{trxId}_{yyyyMMdd_HHmmss}` (§5.2):
-/// [fileNameBase] is the caller's `TAP_Receipt_{trxId}`; the timestamp is
-/// appended here, so a second save gets a distinct name (edge case 11).
+/// File names follow `TAP_Receipt_{transactionId}_{yyyyMMdd_HHmmss}` (§5.2):
+/// [fileNameBase] is the caller's `TAP_Receipt_{transactionId}`;
+/// the timestamp is appended here, so a second save gets a distinct name (edge case 11).
 class ReceiptDialogCubit extends Cubit<ReceiptDialogState> {
   ReceiptDialogCubit({
     required Future<Uint8List?> Function() capture,

@@ -31,7 +31,7 @@ void main() {
 
   test('ReceiptRequest.cacheKey combines id and the untouched type', () {
     const request = ReceiptRequest(
-      trxId: 'ABC',
+      transactionId: 'ABC',
       transactionType: 'Fund Transfer To Bank ',
     );
     expect(request.cacheKey, 'ABC|Fund Transfer To Bank ');

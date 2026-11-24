@@ -5,15 +5,18 @@ import 'package:equatable/equatable.dart';
 /// type is sent to the server unchanged — no trimming, no case change, no
 /// mapping — because the server keys its receipt templates on that string.
 final class ReceiptRequest extends Equatable {
-  const ReceiptRequest({required this.trxId, required this.transactionType});
+  const ReceiptRequest({
+    required this.transactionId,
+    required this.transactionType,
+  });
 
-  final String trxId;
+  final String transactionId;
   final String transactionType;
 
   /// Cache key. Receipts are immutable, so the same pair always yields the
   /// same paper.
-  String get cacheKey => '$trxId|$transactionType';
+  String get cacheKey => '$transactionId|$transactionType';
 
   @override
-  List<Object?> get props => [trxId, transactionType];
+  List<Object?> get props => [transactionId, transactionType];
 }
