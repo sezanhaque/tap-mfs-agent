@@ -14,6 +14,7 @@ abstract final class KitSpacing {
   static const double md = 16;
   static const double ml = 20;
   static const double lg = 24;
+  static const double xl = 32;
 
   static Widget get spaceVerticalVerySmall => const SizedBox(height: xs);
   static Widget get spaceVerticalSmall => const SizedBox(height: ms);
@@ -23,6 +24,9 @@ abstract final class KitSpacing {
 
 abstract final class KitBorders {
   KitBorders._();
+
+  /// Merchant `AppBorders.card` (12).
+  static const BorderRadius card = BorderRadius.all(Radius.circular(12));
 
   /// Merchant `AppBorders.dialog` (24).
   static const BorderRadius dialog = BorderRadius.all(Radius.circular(24));
@@ -37,13 +41,28 @@ abstract final class KitBorders {
 abstract final class KitColors {
   KitColors._();
 
+  static const primary = Color(0xFF00873E);
   static const whiteIce = Color(0xFFE5F4ED);
   static const suvaGray = Color(0xFF909090);
+
+  /// The light `ColorScheme.fromSeed` roles Merchant's receipt reads from the
+  /// theme, fixed here so the picture never does.
+  static const onSurfaceVariant = Color(0xFF414941);
+  static const outlineVariant = Color(0xFFC1C9BE);
+
+  /// Merchant `AppGradients.primary`.
+  static const LinearGradient primaryGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF22B455), primary],
+  );
 }
 
 abstract final class KitIconSizes {
   KitIconSizes._();
 
   static const double xs = 16;
+  static const double service = 34;
+  static const double avatar = 44;
   static const double body = 56;
 }
