@@ -32,7 +32,7 @@ void main() {
     await pumpTile(tester);
 
     expect(find.text('BKASH'), findsOneWidget);
-    expect(find.text('Rahim (8801687407370)'), findsOneWidget);
+    expect(find.text('Rahim (8801733333333)'), findsOneWidget);
     expect(find.text('Txn No: TX1'), findsOneWidget);
     expect(find.text('৳ 100.00'), findsOneWidget);
     expect(find.text('15/03/2024'), findsOneWidget);
@@ -62,7 +62,7 @@ void main() {
     testWidgets('a debit shows the receiver name and number', (tester) async {
       await pumpTile(tester, item: statementItem());
 
-      expect(find.text('Rahim (8801687407370)'), findsOneWidget);
+      expect(find.text('Rahim (8801733333333)'), findsOneWidget);
     });
 
     testWidgets('a debit without a number shows the name alone', (

@@ -61,7 +61,7 @@ GenericReceipt mapStatementGenericReceipt(
   );
 }
 
-/// `8801687407370` becomes `01687407370`; anything else is returned trimmed.
+/// `8801733333333` becomes `01733333333`; anything else is returned trimmed.
 String displayMsisdn(String raw) {
   final number = raw.trim();
   return number.startsWith('880') && number.length > 3

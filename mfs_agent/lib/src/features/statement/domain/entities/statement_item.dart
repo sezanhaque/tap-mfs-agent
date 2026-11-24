@@ -33,7 +33,7 @@ class StatementItem extends Equatable {
   final String transactionType;
   final String senderName;
 
-  /// As the server sent it (`8801687407370`); display drops the `88`.
+  /// As the server sent it (`8801733333333`); display drops the `88`.
   final String senderNumber;
   final String receiverName;
   final String receiverNumber;

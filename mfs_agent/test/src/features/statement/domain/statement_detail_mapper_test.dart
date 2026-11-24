@@ -48,11 +48,11 @@ String _value(List<ReceiptRow> rows, String label) =>
 void main() {
   group('displayMsisdn', () {
     test('drops the 88 of an 880 number', () {
-      expect(displayMsisdn('8801687407370'), '01687407370');
-      expect(displayMsisdn(' 8801687407370 '), '01687407370');
+      expect(displayMsisdn('8801733333333'), '01733333333');
+      expect(displayMsisdn(' 8801733333333 '), '01733333333');
     });
     test('leaves anything else alone', () {
-      expect(displayMsisdn('01687407370'), '01687407370');
+      expect(displayMsisdn('01733333333'), '01733333333');
       expect(displayMsisdn('1234'), '1234');
       expect(displayMsisdn('880'), '880');
       expect(displayMsisdn(''), '');
