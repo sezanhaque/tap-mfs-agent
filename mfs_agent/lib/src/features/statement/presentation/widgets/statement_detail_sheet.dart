@@ -42,6 +42,13 @@ class StatementDetailSheet extends StatelessWidget {
 
   final StatementItem item;
 
+  /// Green for money in, red for money out, as the list tile colours it.
+  Color? get _amountColor => switch (item.action) {
+    StatementActionType.credit => PrimaryColor,
+    StatementActionType.debit => ErrorColor,
+    StatementActionType.unknown => null,
+  };
+
   StatementDetailLabels get _labels => StatementDetailLabels(
     name: 'name'.tr,
     time: 'time'.tr,
@@ -73,7 +80,7 @@ class StatementDetailSheet extends StatelessWidget {
                 children: [
                   _Pair(name, time),
                   const KitDivider(thickness: 0.3),
-                  _Pair(amount, number),
+                  _Pair(amount, number, leftColor: _amountColor),
                   const KitDivider(thickness: 0.3),
                   _TxIdCell(row: txId, copyable: item.txCode.trim().isNotEmpty),
                 ],
@@ -103,17 +110,18 @@ class StatementDetailSheet extends StatelessWidget {
 }
 
 class _Pair extends StatelessWidget {
-  const _Pair(this.left, this.right);
+  const _Pair(this.left, this.right, {this.leftColor});
 
   final ReceiptRow left;
   final ReceiptRow right;
+  final Color? leftColor;
 
   @override
   Widget build(BuildContext context) => IntrinsicHeight(
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Expanded(child: _Cell(left)),
+        Expanded(child: _Cell(left, valueColor: leftColor)),
         const KitVerticalDivider(thickness: 0.3),
         const SizedBox(width: KitSpacing.ms),
         Expanded(child: _Cell(right)),
@@ -123,9 +131,12 @@ class _Pair extends StatelessWidget {
 }
 
 class _Cell extends StatelessWidget {
-  const _Cell(this.row);
+  const _Cell(this.row, {this.valueColor});
 
   final ReceiptRow row;
+
+  /// Also makes the value bold: only the amount is coloured.
+  final Color? valueColor;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -147,7 +158,11 @@ class _Cell extends StatelessWidget {
         ),
         Text(
           row.value,
-          style: const TextStyle(fontSize: Dimensions.FONT_SIZE_DEFAULT),
+          style: TextStyle(
+            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+            color: valueColor,
+            fontWeight: valueColor == null ? null : FontWeight.w700,
+          ),
         ),
       ],
     ),

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:agentapp/data/api/api_result.dart';
+import 'package:agentapp/helper/colors_utils.dart';
 import 'package:agentapp/receipt_kit/receipt/receipt.dart';
 import 'package:agentapp/receipt_kit/ui/kit_button.dart';
 import 'package:agentapp/receipt_kit/ui/kit_divider.dart';
@@ -156,6 +157,31 @@ void main() {
       tester.getSize(find.byType(KitVerticalDivider).first).height,
       greaterThan(20),
     );
+  });
+
+  group('amount', () {
+    Color? colorOf(WidgetTester tester, String text) =>
+        tester.widget<Text>(find.text(text)).style?.color;
+
+    testWidgets('a credit is green with no sign', (tester) async {
+      await openSheet(tester, statementItem(action: 'CREDIT'));
+
+      expect(colorOf(tester, '৳ 100.00'), PrimaryColor);
+    });
+
+    testWidgets('a debit is red with "- "', (tester) async {
+      await openSheet(tester, statementItem());
+
+      expect(colorOf(tester, '- ৳ 100.00'), ErrorColor);
+    });
+
+    testWidgets('an unknown direction has no sign and no colour', (
+      tester,
+    ) async {
+      await openSheet(tester, statementItem(action: 'WHAT'));
+
+      expect(colorOf(tester, '৳ 100.00'), isNull);
+    });
   });
 
   testWidgets('a blank type shows a dash as the title', (tester) async {
